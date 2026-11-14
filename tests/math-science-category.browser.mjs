@@ -85,26 +85,29 @@ try {
     ]);
   });
 
-  await check('Mobile category search filters the actual listed tools', async () => {
+  await check('Mobile shared-header search filters the current tool catalog', async () => {
     await fresh({ width: 390, height: 844 });
-    await page.locator('#mathHeaderSearch').click();
-    assert.equal(await page.locator('#mathLocalSearch').evaluate(el => el.classList.contains('is-open')), true);
-    await page.locator('#mathLocalSearchInput').fill('time');
-    const results = page.locator('#mathLocalSearchResults a');
+    await page.locator('#toolHeaderSearch').click();
+    assert.equal(await page.locator('#toolHeaderSearchPanel').evaluate(el => el.classList.contains('open')), true);
+    const searchInput = page.locator('#toolHeaderSearchInput');
+    const results = page.locator('#toolHeaderSearchResults a');
+
+    await searchInput.fill('time');
+    assert.ok(await results.count() >= 1);
+    assert.match(await page.locator('#toolHeaderSearchResults').innerText(), /Time Calculator/);
+
+    await searchInput.fill('business');
+    assert.match(await page.locator('#toolHeaderSearchResults').innerText(), /Business Hours Calculator/);
+
+    await searchInput.fill('significant');
     assert.equal(await results.count(), 1);
-    assert.match(await page.locator('#mathLocalSearchResults').innerText(), /Time Calculator/);
-    assert.doesNotMatch(await page.locator('#mathLocalSearchResults').innerText(), /Business Hours Calculator/);
-    await page.locator('#mathLocalSearchInput').fill('business');
-    assert.equal(await results.count(), 1);
-    assert.match(await page.locator('#mathLocalSearchResults').innerText(), /Business Hours Calculator/);
-    await page.locator('#mathLocalSearchInput').fill('significant');
-    assert.equal(await results.count(), 1);
-    assert.match(await page.locator('#mathLocalSearchResults').innerText(), /Significant Figures Calculator/);
+    assert.match(await page.locator('#toolHeaderSearchResults').innerText(), /Significant Figures Calculator/);
   });
 
-  await check('Mobile menu opens and page has no horizontal overflow', async () => {
-    await page.locator('#mathHeaderMenu').click();
-    assert.equal(await page.locator('#mathHeaderMenuPanel').isVisible(), true);
+  await check('Mobile shared menu opens and page has no horizontal overflow', async () => {
+    await fresh({ width: 390, height: 844 });
+    await page.locator('#toolHeaderMenu').click();
+    assert.equal(await page.locator('#toolHeaderMenuPanel').isVisible(), true);
     const dimensions = await page.evaluate(() => {
       const offenders = [...document.querySelectorAll('body *')].map(el => {
         const r = el.getBoundingClientRect();
