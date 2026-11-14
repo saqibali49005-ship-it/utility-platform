@@ -3,7 +3,19 @@ import assert from 'node:assert/strict';
 
 const html = fs.readFileSync('index.html', 'utf8');
 const blocks = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
-const websiteNodes = blocks.map(([, raw]) => JSON.parse(raw)).filter(node => node['@type'] === 'WebSite');
+
+function flattenJsonLd(node) {
+  if (Array.isArray(node)) return node.flatMap(flattenJsonLd);
+  if (!node || typeof node !== 'object') return [];
+  const graphNodes = Array.isArray(node['@graph']) ? node['@graph'].flatMap(flattenJsonLd) : [];
+  return [node, ...graphNodes];
+}
+
+const jsonLdNodes = blocks.flatMap(([, raw]) => flattenJsonLd(JSON.parse(raw)));
+const websiteNodes = jsonLdNodes.filter(node =>
+  node['@type'] === 'WebSite' ||
+  (Array.isArray(node['@type']) && node['@type'].includes('WebSite'))
+);
 
 assert.equal(websiteNodes.length, 1, 'Homepage must contain exactly one WebSite JSON-LD node');
 const website = websiteNodes[0];
