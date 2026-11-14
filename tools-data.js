@@ -32,3 +32,19 @@ window.UTILITY_CATEGORIES = [
   {id:"finance",title:"Finance",description:"Financial planning and money utilities as the platform expands.",icon:"$"},
   {id:"converters",title:"Converters",description:"Unit and format conversion tools for common real-world tasks.",icon:"↔"}
 ];
+
+/* Load the AdSense publisher script on canonical site pages that include this
+   shared head-loaded catalog. The homepage already has the static snippet. */
+(function () {
+  var publisherId = "ca-pub-5440482047619484";
+  var scriptUrl = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + publisherId;
+  var scripts = document.getElementsByTagName("script");
+  for (var i = 0; i < scripts.length; i++) {
+    if (scripts[i].src && scripts[i].src.indexOf(scriptUrl) === 0) return;
+  }
+  var adsenseScript = document.createElement("script");
+  adsenseScript.async = true;
+  adsenseScript.src = scriptUrl;
+  adsenseScript.crossOrigin = "anonymous";
+  document.head.appendChild(adsenseScript);
+})();
