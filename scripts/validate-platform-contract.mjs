@@ -7,7 +7,16 @@ import { createRequire } from "node:module";
 const root = process.cwd();
 const require = createRequire(import.meta.url);
 const catalogSource = readFileSync(path.join(root, "tools-data.js"), "utf8");
-const catalogSandbox = { window: {} };
+// tools-data.js is browser-oriented because it also installs the AdSense loader.
+// Provide a minimal DOM stub so the catalog can be validated safely in Node.
+const catalogSandbox = {
+  window: {},
+  document: {
+    getElementsByTagName: () => [],
+    createElement: () => ({}),
+    head: { appendChild: () => {} }
+  }
+};
 vm.runInNewContext(catalogSource, catalogSandbox, { filename: "tools-data.js" });
 const catalog = catalogSandbox.window.UTILITY_TOOLS;
 const manifest = JSON.parse(readFileSync(path.join(root, "tool-engine-manifest.json"), "utf8"));
