@@ -7,15 +7,30 @@ import { createRequire } from "node:module";
 const root = process.cwd();
 const require = createRequire(import.meta.url);
 const catalogSource = readFileSync(path.join(root, "tools-data.js"), "utf8");
-const catalogSandbox = { window: {} };
+// tools-data.js is browser-oriented because it also installs the AdSense loader.
+// Provide a minimal DOM stub so the catalog can be validated safely in Node.
+const catalogSandbox = {
+  window: {},
+  document: {
+    getElementsByTagName: () => [],
+    createElement: () => ({}),
+    head: { appendChild: () => {} }
+  }
+};
 vm.runInNewContext(catalogSource, catalogSandbox, { filename: "tools-data.js" });
 const catalog = catalogSandbox.window.UTILITY_TOOLS;
+const categories = catalogSandbox.window.UTILITY_CATEGORIES;
 const manifest = JSON.parse(readFileSync(path.join(root, "tool-engine-manifest.json"), "utf8"));
 
 assert.equal(manifest.schemaVersion, 1, "Engine manifest schemaVersion must be 1");
 assert.equal(manifest.runtime, "browser", "Current tool execution must remain browser-based");
 assert.equal(manifest.authorization, "none", "Manifest must not be used for authorization");
 assert.ok(Array.isArray(catalog), "Tool catalog must be available");
+assert.ok(Array.isArray(categories), "Tool categories must be available");
+const categoryIds = new Set(categories.map(category => category.id));
+for (const tool of catalog) {
+  assert.ok(categoryIds.has(tool.category), `${tool.slug} references an unknown category: ${tool.category}`);
+}
 assert.ok(Array.isArray(manifest.tools), "Engine manifest tools must be an array");
 assert.equal(manifest.tools.length, catalog.length, "Manifest must cover every catalog tool");
 
