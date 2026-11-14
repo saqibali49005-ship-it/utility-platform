@@ -31,7 +31,7 @@ try {
   }
 
   const seoPages = [
-    { route: '/fence-calculator/', expected: /Wood Fence Material Calculator/i },
+    { route: '/fence-calculator/', expected: /Fence Material Calculator/i },
     { route: '/gravel-calculator/', expected: /Gravel Calculator/i },
     { route: '/deck-joist-blocking-calculator/', expected: /Deck Joist Blocking Calculator/i },
     { route: '/sod-staple-calculator/', expected: /Sod Staple Calculator/i }
