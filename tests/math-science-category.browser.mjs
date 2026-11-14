@@ -14,6 +14,11 @@ async function fresh(viewport = { width: 1365, height: 900 }) {
   await page.setViewportSize(viewport);
   await page.goto('http://127.0.0.1:4173/math-science/', { waitUntil: 'domcontentloaded' });
   await page.locator('main.wrap h1').waitFor();
+  await page.waitForFunction(() => {
+    const header = document.querySelector('header.site-header');
+    return Boolean(header && header.dataset.zemUnified === '1' &&
+      header.querySelector('#toolHeaderSearch') && header.querySelector('#toolHeaderMenu'));
+  });
 }
 
 try {
