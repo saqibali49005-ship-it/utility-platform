@@ -749,3 +749,46 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Continue monitoring only: collect a later complete GSC window (Pakistan excluded) and clean production-only GA4 data (Pakistan and preview hostnames excluded). Compare the same pages against their pre-change baseline where dates permit.
 - Do not select a page for another optimization merely because it has impressions. Require a new, specific issue or a sustained result after the observation period.
 - Production site unchanged by this review. This entry is a documentation-only update.
+
+
+## 2026-11-16 — Next-tool opportunity screening (research only)
+
+### User instruction / scope
+- User asked to continue the master plan but explicitly said not to touch pages already worked on; wait for their results.
+- This step is research-only. No page, tool logic, metadata, styles, navigation, shared components, deployment or production asset was changed.
+
+### Free Search Console opportunity suggestions
+- OpenSEO's connected Search Console suggestions returned three items:
+  - `time calculator b` — close to top three.
+  - `workday calculator` — close to top three.
+  - `raceway fill calculator` — close to page one.
+- All three map to recently worked areas: Time Calculator (multi-duration mode released 2026-11-16), Business Hours Calculator (workday guidance updated 2026-11-14), and Conduit Fill Calculator (electrical guidance updated 2026-11-13).
+- **Decision:** protect all three and wait for their performance to mature. Do not reopen them from these same suggestions.
+
+### Qualitative competitor scan for possible new Home & Construction tools
+- Current main-branch sitemap contains 30 URLs, including existing Home & Construction tools: Paint Calculator, Paver Edge Restraint Calculator, Deck Joist Blocking Calculator, Gravel Calculator, Fence Calculator, Sod Staple Calculator and Sod Staple Spacing Guide.
+- Public competitor results showed broad catalogs of standard calculators (paint, concrete, roofing, flooring, fence, gravel, deck, pavers and more) across EasyBuildCalc, GoBuildCalcs, ToolFern and BuildingCalc. This suggests generic calculator topics face substantial existing competition; it does not quantify keyword demand or difficulty.
+- A generic Paver Calculator is already offered by multiple competitors. One visible specialist, BuildPlot, includes paver quantity, layout geometry/cuts, base aggregate, bedding sand and polymeric sand, indicating that a shallow version would not be differentiated.
+- Retaining Wall Calculator results also showed several specialist tools offering blocks, caps, buried courses, base/drainage material and sometimes geogrid/cost estimates. This is a potentially more safety-sensitive category because users may confuse a material estimator with structural design or code approval.
+- Deck Calculator results are also crowded with tools estimating boards, joists, screws, posts and footings. ZemTools already has a Deck Joist Blocking Calculator, so a generic deck estimator would need a clear additional use case to justify another page.
+- These are qualitative web-search observations, not keyword-volume/KD validation or a complete SERP study. Sources reviewed included:
+  - `https://easybuildcalc.com/`
+  - `https://www.gobuildcalcs.com/`
+  - `https://toolfern.com/construction-diy-calculators/`
+  - `https://buildingcalc.net/`
+  - `https://buildplot.tools/pavers/calculator`
+  - `https://retainingwallcalc.org/`
+  - `https://figurecalc.com/hardscape/retaining-wall-calculator`
+  - `https://www.basedframe.com/free-tools/retaining-wall-calculator`
+  - `https://www.business-opt.com/decking-calculator`
+
+### Research budget / limitations
+- OpenSEO account balance at the time of review: **1 credit**. No paid keyword-research, keyword-metric or SERP credits were spent.
+- Therefore, no search-volume, keyword-difficulty, CPC, exact SERP-position or opportunity-size claim is made for a proposed new tool.
+- Existing Search Console data remains the better first-party signal, but its current candidate suggestions map to recently edited pages that are in the observation period.
+
+### Decision and next action
+- **Decision: No new tool approved or started now.** The common paver/deck categories appear competitive; retaining-wall tools carry a higher accuracy/safety bar; and there is not enough keyword evidence to justify a build.
+- Keep all recently changed pages in the observation freeze. After a later complete GSC observation window and cleaner production-only GA4 period, reassess based on new evidence.
+- A future new-tool proposal must first establish demand, search intent, competition, useful differentiation, accurate calculation assumptions and maintenance cost.
+- This entry records research only; no code or production changes were made.
