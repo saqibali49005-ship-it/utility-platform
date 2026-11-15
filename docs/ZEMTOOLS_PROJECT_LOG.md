@@ -842,3 +842,32 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - OpenSEO credit balance observed during this research was 1. Paid keyword research costs materially more than the available balance. Do not incur charges or drive the balance negative; use public research and connected first-party data where available until the user authorizes additional research spend.
 - Reuse the existing paused Utility Keyword Hunter automation rather than creating another overlapping hunter. Reactivate it as a weekly condition watch with the stricter pass-only prompt; once it identifies one qualified candidate, notify the user and stop further hunting.
 - This work does not authorize any website code changes, page publication, staging changes, or production deployment. Any selected candidate must still be researched, designed, implemented in preview, tested, shown to the user, and deployed only after explicit approval.
+
+
+## 2026-11-16 — Revalidation of historical Deck Post Base & Hardware Calculator candidate
+
+### Scope
+- Rechecked the previously surfaced historical idea against current public search results. This was a research/documentation-only step: no website code, content, sitemap, staging preview or production deployment was changed.
+- The earlier opportunity note came from a historical automation result dated 2026-09-19; it was not treated as fresh evidence.
+
+### Current evidence
+- Search results surfaced a direct niche match: VibeCalc lists a dedicated **Deck Post Bases Calculator**, described as estimating selected deck post-base brackets, spare hardware, packs and rough cost.
+- BuildListCalc's deck-builder material list exposes 6x6 post bases, beam-to-post connectors and joist-hanger hardware with quantities and prices.
+- SizeTheJob's Deck Material Calculator includes post bases + caps in its fasteners/hardware output, alongside broader deck materials and footings.
+- Public results also showed multiple separate deck-post/footing calculators. The competitor set is therefore not limited to weak/basic post counters as the historical note suggested.
+- No reliable current Google monthly search-volume evidence was established for the exact terms "deck post base calculator", "post base hardware calculator" or "deck post anchor calculator". Broader "deck calculator" search-volume figures are not valid evidence for this narrow intent and were not substituted.
+- No paid OpenSEO keyword/SERP credits were used; the previously observed balance was 1 and the no-spend rule remains in force.
+
+### Decision
+- **Rejected — do not build or present as a qualified opportunity.**
+- The direct VibeCalc match removes the claimed dedicated-tool gap. Larger competitors also bundle post bases/caps and fastener quantities into deck material planning, weakening the claimed differentiation.
+- At least three pass-only gates are not met: credible demand for the exact narrow query cluster is unproven; page-one competition cannot be called demonstrably weak; and two durable user-facing advantages over existing dedicated/bundled competitors have not been established.
+- This does not prove that the query has zero demand; it means current evidence is insufficient to approve a build or claim a realistic top-10 route.
+- Do not rename/repackage this same idea and resurface it as a new candidate without materially new evidence.
+- The existing **Pass-Only Tool Hunt** weekly automation remains the discovery mechanism; only a candidate passing every gate may be notified. No duplicate automation was created.
+
+### Public sources reviewed
+- VibeCalc tool catalogue: https://vibecalc.app/dropdown.php
+- BuildListCalc deck builder: https://buildlistcalc.com/projects/deck-builder
+- SizeTheJob Deck Material Calculator: https://sizethejob.com/deck-material-calculator
+- Handyman's Toolbox Deck Post Base Hardware result: https://craftsmans-calculator.lovable.app/deck-post-base-hardware-calculator
