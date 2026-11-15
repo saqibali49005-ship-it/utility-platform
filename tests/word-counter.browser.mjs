@@ -15,7 +15,7 @@ try {
   assert.equal(await page.locator('#paragraphs').innerText(), '1');
   assert.equal(await page.locator('#lines').innerText(), '2');
 
-  await page.locator('button[data-limit="20"]').click();
+  await page.locator('#limitInput').fill('20');
   assert.match(await page.locator('#limitStatus').innerText(), /Over limit by 5 characters/);
 
   await page.locator('#clearBtn').click();
