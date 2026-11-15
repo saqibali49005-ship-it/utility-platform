@@ -177,7 +177,7 @@ function run(){
  $('inputStats').textContent=lines.length.toLocaleString()+' lines';
  $('outputStats').textContent=result.length.toLocaleString()+' lines';
  if(resultMode==='remove'){
-  const removed=Math.max(0,entries.length-uniqueValueCount);
+  const removed=Math.max(0,entries.length-counts.size);
   $('removedStats').textContent=removed.toLocaleString()+' duplicates';
   $('status').textContent=removed?'Removed '+removed.toLocaleString()+' duplicate line'+(removed===1?'':'s')+'. Review the result before using it.':'No duplicate lines were found. All eligible lines are in the result.';
  }else if(resultMode==='duplicates'){
