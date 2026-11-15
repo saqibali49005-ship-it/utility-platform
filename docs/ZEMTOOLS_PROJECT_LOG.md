@@ -777,4 +777,41 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Re-check the AdSense Sites status after Google has had time to re-fetch the live file. If it remains `Not found`, investigate the exact AdSense crawler/access response before making any production change.
 
 
+
+## 2026-11-15 — Non-Pakistan growth baseline and legacy URL verification
+
+### Status: **Completed — Verified; no production change**
+- Re-read the canonical project log before continuing. AdSense setup/review is now explicitly deferred at the user's request: do not return to the AdSense Sites approval or ads.txt dashboard until the user reports that approval has arrived. The user independently confirmed that `https://zemtools.com/ads.txt` shows the correct publisher line. Do not edit ads.txt or change the publisher ID.
+- Latest PR-head workflows for commit `3d0c9b5f95f65efcd41a73568ad8f477cf730c1c` completed:
+  - Foundation Check run `43726585273`: **success**.
+  - Cloudflare Production Deploy run `43726585278`: `validate-config` succeeded; `deploy` was **skipped**. No production deployment occurred.
+- PR #81 remains **OPEN / NOT MERGED** and documentation-only. No production code was changed.
+
+### Three-month Search Console baseline (Pakistan excluded)
+- Rechecked the connected `sc-domain:zemtools.com` property with an explicit country filter excluding Pakistan. Final data window: **2026-08-12 to 2026-11-12**.
+- Country and date aggregates report **5 clicks and 1,524 impressions** outside Pakistan.
+- Most recent complete seven days, **2026-11-06 to 2026-11-12**: **2 clicks / 517 impressions**. Previous seven days, **2026-10-30 to 2026-11-05**: **0 clicks / 44 impressions**. This is a substantial increase in search visibility and includes two clicks, but does not yet prove stable ranking growth.
+- Monthly aggregates: September (13 days with recorded impressions) 1 click / 286 impressions; October 2 clicks / 688 impressions; November 1–12: 2 clicks / 550 impressions.
+- Country aggregates for this filtered period: United States 3 clicks / 967 impressions; United Kingdom 1 click / 99 impressions; Portugal 1 click / 1 impression. No Pakistan data was included.
+- Search Console query/page detail is incomplete: visible query rows total fewer impressions and omit the five clicks shown in country/date aggregates, consistent with anonymized-query suppression. Never treat the visible-query subtotal as the site's complete total or add it to country/date totals.
+- Visible page/query signals include Wire Size Calculator and Time Calculator impressions, plus Gravel, Fence and Duplicate Line Remover queries. Wire Size and Time content updates on Nov 13–14 post-date this data window; **do not re-edit them** until fresh post-change GSC data is available.
+- Duplicate Line Remover has early visible query matches including `remove duplicate lines online` (12 impressions, average position 9.6) and `duplicate line remover online` (4 impressions, average position 7). Its existing title and H1 already target this wording; record as a watch item, not a reason for an immediate rewrite.
+- Recheck after a meaningful post-edit data window; do not make decisions from a one-week spike alone.
+
+### Legacy .html URL investigation
+- Inspected five legacy URLs in Search Console and compared the current repository files and migration history.
+- Current repository `_redirects` maps the legacy `.html` paths to their clean trailing-slash versions with HTTP **301** rules. The current `sitemap.xml` contains 31 clean URLs and no legacy `.html` entries.
+- `calculator.html` and `wire-size-calculator.html` currently report `Page with redirect`, with Google canonical and declared canonical both pointing to their clean URLs. No further work is needed on these paths.
+- `energy-electrical.html` was last crawled by Google on 2026-10-11 and showed 404 in that inspection. However, the repository contains a legacy redirect stub and the `_redirects` 301 mapping was committed on 2026-10-26, after that crawl. The clean `/energy-electrical/` target is indexed with matching canonical. Treat the old 404 result as stale pending a recrawl; do not modify the route based on this older inspection alone.
+- `paint-calculator.html` and `tools.html` have old inspection records from 2026-09-19, before the clean-URL migration commit on 2026-09-20. Their old records still show pre-migration indexed/canonical data. The clean `/paint-calculator/` and `/tools/` targets both return PASS, successful fetch, and matching Google/user canonical.
+- Public live HTTP fetches of these legacy URLs were inaccessible through the available browser. Repository redirect rules and Google inspection history are verified; do not claim a fresh external redirect response. **No redirect or route code changes are justified at this time.**
+
+### Anti-repetition / next action
+- Keep AdSense review deferred until the user says approval is available.
+- Do not re-optimize Wire Size or Time before complete post-Nov 13–14 data is available.
+- Do not recreate or alter the clean-URL migration. Existing 301 mappings are in the repository and the inspected clean destinations are indexed.
+- Monitor non-Pakistan GSC visibility and click trend after the latest content changes; distinguish a temporary impression spike from sustained growth.
+- Keep PR #81 open; no merge or production deployment without explicit user approval.
+
+
 **End of canonical project memory.**
