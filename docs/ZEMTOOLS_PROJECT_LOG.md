@@ -638,38 +638,39 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 
 
 
-## 2026-11-16 — Time Calculator: multi-duration mode (feature branch; preview review pending)
+## 2026-11-16 — Time Calculator multi-duration mode released to production
 
-### Status: **Completed — Verified on staging/preview; awaiting user review**
-- User approved the proposed third calculator mode with “Go”.
-- Work is isolated on branch `feat/time-calculator-duration-sum`; no changes have been merged to `main` and no production deployment is authorized.
-- The decision follows the latest non-Pakistan GSC review (2026-10-16 to 2026-11-12): Time Calculator had 95 impressions, 0 clicks and average position 40.8; the `time calculator` query had 24 impressions at average position 37.1. These are early visibility signals, not proof that a specific feature will improve rankings.
-- Competitor page inspections found a recurring use case missing from ZemTools: sum multiple time-duration entries and subtract selected entries/breaks. Toggl and SUGI show multi-session/break workflows; MiniWebtool supports multiple rows and pasted lists. The Google SERP research API returned insufficient credits, so no fresh competitor rank/keyword-difficulty claim is made.
+### Status: **Completed — Verified merged, deployed and live**
+- User explicitly approved production release with “Live kr do”.
+- PR [#89](https://github.com/saqibali49005-ship-it/utility-platform/pull/89) was squash-merged into `main`.
+- Feature branch: `feat/time-calculator-duration-sum`; final pre-merge head: `61de1471645917bc7022f361514d8a905e4e3c90`.
+- Production merge commit: `45c94e8580cfc1e8f6887cdd40927de55f01ebd0`.
+- The PR changed six files: calculator page, calculation engine, unit tests, browser regression tests, preview workflow test step and this canonical project log.
 
-### Scope approved for implementation
-- Add a third mode: **Add / Subtract Durations**.
-- Let users add multiple duration rows, mark each row Add (+) or Subtract (−), remove rows, and calculate one combined total.
-- Show an H:MM:SS-style duration that does not wrap at 24 hours, day/hour/minute/second breakdown, total minutes, total seconds and decimal hours.
-- Provide Reset and Copy result actions; validate non-negative whole-number inputs.
-- Do not add a weekly timesheet, payroll/overtime logic, time-zone/date calculator, CSV export or broad redesign in this task.
-- Preserve the existing Time Duration and Add / Subtract Time modes and their behavior.
+### Released functionality
+- Added a third **Add / Subtract Durations** mode with dynamic duration rows.
+- Each row can be added or subtracted, supporting break deductions and multiple work/study/media sessions.
+- Results retain duration hours without wrapping at 24 hours and show H:MM:SS, day/hour/minute/second breakdown, total minutes, total seconds and decimal hours.
+- Added row removal, input validation, Reset and Copy result.
+- Preserved the existing **Time Duration** and **Add / Subtract Time** modes.
+- No weekly timesheet, payroll/overtime, date/time-zone, CSV export or unrelated header/footer redesign was added.
 
-### Implementation evidence so far
-- Branch: `feat/time-calculator-duration-sum`.
-- Engine extension: `time-calculator-engine.js` adds `calculateDurationList`, a full-duration formatter and an additive `duration-list` engine operation while retaining existing operation APIs.
-- UI: `time-calculator/index.html` adds the third mode, dynamic rows, result breakdown, validation, reset and clipboard action; related page explanations/FAQs were updated to describe the real feature.
-- Tests added: `tests/time-calculator-engine.test.mjs` covers a mixed add/subtract total, >24-hour duration, negative totals, validation and the engine operation contract.
-- Browser coverage added: `tests/time-calculator.browser.mjs` covers row interactions, calculations, >24-hour totals, negative results, reset/removal and clipboard copy.
-- Latest feature-branch head: `581e6c084798bcccb71c90e1bc276892f56c92b7` (`feat/time-calculator-duration-sum`); PR #89 contains 12 commits across 6 files.
+### Verification
+- Pre-merge Foundation Check on final PR head, run [#43754379874](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/43754379874): **success**, all 42 steps passed. Time Calculator engine unit checks and browser regression suite both passed.
+- Time Calculator browser tests: **14/14 passed**, including the two existing modes, combined add/subtract rows, totals beyond 24 hours, negative results, blank/invalid input, row add/remove/reset, clipboard copy and 390px mobile layout.
+- Cloudflare isolated preview workflow on final PR head, run [#43754379895](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/43754379895): **success**. Wrangler config validation, preview deployment and both preview browser suites passed; PR production-deploy job was skipped as intended.
+- Main-branch production deploy run [#43755043513](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/43755043513): **success**. Cloudflare Worker deployment and post-deploy live redirects/canonical/robots/sitemap verification passed.
+- Live Redirect Smoke Test [#43755043575](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/43755043575): **success**.
+- Cloudflare Worker version from production deploy: `019c6ca3-c001-495e-9609-c7dfc8581536`.
+- Direct live page `https://zemtools.com/time-calculator/`: HTTP **200**; fresh verification confirmed the third mode, updated feature description and FAQ.
+- Live engine asset `https://zemtools.com/time-calculator-engine.js`: HTTP **200** and contains `calculateDurationList` and `formatDurationClock`.
+- One initial fetch returned an older cached HTML response immediately after deployment. A later fresh fetch of the canonical URL confirmed the new HTML; the cache-busted check also verified the updated live engine asset. Do not mistake the initial stale fetch for the current production state.
+- The post-merge main-branch Foundation Check run [#43755043500](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/43755043500) was still running at this log update; pre-merge full Foundation Check on the exact final PR head had already passed all 42/42 steps. Update this note only if the main-branch run reaches a final conclusion.
 
-### Verification / release gates
-- **Foundation Check:** run [#43754070938](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/43754070938) completed **success**; all 42 workflow steps passed, with zero failed steps.
-- The Time Calculator engine unit tests passed. The Time Calculator browser suite passed **14/14** tests, including the two pre-existing modes and the new multiple-row add/subtract result, totals longer than 24 hours, negative totals, blank-input validation, row add/remove/reset, clipboard copy and the 390px mobile layout check.
-- The first browser run exposed a test timing issue around the asynchronous clipboard status (not a calculator calculation failure). The test was corrected to wait for the copy result; the final full Foundation Check then passed.
-- **Cloudflare preview workflow:** run [#43754070912](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/43754070912) completed **success**. Wrangler configuration validation, isolated preview deployment and both preview browser suites passed. The production deploy job was **skipped**, as expected for a PR.
-- **Review preview:** https://42a58027.zemtools-review.pages.dev/time-calculator/ — direct page fetch returned HTTP 200 and confirmed the third mode, updated explanation and FAQ on the latest review deployment (commit `581e6c0`).
-- Pull request [#89](https://github.com/saqibali49005-ship-it/utility-platform/pull/89) remains open and unmerged. No production deployment occurred; `main` and `zemtools.com` remain unchanged by this task.
-- User review is required before any merge/deployment. No ranking or traffic improvement is claimed; measure later with non-Pakistan GSC data after an approved release and sufficient time.
-
-### Exact next action
-- User reviews the staging preview and PR #89. Merge/deploy only after explicit approval.
+### Scope / measurement / anti-repetition
+- Production release was user-approved; this task is now **Completed — Verified**.
+- No ranking, traffic or revenue improvement is claimed. Measure later using non-Pakistan GSC/GA4 data after an adequate observation period.
+- Pakistan remains excluded from all GSC/GA4/SEO reporting.
+- Header/footer, other tool functionality, routes, redirects, AdSense configuration and unrelated calculators were not changed by this feature.
+- Do not repeat this feature implementation absent a reproducible bug, meaningful user feedback or new evidence.
+- PR #89: merged; main branch contains the feature. Production URL: https://zemtools.com/time-calculator/
