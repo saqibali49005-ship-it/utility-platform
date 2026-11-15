@@ -233,6 +233,7 @@ If there is no new evidence, say **No action needed now** for that task and proc
 | Social-preview branding refresh | PR #76 was created as a preview-only replacement for the old “Utility Platform” artwork. The preliminary handover below incorrectly remained pending after merge. | **Completed — Verified as merged/deployed.** PR #76 merge commit `64b293bd98ff67d79bf602d0237f0099868fb2c5`; Cloudflare production deploy, Foundation Check and live redirect smoke test succeeded. Do not repeat absent a new visual regression. Direct public image/card rendering was not independently fetched in this review. |
 | AdSense publisher authorization + privacy wording | Previously blocked pending account evidence and exact publisher record. | **Repository baseline updated.** `ads.txt` contains `google.com, pub-5440482047619484, DIRECT, f08c47fec0942fa0`; Privacy Policy was updated in commit `083c78504adc750ec49cb7869c31b315817fe5ae` to describe the AdSense tag, Auto ads/ad-unit state, cookies, choices and consent. Console account settings and Google crawler/ads.txt ingestion are **not** independently verified; do not repeat wording or invent account state. |
 | Eight utility-page interaction regression tests | Previously pending in the 2026-11-15 audit plan. Existing sitewide responsive tests covered these routes only for shell/navigation, not their main tool interactions. | **Completed — Verified, merged and deployed.** PR #80 merge commit `1db97293e41fc5f1dc8f9d585c578913bd70d139`; all eight dedicated interaction tests passed on PR Foundation Check run `43715307571`, and post-merge main Foundation Check run `43718038301` also passed; production deploy run `43718038298` and live redirect smoke test `43718038352` succeeded. Test/workflow-only change; no live tool UI or calculation logic changed. Do not repeat absent a new regression. |
+| Submitted URL indexing follow-up | Ten previously submitted pages were rechecked in Search Console URL Inspection on 2026-11-15 after prior index requests. | **Completed — Verified:** all 10 report `Submitted and indexed`, `PASS`, allowed by robots and indexing, successful fetch, and Google-selected canonical matches the declared canonical. Do not re-submit these URLs unless their status regresses. Mobile usability verdict was unspecified, not a mobile pass. |
 | Production deployment | Must always be approval-gated. | No deploy/merge without explicit approval. |
 
 ## 12. Task record template
@@ -697,5 +698,22 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Do not edit Wire Size or Time Calculator again until the GSC window includes the 2026-11-13/14 changes and fresh data shows a specific unresolved issue.
 - For GA4 tool-level reporting, allow 24–48 hours for the new custom dimensions to become available in reports after new event data is sent, then create the Free-form Exploration. Continue filtering `hostname = zemtools.com` and excluding Pakistan.
 - Keep PR #81 open; no merge or production deployment without the user's explicit approval.
+
+
+## 2026-11-15 — Search Console indexing verification for 10 submitted URLs
+
+### Status: **Completed — Verified**
+- Rechecked the 10 URLs previously included in the indexing follow-up through Google Search Console URL Inspection on 2026-11-15. All ten returned `verdict = PASS` and `coverageState = Submitted and indexed`.
+- Each inspected URL was allowed by robots.txt, allowed for indexing, and had a successful fetch. For all ten, Google's selected canonical exactly matched the declared user canonical.
+- Pages verified: `/business-hours-calculator/`, `/calculator/`, `/conduit-fill-calculator/`, `/digital-developer/`, `/home-construction/`, `/pilot-hole-calculator/`, `/privacy/`, `/time-calculator/`, `/wire-size-calculator/`, and `/word-counter/`.
+- Google last-crawl timestamps ranged from 2026-11-09 through 2026-11-11. Crawling was reported as MOBILE.
+- Breadcrumb rich results returned PASS for pages where a result was supplied. The Privacy Policy inspection did not return a rich-results verdict. Mobile usability returned `VERDICT_UNSPECIFIED` for the inspected pages; this is not evidence of either a pass or a failure.
+- Do not equate indexing with ranking, impressions, clicks, AdSense approval, or human traffic. The separate GSC performance window remains 2026-10-16 to 2026-11-12 (Pakistan excluded).
+
+### Anti-repetition / next action
+- Mark this 10-URL indexing check **Completed — Verified**. Do not resubmit the same URLs or repeat their indexing fix absent a new exclusion, canonical mismatch, crawl failure, or regression.
+- Continue monitoring Search Console performance and index coverage; prioritize newly excluded or newly discovered important URLs only.
+- A direct public fetch attempt for `https://zemtools.com/ads.txt`, `https://zemtools.com/robots.txt`, and `https://zemtools.com/sitemap.xml` through the available browser returned access errors. Their live public accessibility is **not verified by that attempt**. Do not infer they are down; use a successful origin-specific HTTP check or Search Console/AdSense evidence before making any change.
+- No website code, GA4 settings, URL inspection settings, production assets, or production deployment were changed during this read-only verification.
 
 **End of canonical project memory.**
