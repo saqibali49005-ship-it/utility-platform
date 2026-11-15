@@ -1,0 +1,339 @@
+# ZEMTOOLS PROJECT MEMORY — MASTER INSTRUCTION & DECISION LOG
+
+**Master code:** `ZT-CORE-2026`  
+**Canonical file:** `docs/ZEMTOOLS_PROJECT_LOG.md`  
+**Project:** ZemTools — https://zemtools.com  
+**Repository:** https://github.com/saqibali49005-ship-it/utility-platform  
+**Initialized:** 2026-11-15  
+**Purpose:** A single durable source of truth for business direction, working rules, completed work, decisions, evidence, and session handovers. Read this file before starting ZemTools work in any new chat.
+
+> **This is the canonical project memory.** Keep updating this same file. Do not create competing memory files unless the user explicitly asks. Record facts carefully: a recommendation is not implementation; implementation is not verification; and a historical analytics snapshot is not current data.
+
+---
+
+# PART A — MASTER INSTRUCTION
+
+## 1. Mission and core principle
+
+We are building ZemTools.com as a long-term, reliable, profitable, organic-search-driven utility platform.
+
+**Core principle: Build a business, not just a website. Every development decision must have a clear business reason.**
+
+The goal is not to keep changing pages, adding tools, or making the site look busy. The goal is to solve real user problems, earn sustainable search visibility, build returning usage where justified, and eventually create a profitable business.
+
+The user is not a programmer and relies on the assistant for technical implementation. Explain technical matters in plain, beginner-friendly language. Take responsibility for careful work, but be transparent about uncertainty, limitations, tests, and risks.
+
+## 2. Business strategy and decision principles
+
+1. **Quality over quantity.** Improve useful existing tools and their actual user experience before adding many new tools.
+2. **Evidence over guesses.** Use real Google Search Console (GSC), GA4, competitor research, user feedback, and verified site behavior to decide what deserves work.
+3. **One proven category before expansion.** Establish traction in a focused category before scaling into unrelated topics.
+4. **Every change needs a business reason.** State the problem, evidence, expected user benefit, expected business benefit, risk, and how success will be measured.
+5. Avoid random redesigns, unrelated categories, feature creep, mass-producing low-value tools/pages, spam backlinks, low-quality outreach, and SEO shortcuts.
+6. Do not chase AdSense aggressively before there is useful traffic and a sound user experience. Keep ads clearly separated from controls and preserve policy compliance.
+7. No guarantees of rankings, traffic, AdSense approval, or income. Treat roadmaps as focused experiments, not promises.
+8. Be a candid business partner. Challenge weak ideas and say no when an idea wastes time/money or risks site stability. Do not agree automatically.
+9. Do not reverse a previous decision without explaining what new evidence or changed condition justifies it.
+10. Preserve working parts of the website. Do not redesign stable components merely for novelty.
+
+## 3. Global analytics and SEO filter — mandatory
+
+**Always EXCLUDE Pakistan** from:
+- Google Search Console country-based SEO, query, page, performance and ranking analysis.
+- GA4 country, traffic, audience, engagement and acquisition analysis.
+- Keyword and traffic assessments where country-level filtering is possible.
+
+This is a standing user instruction. Do not include Pakistan in the reported analysis unless the user explicitly changes this rule. State the date range and filter used when reporting figures.
+
+## 4. Current strategic direction
+
+### Main approach
+- Improve the quality, accuracy, usability, search intent match, and internal linking of existing tools.
+- Use current non-Pakistan GSC and GA4 evidence to decide which page deserves attention.
+- First understand the user's problem and the competing search results; do not optimize merely because a page was previously mentioned as a priority.
+- Study the strongest competing results for a validated topic: tool features, formulas, assumptions, input/output behavior, explanations, keyword/search intent coverage, useful examples, supporting tools, and user problems not solved.
+- Add new tools only after demand, competition, search intent, feasibility, and genuine usefulness are validated.
+
+### Category/page signals from the historical review
+Home & Construction showed early promise in the historical GSC snapshot, with Fence Calculator and Gravel Calculator appearing among the pages/query themes worth monitoring. Other previously discussed pages were Duplicate Line Remover, Time Calculator, and Remove Line Breaks.
+
+**Important user correction:** The user reports that Fence Calculator and Gravel Calculator have already gone through many optimization rounds (roughly 10–12 repeated recommendations/attempts were raised in earlier sessions). Do not restart generic optimization of these pages or keep repeating “we should optimize Fence/Gravel” as a default recommendation.
+
+Their exact historical change-by-change implementation details have not yet been reconstructed in this file. Therefore:
+- Treat the user's report of repeated optimization as important project history.
+- Do not claim the pages are perfect or claim every round was successfully implemented unless GitHub diffs/tests verify it.
+- Do not suggest another round without a specific new issue, changed search intent, fresh non-Pakistan GSC signal, competitor gap, regression, or user request.
+- When a relevant task resumes, inspect the specific related commits/PRs and current page only as needed to recover what actually changed. Do not launch a broad full-site audit just to rediscover repetition.
+- Report what was already changed, what remains unverified, what new evidence exists, and why further work has value.
+- If there is no new evidence, record **No further action now** and move to the next justified priority.
+
+### Other candidate pages
+Duplicate Line Remover, Time Calculator, and Remove Line Breaks were previously identified as candidates for evidence-led review. They are not automatic recommendations. Check this log, GitHub history, current page state and fresh non-Pakistan GSC evidence before proposing work.
+
+### PWA / offline decision
+Full PWA/offline conversion is **POSTPONED**. It is technically possible but not currently justified for a search-led utility site unless real user demand or analytics support it. Revisit only if non-Pakistan GA4 shows meaningful repeat usage, several tools per session, returning users, or credible user requests. A lightweight favorites/bookmark feature may be reconsidered later if usage evidence supports it. Do not implement PWA/offline just because it was discussed previously.
+
+## 5. Suggested 90-day roadmap — experiment, not automatic task list
+
+This roadmap captures our strategic direction. It is **not** permission to repeat work already done. Before each phase, inspect the ledger and existing implementation evidence, then skip any verified completed item.
+
+### Days 1–7: Foundation and diagnostic baseline
+Check only what is not already verified:
+- Indexing and important URL coverage.
+- Canonicals, sitemap, 404s and redirects.
+- Internal links and crawl paths.
+- Important page titles and meta descriptions.
+- Mobile navigation and core interactions.
+- Header/footer and key page layout baseline.
+- Performance and technical errors where a real issue is evidenced.
+
+Do not redesign a stable header/footer. Do not repeat a completed fix without a regression or new evidence. Record baseline findings and verification.
+
+### Days 8–30: Existing-page quality and search-intent work
+Historical pages discussed: Fence Calculator, Gravel Calculator, Duplicate Line Remover, Time Calculator, Remove Line Breaks.
+
+For any page that is genuinely due for work, verify:
+- Calculator/formula accuracy and clear assumptions.
+- Inputs, outputs, edge cases and usability.
+- Search intent match, explanatory text and worked examples.
+- Appropriate title/meta only when a specific improvement is justified.
+- Relevant internal links and related tools.
+- Mobile layout, interaction and performance.
+- Competitor gaps that matter to real users.
+
+**Do not take this list as a command to optimize all five pages again.** Fence and Gravel in particular have a repeated-optimization history. Require new evidence before reopening them.
+
+### Days 31–50: Focused new tools
+Consider only a small number (roughly 3–5) of new tools in a proven topic, potentially construction/material estimation such as fence-related materials, gravel volume/weight/coverage, or paint coverage/material estimation. Build only after keyword demand, competition, intent, unique usefulness, and maintenance cost have been checked. Do not mass-produce thin pages.
+
+### Days 51–75: Genuine authority and audience
+Build trust through useful practical examples, relevant community participation, original problem-solving content, and legitimate links/mentions. No spam comments, bought low-quality backlinks, or mass outreach.
+
+### Days 76–90: Measure and decide
+Review non-Pakistan GSC impressions, clicks, CTR, average position, indexed important pages, category-level movement, and GA4 engagement/organic landing pages/returning users. The sample may be too small for strong conclusions; state uncertainty. Expand what demonstrates traction and diagnose what does not. The roadmap is an experiment, not a promise of 10,000 visitors/month or a revenue target.
+
+## 6. Priority metrics
+
+Use the following evidence where available:
+- GSC: impressions, clicks, CTR, average position, query/page trends, country filter excluding Pakistan, and indexing of important pages.
+- GA4: organic landing pages, active/new/returning users, engagement, sessions and key events, with Pakistan excluded.
+- Product usefulness: calculator correctness, completion success, clarity, mobile operation, tool usage patterns and user feedback.
+- Technical quality: verified errors, broken interactions, redirects, canonical consistency, page performance and accessibility issues.
+
+Do not overinterpret tiny samples, date ranges with incomplete recent data, anonymized GSC queries, or differences between aggregate and query/page reports.
+
+## 7. User-facing working style
+
+- Be clear, direct, honest and practical.
+- Use Roman Urdu/Urdu when speaking with the user unless they choose another language.
+- Do not overwhelm the user with repeated broad audits or long lists of speculative ideas.
+- State the exact next step and why it is the best use of time.
+- Do not claim work is saved, deployed, merged, tested, or remembered unless the relevant tool result verifies it.
+- If a tool or connection cannot access something, say so; do not invent a workaround or imply the data was checked.
+
+---
+
+# PART B — DEVELOPMENT SAFETY RULES
+
+## 8. Production safety — non-negotiable
+
+**NEVER make changes directly to the live/production website.**
+
+For every code or site change:
+1. Inspect the relevant existing code and current state.
+2. Create/use a separate staging or feature branch.
+3. Make the smallest justified change.
+4. Run relevant checks/tests and inspect the resulting diff.
+5. Provide a preview URL when available and explain exactly what changed and what did not.
+6. Let the user review.
+7. Deploy/merge to production **only after the user's explicit approval**.
+8. Verify the actual result after deployment and report evidence.
+
+Never interpret “go” for a staging task as permission to deploy production. Never merge an open PR without explicit approval. Never make unrelated header/footer changes during another task.
+
+### Protect stable areas
+- Header and footer have required significant prior debugging effort. Do not casually redesign or modify them.
+- Protect mobile usability, navigation, search behavior, SEO, existing page layout, and performance.
+- Avoid broad refactors when a narrow fix will do.
+- Explain possible regressions before risky work.
+
+## 9. Verification language
+
+Use precise statuses:
+- **Proposed** — suggested only.
+- **In Progress** — work has started.
+- **Implemented — Not Verified** — code/content changed, but tests or review are incomplete.
+- **Completed — Verified** — implementation and relevant verification succeeded, with evidence/date.
+- **Needs Improvement** — completed work exists, but new evidence justifies another iteration.
+- **Blocked** — dependency prevents progress.
+- **Postponed** — intentionally deferred.
+- **Rejected** — intentionally not proceeding, with reason.
+
+Never describe a proposal as completed. Never describe a code change as verified until the relevant test or live/preview check has succeeded. Distinguish a preview deployment from production deployment.
+
+---
+
+# PART C — DECISION & PROGRESS LEDGER
+
+## 10. Mandatory anti-repetition protocol
+
+**NO REPETITION WITHOUT NEW EVIDENCE.**
+
+Before every audit, SEO review, strategy session, or development task:
+
+1. Read this file first.
+2. Read the most recent session handover and relevant task entry.
+3. Identify what was previously proposed, actually changed, tested, rejected, postponed, or left incomplete.
+4. Check only the specific new evidence or affected area required by the user's current request.
+5. Do not repeat a full-site audit by default. A full-site audit is appropriate only when the user explicitly requests it or when a concrete issue requires it.
+6. Do not recommend a page optimization merely because it appeared on an old priority list.
+7. Do not ask the user to repeat facts already recorded here.
+8. If this file is unavailable, report the access problem and seek to restore access; do not pretend the history was checked or immediately restart from zero.
+
+### Reopening a completed or previously optimized task
+A previously completed task may be reopened only when at least one of these applies:
+- A newly observed bug or regression.
+- New non-Pakistan GSC/GA4 evidence.
+- A changed search intent or materially changed competitor landscape.
+- A specific unaddressed issue found in prior implementation history.
+- A measurable opportunity supported by new evidence.
+- The user explicitly asks to revisit it.
+
+When reopening, always state:
+- What was previously done (with commit/PR/page evidence when available).
+- What is new now.
+- What remains unresolved or unverified.
+- Why another change is worthwhile.
+- How the next change will be tested.
+
+If there is no new evidence, say **No action needed now** for that task and proceed to the next justified opportunity. Do not keep presenting the same recommendation in slightly different wording.
+
+### Recommendation vs implementation vs verification
+- A recommendation in chat is not implementation.
+- A commit is evidence of code change, but not necessarily proof of correct behavior.
+- A successful CI run verifies only the tests it actually ran.
+- A preview check does not prove production behavior.
+- A user's report is important evidence and must be recorded with attribution; do not silently convert it into independently verified technical facts.
+- A previously named priority is not automatically still a priority.
+
+## 11. Task ledger — current known position
+
+| Task / area | Historical position | Current handling |
+|---|---|---|
+| Fence Calculator | Previously surfaced as a promising GSC page. User reports many repeated optimization rounds (roughly 10–12 recommendations/attempts). Full per-change technical history not reconstructed in this log yet. | **Do not generic re-optimize.** Review existing commit/PR history only when a specific task/new signal requires it. Reopen only with new evidence. |
+| Gravel Calculator | Previously surfaced as a promising GSC page. User reports many repeated optimization rounds (roughly 10–12 recommendations/attempts). Full per-change technical history not reconstructed in this log yet. | **Do not generic re-optimize.** Review existing commit/PR history only when a specific task/new signal requires it. Reopen only with new evidence. |
+| Duplicate Line Remover | Previously identified as a possible improvement candidate. | No repeat recommendation without checking Git history, current page and fresh evidence. |
+| Time Calculator | Previously identified as a possible improvement candidate. | No repeat recommendation without checking Git history, current page and fresh evidence. |
+| Remove Line Breaks | Historical high impression count but weak average position in the old snapshot. | Reassess only with fresh non-Pakistan GSC evidence and a specific improvement hypothesis. |
+| Competitor gap analysis — Fence/Gravel | Previously recommended as a strategic research task. Completion is not verified in this log. | If still useful when work resumes, perform once, document findings, and use the findings to decide whether any change is justified. Do not keep repeating the recommendation without doing/recording it. |
+| PWA / full offline conversion | Explicitly postponed due to insufficient demonstrated user/business value. | Do not reopen without repeat-usage or user-demand evidence. |
+| Performance optimization | User asked to leave the live website unchanged; user reported repeated PSI scores of 99–100. Assistant's own PageSpeed API attempt received HTTP 429 and did not return a fresh official score. | No performance changes unless requested or new concrete evidence shows a problem. Never claim independent PSI score 99–100. |
+| Header/footer redesign | Previously required substantial debugging and user effort. | Treat as stable/protected. Touch only for a specific defect, with preview testing and explicit user review. |
+| Production deployment | Must always be approval-gated. | No deploy/merge without explicit approval. |
+
+## 12. Task record template
+
+Use this template for each substantial task:
+
+### [Task name]
+- **Status:**
+- **User goal:**
+- **Previous work/decisions:**
+- **New evidence / reason to work now:**
+- **Files/pages/components affected:**
+- **Branch / PR / commit:**
+- **Preview URL:**
+- **Implementation details:**
+- **Tests and verification evidence:**
+- **What was not changed:**
+- **Remaining issue/dependency:**
+- **Decision:** continue / stop / postpone / reject
+- **Exact next action:**
+- **Production status:** not deployed / deployed with explicit approval (include evidence)
+
+---
+
+# PART D — HISTORICAL DATA & PROJECT SNAPSHOTS
+
+## 13. Historical non-Pakistan GSC snapshot (retrieved 2026-11-15)
+
+Period: 2026-08-11 to 2026-11-11. Country filter excluded Pakistan. These values are historical only and must not be described as current.
+
+- Date-dimension report: 1,344 impressions and 10 clicks across 55 daily rows.
+- Query report: 212 rows; visible rows showed zero clicks.
+- Page report: 21 rows; visible rows showed zero clicks.
+- Query/page breakdowns may omit anonymized queries and not reconcile with aggregate date totals.
+- Stronger historic page signals included:
+  - Fence Calculator: 45 impressions; average position 8.0.
+  - Gravel Calculator: 54 impressions; average position 15.0.
+  - Duplicate Line Remover: 27 impressions; average position 13.5.
+  - Calculator.html: 37 impressions; average position 17.9.
+  - Time Calculator: 51 impressions; average position 37.4.
+  - Remove Line Breaks: 330 impressions; average position 83.9.
+  - Wire Size Calculator: 74 impressions; average position 77.8.
+- Historic query examples included fence material calculator, gravel calculator tons, gravel base calculator, wood fence material calculator, remove duplicate lines online and significant figures calculator.
+- Date report showed late-period activity on Nov 9–11, but these data were sparse and query/page reports did not show corresponding clicks. Do not overinterpret.
+
+## 14. Historical GA4 snapshot (retrieved 2026-11-15)
+
+Period: 2026-10-18 to 2026-11-14.
+- Country breakdown: United States 6 active users/sessions, Pakistan 1; only US figure was included in the interpretation because Pakistan must be excluded.
+- New vs returning sample was extremely small: 6 new and 1 returning active user/session; engagement signals were too limited for firm conclusions.
+- No strong engagement signal was established.
+- These are historical data, not current. Fetch fresh GA4 data (excluding Pakistan) before current reporting.
+
+## 15. Existing PR #71 and performance context (last recorded 2026-11-15)
+
+PR #71:
+https://github.com/saqibali49005-ship-it/utility-platform/pull/71
+
+- Title: “Defer homepage catalog loading and unblock CI validation”.
+- Branch: `perf/defer-home-catalog-and-ci-fix-2026-11-15`.
+- Head commit: `14afd931ff69f85673b7bb3dd995ffc552a6cf73`.
+- Base main at last recorded check: `57b745f0cc8154701c3ee966530db08db3e4817d`.
+- Last recorded state: open, mergeable, Foundation Check passed (31 steps), production deploy skipped.
+- Preview: https://86ae7e8c.zemtools-review.pages.dev/
+- Branch preview: https://perf-defer-home-catalog-and.zemtools-review.pages.dev/
+- No production deploy was recorded in the prior handover.
+- User later said to leave the live website unchanged regarding performance; do not assume PR #71 was merged or deployed. Verify current PR state when necessary.
+
+Performance caveat:
+- User reported multiple PageSpeed tests (incognito/normal Chrome, mobile/desktop) scoring 99–100.
+- Assistant's attempted official PageSpeed API request returned HTTP 429 quota exhaustion; no independent official PSI result was obtained.
+- Separate direct browser timings are not official PageSpeed scores. Do not present them as PSI.
+
+---
+
+# PART E — SESSION HANDOVER LOG
+
+## 2026-11-15 — Initial project memory created
+- Created the initial `docs/ZEMTOOLS_PROJECT_LOG.md` through a feature branch and PR #72.
+- Recorded the strategy, standing rules, analytics snapshot, PR #71 context, task statuses, and first anti-repetition protocol.
+- User requested that the full Master Instruction and detailed roadmap be consolidated into this one file.
+- Production code and live website were not changed as part of this documentation task.
+
+## 2026-11-15 — Expanded canonical instruction and ledger
+- Replaced the abbreviated initial log with this complete single-file reference.
+- Added the complete Master Instruction, detailed 90-day roadmap, development safety rules, repetition-prevention protocol, task ledger, historical data caveats, and handover template.
+- Explicitly recorded the user's report of repeated Fence Calculator and Gravel Calculator optimization rounds. Their individual diffs are not yet reconstructed; do not invent them or recommend another generic optimization round.
+- Next step: continue using this same file; after each meaningful ZemTools work session, append a dated handover and update relevant task statuses.
+
+## 16. Required handover at the end of every future work session
+
+Before ending a meaningful ZemTools session:
+1. Update the relevant task status and evidence.
+2. Record branch, PR, commit, preview, tests and verification where applicable.
+3. Record what changed and what was deliberately left untouched.
+4. Record decisions, rejected ideas, blockers and exact next action.
+5. Explicitly list completed work that must not be repeated without new evidence.
+6. Update this canonical file on a feature branch/PR as needed; do not deploy the website as part of a documentation update.
+7. Tell the user whether the log update is verified and whether it is in a PR or merged main branch.
+
+**Startup instruction for any new chat:**
+
+```text
+ZT-CORE-2026
+Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doing any work. Treat it as the canonical project memory. Review the latest handover and relevant task history first. Continue from the last verified point. Do not repeat completed or repeatedly optimized work without new evidence. Keep Pakistan excluded from all SEO/GSC/GA4 analysis. Never modify production or merge/deploy without my explicit approval.
+```
+
+**End of canonical project memory.**
