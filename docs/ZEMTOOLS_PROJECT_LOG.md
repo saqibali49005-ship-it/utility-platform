@@ -1259,3 +1259,36 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 
 ### CI follow-up — rotary swath assertion wording
 - The first new preview run passed metadata and category/directory integration checks but reported one false-negative test assertion: the visible guide says “half the centre amount”, while the browser check expected the longer phrase “half the centre-tray amount”. The content matches NC State Extension’s method; the browser assertion has been corrected to the visible wording. No calculator formula or production code change was needed. Awaiting rerun on the new commit.
+
+
+## 2026-11-16 — Spreader Calibration Calculator production release
+
+### Release authorization and deployment
+- The user explicitly approved production release in chat (“Ok live ker do”) after the PR #90 preview, code review and automated checks had been reviewed.
+- PR #90, “Add Spreader Calibration Calculator — staging preview”, was marked ready for review and squash-merged into `main`.
+- Merge / production source commit: `f623f34985feb8a8f6b035d27ad371bf19c7e287`.
+- **Cloudflare Production Deploy:** workflow run `43774229329` completed successfully. Deployed Worker version: `d0be181a-7766-4834-9ad1-6dbb70455ee1`.
+- **Cloudflare Pages build and deployment:** workflow run `43774228933` completed successfully.
+- **Live Redirect Smoke Test:** workflow run `43774229328` completed successfully.
+- **Foundation Check:** workflow run `43774229443` completed successfully, all 44/44 steps passed, zero failures.
+- The earlier PR-stage entries saying PR #90 was draft/unmerged and production remained untouched describe the pre-release state; this dated entry supersedes that release status.
+
+### Production verification
+- Canonical production URL: https://zemtools.com/spreader-calibration-calculator/
+- Fresh production fetch returned HTTP 200.
+- Production metadata verified: page title and description, canonical URL, Open Graph/Twitter metadata, and `robots=index,follow`.
+- Fresh production sitemap fetch returned successfully and includes `https://zemtools.com/spreader-calibration-calculator/`.
+- Existing live smoke test passed for apex/HTTPS and WWW redirects, a legacy `.html` redirect, robots.txt and sitemap.xml.
+- A live browser interaction was run against the production calculator using the documented drop-spreader example: target 2.5 lb/1,000 sq ft; 2 ft × 50 ft lane; hopper weight 2 lb before and 1.75 lb after; lawn area 5,000 sq ft; package size 20 lb. Production returned actual rate 2.5 lb/1,000 sq ft, target rate 2.5, 0% variance, next-test target 0.25 lb, lawn product estimate 12.5 lb, and one 20 lb bag. The result matched the expected calculation.
+- PR preview browser suite had already passed all 11 page/integration checks; calculator engine tests and the Foundation browser regression suite also passed.
+- The calculator is now **Completed — Verified** for the tested production integration and scenarios. This does not guarantee Google's indexing, search rankings, impressions, or universal real-world measurement accuracy.
+
+### Integration and governance
+- Spreader Calibration Calculator is live in the existing Home & Construction category and central tools discovery structure, including homepage/catalog, global tool search and All Tools directory.
+- Sitemap URL and legacy `.html` redirect are live.
+- No unrelated header/footer redesign or PWA/offline work was introduced.
+- Mandatory Related Tools rule 11 is now part of the merged canonical master plan. The Spreader page deliberately has no Related Tools section because no existing tool was found to be a true task/workflow companion; broad lawn-topic similarity is not sufficient.
+- No Google Search Console manual URL inspection or indexing request is recorded as completed in this release. The live sitemap is published and crawlable; Google decides when/if to crawl and index the URL.
+
+### Next step
+- Leave the calculator stable and monitor non-Pakistan GSC/GA4 evidence under the existing analytics exclusion rule. Reopen only for a specific defect, new search/user evidence or measurable improvement opportunity. Do not perform generic repeat optimization.
