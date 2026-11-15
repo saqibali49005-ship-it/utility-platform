@@ -626,9 +626,11 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Cloudflare PR Preview run `43750815139`: **success**; preview was deployed, responded successfully, and the preview browser regression step passed. PR event production deployment was skipped.
 - Dedicated Playwright test covered mobile 390×844 and desktop 1365×900, asserting transparent tap-highlight computed styles and retained keyboard focus outline.
 - Production Cloudflare deploy run after merge: `43751132576`, **success**; static assets deployed and live redirect/canonical/robots/sitemap verification passed.
-- Live CSS fetch `https://zemtools.com/master-header.css?v=20261112-2` returned HTTP **200**, contained `-webkit-tap-highlight-color:transparent`, and retained `:focus-visible`.
+- Live cache-busted CSS fetch `https://zemtools.com/master-header.css?v=20261115-tap-highlight-1` returned HTTP **200**, contained `-webkit-tap-highlight-color:transparent`, and retained `:focus-visible`.
 - Live homepage fetch returned HTTP **200**.
 - Cloudflare deployment API confirmed version `6c4709b8-c57f-433f-ab78-9a769d51c40c` has 100% traffic.
+- Follow-up PR #88 updated both the homepage static stylesheet URL and the shared JavaScript-injected stylesheet URL to `?v=20261115-tap-highlight-1`, avoiding reuse of the prior CSS cache key. PR #88 was merged at `c217b481c0cbea048cc4c943be99ce57caeab3fd`.
+- Cache-busting follow-up production deployment `55f82c79-b52b-4820-a3a0-04882550d07e` assigned 100% traffic to Worker version `fb300b38-05de-43a8-9f2d-2f30c5c58857`.
 
 ### Scope / anti-repetition
 - This resolves the native blue touch flash. Do not remove keyboard focus-visible outlines; those are intentionally retained for keyboard accessibility.
