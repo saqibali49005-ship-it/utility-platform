@@ -1134,3 +1134,60 @@ This is the recommended order for the next implementation phase. All product cha
 - The evidence-based next implementation order is P1 CI isolation, P1 feedback-button overlap, P2 social preview, P2 AdSense/privacy reconciliation, P2 automated tests for eight pages, then measurement/accessibility/crawl work as access permits.
 - No website code, CSS, JavaScript, analytics, ads, routes, redirects, SEO metadata or production settings were modified in phase 11. Only the canonical audit log was updated on the audit branch.
 - PR #73 remains open/unmerged. Do not merge without explicit user approval because a push to main is eligible for the separate production deployment job.
+
+
+---
+
+## 2026-11-15 — CI repair preview work (PR #74)
+
+### User direction and safety
+- User said "Ok go" after the comprehensive baseline audit handover. Work continued from the saved prioritized plan, starting with the P1 CI blocker.
+- All changes are on feature branch `fix/ci-node-dom-stub-2026-11-15` and PR #74. **PR #74 is open and unmerged.**
+- No production deployment, merge, live UI change, calculator logic change, analytics change, AdSense publisher configuration change or SEO metadata change was authorized or performed.
+- The Cloudflare PR workflow has passed `validate-config` and skipped its `deploy` job. This is CI validation, not a production deployment.
+
+### PR #74
+- URL: https://github.com/saqibali49005-ship-it/utility-platform/pull/74
+- Branch: `fix/ci-node-dom-stub-2026-11-15`
+- Latest commit: `a60ec40759ac4ddffbc3c32fe3f71e458ee8198a`
+- Base: `main` at `9ea0c75cc59e300578a61bad2b9c567eb40d46bd`
+- Four CI/test-only files changed:
+  1. `.github/workflows/foundation-check.yml`
+  2. `scripts/validate-platform-contract.mjs`
+  3. `scripts/validate-site-name.mjs`
+  4. `tests/math-science-category.browser.mjs`
+
+### Changes made — preview branch only
+1. **Node VM DOM stub:** the platform contract validator now provides the minimal `document` surface touched by the AdSense loader in `tools-data.js`. The production catalog/AdSense code itself is unchanged.
+2. **JSON-LD graph support:** the homepage site-name validator now traverses JSON-LD `@graph` nodes, matching the existing homepage's Organization + WebSite graph. Homepage JSON-LD and Open Graph metadata were not changed.
+3. **Playwright runner compatibility:** Foundation Check is pinned to `ubuntu-24.04` because the installed Playwright 1.56.1 build does not support the newly selected `ubuntu-26.04` runner. Chromium installation now succeeds on the pinned runner.
+4. **Math & Science browser test selectors:** the test now waits for the existing shared header rendered by `master-ui.js` and uses its actual `#toolHeaderSearch`, `#toolHeaderSearchPanel`, `#toolHeaderMenu` and `#toolHeaderMenuPanel` selectors. Only the regression test changed; header implementation and page markup were not changed.
+
+### CI evidence and iterations
+- Run #977, ID `43661954134`, initial Node stub:
+  - Foundation catalog check, platform contract and all three engine unit tests passed.
+  - Site-name validator then failed because it did not traverse the homepage's existing JSON-LD `@graph`.
+- Run #978, ID `43662028350`, after JSON-LD validator update:
+  - Foundation, contract, three engine unit tests and site-name validator passed.
+  - Playwright Chromium installation failed because Playwright 1.56.1 does not support `ubuntu26.04-x64`.
+  - Cloudflare run #180 validated config successfully and skipped deployment.
+- Run #979, ID `43662091933`, after Ubuntu 24.04 pin:
+  - Foundation, contract, engine unit tests, site-name validator, Playwright installation, Chromium installation and local server startup passed.
+  - Aspect Ratio browser checks: 9 passed, 0 failed.
+  - Time Calculator browser checks: 8 passed, 0 failed.
+  - Math & Science category checks: 5 passed, 2 failed because the test used stale `#mathHeaderSearch` and `#mathHeaderMenu` selectors that are no longer in the rendered shared header.
+  - Cloudflare run #181 validated config successfully and skipped deployment.
+- Run #980, ID `43662271627`, after updating Math & Science regression test:
+  - Foundation catalog validation, platform contract, all three engine unit tests, site-name validator, Playwright installation, Chromium installation, and local server startup: **passed**.
+  - Aspect Ratio browser checks: **9 passed, 0 failed**.
+  - Time Calculator browser checks: **8 passed, 0 failed**.
+  - Math & Science category browser checks: **passed** (all seven checks; including shared-header search/menu).
+  - Sitewide responsive and Home navigation browser audit: **in progress** at last check.
+  - Remaining GA4 tracking, SEO/internal-link, Fence, Wire Size, Conduit Fill, Gravel, Significant Figures, Paver Edge, Deck Joist Blocking, Sod Staple, Paint and Business Hours browser checks had not yet run at last check.
+  - Cloudflare run #182, ID `43662271625`: `validate-config` **success**; actual `deploy` job **skipped**.
+
+### Current status and exact next action
+- **CI blocker:** original `document is not defined` issue is resolved on PR #74 and the contract validator now passes.
+- **PR #74 overall:** In Progress / CI still running. Do not describe Foundation Check as fully green until run #980 finishes with a final successful conclusion.
+- **Production status:** no merge and no production deployment. PR #74 remains open and requires explicit approval before merge.
+- Exact next action: check run #980 to completion, inspect every failing browser test (if any), and keep fixes limited to verified test harness mismatches or genuine reproducible defects. Do not change production code or deploy as part of this work.
