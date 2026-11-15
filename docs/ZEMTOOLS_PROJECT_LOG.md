@@ -814,4 +814,37 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Keep PR #81 open; no merge or production deployment without explicit user approval.
 
 
+
+## 2026-11-15 — Duplicate Line Remover feature staging and regression
+
+### Status: **Preview deployed and targeted browser tests passed; no production deployment**
+- Opened feature PR #82: https://github.com/saqibali49005-ship-it/utility-platform/pull/82
+- Branch: `feature/duplicate-line-remover-modes`; latest recorded head at this update: `c40f304e28cf12b030b0feef909497d083083cd7`.
+- Scope is limited to four files: `duplicate-line-remover/index.html`, `tests/duplicate-line-remover.browser.mjs`, `wrangler.jsonc`, and `.github/workflows/cloudflare-production-deploy.yml`.
+- The existing Remove duplicates workflow (Keep first / Keep last) is preserved. Added **Find duplicates** (all occurrences belonging to repeated groups) and **Keep unique only** (values occurring exactly once), with updated result labels, counts, copy/status text, short explanatory content and FAQs. Existing comparison controls (ignore case, trim whitespace, remove blanks, A–Z sort) remain in use.
+- Page title, H1, canonical, header, footer, shared navigation, other calculator pages, sitemap, redirects, AdSense code/settings and `ads.txt` were not changed.
+- Existing GSC evidence used to select the page (Pakistan excluded, 2026-08-12 to 2026-11-12): `remove duplicate lines online` — 12 impressions, avg position 9.6; `duplicate line remover online` — 4 impressions, avg position 7. Small samples only; this is a targeted usability expansion, not a claim of ranking or traffic growth.
+
+### Preview / validation
+- Cloudflare Worker Preview feature is already enabled for the existing Worker. Added an isolated PR preview with cleanup-on-PR-close configuration.
+- Actual Cloudflare staging Preview URL: **https://pr-82-utility-platform.saqibali49005.workers.dev**
+- Cloudflare workflow run `43730186251` on PR head `c40f304e28cf12b030b0feef909497d083083cd7`:
+  - Wrangler configuration validation: **success**.
+  - Preview build/upload and page route HTTP probe: **success**.
+  - Playwright browser test against the Preview: **success** — output: `Duplicate Line Remover browser regression checks passed`.
+  - PR comment with the Preview URL posted successfully.
+  - Production `deploy` job: **skipped** (pull-request event); no production deployment was performed.
+- Browser assertions cover the original remove mode and first/last behavior, case-insensitive matching, find-duplicates output and repeated-group counts, unique-only output, no-duplicate inputs, clear state, and mobile fit of the new result-mode selector. At 375px viewport, the selector is 309px wide and all three mode buttons fit.
+- A full-page mobile diagnostic also exposed horizontal overflow from the **unchanged shared header** (`.brand` / `.header-actions` elements beyond the 375px viewport). The new result-mode selector itself fits. Do not silently fold a global header fix into this tool PR; the shared header is protected and any separate correction must be isolated and preview-reviewed.
+- Earlier preview-job retries exposed and corrected workflow YAML quoting, Wrangler's Node.js 22 requirement, stdout JSON parsing, and Playwright's unsupported Ubuntu 26.04 image. Current preview run passes those steps. Do not repeat these investigations unless a new failure occurs.
+- Foundation Check run `43730186240` was still **in progress** at the time this log entry was written; record its final result when confirmed.
+
+### Anti-repetition / next action
+- Keep PR #82 **OPEN / NOT MERGED**. User should inspect the staging URL and decide whether to approve merging; no production release is authorized.
+- Keep PR #81 documentation-only and **OPEN / NOT MERGED**; no merge or deployment without explicit approval.
+- Do not touch the shared header/footer as part of this feature. Treat the mobile header overflow as a separate protected follow-up.
+- Preview cleanup is configured for PR closure; it has not yet been exercised because PR #82 remains open.
+- Continue to exclude Pakistan from all SEO and analytics reporting. AdSense remains deferred until the user reports approval.
+
+
 **End of canonical project memory.**
