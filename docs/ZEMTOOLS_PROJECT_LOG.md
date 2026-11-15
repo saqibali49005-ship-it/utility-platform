@@ -837,7 +837,7 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Browser assertions cover the original remove mode and first/last behavior, case-insensitive matching, find-duplicates output and repeated-group counts, unique-only output, no-duplicate inputs, clear state, and mobile fit of the new result-mode selector. At 375px viewport, the selector is 309px wide and all three mode buttons fit.
 - A full-page mobile diagnostic also exposed horizontal overflow from the **unchanged shared header** (`.brand` / `.header-actions` elements beyond the 375px viewport). The new result-mode selector itself fits. Do not silently fold a global header fix into this tool PR; the shared header is protected and any separate correction must be isolated and preview-reviewed.
 - Earlier preview-job retries exposed and corrected workflow YAML quoting, Wrangler's Node.js 22 requirement, stdout JSON parsing, and Playwright's unsupported Ubuntu 26.04 image. Current preview run passes those steps. Do not repeat these investigations unless a new failure occurs.
-- Foundation Check run `43730186240` was still **in progress** at the time this log entry was written; record its final result when confirmed.
+- Foundation Check run `43730186240` on latest PR head `c40f304e28cf12b030b0feef909497d083083cd7`: **success, all 40/40 steps passed**, including the Duplicate Line Remover browser regression test.
 
 ### Anti-repetition / next action
 - Keep PR #82 **OPEN / NOT MERGED**. User should inspect the staging URL and decide whether to approve merging; no production release is authorized.
