@@ -871,3 +871,55 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - BuildListCalc deck builder: https://buildlistcalc.com/projects/deck-builder
 - SizeTheJob Deck Material Calculator: https://sizethejob.com/deck-material-calculator
 - Handyman's Toolbox Deck Post Base Hardware result: https://craftsmans-calculator.lovable.app/deck-post-base-hardware-calculator
+
+
+## 2026-11-16 — Full category-expansion strategy research
+
+### User request
+- User asked for a serious, broad-minded category-expansion strategy for ZemTools, recognizing that generic calculators and common utilities face intense competition.
+- Scope: research only. No new category, tool, page, branch, PR, preview, or production deployment was approved or created.
+
+### Current sitemap context
+- Re-read the current main-branch sitemap (30 URLs). Existing tool families remain Math & Science, Digital Developer/Text, Home & Construction, and Energy & Electrical.
+- Existing Home & Construction tools include Pilot Hole, Paver Edge Restraint, Deck Joist Blocking, Gravel, Fence, Sod Staple, Sod Staple Spacing, and Paint.
+- Existing Energy & Electrical tools include Wire Size and Conduit Fill.
+- Do not reopen recently optimized pages during their agreed observation period. This review did not change those pages.
+
+### Category landscape scan — qualitative, not volume research
+- Broad media/file utility aggregators now advertise large browser-based suites: ClipLime (119 tools), Toolvy (124 tools), ClipZeal (126 tools), alongside VidTools, VimCut and other local-processing competitors. Their public pages emphasize image, PDF, audio, video, subtitles, compression and conversion workflows. A generic Media & File Tools category therefore cannot be assumed to be a low-competition opportunity.
+- General developer tools are also crowded: Execute.Online advertises 47+ tools and a substantial AI-engineering set (RAG chunking, JSONL validation, MCP validation, redaction, embedding inspection and more); other inspected toolboxes advertise 26, 54 and 112 tools. Generic JSON, timestamp, regex, encoding, text and common AI utilities do not presently show a defensible gap.
+- 3D-printing/maker calculators show a growing set of dedicated tools and hubs, including cost, filament, electricity, resin, nozzle flow, print-farm capacity and calibration. Public search results confirm tool intent but do not provide reliable exact-query demand or establish weak page-one competition.
+- Print/label-production tools also have dedicated specialist hubs: LabelPrintTools covers roll geometry, web width, thermal ribbon use, ZPL and sheet layouts; LabelOps Lab advertises 15 calculators. Book-spine and print-layout tools have multiple dedicated results. No reliable search-volume evidence or material enough SERP gap was established.
+- Solar/backup-power and electrical calculators show current specialist competition for battery runtime, battery-bank sizing, inverter sizing, PV string voltage, DC voltage drop and generator fuel. BAESS advertises a sizeable panel/inverter model database; CircuitMix and other specialist tools provide detailed checks. This area can be safety-sensitive and requires careful engineering assumptions, standards, references and professional-review boundaries.
+- Online-seller fee tools show multi-market, regularly updated calculators and comprehensive marketplaces. Fee schedules change frequently, so maintenance and authoritative rate verification would be ongoing requirements.
+- Workshop/CNC and accessibility tools also have specialist competitors and a higher requirement for domain knowledge or technical completeness.
+
+### Research limitations
+- This was a qualitative live-SERP/competitor scan, not a complete rank-tracked Google page-one audit for every individual keyword.
+- Search snippets and existence of competing calculators establish tool intent, not monthly search volume or the chance of ranking.
+- The connected paid SEO-research balance was previously observed at 1 credit; no paid credits or money were spent. No exact search volume, keyword difficulty, CPC, traffic, or ranking probability is claimed.
+- Search Console history available from the prior non-Pakistan review showed early visibility around existing construction/electrical tools, but the most decision-worthy pages had just been worked on and are in the user-requested observation freeze. This snapshot does not justify re-editing those pages or prove category-level growth.
+
+### Google Search guidance reviewed
+- Google's people-first guidance asks whether content provides original information, substantial value over existing search results, demonstrable experience/expertise, and a satisfying user experience. It warns against entering a niche without real expertise solely to attract search traffic and against producing many unrelated pages in hopes that some rank.
+- Google's spam policy defines scaled content abuse around large quantities of unoriginal, low-value pages created primarily to manipulate rankings, regardless of whether AI or another method is used.
+- Google's SEO Starter Guide says there are no automatic secrets for top rankings and prioritizes compelling, useful, unique, current, reliable content.
+- Implication for ZemTools: a broad category label or a large count of tools is not a moat. The category must serve a coherent audience and workflow, and its tools must add actual functionality or insight beyond existing results.
+
+### Decision
+- **No new broad category is approved for immediate addition.** In particular, the preliminary Media & File Tools direction is not validated as a low-competition opportunity and must not be presented as a confirmed recommendation.
+- The strongest strategy is **workflow-vertical-first, not category-first**:
+  1. Start from a defined user group and the actual job they need to complete.
+  2. Identify a connected cluster of at least several distinct tool tasks that naturally hand off to one another.
+  3. Require credible demand signals, an inspected live SERP gap, clear competitor weaknesses, and at least two durable user benefits before choosing any one tool.
+  4. Prefer a small connected workflow with accurate calculations, batch/compare/export/share where genuinely useful, transparent formulas/data provenance, mobile usability and fast client-side operation where feasible.
+  5. Build one representative tool in preview, validate real use and Search Console response, then expand the cluster only if evidence supports it.
+- A category must pass its own strategic screen before the site navigation/category is changed; individual tools must also pass the existing strict candidate gates. Do not create a new category around a list of speculative tools.
+- Continue the existing Pass-Only Tool Hunt separately. A future category research recommendation must never be treated as permission to build or publish.
+- No paid credits spent. No code, SEO content, sitemap, category navigation, preview or production changes made.
+
+### Sources reviewed
+- Google Search Central — people-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Google Search Central — spam policies / scaled content abuse: https://developers.google.com/search/docs/essentials/spam-policies
+- Google Search Central — SEO Starter Guide: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- Current competitor examples: https://cliplime.com/ ; https://toolvy.net/ ; https://clipzeal.com/ ; https://execute.online/ ; https://www.devutil.dev/ ; https://www.hacalculator.com/ ; https://www.labelprinttools.com/ ; https://labelops.tools/ ; https://www.baess.app/tools/solar-string-sizing-calculator ; https://tools.circuitmix.com/solar-string-sizing-calculator/
