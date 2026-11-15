@@ -832,3 +832,57 @@ All interactions were performed in isolated Cloudflare Browser Rendering pages. 
 - Repeated header/search verification on All Tools using the current shared header IDs; old selector mismatch was a false alarm, not a live bug.
 - Updated canonical project log and PR #73 through phase 6.
 - Remaining audit gates are clearly listed in section 29; do not repeat the completed baseline or generic Fence/Gravel work without new evidence.
+
+
+---
+
+## 31. Audit phase 7 — full sitemap route fetch, all legacy aliases and social-preview review (2026-11-15)
+
+### All 31 current sitemap URLs — live browser fetch
+- The exact 31 URL paths were parsed from the current main-branch `sitemap.xml`.
+- A same-origin browser fetch opened all 31 routes with `cache: no-store`, then parsed the response HTML.
+- **31/31 routes returned HTTP 200**, remained on the exact requested clean path (no redirect), had a canonical tag matching `https://zemtools.com{path}`, and had a non-empty title and H1.
+- No non-200 route, canonical mismatch, or missing title/H1 was found in this 31-URL sitemap sample.
+- This is a current live fetch of the sitemap route set, complementary to the GSC URL Inspection result (31/31 indexed at inspection time). It is not a PageSpeed, mobile-usability or content-quality certification.
+
+### All 30 legacy .html aliases — live fetch verification
+- Parsed the 30 mappings from main `_redirects`.
+- Browser fetched every alias using normal follow-redirect behavior.
+- **30/30 aliases reported `redirected=true`, ended at the exact expected clean trailing-slash path, and returned final HTTP 200 HTML.** No alias remained at the legacy path; no failed final response occurred.
+- The browser Fetch API followed redirects automatically, so it does not expose the intermediate status code in this check. Current source declares 301 for every mapping, and the existing GitHub Actions smoke test independently verified an exact 301 for a representative legacy alias. Therefore, state: all final destinations verified; declared status 301 across source; exact intermediate 301 individually verified by smoke test only for the representative route.
+- Old GSC states for paint/tools/energy legacy aliases are consistent with stale historical crawl records rather than a current live broken route; the live alias test found the expected clean destination for all three.
+
+### Sitemap-rooted internal link graph closure
+- A lightweight same-origin HTML crawl started from all 31 sitemap pages, followed HTML anchor paths resolved through each page's `<base>` element, and excluded query-string variants and static assets.
+- The crawl discovered **31 unique internal HTML paths**, all of which were the sitemap paths; no additional internal HTML page was discovered beyond the sitemap route set.
+- All 31 fetched pages returned HTTP 200 with matching canonical, title and H1. No broken same-origin route or canonical mismatch was found in this sitemap-rooted link graph.
+- Scope limit: this crawl follows anchors from sitemap pages and ignores query-string variants/static files; it cannot discover unlinked orphan pages outside the sitemap. It is a targeted site-link graph check, not a claim to have crawled every one of OpenSEO's 247 queued URL candidates.
+
+### Social preview image — visual quality check now completed
+- The live `https://zemtools.com/social-preview.png` asset was rendered at a 1200×630 browser viewport.
+- **Confirmed brand inconsistency:** social preview artwork uses the old name **“Utility Platform”** instead of the current **“ZemTools”** brand. The icon/mark also appears different from the current blue Z square shown in the live site header. The preview's tagline says “Practical online tools” and categories “Math • Developer • Construction • More”.
+- This asset is referenced by Open Graph and Twitter metadata on the homepage and several tool/trust pages, so the stale name can appear when pages are shared socially.
+- Status: **P2 brand/share-preview inconsistency — confirmed**. Recommend replacing the social preview graphic with an asset aligned to the current ZemTools logo, name and visual system, then verify Open Graph/Twitter tags. Do not change it during the audit.
+
+### Phase 7 decisions
+- Mark the current 31 sitemap URLs as live-verified for HTTP 200, canonical, title and H1 at the time of inspection.
+- Mark all 30 legacy alias destinations as live-verified to the expected clean route. Keep the exact intermediate 301 caveat above.
+- Do not fix the OpenSEO nested 404 cluster: the base-URL behavior is resolved in rendered browser links and the sitemap-rooted graph returned no broken internal paths.
+- Add the stale social preview as a confirmed branding recommendation; do not redesign the working header/logo.
+- No production code, live page content, routes, redirects, or metadata were changed.
+
+## 32. Audit completion status — revised 2026-11-15
+- **Approximately 88% of the planned baseline audit is complete.** This is a scope-coverage estimate, not a website quality, traffic or speed score.
+- Completed: project history, sampled crawler review, Pakistan-excluded GSC/GA4, all 31 sitemap URLs indexed in GSC and live-verified for HTTP 200/canonical/title/H1, all 30 legacy aliases followed to correct clean destinations, sitemap-rooted internal link graph closure, redirects/robots/canonical checks, homepage/All Tools/calculator/trust-page visuals, selected accessibility checks, selected interactive calculator/text workflows, social preview inspection, keyword/query-page mapping, competitor comparison, test inventory, privacy/terms/about/contact copy, CI/deployment behavior, AdSense script/ads.txt observations, and diagnostic navigation timing snapshots.
+- Remaining ~12%: full formula/edge-case testing for every calculator and every utility; broader page-by-page interaction/accessibility checks; official PSI/Lighthouse/CrUX field metrics; paid keyword volume/KD/CPC and backlink data; AdSense account-level site status/Auto ads/ads.txt status; and any orphan-page discovery beyond sitemap/anchor closure if a full external crawl becomes available.
+- Current plan/credit limitations: OpenSEO Lighthouse runs return `INSUFFICIENT_CREDITS`; Google PageSpeed API returns HTTP 429 due default project daily quota 0. Do not report a PageSpeed score or Core Web Vitals status until valid output is available.
+- No website code, tool logic, SEO metadata, social preview, policy text, or production settings were changed by this audit. Audit documentation alone was updated on the audit feature branch.
+- PR #73 remains open/unmerged. A merge to main may trigger the Cloudflare production Worker workflow; separate explicit user approval remains mandatory.
+
+## 33. 2026-11-15 — phase 7 handover
+- All 31 sitemap routes live-fetched: 31 HTTP 200, exact requested path, canonical match, title and H1 present.
+- All 30 legacy .html aliases live-fetched with redirects followed: 30 final clean paths exactly matched expected destinations and returned HTTP 200.
+- Sitemap-rooted internal link graph discovered only 31 unique HTML paths; no extra internal route beyond the sitemap was found and no broken page was returned.
+- Social preview image visually inspected; it still says “Utility Platform”, not “ZemTools”. Recorded as confirmed P2 brand inconsistency.
+- Updated master log and PR #73 through phase 7. No live website changes.
+- Next audit stage, if continuing: perform a risk-based formula/edge-case audit of calculator engines and manual tools, starting with safety-sensitive electrical calculators and the tools with strongest non-Pakistan search signals; separately seek authorized AdSense dashboard status and a valid PSI/Lighthouse provider. Do not repeat homepage/header/footer or generic Fence/Gravel optimisation without new evidence.
