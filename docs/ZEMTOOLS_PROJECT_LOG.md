@@ -234,6 +234,7 @@ If there is no new evidence, say **No action needed now** for that task and proc
 | AdSense publisher authorization + privacy wording | Previously blocked pending account evidence and exact publisher record. | **Repository baseline updated.** `ads.txt` contains `google.com, pub-5440482047619484, DIRECT, f08c47fec0942fa0`; Privacy Policy was updated in commit `083c78504adc750ec49cb7869c31b315817fe5ae` to describe the AdSense tag, Auto ads/ad-unit state, cookies, choices and consent. Console account settings and Google crawler/ads.txt ingestion are **not** independently verified; do not repeat wording or invent account state. |
 | Eight utility-page interaction regression tests | Previously pending in the 2026-11-15 audit plan. Existing sitewide responsive tests covered these routes only for shell/navigation, not their main tool interactions. | **Completed — Verified, merged and deployed.** PR #80 merge commit `1db97293e41fc5f1dc8f9d585c578913bd70d139`; all eight dedicated interaction tests passed on PR Foundation Check run `43715307571`, and post-merge main Foundation Check run `43718038301` also passed; production deploy run `43718038298` and live redirect smoke test `43718038352` succeeded. Test/workflow-only change; no live tool UI or calculation logic changed. Do not repeat absent a new regression. |
 | Submitted URL indexing follow-up | Ten previously submitted pages were rechecked in Search Console URL Inspection on 2026-11-15 after prior index requests. | **Completed — Verified:** all 10 report `Submitted and indexed`, `PASS`, allowed by robots and indexing, successful fetch, and Google-selected canonical matches the declared canonical. Do not re-submit these URLs unless their status regresses. Mobile usability verdict was unspecified, not a mobile pass. |
+| OpenSEO crawler relative-link alerts | Latest 50-page audit (ID `f12fa16d-3e33-4f48-a846-ce881e8b4eba`, completed 2026-11-15) reports 19 broken-link and 19 linked-4xx alerts, all from three nested tool pages. | **Investigated — likely crawler false positives.** The source pages contain `<base href="/">`; shared JS also rebuilds header/footer with root-absolute links. Nine root destination pages are independently indexed with successful Google fetches. Do not modify the protected shared header/footer based on this audit alone; see the evidence section below. Audit is capped at 50 pages and is not a complete-site verdict. |
 | Production deployment | Must always be approval-gated. | No deploy/merge without explicit approval. |
 
 ## 12. Task record template
@@ -715,5 +716,31 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Continue monitoring Search Console performance and index coverage; prioritize newly excluded or newly discovered important URLs only.
 - A direct public fetch attempt for `https://zemtools.com/ads.txt`, `https://zemtools.com/robots.txt`, and `https://zemtools.com/sitemap.xml` through the available browser returned access errors. Their live public accessibility is **not verified by that attempt**. Do not infer they are down; use a successful origin-specific HTTP check or Search Console/AdSense evidence before making any change.
 - No website code, GA4 settings, URL inspection settings, production assets, or production deployment were changed during this read-only verification.
+
+
+## 2026-11-15 — Investigation of OpenSEO broken-link audit alerts
+
+### Audit context
+- Reviewed the newest completed OpenSEO site audit: ID `f12fa16d-3e33-4f48-a846-ce881e8b4eba`; started `2026-11-15T00:07:23Z`, completed `2026-11-15T00:08:16Z`.
+- The audit crawled **50 pages** and stopped at its 50-page limit, reporting **247 URLs not crawled**. It is not a complete-site audit.
+- Reported 39 issues: 19 `broken-internal-link` alerts (critical), 19 linked `broken-page` 4xx alerts (warning), and 1 crawl-page-limit alert (warning).
+- The linked-4xx targets reported by the audit were nested paths such as `/business-hours-calculator/about/`, `/business-hours-calculator/tools/`, `/time-calculator/privacy/`, and `/aspect-ratio-calculator/tools/`.
+
+### Source-level investigation
+- The three source pages represented in the broken-link alerts — Aspect Ratio Calculator, Business Hours Calculator and Time Calculator — each currently contain `<base href="/">` in the HTML `<head>` on the main branch.
+- Their static headers/footers contain some relative paths (for example `tools/`, `about/`, `privacy/`). Under standard HTML URL resolution, the document base element sets the base URL for relative links; with `<base href="/">`, these resolve from the site root rather than under the current calculator directory. Reference: MDN, https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/base.
+- The shared `master-ui.js` also replaces the common header/footer at runtime using root-absolute URLs such as `/tools/`, `/about/`, `/contact/`, `/privacy/` and `/terms/`.
+- The audit's nested-path targets therefore strongly suggest its crawler is not applying the document `<base>` URL and/or is reading static pre-JavaScript header/footer markup. Treat these alerts as **likely parser/resolution false positives**, not as confirmed live-user 404s. A successful live browser click-through was not available in this investigation, so do not label them definitively disproven.
+
+### Independent destination checks
+- Google Search Console URL Inspection was run for the nine intended root destinations: `/tools/`, `/about/`, `/contact/`, `/privacy/`, `/terms/`, `/math-science/`, `/home-construction/`, `/digital-developer/` and `/energy-electrical/`.
+- All nine returned `PASS`, `Submitted and indexed`, `pageFetchState = SUCCESSFUL`, and matching Google-selected and declared canonical URLs.
+- Aspect Ratio Calculator itself also returned `PASS`, `Submitted and indexed`, successful fetch, and matching canonical. Its last Google crawl reported by URL Inspection was 2026-09-22, so that is older evidence than the page-source review.
+
+### Decision / anti-repetition
+- **No code change.** Do not alter the protected shared header/footer or add repeated path-prefix fixes on the basis of these audit alerts alone.
+- If a later real browser test or confirmed HTTP navigation shows one of these root destinations failing, reopen only the exact defect and fix it in staging with preview review.
+- The 50-page audit did not cover 247 discovered URLs; do not claim a full-site audit or clean crawl. A rendered/deeper audit would need separate scope/cost review before starting.
+- No production code, page markup, navigation, routes, redirects, GA4 settings, or production deployment was changed during this investigation.
 
 **End of canonical project memory.**
