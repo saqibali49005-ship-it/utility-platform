@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
-const baseUrl = (process.env.BASE_URL || 'http://127.0.0.1:4173').replace(/\\/+$/, '');
+let baseUrl = process.env.BASE_URL || 'http://127.0.0.1:4173';
+while (baseUrl.endsWith('/')) baseUrl = baseUrl.slice(0, -1);
 const failures = [];
 let passed = 0;
 
