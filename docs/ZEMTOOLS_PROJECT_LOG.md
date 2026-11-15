@@ -776,3 +776,59 @@ All interactions were performed in isolated Cloudflare Browser Rendering pages. 
 - Confirmed feedback button overlap on Business Hours and Remove Line Breaks, not on Fence or Gravel tested viewports. Keep issue template-specific.
 - All findings and caveats saved in this feature branch. PR #73 remains open/unmerged; no website code or production changes made.
 - Next audit work: inspect social preview and remaining About/Privacy/Terms/Contact mobile rendering and trust copy; review actual internal-link/navigation paths in a broader page sample; determine if a no-credit full crawl or independent public crawler is available; then finalize audit coverage percentage and recommendation report. Do not attempt to fix items inside the audit session.
+
+
+---
+
+## 28. Audit phase 6 — trust pages, legal copy and rendered navigation validation (2026-11-15)
+
+### Mobile trust-page visual review (390×844)
+- **About page:** live mobile screenshot shows the shared logo/search/menu header, clear H1 and introduction, followed by readable section cards and category explanations. Spacing and text wrapping appeared clean in the first viewport.
+- **Contact page:** live mobile screenshot shows a clear purpose statement, a prominent GitHub Issues link and practical instructions for submitting a reproducible report. The copy explains that the issue tracker is public and warns users not to submit passwords, payment details, identity documents, private contact details, confidential project information or other sensitive data.
+- **Privacy Policy:** live mobile screenshot shows a readable title/date and separate cards for calculator inputs and hosting/network data. Source review covers local tool processing, GitHub Pages, Cloudflare network metadata, GA4, and third-party advertising technologies. Visual layout looked clean in the first viewport.
+- **Terms of Use:** live mobile screenshot shows readable card layout, update date, and clear headings for use and calculations/estimates. Source text explicitly says results can be estimates, inputs/units/assumptions/formulas/rounding matter, and results should be verified before reliance.
+- Current last-updated labels: Privacy Policy — November 14, 2026; Terms of Use — November 12, 2026. These are content dates as published on the pages, not evidence that a lawyer reviewed them.
+
+### Trust, accuracy and user-protection copy
+- About page describes the tool categories and says core tool inputs are processed in the browser; it explains accuracy/updates/corrections and advises independent verification and professional input for consequential or safety-critical decisions.
+- Terms of Use contains a specific “No professional advice” section covering financial, legal, medical, tax, engineering, construction and electrical advice. It also says not to use a calculator result as the sole basis for a safety-critical or consequential decision.
+- Privacy Policy says calculator inputs are not intentionally sent to a ZemTools application server and says GA4 page/interactions/device/approximate-location data may be collected. It says calculator field values are not intentionally sent as analytics events.
+- Contact page uses the public GitHub Issues tracker as its current feedback channel. It does not publish a private support email or response-time promise; it notes that GitHub account access may be required and that feedback is reviewed as the project allows.
+- These disclosures are positive trust signals, with one important outstanding inconsistency: the Privacy Policy says advertising is not currently enabled, while live pages load AdSense scripts and live `/ads.txt` returns 404. Confirm actual account status before editing policy wording or adding ads.txt.
+
+### Root-relative browser link resolution — crawler cluster further checked
+- A live rendered DOM inspection on `https://zemtools.com/fence-calculator/` confirmed `<base href="/">`.
+- The browser-resolved `a.href` values for relative category, related-tool, footer and breadcrumb links all resolved to the expected root paths, e.g. `home-construction/` → `https://zemtools.com/home-construction/`, related tools → their own root routes, and About/Contact/Privacy/Terms → root pages.
+- The inspected link set had zero off-origin or nested `/fence-calculator/...` paths (`bad=[]`).
+- This is another direct-browser confirmation that the crawler's nested-link issue is likely caused by its treatment of HTML base URLs. It is not a broad proof for every page, but reinforces the earlier decision not to change navigation based on those crawler results.
+
+### Logo / visual brand status
+- Homepage, All Tools and selected tool/trust screenshots repeatedly show the same square blue Z mark with the ZemTools wordmark/tagline in the live header. The mark is recognizable at the inspected mobile size and the header has clear spacing around search/menu controls.
+- Main repository assets are present: `zemtools-logo.svg`, `zemtools-logo-square.svg`, `favicon.svg`, `zemtools-logo.webp`, and `social-preview.png`. The favicon and square logo source are the same 512×512 mark; the horizontal SVG is 190×48.
+- The social-preview image itself was not independently visually inspected because Cloudflare Browser Rendering rate-limited its screenshot request and public binary fetch was unavailable through the current session. Do not mark its typography/crop/readability as passed.
+- No logo redesign is indicated by the screenshots reviewed; the visual brand appears consistent across the tested templates. This is a qualitative spot check, not a formal brand test.
+
+### Phase 6 decisions
+- About, Contact, Privacy and Terms mobile visual spot checks are complete; no major visual layout defect seen in first-viewport captures.
+- The Terms/Privacy content is generally user-protective and explains estimates, professional review, browser-side processing, analytics and external services. This is not a legal compliance certification.
+- Keep the Privacy/AdSense contradiction and missing live ads.txt as a P2 account-verification task; do not change copy or fabricate seller details without AdSense account confirmation.
+- Keep no separate private support channel/response-time promise as a documented product/support limitation, not automatically a defect.
+- Keep social-preview graphic quality unverified until the actual image can be inspected at full resolution.
+- The browser-resolved link test further supports that the reported nested 404 cluster should not be “fixed” by changing working links.
+- No website or production code/settings were changed.
+
+## 29. Audit completion status — revised 2026-11-15
+- **Approximately 83% of the planned baseline audit is complete.** This is a scope-coverage estimate, not a quality, traffic or performance score.
+- Completed: project-history reconciliation; 50-page sample crawl and issue validation; Pakistan-excluded GSC/GA4 baseline; GSC URL Inspection for all 31 sitemap URLs; sitemap/robots/canonical and representative live redirect checks; desktop/mobile homepage, All Tools, selected tool and trust-page visuals; targeted interactive checks on six page types; two selected accessibility-tree checks; root-relative link-resolution spot check; source-based privacy/terms/about/contact review; competitor feature comparisons; query-to-page analysis; test inventory; CI and deployment behavior; live ads.txt 404; and diagnostic single-run navigation timing snapshots.
+- Remaining ~17%: full 247-URL crawl or a similarly comprehensive crawl; every calculator's manual formula/edge-case and UI interaction checks; broader mobile/desktop screenshots across all 20 tools; logo/social-preview image inspection at full resolution; all 30 legacy redirect entries verified live (only representative live redirect and source/URL inspections are available); official PSI/Lighthouse/CrUX field data; paid keyword volume/KD/CPC and backlink profile; and AdSense account/site status review.
+- Some remaining items are blocked by external service quota/credits or require user account access. The audit cannot honestly claim 100% completion while these remain unverified.
+- **No live website code, UI, calculator logic, redirects, analytics setup, production config or content has been modified during the audit.** Only the audit documentation in this feature branch was updated.
+- PR #73 remains open/unmerged. Future merge to main may trigger the production Cloudflare Worker deployment; do not merge without explicit user approval and a clear pre-merge explanation.
+
+## 30. 2026-11-15 — phase 6 handover
+- Captured live mobile screenshots for About, Contact, Privacy and Terms.
+- Read full Privacy, Terms, About and Contact source text; recorded disclosures and remaining AdSense contradiction.
+- Confirmed Fence Calculator relative navigation links resolve correctly from the root base URL and did not reproduce the crawler's nested broken-link paths.
+- Repeated header/search verification on All Tools using the current shared header IDs; old selector mismatch was a false alarm, not a live bug.
+- Updated canonical project log and PR #73 through phase 6.
+- Remaining audit gates are clearly listed in section 29; do not repeat the completed baseline or generic Fence/Gravel work without new evidence.
