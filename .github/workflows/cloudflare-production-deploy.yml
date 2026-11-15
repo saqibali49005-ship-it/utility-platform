@@ -59,7 +59,7 @@ jobs:
         run: |
           set -euo pipefail
           output="$(npx --yes wrangler@4.135.0 preview --name "pr-${{ github.event.pull_request.number }}" --json --config wrangler.jsonc)"
-          printf '%s\\n' "$output"
+          printf '%s\n' "$output"
           preview_url="$(printf '%s' "$output" | jq -er '.preview.urls[0]')"
           echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
         env:
