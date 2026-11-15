@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+const baseUrl = (process.env.BASE_URL || 'http://127.0.0.1:4173').replace(/\\/+$/, '');
 const failures = [];
 let passed = 0;
 
@@ -11,7 +12,7 @@ async function check(name, fn) {
   catch (error) { failures.push({ name, error: error.message }); console.error('FAIL', name, error.message); }
 }
 async function fresh() {
-  await page.goto('http://127.0.0.1:4173/time-calculator/', { waitUntil: 'domcontentloaded' });
+  await page.goto(baseUrl + '/time-calculator/', { waitUntil: 'domcontentloaded' });
   await page.locator('#calcDuration').waitFor();
 }
 
@@ -163,7 +164,7 @@ try {
 
   await check('Calculated duration result can be copied when clipboard permission is available', async () => {
     await fresh();
-    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'http://127.0.0.1:4173' });
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(baseUrl).origin });
     await page.locator('#durationListTab').click();
     const row = page.locator('#durationRows .duration-row').first();
     await row.locator('.row-hours').fill('2');
