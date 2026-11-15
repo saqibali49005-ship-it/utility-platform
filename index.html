@@ -16,6 +16,7 @@
 <meta name="robots" content="index,follow">
 <link rel="stylesheet" href="master-header.css?v=20261112-2">
 <link rel="stylesheet" href="home-premium-preview.css?v=20261113-1">
+<link rel="stylesheet" href="home-search-suggestions.css?v=20261115-1">
 
 
 <style id="home-header-controls-css">.home-header-controls{display:flex;align-items:center;gap:7px;flex:0 0 auto;margin-left:auto}.home-header-control{width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid #dbe3ed;border-radius:12px;background:#fff;color:#334155;cursor:pointer}.home-header-control svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.home-header-control:focus-visible{outline:3px solid rgba(37,99,235,.18);outline-offset:2px}.home-header-menu{display:none;position:absolute;left:12px;right:12px;top:100%;z-index:1001;padding:8px;background:#fff;border:1px solid #dfe6ef;border-radius:14px;box-shadow:0 12px 28px rgba(15,23,42,.12)}.home-header-menu.is-open{display:grid;gap:5px}.home-header-menu a{display:block;padding:11px 12px;border-radius:9px;color:#334155;text-decoration:none;font-weight:700}.home-header-menu a:hover,.home-header-menu a:focus-visible{background:#f1f5f9;color:#1d4ed8}
@@ -45,8 +46,9 @@
       <label class="sr-only" for="tool-search">Search ZemTools</label>
       <input id="tool-search" name="q" type="text" autocomplete="off" inputmode="search" placeholder="Search a tool or problem…">
       <button class="search-go" type="submit">Search</button>
+      <div class="search-suggestions" id="search-suggestions" hidden role="listbox" aria-label="Search suggestions"></div>
     </div>
-    <div class="home-search-status" id="home-search-status" aria-live="polite"></div><div class="search-suggestions" id="search-suggestions" hidden role="listbox" aria-label="Search suggestions"></div>
+    <div class="home-search-status" id="home-search-status" aria-live="polite"></div>
     <div class="search-hint">Try: voltage drop, pilot hole, UUID, gravel, significant figures</div>
   </form>
 </section>
