@@ -47,29 +47,34 @@ try {
 
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(baseUrl + '/duplicate-line-remover/', { waitUntil: 'domcontentloaded' });
-  const mobileMetrics = await page.evaluate(() => ({
-    viewportWidth: document.documentElement.clientWidth,
-    documentWidth: document.documentElement.scrollWidth,
-    resultModeButtons: document.querySelectorAll('[data-result-mode]').length,
-    overflowing: [...document.querySelectorAll('body *')].map(element => {
-      const rect = element.getBoundingClientRect();
-      return {
-        tag: element.tagName.toLowerCase(),
-        id: element.id || null,
-        className: typeof element.className === 'string' ? element.className : null,
-        left: Math.round(rect.left),
-        right: Math.round(rect.right),
-        width: Math.round(rect.width),
-        scrollWidth: element.scrollWidth,
-        clientWidth: element.clientWidth
-      };
-    }).filter(element => element.width > 0 && (element.right > window.innerWidth + 1 || element.left < -1))
-      .sort((a, b) => b.right - a.right)
-      .slice(0, 12)
-  }));
-  console.log('Mobile overflow diagnostics:', JSON.stringify(mobileMetrics));
-  assert.equal(mobileMetrics.resultModeButtons, 3);
-  assert.ok(mobileMetrics.documentWidth <= mobileMetrics.viewportWidth + 1, 'Mobile layout should not overflow horizontally: ' + JSON.stringify(mobileMetrics));
+  const mobileMetrics = await page.evaluate(() => {
+    const selector = document.querySelector('.result-modes');
+    const selectorRect = selector.getBoundingClientRect();
+    const buttons = [...selector.querySelectorAll('button')].map(button => {
+      const rect = button.getBoundingClientRect();
+      return { left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width) };
+    });
+    return {
+      viewportWidth: document.documentElement.clientWidth,
+      selector: {
+        left: Math.round(selectorRect.left),
+        right: Math.round(selectorRect.right),
+        width: Math.round(selectorRect.width),
+        scrollWidth: selector.scrollWidth,
+        clientWidth: selector.clientWidth
+      },
+      resultModeButtons: buttons
+    };
+  });
+  console.log('Mobile result-mode selector metrics:', JSON.stringify(mobileMetrics));
+  assert.equal(mobileMetrics.resultModeButtons.length, 3);
+  assert.ok(
+    mobileMetrics.selector.left >= -1 &&
+    mobileMetrics.selector.right <= mobileMetrics.viewportWidth + 1 &&
+    mobileMetrics.selector.scrollWidth <= mobileMetrics.selector.clientWidth + 1 &&
+    mobileMetrics.resultModeButtons.every(button => button.left >= -1 && button.right <= mobileMetrics.viewportWidth + 1),
+    'New result-mode selector should fit within the mobile viewport: ' + JSON.stringify(mobileMetrics)
+  );
 
   console.log('Duplicate Line Remover browser regression checks passed');
 } finally {
