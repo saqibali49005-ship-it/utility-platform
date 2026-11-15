@@ -607,4 +607,30 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Do not repeat this CSS/markup fix absent a new reproducible clipping/layout regression.
 - Treat any new search dropdown issue separately from shared header/mobile-overflow work.
 
+## 2026-11-15 — Remove native blue tap flash from interactive controls
+
+### Status: **Completed — Verified merged, deployed and live**
+- User explicitly approved production release after reviewing staging.
+- PR #86, **Remove blue tap flash from ZemTools interactive controls**, was squash-merged into `main` at 2026-11-15T19:12:34Z.
+- Merge commit: `44dd6f8d09e291916c1578115858772ef38ed512`; PR head: `66d049c95497d9975f8844c172eab40a3e43ed30`.
+- Production Cloudflare Worker deployment: `082625d7-f217-42b9-9349-6b0fe9b6d271`, created 2026-11-15T19:12:51Z.
+- Active Worker version: `6c4709b8-c57f-433f-ab78-9a769d51c40c`, receiving **100% traffic**.
+
+### What changed
+- Added `-webkit-tap-highlight-color: transparent` to interactive links, buttons, form controls, role=button/link elements and summary controls, globally and in the shared header scope.
+- Kept existing `:focus-visible` rules unchanged, preserving keyboard focus indicators.
+- No JavaScript, handlers, search/navigation logic, component layout, spacing, colors, URLs or tool calculations changed.
+
+### Verification
+- PR Foundation Check run `43750815133`: **success**; dedicated `Run mobile tap-highlight browser regression tests` step passed, and all 42 steps completed with no failed steps.
+- Cloudflare PR Preview run `43750815139`: **success**; preview was deployed, responded successfully, and the preview browser regression step passed. PR event production deployment was skipped.
+- Dedicated Playwright test covered mobile 390×844 and desktop 1365×900, asserting transparent tap-highlight computed styles and retained keyboard focus outline.
+- Production Cloudflare deploy run after merge: `43751132576`, **success**; static assets deployed and live redirect/canonical/robots/sitemap verification passed.
+- Live CSS fetch `https://zemtools.com/master-header.css?v=20261112-2` returned HTTP **200**, contained `-webkit-tap-highlight-color:transparent`, and retained `:focus-visible`.
+- Live homepage fetch returned HTTP **200**.
+- Cloudflare deployment API confirmed version `6c4709b8-c57f-433f-ab78-9a769d51c40c` has 100% traffic.
+
+### Scope / anti-repetition
+- This resolves the native blue touch flash. Do not remove keyboard focus-visible outlines; those are intentionally retained for keyboard accessibility.
+- Do not repeat this change absent a new reproducible tap-highlight issue or evidence of a different focus/active-state effect.
 
