@@ -923,3 +923,57 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Google Search Central — spam policies / scaled content abuse: https://developers.google.com/search/docs/essentials/spam-policies
 - Google Search Central — SEO Starter Guide: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
 - Current competitor examples: https://cliplime.com/ ; https://toolvy.net/ ; https://clipzeal.com/ ; https://execute.online/ ; https://www.devutil.dev/ ; https://www.hacalculator.com/ ; https://www.labelprinttools.com/ ; https://labelops.tools/ ; https://www.baess.app/tools/solar-string-sizing-calculator ; https://tools.circuitmix.com/solar-string-sizing-calculator/
+
+
+## 2026-11-16 — Existing-category expansion operating strategy
+
+### User clarification
+- User wants ZemTools to keep expanding within the four existing category families rather than waiting indefinitely for a supposedly competition-free new category. The user explicitly authorizes the assistant to decide how to balance new tools, optimization, quantity and time.
+- This is a strategic operating decision, not approval to publish a batch of unvalidated pages.
+
+### Verified current category families from sitemap
+- Math & Science
+- Digital Developer
+- Home & Construction
+- Energy & Electrical
+- Existing tool URLs and recently optimized-page observation status remain as documented above.
+
+### Adopted method: expand by user jobs/workflows, not keyword permutations
+1. Maintain a category-level backlog inside the existing four categories. Each item starts as a user task/problem, not as a guessed keyword.
+2. Mine first-party GSC query-to-page data (Pakistan excluded) for: (a) query clusters with impressions but weak CTR/positions; (b) queries that existing tools partially answer; (c) relevant queries with no suitable landing tool; and (d) new query clusters emerging over time. Use Search Console query/page dimensions and date comparisons; do not treat one-impression rows as demand proof.
+3. Inspect live SERPs and at least the leading competing tools for each task. Identify concrete omissions, friction, unsupported input/output, workflow breaks, or accuracy/assumption gaps.
+4. Expand existing tools in three distinct ways:
+   - **Adjacent-task tools:** a separate tool only when it solves a genuinely different task with its own search intent and useful output.
+   - **Workflow companions:** a connected tool that accepts/exports or logically reuses the previous tool's result, helping complete the same real-world job.
+   - **Deep capability upgrades:** add a mode or feature to an existing page when the intent is the same; do not create a duplicate URL for a synonym, unit, material, or trivial variant.
+5. Create standalone pages only when the search intent and user task are materially distinct. Otherwise consolidate related queries into one strong page. Never mass-generate keyword permutations, near-identical calculators, or thin guide pages.
+6. Use a portfolio cadence: one new tool or one substantial feature at a time in a preview branch; test formulas/edge cases/mobile/accessibility; inspect the preview; user reviews; production only after explicit approval. Then observe GSC before deciding whether to build the next adjacent tool. Quantity should come from a repeatable, quality-controlled pipeline, not batch publication.
+7. For every candidate, document user task, target query cluster, demand evidence, current SERP/competitor gap, two user benefits, formulas/data sources, cannibalization check, acceptance tests, and measurement plan.
+8. Use content to support the tool where it adds real value: worked examples, assumptions, reference tables, practical selection guidance, input/output explanations and relevant companion links. Do not inflate word count or create separate pages for every query variant.
+
+### Category-specific expansion lanes (research backlog only; not approved tool candidates)
+- **Math & Science:** distinct date/time and work-scheduling tasks, elapsed-time/shift workflows, and practical math conversions or precision tasks. Check overlap with Time Calculator, Business Hours Calculator, Aspect Ratio Calculator and Significant Figures Calculator before proposing URLs.
+- **Digital Developer:** structured-data workflows (validate, compare, transform, batch convert), text/data cleanup workflows and identifier/testing workflows. Check overlap with existing Text Cleaner, Find & Replace, Duplicate Line Remover, UUID Generator and Word Counter; generic JSON/regex/base64 tools are not automatically opportunities.
+- **Home & Construction:** extend the estimating journey around layout, quantities, waste, material conversion and purchase planning, but avoid duplicating Fence, Gravel, Paint, Paver Edge Restraint, Deck Joist Blocking, Sod Staple and Pilot Hole tools. Require verified formula assumptions and clear non-engineering boundaries.
+- **Energy & Electrical:** connected electrical sizing/installation checks and energy/backup runtime planning may be explored, but calculations require authoritative standards/data, transparent assumptions and safety disclaimers; do not imply code compliance or professional design certification.
+- These are topic lanes for research only. No specific new tool is approved by this entry.
+
+### Rules and constraints
+- Existing recently edited pages remain in the agreed observation freeze unless a reproducible defect or fresh material evidence justifies reopening.
+- No new top-level category is required for this expansion strategy.
+- No paid SEO credits or spend without explicit user authorization.
+- Keep Pakistan excluded from all GSC/GA4 reporting.
+- Follow the existing strict pass-only candidate gates for each standalone tool. Do not show weak/borderline ideas as recommendations.
+- No ranking or traffic guarantees. GSC evidence is delayed and small samples must be treated cautiously.
+- No code, sitemap, category navigation, preview or production changes are authorized by this strategy note.
+
+### External guidance checked
+- Google Search Console performance reporting supports query, page and filter-based performance analysis; use those dimensions to discover relevant search tasks and measure changes.
+- Google's people-first guidance asks whether pages satisfy an existing audience, add substantial value over results and provide a satisfying experience.
+- Google's scaled content abuse policy explicitly warns against large volumes of unoriginal, low-value pages, including keyword-driven generated pages.
+- Google's AI Search guidance says page quantity does not itself make a site higher quality or more relevant; do not create a separate page for every query variation.
+
+### Decision
+- **Adopt ongoing expansion within the four existing category families using the workflow-first pipeline above.**
+- This resolves the previous false choice between "find a competition-free category" and "stop adding tools". Competition is expected; ZemTools competes by selecting underserved tasks inside existing audiences, building genuinely better workflow tools, and publishing only when a page has independent user/search value.
+- The next execution step is to build a structured category backlog from current non-Pakistan GSC query/page data and sitemap, then validate one candidate at a time. Do not reopen protected pages merely to fill the backlog.
