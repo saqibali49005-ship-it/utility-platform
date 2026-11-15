@@ -761,4 +761,20 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - No production code or configuration was changed during this read-only verification.
 - Main current constraint is no longer a known indexing/canonical blocker. Focus future work on measured non-Pakistan organic search demand, genuine user engagement and confirming AdSense account/crawler status rather than repeating technical index fixes.
 
+
+## 2026-11-15 — User-confirmed live ads.txt serving
+
+### Status: **Live URL verified by user**
+- After the AdSense Sites page showed `Ads.txt status: Not found`, the user opened `https://zemtools.com/ads.txt` in their browser and confirmed that the expected publisher line is visible:
+  `google.com, pub-5440482047619484, DIRECT, f08c47fec0942fa0`.
+- This confirms the user-facing HTTPS ads.txt URL is serving the expected line in the user's browser. It supersedes the earlier inconclusive browser-fetch attempt for this URL.
+- AdSense's dashboard still showed `Not found` in the supplied screenshot (last updated 14 Nov 2026). The screenshot was taken before the user's live URL confirmation; a refreshed AdSense status / Google-side re-fetch has not yet been verified.
+- Do **not** edit or replace ads.txt or change the publisher ID based solely on the stale dashboard label. Allow time for AdSense to re-crawl/update, then refresh the Sites page and re-check the status.
+- Site approval remains `Getting ready`; this is separate from ads.txt discovery and is not an approval confirmation.
+- No website code, ads.txt, production configuration, or deployment was changed in this step.
+
+### Next action
+- Re-check the AdSense Sites status after Google has had time to re-fetch the live file. If it remains `Not found`, investigate the exact AdSense crawler/access response before making any production change.
+
+
 **End of canonical project memory.**
