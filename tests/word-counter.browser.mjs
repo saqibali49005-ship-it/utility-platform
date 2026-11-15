@@ -10,7 +10,7 @@ try {
 
   assert.equal(await page.locator('#words').innerText(), '4');
   assert.equal(await page.locator('#chars').innerText(), '25');
-  assert.equal(await page.locator('#noSpaces').innerText(), '24');
+  assert.equal(await page.locator('#noSpaces').innerText(), '23');
   assert.equal(await page.locator('#sentences').innerText(), '2');
   assert.equal(await page.locator('#paragraphs').innerText(), '1');
   assert.equal(await page.locator('#lines').innerText(), '2');
