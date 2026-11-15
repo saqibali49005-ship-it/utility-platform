@@ -229,6 +229,9 @@ If there is no new evidence, say **No action needed now** for that task and proc
 | PWA / full offline conversion | Explicitly postponed due to insufficient demonstrated user/business value. | Do not reopen without repeat-usage or user-demand evidence. |
 | Performance optimization | User asked to leave the live website unchanged; user reported repeated PSI scores of 99–100. Assistant's own PageSpeed API attempt received HTTP 429 and did not return a fresh official score. | No performance changes unless requested or new concrete evidence shows a problem. Never claim independent PSI score 99–100. |
 | Header/footer redesign | Previously required substantial debugging and user effort. | Treat as stable/protected. Touch only for a specific defect, with preview testing and explicit user review. |
+| Social-preview branding refresh | PR #76 was created as a preview-only replacement for the old “Utility Platform” artwork. The preliminary handover below incorrectly remained pending after merge. | **Completed — Verified as merged/deployed.** PR #76 merge commit `64b293bd98ff67d79bf602d0237f0099868fb2c5`; Cloudflare production deploy, Foundation Check and live redirect smoke test succeeded. Do not repeat absent a new visual regression. Direct public image/card rendering was not independently fetched in this review. |
+| AdSense publisher authorization + privacy wording | Previously blocked pending account evidence and exact publisher record. | **Repository baseline updated.** `ads.txt` contains `google.com, pub-5440482047619484, DIRECT, f08c47fec0942fa0`; Privacy Policy was updated in commit `083c78504adc750ec49cb7869c31b315817fe5ae` to describe the AdSense tag, Auto ads/ad-unit state, cookies, choices and consent. Console account settings and Google crawler/ads.txt ingestion are **not** independently verified; do not repeat wording or invent account state. |
+| Eight utility-page interaction regression tests | Previously pending in the 2026-11-15 audit plan. Existing sitewide responsive tests covered these routes only for shell/navigation, not their main tool interactions. | **Completed — Verified in PR #80 CI; not merged.** Eight dedicated tests cover Case Converter, Duplicate Line Remover, Find & Replace, Pilot Hole Calculator, Remove Line Breaks, Text Cleaner, UUID Generator and Word Counter. Foundation Check run `43714673401` passed. Review/merge requires explicit user approval. |
 | Production deployment | Must always be approval-gated. | No deploy/merge without explicit approval. |
 
 ## 12. Task record template
@@ -440,17 +443,17 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 ### Handover / exact next action
 - PR #74 is **closed / merged**, and its approved code is **deployed to production**.
 - PR #71 (homepage loading/performance experiment) and PR #73 (comprehensive audit baseline documentation) were not merged by this deployment and remain separate items; do not merge them implicitly.
-- Continue with the next evidence-based P2 item from the audit plan: prepare a separate preview change replacing the outdated “Utility Platform” social-preview image with current ZemTools branding. Verify OG/Twitter metadata and the rendered preview before seeking approval. Do not make production changes without explicit approval.
+- Historical next step: the social-preview branding task was subsequently implemented in PR #76 and merged/deployed; see the corrected PR #76 entry below. Do not repeat it absent new evidence.
 - Keep Pakistan excluded from all GSC/GA4/SEO analysis.
 - Keep header/footer protected and do not reopen generic Fence/Gravel optimization without new evidence.
 
 
 ---
 
-## 2026-11-15 — P2 social-preview branding refresh (preview)
+## 2026-11-15 — P2 social-preview branding refresh (merged + deployed; handover corrected)
 
 ### Task status
-- **Status:** **In Progress — Implemented in preview; not deployed**.
+- **Status:** **Completed — Verified as merged and deployed.** This corrects and supersedes the preliminary preview-only status recorded before PR #76 was merged.
 - **PR #76:** https://github.com/saqibali49005-ship-it/utility-platform/pull/76
 - **Branch:** `preview/zemtools-social-preview-refresh-2026-11-15`
 - **Code commit:** `4bb1ad4cc11eaafde0ce5f9b2139771a8b2e822e`
@@ -473,10 +476,70 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - The separate Cloudflare `Workers Builds: utility-platform` status again reported failure with build ID `b123f112-d8e7-460e-a566-eaf7c4e2e628`. The status summary did not provide a diagnostic reason. Do not claim this separate integration is fixed; the Pages previews and GitHub validation passed.
 - The source asset was locally verified as a 1200×630 PNG before committing. The preview homepage retained the expected production OG/Twitter URLs; the branch-preview asset is separately addressable at `/social-preview.png`.
 
-### Production safety / exact next action
-- **Not merged. Not deployed to production.**
-- User review of PR #76 and the preview asset is pending.
-- Merge/deploy only after explicit user approval. Upon approval, verify the deployed `https://zemtools.com/social-preview.png` and inspect the public OG/Twitter card after the production update.
-- No header/footer, calculator formulas, page SEO metadata, analytics configuration, routes or redirects were changed.
+### Production verification / current status
+- PR #76 was merged to `main` at merge commit `64b293bd98ff67d79bf602d0237f0099868fb2c5`.
+- Cloudflare Production Deploy run `43668439532`: deploy job succeeded; static asset deployment and the post-deploy redirect/canonical/robots/sitemap verification succeeded.
+- Live Redirect Smoke Test run `43668439560`: succeeded.
+- Foundation Check run `43668439568`: succeeded.
+- The production workflow and repository asset prove the merge/deploy path completed. The public `https://zemtools.com/social-preview.png` and rendered third-party OG/Twitter card were not independently fetched in the later review; do not claim a separate visual/card check.
+- The separate Cloudflare `Workers Builds: utility-platform` integration had reported a failure with no diagnostic reason. Do not claim that separate integration is repaired.
+- No HTML/meta URL, header/footer, calculator formulas, page SEO metadata, analytics configuration, routes or redirects were changed by PR #76.
+- **Current handling:** no further action unless a new visual mismatch or other evidence appears. Do not repeat the image replacement.
+
+## 2026-11-15 — Current handover: PR #76, AdSense repository baseline, analytics caveat, and PR #80
+
+### A. Reconciliation of old handover states
+- The earlier PR #76 entry has been corrected above. PR #76 is **merged and deployed**, not waiting for preview review.
+- Main branch was at `083c78504adc750ec49cb7869c31b315817fe5ae` when this handover was prepared.
+- Keep the separate Cloudflare Workers Builds integration failure as unresolved/undiagnosed; it is not the same as the successful Cloudflare production deploy workflow.
+
+### B. AdSense / privacy repository baseline
+- `ads.txt` exists on main with SHA `f96ab17d4bee822426fb4319dca6b1` and exact content:
+  `google.com, pub-5440482047619484, DIRECT, f08c47fec0942fa0`
+- It was added in commit `5824a7c70e4ce0c59361ae4661debc95aee427ae` (“Add AdSense publisher authorization file”).
+- Privacy Policy was updated in commit `083c78504adc750ec49cb7869c31b315817fe5ae` (“Align privacy policy with current AdSense setup”). The current policy describes the integrated AdSense tag, that Auto ads are recorded as off and no ad units are configured, advertising-cookie/partner behavior, Google Ads Settings/YourAdChoices, and the stated consent approach for EEA/UK/Switzerland.
+- Production workflow for commit `083c785`: Cloudflare Production Deploy run `43671797331` succeeded; Live Redirect Smoke Test run `43671797277` succeeded; Foundation Check run `43671797274` succeeded. A later live redirect smoke test `43711936409` also succeeded.
+- **Limits:** repository content + successful workflow are verified; Google AdSense Console settings, live ad delivery, Google's crawl/acceptance of `ads.txt`, and actual CMP configuration/behavior were not independently verified. The policy text is not proof of account-console state. Do not claim these checks are complete without new account/crawler evidence. Do not re-edit the Privacy Policy or `ads.txt` absent a concrete mismatch.
+
+### C. Historical analytics snapshot correction (Pakistan excluded)
+- Search Console country filter excluded Pakistan; search type was Web.
+- 2026-11-01 to 2026-11-07 aggregate date report: **51 impressions, 0 clicks**.
+- 2026-11-08 to 2026-11-13 aggregate date report: **817 impressions, 2 clicks**.
+- 2026-11-14 data was not present in the retrieved Search Console rows at that time. Treat this only as a historical early visibility signal, not proof of ranking/traffic growth.
+- GA4 2026-11-11 to 2026-11-14 (Pakistan excluded) initially returned a raw total of 140 active users across hostnames. Hostname breakdown showed substantial activity from Vercel review/live/test `.pages.dev` subdomains, so **140 must not be reported as production visitors**.
+- For future production-only GA4 analysis, filter `hostname = zemtools.com` as well as excluding Pakistan; keep preview/test hostnames out of production traffic. The historical 140 value is a contaminated all-hostnames total, not a verified production audience metric.
+
+### D. Eight utility-page browser interaction coverage — PR #80
+- **Status:** **Completed — Verified in GitHub CI on PR branch; not merged or deployed.**
+- **PR:** https://github.com/saqibali49005-ship-it/utility-platform/pull/80
+- **Branch:** `test/add-eight-tool-browser-regressions-2026-11-15`
+- **Latest head commit at this handover:** `3dfcddd2f7de196dedb32a4f9a5ed8c303655900`
+- **Base main commit:** `083c78504adc750ec49cb7869c31b315817fe5ae`
+- New browser tests:
+  - `tests/case-converter.browser.mjs`
+  - `tests/duplicate-line-remover.browser.mjs`
+  - `tests/find-replace.browser.mjs`
+  - `tests/pilot-hole-calculator.browser.mjs`
+  - `tests/remove-line-breaks.browser.mjs`
+  - `tests/text-cleaner.browser.mjs`
+  - `tests/uuid-generator.browser.mjs`
+  - `tests/word-counter.browser.mjs`
+- Added eight named test steps to `.github/workflows/foundation-check.yml`. Existing sitewide responsive coverage remains in place; this work adds tool-interaction checks rather than duplicating navigation checks.
+- **Final Foundation Check:** run `43714673401`, conclusion **success**. All workflow steps succeeded, including all eight new browser tests and all previously configured unit/browser suites.
+- The initial test attempts exposed two mistakes in the new test harness, not product-page bugs:
+  1. Word Counter “characters without spaces” removes spaces/tabs but retains newline characters, so the expected count for the sample is 23, not 24.
+  2. Word Counter has no preset 20-character button; the test now uses its custom limit input.
+  Both test-only assertions/selectors were corrected; no product logic was changed.
+- PR Cloudflare Production Deploy workflow run `43714673345`: `validate-config` succeeded and the `deploy` job was **skipped**, as expected for an unmerged PR.
+- No production code, page markup, tool formulas, SEO metadata, routes, redirects, privacy policy, `ads.txt`, header/footer, or production assets changed in PR #80. No live deploy took place.
+- **Exact next action:** user review of PR #80. Merge only after explicit approval. After merge, confirm the main-branch Foundation Check and production deploy workflow; do not interpret this test-only PR as a user-visible website update.
+
+### E. Current stop point and anti-repetition checklist
+- PR #76 social-preview replacement: **Completed — Verified; do not repeat** absent a fresh visual regression.
+- AdSense `ads.txt` + Privacy Policy repository changes: **Completed at code/deployment level; account/crawler state still unverified**. Do not repeat code wording or record changes.
+- Eight utility browser regressions: **Completed — Verified in PR #80 CI; awaiting user review/merge approval**.
+- Fence/Gravel generic optimization, header/footer redesign, performance changes and PWA/offline remain protected by the existing anti-repetition/postponement rules.
+- Pakistan remains excluded from all GSC/GA4/SEO reporting.
+- No production change or PR merge is authorized by this handover.
 
 **End of canonical project memory.**
