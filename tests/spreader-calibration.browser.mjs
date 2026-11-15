@@ -42,7 +42,7 @@ try {
 
   await check('rotary effective-swath guide and extension reference are present', async () => {
     assert.match(await page.locator('body').innerText(), /How to Measure Rotary Spreader Effective Swath Width/i);
-    assert.match(await page.locator('body').innerText(), /half the centre-tray amount/i);
+    assert.match(await page.locator('body').innerText(), /half the centre amount/i);
     assert.equal(await page.locator('a[href*="agrilifeextension.tamu.edu"][href$="spreadercalibration.pdf"]').count(), 1);
   });
 
