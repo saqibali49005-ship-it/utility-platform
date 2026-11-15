@@ -1024,3 +1024,50 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Existing-page workflow signals are useful for future evidence collection, but Fence, Gravel, Time, Significant Figures, Duplicate Line Remover, Wire Size and Conduit Fill are all recently updated or in an observation period. Do not reopen them merely to increase backlog activity.
 - Preserve the current four categories. No page, category, sitemap, code, branch, PR, preview or production deployment was created or changed as part of this research.
 - Next research cycle: continue mining non-Pakistan query/page clusters; promote a standalone task only after credible demand, distinct intent, a material live-SERP gap, two durable ZemTools advantages, formula/data verification and a no-cannibalization check all pass. Feature-level workflow work also requires inspection of the current page's actual capability and exit from its observation freeze.
+
+
+## 2026-11-16 — Second-pass validation of low-volume query leaks
+
+### Expanded first-party data check
+- Re-queried GSC with the same connected property `sc-domain:zemtools.com`, Web search, final data, and country exclusion for Pakistan.
+- The 6-month window (2026-05-12 to 2026-11-12) and 12-month window (2025-11-12 to 2026-11-12) each returned the same **273 query/page rows** as the prior 3-month window. No additional query/page evidence was gained by widening the reporting window; do not present this as a full-year trend.
+- GA4 site-search report for 2026-08-01 to 2026-11-12 returned **zero measured site-search terms/events**. The site therefore currently offers no usable internal-search query evidence for this backlog.
+- No paid keyword/SERP credits were used.
+
+### Query-leak candidates checked against live search results
+
+#### Countersink geometry
+- GSC: `countersink angle calculator` appeared once against the homepage (average position 91); `countersink calculator` appeared once against `/tools/` (position 79).
+- Live results include specialist countersink/chamfer geometry tools from Xeon NC, Machinist Central, WebMachinist and YunFanLabs. They already calculate geometry/depth and support metric/imperial or multiple angles in varying combinations.
+- This query is adjacent to pilot-hole/fastener drilling but the first-party evidence is only two impressions. No independent demand or defensible SERP gap established. **Not approved.**
+
+#### Pull-box sizing
+- GSC: `pullbox calculator` appeared once against the homepage (position 43).
+- Live results include IntrySys, CalcRig, IEI Labs and Voltkit calculators. The stronger current tools explain NEC 314.28 straight, angle and U-pull rules; some expose wall-by-wall raceway entries, same-conductor spacing, examples, citations and code-edition references.
+- This is a distinct electrical task from conductor wire sizing and conduit fill, but a technically and standards-sensitive one. The one-impression evidence and already capable competitors do not establish an opening. **Not approved.**
+
+#### Edge tape / edge banding
+- GSC: `edgetape calculator` appeared twice against the homepage (average position 49.5).
+- Live results include SyntaxFlow's edge-banding calculator, which takes a multi-part cut list, long/short edges, quantity, per-edge allowance and roll length to return net tape, total with allowance and roll count. Edgemanagementapp addresses the distinct remaining-roll-length task using roll diameter, core diameter and tape thickness.
+- This indicates a real, specific woodworking workflow, but the query sample is only two impressions and a directly relevant multi-part calculator already exists. No proven demand scale or sufficiently material gap has been established. **Watchlist only; not approved.**
+
+#### Drum stave / coopered stave geometry
+- GSC: `drum stave calculator` and `stave calculator` each appeared once, both associated with `/tools/` (positions 74 and 61).
+- Live search surfaced a current woodworking calculator directory that includes a Coopered Stave & Taper Angle Calculator with diameter, height, stave count, wall thickness and stock-size outputs.
+- Extremely small first-party signal, specialist task, and a relevant existing calculator. **Not approved.**
+
+#### Gate-post sizing
+- GSC: `gate post size calculator` appeared once on the existing Fence Calculator (position 72).
+- This sits close to the fence-post/material-sizing intent already served by the Fence Calculator. One impression gives no basis for a separate page. **Do not split into a new URL.**
+
+### Adjacent category ideas spot-checked, not validated as candidates
+- **Board-foot/lumber volume and cost:** no board-foot query appears in the current 273 GSC rows. Live search already returns multiple tools with mixed-size cut lists, nominal/actual lumber conventions, waste, price, volume conversion and CSV export. No first-party demand signal or clear differentiated gap.
+- **Stair stringer layout:** no stair-stringer query appears in the current GSC rows. Live search returns multiple comprehensive calculators with rise/run, riser options, stringer geometry, dimensioned drawings, export and code-reference checks. No first-party demand or clear gap.
+- These spot checks do not establish that the wider market has no demand; they establish that ZemTools' available first-party data does not currently support prioritizing these tasks.
+
+### Outcome and next operating step
+- **No candidate passed the strict standalone-tool gates in this second pass.**
+- Most concrete near-category watchlist task is edge-band planning, but it remains below the evidence threshold and faces a new direct competitor with meaningful functionality. Do not build it yet.
+- Do not use a one-impression query as proof of demand, and do not convert every query leak into a separate page.
+- Continue the pass-only weekly discovery process. In parallel, wait for a larger clean non-Pakistan GSC sample and improve measurement of site-search terms only if the site actually has a useful search interaction that can be measured. Do not change the site merely to collect data.
+- No code, branch, PR, preview, sitemap, page, category navigation or production deployment was changed in this review.
