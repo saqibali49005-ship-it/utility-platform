@@ -1112,3 +1112,50 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - The former "pass-only" process should no longer reject a candidate solely because its main keyword has moderate/high competition. It must instead report the competition level, identify the attainable sub-intent cluster and explain the specific ZemTools advantage.
 - Keep the four existing category families. Continue excluding Pakistan from GSC/GA4 reporting.
 - No candidate was approved or built by this policy decision. No code, branch, PR, preview, sitemap, category navigation or production change was made.
+
+
+## 2026-11-16 — Competitive-market candidate: Spreader Calibration Calculator
+
+### Candidate decision
+- **Advance to the next build-planning / preview-design queue as the first competition-tolerant Home & Construction candidate.** This is a research recommendation only; it is not yet a live or approved build.
+- Proposed task: help a homeowner, landscaper or groundskeeper calibrate a granular lawn spreader against the actual fertilizer/seed product rate, using measured test results instead of guessing a universal spreader dial setting.
+- Proposed category: existing **Home & Construction** (fits current landscaping/lawn tool cluster alongside Sod Staple Calculator and Sod Staple Spacing Guide).
+- Proposed target cluster: `spreader calibration calculator`, `fertilizer spreader calibration`, `lawn spreader calibration`, `spreader application rate calculator`, `fertilizer rate per 1,000 sq ft`, `spreader catch test`.
+- No matching `spreader`, `fertilizer`, `grass seed` or `lawn` query rows appeared in the 2026-08-12 to 2026-11-12 non-Pakistan GSC query/page report (each term filter returned 0). Therefore **first-party ZemTools demand is not established**. The case for testing comes from clear external tool intent and a practical workflow, not from a claimed search-volume figure.
+- No exact monthly search volume or keyword-difficulty score was retrieved. Qualitative SERP competition is **moderate-to-high**: multiple directly relevant specialist calculators already exist, alongside university/extension guidance. Under the revised policy this is not by itself a rejection reason.
+
+### Live competitor review
+- **LawnToolbox — Spreader Calibration Calculator:** broadcast/drop modes, effective swath, hopper width, test-strip length, product label rate and test-run weights; it cautions that a dial setting is specific to a spreader/product/speed.
+- **TurfDial — Spreader Calibration Calculator:** actual catch-test workflow using target rate, test area and weight applied, plus optional lawn area.
+- **Nextritech — Fertilizer Spreader Calibration Calculator:** catch-tray or flow-rate method using speed and swath width; computes rate per acre/hectare and compares with target.
+- **Fieldwynn — Spreader Calibration Calculator:** target rate, spreader type, swath, strip length, caught weight and a tolerance check.
+- Results confirm active calculator intent and a competitive specialist SERP; they do not prove a particular monthly search volume or guarantee rankings.
+
+### Defensible ZemTools implementation advantages to validate in the build brief
+1. **One coherent end-to-end workflow:** support catch-pan, sweep-and-weigh and hopper before/after measurements; calculate the actual application rate, label-target variance, exact target catch weight for the next test run, whole-lawn product quantity and purchasable bag count.
+2. **Better calibration guidance, not guessed dial advice:** explain the rotary-vs-drop distinction and optional two-pass/right-angle method; compare multiple test attempts without assuming spreader dial settings change linearly. The user gets a useful next test target and a measured rate rather than a made-up universal setting.
+3. **Transparent dual-unit outputs:** imperial and metric application rates (e.g. lb/1,000 ft² and kg/100 m² or kg/ha), weight conversions, formulas and editable product-label inputs.
+4. **Optional fertilizer nitrogen-rate mode:** where the user supplies the desired nitrogen rate and the first N percentage on the fertilizer label, convert that into required product rate. Do not infer or prescribe an agronomic application rate; the product label and local guidance remain authoritative.
+
+### Formula and safety basis
+- NC State Extension's granular-spreader guidance describes catch-pan, sweep-and-weigh, weigh-before/after methods and the calculation of target product amount for a known treated area. It gives a 27-3-4 fertilizer example converting a target nitrogen rate to required product rate, and discusses rotary spreader use at half label rate in two perpendicular passes for more uniform coverage.
+- Texas A&M AgriLife's spreader-calibration publication describes rotary spreader pan arrangements, distribution pattern and effective swath, and an application-rate formula using the collected material, pan area and passes.
+- University of Nebraska Extension gives a step-by-step home-lawn spreader calibration procedure based on actual spreader swath, test distance, material weighed before/after, and product applied per 1,000 square feet.
+- Safety boundaries: do not publish universal spreader dial numbers; do not override a product label; do not provide pesticide application rates or agronomic prescriptions. Emphasize that settings depend on the particular spreader, product, operator speed and conditions. Calibration is a measurement aid, not certification of uniform coverage.
+
+### Go / no-go gates remaining before preview
+- Confirm implementation formulas independently against the cited extension material, especially rotary two-pass handling, pan area/pass calculations, and all unit conversions.
+- Compare actual competitor controls/results during detailed design so the proposed differentiators are real and not assumed from search snippets.
+- Test zero/negative values, weight units, area units, extremely small/large rates, rounding, multiple runs and bag-size conversions.
+- Provide mobile-first inputs, worked example, transparent assumptions, printable/copyable results and links to relevant existing Sod Staple / lawn pages only where contextually useful.
+- If the team cannot deliver clear differentiated utility over the currently listed specialist tools, do not build just for keyword count.
+
+### Sources reviewed
+- NC State Extension, “The Calibration of Turfgrass Boom Sprayers and Spreaders”: https://content.ces.ncsu.edu/the-calibration-of-turfgrass-and-boom-sprayers-and-spreaders
+- Texas A&M AgriLife, “Spreader Calibration for Turfgrass”: https://agrilifeextension.tamu.edu/wp-content/uploads/2026/03/spreadercalibration.pdf
+- University of Nebraska Extension, “Calibration of Fertilization for Home Lawns”: https://turf.unl.edu/news/calibration-fertilization-home-lawns/
+- Competitors: https://lawntoolbox.com/calculators/spreader-calibration ; https://www.turfdial.com/spreader-calibration ; https://nextritech.com/calculators/agriculture/spreader-calibration-calculator/ ; https://fieldwynn.com/tools/field-service/spreader-calibration-calculator
+
+### Outcome
+- The candidate is **promising enough to plan a differentiated preview**, despite an established specialist competitor set. It is not claimed to be a low-competition or proven-volume keyword opportunity.
+- No code, branch, PR, preview, page, sitemap or production deployment was created or changed in this research pass.
