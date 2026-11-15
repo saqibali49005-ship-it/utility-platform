@@ -792,3 +792,42 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Keep all recently changed pages in the observation freeze. After a later complete GSC observation window and cleaner production-only GA4 period, reassess based on new evidence.
 - A future new-tool proposal must first establish demand, search intent, competition, useful differentiation, accurate calculation assumptions and maintenance cost.
 - This entry records research only; no code or production changes were made.
+
+
+## 2026-11-16 — Positive-signal keyword/page coverage audit
+
+### Scope and method
+- User asked whether all pages/keyword clusters with positive Search Console signals or a realistic chance to rank have already been optimized.
+- Reviewed three-month Web Search Console data for sc-domain:zemtools.com, **2026-08-12 to 2026-11-12**, with country filter excluding Pakistan. Search Console date window ends at the latest complete date returned (recent ~3 days are subject to reporting lag).
+- Reviewed page, query, and query-to-page dimensions, including a filtered set of queries with average position 5–20 (minimum 1 impression). This surfaced 45 query rows in the position range, but most had only 1–3 impressions.
+- Compared those signals against main-branch page content, recent commits, the canonical sitemap and redirects file. This is a data/history audit, not a live Google ranking guarantee. Average position is not a fixed rank; one-impression rows are weak evidence.
+- No paid keyword-metric/SERP credits were used; the connected OpenSEO account had only 1 credit.
+
+### Coverage verdict
+- **The main, decision-worthy clusters have already received relevant work recently or are explicitly protected by the user's instruction to wait.** Do not start another optimization round on them now.
+- This does **not** mean every query variant has been individually targeted, nor can the available data prove that every possible ranking opportunity has been optimized. Many low-impression queries are weak signals, and some are not sufficiently relevant to justify a separate page edit.
+- The leading clusters and their current treatment:
+
+| Page / cluster | Observed non-Pakistan signal (Aug 12–Nov 12) | Verified work/history | Decision |
+|---|---|---|---|
+| Fence Calculator | 45 page impressions; several material/fence terms around positions 3–8, including fence material calculator (16 impressions, avg pos 6.8) and wood fence material calculator (11, pos 4.6) | User reports repeated optimization rounds; recent snippet/meta and navigation commits also exist | Wait; protected from generic re-optimization |
+| Gravel Calculator | 54 page impressions; gravel calculator tons (21, pos 10.5), gravel calculator in tons (11, pos 9.8), gravel base calculator (10, pos 5.3) | Multiple formula/reference, snippet and conversion-guidance changes in recent history; user reports many repeated rounds | Wait; protected |
+| Duplicate Line Remover | 27 page impressions; core terms around positions 7–12, e.g. remove duplicate lines online (12, pos 9.6) | Search-intent content updates Nov 10–11; multiple result modes released Nov 15 (PR #82) | Wait for feature/content response |
+| Significant Figures Calculator (/calculator/ plus legacy .html query rows) | Legacy URL row 37 impressions; relevant queries such as significant figures calculator (9, pos 8), sig fig calculator online (1, pos 5), and related rounding/significant-figure terms around positions 4–9 | Guidance/precision, snippet and engine work Nov 11–14; canonical page is /calculator/ | Wait; no repeat optimization |
+| Paint Calculator | 27 total page impressions across the clean and legacy URL rows; terms include paint calculator (1, pos 8), paint coverage calculator (1, pos 20), and sherwin williams paint calculator square feet (2, pos 7.5) | Product-coverage guidance update Nov 11 and metric worked example Nov 14 | Wait; no repeat optimization |
+| Time Calculator | 95 page impressions; recent suggestion time calculator b at pos 4; main exact term time calculator 24 impressions at average pos 37.1 | Practical elapsed-time examples and multi-duration mode released Nov 14–16 (PR #89) | Wait; do not re-edit |
+| Business Hours Calculator | One workday calculator impression at pos 5 | Workday guidance updated Nov 14 | Wait; one impression is too small to reopen |
+| Wire Size Calculator | 172 page impressions; conductor sizing calculator (2, pos 9), air compressor wire size calculator (4, pos 16) | Electrical guidance/reference and specific worked-example updates Nov 13–14 | Wait; strongest page-impression count is not grounds for immediate re-edit |
+| Conduit Fill Calculator | raceway fill calculator (1, pos 14), electrical conduit fill calculator (1, pos 19) | Calculation QA and electrical guidance/reference commits exist; guidance updated Nov 13 | Wait |
+| Remove Line Breaks | 330 page impressions, but page average position 83.9; exact remove line breaks 10 impressions at pos 43.7; related line break remover online has 1 impression at pos 8 | Search-intent content updated Nov 11 | Wait; high impressions are not a positive rank signal on their own |
+| Math & Science category | Small query rows include time difference calculator time math (3 impressions, pos 9.3) and equation of time calculator (2, pos 10.5) | Category snippet/content/layout work completed Nov 11–12 | Wait; low volume and recent work |
+| Text Cleaner | online text format remover has 1 impression at pos 3 | Existing title/meta and page content already describe online text cleaning, text formatting, whitespace and line-break cleanup; no separate rewrite indicated by one impression | No change; monitor only |
+| Aspect Ratio Calculator / Pilot Hole Calculator | Page average positions roughly 67 and 73 respectively, with small scattered query samples | No convincing near-ranking cluster in this dataset | Not a current priority |
+
+### Legacy URL note
+- GSC still returns some historical .html URL rows for Calculator and Paint (and a few other pages). The current redirects file has 301 redirects from those legacy paths to the clean trailing-slash URLs, and the sitemap lists the clean URLs. Do not create duplicate pages or change URL structure because of these residual report rows; allow Google to refresh its records.
+
+### Decision
+- **No additional page is selected for optimization now.** The major terms with meaningful non-Pakistan near-ranking signals map to recently improved or previously heavily optimized pages. The remaining isolated signals (often one impression) are too weak to justify a new task.
+- Continue the previously agreed observation period. At the next review, compare a fresh complete GSC window against these baselines and inspect for sustained movements, clicks, or newly emerging query clusters. Keep Pakistan excluded.
+- No code, page content, metadata, URL, navigation or production change was made in this audit.
