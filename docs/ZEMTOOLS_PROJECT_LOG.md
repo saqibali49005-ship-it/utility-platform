@@ -640,7 +640,7 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 
 ## 2026-11-16 — Time Calculator: multi-duration mode (feature branch; preview review pending)
 
-### Status: **In Progress — implementation committed; automated verification pending**
+### Status: **Completed — Verified on staging/preview; awaiting user review**
 - User approved the proposed third calculator mode with “Go”.
 - Work is isolated on branch `feat/time-calculator-duration-sum`; no changes have been merged to `main` and no production deployment is authorized.
 - The decision follows the latest non-Pakistan GSC review (2026-10-16 to 2026-11-12): Time Calculator had 95 impressions, 0 clicks and average position 40.8; the `time calculator` query had 24 impressions at average position 37.1. These are early visibility signals, not proof that a specific feature will improve rankings.
@@ -660,13 +660,16 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - UI: `time-calculator/index.html` adds the third mode, dynamic rows, result breakdown, validation, reset and clipboard action; related page explanations/FAQs were updated to describe the real feature.
 - Tests added: `tests/time-calculator-engine.test.mjs` covers a mixed add/subtract total, >24-hour duration, negative totals, validation and the engine operation contract.
 - Browser coverage added: `tests/time-calculator.browser.mjs` covers row interactions, calculations, >24-hour totals, negative results, reset/removal and clipboard copy.
-- Current implementation commit at this log update: `66c6b82c2f9c782b1e9cd9f6875899534d26c08e` (subsequent log-only commit will follow).
+- Latest feature-branch head: `581e6c084798bcccb71c90e1bc276892f56c92b7` (`feat/time-calculator-duration-sum`); PR #89 contains 12 commits across 6 files.
 
 ### Verification / release gates
-- **Not yet verified:** Foundation Check, engine unit tests, browser tests, responsive/mobile layout, preview deployment and preview behavior.
-- The project's existing Foundation Check runs the time engine unit tests and browser regression suite on pull requests to `main`; its result must be checked before calling this completed.
-- After CI, inspect the PR diff and use the branch preview if available. User review is required before any merge/deployment.
-- Production remains unchanged. Do not merge the PR, trigger a production deploy, or claim rankings/traffic improvement from this feature without explicit approval and later measurement.
+- **Foundation Check:** run [#43754070938](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/43754070938) completed **success**; all 42 workflow steps passed, with zero failed steps.
+- The Time Calculator engine unit tests passed. The Time Calculator browser suite passed **14/14** tests, including the two pre-existing modes and the new multiple-row add/subtract result, totals longer than 24 hours, negative totals, blank-input validation, row add/remove/reset, clipboard copy and the 390px mobile layout check.
+- The first browser run exposed a test timing issue around the asynchronous clipboard status (not a calculator calculation failure). The test was corrected to wait for the copy result; the final full Foundation Check then passed.
+- **Cloudflare preview workflow:** run [#43754070912](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/43754070912) completed **success**. Wrangler configuration validation, isolated preview deployment and both preview browser suites passed. The production deploy job was **skipped**, as expected for a PR.
+- **Review preview:** https://42a58027.zemtools-review.pages.dev/time-calculator/ — direct page fetch returned HTTP 200 and confirmed the third mode, updated explanation and FAQ on the latest review deployment (commit `581e6c0`).
+- Pull request [#89](https://github.com/saqibali49005-ship-it/utility-platform/pull/89) remains open and unmerged. No production deployment occurred; `main` and `zemtools.com` remain unchanged by this task.
+- User review is required before any merge/deployment. No ranking or traffic improvement is claimed; measure later with non-Pakistan GSC data after an approved release and sufficient time.
 
 ### Exact next action
-- Finish regression checks and open the feature PR for staging/preview review. Report any failing check honestly and fix before presenting the preview.
+- User reviews the staging preview and PR #89. Merge/deploy only after explicit approval.
