@@ -337,3 +337,90 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 ```
 
 **End of canonical project memory.**
+
+
+---
+
+# PART F — COMPREHENSIVE BASELINE AUDIT (STARTED 2026-11-15)
+
+## 17. Audit mandate and safety
+- User explicitly requested one final, comprehensive whole-site baseline audit covering visual design, UX, analytics, keyword research, logo/brand/trust, SEO, technical optimization, mobile/desktop speed, and homepage speed.
+- This is an inspection and documentation project, not a redesign or rebuild.
+- **No live-site edits, code edits, production deployments, or merges are authorized by the audit request.** Any future implementation requires a separate staging/preview workflow and explicit user approval before production.
+- The audit is being conducted in evidence-led phases. Each completed section must be recorded here with date, scope, evidence, limitations, findings, status, and exact next step.
+- After this baseline is complete, do not repeat it wholesale. Recheck only the relevant issue when new evidence, a regression, a user request, or a scheduled review justifies it.
+- Keep Pakistan excluded from every GSC/GA4/keyword/traffic analysis.
+
+## 18. Audit phase 1 — initial technical crawl and analytics baseline (2026-11-15)
+
+### Scope and tools
+- OpenSEO project: ZemTools, project ID `8639ce93-3703-4454-9115-a01524dbd9e6`, default market US English.
+- Site crawl: `https://zemtools.com/`, audit ID `f12fa16d-3e33-4f48-a846-ce881e8b4eba`.
+- Crawl completed: 50/50 pages. The available plan capped the crawl at 50 pages; the crawler reported 247 URLs not crawled. This is a partial crawl, not a full-site audit.
+- Lighthouse: requested, but 0/20 runs completed and 20/20 failed. No Lighthouse score or Core Web Vitals conclusion is available from this run.
+- A JavaScript-rendered crawl was attempted first but refused because the connected OpenSEO organization lacked the required credits. A non-rendered crawl then completed.
+- Firecrawl live homepage screenshot/branding scrape was attempted but did not run because the connected account had insufficient credits. Do not claim visual screenshot inspection was completed.
+- OpenSEO keyword research and SERP/backlink calls were blocked by insufficient credits. No paid keyword metrics, SERP dataset, or backlink profile has been obtained yet.
+
+### Crawl findings — raw crawler output, requires source-level validation
+- 39 issues across the 50-page crawl:
+  - 19 reported critical broken internal links.
+  - 19 reported 4xx broken-page records.
+  - 1 crawl-page-limit warning (50 pages reached; 247 URLs not crawled).
+- The 19 broken-link reports cluster around category/tool pages linking to paths such as:
+  - `/business-hours-calculator/about/`, `/business-hours-calculator/privacy/`, `/business-hours-calculator/tools/`, `/business-hours-calculator/contact/`, and category paths nested beneath `/business-hours-calculator/`.
+  - Similar nested paths under `/time-calculator/`.
+  - `/aspect-ratio-calculator/tools/`.
+- These may indicate relative navigation URLs being resolved against nested tool-page URLs, but this is not yet confirmed. Inspect the live source and repository header/navigation implementation before classifying as a real production bug. Do not blindly fix from crawler output alone.
+- Crawler-confirmed main routes in the sample returned HTTP 200 and were marked indexable, including homepage, About, Contact, Privacy, Terms, Tools directory, category pages and sampled calculators.
+- Sampled page titles/meta descriptions were populated; one H1 was detected on each sampled successful page. The crawler reported zero image elements on these pages, which may be a parser limitation or reflect the page markup; verify visually/source-side before conclusions.
+- Homepage crawl data: title `ZemTools | Practical Online Tools & Calculators`; meta description `Free practical online calculators and utility tools for math, construction, electrical, developer, and everyday tasks.`; 457 words; 1 H1; 16 internal links; HTTP 200; response time 18 ms as measured by this crawler. This is not a Core Web Vitals or PSI measurement.
+- Slowest sampled crawler response: Time Calculator 119 ms. These are single crawler response times, not user-perceived page load or LCP.
+
+### GSC baseline — Pakistan excluded
+- Property: `sc-domain:zemtools.com`.
+- Period returned: 2026-08-12 through 2026-11-12 (GSC Pacific Time; recent data may be incomplete).
+- Page dimension with country filter notEquals Pakistan: 25 rows. Homepage 2 clicks / 16 impressions / average position 15.6. Fence Calculator 45 impressions / average position 8.0. Gravel Calculator 54 impressions / average position 15.0. Remove Line Breaks 330 impressions / position 83.9. Time Calculator 96 impressions / position 40.4. Wire Size Calculator 172 impressions / position 75.4.
+- Query dimension with country filter notEquals Pakistan: 261 rows. Visible branded query `zemtools`: 2 clicks / 12 impressions / position 1.3. Other query examples/signals include fence material calculator (16 impressions, position 6.8), wood fence material calculator (11, position 4.6), gravel calculator tons (21, position 10.5), gravel base calculator (10, position 5.3), remove duplicate lines online (12, position 9.6), duplicate line remover online (4, position 7), and time calculator (25, position 35.7).
+- Country dimension was separately inspected to validate filtering. Pakistan was present in the unfiltered country report and is excluded from the page/query filtered reports. Do not quote Pakistan figures in user-facing analytics.
+- Query/page report totals may not reconcile with aggregate totals because GSC suppresses anonymized query data and applies row limits. Do not sum visible query rows as the full site's total.
+
+### GA4 baseline — Pakistan excluded
+- Property: `Zemtools Website`, ID `properties/563701545`.
+- Organic Search country breakdown, last 28 complete property days: 2026-10-18 through 2026-11-14; property timezone Asia/Karachi.
+- United States: 6 active users, 6 sessions, engagement rate 0%, 0 key events. Pakistan was present in the raw report but is excluded from this analysis and all interpretation.
+- Very small sample; do not make strong behavioral conclusions.
+- Measurement health: one web stream, measurement ID `G-LX61P24FYK`, enhanced measurement enabled (scrolls, outbound clicks, site search, video engagement, file downloads, page changes, form interactions); one configured key event named `purchase`; zero issues reported by the measurement-health tool. This does not prove all desired tool-use events are implemented or firing correctly; event-level validation remains pending.
+- Stream default URI reported as `https://www.zemtools.com`, while the audited public domain is `https://zemtools.com`. Verify www/non-www canonical and redirect behavior before classifying as a configuration issue.
+
+### GitHub history and open change
+- PR #71 remains **OPEN, NOT MERGED**, head `14afd931ff69f85673b7bb3dd995ffc552a6cf73`, base `main` at `57b745f0cc8154701c3ee966530db08db3e4817d`.
+- PR #71 changes 9 files, including homepage script loading, shared header behavior, test scripts, CI workflow and validators. Its scope is not merely a one-line performance tweak.
+- The user previously asked to leave the live site unchanged regarding performance. Do not merge PR #71 as part of this audit. Keep it separate and do not treat its changes as production behavior.
+- PR #71 status response showed no commit statuses in the current status read. Earlier handover recorded a Foundation Check pass; re-verify current workflow evidence before any future decision.
+- PR #72 (canonical log) was merged into main on 2026-11-15; merge commit `9ea0c75cc59e300578a61bad2b9c567eb40d46bd`.
+
+### Phase 1 decisions
+- **Do not fix the crawler's broken-link cluster yet.** First inspect actual rendered URLs/source to distinguish real relative-link defects from crawler resolution behavior.
+- **Do not optimize Fence/Gravel generically.** Their repeated optimization history remains protected; current GSC values are baseline evidence only.
+- **Do not make performance claims from crawler response milliseconds.** Lighthouse failed completely; PSI has not been independently measured in this phase.
+- **Keyword research, SERP competitor analysis, backlink profile and visual screenshot review remain BLOCKED by tool-credit availability**, not completed.
+- **No live or repository code was changed in this audit phase.** Only this project log is being updated on a feature branch.
+
+### Next audit phase
+1. Inspect repository source for shared header/navigation link construction and compare it with the crawler's reported nested 404 targets.
+2. Verify sitemap, robots.txt, www/non-www redirects, canonical tags, HTTPS and indexability.
+3. Inspect homepage and representative tool pages on desktop and mobile visually when screenshot/browser access is available.
+4. Validate tool behavior, formulas, edge cases, keyboard accessibility, mobile layouts, search/menu and ad placement.
+5. Re-run Lighthouse/PSI with a working provider and report mobile and desktop separately.
+6. Resume keyword/competitor/backlink research when credits or another reliable source are available; no invented volume/KD/CPC values.
+7. Continue with trust, privacy, legal, logo, favicon, structured data, AdSense and monetization review.
+
+## 19. 2026-11-15 — Audit session handover
+- Audit baseline started at user's explicit request.
+- Canonical file read from main before work.
+- Current first-party GSC/GA4 data retrieved with Pakistan excluded.
+- OpenSEO crawl completed at the 50-page plan limit; 247 URLs remained uncrawled; Lighthouse failed 20/20.
+- Keyword/SERP/backlink research and live screenshot extraction could not run because the connected research services reported insufficient credits.
+- PR #71 checked and remains open/unmerged; do not merge during audit.
+- Exact next step: source-level validation of the reported broken-link cluster, followed by URL/canonical/robots/sitemap checks. No code changes until the audit findings are validated and the user separately approves implementation.
