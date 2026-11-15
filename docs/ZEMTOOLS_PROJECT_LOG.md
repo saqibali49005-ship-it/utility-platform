@@ -692,3 +692,60 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Header/footer, other tool functionality, routes, redirects, AdSense configuration and unrelated calculators were not changed by this feature.
 - Do not repeat this feature implementation absent a reproducible bug, meaningful user feedback or new evidence.
 - PR #89: merged; main branch contains the feature. Production URL: https://zemtools.com/time-calculator/
+
+
+## 2026-11-16 — Fresh growth review and deliberate observation period
+
+### User instruction
+- User explicitly instructed: **pages already worked on must not be edited again now; wait for their results first**.
+- This is a binding anti-repetition decision. No page content, calculator logic, metadata, shared header/footer, styling, navigation, or production behavior was changed during this review.
+- Pages with recent substantive work remain in an observation period. Reopen only for a reproducible bug/regression or after a later measurement window provides new evidence.
+
+### Search Console snapshot
+- Property: `sc-domain:zemtools.com`; Search type: Web; country filter excludes Pakistan.
+- Latest complete available period at review time: **2026-10-16 to 2026-11-12** (Search Console lag means the newest ~3 days are not included).
+- Date-dimension aggregate: **684 impressions, 4 clicks** across 28 days.
+- Period comparison:
+  - 2026-10-16 to 2026-10-29: 123 impressions, 2 clicks; impression-weighted average position approximately 15.7.
+  - 2026-10-30 to 2026-11-12: 561 impressions, 2 clicks; impression-weighted average position approximately 38.9.
+- Interpretation: impressions increased substantially, but clicks did not. The average position became worse because more impressions appeared for lower-ranking queries. This is an early visibility expansion, **not demonstrated organic growth or a ranking improvement**.
+- The date report contains 4 clicks, while query/page dimension reports show zero clicks on their visible rows. Treat query/page click attribution as incomplete (for example, anonymized/low-volume queries); do not imply the site had no clicks.
+- Page-dimension rows:
+  - Wire Size Calculator: 172 impressions, 0 clicks, average position 75.4.
+  - Time Calculator: 95 impressions, 0 clicks, average position 40.8.
+  - Conduit Fill Calculator: 15 impressions, 0 clicks, average position 75.3.
+  - Calculator: 10 impressions, 0 clicks, average position 51.1.
+  - Other visible pages had smaller samples.
+- Query/page samples include:
+  - Wire Size themes: `air compressor wire size calculator` (4 impressions, position 16), `conductor sizing calculator` (2, position 9), `cable sizing calculator usa` (2, position 22), and broader wire/cable-size variants.
+  - Conduit Fill themes: `raceway fill calculator` (1, position 14), `raceway calculator` (1, position 34), plus conduit sizing variants.
+  - Business-hours theme: `workday calculator` (1 impression, position 5).
+  - Time Calculator query examples include `time calculator` (24 impressions, position 37.1) and other time-related variants.
+- These small query samples are discovery signals only, not stable rank evidence or proof of demand at scale.
+
+### GA4 snapshot and data-quality caveat
+- Property/account: Zemtools Website (`563701545`); date request 2026-10-16 to 2026-11-15; filters: hostname exactly `zemtools.com`, country excludes Pakistan.
+- The connector returned only **2026-11-11 to 2026-11-15** (5 daily rows), not the full requested date window:
+  - Daily active users/sessions: 4, 6, 13, 29, 78; total 130.
+  - Engaged sessions: 0, 1, 0, 1, 2; total 4.
+  - Page views: 4, 8, 13, 29, 78; total 132.
+- Country rows (Pakistan excluded) were led by Singapore (51) and Japan (42); United States showed 6. Most landing-page rows were attributed to Direct. The unusually close match among users, sessions and page views, very low engagement, concentrated country mix, and missing earlier dates mean this dataset is **not reliable enough to call genuine audience growth**. Possible automated/test activity is an unconfirmed hypothesis, not a verified cause.
+- Production hostname filter was applied to keep `.pages.dev` preview/test hostnames out. Do not report the 130 as verified human visitors or organic visitors. Recheck after a fuller, cleaner period.
+
+### Anti-repetition and observation register
+- **Time Calculator** — recent multi-duration mode release, PR #89, merged/deployed 2026-11-16. **Wait for results; do not optimize again now.**
+- **Duplicate Line Remover** — recent three-result-mode release, PR #82, merged/deployed 2026-11-15. **Wait for results; do not optimize again now.**
+- **Wire Size Calculator** — content/guidance and worked-example update commit `638350cc395a9e3b259364e94e92ce0877fa6bc3` on 2026-11-14. It has the largest visible page impression count in this GSC snapshot, but it was just edited. **Wait for results; do not reopen based on this same snapshot.**
+- **Conduit Fill Calculator** — electrical guidance/reference update commit `7f628041f092f4a04c39724ac9dcf050560725eb` on 2026-11-13. **Wait for results.**
+- **Business Hours Calculator** — workday guidance update commit `2f9d01391aa6c3a753dc48867647482ef8d823b0` on 2026-11-14. **Wait for results.**
+- **Homepage** — search-suggestion clipping fix PR #84 merged/deployed 2026-11-15; homepage search UI is in observation period.
+- **Fence Calculator / Gravel Calculator** — user-reported repeated optimization rounds remain protected; no generic re-optimization.
+- **Calculator page** — recent engine-foundation work and shared page changes in commits around 2026-11-13/14; do not assume it is untouched. Wait for its recent changes to be measured.
+- PR #80 eight-tool browser interaction coverage is now **merged** (PR merge commit `1db97293e41fc5f1dc8f9d585c578913bd70d139`). This adds regression protection; it does not itself claim a ranking or traffic improvement.
+- Review of the visible GSC page opportunities found that the highest-impression candidates are all in the recent-work observation register above. Remaining visible page/query samples are too small to justify a new page change now.
+
+### Decision and exact next action
+- **Decision: No page changes now.** Protect recently worked pages and allow enough time for search engines/users to respond.
+- Continue monitoring only: collect a later complete GSC window (Pakistan excluded) and clean production-only GA4 data (Pakistan and preview hostnames excluded). Compare the same pages against their pre-change baseline where dates permit.
+- Do not select a page for another optimization merely because it has impressions. Require a new, specific issue or a sustained result after the observation period.
+- Production site unchanged by this review. This entry is a documentation-only update.
