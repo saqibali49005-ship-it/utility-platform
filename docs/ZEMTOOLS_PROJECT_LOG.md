@@ -424,3 +424,14 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Keyword/SERP/backlink research and live screenshot extraction could not run because the connected research services reported insufficient credits.
 - PR #71 checked and remains open/unmerged; do not merge during audit.
 - Exact next step: source-level validation of the reported broken-link cluster, followed by URL/canonical/robots/sitemap checks. No code changes until the audit findings are validated and the user separately approves implementation.
+
+
+### Phase 1 follow-up — validation of the reported broken-link cluster (2026-11-15)
+- Source inspection found that the sampled tool pages (including Business Hours Calculator, About, Privacy, Terms and Tools directory) contain `<base href="/">`.
+- Their visible shared navigation/footer contains relative links such as `tools/`, `about/`, `contact/`, `privacy/` and `terms/`. In a real browser, the document base URL makes these resolve from the domain root, not from the nested calculator path.
+- The OpenSEO crawl reported those same links as nested paths (for example `/business-hours-calculator/about/`) and 404s. Given the root base tag in source, this cluster is **likely a crawler base-URL handling false positive**, not yet a confirmed live navigation defect.
+- Status changed: do not count the 19 nested-path link errors as verified production bugs. Mark them **Needs browser verification / likely false positive**. The crawl's 50-page limit remains a real coverage limitation.
+- Homepage source uses a separate static header/footer and root-relative paths in some places, while also carrying relative paths from the homepage root. No production changes were made.
+- Logo source assets exist: `zemtools-logo.svg` (190×48 horizontal lockup) and `zemtools-logo-square.svg` (512×512 mark); favicon.svg currently contains the same square mark. This confirms asset presence only, not visual quality or legibility at real sizes. Visual inspection is still pending.
+- `robots.txt` source is permissive for `User-agent: *` and declares `https://zemtools.com/sitemap.xml`. Sitemap currently lists 31 URLs; only the homepage entry has a `lastmod` value. This is an observation, not a recommendation to add lastmod to every URL.
+- Sampled category/tool pages use `<base href="/">`, canonical URLs on the non-www `https://zemtools.com` host, and index/follow directives. Need live redirect and browser checks to confirm www/non-www behavior.
