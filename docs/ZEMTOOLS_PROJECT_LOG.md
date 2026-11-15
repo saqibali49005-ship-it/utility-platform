@@ -398,15 +398,15 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 | P2 | Replace old “Utility Platform” social-preview image with current ZemTools branding | Pending | Prepare a separate preview change; verify OG/Twitter image metadata and actual rendered preview |
 | P2 | AdSense account / Auto ads / ads.txt / privacy wording reconciliation | Blocked on account-level evidence and the exact publisher record | Verify account state and required ads.txt line before changing anything |
 | P2 | Dedicated browser regression files for eight pages | Pending | Add missing page-specific coverage without duplicating the sitewide responsive suite |
-| P2/P3 | GA4 event-level production validation | Partially verified in browser tests; live event collection still unverified | Inspect actual non-Pakistan events and key-event setup |
+| P2/P3 | GA4 production event collection | **Completed — Verified at property/configuration and event-receipt level.** Production-only reads now filter `hostname = zemtools.com` and exclude Pakistan. Nov 11–14 complete data recorded 8 `tool_calculate` events from 4 active users; engagement and traffic-quality caveats are documented in the Nov 15 audit below. Existing preview-host exclusion code is already merged/deployed; do not repeat. Custom event parameters remain unregistered as GA4 custom dimensions. |
 | P2/P3 | Official PSI / Lighthouse / CrUX and paid keyword/backlink research | Blocked by unavailable quota/credits in the prior audit | Retry only when valid access is available; do not invent metrics |
 | P3 | Full accessibility / keyboard / axe checks and broader orphan discovery | Pending | Schedule after P1/P2 items and when suitable tooling is available |
 | Postponed | Full PWA / offline conversion | Remains postponed | Revisit only with non-Pakistan repeat-use or user-demand evidence |
 
 ### Handover / exact next step
-- PR #74 remains open and unmerged. The preview URL is for user review only.
+- This was an earlier handover and is superseded by the approved/merged/deployed PR #74 section below.
 - Do not merge, deploy or change production without the user's explicit approval.
-- After review/approval of PR #74, continue with the next P2 audit priority: the outdated social-preview image. Do not reopen Fence or Gravel generic SEO optimization without fresh non-Pakistan evidence.
+- Historical next steps were subsequently completed: PR #74 merged/deployed, PR #76 social-preview refresh merged/deployed. Do not repeat those items; keep the anti-repetition rules for Fence/Gravel.
 
 
 ---
@@ -540,7 +540,7 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Eight utility browser regressions: **Completed — Verified, merged and deployed; do not repeat** absent a new regression.
 - Fence/Gravel generic optimization, header/footer redesign, performance changes and PWA/offline remain protected by the existing anti-repetition/postponement rules.
 - Pakistan remains excluded from all GSC/GA4/SEO reporting.
-- PR #80 is already merged/deployed with explicit approval; no further production change is authorized by this handover.
+- PR #80 is already merged/deployed with explicit approval. GA4 review below was read-only; no GA4 property setting or production code was changed.
 
 
 ---
@@ -578,5 +578,54 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Keep the eight new browser tests in the Foundation Check workflow.
 - Continue with the next evidence-backed backlog item; the previously recorded AdSense Console/crawler state and production GA4 event collection remain unverified. For GA4 production analysis, use `hostname = zemtools.com` and continue excluding Pakistan.
 - Preserve all existing anti-repetition rules: no generic Fence/Gravel re-optimization, no unrequested header/footer changes, no performance changes without fresh evidence, and no PWA/offline work without repeat-use demand.
+
+
+---
+
+## 2026-11-15 — GA4 production event collection and traffic-quality audit
+
+### Status and scope
+- **Status:** **Completed — Verified as a read-only analytics audit.** No GA4 Admin setting, event configuration, website code or production asset was changed.
+- GA4 property: `Zemtools Website`, property ID `properties/563701545`.
+- Web stream: `Zemtools`, stream ID `16316315184`, measurement ID `G-LX61P24FYK`.
+- Stream default URI reported by GA4 Admin: `https://www.zemtools.com`. The project's canonical production hostname used for this report is `zemtools.com`.
+- **Mandatory report filters:** `hostname = zemtools.com`; country `neq Pakistan`.
+- Latest complete audit window available at review time: **2026-11-11 through 2026-11-14 inclusive**. Nov 15 is recorded separately as incomplete intraday data; do not compare it as a complete day.
+
+### Complete-day production results (Nov 11–14; Pakistan excluded)
+- Aggregate production-only GA4 result: **51 active users, 52 sessions, 54 page views, 2 engaged sessions**, and average engagement time **0.5686 seconds per active user** (approximately 0.57 seconds).
+- Event totals: `page_view` 54; `first_visit` 50; `session_start` 50; `user_engagement` 19; `scroll` 8; `tool_calculate` **8** from **4 active users**. No `tool_generate` event was returned in this complete-day window.
+- The 8 calculation events were on `/calculator/` (5) and `/time-calculator/` (3).
+- Session source/medium breakdown: `(direct) / (none)` 50 sessions; `chatgpt.com / ai-assistant` 1 session; staging Vercel referral `zemtools-staging-5nxabyn6g-saqib-260c.vercel.app / referral` 1 session. Do not infer source quality from these small counts.
+- Engagement is extremely low: 2 of 52 sessions were engaged (about 3.8%). The observed session pattern and short average engagement make traffic quality uncertain. Treat the 51 users as **GA4-reported active users**, not independently verified human visitors or SEO growth. Automated, preview, monitoring or very short user visits cannot be conclusively distinguished from this report alone.
+
+### Nov 15 intraday signal — not a complete day
+- The partial Nov 15 production-host read (`hostname = zemtools.com`, Pakistan excluded) returned **77 active users, 77 sessions and 77 page views**, 1 engaged session and average engagement time **1.3377 seconds**.
+- It also returned `tool_calculate` **54 events from 15 active users** and `tool_generate` **3 events from 1 active user**. Events appeared on multiple tool paths, including Conduit Fill, Calculator, Time, Pilot Hole, Aspect Ratio, Paint, Wire Size, Business Hours, Gravel, Fence and UUID Generator.
+- Geography was concentrated in Singapore (39 sessions), Japan (26), South Korea (6) and Taiwan (4), with one session each from France and the United States. All 77 sessions were desktop; 76 were reported as Chrome.
+- This is an unusual pattern: one page view per session, almost no engaged sessions, very short engagement time, and a concentrated geography/device profile. It may include automated or synthetic activity. **Do not report this as proven user growth or real customer usage.** Wait for complete-day data and corroborating behavior before drawing conclusions.
+- One page view on Nov 15 was also observed on a non-production preview hostname (`ade63093.zemtools-review.pages.dev`). Keep the exact production hostname filter even after the code-side preview guard; old preview snapshots may remain accessible.
+
+### Preview/test hostname contamination — quantified
+- For Nov 11–14 with Pakistan excluded, the GA4 property returned **216 page views across 42 hostnames**. Only **54 page views** belonged to `zemtools.com`; the other **162 page views** came from non-production hosts, mainly Cloudflare Pages `.pages.dev` review/live/test previews.
+- This confirms that property-wide or country-only GA4 totals materially overstate production activity. Always add the exact production hostname filter for ZemTools reporting. Never sum per-host active users as though they were globally unique.
+
+### Tracking implementation and existing fix — do not repeat
+- Current `master-ui.js` initializes GA4 only when `location.hostname` is `zemtools.com` or `www.zemtools.com`; the tracking handler emits `tool_calculate` or `tool_generate` with `action_type`, `tool_name`, `tool_path`, `button_id` and `button_label`.
+- This production-host-only guard was already implemented in commit `ffd58c7811cc9fb214699d3f8ff1a88c46cc784c` (“Keep production analytics off preview hosts”), merged through **PR #57** at `3fdd514e6acf1752b749246f7d53ca48a178553c` on 2026-11-14. The merge's Cloudflare Production Deploy run `43603223143` and Live Redirect Smoke Test `43603223145` both succeeded. The later Nov 15 production deployment on merge commit `1db97293e41fc5f1dc8f9d585c578913bd70d139` also succeeded (run `43718038298`).
+- The existing browser test `tests/ga4-tool-tracking.browser.mjs` validates the local `dataLayer` event pushes and preview navigation behavior; it deliberately aborts the external Google tag script. Therefore the browser test by itself is **not** proof of data reaching Google Analytics. The actual GA4 property now shows the live `tool_calculate` and `tool_generate` events, which provides the missing event-receipt evidence.
+- The preview-host exclusion is already in main and in the approved deployed production code. **Do not reimplement or repeat this fix** unless new GA4 evidence shows current production code is again sending preview traffic.
+
+### GA4 Admin configuration findings
+- One web stream; Enhanced Measurement is enabled, including scrolls, outbound clicks, site search, video engagement, file downloads, page changes and form interactions. Measurement-health response reported **0 configuration issues**.
+- GA4 currently has **one active key event: `purchase`**. `tool_calculate` and `tool_generate` are tracked events but are not key events. Do not promote tool-use events to key events without an explicit business/reporting decision.
+- GA4 currently has **zero custom dimensions**. The event parameters `tool_name`, `tool_path` and `action_type` are sent by code but are not registered as custom dimensions. Consequently, standard GA4 reporting cannot yet offer clean tool-name/action breakdowns from those parameters. The standard `page_path` dimension can still be used for page-level event reporting.
+- **Proposed, not implemented:** register event-scoped custom dimensions for `tool_name`, `tool_path` and `action_type` if the user approves a GA4 Admin configuration change. This is a read-only audit outcome, not permission to modify the connected GA4 property.
+
+### Exact next action / anti-repetition
+- Use complete-day GA4 data after Nov 15 with both `hostname = zemtools.com` and Pakistan excluded to evaluate the effect of the production-host guard and the quality of new tool events.
+- Keep the old Nov 11–14 all-hostname preview traffic out of production growth claims; it is historical contamination, not new human traffic.
+- If tool-by-tool reporting is required, ask for approval before registering the three custom event dimensions. Do not re-edit `master-ui.js` or repeat PR #57's existing production-host guard absent a new regression.
+- No GA4 settings, website code or production assets were changed during this audit.
 
 **End of canonical project memory.**
