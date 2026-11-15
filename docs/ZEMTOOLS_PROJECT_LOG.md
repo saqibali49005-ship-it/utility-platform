@@ -447,36 +447,39 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 
 ---
 
-## 2026-11-15 — P2 social-preview branding refresh (preview)
+## 2026-11-15 — P2 social-preview branding refresh (production)
 
 ### Task status
-- **Status:** **In Progress — Implemented in preview; not deployed**.
-- **PR #76:** https://github.com/saqibali49005-ship-it/utility-platform/pull/76
-- **Branch:** `preview/zemtools-social-preview-refresh-2026-11-15`
-- **Code commit:** `4bb1ad4cc11eaafde0ce5f9b2139771a8b2e822e`
-- **Preview aliases:**
-  - https://preview-zemtools-social-prev.zemtools-review.pages.dev
-  - https://preview-zemtools-social-prev.zemtools-live.pages.dev
-  - https://preview-zemtools-social-prev.zemtools-pages-test.pages.dev
+- **Status:** **Completed — Production deployment verified**.
+- **PR #76:** https://github.com/saqibali49005-ship-it/utility-platform/pull/76 — merged after the user's explicit “Live ker do” approval.
+- **Feature branch:** `preview/zemtools-social-preview-refresh-2026-11-15`
+- **Merge commit on main:** `64b293bd98ff67d79bf602d0237f0099868fb2c5`
+- **Changed website asset:** `social-preview.png` (ZemTools-branded 1200×630 PNG).
+- **Production image URL:** https://zemtools.com/social-preview.png
 
 ### Implementation
-- Replaced the old “Utility Platform” social-preview artwork in `social-preview.png` with a ZemTools-branded 1200×630 PNG.
-- Uses the current ZemTools Z-mark/wordmark and practical-tools positioning.
-- Kept the existing `social-preview.png` path; no HTML/meta URL changes were needed.
-- Homepage OG/Twitter image metadata still resolves to the production absolute URL `https://zemtools.com/social-preview.png`. This is intentional so the production card URL remains correct after merge. Preview the new image directly at the branch-preview asset URL rather than expecting preview-host metadata to rewrite the production URL.
+- Replaced the previous generic “Utility Platform” social-preview artwork with ZemTools branding, keeping the existing root-level `social-preview.png` path.
+- Existing homepage Open Graph (`og:image`) and Twitter (`twitter:image`) metadata continue to point to the production image URL; no metadata URL change was needed.
+- This image is for link-share previews (for example Facebook, WhatsApp, LinkedIn and X), not a homepage banner or header graphic.
 
-### Verification
-- Cloudflare Pages branch preview deployments succeeded for `zemtools-review`, `zemtools-live`, and `zemtools-pages-test` on commit `4bb1ad4`.
-- Foundation Check completed successfully; all workflow steps passed, including all calculator/browser regression suites.
-- Cloudflare `validate-config` passed.
-- PR production deploy job was skipped, as expected.
-- The separate Cloudflare `Workers Builds: utility-platform` status again reported failure with build ID `b123f112-d8e7-460e-a566-eaf7c4e2e628`. The status summary did not provide a diagnostic reason. Do not claim this separate integration is fixed; the Pages previews and GitHub validation passed.
-- The source asset was locally verified as a 1200×630 PNG before committing. The preview homepage retained the expected production OG/Twitter URLs; the branch-preview asset is separately addressable at `/social-preview.png`.
+### Production deployment verification
+- Cloudflare Pages project: `zemtools-live`.
+- Production deployment ID: `9821ec03-79e2-413f-8fb4-739bcf5ab87f`.
+- Deployment source: `main`, merge commit `64b293bd98ff67d79bf602d0237f0099868fb2c5`.
+- Cloudflare deployment stages **queued, initialize, clone_repo, build and deploy** all completed successfully.
+- Cloudflare reported the production deployment alias `https://zemtools.com`.
+- GitHub Foundation Check passed; Cloudflare `validate-config` passed. The PR deploy job was skipped as expected for a pull-request run; the actual post-merge Pages production deployment is independently verified above.
+- The separate GitHub/Cloudflare `Workers Builds: utility-platform` status showed a failure without a diagnostic reason. This separate integration is not claimed fixed; it did not prevent the successful Cloudflare Pages production deployment.
+- A live Firecrawl HTTP fetch of the public asset/OG card could not be completed because the connected Firecrawl account was out of credits. The production deployment status and custom-domain alias are verified, but social-platform cache/render behavior has not been independently verified.
 
-### Production safety / exact next action
-- **Not merged. Not deployed to production.**
-- User review of PR #76 and the preview asset is pending.
-- Merge/deploy only after explicit user approval. Upon approval, verify the deployed `https://zemtools.com/social-preview.png` and inspect the public OG/Twitter card after the production update.
-- No header/footer, calculator formulas, page SEO metadata, analytics configuration, routes or redirects were changed.
+### What was not changed
+- No HTML, OG/Twitter metadata fields or metadata URLs.
+- No header/footer, calculator formulas, navigation, routes, redirects or analytics configuration.
+- No other website code.
+
+### Exact next action
+- No further production change is needed for this task.
+- If a social platform still shows the old card, refresh/re-scrape its link preview after its cache updates; do not change the live asset path.
+- Keep header/footer protected and continue the master plan with the next evidence-backed priority.
 
 **End of canonical project memory.**
