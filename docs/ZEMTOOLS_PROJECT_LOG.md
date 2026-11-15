@@ -444,4 +444,39 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Keep Pakistan excluded from all GSC/GA4/SEO analysis.
 - Keep header/footer protected and do not reopen generic Fence/Gravel optimization without new evidence.
 
+
+---
+
+## 2026-11-15 — P2 social-preview branding refresh (preview)
+
+### Task status
+- **Status:** **In Progress — Implemented in preview; not deployed**.
+- **PR #76:** https://github.com/saqibali49005-ship-it/utility-platform/pull/76
+- **Branch:** `preview/zemtools-social-preview-refresh-2026-11-15`
+- **Code commit:** `4bb1ad4cc11eaafde0ce5f9b2139771a8b2e822e`
+- **Preview aliases:**
+  - https://preview-zemtools-social-prev.zemtools-review.pages.dev
+  - https://preview-zemtools-social-prev.zemtools-live.pages.dev
+  - https://preview-zemtools-social-prev.zemtools-pages-test.pages.dev
+
+### Implementation
+- Replaced the old “Utility Platform” social-preview artwork in `social-preview.png` with a ZemTools-branded 1200×630 PNG.
+- Uses the current ZemTools Z-mark/wordmark and practical-tools positioning.
+- Kept the existing `social-preview.png` path; no HTML/meta URL changes were needed.
+- Homepage OG/Twitter image metadata still resolves to the production absolute URL `https://zemtools.com/social-preview.png`. This is intentional so the production card URL remains correct after merge. Preview the new image directly at the branch-preview asset URL rather than expecting preview-host metadata to rewrite the production URL.
+
+### Verification
+- Cloudflare Pages branch preview deployments succeeded for `zemtools-review`, `zemtools-live`, and `zemtools-pages-test` on commit `4bb1ad4`.
+- Foundation Check completed successfully; all workflow steps passed, including all calculator/browser regression suites.
+- Cloudflare `validate-config` passed.
+- PR production deploy job was skipped, as expected.
+- The separate Cloudflare `Workers Builds: utility-platform` status again reported failure with build ID `b123f112-d8e7-460e-a566-eaf7c4e2e628`. The status summary did not provide a diagnostic reason. Do not claim this separate integration is fixed; the Pages previews and GitHub validation passed.
+- The source asset was locally verified as a 1200×630 PNG before committing. The preview homepage retained the expected production OG/Twitter URLs; the branch-preview asset is separately addressable at `/social-preview.png`.
+
+### Production safety / exact next action
+- **Not merged. Not deployed to production.**
+- User review of PR #76 and the preview asset is pending.
+- Merge/deploy only after explicit user approval. Upon approval, verify the deployed `https://zemtools.com/social-preview.png` and inspect the public OG/Twitter card after the production update.
+- No header/footer, calculator formulas, page SEO metadata, analytics configuration, routes or redirects were changed.
+
 **End of canonical project memory.**
