@@ -28,6 +28,44 @@ try {
     assert.match(await page.locator('body').innerText(), /Home & Construction/);
   });
 
+  await check('SEO metadata and structured data are valid and complete', async () => {
+    const metadata = await page.evaluate(() => {
+      const scripts = [...document.querySelectorAll('script[type="application/ld+json"]')].map(node => JSON.parse(node.textContent));
+      return { title: document.title, description: document.querySelector('meta[name="description"]')?.content || '', robots: document.querySelector('meta[name="robots"]')?.content || '', schemas: scripts.map(x => x['@type']) };
+    });
+    assert.match(metadata.title, /Spreader Calibration Calculator.*Drop.*Rotary/i);
+    assert.match(metadata.description, /drop or rotary spreader/i);
+    assert.equal(metadata.robots, 'index,follow');
+    assert.ok(metadata.schemas.includes('WebApplication'));
+    assert.ok(metadata.schemas.includes('BreadcrumbList'));
+  });
+
+  await check('rotary effective-swath guide and extension reference are present', async () => {
+    assert.match(await page.locator('body').innerText(), /How to Measure Rotary Spreader Effective Swath Width/i);
+    assert.match(await page.locator('body').innerText(), /half the centre-tray amount/i);
+    assert.equal(await page.locator('a[href*="agrilifeextension.tamu.edu"][href$="spreadercalibration.pdf"]').count(), 1);
+  });
+
+  await check('category and all-tools discovery pages link this tool and directory schema matches 21 tools', async () => {
+    const categoryResponse = await page.request.get(baseUrl + '/home-construction/');
+    const categoryHtml = await categoryResponse.text();
+    assert.equal(categoryResponse.status(), 200);
+    assert.ok(categoryHtml.includes('href="/spreader-calibration-calculator/"'));
+    assert.ok(categoryHtml.includes('<h2>Spreader Calibration Calculator</h2>'));
+    const directoryResponse = await page.request.get(baseUrl + '/tools/');
+    const directoryHtml = await directoryResponse.text();
+    assert.equal(directoryResponse.status(), 200);
+    assert.ok(directoryHtml.includes('href="/spreader-calibration-calculator/"'));
+    assert.ok(directoryHtml.includes('All 21 tools are linked directly above.'));
+    const marker = '<script type="application/ld+json">';
+    const start = directoryHtml.indexOf(marker);
+    const end = directoryHtml.indexOf('</script>', start);
+    assert.ok(start >= 0 && end > start);
+    const listSchema = JSON.parse(directoryHtml.slice(start + marker.length, end));
+    assert.equal(listSchema.mainEntity.numberOfItems, 21);
+    assert.equal(listSchema.mainEntity.itemListElement[0].url, 'https://zemtools.com/spreader-calibration-calculator/');
+  });
+
   await check('drop-spreader before/after test calculates rate, target weight and bag quantity', async () => {
     await page.locator('#rateValue').fill('2.5');
     await page.locator('#beforeWidth').fill('2');

@@ -53,6 +53,7 @@ Before recommending, planning, coding, changing, merging or deploying anything:
 8. Be a candid business partner. Challenge weak ideas and say no when an idea wastes time/money or risks site stability. Do not agree automatically.
 9. Do not reverse a previous decision without explaining what new evidence or changed condition justifies it.
 10. Preserve working parts of the website. Do not redesign stable components merely for novelty.
+11. **Strictly relevant Related Tools rule — mandatory.** A page’s “Related Tools” / “Related Calculators” section may contain only tools that solve the same user task or a genuine next step in the same end-to-end workflow. Merely sharing a broad topic, category, audience, or keyword is not enough. Before adding links, inspect the current catalog and page behavior. If no existing tool genuinely qualifies, omit the section rather than filling it with weak recommendations or placeholders. When a future tool creates a real workflow relationship, add the link only then, and verify both destination and suitability. Apply this rule to every new tool and to future updates of existing pages. Category/directory listings are not Related Tools sections.
 
 ## 3. Global analytics and SEO filter — mandatory
 
@@ -1223,3 +1224,34 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - **Preview URL:** https://pr-90-utility-platform.saqibali49005.workers.dev/spreader-calibration-calculator/
 - **PR:** #90 remains open and draft for user review. Cloudflare's production deploy job was skipped for the PR. The change is not merged and the production site has not been changed.
 - **Remaining approval gate:** user reviews the preview and explicitly approves before any merge/production deployment.
+
+
+## 2026-11-16 — Spreader Calculator deep SEO and site-integration audit
+
+### Audit findings and decisions
+- Re-audited the Spreader page, central catalog, category page, All Tools directory, sitemap, redirect map, shared runtime and existing page conventions on PR #90 before edits.
+- No existing tool was found that genuinely performs spreader calibration or a true next step in the same workflow. Sod Staple Calculator shares a broad lawn/turf topic but estimates staple quantities for sod installation; it is not a calibration companion. The Spreader page therefore has **no Related Tools section** rather than an irrelevant recommendation.
+- Fixed a genuine internal-link gap: the central catalog and dynamic homepage/search discovery included the new calculator, but manually authored Home & Construction category links/cards did not. Added contextual internal linking and a direct category card.
+- Found stale static HTML and structured data in All Tools: the JavaScript-rendered list reflected the central catalog, but the no-JavaScript fallback and CollectionPage ItemList still declared 20 tools. Updated the fallback and JSON-LD to 21 items.
+- Added a step-by-step rotary effective-swath measurement guide and matching FAQ using NC State Extension’s collection-tray method (identical trays; odd-numbered row; 2-ft centres; repeated passes; compare outer trays with half the centre amount; use effective swath for pass spacing). Added Texas A&M AgriLife Extension as an additional source reference.
+- Refined title, description, Open Graph and Twitter metadata; added the free-access WebApplication property; retained the canonical URL and breadcrumb. Existing page already includes calibration formulas, examples, method choices, FAQs and product-label/manual cautions.
+- Central catalog already exposes the tool through homepage newest cards, global search, All Tools live rendering and category counts. Sitemap and legacy .html 301 redirect were already present. No global header/footer/runtime change was necessary.
+
+### Permanent Related Tools policy
+- Added mandatory rule 11 to Part A, Section 2. Every new tool and future page update must include only genuine task/workflow companions in Related Tools sections. Broad topical/category similarity is insufficient. Omit the section if no qualifying tool exists. Category and directory listings remain navigation/discovery features, not Related Tools sections.
+
+### Files changed on isolated staging branch
+- spreader-calibration-calculator/index.html
+- home-construction/index.html
+- tools/index.html
+- tests/spreader-calibration.browser.mjs
+- docs/ZEMTOOLS_PROJECT_LOG.md
+
+### Validation status
+- Added browser checks for page metadata/JSON-LD parsing, effective-swath guidance/source, category/directory static links and synchronized All Tools ItemList count.
+- Browser suite now has 11 checks. This audit commit must pass Foundation and Cloudflare preview workflows before it is considered verified.
+- Existing calculator unit/browser checks remain in the suite. Production remains untouched.
+- These improvements address search-intent clarity, useful content and crawlable linking. Google indexing, rich-result display, rankings and field Core Web Vitals cannot be guaranteed by code alone; verify after deployment using Search Console and real-user data.
+
+### Release gate
+- PR #90 remains draft and unmerged. The audit commit must pass automated CI and preview review, then receive the user's visual approval. No merge or production deployment without explicit user approval.
