@@ -518,3 +518,114 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Identified a Foundation Check blocker (document is not defined) and a docs-only push triggering a production Worker redeploy. No code fixes were applied.
 - Visual screenshot review, mobile/desktop Lighthouse, real browser interaction, broad keyword volumes/KD/CPC, competitor SERP analysis and backlink review remain pending or blocked by tool credits.
 - Exact next audit phases: visual/UI and interaction review; tool formula/edge-case review; keyword/competitor research when research credits become available; then brand/trust, privacy/AdSense configuration verification, and PageSpeed/Core Web Vitals with an available provider.
+
+
+---
+
+## 22. Audit phase 3 — visual UX, tool-page review, accessibility and query-to-page analysis (2026-11-15)
+
+### Visual evidence inspected with Cloudflare Browser Rendering
+All screenshots are read-only captures of the current live site. No files or production settings were changed.
+
+- Homepage desktop: 1365×900 viewport, plus full-page desktop capture.
+- Homepage mobile: 390×844 viewport.
+- All Tools directory desktop: 1365×900 viewport.
+- Business Hours Calculator desktop: 1365×900 viewport.
+- Business Hours Calculator mobile: 390×844 viewport.
+- A browser accessibility tree was retrieved for Business Hours Calculator in a 390×844 viewport.
+
+### Homepage and All Tools — visual observations
+- Homepage displays a clear brand/header, single prominent H1, explanatory text, central search, category shortcut row, featured tools, category directory, platform explanation panel, and footer.
+- Desktop visual hierarchy is consistent: logo/wordmark, navigation, hero, search, categories, featured cards and footer use a consistent blue/white visual system. No obvious broken alignment or major visual defect was seen in the reviewed desktop/full-page capture.
+- Mobile homepage keeps the logo, search and menu visible; the hero text and search field fit the 390 px viewport in the inspected capture.
+- Mobile category shortcuts are intentionally horizontally scrollable: source CSS sets a non-wrapping flex row, horizontal overflow, hides the scrollbar, and gives cards a minimum width of 155 px. The partially visible next card in the screenshot is therefore consistent with the designed swipe row, not confirmed page overflow. The hidden scrollbar means the swipe affordance is subtle; record as a small discoverability trade-off, not a defect.
+- All Tools desktop page shows the directory introduction, four category filters, search field, count of 20 tools, and a three-column tool-card grid. Layout and spacing appeared orderly in the captured viewport. Mobile directory layout and actual search/filter interaction were not visually or manually clicked in this phase.
+
+### Business Hours Calculator — visual and interaction structure
+- Desktop screenshot shows a two-column layout: business-time calculator on the left and weekly work-schedule settings on the right. The heading, breadcrumb, explanatory callout, date fields, mode buttons and reset action are visually clear.
+- Mobile screenshot shows the calculator and schedule content stack into a single-column flow; the title, description, callout, date fields and calculation modes remain readable at 390 px.
+- The weekly schedule table has two work periods per day and a minimum width of 520 px inside a horizontally scrollable region. The screenshot shows part of Period 2 clipped at the card edge, but source defines `overflow-x:auto`, `-webkit-overflow-scrolling:touch`, `role=region`, `aria-label="Weekly work schedule"` and `tabindex=0`. Treat this as intentional horizontal scrolling; the visual cue for scrolling is not prominent.
+- The floating `Report a problem` button is fixed to the bottom-right of the viewport. In both reviewed mobile and desktop captures it sits over the lower-right content area (mobile near the date field; desktop near the schedule inputs). Source confirms `position:fixed`, high z-index, and that it is hidden only when the footer is visible. **Potential UX overlap — Needs review** across other templates. No code fix made.
+- Accessibility tree includes named controls for skip link, logo, search, menu, breadcrumbs, H1/H2s, mode tabs, start/end datetime controls, calculate/reset actions, results and the weekly schedule region. The schedule's day checkboxes and period time inputs have labels such as Monday and Monday period 1 start/end. This is a positive spot-check, not a full WCAG conformance audit.
+- Actual interactions (opening mobile menu/search, horizontal scroll, tab changes, calculation with changed inputs, downloads and feedback submit) were not clicked in the browser during this phase. Existing Playwright tests provide intended regression checks, but current CI does not reach them.
+
+### Current GA4 / AdSense rendering observations
+- Current live homepage browser-rendered HTML loads Google's AdSense managed `show_ads_impl_fy2021.js` and `adsbygoogle.js` with publisher ID `ca-pub-5440482047619484`.
+- The same rendered homepage HTML contained one `ins.adsbygoogle` element with `data-adsbygoogle-status="done"` and inline `display:none !important`. No visible ad was seen in the reviewed homepage screenshots.
+- This confirms AdSense client code is loading and creating a hidden placeholder in this browser capture. It does **not** prove that an ad was displayed, that Auto ads are enabled in the account, or that a policy violation exists.
+- The Privacy Policy currently says advertising is not enabled. Treat this as a policy/configuration consistency item requiring an account-level review before relying on that statement. The live `/ads.txt` endpoint status could not be verified in this phase; the file is absent from the repository root.
+- GA4 has one configured key event named `purchase`; tool interaction event definitions exist in source, but firing/coverage and key-event configuration remain unverified. Do not infer tool usage from page views alone.
+
+### Query-to-page mapping — GSC, Pakistan excluded
+- Connected GSC property: `sc-domain:zemtools.com`.
+- Date range returned: 2026-08-12 through 2026-11-12 (Pacific Time; recent data can be incomplete).
+- A query+page report returned 273 visible rows after filtering country notEquals Pakistan. Query/page rows are not a complete total because Google can suppress anonymized queries.
+- The main relevant mappings:
+  - `fence material calculator` → `/fence-calculator/`: 16 impressions, average position 6.8.
+  - `wood fence material calculator` → `/fence-calculator/`: 11 impressions, position 4.6.
+  - `gravel calculator tons` → `/gravel-calculator/`: 21 impressions, position 10.5.
+  - `gravel calculator in tons` → `/gravel-calculator/`: 11 impressions, position 9.8.
+  - `gravel base calculator` → `/gravel-calculator/`: 10 impressions, position 5.3.
+  - `remove duplicate lines online` → `/duplicate-line-remover/`: 12 impressions, position 9.6.
+  - `duplicate line remover online` → `/duplicate-line-remover/`: 4 impressions, position 7.
+  - `time calculator` → `/time-calculator/`: 25 impressions, position 35.7.
+  - `wire size calculator` → `/wire-size-calculator/`: 9 impressions, position 66.9.
+  - `line removal` → `/remove-line-breaks/`: 289 impressions, position 87.7. This broad phrase may have ambiguous intent; do not treat it as validated demand for the exact line-break-removal task without SERP review.
+- GSC query/page rows also include legacy `.html` URLs for significant figures, paint and wire-size queries. These may reflect historical impressions before or during redirect migration. They are not enough to declare current cannibalization, especially where URL Inspection reports a redirect or older last-crawl date. Monitor only in a later period after Google recrawls the aliases.
+- No current keyword search-volume, keyword-difficulty, or CPC estimates could be obtained from OpenSEO because the connected organization reported insufficient credits. Values are deliberately not estimated or invented.
+
+### Public competitor research — qualitative, not ranking/volume data
+Public web search was used to inspect currently available competing tool pages. These are examples of feature expectations and editorial approaches, not a definitive Google rank report or demand estimate.
+
+- Fence material calculators: HardHatCalc, Project Calc Lab, RoviDev and FieldCalc cover combinations of posts, rails, pickets/panels, gates, spacing, concrete and cost. ZemTools' current fence page supports multiple runs, wood privacy/picket/panel styles, gates, shared corners, waste and concrete/material estimates, and explicitly explains that gate width is distributed proportionally because exact gate positions are not entered. This phase creates no reason to restart generic Fence Calculator optimization; user reports many past optimization rounds.
+  - https://hardhatcalc.com/calculators/materials/fence-material-calculator
+  - https://www.projectcalclab.com/calculators/fence-material-calculator
+  - https://rovidev.com/en/tools/fence-calculator/
+  - https://fieldcalc.net/fence-calculator
+- Gravel calculators: CalculatorEver's current example supports multiple material types, density, shape, imperial/metric units, settling allowance, price and weight/volume outputs. ZemTools already has pea gravel, crushed stone, river rock, paver base/crushed concrete, crusher run/dense grade and custom density; multiple sections/shapes; allowance; estimated mass, bags, cost and delivery fee. No generic re-optimization recommendation is made for Gravel Calculator.
+  - https://www.calculatorever.com/gravel-calculator
+- Duplicate-line tools: TextEditor.com and Utilify.dev show common competitor features such as file input, keep-first/last, ignore case, trim, empty-line handling, repeated-only/unique-only views, counters and extra comparison options. ZemTools currently offers pasted-text processing, first/last occurrence, case, whitespace, blank-line and A–Z options, plus input/unique/removed counts and browser-side privacy wording; no file-upload or duplicate-only/unique-only mode was identified in the inspected source. This is a possible feature gap, not a recommendation to build before demand and usability evidence justify it.
+  - https://texteditor.com/remove-duplicate-lines/
+  - https://utilify.dev/en/remove-duplicate-lines
+- Time calculators: MiniWebTool and ArrayKit include extra workflows such as summing duration lists and date/time operations. ZemTools currently focuses on elapsed time between clock values and adding/subtracting hours, minutes and seconds; its page explicitly states that dates, time zones and daylight-saving adjustments are not handled. This may be an intentional narrow scope; no feature expansion is recommended without fresh intent/usage evidence.
+  - https://miniwebtool.com/time-calculator/
+  - https://arraykit.com/time-calculator
+- Business-hours calculators: Intious is an example of a simpler weekdays/holiday calculator. ZemTools offers more detailed daily schedules, up to two work periods per day, holiday exclusions and add/subtract business-time deadlines. This is a meaningful feature distinction; time-zone and daylight-saving handling are explicitly not supported on the ZemTools page.
+  - https://intious.com/tools/business-days-calculator/
+- Wire-size / voltage-drop calculators: Southwire's official tool and BRIX describe broader electrical sizing workflows, including ampacity, conductor choices, phase and installation details. ZemTools clearly labels its result as planning-level voltage-drop sizing and warns that ampacity, temperature, protection, short-circuit withstand and applicable code need separate checks. Electrical sizing is safety-sensitive: future enhancements require a stronger reference/test review, not just matching competitors' feature lists.
+  - https://www.southwire.com/calculator-vdrop
+  - https://www.brix.so/tools/voltage-drop-calculator
+- Paint calculators: Sherwin-Williams and Behr provide product/brand-specific coverage guidance and broader surfaces such as exterior paint, wood stain and floor coatings. ZemTools' calculator is positioned as a generic estimator, allows user-supplied coverage, supports metric/imperial dimensions, multiple rooms, openings, coats and optional ceiling, and advises use of the product label. No brand-specific claim should be added without product data.
+  - https://www.sherwin-williams.com/en-us/color/color-tools/paint-calculator
+  - https://www.behr.com/products/paint-and-stain-calculator
+
+### Test inventory and coverage
+- Main branch contains 19 test files:
+  - Calculator-specific browser tests: Aspect Ratio, Business Hours, Conduit Fill, Deck Joist Blocking, Fence, Gravel, Paint, Paver Edge Restraint, Significant Figures, Sod Staple, Time, Wire Size.
+  - Engine unit tests: Aspect Ratio, Significant Figures, Time.
+  - Cross-cutting tests: GA4 Tool Tracking, Math & Science Category, SEO Metadata and Links, Sitewide Responsive.
+- No dedicated functional browser test file was found for these listed tools: Pilot Hole Calculator, Remove Line Breaks, Case Converter, Word Counter, Find & Replace, Text Cleaner, Duplicate Line Remover, UUID Generator. This is a test-coverage gap to consider in future validation, not proof these tools are broken.
+- Existing fence test source covers multiple runs, shared corners, gate counts/width validation, panel/picket modes, imperial/metric conversions, post-hole fit, concrete estimate, negative inputs, clipboard and mobile/desktop overflow. Existing gravel tests cover imperial and metric conversion, preset/custom density and invalid dimensions. Existing wire-size tests cover default DC size, feet/metre equivalence, copper/aluminium, single-phase and three-phase examples, power-to-current, oversized requirements and invalid length.
+- The current Foundation Check failure means the later browser and engine tests are not currently executed on main. Do not describe their checks as passing merely because test files exist.
+- A mismatch was found between the current main header implementation and the current main sitewide responsive test selectors: master-ui.js emits `#toolHeaderSearch` and `#toolHeaderMenu`, while the test file still queries legacy `.zt-nav-search-toggle`, `.zt-nav-menu-toggle` and related selectors. PR #71 proposes aligning these test selectors, but PR #71 remains open/unmerged and contains other changes. Treat the current test mismatch as a likely future CI failure after the earlier validator issue is fixed; it has not yet been run because CI stops before the test step.
+
+### Phase 3 decisions
+- No site code, styles, settings or production content changed.
+- Do not redesign the homepage, All Tools directory, shared header or footer based on the reviewed captures; no major layout defect was seen in the sampled screens.
+- Keep the mobile homepage quick-category row as an intentional swipe strip. If changed later, preserve the mobile design and make the swipe affordance discoverable.
+- Record the floating Report a Problem button's visual overlap as a potential UX improvement; confirm across representative pages before prioritizing.
+- Do not repeat Fence/Gravel optimization without a specific new bug, query intent change, fresh competitor gap or user request.
+- Consider Duplicate Line Remover and Time Calculator only after a later usage/search-intent review; competitor features alone are not permission to add feature breadth.
+- Keep wire-size recommendations explicitly planning-level unless an appropriate electrical code/reference validation process is approved.
+- Verify AdSense account settings and the policy statement before enabling, advertising or changing ad code.
+- The audit still lacks independently verified mobile/desktop Lighthouse/PSI data, a full 247-URL crawl, all-tool manual interaction tests, and credited keyword volume/KD/CPC/backlink metrics.
+
+## 23. 2026-11-15 — Audit phase 3 handover
+- Added a completed visual spot-check of homepage desktop/full-page and mobile, All Tools desktop, and Business Hours desktop/mobile using Cloudflare Browser Rendering.
+- Added Business Hours accessibility-tree observations and the potential floating feedback-button overlap.
+- Inspected current competitor examples for fence, gravel, duplicate-line, time, business-hours, wire-size and paint workflows. Recorded scope and limits; no feature changes proposed.
+- Mapped 273 GSC query/page rows, Pakistan excluded, to the current intended landing pages and documented early query signals plus legacy .html mapping caveats.
+- Inspected 19 main-branch tests and recorded current coverage, gaps and the mismatch between legacy responsive-test selectors and current shared-header IDs.
+- 31 current sitemap URLs have now been checked through GSC URL Inspection across the two URL-inspection batches and this additional six-page batch; the six newly checked URLs all report indexed, successful fetch, and matching Google/user canonicals. Combined with the earlier 20 clean URLs and five additional canonical pages, the full 31-URL sitemap set is covered. All 31 returned PASS / submitted-and-indexed at the time of inspection.
+- No live changes, code edits or production deployment were made during this audit phase.
+- Next audit phase: complete representative mobile/desktop interaction/accessibility checks for other page templates; verify live legacy redirect behavior and ad.txt endpoint where available; inspect remaining legal/trust/social-preview details; then finish prioritization and publish the complete audit report in this log. PageSpeed/Core Web Vitals and full 247-URL crawl remain blocked by current connected-tool plan/credit limitations.
