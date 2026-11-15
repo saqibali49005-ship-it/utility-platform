@@ -99,6 +99,65 @@
   }
 
 
+  function formatDurationClock(total) {
+    const sign = total < 0 ? '-' : '';
+    let remaining = Math.abs(Math.round(total));
+    const hours = Math.floor(remaining / 3600);
+    remaining %= 3600;
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+    const pad = value => String(value).padStart(2, '0');
+    return sign + pad(hours) + ':' + pad(minutes) + ':' + pad(seconds);
+  }
+
+  function calculateDurationList(entries) {
+    if (!Array.isArray(entries) || entries.length === 0) {
+      return { ok: false, error: 'invalid-inputs' };
+    }
+
+    let totalSeconds = 0;
+    let hasEnteredValue = false;
+
+    for (const entry of entries) {
+      if (!entry || (entry.operation !== 'add' && entry.operation !== 'subtract')) {
+        return { ok: false, error: 'invalid-inputs' };
+      }
+
+      const rawHours = entry.hours === undefined || entry.hours === null ? '' : String(entry.hours).trim();
+      const rawMinutes = entry.minutes === undefined || entry.minutes === null ? '' : String(entry.minutes).trim();
+      const rawSeconds = entry.seconds === undefined || entry.seconds === null ? '' : String(entry.seconds).trim();
+      if (rawHours || rawMinutes || rawSeconds) hasEnteredValue = true;
+
+      const hours = Number(rawHours || 0);
+      const minutes = Number(rawMinutes || 0);
+      const seconds = Number(rawSeconds || 0);
+      const values = [hours, minutes, seconds];
+
+      if (!values.every(Number.isSafeInteger) || values.some(value => value < 0)) {
+        return { ok: false, error: 'invalid-inputs' };
+      }
+
+      const rowSeconds = hours * 3600 + minutes * 60 + seconds;
+      if (!Number.isSafeInteger(rowSeconds)) return { ok: false, error: 'invalid-inputs' };
+
+      totalSeconds += entry.operation === 'subtract' ? -rowSeconds : rowSeconds;
+      if (!Number.isSafeInteger(totalSeconds)) return { ok: false, error: 'invalid-inputs' };
+    }
+
+    if (!hasEnteredValue) return { ok: false, error: 'invalid-inputs' };
+
+    const decimalHours = (totalSeconds / 3600).toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
+    return {
+      ok: true,
+      totalSeconds,
+      durationClock: formatDurationClock(totalSeconds),
+      parts: decomposeDuration(totalSeconds),
+      pretty: describeDuration(totalSeconds),
+      totalMinutes: totalSeconds / 60,
+      decimalHours
+    };
+  }
+
   function execute(request) {
     const input = request || {};
     let result;
@@ -106,6 +165,8 @@
       result = calculateDuration(input.start, input.end, input.nextDay === true);
     } else if (input.operation === 'clock-operation') {
       result = calculateClockOperation(input.baseTime, input.hours, input.minutes, input.seconds, input.action);
+    } else if (input.operation === 'duration-list') {
+      result = calculateDurationList(input.entries);
     } else {
       return { ok: false, error: { code: 'INVALID_OPERATION', message: 'Choose a supported time operation.' } };
     }
@@ -127,7 +188,9 @@
     decomposeDuration,
     describeDuration,
     formatClockTime,
+    formatDurationClock,
     calculateDuration,
-    calculateClockOperation
+    calculateClockOperation,
+    calculateDurationList
   });
 });

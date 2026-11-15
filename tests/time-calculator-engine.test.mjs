@@ -51,4 +51,53 @@ assert.equal(engine.execute({ operation: 'duration', start: '23:30:00', end: '01
 assert.equal(engine.execute({ operation: 'clock-operation', baseTime: '23:30:00', hours: 2, minutes: 30, seconds: 0, action: 'add' }).data.clockTime, '02:00:00 (next day)');
 assert.equal(engine.contractVersion, 1);
 
+assert.equal(engine.formatDurationClock(50 * 3600 + 10 * 60), '50:10:00');
+assert.equal(engine.formatDurationClock(-600), '-00:10:00');
+
+const summed = engine.calculateDurationList([
+  { operation: 'add', hours: '1', minutes: '30', seconds: '0' },
+  { operation: 'add', hours: '0', minutes: '45', seconds: '0' },
+  { operation: 'subtract', hours: '0', minutes: '10', seconds: '0' }
+]);
+assert.equal(summed.ok, true);
+assert.equal(summed.totalSeconds, 7500);
+assert.equal(summed.durationClock, '02:05:00');
+assert.equal(summed.pretty, '2 hours 5 minutes');
+assert.equal(summed.totalMinutes, 125);
+assert.equal(summed.decimalHours, '2.0833');
+
+const beyondOneDay = engine.calculateDurationList([
+  { operation: 'add', hours: '50', minutes: '10', seconds: '0' }
+]);
+assert.equal(beyondOneDay.durationClock, '50:10:00');
+assert.deepEqual(beyondOneDay.parts, { sign: '', days: 2, hours: 2, mins: 10, secs: 0 });
+assert.equal(beyondOneDay.decimalHours, '50.1667');
+
+const negativeTotal = engine.calculateDurationList([
+  { operation: 'subtract', hours: '0', minutes: '10', seconds: '0' }
+]);
+assert.equal(negativeTotal.durationClock, '-00:10:00');
+assert.equal(negativeTotal.pretty, '-10 minutes');
+assert.equal(negativeTotal.decimalHours, '-0.1667');
+
+assert.equal(engine.calculateDurationList([
+  { operation: 'add', hours: '', minutes: '', seconds: '' }
+]).error, 'invalid-inputs');
+assert.equal(engine.calculateDurationList([
+  { operation: 'add', hours: '-1', minutes: '0', seconds: '0' }
+]).error, 'invalid-inputs');
+assert.equal(engine.calculateDurationList([
+  { operation: 'add', hours: '1.5', minutes: '0', seconds: '0' }
+]).error, 'invalid-inputs');
+assert.equal(engine.calculateDurationList([
+  { operation: 'multiply', hours: '1', minutes: '0', seconds: '0' }
+]).error, 'invalid-inputs');
+assert.equal(engine.execute({
+  operation: 'duration-list',
+  entries: [
+    { operation: 'add', hours: '1', minutes: '25', seconds: '30' },
+    { operation: 'add', hours: '2', minutes: '50', seconds: '45' }
+  ]
+}).data.durationClock, '04:16:15');
+
 console.log('Time calculator engine unit checks: passed.');
