@@ -1159,3 +1159,41 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 ### Outcome
 - The candidate is **promising enough to plan a differentiated preview**, despite an established specialist competitor set. It is not claimed to be a low-competition or proven-volume keyword opportunity.
 - No code, branch, PR, preview, page, sitemap or production deployment was created or changed in this research pass.
+
+
+## 2026-11-16 — Spreader Calibration Calculator implementation
+
+### Scope and product behavior
+- New standalone tool page: `/spreader-calibration-calculator/`, under the existing **Home & Construction** category. The four-category architecture is unchanged.
+- Central catalog entry: slug `spreader-calibration`, order 21. The shared catalog automatically exposes the tool in the homepage newest-tools area, search and Home & Construction category listing; no custom navigation or header/footer changes are required.
+- Supported calibration methods:
+  - Weigh before and after over one measured test lane (drop or rotary).
+  - Full-width catch pan over a measured lane (drop spreader only).
+  - Sweep and weigh over the actual clean surface/tarp area (drop spreader only).
+  - Rotary center-pan rate check using collected weight, center-pan area and number of test passes.
+- Target basis can be product rate or a user-supplied nitrogen (N) target converted through the first nutrient percentage on the fertilizer label. The tool does not choose a nutrient or fertilizer application rate.
+- Planned application passes: drop spreader is one pass; rotary can use one pass or the documented two-pass approach, in which the per-pass target is half the full product target.
+- Outputs: measured rate per pass, target rate per pass, percentage difference, user-selected tolerance status, material weight to collect/use on the next equivalent test, full-lawn product estimate and optional whole-package count.
+- Rate units: lb/1,000 sq ft, lb/acre, kg/100 m² and kg/hectare. Dimensions, areas and weights are converted internally to common units before calculation.
+- Safety and UX: no universal dial-setting claims; actual product label and spreader manual remain authoritative; calibration does not prove uniform distribution; distribution-pattern check is explained separately. No user values are stored.
+
+### Formula decisions verified against extension sources
+- Test lane methods calculate area from measured width × distance; the weight applied is either starting hopper weight minus remaining weight, or the collected material weight.
+- Drop full-width catch pan test uses the full hopper-width lane and the collected material weight over that lane.
+- Sweep-and-weigh uses only the area actually covered by the clean collection surface/tarp. This avoids incorrectly using the full spreader width when the tarp is narrower.
+- Rotary center-pan method divides the collected weight by center-pan area × number of calibration passes, then converts to the selected output rate unit.
+- For a rotary two-pass plan, comparison target per pass = full label product target ÷ 2. Full-lawn material estimate still uses the full label product rate, not the half-rate.
+- Nitrogen mode product rate = user-entered nitrogen target ÷ (label first nutrient percentage / 100). No agronomic rate is recommended.
+- Conversion constants use exact SI/US customary definitions where applicable; calculations are held at full precision until display rounding.
+
+### Quality controls and automated tests
+- New standalone calculation engine: `spreader-calibration-engine.js`.
+- New engine tests: `tests/spreader-calibration-engine.test.mjs` covering drop weigh-before/after, drop catch pan, sweep-and-weigh, rotary center-pan/two-pass, nitrogen conversion, metric conversion, impossible weights, incompatible method and invalid dimensions/tolerance/package size.
+- New browser tests: `tests/spreader-calibration.browser.mjs` covering canonical metadata, navigation, measured rates, nitrogen conversion, rotary behavior, validation, metric inputs and mobile horizontal overflow.
+- Foundation workflow now runs both the unit and browser tests. Cloudflare PR preview workflow now checks the new URL and runs the browser tests against the isolated preview.
+- Page added to central tool catalog, sitemap and legacy `.html` redirect map. No category, header, footer or production deploy changes.
+
+### Implementation status
+- Code and workflow changes are prepared on `feat/spreader-calibration-preview`.
+- Automated CI and isolated Cloudflare preview are pending the pull request. Preview is not considered complete until CI reports passing and the generated preview URL is opened and checked.
+- Production remains untouched. Merge/deployment requires the user's explicit approval after visual and functional review.
