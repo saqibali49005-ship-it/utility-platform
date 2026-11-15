@@ -223,7 +223,8 @@ If there is no new evidence, say **No action needed now** for that task and proc
 | Fence Calculator | Previously surfaced as a promising GSC page. User reports many repeated optimization rounds (roughly 10–12 recommendations/attempts). Full per-change technical history not reconstructed in this log yet. | **Do not generic re-optimize.** Review existing commit/PR history only when a specific task/new signal requires it. Reopen only with new evidence. |
 | Gravel Calculator | Previously surfaced as a promising GSC page. User reports many repeated optimization rounds (roughly 10–12 recommendations/attempts). Full per-change technical history not reconstructed in this log yet. | **Do not generic re-optimize.** Review existing commit/PR history only when a specific task/new signal requires it. Reopen only with new evidence. |
 | Duplicate Line Remover | Previously identified as a possible improvement candidate. | No repeat recommendation without checking Git history, current page and fresh evidence. |
-| Time Calculator | Previously identified as a possible improvement candidate. | No repeat recommendation without checking Git history, current page and fresh evidence. |
+| Time Calculator | Fresh non-Pakistan GSC window (2026-10-16 to 2026-11-12): 96 page impressions, 0 clicks, average position 40.4. However, the page received targeted elapsed-time/time-arithmetic examples on 2026-11-14 (commit `bc99d8964270620e9977fce9b02e29f791dd6ad9`) and related-link fixes on the same date (commit `2352cfaf64b387e5e4e59d2021576ff05efe77f1`); current GSC window ends before those changes. | **No further action now.** Reassess only after Search Console has complete post-2026-11-14 data; do not repeat the recent content/link work. |
+| Wire Size Calculator | Fresh non-Pakistan GSC window (2026-10-16 to 2026-11-12): 172 page impressions, 0 clicks, average position 75.4. Query rows include `wire calculator` (11 impressions, position 66.6), `wire size calculator` (9, position 66.9), `inverter cable size calculator` (6, position 78.5), plus smaller higher-position queries. Page content/guidance was already revised on 2026-11-13 (`7f628041f092f4a04c39724ac9dcf050560725eb`) and 2026-11-14 (`638350cc395a9e3b259364e94e92ce0877fa6bc3`); this GSC window ends before those changes. | **No further action now.** Reassess only after complete post-2026-11-14 GSC data. Avoid expanding into ampacity/code compliance without validated engineering data and tests. |
 | Remove Line Breaks | Historical high impression count but weak average position in the old snapshot. | Reassess only with fresh non-Pakistan GSC evidence and a specific improvement hypothesis. |
 | Competitor gap analysis — Fence/Gravel | Previously recommended as a strategic research task. Completion is not verified in this log. | If still useful when work resumes, perform once, document findings, and use the findings to decide whether any change is justified. Do not keep repeating the recommendation without doing/recording it. |
 | PWA / full offline conversion | Explicitly postponed due to insufficient demonstrated user/business value. | Do not reopen without repeat-usage or user-demand evidence. |
@@ -667,8 +668,34 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 
 ### Next action / anti-repetition
 - Do not recreate these dimensions or repeat the setup task. Treat all three as **Completed — Verified**.
-- Next analytics step, when useful: build a GA4 Exploration/report using `Tool name`, `Tool path`, and `Action type` alongside Event name and Event count. Use production hostname `zemtools.com` and exclude Pakistan in all relevant analytics reporting.
-- Allow GA4 to populate the custom-dimension values from incoming events before judging tool-level report completeness. Historical events should not be assumed to be backfilled into newly registered dimensions.
+- Next analytics step: after Google Analytics has processed the newly registered dimensions and collected fresh event data for **24–48 hours**, build a GA4 Free-form Exploration using `Tool name`, `Tool path`, and `Action type` alongside Event name and Event count. Google documents this 24–48-hour availability window for adding new custom dimensions to reports. Use production hostname `zemtools.com` and exclude Pakistan in all relevant analytics reporting.
+- The Windsor field catalogue currently exposes standard GA4 dimensions but not these newly created custom dimensions. Do not fabricate a tool-wise export until the custom fields become available through a supported reporting surface.
+- Custom-dimension values are not retroactive; do not expect historical events from before registration to appear under the new dimensions.
 - No PR merge or production deployment is part of this GA4 configuration completion.
+
+
+## 2026-11-15 — Fresh non-Pakistan Search Console signal and next-page decision
+
+### Data window and scope
+- **Status:** **Completed — Verified read-only review.** Search Console final data was fetched for **2026-10-16 through 2026-11-12 inclusive** (Pacific Time), with the country filter `country != Pakistan`. Search Console's recent-data lag means this window does not include the latest 2026-11-13/14 edits.
+- Page-dimension report: **2 clicks and 351 impressions** across 13 pages. Highest impression pages were Wire Size Calculator (172 impressions, 0 clicks, average position 75.4) and Time Calculator (96 impressions, 0 clicks, average position 40.4).
+- Query-dimension report: **2 clicks and 321 impressions** across 142 visible queries. Query totals differ from page totals because Search Console may omit anonymized queries and aggregate data differently; do not add the two reports together.
+- The two Search Console clicks were associated with the homepage. The visible query `zemtools` had 2 clicks and 12 impressions at average position 1.3; this is brand traffic, not proof of broad non-brand rankings.
+
+### Anti-repetition decisions from current page history
+- Wire Size Calculator was recently given technical/guidance and electrical-reference revisions on 2026-11-13 and 2026-11-14. The live repository page already includes DC, single-phase AC and three-phase modes; watts/amps inputs; copper/aluminum selection; metric size recommendation with approximate AWG label; worked example; formula and extensive safety limitations/FAQs. Its GSC results above predate the latest edits. **No further optimization now**; wait for complete post-edit data.
+- Time Calculator received practical elapsed-time/time-arithmetic examples on 2026-11-14 and related-link corrections on the same date. Its current GSC results also predate those edits. **No further optimization now**; wait for complete post-edit data.
+- Competitor search snippets surfaced broader features on some competing electrical calculators, including AWG and mm² inputs, ampacity checks and conductor-temperature/installation assumptions. This is not by itself permission to copy safety-critical features. Any ampacity or code-compliance expansion would require reliable standards data, engineering validation and dedicated tests. The OpenSEO paid SERP request returned `INSUFFICIENT_CREDITS`; no paid SERP credits were spent and no paid keyword/SERP analysis is claimed.
+- Do not restart generic optimization on Fence or Gravel. Preserve the existing anti-repetition rule.
+
+### Latest documentation PR verification
+- Canonical project log update commit: `30b1874c6cec43ec53c3bb0f0d4343c423d2d12b` on documentation branch `docs/record-pr80-merge-deploy-2026-11-15`.
+- PR #81 remains **OPEN / NOT MERGED**. Its latest Foundation Check run `43723157770` (#1015) completed successfully; all 40 workflow steps passed.
+- Cloudflare Production Deploy workflow `43723157805`: `validate-config` succeeded and the `deploy` job was skipped as expected for an unmerged documentation PR. This did not deploy production.
+
+### Next action
+- Do not edit Wire Size or Time Calculator again until the GSC window includes the 2026-11-13/14 changes and fresh data shows a specific unresolved issue.
+- For GA4 tool-level reporting, allow 24–48 hours for the new custom dimensions to become available in reports after new event data is sent, then create the Free-form Exploration. Continue filtering `hostname = zemtools.com` and excluding Pakistan.
+- Keep PR #81 open; no merge or production deployment without the user's explicit approval.
 
 **End of canonical project memory.**
