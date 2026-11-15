@@ -256,3 +256,23 @@ body:has(main.info-page) header.site-header[data-zem-unified="1"] .header-inner{
 
 /* Desktop-only safety: legacy icon-button styles must never reveal the hamburger above the mobile breakpoint. */
 @media(min-width:821px){.site-header .header-actions .menu-btn{display:none!important}}
+
+/* Suppress the native blue flash shown on touch; keep keyboard focus indicators intact. */
+.site-header a,
+.site-header button,
+.site-header input,
+.site-header select,
+.site-header textarea,
+.site-header [role="button"],
+.site-header [role="link"],
+a,
+button,
+input,
+select,
+textarea,
+[role="button"],
+[role="link"],
+summary{
+  -webkit-tap-highlight-color:transparent;
+}
+
