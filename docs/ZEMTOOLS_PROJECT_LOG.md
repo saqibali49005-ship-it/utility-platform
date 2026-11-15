@@ -641,4 +641,15 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Next action: use an authorized Google Analytics Admin interface or connect a supported GA4 Admin API integration, create the three event-scoped definitions, then re-read measurement health to verify the definitions exist.
 - This follow-up changes project documentation only. It does not change website code, analytics tracking, property settings, or production deployment.
 
+## 2026-11-15 — Windsor permission-level confirmation
+
+- The user stated that Windsor.ai had been granted full access. Checked the ChatGPT app-specific permission for `windsor-ai`: **Allow all actions** is enabled.
+- This is the ChatGPT-to-Windsor permission setting. It does not expand Windsor's own provider API capabilities or Google OAuth scopes.
+- Rechecked the live Windsor `googleanalytics4` connector (account `563701545`, Zemtools Website): it is connected, but `list_actions` returns an empty list. The separate `googleanalytics` connector also returns an empty list. Therefore neither currently exposes a GA4 custom-definition write action, even with the app permission set to Allow all actions.
+- The connected OpenSEO GA4 measurement-health integration is read-only too. Current health still reports 0 custom dimensions.
+- Google's documented Admin API method to create a GA4 custom dimension requires the OAuth scope `https://www.googleapis.com/auth/analytics.edit`; the GA4 user must also be Editor or Administrator at the property level to create event-scoped custom dimensions.
+- **No additional permission or access can be enabled by toggling Windsor to Full access again.** Do not ask the user to share passwords, OTPs, private keys, or invent an email address to invite.
+- To enable assistant-performed setup, a supported Google Analytics Admin API integration must be connected with `analytics.edit` scope and a tool action that calls `properties.customDimensions.create`. No such integration/action is currently available in the connected toolset.
+- Existing task remains blocked; do not claim any of the three event-scoped definitions (`tool_name`, `tool_path`, `action_type`) have been created.
+
 **End of canonical project memory.**
