@@ -447,36 +447,86 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 
 ---
 
-## 2026-11-15 — P2 social-preview branding refresh (preview)
+## 2026-11-15 — P2 social-preview branding refresh (production)
 
 ### Task status
-- **Status:** **In Progress — Implemented in preview; not deployed**.
-- **PR #76:** https://github.com/saqibali49005-ship-it/utility-platform/pull/76
-- **Branch:** `preview/zemtools-social-preview-refresh-2026-11-15`
-- **Code commit:** `4bb1ad4cc11eaafde0ce5f9b2139771a8b2e822e`
-- **Preview aliases:**
-  - https://preview-zemtools-social-prev.zemtools-review.pages.dev
-  - https://preview-zemtools-social-prev.zemtools-live.pages.dev
-  - https://preview-zemtools-social-prev.zemtools-pages-test.pages.dev
+- **Status:** **Completed — Production deployment verified**.
+- **PR #76:** https://github.com/saqibali49005-ship-it/utility-platform/pull/76 — merged after the user's explicit “Live ker do” approval.
+- **Feature branch:** `preview/zemtools-social-preview-refresh-2026-11-15`
+- **Merge commit on main:** `64b293bd98ff67d79bf602d0237f0099868fb2c5`
+- **Changed website asset:** `social-preview.png` (ZemTools-branded 1200×630 PNG).
+- **Production image URL:** https://zemtools.com/social-preview.png
 
 ### Implementation
-- Replaced the old “Utility Platform” social-preview artwork in `social-preview.png` with a ZemTools-branded 1200×630 PNG.
-- Uses the current ZemTools Z-mark/wordmark and practical-tools positioning.
-- Kept the existing `social-preview.png` path; no HTML/meta URL changes were needed.
-- Homepage OG/Twitter image metadata still resolves to the production absolute URL `https://zemtools.com/social-preview.png`. This is intentional so the production card URL remains correct after merge. Preview the new image directly at the branch-preview asset URL rather than expecting preview-host metadata to rewrite the production URL.
+- Replaced the previous generic “Utility Platform” social-preview artwork with ZemTools branding, keeping the existing root-level `social-preview.png` path.
+- Existing homepage Open Graph (`og:image`) and Twitter (`twitter:image`) metadata continue to point to the production image URL; no metadata URL change was needed.
+- This image is for link-share previews (for example Facebook, WhatsApp, LinkedIn and X), not a homepage banner or header graphic.
 
-### Verification
-- Cloudflare Pages branch preview deployments succeeded for `zemtools-review`, `zemtools-live`, and `zemtools-pages-test` on commit `4bb1ad4`.
-- Foundation Check completed successfully; all workflow steps passed, including all calculator/browser regression suites.
-- Cloudflare `validate-config` passed.
-- PR production deploy job was skipped, as expected.
-- The separate Cloudflare `Workers Builds: utility-platform` status again reported failure with build ID `b123f112-d8e7-460e-a566-eaf7c4e2e628`. The status summary did not provide a diagnostic reason. Do not claim this separate integration is fixed; the Pages previews and GitHub validation passed.
-- The source asset was locally verified as a 1200×630 PNG before committing. The preview homepage retained the expected production OG/Twitter URLs; the branch-preview asset is separately addressable at `/social-preview.png`.
+### Production deployment verification
+- Cloudflare Pages project: `zemtools-live`.
+- Production deployment ID: `9821ec03-79e2-413f-8fb4-739bcf5ab87f`.
+- Deployment source: `main`, merge commit `64b293bd98ff67d79bf602d0237f0099868fb2c5`.
+- Cloudflare deployment stages **queued, initialize, clone_repo, build and deploy** all completed successfully.
+- Cloudflare reported the production deployment alias `https://zemtools.com`.
+- GitHub Foundation Check passed; Cloudflare `validate-config` passed. The PR deploy job was skipped as expected for a pull-request run; the actual post-merge Pages production deployment is independently verified above.
+- The separate GitHub/Cloudflare `Workers Builds: utility-platform` status showed a failure without a diagnostic reason. This separate integration is not claimed fixed; it did not prevent the successful Cloudflare Pages production deployment.
+- A live Firecrawl HTTP fetch of the public asset/OG card could not be completed because the connected Firecrawl account was out of credits. The production deployment status and custom-domain alias are verified, but social-platform cache/render behavior has not been independently verified.
 
-### Production safety / exact next action
-- **Not merged. Not deployed to production.**
-- User review of PR #76 and the preview asset is pending.
-- Merge/deploy only after explicit user approval. Upon approval, verify the deployed `https://zemtools.com/social-preview.png` and inspect the public OG/Twitter card after the production update.
-- No header/footer, calculator formulas, page SEO metadata, analytics configuration, routes or redirects were changed.
+### What was not changed
+- No HTML, OG/Twitter metadata fields or metadata URLs.
+- No header/footer, calculator formulas, navigation, routes, redirects or analytics configuration.
+- No other website code.
+
+### Exact next action
+- No further production change is needed for this task.
+- If a social platform still shows the old card, refresh/re-scrape its link preview after its cache updates; do not change the live asset path.
+- Keep header/footer protected and continue the master plan with the next evidence-backed priority.
+
+
+
+---
+
+## 2026-11-15 — Master Plan checkpoint after approved production work
+
+### Verified completed work
+1. **PR #74 — Core reliability and report-button overlap fix:** merged and deployed with successful production workflow and post-deploy redirect/canonical/robots/sitemap smoke test. Do not repeat absent a new regression.
+2. **PR #76 — ZemTools social-preview artwork:** merged with explicit user approval. Cloudflare Pages production deployment `9821ec03-79e2-413f-8fb4-739bcf5ab87f` completed all deployment stages successfully and attached the `https://zemtools.com` alias. Public asset path: `https://zemtools.com/social-preview.png`. Actual share-card rendering/cache refresh on social platforms remains independently unverified because the live-fetch tool had no available credits.
+3. **Header/footer and calculator foundations:** retained; no redesign or formula changes were part of PR #76. Keep these areas protected.
+4. **Foundation Check:** latest applicable browser/calculator regression run before the PR #77 documentation-only update passed. PR #77's own full Foundation Check was still running when this snapshot was written; do not describe that particular run as complete until a later check confirms it.
+
+### Remaining website work — prioritized, not a promise of all-new code
+The public website is already live. The remaining work is mainly monetization verification, measurement, targeted quality improvements and ongoing growth—not rebuilding the site from scratch.
+
+| Priority | Remaining work | What is known / what is needed | Handling |
+|---|---|---|---|
+| P1 | AdSense / monetization configuration reconciliation | Account-level publisher record, Auto Ads state, exact `ads.txt` publisher line and privacy wording still need reliable evidence. | Blocked until the account/publisher details and current live file/account state can be verified. Do not guess or insert a publisher ID. |
+| P1 | Verify real production GA4 collection | Browser tests cover GA4 tool-usage scenarios, but actual production events and key-event setup are not yet independently verified. | Inspect live GA4 event collection and key events; exclude Pakistan from every report. |
+| P2 | Fresh SEO/indexing baseline | Earlier GSC snapshot is historical (through 2026-11-11) and GA4 snapshot is historical (through 2026-11-14). No current ranking/growth conclusion should be made from them. | Pull fresh non-Pakistan GSC/GA4 data and select only pages with a specific evidenced opportunity. |
+| P2 | Targeted content/tool improvements | Existing pages should be assessed for formula clarity, usability, examples, search-intent match and internal links only when fresh evidence reveals a real gap. | Do not launch generic repeat rounds on Fence Calculator or Gravel Calculator; user reports roughly 10–12 earlier rounds. |
+| P2 | Accessibility and crawl-discovery audit | Full keyboard/focus/axe checks and wider orphan-page discovery remain pending. | Run a focused audit and fix only verified issues via preview first. |
+| P2/P3 | Competitor, keyword and legitimate authority research | A complete fresh competitor/keyword/backlink opportunity baseline has not been confirmed in this log. | Research after fresh search data; pursue useful content and legitimate mentions, never spam links. |
+| P3 | Social-preview consumer-side cache check | Cloudflare's production deployment completed, but third-party social-platform card refresh has not been independently checked. | Test public share-card fetch after cache refresh; no code change unless a reproducible issue appears. |
+| P3 | 30–90 day performance/traction review | Needs enough fresh data after the recent production work. | Review non-Pakistan impressions, clicks, CTR, position, organic landing pages, tool usage and returning users; do not promise traffic or revenue. |
+
+### Explicitly not active / do not repeat
+- **PR #71 (homepage catalog/performance experiment):** remains an open, separate item; do not merge or deploy it implicitly. Performance work remains parked unless the user asks or fresh evidence demonstrates a material problem.
+- **PR #73 (audit-baseline documentation):** remains separate and unmerged; it is not a live website feature.
+- **PWA/offline:** postponed until meaningful non-Pakistan repeat-use or clear user demand appears.
+- **Fence/Gravel generic optimization:** no further round without new evidence, a newly found defect, or an explicit user request.
+- **Header/footer redesign:** protected; do not touch during unrelated tasks.
+
+### Practical size of remaining work
+- **Core public-site foundation:** live; the approved PR #74 reliability fixes and PR #76 social-preview asset are deployed.
+- **Main remaining work blocks:** approximately **5** focused workstreams before a mature business/growth review: monetization verification, live analytics verification, fresh SEO baseline, targeted accessibility/crawl audit, and evidence-led page/competitor improvements. These are not all mandatory code changes; some are account/data checks or research.
+- **Ongoing after that:** measure real demand and improve selectively. There is no defensible fixed completion percentage or guaranteed finish date because AdSense, analytics, indexing and search growth depend on external account state and future data.
+
+### Exact next sequence
+1. Finish the documentation-only PR #77 validation and merge it to keep this canonical log current. Do not deploy this documentation change to the website.
+2. Verify AdSense publisher/ads.txt/privacy details before modifying monetization.
+3. Verify real production GA4 events and key events, excluding Pakistan.
+4. Obtain a fresh non-Pakistan GSC/GA4 baseline; choose the next page/task from evidence.
+5. Conduct focused accessibility and crawl-discovery checks; then schedule the 30–90 day traction review.
+
+**No production website change is authorized by this documentation checkpoint.**
 
 **End of canonical project memory.**
