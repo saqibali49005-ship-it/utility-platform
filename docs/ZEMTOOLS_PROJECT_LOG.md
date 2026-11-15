@@ -699,3 +699,80 @@ Public web search was used to inspect currently available competing tool pages. 
 - Audit PR #73 remains open/unmerged on branch audit/zemtools-baseline-2026-11-15. No website code or production files were modified.
 - Next sensible task, only after user approval: choose one P1 item to stage in a separate feature branch. Recommended order is (1) isolate the Foundation Check VM stub and current responsive selector mismatches, or (2) investigate the fixed Report a Problem overlap, keeping production untouched until review. Deployment workflow path-filter guard is another P1 but should be separately scoped.
 - Do not reopen completed Fence/Gravel generic optimization, homepage redesign, header/footer redesign, or canonical cleanup without genuinely new evidence.
+
+
+---
+
+## 26. Audit phase 5 — interactive mobile checks, ads.txt live response and timing snapshots (2026-11-15)
+
+### Live /ads.txt endpoint — now verified
+- Cloudflare Browser Rendering opened `https://zemtools.com/ads.txt` with cache disabled.
+- Response metadata: HTTP **404**, final URL remained `https://zemtools.com/ads.txt`; returned the site's generic `Page Not Found | ZemTools` HTML, not a plain-text ads.txt file.
+- The 404 document itself loads the AdSense client script with publisher ID `ca-pub-5440482047619484`. The presence of the publisher script does not establish that ads are currently being served.
+- Google AdSense documents the account-level ads.txt states `Not found`, `Unauthorized`, `Authorized` and `Not applicable`; it says a 404 means the file does not exist and may cause previously crawled entries to be purged. Google also notes that absent/incorrect ads.txt can affect advertiser spend and publisher revenue. Sources:
+  - https://support.google.com/adsense/answer/12170222
+  - https://support.google.com/adsense/answer/12171244
+  - https://support.google.com/adsense/answer/7679060
+- **Audit status: confirmed missing live ads.txt; account status unknown.** Before creating a file, obtain the exact seller line/account status from the user's AdSense account and confirm whether the site is direct/platform-managed or marked Not applicable. Do not invent a publisher record or claim a policy violation.
+- The Privacy Policy still states that advertising is not currently enabled (source checked in main). The live pages load AdSense scripts and the browser capture has an adsbygoogle placeholder; no visible ad was observed in the screenshots. This remains a configuration/policy wording discrepancy that can only be settled by reviewing the AdSense account's site/Auto ads/ad-unit status.
+
+### Remote-browser timing snapshots — diagnostic only
+- A read-only script was injected into Cloudflare Browser Rendering after `networkidle2` to read Navigation Timing, Paint Timing and Resource Timing. These values are one-run samples from Cloudflare's remote browser; they are **not PageSpeed Insights, Lighthouse scores, user field data, or Core Web Vitals**.
+- Homepage mobile (390×844): TTFB 74 ms, DOMContentLoaded 261 ms, load event 445 ms, responseEnd 101 ms, navigation transferSize 5,790 bytes, FCP 252 ms; 19 resource entries (6 scripts, 6 CSS/link entries, 0 img elements), visible summed resource transferSize 280,929 bytes.
+- Homepage desktop (1365×900): TTFB 61 ms, DOMContentLoaded 271 ms, load event 470 ms, responseEnd 88 ms, navigation transferSize 5,790 bytes, FCP 300 ms; 19 resources (6 scripts, 6 CSS/link entries, 0 img elements), visible summed resource transferSize 280,844 bytes.
+- Business Hours Calculator mobile (390×844): TTFB 65 ms, DOMContentLoaded 258 ms, load event 440 ms, responseEnd 93 ms, navigation transferSize 10,356 bytes, FCP 228 ms; 17 resources (6 scripts, 3 CSS/link entries, 1 img element), visible summed resource transferSize 266,898 bytes.
+- Resource counts and summed transferSize are subject to browser cache, cross-origin timing visibility, ad-provider scripts and the remote-rendering environment. The sample cannot stand in for CrUX field measurements.
+- Official PageSpeed Insights API v5 request to Google returned HTTP 429: project quota limit `defaultPerDayPerProject` was 0. OpenSEO Lighthouse had all 20 requested device runs fail with `INSUFFICIENT_CREDITS`. Therefore official mobile/desktop PSI scores, LCP, CLS, INP and CrUX field status remain **Not measured**.
+- Google PSI official documentation confirms PSI combines Lighthouse lab data and CrUX real-user data; LCP/CLS/INP are core Web Vitals and field data may be unavailable when the site/page does not have sufficient samples:
+  - https://developers.google.com/speed/docs/insights/v5/get-started
+  - https://developers.google.com/speed/docs/insights/v5/about
+
+### Live interactive checks — selected page templates
+All interactions were performed in isolated Cloudflare Browser Rendering pages. They did not change the website or persist to production.
+
+- **Business Hours Calculator, mobile 390×844**
+  - Header menu opened; `aria-expanded=true` and menu panel became visible.
+  - Header search opened; searching `gravel` returned Gravel Quantity & Ordering Planner.
+  - Calculate business hours returned 40 hours / 2400 business minutes for the default Monday–Friday 09:00–17:00 window.
+  - Deadline mode changed to selected state, displayed its panel, and adding 2 business hours to Monday 16 November 2026 at 3:00 PM returned 5:00 PM.
+  - The fixed Report a Problem button occupied x=219–378, y=799–832 and overlapped the visible `#betweenStart` datetime input (x=33–357, y=829–884) in the same mobile viewport.
+- **Business Hours Calculator, desktop 1365×900**
+  - The fixed feedback button at x=1175–1349, y=848–884 overlapped visible Thursday schedule inputs (Period 1 start/end and Period 2 start) near the lower viewport edge.
+  - This confirms that the fixed feedback button can cover form controls in both mobile and desktop viewports on this particular template.
+- **Fence Calculator, mobile 390×844**
+  - Default calculation completed with no error; 100 ft run produced 14 posts, 23 concrete bags and a populated material estimate.
+  - The fixed feedback button was visible but did not overlap any controls in the captured initial viewport. This is a layout-specific finding, not evidence of a sitewide overlap.
+- **Gravel Calculator, mobile 390×844**
+  - Empty initial dimensions returned the expected validation message; no invalid estimate was generated.
+  - With a 3 ft × 3 ft area, 1 ft depth, zero allowance and pea-gravel preset, calculation returned 0.33 yd³ and 0.45 US tons with no error.
+  - The fixed feedback button did not overlap any controls in the captured initial viewport.
+- **Duplicate Line Remover, mobile 390×844**
+  - Input `Apple / banana / Apple with leading space / BANANA / Cherry`, with Ignore case and Trim whitespace enabled and Keep first selected, returned `Apple / banana / Cherry`.
+  - Status: 2 duplicates removed; 5 input lines, 3 unique lines; Copy Result enabled.
+- **Remove Line Breaks, mobile 390×844**
+  - With paragraph mode selected, input `Alpha / beta / blank line / Gamma / delta` returned `Alpha beta` followed by a blank paragraph break and `Gamma delta`; status confirmed two line breaks joined.
+  - The fixed Report a Problem button overlapped the input textarea in this initial viewport (textarea x=33–357, y=626–876). This gives a second distinct template where the fixed feedback action can cover an active text control.
+- **All Tools directory, mobile 390×844**
+  - Search input `gravel` filtered the directory to one result: Gravel Quantity & Ordering Planner.
+  - Category filtering retained the query and returned the intersection as expected.
+  - The first test queried obsolete `toolsHeaderMenu` / `toolsHeaderMenuPanel` IDs and returned no menu nodes because live `master-ui.js` replaces the page-specific header with shared IDs `toolHeaderMenu` / `toolHeaderMenuPanel`. Repeating the test with current shared IDs passed: menu and panel exist, `aria-expanded=true`, panel open. The initial selector mismatch is not a live defect.
+- Existing Accessibility tree spot checks remain positive for Business Hours Calculator and Duplicate Line Remover. This phase adds real simulated DOM interactions for the above tools, not a full WCAG audit.
+- **Overlap decision:** Report a Problem overlap is confirmed on Business Hours (mobile and desktop) and Remove Line Breaks (mobile), but not on Fence or Gravel in the tested initial viewports. Treat this as a P1 mobile/desktop UX obstruction limited to affected templates/scroll positions. A future fix must be staged and checked against all layouts; do not globally delete the feedback control without an alternative.
+- No HTML/CSS/JS, route, redirect, analytics configuration, or production setting was modified by these tests.
+
+### Phase 5 decisions
+- Mark `/ads.txt` live status as **verified 404**, not merely absent in repository. Keep account-specific ads.txt status unknown pending the AdSense dashboard.
+- Update the mobile feedback overlap finding from “potential” to **reproduced on specific templates and viewports**. Do not claim it affects all pages.
+- Record that Business Hours default calculation, deadline-mode display/result, header search/menu, Fence, Gravel, Duplicate Line Remover, Remove Line Breaks and All Tools directory all returned expected outputs for the tested examples.
+- Do not declare all 20 tools interaction-tested. This is a targeted representative sample; eight tools still lack dedicated browser regression tests in main.
+- Remote timing captures provide only a diagnostic reference and are not performance grades. The official PSI request and OpenSEO Lighthouse remain blocked by service quota/credits.
+- No production or source change was performed.
+
+## 27. 2026-11-15 — Audit phase 5 handover
+- Live `/ads.txt` returned HTTP 404 with generic Page Not Found HTML; publisher ID exists in AdSense script, but AdSense account status is unknown.
+- Captured one-run homepage mobile/desktop and Business Hours mobile timing snapshots; PSI/Lighthouse/CrUX not measured due Google API quota 0 and OpenSEO insufficient credits.
+- Verified Business Hours menu/search/default calculation/deadline mode; detected Report a Problem overlap with date/schedule inputs on mobile and desktop.
+- Verified Fence default estimate, Gravel imperial sample, Duplicate Line Remover dedupe sample, Remove Line Breaks paragraph-preserving sample, and All Tools mobile search/category filter/current unified mobile menu.
+- Confirmed feedback button overlap on Business Hours and Remove Line Breaks, not on Fence or Gravel tested viewports. Keep issue template-specific.
+- All findings and caveats saved in this feature branch. PR #73 remains open/unmerged; no website code or production changes made.
+- Next audit work: inspect social preview and remaining About/Privacy/Terms/Contact mobile rendering and trust copy; review actual internal-link/navigation paths in a broader page sample; determine if a no-credit full crawl or independent public crawler is available; then finalize audit coverage percentage and recommendation report. Do not attempt to fix items inside the audit session.
