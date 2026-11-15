@@ -182,6 +182,30 @@ try {
     assert.match(copied, /2\.0833 decimal hours/);
   });
 
+  await check('Third mode tabs and duration rows fit the mobile viewport', async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    try {
+      await fresh();
+      await page.locator('#durationListTab').click();
+      const dimensions = await page.evaluate(() => {
+        const tabs = document.querySelector('.mode-tabs');
+        const row = document.querySelector('.duration-row');
+        return {
+          tabsWidth: tabs.clientWidth,
+          tabsScrollWidth: tabs.scrollWidth,
+          rowWidth: row.clientWidth,
+          rowScrollWidth: row.scrollWidth
+        };
+      });
+      assert.ok(dimensions.tabsScrollWidth <= dimensions.tabsWidth + 1, JSON.stringify(dimensions));
+      assert.ok(dimensions.rowScrollWidth <= dimensions.rowWidth + 1, JSON.stringify(dimensions));
+      await page.locator('#addDurationRow').click();
+      assert.equal(await page.locator('#durationRows .duration-row').count(), 2);
+    } finally {
+      await page.setViewportSize({ width: 1365, height: 900 });
+    }
+  });
+
 } finally {
   await browser.close();
 }
