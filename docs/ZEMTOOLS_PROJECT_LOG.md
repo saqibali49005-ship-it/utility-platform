@@ -543,3 +543,68 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - No production change or PR merge is authorized by this handover.
 
 **End of canonical project memory.**
+
+## 2026-11-15 — Duplicate Line Remover result modes released to production
+
+### Status: **Completed — Verified merged, deployed and live**
+- User explicitly approved production release in chat on 2026-11-15.
+- PR #82, **Add duplicate finder modes to Duplicate Line Remover**, was squash-merged into `main`.
+- Merge commit: `bbd63fa77f8e4a48197b9403e2c751478aa780da`; feature head: `c40f304e28cf12b030b0feef909497d083083cd7`.
+- Cloudflare production Worker `utility-platform` deployment: `e8de98c6-ff56-4e46-9aaf-109ecceb692e`; active version 44, ID `459f0cd1-397f-46b5-98c4-02f63f7fefb0`, with 100% traffic.
+- Live URL: https://zemtools.com/duplicate-line-remover/
+
+### Released functionality
+- **Remove duplicates** — preserves existing Keep first / Keep last behavior.
+- **Find duplicates** — shows every occurrence belonging to a repeated group.
+- **Keep unique only** — shows values that occur exactly once under selected comparison rules.
+- Existing case, whitespace, blank-line, sorting, copy and clear options remain available.
+
+### Verification
+- Foundation Check on PR head, run `43730186240`: **success**, including the Duplicate Line Remover browser regression.
+- Cloudflare PR Preview/browser workflow, run `43730186251`: **success**; production deploy was skipped for the PR event and completed after merge.
+- Fresh live fetch returned HTTP 200 and confirmed all three result-mode controls and updated FAQs in the served HTML.
+- Worker deployment record confirmed 100% traffic to version 44.
+
+### Scope / anti-repetition
+- Header/footer, unrelated tool pages, sitemap/redirects, AdSense and ads.txt were not changed.
+- The separate shared-header mobile overflow observed in the page-wide diagnostic remains a separate unresolved item; it is not part of this feature.
+- No further action on this feature absent new evidence or user feedback.
+
+## 2026-11-15 — Homepage search suggestions clipping fix released to production
+
+### Status: **Completed — Verified merged, deployed and live**
+- User explicitly approved release after reviewing the staging preview.
+- PR #84, **Fix homepage search suggestions clipping on mobile and desktop**, was squash-merged into `main` at 2026-11-15T18:39:02Z.
+- Merge commit: `8b4ee66f0901ee9282fb02dfe5ae12a047d23dfc`; PR head: `f08a2090332d834e436840054cbec21b9253a760`.
+- Cloudflare production Worker `utility-platform` deployment: `3aa8c1e9-d996-42f7-82da-fec0b2d20510`, created 2026-11-15T18:39:21Z.
+- Active Worker version ID: `688f721c-7433-4117-8503-803608966f00` with **100% traffic**.
+- Live page: https://zemtools.com/
+
+### Root cause
+- The homepage rounded hero container had `overflow:hidden`, clipping its absolutely positioned search suggestions panel.
+- The suggestions panel was also outside the search-field wrapper, so it was positioned relative to the full search form rather than the input field.
+
+### Implementation
+- Added homepage-only stylesheet `home-search-suggestions.css`.
+- Moved `#search-suggestions` inside `.home-search .search-field`, which is the positioned input wrapper.
+- Allowed the homepage hero to show the dropdown outside its rounded boundary, while constraining decorative hero artwork to the hero surface.
+- Layered the search form above following homepage sections.
+- Added a responsive maximum dropdown height, vertical scrolling, touch scrolling and clear separators/spacing between suggestion rows.
+- Search matching, submit handling, result selection/navigation, tool links, shared header/footer, tool pages, SEO metadata, analytics and routes were not changed.
+
+### Verification
+- PR Foundation Check run `43746910724`: **success**; the new homepage search suggestions regression step passed.
+- The dedicated Playwright regression covers desktop 1365×900 and mobile 375×812; it checks dropdown placement beyond the hero boundary, responsive scrolling, row dividers and desktop suggestion navigation.
+- Cloudflare Production Deploy run `43747944140`: **success**, including the production asset deployment and live redirect/canonical/robots/sitemap verification.
+- Live Redirect Smoke Test run `43747944194`: **success**.
+- Fresh production homepage fetch returned HTTP **200** and confirmed the suggestion panel is now inside the search-field wrapper.
+- Fresh production stylesheet fetch for `/home-search-suggestions.css?v=20261115-1` returned HTTP **200** and confirmed the dropdown overflow and row-separator rules are being served.
+- Cloudflare deployment API confirmed the latest production deployment and 100% traffic on the new Worker version.
+- The post-merge full Foundation Check run `43747944187` was still in progress at the time this log entry was prepared; its dedicated search-suggestions step had completed successfully. Do not treat the whole post-merge run as passed until its final conclusion is confirmed.
+
+### Scope / anti-repetition
+- No changes were made to the shared global header/footer, other tool pages, calculator logic, search matching rules, analytics, URLs, SEO metadata or site structure.
+- Do not repeat this CSS/markup fix absent a new reproducible clipping/layout regression.
+- Treat any new search dropdown issue separately from shared header/mobile-overflow work.
+
+
