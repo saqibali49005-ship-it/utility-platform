@@ -628,4 +628,16 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - If tool-by-tool reporting is required, ask for approval before registering the three custom event dimensions. Do not re-edit `master-ui.js` or repeat PR #57's existing production-host guard absent a new regression.
 - No GA4 settings, website code or production assets were changed during this audit.
 
+## 2026-11-15 — GA4 custom-dimension setup follow-up
+
+### Status: Blocked by available connector permissions/capabilities
+- The user approved proceeding with the previously proposed GA4 custom-dimension setup.
+- Rechecked the connected ZemTools GA4 property through the OpenSEO measurement-health endpoint: 1 web stream, 0 custom dimensions, 0 custom metrics, 0 reported setup issues, and the existing `purchase` key event. This endpoint is read-only.
+- Read the installed Windsor.ai GA4 skill: its `googleanalytics4` connector uses the Google Analytics Data API for reporting and is explicitly **read-only**, with no GA4 settings write actions.
+- Tool discovery found no connected GA4 Admin API action capable of creating custom definitions. Plugin discovery did not identify an available, supported GA4 Admin configuration action either.
+- **No GA4 property settings were changed.** Do not claim the dimensions are created.
+- Approved intended definitions remain event-scoped dimensions with exact event parameter names: `tool_name`, `tool_path`, and `action_type`. Do not register `tool_calculate` or `tool_generate` as key events without a separate business decision.
+- Next action: use an authorized Google Analytics Admin interface or connect a supported GA4 Admin API integration, create the three event-scoped definitions, then re-read measurement health to verify the definitions exist.
+- This follow-up changes project documentation only. It does not change website code, analytics tracking, property settings, or production deployment.
+
 **End of canonical project memory.**
