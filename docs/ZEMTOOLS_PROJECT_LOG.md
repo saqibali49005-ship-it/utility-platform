@@ -361,6 +361,7 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
   - Fence title check used a stale expected phrase.
   - The report-button overlap regression itself passed in that run.
 - After the two targeted corrections, Foundation Check run **#988 / run ID `43664119101`** completed **successfully**.
+- Exact browser-suite counts from the successful log: Report a Problem **4/4 passed**; sitewide navigation/responsive **96/96 passed**; GA4 tracking **4 scenarios passed**; SEO metadata/internal links **7 passed, 0 failed**.
 - All workflow steps passed, including:
   - foundation and public catalog validation;
   - aspect-ratio, time and significant-figures engine tests;
@@ -376,6 +377,7 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
   - Business Hours Calculator, mobile viewport 390×844: report button exists inside `main`, immediately after `.layout`; wrapper/button computed position is `static`; overlap list is empty.
   - Remove Line Breaks, mobile viewport 390×844: same checks passed; overlap list is empty.
   - The CI regression suite separately passed mobile 390×844 and desktop 1365×900 checks for both pages, and verifies the prefilled issue URL on mobile.
+- Pilot Hole Calculator hosted preview test (HTTP 200): opened the shared header search panel, confirmed 8 results, and verified every result href was root-relative (leading `/`).
 - Desktop visual inspection against the hosted preview was not independently repeated in this session; desktop regression coverage is from the successful CI browser suite.
 
 ### What was deliberately not changed
