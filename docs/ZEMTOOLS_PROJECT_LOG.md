@@ -629,3 +629,73 @@ Public web search was used to inspect currently available competing tool pages. 
 - 31 current sitemap URLs have now been checked through GSC URL Inspection across the two URL-inspection batches and this additional six-page batch; the six newly checked URLs all report indexed, successful fetch, and matching Google/user canonicals. Combined with the earlier 20 clean URLs and five additional canonical pages, the full 31-URL sitemap set is covered. All 31 returned PASS / submitted-and-indexed at the time of inspection.
 - No live changes, code edits or production deployment were made during this audit phase.
 - Next audit phase: complete representative mobile/desktop interaction/accessibility checks for other page templates; verify live legacy redirect behavior and ad.txt endpoint where available; inspect remaining legal/trust/social-preview details; then finish prioritization and publish the complete audit report in this log. PageSpeed/Core Web Vitals and full 247-URL crawl remain blocked by current connected-tool plan/credit limitations.
+
+
+---
+
+## 24. Audit phase 4 — final trust, safety, competitor and priority review (2026-11-15)
+
+### Additional mobile UX evidence
+- Live mobile screenshot of /wire-size-calculator/ at 390×844 confirms the common fixed Report a Problem button sits across the lower-right part of the visible calculator controls/preset area.
+- Combined with the Business Hours Calculator screenshots, this strengthens the finding that the global feedback button can cover interactive content on narrow screens. Status: **Potential real UX obstruction — Needs a targeted multi-page interaction check**. No code change made.
+- Accessibility-tree check on Duplicate Line Remover (390×844) confirms accessible names for input/output textareas, case/whitespace/blank-line/sort toggles, Keep first/Keep last, Remove Duplicates, Copy Result, Clear, counters, FAQ buttons and related-tool links. This is a positive spot check for this tool only.
+
+### Competitor comparison — additional public evidence (retrieved 2026-11-15)
+- Fence calculators from Toolsque, RedBison, EntireCalc and Measure Then Build expose differences such as multiple runs/sides, gate placement, post depth/frost depth, material cost and outputs like rail quantities and concrete. ZemTools already covers multiple runs, gate openings, shared corners, fence style/panel vs picket, concrete and optional material cost; however, exact gate positions are not entered and the current estimator proportionally allocates total gate width across runs. This is an explicit known limitation, not a new defect or a reason to re-optimize without a new user/search signal.
+  - https://toolsque.com/tools/fence-calculator/
+  - https://redbison.dev/fence-calculator
+  - https://entirecalc.com/construction/fence-calculator
+  - https://measurethenbuild.com/exterior/fence-calculator/
+- Gravel calculators such as Calcist and Calcivia provide area/depth to volume, density to weight, configurable allowance, editable supplier density and price. ZemTools currently covers multiple shapes/areas, several preset material densities and custom density, allowance, bags, estimated weight/cost and delivery fee. No obvious must-have feature gap has been confirmed; user says Gravel has already received repeated optimization, so **no generic re-optimization**.
+  - https://www.calcist.com/gravel-calculator/
+  - https://www.calcivia.com/gravel-calculator/
+- Duplicate-line competitor pages indicate a wider feature spectrum: local file drop/upload, duplicate reports/counts, duplicates-only and unique-only results, URL-aware deduplication and punctuation/inside-space matching. ZemTools presently offers pasted text, keep first/last, ignore case, trim leading/trailing whitespace, remove blank lines, optional A–Z sort, counters and local processing. These are possible future differentiators only if GSC/usage evidence supports broader capability; no build recommendation is approved by this audit.
+  - https://belaytab.com/tools/remove-duplicate-lines/
+  - https://www.browserutils.dev/tools/duplicate-line-remover/
+  - https://a2z.tools/duplicate-line-remover
+- Time calculators such as NumUtility support summing multiple duration rows and decimal-hour conversion. ZemTools intentionally focuses on elapsed clock-time and add/subtract clock-time; the page expressly excludes dates, time zones and DST. Treat broader date/time support as a separate product scope, not a defect.
+  - https://numutility.com/time-calculator/
+- Wire/voltage-drop competitors show a material safety distinction. Engyna advertises a recommendation also checked against current-carrying capacity using IEC/NEC tables. Toolsnests exposes temperature correction, phase and other electrical assumptions. ZemTools is explicitly positioned as planning-level voltage-drop sizing and tells users to separately check ampacity, temperature, installation method, protection, short-circuit withstand and local code. Do not describe it as code-compliant sizing. Any future expansion requires qualified technical reference review and substantially stronger tests.
+  - https://engyna.com/tools/wire-size-calculator
+  - https://www.toolsnests.com/tools/voltage-drop-calculator
+- Additional gravel material references show the importance of distinguishing US short tons from metric tonnes and using supplier density instead of a fixed conversion. ZemTools currently states material-dependent density and supports custom density; retain that safety/accuracy messaging.
+  - https://toolertools.com/cubic-yards-to-tons-calculator/
+
+### Legacy URL and ads.txt live status — still unverified
+- A further Cloudflare Browser Rendering request to inspect five legacy .html aliases and /ads.txt was refused by Browser Rendering rate limiting. Direct browser open via web search was also inaccessible. Do not claim these endpoints returned 301 or 404 from this phase.
+- Existing GSC records and the repository _redirects file remain the evidence described in Phase 2. Only one representative legacy redirect was live-tested by GitHub Actions.
+- No ads.txt file was found at the repository root in the inspected main tree. Its live HTTP status remains unverified.
+
+### Performance audit — measurement gap
+- OpenSEO Lighthouse returned 0/20 completed and 20/20 failed due plan/credit limits.
+- Firecrawl visual screenshot/branding calls were unavailable due credits; Cloudflare Browser Rendering did provide live screenshots and accessibility trees.
+- A browser-side timing attempt did not yield valid, extractable timing measurements. No trustworthy LCP, CLS, INP, TTFB, FCP or PSI/Lighthouse scores were obtained from this phase.
+- Do not turn crawler response time (e.g. 18 ms homepage, 119 ms maximum sampled time-calculator response) into a PageSpeed or Core Web Vitals statement.
+- Official PSI/Lighthouse and full resource waterfall remain **Blocked / Not measured**. This is a measurement limitation, not evidence that the website is slow or fast.
+
+### Final audit priority register — recommendations only, no implementation
+| Priority | Finding | Evidence / rationale | Recommended next decision |
+|---|---|---|---|
+| P1 — deployment safety | Documentation-only commits to main automatically trigger a Cloudflare production Worker deployment. | PR #72 was docs-only but its push to main started a successful Worker deployment. | In a separate approved staging task, add safe path filters/conditions so docs-only commits skip production deploy. Do not alter the workflow inside this audit. |
+| P1 — CI reliability | Foundation Check on main fails before unit/browser tests because validate-platform-contract.mjs VM does not define document required by tools-data.js. | Main run #43656297648 failed at tools-data.js:41. After this is fixed, responsive test selectors also need alignment to current header IDs. | Make a minimal isolated fix in a feature branch, run the full Foundation Check and inspect the diff; do not merge PR #71 wholesale. |
+| P1 — mobile usability | Floating Report a Problem button visibly overlaps live calculator controls in sampled narrow mobile viewports. | Business Hours and Wire Size screenshots show the fixed feedback button over/near input areas. | Reproduce in a real interactive browser session across 3–5 pages; adjust placement only after confirming and test mobile/desktop. |
+| P2 — advertising/trust consistency | Privacy Policy says ads are not enabled while live HTML loads AdSense scripts and a hidden adsbygoogle placeholder. | Source and browser-rendered HTML both show publisher ID ca-pub-5440482047619484; no visible ad was observed in screenshots. | Check the actual AdSense account/Auto ads and whether ad units are serving; only then align policy copy and ads.txt. No policy-violation conclusion from current evidence. |
+| P2 — GA4 metadata | GA4 stream default URI was recorded as www host while the site canonical is apex host; one purchase key event is configured. | Prior GA4 setup inspection; actual event coverage has not been validated. | Confirm stream URL and event/tag coverage in GA4 without including Pakistan in reporting. |
+| P2 — test coverage | Eight listed tools have no dedicated browser regression test in main; current test suite does not get past the failing validator. | Inspected 19 test files and the current workflow failure. | Once CI is green, add tests incrementally based on high-usage tools and real feature risk, not mass test boilerplate. |
+| P2 — SEO observation | Queries for several calculators appear against both clean and legacy .html paths in GSC. | Query/page rows plus old GSC crawl dates; one legacy redirect smoke-test only. | Observe after recrawl; verify the full alias set in one automated, approved diagnostic. Do not alter canonicals/redirects based on stale records. |
+| P3 — performance evidence | PSI/Lighthouse/Core Web Vitals and complete 247-URL crawl were not measured. | Connected service credits/rate limits prevented a reliable measurement. | Run official PageSpeed Insights and a full crawl when a suitable provider is available. No speed score or broad crawl-health claim until then. |
+| P3 — product development | Some competitor feature gaps exist for duplicate-line and time tools. | Qualitative competitor review only; no validated demand or usage signal. | Wait for page-specific GSC/GA4 evidence before expanding scope. Do not add file-upload, date/time or other features just to match competitors. |
+
+### Audit completion status and boundaries
+- **Approximately 70% of the planned baseline audit is complete.** This is an estimate of scope coverage, not a performance or quality score.
+- Completed core areas: project-history reconciliation, 50-URL sample crawler review and limits, Pakistan-excluded GSC/GA4 baseline, GSC indexing/canonical checks for all 31 current sitemap URLs, redirects/robots/sitemap source review, live smoke-test evidence, desktop/mobile visual spot checks, selected accessibility trees, current tool source/test inventory, selected competitor comparisons, and CI/deployment behavior.
+- Remaining approximately 30%: actual interactive browser regression across representative page templates; live verification of all legacy redirect endpoints and ads.txt; remaining trust/legal/social-preview review; reliable PSI/Lighthouse/Core Web Vitals; and the full 247-URL crawl with a working provider. Some items are currently tool/credit-limited.
+- This is a **baseline audit**, not a promise that all issues across all pages have been found. The GSC 31/31 result means current sitemap URLs were indexed when inspected; it does not imply ranking, clicks, or quality certification.
+- No website HTML/CSS/JS, production configuration, live content or redirects were changed by this audit. Documentation-only audit log updates are stored on the audit feature branch.
+- Do not merge PR #73 without the user's explicit approval. Its PR workflow validates configuration; production deploy is skipped for the pull_request event. A future push to main can trigger the production workflow, so explain this before any merge approval.
+
+## 25. 2026-11-15 — final handover for this audit session
+- Audit log updated through phases 1–4 with evidence, caveats, task statuses and a prioritized recommendations register.
+- Audit PR #73 remains open/unmerged on branch audit/zemtools-baseline-2026-11-15. No website code or production files were modified.
+- Next sensible task, only after user approval: choose one P1 item to stage in a separate feature branch. Recommended order is (1) isolate the Foundation Check VM stub and current responsive selector mismatches, or (2) investigate the fixed Report a Problem overlap, keeping production untouched until review. Deployment workflow path-filter guard is another P1 but should be separately scoped.
+- Do not reopen completed Fence/Gravel generic optimization, homepage redesign, header/footer redesign, or canonical cleanup without genuinely new evidence.
