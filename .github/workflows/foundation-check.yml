@@ -73,3 +73,19 @@ jobs:
         run: node tests/paint-calculator.browser.mjs
       - name: Run business-hours calculator browser regression tests
         run: node tests/business-hours-calculator.browser.mjs
+      - name: Run case converter browser regression tests
+        run: node tests/case-converter.browser.mjs
+      - name: Run duplicate line remover browser regression tests
+        run: node tests/duplicate-line-remover.browser.mjs
+      - name: Run find and replace browser regression tests
+        run: node tests/find-replace.browser.mjs
+      - name: Run pilot hole calculator browser regression tests
+        run: node tests/pilot-hole-calculator.browser.mjs
+      - name: Run remove line breaks browser regression tests
+        run: node tests/remove-line-breaks.browser.mjs
+      - name: Run text cleaner browser regression tests
+        run: node tests/text-cleaner.browser.mjs
+      - name: Run UUID generator browser regression tests
+        run: node tests/uuid-generator.browser.mjs
+      - name: Run word counter browser regression tests
+        run: node tests/word-counter.browser.mjs
