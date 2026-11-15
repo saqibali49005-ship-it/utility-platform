@@ -8,7 +8,7 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,6 +39,8 @@ jobs:
           done
           cat /tmp/zemtools-http.log
           exit 1
+      - name: Run Report a problem overlap regression tests
+        run: node tests/report-problem-layout.browser.mjs
       - name: Run aspect ratio calculator browser regression tests
         run: node tests/aspect-ratio-calculator.browser.mjs
       - name: Run time calculator browser regression tests
