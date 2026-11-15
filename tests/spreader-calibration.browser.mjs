@@ -41,7 +41,7 @@ try {
     assert.match(result, /2\.5 lb \/ 1,000 sq ft/i);
     assert.match(result, /0\.25 lb/i);
     assert.match(result, /12\.5 lb/i);
-    assert.match(result, /1 bags/i);
+    assert.match(result, /1 bag/i);
     assert.match(result, /Within your selected tolerance/i);
   });
 

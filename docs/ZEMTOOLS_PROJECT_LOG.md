@@ -1197,3 +1197,11 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Code and workflow changes are prepared on `feat/spreader-calibration-preview`.
 - Automated CI and isolated Cloudflare preview are pending the pull request. Preview is not considered complete until CI reports passing and the generated preview URL is opened and checked.
 - Production remains untouched. Merge/deployment requires the user's explicit approval after visual and functional review.
+
+
+### 2026-11-16 — First CI verification fixes
+- Initial PR checks correctly exposed two integration issues before any production deployment: (1) `tool-engine-manifest.json` did not yet list this newly extracted browser engine, and the architecture validator still expected three shared modules; (2) the existing preview workflow's Wrangler URL extraction returned an empty URL, and its pre-existing duplicate-line smoke-test step had no `PREVIEW_URL` environment binding.
+- Fixed the manifest to describe the Spreader engine as a browser shared module with contractVersion 1; added the required `execute(request)` export and unit coverage; raised the architecture validator's expected reusable-module count to four.
+- Fixed the isolated preview workflow to reliably extract the `pr-*.workers.dev` host from Wrangler output and bound `PREVIEW_URL` to both smoke-test steps.
+- Corrected singular package-count copy (`1 bag`) and made rotary mode always default to a two-pass plan when the spreader type is switched; user can change it to one pass explicitly.
+- These fixes are on the same isolated preview branch. Awaiting new CI and preview verification. Production remains untouched.

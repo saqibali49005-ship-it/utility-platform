@@ -31,6 +31,12 @@ function run(name, fn) {
   }
 }
 
+run('shared engine contract exposes execute(request)', () => {
+  const result = engine.execute(base);
+  assert.equal(result.ok, true);
+  assert.equal(result.data.actualRate, 2.5);
+});
+
 run('before/after method matches the 2.5 lb per 1,000 sq ft extension example', () => {
   const result = engine.calculate(base);
   assert.equal(result.ok, true);

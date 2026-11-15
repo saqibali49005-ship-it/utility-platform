@@ -92,6 +92,13 @@
       "modulePath": "/significant-figures-engine.js",
       "browserGlobal": "ZemToolsSignificantFiguresEngine",
       "contractVersion": 1
+    },
+    {
+      "slug": "spreader-calibration",
+      "implementation": "shared-module",
+      "modulePath": "/spreader-calibration-engine.js",
+      "browserGlobal": "ZemToolsSpreaderEngine",
+      "contractVersion": 1
     }
   ]
 }

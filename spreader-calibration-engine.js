@@ -244,8 +244,13 @@
     };
   }
 
+  function execute(request) {
+    return calculate(request);
+  }
+
   return Object.freeze({
     contractVersion: 1,
+    execute: execute,
     calculate: calculate,
     areaToM2: areaToM2,
     weightToKg: weightToKg,
