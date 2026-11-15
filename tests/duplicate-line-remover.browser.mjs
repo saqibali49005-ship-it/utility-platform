@@ -45,6 +45,16 @@ try {
   assert.equal(await page.locator('#outputText').inputValue(), 'A\nB\nC');
   assert.match(await page.locator('#status').innerText(), /Every eligible line appears once/);
 
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(baseUrl + '/duplicate-line-remover/', { waitUntil: 'domcontentloaded' });
+  const mobileMetrics = await page.evaluate(() => ({
+    viewportWidth: document.documentElement.clientWidth,
+    documentWidth: document.documentElement.scrollWidth,
+    resultModeButtons: document.querySelectorAll('[data-result-mode]').length
+  }));
+  assert.equal(mobileMetrics.resultModeButtons, 3);
+  assert.ok(mobileMetrics.documentWidth <= mobileMetrics.viewportWidth + 1, 'Mobile layout should not overflow horizontally');
+
   console.log('Duplicate Line Remover browser regression checks passed');
 } finally {
   await browser.close();
