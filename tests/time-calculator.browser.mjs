@@ -162,14 +162,18 @@ try {
   });
 
   await check('Calculated duration result can be copied when clipboard permission is available', async () => {
-    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     await fresh();
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'http://127.0.0.1:4173' });
     await page.locator('#durationListTab').click();
     const row = page.locator('#durationRows .duration-row').first();
     await row.locator('.row-hours').fill('2');
     await row.locator('.row-minutes').fill('5');
     await page.locator('#calcDurationList').click();
     await page.locator('#copyDurationList').click();
+    await page.waitForFunction(() => {
+      const status = document.querySelector('#copyDurationStatus');
+      return Boolean(status && status.textContent.trim());
+    });
     assert.match(await page.locator('#copyDurationStatus').innerText(), /Result copied/i);
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     assert.match(copied, /02:05:00/);
