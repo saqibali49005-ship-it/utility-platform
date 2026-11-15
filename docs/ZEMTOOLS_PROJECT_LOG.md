@@ -564,7 +564,7 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Live Redirect Smoke Test run `43718038352`: **success**.
 - GitHub Pages build/deployment run `43718037991`: **success**.
 - Post-merge main-branch Foundation Check run `43718038301`: **success**; the validation job completed all 40 workflow steps with no failures. This independently confirms the merged main branch.
-- The separate Cloudflare `Workers Builds: utility-platform` integration check again reported failure without diagnostic text on the PR head. The Pages previews, controlled production deployment workflow, and live smoke test succeeded. Do not conflate that separate integration status with the verified production deploy.
+- The separate Cloudflare `Workers Builds: utility-platform` integration check reported failure without diagnostic text on both the PR head (build ID `a3148282-23a1-4c2e-8390-eda7b620a0f5`) and merge commit (build ID `c7b32ce2-d500-40f6-a86f-4e5732523f94`). Meanwhile, Cloudflare Pages deployments for `zemtools-review`, `zemtools-live` and `zemtools-pages-test`, the controlled Cloudflare Production Deploy workflow, the live smoke test and the Foundation Check all succeeded. Treat the separate Workers Builds integration failure as unresolved/undiagnosed; do not conflate it with the verified production deploy.
 
 ### Scope / what did not change
 - Added dedicated Playwright interaction regressions for Case Converter, Duplicate Line Remover, Find & Replace, Pilot Hole Calculator, Remove Line Breaks, Text Cleaner, UUID Generator and Word Counter.
