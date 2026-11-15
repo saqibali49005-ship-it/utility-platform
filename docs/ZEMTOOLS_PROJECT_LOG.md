@@ -543,3 +543,34 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - No production change or PR merge is authorized by this handover.
 
 **End of canonical project memory.**
+
+## 2026-11-15 — Duplicate Line Remover modes released to production
+
+### Status: **Completed — Verified merged, deployed and live**
+- User explicitly approved production release in chat on 2026-11-15.
+- PR #82, **Add duplicate finder modes to Duplicate Line Remover**, was squash-merged into `main` at 2026-11-15T18:16:35Z.
+- Merge commit: `bbd63fa77f8e4a48197b9403e2c751478aa780da`.
+- Feature branch head before merge: `c40f304e28cf12b030b0feef909497d083083cd7`.
+- The production Cloudflare Worker `utility-platform` received deployment `e8de98c6-ff56-4e46-9aaf-109ecceb692e` at 2026-11-15T18:16:53Z. It routes **100%** of traffic to Worker version `44`, version ID `459f0cd1-397f-46b5-98c4-02f63f7fefb0`.
+- Cloudflare API confirmed the deployment record and active traffic allocation. This is distinct from the earlier PR Preview deployment.
+
+### What is now live
+- **Remove duplicates** — retains the existing Keep first / Keep last behavior.
+- **Find duplicates** — shows every occurrence that belongs to a repeated group.
+- **Keep unique only** — shows values that occur exactly once under the selected comparison rules.
+- The existing case, whitespace, blank-line and A–Z options remain available. The page also includes updated result labels, counts/status text and explanatory FAQs.
+- Live URL: https://zemtools.com/duplicate-line-remover/
+
+### Verification
+- Foundation Check on the PR head: run `43730186240`, **success**; all listed validation and browser regression steps passed, including Duplicate Line Remover.
+- Cloudflare PR workflow run `43730186251`: Wrangler config validation and isolated Preview deployment/browser test passed. The PR's production deploy job was correctly skipped; deployment then occurred after merge.
+- A fresh live fetch of `https://zemtools.com/duplicate-line-remover/` returned HTTP **200** and the HTML contained all three result-mode controls, the updated explanatory sections and FAQs.
+- The production Worker deployment record shows 100% traffic on the new version.
+- The live fetch verified the served page markup and release; it was not a separate post-deploy interactive browser session. The interactive behavior was exercised by the passing staging Playwright test.
+
+### Scope / items intentionally unchanged
+- No header/footer redesign, unrelated tool changes, sitemap or redirect changes, title/H1/canonical rewrite, AdSense configuration, or ads.txt update was part of this release.
+- The separate shared-header horizontal overflow seen in the 375px page-wide diagnostic remains unresolved and protected; the new result-mode selector itself passed its mobile fit test. Do not fold a header fix into this feature.
+- No further action on this feature unless a new regression or user feedback appears. Do not repeat this implementation or the same tests absent new evidence.
+- The PR was merged and deployed only after explicit user approval. Future production changes remain approval-gated.
+
