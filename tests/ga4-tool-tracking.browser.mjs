@@ -2,11 +2,11 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--host-resolver-rules=MAP zemtools.com 127.0.0.1'] });
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-const base = 'http://127.0.0.1:4173';
+const base = 'http://zemtools.com:4173';
 const localTrackingScript = await readFile(new URL('../master-ui.js', import.meta.url), 'utf8');
-await page.route('https://zemtools.com/master-ui.js*', route => route.fulfill({
+await page.route('http://zemtools.com:4173/master-ui.js*', route => route.fulfill({
   status: 200,
   contentType: 'application/javascript; charset=utf-8',
   body: localTrackingScript
