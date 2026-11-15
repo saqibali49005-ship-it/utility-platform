@@ -1292,3 +1292,42 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 
 ### Next step
 - Leave the calculator stable and monitor non-Pakistan GSC/GA4 evidence under the existing analytics exclusion rule. Reopen only for a specific defect, new search/user evidence or measurable improvement opportunity. Do not perform generic repeat optimization.
+
+## 2026-11-16 — New Home & Construction opportunity: Mulch Calculator
+
+### Research scope and evidence
+- Re-read the canonical project log and inspected the main-branch tools-data.js, sitemap and existing Gravel Calculator implementation. This was an opportunity review only: no calculator page, catalog entry, category link, sitemap URL or production change was created.
+- The existing central tool catalog and sitemap do not contain a Mulch Calculator.
+- The Gravel Calculator is an aggregate/gravel estimator. It already supports multiple geometry areas, volume, approximate material weight, bag quantity and supplier-price/order assumptions. Mulch is a distinct organic ground-cover task and query intent; the new page must not be a renamed Gravel Calculator or reuse gravel density assumptions.
+- Connected GSC access was limited by the current trial to the last 30 days. The available Web-search sample was reviewed for 2026-10-17 to 2026-11-13, excluding Pakistan. It returned 277 query/page rows; none established a first-party mulch query cluster. This is not proof that demand is absent; no older GSC history was accessible in this review, and the external market estimates below must not be described as ZemTools impressions.
+
+### Demand and SERP evidence
+- KWS Trends' US report for “mulch calculator”, updated 2026-10-31, estimates 40,000 average monthly US searches and about 45,000 worldwide, with an estimated SEO difficulty of 35/100 (moderate) and estimated CPC of $2.06. It shows a seasonal peak in April 2026 and estimates were down 15% versus the previous 12 months. These are third-party estimates, not guaranteed search volumes or ranking outcomes.
+- The same report identifies related query opportunities including: “calculate mulch” (3,600/month, KD 28), “mulch calculator yards” (720, KD 28), “rubber mulch calculator” (800, KD 7), “mulch coverage calculator” (530, KD 31), “bark mulch calculator” (390, KD 15), “mulch calculator cubic yards” (390, KD 16), and “landscape mulch calculator” (170, KD 16). Do not add overlapping keyword volumes together.
+- The reported US top-ten organic mix is not uniformly dominated by the largest calculator brands: it includes landscapecalculator.com (reported domain score 31), Mulch Center (29), Mulch Mound (33), MulchBarn (21) and Suburban Landscape Supply (34), alongside Calculator.net (89), CalculatorSoup (80) and Inch Calculator (80). This is a competitive SERP, but not one composed only of the strongest national domains. KWS domain scores and KD are directional third-party metrics, not Google ranking difficulty guarantees.
+
+### Competitor gap and required differentiation
+- Mulch Center's current calculator offers rectangle/circle project geometry, product type and desired depth, with a primarily cubic-yard result.
+- Mulch Mound supports manual and satellite-traced multiple areas and displays cubic-yard quantities; its page also explains common depth examples, but its surfaced estimate is volume-led.
+- Cordell Digital supports multiple beds, bag and bulk price comparison, delivery charges, and subtracts existing mulch from a target depth. It explicitly says that beds with different existing depths need separate calculations.
+- ToolSwoop supports rectangle, circle and ring geometry, excluded area, bag/bulk price inputs and supplier order increments, but its visible project setup is a single project area.
+- These examples mean a basic area × depth calculator would not be sufficient. The candidate advances only with a real multi-zone ordering workflow, specifically:
+  1. Multiple independent beds/zones in one project, each with its own shape, target depth and existing mulch depth, so different top-up requirements do not force separate calculations.
+  2. Per-zone material/product selection and consolidated totals by material, with whole-bag rounding, user-entered bag sizes/prices, and bulk price, delivery fee, minimum/increment. Compare complete feasible purchase totals rather than unit prices alone.
+  3. Reverse coverage mode: from an available bag/bulk quantity and chosen depth, estimate the area it can cover. Keep geometry, new depth and purchase rounding visible.
+- Use only product-label bag volume and supplier-entered prices. Do not invent live prices, generic bag contents, universal density/weight or a fixed application depth. Weight should remain unavailable unless the user supplies a defensible product/supplier density. Depth is a user input; extension/manufacturer guidance can be cited as context, not as a universal recommendation. Playground fall-protection claims are outside the initial scope and must not be inferred from a quantity calculator.
+
+### Decision
+- Qualified candidate — advance to a build brief and preview specification: Mulch Calculator (/mulch-calculator/) in Home & Construction.
+- Target one canonical URL and a coherent cluster around mulch quantity, cubic yards, bags, coverage, bark/landscape mulch and the reverse coverage question. Avoid separate thin URLs for each mulch type or keyword variation.
+- This is a moderate-competition opportunity with meaningful estimated demand and an observable workflow gap in the reviewed SERP examples. The candidate is not approved merely as a generic formula page: if the multi-zone variable-depth and purchasing workflow above cannot be implemented and tested, do not build it.
+- Distinctness check: no mulch tool exists in the current catalog/sitemap, and the task is materially different from estimating gravel/aggregate. Do not create a mulch page that targets the Gravel Calculator's aggregate intent.
+- No code, page content, central catalog, category navigation, sitemap, branch-based calculator implementation, PR for a tool, preview or production deployment has been created. This entry is research documentation only; user approval is still required before implementation work is started.
+- Any eventual implementation must follow the normal isolated branch/preview process, complete calculation/edge-case/mobile/integration checks, be shown to the user, and require explicit approval before production deployment.
+
+### Sources reviewed
+- KWS Trends — Mulch Calculator demand, related query estimates and current US top organic results: https://www.kwstrends.com/keywords/us/mulch-calculator
+- The Mulch Center — yardage calculator: https://mulchcenter.com/yardage-calculator/
+- Mulch Mound — mulch calculator: https://mulchmound.com/pages/mulch-calculator
+- Cordell Digital — mulch calculator: https://cordelldigital.com/mulch-calculator/
+- ToolSwoop — mulch calculator: https://toolswoop.com/tools/mulch-calculator/
