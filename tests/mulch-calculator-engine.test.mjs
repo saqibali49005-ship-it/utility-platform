@@ -149,7 +149,7 @@ run('metric dimensions and depth match equivalent imperial dimensions', () => {
     zones: [{ id: 'metric', shape: 'rectangle', length: 3.048, width: 1.2192, targetDepth: 76.2, existingDepth: 25.4, allowancePercent: 0, productId: 'bark' }]
   });
   assert.equal(metric.ok, true);
-  assert.ok(Math.abs(metric.data.totalRequiredM3 - base && metric.data.totalRequiredM3 - engine.calculateProject(base).data.totalRequiredM3) < 1e-8);
+  assert.ok(Math.abs(metric.data.totalRequiredM3 - engine.calculateProject(base).data.totalRequiredM3) < 1e-8);
 });
 
 run('rejects invalid dimensions, ring diameters and depth inputs', () => {
