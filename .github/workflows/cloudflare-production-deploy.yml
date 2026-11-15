@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, closed]
   workflow_dispatch:
     inputs:
       confirm_production_deploy:
@@ -15,6 +16,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write
 
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('zemtools-pr-{0}', github.event.pull_request.number) || 'zemtools-production-deploy' }}
@@ -36,6 +38,57 @@ jobs:
 
       - name: Validate Wrangler configuration and asset manifest
         run: npx --yes wrangler@4 deploy --dry-run --config wrangler.jsonc
+
+
+  preview:
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Create or update isolated Cloudflare Preview
+        id: preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$(npx --yes wrangler@4.135.0 preview --name "pr-${{ github.event.pull_request.number }}" --json --config wrangler.jsonc)"
+          printf '%s\\n' "$output"
+          preview_url="$(printf '%s' "$output" | jq -er '.preview.urls[0]')"
+          echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Verify Duplicate Line Remover Preview responds
+        run: curl --fail --show-error --silent "$PREVIEW_URL/duplicate-line-remover/" > /dev/null
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+
+      - name: Share isolated Preview URL on pull request
+        run: gh pr comment "${{ github.event.pull_request.number }}" --body "Cloudflare staging preview: ${{ steps.preview.outputs.preview_url }}" --edit-last --create-if-none
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  cleanup-preview:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Delete isolated Cloudflare Preview
+        run: npx --yes wrangler@4.135.0 preview delete --name "pr-${{ github.event.pull_request.number }}" --skip-confirmation --config wrangler.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   deploy:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.confirm_production_deploy == true)
