@@ -886,3 +886,146 @@ All interactions were performed in isolated Cloudflare Browser Rendering pages. 
 - Social preview image visually inspected; it still says “Utility Platform”, not “ZemTools”. Recorded as confirmed P2 brand inconsistency.
 - Updated master log and PR #73 through phase 7. No live website changes.
 - Next audit stage, if continuing: perform a risk-based formula/edge-case audit of calculator engines and manual tools, starting with safety-sensitive electrical calculators and the tools with strongest non-Pakistan search signals; separately seek authorized AdSense dashboard status and a valid PSI/Lighthouse provider. Do not repeat homepage/header/footer or generic Fence/Gravel optimisation without new evidence.
+
+
+---
+
+## 34. Audit phase 8 — electrical calculator live calculation checks (2026-11-15)
+
+All tests below used isolated Cloudflare Browser Rendering sessions with browser-injected read-only scripts. They did not write to the website or persist user input.
+
+### Wire Size & Voltage Drop Calculator — mobile 390×844
+- Default DC scenario: 48 V, 60 A, 5 m one-way, copper, 2% target.
+  - Recommended standard size: **16 mm²**
+  - Calculated voltage drop: **1.35% / 0.647 V**
+  - Power loss shown: 38.79 W; calculated current: 60 A
+  - Status: “Meets your voltage-drop target.”
+- 400 V three-phase preset: 25 A, 40 m, 3% target:
+  - Recommended: **2.5 mm²**
+  - Power loss: **517.2 W**
+  - Status: “Meets your voltage-drop target.”
+- Three-phase watts mode: 17,320.508 W at 400 V, power factor 1:
+  - Calculated current: **25 A**, consistent with the stated √3 × V × PF current conversion used by the page.
+- Oversized requirement: 48 V, 100,000 W, 1,000 m and 1% target:
+  - “No listed size meets target”; largest listed 240 mm²; calculated minimum 149,652.78 mm².
+  - Status explicitly warns that the available standard list only reaches its largest size.
+- Zero cable length:
+  - No recommended size; clear validation message requests positive voltage, load, length and target.
+- This is an internal calculation/sample test against the tool's documented logic and existing browser-test expectations, not a real cable design or code-compliance certification. The page's warnings about ampacity, temperature, installation, protection, short circuit, terminal limits, grounding/bonding and adopted electrical code remain necessary.
+
+### Conduit Fill Calculator — mobile 390×844
+- Default: EMT 1/2 in, three #12 THHN/THWN-2 conductors plus one #10 THHN/THWN-2:
+  - Total conductor area **0.0610 in²**
+  - Actual fill **20.1%**
+  - Allowed area **0.1216 in²**, remaining **0.0606 in²**
+  - Four conductors; 40% fill limit; PASS.
+- One #12 THHN conductor: 0.0133 in² total, 4.4% fill, 53% limit; PASS.
+- Two #12 THHN conductors: 0.0266 in² total, 8.8% fill, 31% limit; PASS.
+- Three-or-more conductors: 40% limit; PASS in the default scenario.
+- Nipple option enabled: 60% limit; allowed area 0.1824 in²; PASS.
+- Conductor-area reference spot checks:
+  - #12 XHHW-2: 0.0181 in².
+  - #12 TW/THW/THHW/THW-2: 0.0181 in².
+  - #12 bare stranded: 0.0060 in².
+- Minimum-size mode with 30 × #12 THHN plus 1 × #10 THHN, nipple OFF:
+  - Smallest passing conduit was **1-1/4 in EMT**; PASS at 40% limit.
+- No-fit mode with 30,000 × 4/0 TW/THW/THHW/THW-2 plus 1 × #10 THHN, nipple OFF:
+  - “No listed size”; largest available 4 in EMT; NO FIT.
+- PVC Schedule 80 test:
+  - Internal area displayed 0.217 in²; allowed area 0.0868 in²; actual fill 28.1% for the default conductor total; PASS at the 40% limit.
+- Blank, zero, negative and fractional conductor quantities all returned the whole-number validation and no recommended conduit.
+- The first combined test initially left the nipple checkbox ON while testing minimum-size mode, which correctly changed the limit to 60%. The minimum-size check was rerun with nipple OFF and returned 1-1/4 in EMT as expected. This was **test-sequence state carry-over, not a product defect**.
+- The page itself says fill is only one part of an electrical installation; it does not certify ampacity/derating, bending/pulling, grounding/bonding or local-code compliance. Conductor/raceway references are a defined subset. Do not claim complete NEC compliance solely from PASS.
+- No live page or configuration changes were made.
+
+## 35. Audit phase 9 — math and construction calculator spot checks (2026-11-15)
+
+### Paint Calculator — mobile 390×844
+- Default room: **428 sq ft** paintable area, **856 sq ft** coat-adjusted area, **2.4 gal / 9.1 L** estimate.
+- Fractional door count (1.5) rejected; no estimate shown.
+- Negative window area rejected; no estimate shown.
+- Equivalent metric sample: **39.8 m²** paintable, **79.5 m²** coat-adjusted, **9.1 L** estimate.
+- The tool explains that coverage varies and recommends replacing the default with the actual paint-product label/technical data. Output remains an estimate, not guaranteed purchased quantity.
+
+### Time Calculator — mobile 390×844
+- Default 09:30–17:15: **7 hours 45 minutes**, 465 minutes, 27,900 seconds, 7.75 decimal hours.
+- End time earlier than start returns a validation message until the next-day option is selected; then 23:30–01:15 returns 1 hour 45 minutes.
+- Add 2 hours 30 minutes to 23:30 returns 02:00:00 (next day).
+- Subtract 1 hour 15 minutes from 00:30 returns 23:15:00 (previous day).
+- Fractional duration input 1.5 hours is rejected because this interface expects whole-number hours/minutes/seconds.
+- Page documentation explicitly excludes calendar dates, time zones and daylight-saving adjustments.
+
+### Aspect Ratio Calculator — mobile 390×844
+- Default dimensions 1920×1080 simplify to 16:9.
+- 9:16 preset applies 1080×1920.
+- Solving 16:9 from width 1280 returns 1280×720; solving from height 720 returns the same.
+- Resizing 1920×1080 to 1280 width returns 1280×720 and 66.67% scale.
+- Zero width is rejected with positive-width/height guidance.
+
+### Significant Figures Calculator — mobile 390×844
+- 12.11 + 18.0 → **30.1**, 3 significant figures, nearest tenth.
+- 1.2e3 + 1.2e3 → **2.4e+3**, 2 significant figures, nearest 100.
+- 1.2e3 − 1.3e3 → **−1e+2**, 1 significant figure, nearest 100.
+- 2.50 × 4.0 → **1.0e+1**, 2 significant figures.
+- Rounding 9.996 to 3 significant figures → **1.00e+1**.
+- 1e−200 to 2 significant figures → **1.0e−200** without a small-exponent range error.
+- Counting 0.004560 → 4 significant figures.
+- These examples match the main-branch test-file expectations; the CI pipeline still fails earlier at the test-harness VM stage, so this live spot-check does not imply the CI suite is green.
+
+## 36. Audit phase 10 — text utility and UUID tool live spot checks (2026-11-15)
+
+### Word Counter — mobile 390×844
+- Input `Hello world.\nZemTools helps people.` returned 5 words, 35 characters, 32 non-space characters, 2 sentences, 1 paragraph and 2 lines.
+- The 160-character limit sample displayed 125 characters remaining.
+- Clear returned empty input and zero word/character counts with the “Cleared” status.
+
+### Case Converter — mobile 390×844
+- `project status update` → camelCase `projectStatusUpdate`.
+- Snake case → `project_status_update`.
+- Title Case → `Project Status Update`.
+- Clear emptied input/output and restored the clear prompt.
+
+### Text Cleaner — mobile 390×844
+- Input with leading/trailing spaces, repeated interior spaces/tabs, blank lines and a duplicate line was processed with trim, extra-space, blank-line, duplicate-line and line-break-normalization options enabled.
+- Result:
+  `Alpha beta\nGamma Delta\nLast line`
+- Output stats: 32 characters, 3 lines; Copy Result enabled.
+- Clear emptied input/output, disabled Copy Result and showed the clear prompt.
+
+### Find & Replace — mobile 390×844
+- “The blue team reviewed the blue plan.” with find=blue, replace=updated:
+  - Live match count 2.
+  - Replace All returned “The updated team reviewed the updated plan.”
+  - Status: Replaced 2 occurrences.
+- Whole-word-only on “blueberry blue” replaced only the complete word and left “blueberry” unchanged.
+- Clear emptied the text, find and replace fields.
+
+### UUID Generator, Validator & Inspector — mobile 390×844
+- Generated a batch of 5 UUID v4 values. Every returned value matched the lowercase 8-4-4-4-12 format, version nibble 4 and RFC variant nibble; Copy All, TXT and CSV actions became enabled.
+- Generated a batch of 3 UUID v7 values. Every returned value matched the version 7 and RFC variant format.
+- Inspected a generated v7 UUID and received a valid 128-bit structure, version 7, RFC 9562 variant and UTC timestamp decoded from the embedded timestamp bits.
+- Invalid UUID text returned the documented validation guidance.
+- A batch size of 1,001 was rejected; permitted batch range is 1–1,000.
+
+### Pilot Hole Size Calculator — mobile 390×844
+- #8 hardwood default: **3.2 mm / 1/8 in** pilot, common bit 1/8 in.
+- #8 softwood: **2.8 mm / 7/64 in** pilot.
+- #8 softwood clearance: **4.4 mm / 11/64 in**.
+- #8 softwood pilot + countersink: 2.8 mm pilot and 8.0 mm / 5/16 in countersink reference.
+- Measuring 4.2 mm major diameter and 2.8 mm root diameter returned a 2.8 mm / 7/64 in pilot starting suggestion.
+- Page explicitly says the values are starting references, not a universal fastener specification; screw geometry, species, grain and manufacturer guidance take priority.
+
+## 37. Revised audit coverage — 2026-11-15
+- **Approximately 94% of the planned baseline audit is complete.** This percentage is a scope-completion estimate, not a website quality, ranking, traffic, revenue or performance score.
+- Completed: full sitemap live fetch and GSC URL inspection; sitemap-rooted same-origin link graph; all 30 legacy alias final destinations; homepage/All Tools/trust-page/selected calculator visual checks; mobile and desktop representative UX; targeted accessibility trees; report-problem overlap reproduction on affected templates; representative interactive tests for electrical, paint, time, ratio, significant-figures, construction, text, UUID and pilot-hole tools; project source/test inventory; query-to-page GSC mapping; competitor feature review; trust/privacy/terms content; redirects/robots/canonical checks; AdSense script and ads.txt observations; remote-browser timing snapshots; deployment/CI history.
+- Remaining ~6%: exhaustive formula/edge-case testing for every remaining calculator and all 20 tools; complete WCAG conformance and every template's interaction matrix; official PSI/Lighthouse/CrUX field performance data; AdSense account-level site/Auto ads/ads.txt status; paid keyword volume/KD/CPC and backlink data; true full external crawl/orphan discovery beyond the sitemap-rooted link graph.
+- External blocks: OpenSEO Lighthouse/keyword/backlink service credits; PageSpeed Insights API quota 0; no AdSense dashboard connection was available. No fake performance or keyword metrics were supplied.
+- No live website code, calculator logic, CSS, metadata, policy text, social-preview asset, redirects, analytics configuration or production settings were changed during this audit. Only the canonical log on the audit feature branch was updated.
+- PR #73 remains open/unmerged. Merging to main may trigger the Cloudflare production Worker workflow and requires a separate explicit user approval.
+
+## 38. 2026-11-15 — phase 8–10 handover
+- Live-tested Wire Size and Conduit Fill calculators across documented sample inputs, fill limits, invalid quantities, minimum size, no-fit and alternate raceway cases.
+- Live-tested Paint, Time, Aspect Ratio and Significant Figures representative formulas and boundary/invalid inputs.
+- Live-tested Word Counter, Case Converter, Text Cleaner, Find & Replace, UUID v4/v7 generation/inspection and Pilot Hole reference outputs.
+- Recorded expected values and caveats in this log; no code or production change made.
+- The next step is to decide whether the remaining ~6% can be closed with authorized PageSpeed/AdSense data and additional exhaustive calculator tests, or formally mark those external-access-dependent items as not measurable. Do not begin implementation until the user has reviewed the audit findings and the priority list.
