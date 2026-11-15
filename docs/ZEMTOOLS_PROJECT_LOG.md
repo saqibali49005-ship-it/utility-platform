@@ -405,4 +405,43 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Do not merge, deploy or change production without the user's explicit approval.
 - After review/approval of PR #74, continue with the next P2 audit priority: the outdated social-preview image. Do not reopen Fence or Gravel generic SEO optimization without fresh non-Pakistan evidence.
 
+
+---
+
+## 2026-11-15 — PR #74 approved, merged and deployed to production
+
+### Deployment status
+- **Status:** **Completed — Verified**.
+- User explicitly approved production deployment with the instruction “Live kr do”.
+- PR #74 (“Restore browser CI and fix Report a problem overlap”) was merged to `main`.
+- PR: https://github.com/saqibali49005-ship-it/utility-platform/pull/74
+- Merge commit: `12ce30fa66c52696ace3c451df5e148784fc0652`.
+- Main branch was verified at the same merge commit.
+- Production deployment workflow: https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/43665357338 — **success**.
+- The `Deploy static assets to Cloudflare Worker` step succeeded.
+- The post-deploy `Verify live site redirects, canonical page, robots and sitemap` step succeeded.
+- Live Redirect Smoke Test: https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/43665357346 — **success**.
+- Cloudflare Workers deployment API showed a new deployment at `2026-11-15T01:56:08.109185Z`, deployment ID `ba040422-0326-4277-a3b7-9b352b9adb6d`, with Worker version `63c3d965-4ff6-4a7a-81ab-eedc587a92d0` receiving **100% traffic**.
+
+### What is now live
+- The Report a problem control is positioned in normal document flow after the calculator layout, avoiding overlap with page controls/content.
+- Shared header search result links are normalized to root-relative paths on nested pages.
+- CI validation fixes and the updated browser regression tests are included.
+- No calculator formulas or calculation logic were changed.
+- No header/footer redesign, page metadata, canonical routes, redirects, AdSense account configuration or GA4 configuration changes were included in PR #74.
+
+### Verification and caveats
+- Latest pre-merge Foundation Check on commit `3fe4ed7aa92cc8847f84ffc23b507697eb7357e5`: all 31 workflow steps passed.
+- PR preview deployments succeeded for `zemtools-review`, `zemtools-pages-test`, and `zemtools-live`.
+- Production workflow on merge commit succeeded, including its live redirect/canonical/robots/sitemap validation.
+- A separate GitHub status named `Workers Builds: utility-platform` reported failure during the PR run. Its check output exposed a Cloudflare build ID but no diagnostic reason. This did not prevent the controlled GitHub production deployment workflow from succeeding; do not claim the separate Cloudflare Builds integration was repaired.
+- No further production change is needed for PR #74. Do not repeat these fixes absent a new regression.
+
+### Handover / exact next action
+- PR #74 is **closed / merged**, and its approved code is **deployed to production**.
+- PR #71 (homepage loading/performance experiment) and PR #73 (comprehensive audit baseline documentation) were not merged by this deployment and remain separate items; do not merge them implicitly.
+- Continue with the next evidence-based P2 item from the audit plan: prepare a separate preview change replacing the outdated “Utility Platform” social-preview image with current ZemTools branding. Verify OG/Twitter metadata and the rendered preview before seeking approval. Do not make production changes without explicit approval.
+- Keep Pakistan excluded from all GSC/GA4/SEO analysis.
+- Keep header/footer protected and do not reopen generic Fence/Gravel optimization without new evidence.
+
 **End of canonical project memory.**
