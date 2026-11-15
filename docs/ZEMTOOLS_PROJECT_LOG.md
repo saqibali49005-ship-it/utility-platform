@@ -1331,3 +1331,64 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Mulch Mound — mulch calculator: https://mulchmound.com/pages/mulch-calculator
 - Cordell Digital — mulch calculator: https://cordelldigital.com/mulch-calculator/
 - ToolSwoop — mulch calculator: https://toolswoop.com/tools/mulch-calculator/
+
+## 2026-11-16 — User mandate and upgraded Mulch Calculator quality bar
+
+### User direction — binding for this project
+- The user explicitly identifies the Mulch Calculator as a promising opportunity and directs that the team put its full effort into making it as accurate, user-friendly and Google-friendly as possible, with no SEO compromise. The user does not request a ranking guarantee; the ambition is to make the product genuinely better than current top-ranking alternatives in the quality of its tool and experience.
+- Treat this as a product-quality mandate, not a claim that ZemTools can guarantee a #1 position. No ranking, indexing, traffic or income outcome may be promised. Explain this distinction clearly in future status reports.
+- Build one exceptionally complete tool, not a thin keyword page. Product utility and calculation truth come first; SEO must make the same useful product discoverable and understandable, not distort it.
+- The user has authorized progress on the Mulch Calculator through the normal isolated preview workflow. This is not permission to merge the tool or deploy production. The user must review the preview and explicitly approve production release.
+
+### Updated live-SERP benchmark — an important correction
+- Further live result inspection found several newly visible, capable direct Mulch Calculator competitors that already cover much of the initially proposed feature list. Do not claim that multiple beds, top-up depth, bag-vs-bulk comparison, delivery fee or a basic shopping list alone are unique ZemTools advantages.
+- Project Calc Lab supports multiple rectangle/circle beds, per-bed target and existing depths, bags and half-yard bulk rounding, bag/bulk price comparison with delivery and sales tax, per-bed output, shopping list, copy/share-link, print and CSV. Its presented measurement mode is US customary. It explains that tree-ring trunk area is small enough to ignore and suggests splitting odd shapes into components.
+- Metandum supports US/metric, multiple rectangular beds with per-bed target/existing depth, label bag volume, a user allowance, bag and bulk prices, delivery charge, and supplier bulk order increments. Its published example and UI expose one bag-volume/price setup and rectangular beds.
+- ToolVore supports up to 20 rectangular beds, excluded areas, per-bed target/existing depths, one shared product/allowance for all areas, bulk or bag-volume or coverage-at-label-depth purchase modes, local JSON export and client-side processing. Its visible controls do not provide supplier price comparison.
+- The prior proposed basic feature set is therefore insufficient as the complete product proposition. This does not by itself reject the opportunity; it raises the minimum differentiation standard.
+
+### Required ZemTools product differentiation
+- **Per-zone product assignment:** each named bed/area must be able to use a different mulch product, package specification and/or purchasing option. Totals must group only compatible product lines; never add unlike product quantities and then present them as one purchase count.
+- **Richer measured geometry:** rectangle, circle, circular ring/annulus with a central exclusion (including tree-ring measurement), triangle and explicit custom-area entry. Support exclusions without allowing negative or impossible net area. Clearly tell users how to split irregular beds into non-overlapping components rather than pretending a simple outline is exact.
+- **Real purchase-offer comparison, not a token bag-vs-bulk toggle:** allow more than one user-entered offer where feasible; capture the offer's product identity, package volume or labelled coverage basis, unit price, currency, shipping/delivery, supplier minimum and order increment, and tax as explicit inputs. Compute the whole purchasable total and surplus for each valid offer. Never imply products are equivalent merely because volume is equal.
+- **Label-based bag interpretation:** accept either net package volume as stated on the actual bag or labelled area coverage at its specified depth. Convert coverage to volume only from those supplied label values. Do not estimate package volume from weight or use generic bag-size assumptions as if universal.
+- **Reverse coverage mode:** with a chosen package/available bulk quantity and user-entered layer depth, calculate the maximum area it can cover, with volume and unit conversions visible.
+- **Transparent per-zone and project outputs:** show area, target depth, usable existing depth, added depth, required volume, allowance (only when explicitly selected), grouped purchase quantities, rounded order quantity, excess/surplus and full quote total. Identify when an existing layer already meets/exceeds the entered target; do not recommend adding material or infer that an over-deep layer should simply be left in place.
+- **No invented weight/density:** mulch requirement is volumetric. Do not output weight unless the user supplies an exact product/supplier bulk density and the page explains its source and limits. Product/material labels are not density data.
+- **Local-first behavior:** all dimension and quote calculations should run in the browser; do not send or persist measurement/pricing inputs. Exporting/printing is explicit user-initiated. If shareable project URLs are considered, assess privacy before implementation and do not put sensitive quote inputs in third-party analytics.
+- These are the design gates. Simplify the interface progressively (basic project first, advanced purchase quotes only when opened) so differentiation does not create a confusing form. If the multi-product/offer planner cannot be built reliably and tested, do not publish a less differentiated substitute.
+
+### Formula, horticultural and calculation rules
+- Base quantity formula for each zone: `added volume = net measured area × max(0, target total depth − usable existing depth)`. Apply any user-selected allowance explicitly and separately; do not silently add compaction, settling, expansion or waste factors.
+- Normalize area and depth units before calculation. Use exact conversion constants for length/volume units; compute circle/ring geometry with documented π-based formulas. Keep precision through all calculations and round only at the display or purchase boundary.
+- For bag-volume mode, `required bags = ceil(required volume ÷ labelled package volume)` for each compatible product group. For coverage-labelled bags, derive package volume as `labelled coverage area × labelled coverage depth`; label coverage is only valid at its stated depth and conditions.
+- For bulk offers, calculate order quantity using the exact user-supplied minimum and increment (and document the rounding rule). Compare total material plus delivery/shipping and entered tax consistently; an unknown price is not zero/free. Currency labels must be consistent within a quote comparison; do not compare different currencies without a separately validated exchange-rate feature.
+- Reverse coverage: `coverable area = available product volume ÷ user-entered depth`, after any clearly specified usable-volume allowance. State that the result is a geometric estimate, not a product-performance promise.
+- Depth is a user-specified project value, not a universal horticultural prescription. Extension guidance varies by material and use. Provide sourced context and cautions rather than forcing a universal 2-, 3- or 4-inch default. Explain not to pile mulch against trunks/stems; keep relevant cautions contextual and source-backed.
+
+### SEO and Google-quality acceptance standard
+- Search intent: one canonical `/mulch-calculator/` page serving mulch quantity, cubic yards/cubic metres, bags, coverage, bark/landscape mulch and buying-comparison use cases. Do not create thin separate pages for each mulch type or wording variant.
+- Page must offer a genuinely working primary calculator, not a static keyword page. Provide original, accurate worked examples for multi-zone/top-up/purchase comparisons; formulas and assumptions; label-reading guidance; measurement help for shapes/rings/exclusions; limits and source references.
+- Technical SEO: descriptive title/H1/meta, canonical, robots index/follow, accurate Open Graph/Twitter metadata, one coherent breadcrumb, appropriate WebApplication structured data only where truthful, clean trailing-slash route and sitemap inclusion. Do not add duplicate or unsupported structured data or promise rich results.
+- Crawlability: meaningful headings, instructions, formulas, worked example and source links must be in crawlable HTML. The tool's core calculations are client-side but its useful explanation must not require Google to execute JavaScript. No-JS users should still see useful method/example text and a clear explanation of the interactive calculator requirement.
+- Internal integration: register one canonical tool in the central tools catalog, homepage/search/catalog/category discovery and sitemap. Follow Related Tools rule 11 strictly: link only a real same-task/next-step companion; do not force a weak Gravel/Fence/Paver link just because the category overlaps.
+- UX/accessibility/performance: mobile-first layout, no horizontal overflow, labeled inputs, keyboard-operable controls, visible focus, accessible result/error announcements, clear validation, no unexpected resets, no ads interfering with inputs, and no blocking libraries or heavyweight embeds. Maintain the site's stable header/footer.
+- Trust: identify user-supplied values, product-label data and source-based context separately. Link to relevant extension/university sources. Do not assert the calculator is professionally reviewed or horticulturally prescriptive. Include a concise calculation limitation statement.
+- QA gate: independently derive formula fixtures; test all geometric modes, unit conversions, zero/negative/impossible inputs, target≤existing cases, fractional package sizes, order minimum/increments, price and tax rounding, multiple products/offers, reverse coverage, large/small values, and output consistency. Add unit and browser regression coverage, integration/catalog/sitemap checks, preview smoke test, mobile viewport inspection and console/error review.
+- Measurement: after deployment, observe non-Pakistan GSC and production-only GA4, keep Pakistan excluded, monitor query/page cluster, clicks, impressions, CTR, position and tool completion events where privacy-safe. Compare against a pre-release baseline; do not interpret a 30-day small sample or seasonal trend as proof of growth.
+
+### Research references added after benchmark recheck
+- Project Calc Lab direct competitor: https://www.projectcalclab.com/calculators/mulch-calculator
+- Metandum direct competitor: https://metandum.com/calculators/mulch-calculator/
+- ToolVore direct competitor: https://toolvore.com/tools/mulch-calculator
+- Colorado State University Extension, Mulches for Home Gardens: https://extension.colostate.edu/resource/mulches-for-home-gardens/
+- Mississippi State University Extension, Mulches for the Landscape: https://extension.msstate.edu/publications/mulches-for-the-landscape
+- KWS Trends keyword report (US, updated 2026-10-31): https://www.kwstrends.com/keywords/us/mulch-calculator
+- Google Search Essentials: https://developers.google.com/search/docs/essentials
+- Google Search Central, Creating Helpful, Reliable, People-First Content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Google Search Central, SEO Starter Guide: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+
+### Current status / next handover
+- Status: **Authorized for isolated preview build — not yet implemented**.
+- Feature branch work may begin under the preview workflow. The documentation PR must be merged/recorded on main before it is described as the updated main-branch master plan.
+- No page, feature code, catalogue entry, category navigation, sitemap URL or production deployment has yet been made for Mulch. Explicit user production approval remains mandatory after preview review.
