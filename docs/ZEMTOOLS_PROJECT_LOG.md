@@ -1071,3 +1071,44 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Do not use a one-impression query as proof of demand, and do not convert every query leak into a separate page.
 - Continue the pass-only weekly discovery process. In parallel, wait for a larger clean non-Pakistan GSC sample and improve measurement of site-search terms only if the site actually has a useful search interaction that can be measured. Do not change the site merely to collect data.
 - No code, branch, PR, preview, sitemap, page, category navigation or production deployment was changed in this review.
+
+
+## 2026-11-16 — Competition-tolerant tool expansion policy
+
+### User direction and decision
+- User observed that several current ZemTools pages receive Google impressions despite established competitors, and asked whether future expansion should accept some competition rather than insist on very low-competition opportunities.
+- **Decision: yes. Competition is no longer a hard rejection gate.** ZemTools will deliberately enter selected competitive tool markets when the user task, query cluster and product differentiation justify it. A candidate does not need to prove that it can immediately outrank the market leader or reach the top 10 at launch.
+- This relaxes the competition threshold, **not** the quality, technical correctness, safety, cannibalization or user-value requirements.
+
+### First-party evidence discussed (GSC, Pakistan excluded)
+- Review window: 2026-08-12 to 2026-11-12, Search Console Web data, final state.
+- Fence Calculator: 45 page impressions; `fence material calculator` 16 impressions at average position 6.8; `wood fence material calculator` 11 impressions at position 4.6; `fence material and post calculator` 6 impressions at position 7.8.
+- Gravel Calculator: 54 page impressions; `gravel calculator tons` 21 impressions at position 10.5; `gravel calculator in tons` 11 at position 9.8; `gravel base calculator` 10 at position 5.3.
+- Significant Figures calculator URLs together had 47 impressions; `significant figures calculator` had 9 impressions at position 8.
+- Time Calculator page: 96 impressions; broad `time calculator` query 25 impressions at position 35.7; the specific phrase `time calculator and time addition tool` appeared once at position 8.
+- These are impressions/average positions, not proof of sustained clicks, traffic growth or business success. Low sample sizes must be labelled accordingly.
+
+### External competitive estimates used (directional, US market)
+- KWS Trends reports Fence Calculator at estimated organic SEO difficulty 32/100 (moderate); related `wood fence material calculator` at 25 and `fence material calculator` at 32. It lists an organic SERP containing both established brands and niche/specialist domains.
+- KWS Trends reports Gravel Calculator at 23/100 (lower difficulty), with `gravel calculator tons` at 24. The observed SERP includes high-authority calculator sites (e.g. Calculator.net, Omni Calculator, Inch Calculator) as well as smaller/specialist domains.
+- KWS Trends reports Significant Figures Calculator at 37/100 (moderate); the SERP includes CalculatorSoup, Omni Calculator and Pearson alongside specialist calculators.
+- KWS Trends reports the broad Time Calculator term at 77/100 (high), while Time Duration Calculator is reported at 28/100. This illustrates that one category can contain both difficult head terms and more accessible use-case queries.
+- These are third-party estimates, not Google ranking guarantees. Organic SEO difficulty and Google Ads advertiser competition are different metrics; do not conflate them. Search volumes on those reports are US estimates, not ZemTools GSC impressions or total global demand.
+
+### Revised candidate selection model
+1. **Low competition (directional KD 0–29):** pursue when user intent, demand and differentiation pass.
+2. **Moderate competition (KD 30–49):** actively acceptable. Look for clusters of specific task phrases, mixed-strength SERPs, gaps in workflow, and realistic ways to enter with a useful implementation.
+3. **High competition (KD 50–69):** acceptable selectively when there is a defensible narrower use-case cluster, a meaningful user advantage, feasible acquisition path and no cannibalization.
+4. **Very high competition (KD 70+):** do not make the broad head term the only target. A candidate may still qualify when there are distinct lower-difficulty sub-intents or workflow queries within the same task family.
+5. KD cutoffs are planning bands, not fixed laws. SERP composition, result types, brand bias, search intent, geographic market, query wording and actual tool functionality matter more than a single third-party score.
+
+### What may be compromised vs. what may not
+- May compromise: demand certainty at launch, low-KD-only preference, immediate top-10 expectation, and requirement that weak competitors dominate every SERP.
+- May not compromise: a real user problem, technically correct and testable calculations, transparent assumptions/source data, at least two genuine reasons to choose ZemTools, distinct intent or clearly justified feature upgrade, and a credible plan to target a group of related long-tail queries.
+- New tools may enter competitive SERPs to earn initial impressions, collect evidence, and improve through measured iteration; impressions alone must not be described as success or guaranteed future ranking.
+- Continue one build at a time through preview, formula/edge-case/mobile checks and user review. Production still requires explicit user approval.
+
+### Operational change
+- The former "pass-only" process should no longer reject a candidate solely because its main keyword has moderate/high competition. It must instead report the competition level, identify the attainable sub-intent cluster and explain the specific ZemTools advantage.
+- Keep the four existing category families. Continue excluding Pakistan from GSC/GA4 reporting.
+- No candidate was approved or built by this policy decision. No code, branch, PR, preview, sitemap, category navigation or production change was made.
