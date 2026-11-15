@@ -82,7 +82,8 @@ jobs:
           BASE_URL: ${{ steps.preview.outputs.preview_url }}
 
       - name: Share isolated Preview URL on pull request
-        run: gh pr comment "${{ github.event.pull_request.number }}" --body "Cloudflare staging preview: ${{ steps.preview.outputs.preview_url }}" --edit-last --create-if-none
+        run: |
+          gh pr comment "${{ github.event.pull_request.number }}" --body "Cloudflare staging preview: ${{ steps.preview.outputs.preview_url }}" --edit-last --create-if-none
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -101,7 +102,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   deploy:
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.confirm_production_deploy == true)
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm_production_deploy == true)
     runs-on: ubuntu-latest
     environment: production
     timeout-minutes: 15
