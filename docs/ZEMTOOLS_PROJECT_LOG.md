@@ -482,4 +482,51 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - If a social platform still shows the old card, refresh/re-scrape its link preview after its cache updates; do not change the live asset path.
 - Keep header/footer protected and continue the master plan with the next evidence-backed priority.
 
+
+
+---
+
+## 2026-11-15 — Master Plan checkpoint after approved production work
+
+### Verified completed work
+1. **PR #74 — Core reliability and report-button overlap fix:** merged and deployed with successful production workflow and post-deploy redirect/canonical/robots/sitemap smoke test. Do not repeat absent a new regression.
+2. **PR #76 — ZemTools social-preview artwork:** merged with explicit user approval. Cloudflare Pages production deployment `9821ec03-79e2-413f-8fb4-739bcf5ab87f` completed all deployment stages successfully and attached the `https://zemtools.com` alias. Public asset path: `https://zemtools.com/social-preview.png`. Actual share-card rendering/cache refresh on social platforms remains independently unverified because the live-fetch tool had no available credits.
+3. **Header/footer and calculator foundations:** retained; no redesign or formula changes were part of PR #76. Keep these areas protected.
+4. **Foundation Check:** latest applicable browser/calculator regression run before the PR #77 documentation-only update passed. PR #77's own full Foundation Check was still running when this snapshot was written; do not describe that particular run as complete until a later check confirms it.
+
+### Remaining website work — prioritized, not a promise of all-new code
+The public website is already live. The remaining work is mainly monetization verification, measurement, targeted quality improvements and ongoing growth—not rebuilding the site from scratch.
+
+| Priority | Remaining work | What is known / what is needed | Handling |
+|---|---|---|---|
+| P1 | AdSense / monetization configuration reconciliation | Account-level publisher record, Auto Ads state, exact `ads.txt` publisher line and privacy wording still need reliable evidence. | Blocked until the account/publisher details and current live file/account state can be verified. Do not guess or insert a publisher ID. |
+| P1 | Verify real production GA4 collection | Browser tests cover GA4 tool-usage scenarios, but actual production events and key-event setup are not yet independently verified. | Inspect live GA4 event collection and key events; exclude Pakistan from every report. |
+| P2 | Fresh SEO/indexing baseline | Earlier GSC snapshot is historical (through 2026-11-11) and GA4 snapshot is historical (through 2026-11-14). No current ranking/growth conclusion should be made from them. | Pull fresh non-Pakistan GSC/GA4 data and select only pages with a specific evidenced opportunity. |
+| P2 | Targeted content/tool improvements | Existing pages should be assessed for formula clarity, usability, examples, search-intent match and internal links only when fresh evidence reveals a real gap. | Do not launch generic repeat rounds on Fence Calculator or Gravel Calculator; user reports roughly 10–12 earlier rounds. |
+| P2 | Accessibility and crawl-discovery audit | Full keyboard/focus/axe checks and wider orphan-page discovery remain pending. | Run a focused audit and fix only verified issues via preview first. |
+| P2/P3 | Competitor, keyword and legitimate authority research | A complete fresh competitor/keyword/backlink opportunity baseline has not been confirmed in this log. | Research after fresh search data; pursue useful content and legitimate mentions, never spam links. |
+| P3 | Social-preview consumer-side cache check | Cloudflare's production deployment completed, but third-party social-platform card refresh has not been independently checked. | Test public share-card fetch after cache refresh; no code change unless a reproducible issue appears. |
+| P3 | 30–90 day performance/traction review | Needs enough fresh data after the recent production work. | Review non-Pakistan impressions, clicks, CTR, position, organic landing pages, tool usage and returning users; do not promise traffic or revenue. |
+
+### Explicitly not active / do not repeat
+- **PR #71 (homepage catalog/performance experiment):** remains an open, separate item; do not merge or deploy it implicitly. Performance work remains parked unless the user asks or fresh evidence demonstrates a material problem.
+- **PR #73 (audit-baseline documentation):** remains separate and unmerged; it is not a live website feature.
+- **PWA/offline:** postponed until meaningful non-Pakistan repeat-use or clear user demand appears.
+- **Fence/Gravel generic optimization:** no further round without new evidence, a newly found defect, or an explicit user request.
+- **Header/footer redesign:** protected; do not touch during unrelated tasks.
+
+### Practical size of remaining work
+- **Core public-site foundation:** live; the approved PR #74 reliability fixes and PR #76 social-preview asset are deployed.
+- **Main remaining work blocks:** approximately **5** focused workstreams before a mature business/growth review: monetization verification, live analytics verification, fresh SEO baseline, targeted accessibility/crawl audit, and evidence-led page/competitor improvements. These are not all mandatory code changes; some are account/data checks or research.
+- **Ongoing after that:** measure real demand and improve selectively. There is no defensible fixed completion percentage or guaranteed finish date because AdSense, analytics, indexing and search growth depend on external account state and future data.
+
+### Exact next sequence
+1. Finish the documentation-only PR #77 validation and merge it to keep this canonical log current. Do not deploy this documentation change to the website.
+2. Verify AdSense publisher/ads.txt/privacy details before modifying monetization.
+3. Verify real production GA4 events and key events, excluding Pakistan.
+4. Obtain a fresh non-Pakistan GSC/GA4 baseline; choose the next page/task from evidence.
+5. Conduct focused accessibility and crawl-discovery checks; then schedule the 30–90 day traction review.
+
+**No production website change is authorized by this documentation checkpoint.**
+
 **End of canonical project memory.**
