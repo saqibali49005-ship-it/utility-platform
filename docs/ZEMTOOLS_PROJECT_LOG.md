@@ -1213,3 +1213,13 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Browser inspection exposed that the shared desktop `.layout` grid retains a 320 px minimum second column at mobile widths. Added a page-scoped single-column mobile grid rule; no shared/global CSS or existing pages are modified.
 - Updated the navigation regression selector to match the shared runtime header's canonical absolute category URL.
 - Re-running CI and the isolated preview after these targeted corrections. Production remains untouched.
+
+
+### 2026-11-16 — Final CI and preview verification
+- **Foundation Check:** workflow run `43768992039` completed successfully. The new catalog/manifest checks, four reusable calculation-engine suites and all configured browser regression suites completed with zero failures.
+- **Cloudflare PR Preview:** workflow run `43768992108` completed successfully. Wrangler preview creation, both HTTP smoke checks, existing Duplicate Line Remover and Time Calculator preview regressions, and the new spreader browser suite all passed.
+- **Spreader engine unit tests:** 11 assertions passed, including the shared `execute(request)` contract, drop before/after, full-width catch pan, sweep-and-weigh, rotary center-pan/two-pass rate, nitrogen conversion, metric conversion and invalid-input guards.
+- **Spreader browser suite:** 8 passed, 0 failed, covering canonical metadata, runtime shared navigation, drop and rotary flows, nitrogen mode, impossible weight rejection, metric mode and mobile overflow.
+- **Preview URL:** https://pr-90-utility-platform.saqibali49005.workers.dev/spreader-calibration-calculator/
+- **PR:** #90 remains open and draft for user review. Cloudflare's production deploy job was skipped for the PR. The change is not merged and the production site has not been changed.
+- **Remaining approval gate:** user reviews the preview and explicitly approves before any merge/production deployment.
