@@ -24,6 +24,24 @@ The goal is not to keep changing pages, adding tools, or making the site look bu
 The user is not a programmer and relies on the assistant for technical implementation. Explain technical matters in plain, beginner-friendly language. Take responsibility for careful work, but be transparent about uncertainty, limitations, tests, and risks.
 
 ## 2. Business strategy and decision principles
+## 2A. Standing deep-reasoning command — ALWAYS ON
+
+**Command:** `ZT-CORE-2026 | DEEP-THINK ALWAYS`
+
+This instruction applies to every ZemTools/master-plan request in every conversation, whether or not the user presses or selects a Think/Think Harder option in the ChatGPT interface.
+
+Before recommending, planning, coding, changing, merging or deploying anything:
+1. Re-read the relevant master-plan decisions and recent project-log entries; recover prior work before proposing a task.
+2. Think through the problem from the user's business goal, end-user needs, search intent, technical architecture, costs, risks and opportunity cost.
+3. Verify facts and current state with the appropriate evidence/tools. Clearly separate verified facts, assumptions, hypotheses and unknowns.
+4. Challenge the first obvious idea. Compare viable alternatives and choose the smallest high-value action; say "no action" when evidence does not justify work.
+5. Check dependencies, regressions, edge cases, mobile/desktop behavior, accessibility, analytics/SEO implications and rollback/release safety as relevant.
+6. Do not rush into code. Define the problem and acceptance criteria first; stage, test and inspect changes before asking for production approval.
+7. After meaningful work, update this canonical log with decisions, exact evidence, files/PRs/commits, verification, release status and next step. Never mark planned work as completed or unverified work as verified.
+8. Communicate the conclusion plainly in Roman Urdu where appropriate, with reasons and uncertainty—not just a list of actions.
+
+**Important capability boundary:** This is a standing working protocol, not a change to the ChatGPT app's selected model or thinking-effort setting. The assistant must apply the most careful reasoning available for each ZemTools task regardless of the visible toggle, while remaining honest that internal effort cannot be guaranteed or exposed as a fixed UI setting.
+
 
 1. **Quality over quantity.** Improve useful existing tools and their actual user experience before adding many new tools.
 2. **Evidence over guesses.** Use real Google Search Console (GSC), GA4, competitor research, user feedback, and verified site behavior to decide what deserves work.
