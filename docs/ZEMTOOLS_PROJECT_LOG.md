@@ -1029,3 +1029,108 @@ All tests below used isolated Cloudflare Browser Rendering sessions with browser
 - Live-tested Word Counter, Case Converter, Text Cleaner, Find & Replace, UUID v4/v7 generation/inspection and Pilot Hole reference outputs.
 - Recorded expected values and caveats in this log; no code or production change made.
 - The next step is to decide whether the remaining ~6% can be closed with authorized PageSpeed/AdSense data and additional exhaustive calculator tests, or formally mark those external-access-dependent items as not measurable. Do not begin implementation until the user has reviewed the audit findings and the priority list.
+
+
+---
+
+## 39. Audit phase 11 — final three tool samples and exact CI/deploy status (2026-11-15)
+
+### Deck Joist Blocking Calculator — mobile 390×844
+- Default result: 12 blocking pieces, 14.5 in / 1.21 ft cut length, 14.5 ft / 4.42 m required lumber, 2 × 8 ft stock boards.
+- Metric mode changed 16 in OC to 406.4 mm and 1.5 in joist thickness to 38.1 mm; a 4.8 m run reported a 368.3 mm cut length and an approximate 13-joist spacing check while keeping the entered count as controlling.
+- Two blocking rows + two extra pieces produced 26 pieces; at 2 fasteners per block it reported 52 fasteners and five 8 ft stock boards.
+- Fractional joist count, fractional row count, fractional extra blocks, fractional fasteners, >50% waste, negative optional run length and negative optional stock price each returned the expected specific validation message.
+- No mismatch was identified in these representative results.
+
+### Paver Edge Restraint Calculator — mobile 390×844
+- Default 20 ft × 12 ft rectangle with 12 ft already restrained produced:
+  - 52 ft open edge,
+  - 7 × 8 ft edging sections,
+  - 52 spikes,
+  - 5% edging allowance and 56 ft purchase length.
+- Negative already-restrained edge, negative curved edge, 51% waste and negative optional price each returned the expected validation message when each scenario was run from clean default inputs.
+- An initial combined test carried a negative curved-edge value into later checks; it was reset to clean default input between cases and all four independent checks passed. This was test-sequence state carry-over, not a product defect.
+
+### Sod Staple Calculator — mobile 390×844
+- Default sample: 44 staples, 1 × 100-staple package, 40 base staples before 10% allowance.
+- Metric mode retained the same 44-staple result.
+- Adding 10 ft edge and 10 ft seam produced 66 staples, consistent with 40 base + 10 edge + 10 seam = 60 before 10% allowance.
+- Negative edge, negative seam, >100% extra allowance and fractional package size each returned the expected validation message.
+- No mismatch was identified in these representative results.
+
+### Tool-page sample coverage now complete
+- The central catalog has 20 live tool entries.
+- At least one representative live-browser interaction/sample has now been run against **all 20/20 tool pages**:
+  - Aspect Ratio; Business Hours; Paver Edge Restraint; Deck Joist Blocking; Sod Staple; Find & Replace; Word Counter; Case Converter; Remove Line Breaks; Duplicate Line Remover; Text Cleaner; Conduit Fill; Wire Size; Paint; Fence; Gravel; UUID; Pilot Hole; Time; Significant Figures.
+- This closes the earlier sample gap for Deck Joist Blocking, Paver Edge Restraint and Sod Staple.
+- Main branch has 12 dedicated tool-page browser regression files, covering Aspect Ratio, Business Hours, Paver Edge, Deck Joist Blocking, Sod Staple, Conduit Fill, Wire Size, Paint, Fence, Gravel, Time and Significant Figures.
+- Eight tool pages do not yet have individual page-level browser regression files: Find & Replace, Word Counter, Case Converter, Remove Line Breaks, Duplicate Line Remover, Text Cleaner, UUID and Pilot Hole. They have representative manual checks recorded above, but should receive automated tests over time.
+- A live sample is not exhaustive proof of every unit, option, browser, assistive technology or edge case. The 20/20 claim means each tool's primary workflow was manually sampled in a live browser during this audit.
+
+### Exact GitHub Actions CI failure — confirmed
+- Latest audit PR head at the start of this phase: `07a671af3da03bc3514da01257890e5e574e3a02`.
+- Foundation Check run: **failed** at `Validate future-ready public tool catalog contract`; prior `validate-foundation.mjs` step passed (20 catalog tools validated). The remainder of the workflow was skipped.
+- Job log confirms:
+  - `scripts/validate-platform-contract.mjs` executes `tools-data.js` using `vm.runInNewContext(catalogSource, { window: {} })`.
+  - `tools-data.js` assigns catalog data to `window.UTILITY_TOOLS`, then at lines 36–50 runs an AdSense-loader IIFE that calls `document.getElementsByTagName` at line 41.
+  - Node VM sandbox defines `window` but not `document`, so execution stops with `ReferenceError: document is not defined` before any engine or browser tests run.
+- This is a confirmed test-harness / shared-script side-effect bug, not proof that the 20 catalog records or each calculator formula are invalid.
+- Safe remediation recommendation for a separate preview-only PR:
+  1. Prefer moving AdSense script injection out of the data-only `tools-data.js` and into a separate browser-only loader that pages include deliberately; or, as a smaller compatibility fix, guard the loader so it does not execute when `document` is unavailable.
+  2. Keep the catalog assignment independent of analytics/ads/UI side effects.
+  3. Rerun the complete Foundation Check and ensure all previously skipped engine/browser tests execute, not just that the contract validator passes.
+- Do not implement this during the audit or merge a fix to main without explicit user review/approval.
+
+### Cloudflare deployment workflow — exact PR-event behavior verified
+- Workflow source `.github/workflows/cloudflare-production-deploy.yml` triggers on both push to `main` and pull requests targeting `main`.
+- On `pull_request`, the `validate-config` job runs `wrangler deploy --dry-run`; the `deploy` job condition is false and is skipped.
+- Latest PR #73-associated Cloudflare workflow run:
+  - `validate-config`: completed successfully.
+  - `deploy`: **skipped**.
+- Therefore the completed Cloudflare workflow run marked “success” did **not** deploy to production. This corrects any ambiguity caused by the overall workflow name/status: the actual production deployment job did not execute.
+- No production deploy occurred from this audit PR run. Future merge/push to `main` is a different event and may trigger the actual production deploy workflow. Continue to require explicit approval before merge.
+
+## 40. Final evidence-based priority plan — 2026-11-15
+
+This is the recommended order for the next implementation phase. All product changes must be made in a separate preview/staging branch, checked on desktop/mobile and reviewed by the user before any merge/deploy.
+
+### P1 — Restore the automated safety net
+- Isolate the AdSense loader from the shared tool catalog script (or add a safe browser-only guard) so `validate-platform-contract.mjs` can load catalog data in Node without a DOM.
+- Rerun Foundation Check end-to-end. The goal is not only a green contract step; it is to prove the skipped unit and browser tests actually execute.
+- Keep the PR-triggered Cloudflare dry-run separate from the actual main-branch production deploy.
+
+### P1 — Correct reproduced fixed-feedback overlap
+- Adjust the fixed Report a Problem control so it does not cover active inputs at the relevant scroll positions on Business Hours Calculator (mobile and desktop) and Remove Line Breaks (mobile).
+- Do not remove the control globally without an alternative. Check that it remains accessible and does not collide with Fence/Gravel or other templates.
+- Required regression viewports: 390×844 mobile, 1365×900 desktop, initial viewport and lower-form scroll positions.
+
+### P2 — Resolve current brand/share mismatch
+- Replace `social-preview.png` artwork showing “Utility Platform” with the current ZemTools name, current Z mark and current visual system.
+- Verify Open Graph and Twitter metadata still point to the corrected image after preview deployment. Do not redesign the already-working main header as part of this task.
+
+### P2 — Verify advertising state before touching ads configuration
+- In the AdSense account, check the ZemTools site status, Auto ads/ad-unit state, ads.txt status and the exact seller record Google expects.
+- Only add/modify `ads.txt` after the exact account-provided seller record is known; do not invent one.
+- Reconcile the Privacy Policy's “advertising is not currently enabled” statement with the actual account/script/ad-serving setup. A publisher script alone does not prove that an ad is successfully served, so use account status and live rendered ad behavior as evidence.
+- Do not switch on new ads or change consent configuration as part of a technical audit.
+
+### P2 — Fill page-level automated regression gaps
+- Add dedicated browser regression tests for the eight pages currently lacking their own test file: Find & Replace, Word Counter, Case Converter, Remove Line Breaks, Duplicate Line Remover, Text Cleaner, UUID and Pilot Hole.
+- Keep the 20/20 manual sample checks as a baseline; automate the main workflows and invalid-input cases for repeatability.
+
+### P2/P3 — Measurement and analytics verification
+- When Google PageSpeed quota or a reliable approved service is available, capture mobile and desktop PSI/Lighthouse and Core Web Vitals; do not use the current single-run browser timings as a substitute.
+- Review GA4 event-level data/debug output to verify tool-use events such as calculation, copy and download are firing without sending calculator input values. Keep Pakistan excluded from the SEO/analytics analysis.
+- Revisit paid keyword volume/KD/CPC and backlink research only when a valid research credit/connection is available; do not infer paid metrics from impressions or average positions.
+
+### P3 — Accessibility and broader crawl
+- Run a repeatable WCAG/axe check across page templates, then manually test keyboard navigation, focus visibility, labels, error announcements and zoom/reflow.
+- Use a fully provisioned crawler for broader discovery of orphan URLs outside the sitemap-rooted 31-page graph if that remains useful. Current crawl evidence already verifies all 31 sitemap URLs and all 30 legacy alias destinations; do not reopen completed route checks without new evidence.
+
+### Final audit status / handover
+- All 20 tool pages received at least one representative live-browser sample. Main has 12 page-specific browser regression files; their full CI execution is currently blocked by the AdSense side effect in `tools-data.js`.
+- The CI failure is now precisely attributed to `document` being undefined in Node VM at `tools-data.js:41`. The Cloudflare PR event validated config successfully and skipped the actual deploy job; no production deployment occurred.
+- External/account items remain unverified: AdSense account status, official PSI/Lighthouse/CrUX, paid keyword/backlink metrics, and exhaustive WCAG conformance.
+- The evidence-based next implementation order is P1 CI isolation, P1 feedback-button overlap, P2 social preview, P2 AdSense/privacy reconciliation, P2 automated tests for eight pages, then measurement/accessibility/crawl work as access permits.
+- No website code, CSS, JavaScript, analytics, ads, routes, redirects, SEO metadata or production settings were modified in phase 11. Only the canonical audit log was updated on the audit branch.
+- PR #73 remains open/unmerged. Do not merge without explicit user approval because a push to main is eligible for the separate production deployment job.
