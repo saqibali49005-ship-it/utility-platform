@@ -1205,3 +1205,11 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Fixed the isolated preview workflow to reliably extract the `pr-*.workers.dev` host from Wrangler output and bound `PREVIEW_URL` to both smoke-test steps.
 - Corrected singular package-count copy (`1 bag`) and made rotary mode always default to a two-pass plan when the spreader type is switched; user can change it to one pass explicitly.
 - These fixes are on the same isolated preview branch. Awaiting new CI and preview verification. Production remains untouched.
+
+
+### 2026-11-16 — Second CI review: calculation precision and mobile grid
+- Engine architecture manifest and browser preview URL checks now pass. The Cloudflare preview smoke tests and existing Duplicate Line Remover / Time Calculator regression suites also pass.
+- The new rotary center-pan test exposed that 100 g collected from a 1 ft² pan over four passes converts to approximately 55.115 lb/1,000 sq ft per pass, not exactly 55.000; this is a conversion/rounding precision issue in the test expectation, not a production formula error. The assertion tolerance is corrected to allow the exact unit conversion result while still enforcing the 1% status band.
+- Browser inspection exposed that the shared desktop `.layout` grid retains a 320 px minimum second column at mobile widths. Added a page-scoped single-column mobile grid rule; no shared/global CSS or existing pages are modified.
+- Updated the navigation regression selector to match the shared runtime header's canonical absolute category URL.
+- Re-running CI and the isolated preview after these targeted corrections. Production remains untouched.

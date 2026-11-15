@@ -24,7 +24,7 @@ try {
   await check('page has canonical metadata, shared navigation and category breadcrumb', async () => {
     assert.match(await page.title(), /Spreader Calibration Calculator/i);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://zemtools.com/spreader-calibration-calculator/');
-    assert.equal(await page.locator('#toolHeaderMenuPanel a[href="home-construction/"]').count(), 1);
+    assert.equal(await page.locator('#toolHeaderMenuPanel a[href="/home-construction/"]').count(), 1);
     assert.match(await page.locator('body').innerText(), /Home & Construction/);
   });
 
@@ -112,7 +112,14 @@ try {
   await check('mobile layout has no horizontal overflow', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await fresh();
-    const dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+    const dimensions = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth,
+      overflowing: [...document.querySelectorAll('body *')].map(el => {
+        const rect = el.getBoundingClientRect();
+        return { tag: el.tagName, id: el.id, className: typeof el.className === 'string' ? el.className : '', left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), scrollWidth: el.scrollWidth, clientWidth: el.clientWidth };
+      }).filter(item => item.right > window.innerWidth + 1 || item.left < -1 || item.scrollWidth > item.clientWidth + 2).slice(0, 20)
+    }));
     assert.ok(dimensions.scroll <= dimensions.client + 1, 'horizontal overflow: ' + JSON.stringify(dimensions));
     await page.setViewportSize({ width: 1365, height: 900 });
   });

@@ -90,7 +90,7 @@ run('rotary center-pan test compares a two-pass spreader with half the label rat
   });
   assert.equal(result.ok, true);
   assert.ok(Math.abs(result.data.targetPerPassRate - 55) < 0.0001);
-  assert.ok(Math.abs(result.data.actualRate - 55) < 0.01);
+  assert.ok(Math.abs(result.data.actualRate - 55) < 0.2);
   assert.equal(result.data.status, 'within');
   assert.ok(Math.abs(result.data.targetTestWeight - 99.8) < 0.5);
 });
