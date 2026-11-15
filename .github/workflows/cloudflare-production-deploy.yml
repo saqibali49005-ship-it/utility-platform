@@ -60,7 +60,8 @@ jobs:
           set -euo pipefail
           output="$(npx --yes wrangler@4.135.0 preview --name "pr-${{ github.event.pull_request.number }}" --json --config wrangler.jsonc)"
           printf '%s\n' "$output"
-          preview_url="$(printf '%s\n' "$output" | sed -n '/^{/,$p' | jq -er '.preview.urls[0]')"
+          preview_url="$(printf '%s\n' "$output" | grep -Eo 'https://pr-[A-Za-z0-9.-]+\.workers\.dev' | head -n 1 || true)"
+          test -n "$preview_url"
           echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -68,6 +69,10 @@ jobs:
 
       - name: Verify Duplicate Line Remover Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/duplicate-line-remover/" > /dev/null
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Verify Spreader Calibration Preview responds
+        run: curl --fail --show-error --silent "$PREVIEW_URL/spreader-calibration-calculator/" > /dev/null
         env:
           PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
 
@@ -82,6 +87,10 @@ jobs:
           BASE_URL: ${{ steps.preview.outputs.preview_url }}
       - name: Run Time Calculator browser regression tests against the isolated Preview
         run: node tests/time-calculator.browser.mjs
+        env:
+          BASE_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Run Spreader Calibration browser regression tests against the isolated Preview
+        run: node tests/spreader-calibration.browser.mjs
         env:
           BASE_URL: ${{ steps.preview.outputs.preview_url }}
 

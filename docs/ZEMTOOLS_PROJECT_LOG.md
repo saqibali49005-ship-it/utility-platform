@@ -53,6 +53,7 @@ Before recommending, planning, coding, changing, merging or deploying anything:
 8. Be a candid business partner. Challenge weak ideas and say no when an idea wastes time/money or risks site stability. Do not agree automatically.
 9. Do not reverse a previous decision without explaining what new evidence or changed condition justifies it.
 10. Preserve working parts of the website. Do not redesign stable components merely for novelty.
+11. **Strictly relevant Related Tools rule — mandatory.** A page’s “Related Tools” / “Related Calculators” section may contain only tools that solve the same user task or a genuine next step in the same end-to-end workflow. Merely sharing a broad topic, category, audience, or keyword is not enough. Before adding links, inspect the current catalog and page behavior. If no existing tool genuinely qualifies, omit the section rather than filling it with weak recommendations or placeholders. When a future tool creates a real workflow relationship, add the link only then, and verify both destination and suitability. Apply this rule to every new tool and to future updates of existing pages. Category/directory listings are not Related Tools sections.
 
 ## 3. Global analytics and SEO filter — mandatory
 
@@ -1159,3 +1160,102 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 ### Outcome
 - The candidate is **promising enough to plan a differentiated preview**, despite an established specialist competitor set. It is not claimed to be a low-competition or proven-volume keyword opportunity.
 - No code, branch, PR, preview, page, sitemap or production deployment was created or changed in this research pass.
+
+
+## 2026-11-16 — Spreader Calibration Calculator implementation
+
+### Scope and product behavior
+- New standalone tool page: `/spreader-calibration-calculator/`, under the existing **Home & Construction** category. The four-category architecture is unchanged.
+- Central catalog entry: slug `spreader-calibration`, order 21. The shared catalog automatically exposes the tool in the homepage newest-tools area, search and Home & Construction category listing; no custom navigation or header/footer changes are required.
+- Supported calibration methods:
+  - Weigh before and after over one measured test lane (drop or rotary).
+  - Full-width catch pan over a measured lane (drop spreader only).
+  - Sweep and weigh over the actual clean surface/tarp area (drop spreader only).
+  - Rotary center-pan rate check using collected weight, center-pan area and number of test passes.
+- Target basis can be product rate or a user-supplied nitrogen (N) target converted through the first nutrient percentage on the fertilizer label. The tool does not choose a nutrient or fertilizer application rate.
+- Planned application passes: drop spreader is one pass; rotary can use one pass or the documented two-pass approach, in which the per-pass target is half the full product target.
+- Outputs: measured rate per pass, target rate per pass, percentage difference, user-selected tolerance status, material weight to collect/use on the next equivalent test, full-lawn product estimate and optional whole-package count.
+- Rate units: lb/1,000 sq ft, lb/acre, kg/100 m² and kg/hectare. Dimensions, areas and weights are converted internally to common units before calculation.
+- Safety and UX: no universal dial-setting claims; actual product label and spreader manual remain authoritative; calibration does not prove uniform distribution; distribution-pattern check is explained separately. No user values are stored.
+
+### Formula decisions verified against extension sources
+- Test lane methods calculate area from measured width × distance; the weight applied is either starting hopper weight minus remaining weight, or the collected material weight.
+- Drop full-width catch pan test uses the full hopper-width lane and the collected material weight over that lane.
+- Sweep-and-weigh uses only the area actually covered by the clean collection surface/tarp. This avoids incorrectly using the full spreader width when the tarp is narrower.
+- Rotary center-pan method divides the collected weight by center-pan area × number of calibration passes, then converts to the selected output rate unit.
+- For a rotary two-pass plan, comparison target per pass = full label product target ÷ 2. Full-lawn material estimate still uses the full label product rate, not the half-rate.
+- Nitrogen mode product rate = user-entered nitrogen target ÷ (label first nutrient percentage / 100). No agronomic rate is recommended.
+- Conversion constants use exact SI/US customary definitions where applicable; calculations are held at full precision until display rounding.
+
+### Quality controls and automated tests
+- New standalone calculation engine: `spreader-calibration-engine.js`.
+- New engine tests: `tests/spreader-calibration-engine.test.mjs` covering drop weigh-before/after, drop catch pan, sweep-and-weigh, rotary center-pan/two-pass, nitrogen conversion, metric conversion, impossible weights, incompatible method and invalid dimensions/tolerance/package size.
+- New browser tests: `tests/spreader-calibration.browser.mjs` covering canonical metadata, navigation, measured rates, nitrogen conversion, rotary behavior, validation, metric inputs and mobile horizontal overflow.
+- Foundation workflow now runs both the unit and browser tests. Cloudflare PR preview workflow now checks the new URL and runs the browser tests against the isolated preview.
+- Page added to central tool catalog, sitemap and legacy `.html` redirect map. No category, header, footer or production deploy changes.
+
+### Implementation status
+- Code and workflow changes are prepared on `feat/spreader-calibration-preview`.
+- Automated CI and isolated Cloudflare preview are pending the pull request. Preview is not considered complete until CI reports passing and the generated preview URL is opened and checked.
+- Production remains untouched. Merge/deployment requires the user's explicit approval after visual and functional review.
+
+
+### 2026-11-16 — First CI verification fixes
+- Initial PR checks correctly exposed two integration issues before any production deployment: (1) `tool-engine-manifest.json` did not yet list this newly extracted browser engine, and the architecture validator still expected three shared modules; (2) the existing preview workflow's Wrangler URL extraction returned an empty URL, and its pre-existing duplicate-line smoke-test step had no `PREVIEW_URL` environment binding.
+- Fixed the manifest to describe the Spreader engine as a browser shared module with contractVersion 1; added the required `execute(request)` export and unit coverage; raised the architecture validator's expected reusable-module count to four.
+- Fixed the isolated preview workflow to reliably extract the `pr-*.workers.dev` host from Wrangler output and bound `PREVIEW_URL` to both smoke-test steps.
+- Corrected singular package-count copy (`1 bag`) and made rotary mode always default to a two-pass plan when the spreader type is switched; user can change it to one pass explicitly.
+- These fixes are on the same isolated preview branch. Awaiting new CI and preview verification. Production remains untouched.
+
+
+### 2026-11-16 — Second CI review: calculation precision and mobile grid
+- Engine architecture manifest and browser preview URL checks now pass. The Cloudflare preview smoke tests and existing Duplicate Line Remover / Time Calculator regression suites also pass.
+- The new rotary center-pan test exposed that 100 g collected from a 1 ft² pan over four passes converts to approximately 55.115 lb/1,000 sq ft per pass, not exactly 55.000; this is a conversion/rounding precision issue in the test expectation, not a production formula error. The assertion tolerance is corrected to allow the exact unit conversion result while still enforcing the 1% status band.
+- Browser inspection exposed that the shared desktop `.layout` grid retains a 320 px minimum second column at mobile widths. Added a page-scoped single-column mobile grid rule; no shared/global CSS or existing pages are modified.
+- Updated the navigation regression selector to match the shared runtime header's canonical absolute category URL.
+- Re-running CI and the isolated preview after these targeted corrections. Production remains untouched.
+
+
+### 2026-11-16 — Final CI and preview verification
+- **Foundation Check:** workflow run `43768992039` completed successfully. The new catalog/manifest checks, four reusable calculation-engine suites and all configured browser regression suites completed with zero failures.
+- **Cloudflare PR Preview:** workflow run `43768992108` completed successfully. Wrangler preview creation, both HTTP smoke checks, existing Duplicate Line Remover and Time Calculator preview regressions, and the new spreader browser suite all passed.
+- **Spreader engine unit tests:** 11 assertions passed, including the shared `execute(request)` contract, drop before/after, full-width catch pan, sweep-and-weigh, rotary center-pan/two-pass rate, nitrogen conversion, metric conversion and invalid-input guards.
+- **Spreader browser suite:** 8 passed, 0 failed, covering canonical metadata, runtime shared navigation, drop and rotary flows, nitrogen mode, impossible weight rejection, metric mode and mobile overflow.
+- **Preview URL:** https://pr-90-utility-platform.saqibali49005.workers.dev/spreader-calibration-calculator/
+- **PR:** #90 remains open and draft for user review. Cloudflare's production deploy job was skipped for the PR. The change is not merged and the production site has not been changed.
+- **Remaining approval gate:** user reviews the preview and explicitly approves before any merge/production deployment.
+
+
+## 2026-11-16 — Spreader Calculator deep SEO and site-integration audit
+
+### Audit findings and decisions
+- Re-audited the Spreader page, central catalog, category page, All Tools directory, sitemap, redirect map, shared runtime and existing page conventions on PR #90 before edits.
+- No existing tool was found that genuinely performs spreader calibration or a true next step in the same workflow. Sod Staple Calculator shares a broad lawn/turf topic but estimates staple quantities for sod installation; it is not a calibration companion. The Spreader page therefore has **no Related Tools section** rather than an irrelevant recommendation.
+- Fixed a genuine internal-link gap: the central catalog and dynamic homepage/search discovery included the new calculator, but manually authored Home & Construction category links/cards did not. Added contextual internal linking and a direct category card.
+- Found stale static HTML and structured data in All Tools: the JavaScript-rendered list reflected the central catalog, but the no-JavaScript fallback and CollectionPage ItemList still declared 20 tools. Updated the fallback and JSON-LD to 21 items.
+- Added a step-by-step rotary effective-swath measurement guide and matching FAQ using NC State Extension’s collection-tray method (identical trays; odd-numbered row; 2-ft centres; repeated passes; compare outer trays with half the centre amount; use effective swath for pass spacing). Added Texas A&M AgriLife Extension as an additional source reference.
+- Refined title, description, Open Graph and Twitter metadata; added the free-access WebApplication property; retained the canonical URL and breadcrumb. Existing page already includes calibration formulas, examples, method choices, FAQs and product-label/manual cautions.
+- Central catalog already exposes the tool through homepage newest cards, global search, All Tools live rendering and category counts. Sitemap and legacy .html 301 redirect were already present. No global header/footer/runtime change was necessary.
+
+### Permanent Related Tools policy
+- Added mandatory rule 11 to Part A, Section 2. Every new tool and future page update must include only genuine task/workflow companions in Related Tools sections. Broad topical/category similarity is insufficient. Omit the section if no qualifying tool exists. Category and directory listings remain navigation/discovery features, not Related Tools sections.
+
+### Files changed on isolated staging branch
+- spreader-calibration-calculator/index.html
+- home-construction/index.html
+- tools/index.html
+- tests/spreader-calibration.browser.mjs
+- docs/ZEMTOOLS_PROJECT_LOG.md
+
+### Validation status
+- Added browser checks for page metadata/JSON-LD parsing, effective-swath guidance/source, category/directory static links and synchronized All Tools ItemList count.
+- Browser suite now has 11 checks. This audit commit must pass Foundation and Cloudflare preview workflows before it is considered verified.
+- Existing calculator unit/browser checks remain in the suite. Production remains untouched.
+- These improvements address search-intent clarity, useful content and crawlable linking. Google indexing, rich-result display, rankings and field Core Web Vitals cannot be guaranteed by code alone; verify after deployment using Search Console and real-user data.
+
+### Release gate
+- PR #90 remains draft and unmerged. The audit commit must pass automated CI and preview review, then receive the user's visual approval. No merge or production deployment without explicit user approval.
+
+
+### CI follow-up — rotary swath assertion wording
+- The first new preview run passed metadata and category/directory integration checks but reported one false-negative test assertion: the visible guide says “half the centre amount”, while the browser check expected the longer phrase “half the centre-tray amount”. The content matches NC State Extension’s method; the browser assertion has been corrected to the visible wording. No calculator formula or production code change was needed. Awaiting rerun on the new commit.
