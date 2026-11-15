@@ -636,3 +636,37 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - This resolves the native blue touch flash. Do not remove keyboard focus-visible outlines; those are intentionally retained for keyboard accessibility.
 - Do not repeat this change absent a new reproducible tap-highlight issue or evidence of a different focus/active-state effect.
 
+
+
+## 2026-11-16 — Time Calculator: multi-duration mode (feature branch; preview review pending)
+
+### Status: **In Progress — implementation committed; automated verification pending**
+- User approved the proposed third calculator mode with “Go”.
+- Work is isolated on branch `feat/time-calculator-duration-sum`; no changes have been merged to `main` and no production deployment is authorized.
+- The decision follows the latest non-Pakistan GSC review (2026-10-16 to 2026-11-12): Time Calculator had 95 impressions, 0 clicks and average position 40.8; the `time calculator` query had 24 impressions at average position 37.1. These are early visibility signals, not proof that a specific feature will improve rankings.
+- Competitor page inspections found a recurring use case missing from ZemTools: sum multiple time-duration entries and subtract selected entries/breaks. Toggl and SUGI show multi-session/break workflows; MiniWebtool supports multiple rows and pasted lists. The Google SERP research API returned insufficient credits, so no fresh competitor rank/keyword-difficulty claim is made.
+
+### Scope approved for implementation
+- Add a third mode: **Add / Subtract Durations**.
+- Let users add multiple duration rows, mark each row Add (+) or Subtract (−), remove rows, and calculate one combined total.
+- Show an H:MM:SS-style duration that does not wrap at 24 hours, day/hour/minute/second breakdown, total minutes, total seconds and decimal hours.
+- Provide Reset and Copy result actions; validate non-negative whole-number inputs.
+- Do not add a weekly timesheet, payroll/overtime logic, time-zone/date calculator, CSV export or broad redesign in this task.
+- Preserve the existing Time Duration and Add / Subtract Time modes and their behavior.
+
+### Implementation evidence so far
+- Branch: `feat/time-calculator-duration-sum`.
+- Engine extension: `time-calculator-engine.js` adds `calculateDurationList`, a full-duration formatter and an additive `duration-list` engine operation while retaining existing operation APIs.
+- UI: `time-calculator/index.html` adds the third mode, dynamic rows, result breakdown, validation, reset and clipboard action; related page explanations/FAQs were updated to describe the real feature.
+- Tests added: `tests/time-calculator-engine.test.mjs` covers a mixed add/subtract total, >24-hour duration, negative totals, validation and the engine operation contract.
+- Browser coverage added: `tests/time-calculator.browser.mjs` covers row interactions, calculations, >24-hour totals, negative results, reset/removal and clipboard copy.
+- Current implementation commit at this log update: `66c6b82c2f9c782b1e9cd9f6875899534d26c08e` (subsequent log-only commit will follow).
+
+### Verification / release gates
+- **Not yet verified:** Foundation Check, engine unit tests, browser tests, responsive/mobile layout, preview deployment and preview behavior.
+- The project's existing Foundation Check runs the time engine unit tests and browser regression suite on pull requests to `main`; its result must be checked before calling this completed.
+- After CI, inspect the PR diff and use the branch preview if available. User review is required before any merge/deployment.
+- Production remains unchanged. Do not merge the PR, trigger a production deploy, or claim rankings/traffic improvement from this feature without explicit approval and later measurement.
+
+### Exact next action
+- Finish regression checks and open the feature PR for staging/preview review. Report any failing check honestly and fix before presenting the preview.
