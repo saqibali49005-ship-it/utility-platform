@@ -435,3 +435,86 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Logo source assets exist: `zemtools-logo.svg` (190×48 horizontal lockup) and `zemtools-logo-square.svg` (512×512 mark); favicon.svg currently contains the same square mark. This confirms asset presence only, not visual quality or legibility at real sizes. Visual inspection is still pending.
 - `robots.txt` source is permissive for `User-agent: *` and declares `https://zemtools.com/sitemap.xml`. Sitemap currently lists 31 URLs; only the homepage entry has a `lastmod` value. This is an observation, not a recommendation to add lastmod to every URL.
 - Sampled category/tool pages use `<base href="/">`, canonical URLs on the non-www `https://zemtools.com` host, and index/follow directives. Need live redirect and browser checks to confirm www/non-www behavior.
+
+
+---
+
+## 20. Audit phase 2 — canonical URLs, redirects, indexing and deployment workflow (2026-11-15)
+
+### Google index inspection — 20 clean URLs
+- Used the project's connected GSC URL Inspection API on 20 canonical URLs: homepage, /tools/, primary tool pages, four category pages, and representative construction, developer, math and electrical tools.
+- **20/20 inspected clean URLs returned PASS / Submitted and indexed**, with successful fetches, robots allowed, indexing allowed, and Google's selected canonical matching the declared user canonical.
+- Google reported these URLs as crawled as MOBILE. The mobile-usability field itself returned VERDICT_UNSPECIFIED, so this is not a mobile-usability pass.
+- The pages sampled included: homepage, tools directory, Business Hours, Time, Aspect Ratio, Fence, Gravel, Duplicate Line Remover, Remove Line Breaks, Wire Size, Deck Joist Blocking, Paver Edge Restraint, Sod Staple Calculator, Sod Staple Spacing Guide, Paint, Conduit Fill, Home & Construction, Math & Science, Digital & Developer and Energy & Electrical.
+- Index status is a point-in-time Google record. It does not imply rankings, traffic, mobile UX quality, or that every URL has been inspected.
+
+### Legacy .html URLs and GSC staleness
+- The _redirects file in main contains 30 legacy .html to slash-route 301 mappings, including Paint Calculator, Tools directory, Energy & Electrical and all current primary pages.
+- GSC inspection of calculator.html and wire-size-calculator.html reports “Page with redirect” and their clean slash URLs as both user and Google canonical.
+- GSC inspection records for paint-calculator.html and tools.html still show them indexed and show old GitHub Pages host canonicals. Their last recorded Google crawls were 2026-09-19. These files no longer exist at the repository root, while _redirects maps each to the clean URL. Treat these GSC records as stale pending a fresh Google recrawl/live per-route check, not proof that the current production route is still serving the old page.
+- GSC inspection of energy-electrical.html reports 404, last crawled 2026-10-11. Current main contains both a 301 mapping in _redirects and a legacy redirect stub with canonical/meta-refresh/JavaScript redirect to /energy-electrical/. This Google record is also stale relative to current repository source; per-route live confirmation remains outstanding.
+- Current public source contains a canonical CNAME value of zemtools.com. Sampled clean pages declare the same non-www HTTPS host.
+- The current workflow smoke test directly checks the following live behavior and passed:
+  - http://zemtools.com/ → HTTP 301 to https://zemtools.com/.
+  - https://www.zemtools.com/ → HTTP 301 to https://zemtools.com/.
+  - /pilot-hole-calculator.html?redirect_test=1 → HTTP 301 to /pilot-hole-calculator/?redirect_test=1.
+  - Canonical pilot-hole page, robots.txt and sitemap.xml return HTTP 200.
+- Live test run: https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/43656297723
+- The production-deploy workflow ran the same verification after deployment and passed: https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/43656297755
+- Important scope limitation: the smoke test checks one representative legacy redirect, not every one of the 30 mappings. Do not claim every legacy redirect has been individually tested.
+
+### Sitemap and robots
+- Current robots.txt allows all user agents and declares https://zemtools.com/sitemap.xml.
+- Current sitemap.xml contains 31 URL entries, all in the non-www HTTPS canonical host. This is the repository source snapshot; live HTTP 200 for the sitemap is confirmed by the smoke test.
+- Only the homepage URL currently includes a lastmod element. No blanket recommendation to populate lastmod is made without a reliable page-modification process.
+- No ads.txt file exists at repository root in main; the live /ads.txt endpoint was not checked by the available live smoke test. Keep this as unverified, not a confirmed 404.
+
+### Root-cause review of the crawler's nested 404 cluster
+- Sampled tool pages and the About/Privacy/Terms pages include <base href="/">. Under browser URL resolution, relative links such as about/, tools/, privacy/ and contact/ resolve from the site root, not beneath the current nested calculator path.
+- The crawler's reported broken links were instead resolved under nested tool paths, e.g. /business-hours-calculator/about/. This strongly suggests that the cluster is a crawler handling issue for the HTML base element.
+- Browser-level visual/navigation verification using Firecrawl could not run because its connected account reported insufficient credits. Direct network checks from the local runtime were also unavailable. Therefore, record this finding as **likely crawler false positive; browser navigation not independently verified**.
+- Do not modify header/footer links based on this crawl issue alone.
+
+### GitHub Actions and production deployment behavior
+- .github/workflows/cloudflare-production-deploy.yml runs the production deploy job on every push to main; it does not currently use path filters to skip documentation-only commits.
+- PR #72 was documentation-only, but merging it pushed commit 9ea0c75cc59e300578a61bad2b9c567eb40d46bd to main and therefore automatically triggered the Cloudflare production Worker deployment.
+- Run #43656297755 completed successfully. Its log reports 64 existing assets already uploaded and one new/modified internal asset; it deployed Worker version 1fe152ce-8787-4879-be3c-df3be825d470. The live redirect, canonical page, robots and sitemap checks passed after that deployment.
+- **Correction to the initial chat explanation:** saying “no production deployment occurred” after PR #72 was not fully accurate. No website HTML/CSS/JS content was changed by PR #72, but the GitHub workflow did redeploy the Cloudflare Worker automatically. Record this fact and explain it when relevant.
+- A documentation-only merge to main may trigger the same automatic production workflow in future. Do not merge PR #73 until the user understands this and explicitly approves. PR checks on its pull_request event run config validation/dry-run; the deploy job only runs on a push to main or an explicitly confirmed workflow dispatch.
+- Recommendation for later approval-gated workflow improvement: add safe path filters or a deploy condition so a commit that only changes docs/** does not redeploy the production Worker. Do not implement during this audit without a separate user-approved staging change.
+
+### Foundation Check — current CI blocker
+- The latest main Foundation Check run (#43656297648) failed at scripts/validate-platform-contract.mjs before any further unit/browser tests ran.
+- Run log: tools-data.js:41 ReferenceError: document is not defined. validate-platform-contract.mjs creates a VM sandbox containing window: {} but does not provide the minimal document stub required by tools-data.js.
+- The same issue caused Foundation Check failure on the documentation-only PR runs, including PR #73's initial head. This is a CI validation defect; it does not itself prove the live website is broken.
+- PR #71's existing diff includes a proposed minimal document stub for this validator, but PR #71 remains open and includes additional unrelated changes (homepage script loading, shared header and test changes). Do not merge PR #71 as a shortcut or as part of this audit. Review its full scope and the user's previous decision to keep production unchanged before deciding anything.
+- Main Foundation Check run: https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/43656297648
+- Do not claim the CI suite is green. The production deploy and live redirect smoke workflows passed; the Foundation Check failed.
+
+### Brand, trust and advertising source observations (initial; visual review pending)
+- Current repository contains zemtools-logo.svg, zemtools-logo-square.svg, favicon.svg, zemtools-logo.webp, and social-preview.png. The SVGs were inspected as text; visual appearance, real-size readability and social-preview quality were not independently assessed because screenshot extraction was blocked by Firecrawl credit limits and binary previews were not available through the source connector.
+- favicon.svg and zemtools-logo-square.svg contain the same 512×512 square Z mark. The horizontal SVG lockup is 190×48. Presence is verified; visual quality is not.
+- About page contains sections on tool purpose, accuracy/updates/corrections, browser-side processing and feedback. Contact page directs users to public GitHub Issues, explains what information helps with bug reports and requests, warns that GitHub Issues are public, and says no private support email or response-time promise is published. These are source observations, not a design or trust-score judgment.
+- Privacy Policy states that advertising is not currently enabled. However, tools-data.js explicitly injects the AdSense script with publisher ID ca-pub-5440482047619484 on canonical pages, and the homepage also has a static AdSense loader. This is a **configuration/policy consistency item to verify** against actual AdSense Auto ads/ad-unit configuration and whether ads are currently served; the script alone does not prove an ad was displayed.
+- No root ads.txt file exists in the current repository. Live endpoint status and AdSense account requirements remain unverified. Do not claim an AdSense policy violation or that ads are live/disabled solely from these source fragments.
+- GA4 stream default URI is recorded as https://www.zemtools.com, while the canonical and verified redirect target is https://zemtools.com. This is a metadata mismatch worth checking in GA4 settings; it does not by itself prove event collection is broken.
+- master-ui.js contains client-side tool_calculate and tool_generate event logic for tool-page buttons. Actual event firing and coverage have not been validated against a fresh country-filtered GA4 event report.
+
+### Phase 2 decisions
+- **No changes to the live site or repository website code.**
+- Do not change canonical URLs, 301 rules, sitemap or navigation based on old GSC alias records before fresh live per-route checks/recrawl.
+- The root-to-apex HTTPS redirect and one legacy URL redirect are live-verified; remaining legacy mappings still need broader automated coverage.
+- Do not state that all 31 sitemap URLs are indexed; only the 20 sampled clean URLs have direct index inspections in this phase.
+- Do not state that the entire site is mobile-friendly; URL inspection returned VERDICT_UNSPECIFIED for mobile usability.
+- Track the CI validator failure and docs-only auto-deploy behavior for a later approval-gated workflow fix.
+- Track AdSense/policy consistency as a verification item before making any advertising or monetization recommendation.
+
+## 21. 2026-11-15 — Audit phase 2 handover
+- Inspected 20 canonical URLs in GSC; all 20 were indexed with matching Google/user canonicals.
+- Inspected legacy .html URL states and compared them with current _redirects and redirect-stub source. Some GSC records were stale.
+- Verified live HTTP-to-HTTPS, www-to-apex, one legacy 301, canonical calculator page, robots and sitemap through two successful GitHub Actions runs.
+- Inspected the current sitemap (31 URLs), robots rules, logo asset inventory, About/Contact/Privacy content and AdSense script injection.
+- Confirmed the root-to-apex redirect and www-to-apex redirect; confirmed only a sample of the legacy redirect list.
+- Identified a Foundation Check blocker (document is not defined) and a docs-only push triggering a production Worker redeploy. No code fixes were applied.
+- Visual screenshot review, mobile/desktop Lighthouse, real browser interaction, broad keyword volumes/KD/CPC, competitor SERP analysis and backlink review remain pending or blocked by tool credits.
+- Exact next audit phases: visual/UI and interaction review; tool formula/edge-case review; keyword/competitor research when research credits become available; then brand/trust, privacy/AdSense configuration verification, and PageSpeed/Core Web Vitals with an available provider.
