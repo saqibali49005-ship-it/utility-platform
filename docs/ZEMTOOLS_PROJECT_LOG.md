@@ -398,7 +398,7 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 | P2 | Replace old “Utility Platform” social-preview image with current ZemTools branding | Pending | Prepare a separate preview change; verify OG/Twitter image metadata and actual rendered preview |
 | P2 | AdSense account / Auto ads / ads.txt / privacy wording reconciliation | Blocked on account-level evidence and the exact publisher record | Verify account state and required ads.txt line before changing anything |
 | P2 | Dedicated browser regression files for eight pages | Pending | Add missing page-specific coverage without duplicating the sitewide responsive suite |
-| P2/P3 | GA4 production event collection | **Completed — Verified at property/configuration and event-receipt level.** Production-only reads now filter `hostname = zemtools.com` and exclude Pakistan. Nov 11–14 complete data recorded 8 `tool_calculate` events from 4 active users; engagement and traffic-quality caveats are documented in the Nov 15 audit below. Existing preview-host exclusion code is already merged/deployed; do not repeat. Custom event parameters remain unregistered as GA4 custom dimensions. |
+| P2/P3 | GA4 production event collection | **Completed — Verified at property/configuration and event-receipt level.** Production-only reads now filter `hostname = zemtools.com` and exclude Pakistan. Nov 11–14 complete data recorded 8 `tool_calculate` events from 4 active users; engagement and traffic-quality caveats are documented in the Nov 15 audit below. Existing preview-host exclusion code is already merged/deployed; do not repeat. Three event-scoped custom dimensions (`tool_name`, `tool_path`, `action_type`) were subsequently created by the user and independently verified through GA4 measurement health on 2026-11-15; see the latest completion entry below. |
 | P2/P3 | Official PSI / Lighthouse / CrUX and paid keyword/backlink research | Blocked by unavailable quota/credits in the prior audit | Retry only when valid access is available; do not invent metrics |
 | P3 | Full accessibility / keyboard / axe checks and broader orphan discovery | Pending | Schedule after P1/P2 items and when suitable tooling is available |
 | Postponed | Full PWA / offline conversion | Remains postponed | Revisit only with non-Pakistan repeat-use or user-demand evidence |
@@ -619,8 +619,8 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 ### GA4 Admin configuration findings
 - One web stream; Enhanced Measurement is enabled, including scrolls, outbound clicks, site search, video engagement, file downloads, page changes and form interactions. Measurement-health response reported **0 configuration issues**.
 - GA4 currently has **one active key event: `purchase`**. `tool_calculate` and `tool_generate` are tracked events but are not key events. Do not promote tool-use events to key events without an explicit business/reporting decision.
-- GA4 currently has **zero custom dimensions**. The event parameters `tool_name`, `tool_path` and `action_type` are sent by code but are not registered as custom dimensions. Consequently, standard GA4 reporting cannot yet offer clean tool-name/action breakdowns from those parameters. The standard `page_path` dimension can still be used for page-level event reporting.
-- **Proposed, not implemented:** register event-scoped custom dimensions for `tool_name`, `tool_path` and `action_type` if the user approves a GA4 Admin configuration change. This is a read-only audit outcome, not permission to modify the connected GA4 property.
+- At the time of this initial audit (before the user's manual setup later on 2026-11-15), GA4 had **zero custom dimensions**. The event parameters `tool_name`, `tool_path` and `action_type` were sent by code but were not yet registered. The user subsequently created all three; the verified current state is recorded in the final completion entry below.
+- The proposal to register event-scoped dimensions for `tool_name`, `tool_path` and `action_type` is now **Completed — Verified**. No tool-use event was promoted to a key event.
 
 ### Exact next action / anti-repetition
 - Use complete-day GA4 data after Nov 15 with both `hostname = zemtools.com` and Pakistan excluded to evaluate the effect of the production-host guard and the quality of new tool events.
@@ -628,7 +628,7 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - If tool-by-tool reporting is required, ask for approval before registering the three custom event dimensions. Do not re-edit `master-ui.js` or repeat PR #57's existing production-host guard absent a new regression.
 - No GA4 settings, website code or production assets were changed during this audit.
 
-## 2026-11-15 — GA4 custom-dimension setup follow-up
+## 2026-11-15 — GA4 custom-dimension setup follow-up (initially blocked; later completed manually)
 
 ### Status: Blocked by available connector permissions/capabilities
 - The user approved proceeding with the previously proposed GA4 custom-dimension setup.
@@ -636,9 +636,9 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Read the installed Windsor.ai GA4 skill: its `googleanalytics4` connector uses the Google Analytics Data API for reporting and is explicitly **read-only**, with no GA4 settings write actions.
 - Tool discovery found no connected GA4 Admin API action capable of creating custom definitions. Plugin discovery did not identify an available, supported GA4 Admin configuration action either.
 - After the user reported granting Windsor full access, rechecked the live `googleanalytics4` connector: account `563701545` (`Zemtools Website`) is connected, but `list_actions(connector: googleanalytics4)` returned an empty list. The available `execute_action` tool can only run IDs returned by `list_actions`; therefore, full account authorization does not add GA4 Admin write capability to this connector.
-- **No GA4 property settings were changed.** Do not claim the dimensions are created.
+- At the time of this connector check, **no GA4 property settings had been changed through the assistant's connected tools**. The user later completed the setup manually in the GA4 interface; see the verified completion entry below.
 - Approved intended definitions remain event-scoped dimensions with exact event parameter names: `tool_name`, `tool_path`, and `action_type`. Do not register `tool_calculate` or `tool_generate` as key events without a separate business decision.
-- Next action: use an authorized Google Analytics Admin interface or connect a supported GA4 Admin API integration, create the three event-scoped definitions, then re-read measurement health to verify the definitions exist.
+- Next action at that point was to have the user create the definitions in the GA4 Admin interface and then re-read measurement health; that action is now complete and verified below.
 - This follow-up changes project documentation only. It does not change website code, analytics tracking, property settings, or production deployment.
 
 ## 2026-11-15 — Windsor permission-level confirmation
@@ -646,10 +646,29 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - The user stated that Windsor.ai had been granted full access. Checked the ChatGPT app-specific permission for `windsor-ai`: **Allow all actions** is enabled.
 - This is the ChatGPT-to-Windsor permission setting. It does not expand Windsor's own provider API capabilities or Google OAuth scopes.
 - Rechecked the live Windsor `googleanalytics4` connector (account `563701545`, Zemtools Website): it is connected, but `list_actions` returns an empty list. The separate `googleanalytics` connector also returns an empty list. Therefore neither currently exposes a GA4 custom-definition write action, even with the app permission set to Allow all actions.
-- The connected OpenSEO GA4 measurement-health integration is read-only too. Current health still reports 0 custom dimensions.
+- The connected OpenSEO GA4 measurement-health integration is read-only too. At the time of this historical connector check, it reported 0 custom dimensions; the subsequent user-created definitions are now visible through the same read-only health check.
 - Google's documented Admin API method to create a GA4 custom dimension requires the OAuth scope `https://www.googleapis.com/auth/analytics.edit`; the GA4 user must also be Editor or Administrator at the property level to create event-scoped custom dimensions.
 - **No additional permission or access can be enabled by toggling Windsor to Full access again.** Do not ask the user to share passwords, OTPs, private keys, or invent an email address to invite.
 - To enable assistant-performed setup, a supported Google Analytics Admin API integration must be connected with `analytics.edit` scope and a tool action that calls `properties.customDimensions.create`. No such integration/action is currently available in the connected toolset.
-- Existing task remains blocked; do not claim any of the three event-scoped definitions (`tool_name`, `tool_path`, `action_type`) have been created.
+- At the time of this historical check, assistant-side creation remained blocked by the missing Admin write action. The user then created the three definitions manually, and their presence is independently verified in the completion entry below.
+
+
+## 2026-11-15 — GA4 custom dimensions created and independently verified
+
+### Status: **Completed — Verified**
+- The user confirmed that all three custom dimensions were created manually in the GA4 Admin interface.
+- Re-ran the connected OpenSEO Google Analytics measurement-health check against the Zemtools Website property (`properties/563701545`) on 2026-11-15. The Admin read returned **3 custom dimensions**, **0 custom metrics**, and **0 configuration issues**.
+- The API-returned definitions match the intended exact names and event parameters:
+  - Display name: `Tool name`; event parameter: `tool_name`; scope: `EVENT`.
+  - Display name: `Tool path`; event parameter: `tool_path`; scope: `EVENT`.
+  - Display name: `Action type`; event parameter: `action_type`; scope: `EVENT`.
+- The check also confirmed the existing single active key event remains `purchase`. Neither `tool_calculate` nor `tool_generate` was promoted to a key event.
+- This change was made by the user directly in GA4. The assistant did not use a write-capable GA4 connector. No website code, GA4 event implementation, key-event settings, production asset, deployment, or live site behavior was changed.
+
+### Next action / anti-repetition
+- Do not recreate these dimensions or repeat the setup task. Treat all three as **Completed — Verified**.
+- Next analytics step, when useful: build a GA4 Exploration/report using `Tool name`, `Tool path`, and `Action type` alongside Event name and Event count. Use production hostname `zemtools.com` and exclude Pakistan in all relevant analytics reporting.
+- Allow GA4 to populate the custom-dimension values from incoming events before judging tool-level report completeness. Historical events should not be assumed to be backfilled into newly registered dimensions.
+- No PR merge or production deployment is part of this GA4 configuration completion.
 
 **End of canonical project memory.**
