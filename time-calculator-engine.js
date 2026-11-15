@@ -146,7 +146,7 @@
 
     if (!hasEnteredValue) return { ok: false, error: 'invalid-inputs' };
 
-    const decimalHours = (totalSeconds / 3600).toFixed(4).replace(/0+$/, '').replace(/\\.$/, '');
+    const decimalHours = (totalSeconds / 3600).toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
     return {
       ok: true,
       totalSeconds,
