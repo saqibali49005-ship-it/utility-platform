@@ -977,3 +977,50 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - **Adopt ongoing expansion within the four existing category families using the workflow-first pipeline above.**
 - This resolves the previous false choice between "find a competition-free category" and "stop adding tools". Competition is expected; ZemTools competes by selecting underserved tasks inside existing audiences, building genuinely better workflow tools, and publishing only when a page has independent user/search value.
 - The next execution step is to build a structured category backlog from current non-Pakistan GSC query/page data and sitemap, then validate one candidate at a time. Do not reopen protected pages merely to fill the backlog.
+
+
+## 2026-11-16 — First GSC-backed existing-category expansion backlog
+
+### Evidence snapshot
+- Source: connected first-party Google Search Console property `sc-domain:zemtools.com`, Web search, final data, country filter excludes Pakistan.
+- Current complete window available in this review: **2026-08-12 to 2026-11-12**.
+- Query + page grouping returned **273 query/page rows**; page grouping returned **25 page rows**. Search Console's latest few days were not used.
+- A comparison query for **2026-05-13 to 2026-08-11** returned zero rows under the same country filter. This means there is no usable prior-window baseline for trend claims; do not infer growth or decline from this comparison.
+- This GSC snapshot is small and uneven. Impressions on a single query do not establish market demand. No paid keyword credits or money were spent.
+
+### Category backlog from first-party signals
+
+#### Math & Science
+- Existing Time Calculator page: **96 impressions**, average position **40.4**. Relevant individual signals remain small: `time calculator and time addition tool` (1 impression, position 8), `clock calculator add time` (1, position 23), `elapsed time calculator` (1, position 22), and `total time calculator` (3, position 31.3).
+- Existing Significant Figures calculator URLs: `/calculator.html` (37 impressions, position 17.9) and `/calculator/` (10, position 51.1). Queries largely match the existing significant-figures task.
+- PR #89 has just added multi-duration Add/Subtract to Time Calculator. Do not create a separate time-addition URL or reopen the recently updated calculator pages to chase these tiny query variants. Keep these query clusters in observation.
+
+#### Digital Developer
+- Remove Line Breaks page: **330 impressions**, average position **83.9**; most are the broad `line removal` query (289 impressions, position 87.7). This is an existing-page visibility signal, not proof of demand for a new line-processing tool.
+- Duplicate Line Remover page: **27 impressions**, average position **13.5**; `duplicate line remover online` has 4 impressions at position 7, with closely related variants. PR #82 has just shipped multi-mode duplicate handling; hold for observation.
+- No distinct CSV, JSON, or structured-data workflow cluster was evidenced by this GSC snapshot. Public SERP spot checks show many existing CSV column extraction and JSON comparison tools, so generic versions do not currently meet the differentiation gate.
+- Do not create a new URL for another generic text cleanup or duplicate-line variant.
+
+#### Home & Construction
+- Fence Calculator: **45 impressions**, average position **8.0**. Clear current query clusters include `fence material calculator` (16 impressions, position 6.8), `wood fence material calculator` (11, position 4.6), and `fence material and post calculator` (6, position 7.8). Smaller adjacent queries include `post hole depth calculator` (2, position 7) and one each for Quikrete/Sakrete post-hole wording.
+- Gravel Calculator: **54 impressions**, average position **15.0**. Related terms include `gravel calculator tons` (21, position 10.5), `gravel calculator in tons` (11, position 9.8), and `gravel base calculator` (10, position 5.3). These map to the existing gravel-material estimation intent rather than a clearly separate tool.
+- Live SERP checks for fence-post concrete returned numerous dedicated calculators, including specialist material/bag estimators and calculators that already count posts from fence runs, include concrete/gravel quantities, and provide bag/order outputs. Therefore do not create a standalone Fence Post Concrete Calculator by keyword expansion. It may be assessed later as an in-tool workflow companion only if the current Fence Calculator's actual feature set has a verified material gap and after its observation freeze.
+- A Deck Board Calculator is thematically adjacent to the existing Deck Joist Blocking tool, but this GSC snapshot contains no deck-board query signal. Live results include dedicated tools with board counts, stock-length buy lists, gap, waste, joist and screw calculations. No defensible SERP gap or independent demand evidence was established; not approved.
+
+#### Energy & Electrical
+- Wire Size Calculator: **172 impressions** on the canonical URL (average position **75.4**) plus **21** impressions on the legacy `.html` URL (position 89.2). Queries are largely variants of the existing wire/cable sizing task; the page was recently worked on and remains in observation.
+- Conduit Fill Calculator: **15 impressions**, average position **75.3**. `raceway fill calculator` has only 1 impression at position 14; `conductor sizing calculator` maps to the existing wire-size page (2 impressions, position 9).
+- Live SERP checks found established raceway-fill calculators from cable manufacturers Cerrowire and Encore Wire, with conductor tables and minimum raceway sizing. Do not create another standalone raceway-fill URL; keep it within the current Conduit Fill task and assess only evidence-backed missing functionality.
+- Battery backup/runtime calculators are a possible connected energy workflow, but this GSC sample contains no such query cluster. Current SERP checks found multiple established calculators; accuracy depends on battery chemistry, depth of discharge, inverter efficiency, discharge rate and equipment limits. Do not treat this as an approved candidate without stronger demand evidence and authoritative calculation references.
+
+### Cross-category prospect screening (research only)
+- Overnight/shift-hours calculator: current pages already cover Time and Business Hours; GSC has only one `workday calculator` impression (position 5). SERP checks show dedicated overnight/shift calculators. No independent demand or SERP gap is established.
+- CSV column extraction and JSON comparison: no first-party query cluster in this GSC snapshot; live results show numerous dedicated local-processing tools. Generic implementations are not differentiated.
+- Equation-of-time/solar-time calculator: the Math & Science category page received only 2 impressions for `equation of time calculator` (position 10.5). Search results show several solar-time/equation-of-time calculators. This is too little demand evidence to promote.
+- General battery runtime, deck board, shift, CSV/JSON, solar-time and concrete quantity ideas remain screening themes only, not approved tools or PRs.
+
+### What passes today
+- **No new standalone tool passed all existing strict gates in this review.** No candidate is being presented as approved or recommended for build.
+- Existing-page workflow signals are useful for future evidence collection, but Fence, Gravel, Time, Significant Figures, Duplicate Line Remover, Wire Size and Conduit Fill are all recently updated or in an observation period. Do not reopen them merely to increase backlog activity.
+- Preserve the current four categories. No page, category, sitemap, code, branch, PR, preview or production deployment was created or changed as part of this research.
+- Next research cycle: continue mining non-Pakistan query/page clusters; promote a standalone task only after credible demand, distinct intent, a material live-SERP gap, two durable ZemTools advantages, formula/data verification and a no-cannibalization check all pass. Feature-level workflow work also requires inspection of the current page's actual capability and exit from its observation freeze.
