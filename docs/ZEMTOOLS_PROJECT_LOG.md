@@ -1526,7 +1526,12 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Changed Report a Problem drafts to exclude all calculator inputs, select values and textarea content by default. Only the page origin/path is included; query strings and URL fragments are omitted. Users are told to manually add only non-sensitive example values after reviewing the public draft.
 - No header/footer design or calculator behavior was intentionally changed. No production files have been deployed or merged.
 
-### Verification plan and status
-- Added regression coverage for homepage/header/directory search, no-result searches, email-like query redaction, native validation events, and public issue draft privacy.
-- Status at this log checkpoint: **Implemented — Not Yet Verified**. Await Foundation Check, the Cloudflare PR preview suite, and manual/hosted verification of the exact final PR head before asking for visual review.
+### Verification results — isolated preview only
+- Latest tested PR head before this documentation update: `e52e0e430ad9a60b3441b36cb89a6f5de0e6badf`.
+- Foundation Check run `43787515645`: **success**, all 46 reported steps completed with no failures. The Report a Problem privacy regression, sitewide responsive/navigation checks, homepage search UI, mobile tap-highlight, GA4 search/privacy/validation regression, SEO/internal-link checks and remaining existing calculator/tool suites passed.
+- Cloudflare PR Preview run `43787515633`: **success**. Preview creation, configuration validation and hosted browser suites passed. Duplicate Line Remover passed; Time Calculator **14/14**; Spreader Calibration **11/11**; Mulch Calculator **12/12**.
+- Isolated Worker preview: https://pr-93-utility-platform.saqibali49005.workers.dev
+- The workflow's production deploy job was **skipped** for the pull-request event. No merge or production deployment occurred.
+- Status: **Completed — Verified in the isolated PR preview and automated test environment.** The user’s visual review is still pending.
+- Scope limitation: this phase records search intent and native browser validation errors, but it deliberately does not claim a successful-result event for all 22 tools. Mapping reliable per-tool success states remains separate work. The search-term privacy filter is conservative, not a guarantee against every possible personal identifier. Production GA4 collection still needs real-world observation after an explicitly approved release.
 - Production remains protected: do not merge or deploy until the user explicitly approves the specific release.
