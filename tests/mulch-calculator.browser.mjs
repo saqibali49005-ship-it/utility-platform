@@ -20,7 +20,9 @@ try{
   assert.equal(await page.locator('#toolHeaderMenuPanel a[href="/home-construction/"]').count(),1);
   assert.match(await page.locator('body').innerText(),/Mulches for Home Gardens/i);
  });
- await check('catalog, category, All Tools directory schema, sitemap and legacy redirect are synchronized',async()=>{
+ await check('catalog, category, homepage fallback, All Tools directory schema and sitemap are synchronized',async()=>{
+  const homepage=await page.request.get(baseUrl+'/');const homepageHtml=await homepage.text();
+  assert.equal(homepage.status(),200);assert.ok(homepageHtml.includes('href="/mulch-calculator/"'));assert.ok(homepageHtml.includes('<h3>Mulch Calculator</h3>'));assert.ok(homepageHtml.includes('9 tools · Explore →'));
   const category=await page.request.get(baseUrl+'/home-construction/');const categoryHtml=await category.text();
   assert.equal(category.status(),200);assert.ok(categoryHtml.includes('href="mulch-calculator/"')||categoryHtml.includes('href="/mulch-calculator/"'));
   assert.ok(categoryHtml.includes('Mulch Calculator'));
