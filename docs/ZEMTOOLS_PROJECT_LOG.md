@@ -1741,3 +1741,33 @@ The only defensible build direction to test is a **project-level product and cos
 - HomeEquityMath installed cost calculator: https://homeequitymath.com/insulation-cost-calculator
 - BuildersCalcs insulation calculator: https://builderscalcs.com/calculators/insulation-calculator/
 - MegaCalcOnline insulation calculator: https://www.megacalconline.com/building/insulation-calculator.html
+
+
+---
+
+## 2026-11-16 — Fresh tool opportunity screen: no candidate passed (research only)
+
+### Scope and anti-repetition checks
+- Continued from the immediately preceding handover. The rejected Insulation Project Planner was not recycled.
+- Re-read the canonical 22-tool catalog and current tool pages. Existing tools remain in observation mode; no existing tool was reopened for routine optimization.
+- Used the connected ZemTools Search Console project and applied the standing country exclusion (Pakistan excluded). Checked 2026-08-13 through 2026-11-13 using final data.
+- No tool/page/category/branch for a product feature, sitemap entry, preview deployment or production deployment was created. This branch records documentation only.
+
+### First-party demand signals — not new-tool opportunities
+- `workday calculator` → `/business-hours-calculator/`: 1 impression, 0 clicks, average position 5.
+- `raceway fill calculator` → `/conduit-fill-calculator/`: 1 impression, 0 clicks, average position 14.
+- These queries already map to current purpose-built pages. A separate Workday Calculator or Raceway Fill Calculator URL would risk query cannibalization/near-duplication. The one-impression samples are too small to support an optimization or expansion claim.
+- The connected project also surfaced `time calculator b` (close-to-top-three), but this is a truncated/ambiguous variant for the existing Time Calculator, not a distinct tool proposal.
+
+### Fresh external candidate checks
+1. **Water Heater Size Calculator — rejected.** Broad US `water heater` demand was reported at about 130,000 average monthly searches, estimated KD 17 and CPC $10.02 (KWS Trends, updated 2026-10-27). This is a broad category term, not the exact sizing-tool volume. Recent direct sizing competitors already cover storage-tank first-hour rating and tankless flow/temperature-rise sizing, with examples updated 2026-09-27, 2026-10-03, 2026-10-14 and 2026-10-26. No durable feature gap was established. References: https://www.kwstrends.com/keywords/us/water-heater ; https://construlator.com/water-heater-size-calculator/ ; https://buildsolver.com/water-heater-size-calculator ; https://utilitiesbunker.com/tools/water-heater-calculator?mode=tankless ; https://multicalculators.com/water-heater-size-calculator/
+2. **Dehumidifier Size Calculator — rejected.** The US `dehumidifier for basement` keyword estimate is about 60,000 average monthly searches, KD 42 and CPC $1.73 (KWS Trends, updated 2026-10-28). Current competitors already incorporate AHAM sizing, the DOE 2019 rating transition, dampness tiers, room height/space type and additional moisture-load adjustments. No defensible user-facing gap remained for a standalone calculator. References: https://www.kwstrends.com/keywords/us/dehumidifier-for-basement ; https://www.humiditylogic.com/calculators/dehumidifier-size/ ; https://dehumidifiersize.com/ ; https://btusize.com/calculators/dehumidifier-sizing/ ; https://omnikalc.com/en/everyday-life/dehumidifier-size-calculator
+3. **Sump Pump / Battery Backup Runtime Calculator — rejected.** The US `sump pump battery backup` estimate is about 15,000 average monthly searches, KD 33 and CPC $2.41 (KWS Trends, updated 2026-11-02); this is a product/category query and not proof that all of this demand is for calculators. Direct tools already cover battery Ah, pump amps, duty cycle, startup/surge checks, pit geometry, inflow and pump cycling. References: https://www.kwstrends.com/keywords/us/battery-backup ; https://pumpendium.com/tools/battery-backup-runtime-calculator/ ; https://sunbacked.com/sump-pump-battery-backup-runtime-calculator/ ; https://engineerhub.org/sump-pump-backup-runtime-calculator ; https://pumpendium.com/tools/sump-basin-cycle-calculator/
+4. **Previously screened concepts remain rejected:** roof pitch/roofing, dimensional weight, earthworks cut-and-fill, rainwater harvesting, generator fuel/runtime, air-compressor sizing, polymeric sand, conduit bending, sprinkler runtime, cut-list optimization, 3D-print cost, credit-card payoff/balance-transfer and the earlier insulation project planner. Do not re-run these without new evidence or a materially changed user problem.
+
+### Decision
+- **Status: Research batch completed — no new tool selected or approved for build.**
+- The user-approved 100-tool goal remains a strategic quality target, not a quota. Selecting no candidate is preferable to publishing a near-duplicate or a clone of current competitors.
+- Keep the existing 22 tools in their current observation state. Do not create separate Workday or Raceway pages from the low-volume GSC signals.
+- Next research should start with fresh, non-recycled clusters; continue to apply the mandatory demand, distinct-intent, direct-utility, correctness, UX, search-readiness, privacy/policy and business-viability acceptance bar. Any approved build must remain isolated in a feature branch/preview and require separate explicit production approval.
+- No paid OpenSEO keyword-research credits were used for this screen. External keyword volumes are third-party US estimates, not ZemTools traffic or forecast; no ranking or revenue projection is made.
