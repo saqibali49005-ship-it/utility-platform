@@ -1524,7 +1524,7 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Added `tool_validation_error` for native browser constraint-validation failures on calculator forms that contain a recognized calculate action. No calculator field values are sent.
 - Preserved existing tool-click events. **Successful calculation events are not claimed or added in this phase**: the 22 existing tools use differing output and validation patterns, and treating a generic DOM change or button click as success would produce misleading data. A per-tool result contract is a separate follow-up after the output/error states are mapped safely.
 - Changed Report a Problem drafts to exclude all calculator inputs, select values and textarea content by default. Only the page origin/path is included; query strings and URL fragments are omitted. Users are told to manually add only non-sensitive example values after reviewing the public draft.
-- No header/footer design or calculator behavior was intentionally changed. No production files have been deployed or merged.
+- No header/footer design or calculator behavior was intentionally changed. **At this preview checkpoint**, no production files had been deployed or merged.
 
 ### Verification results — isolated preview only
 - Latest tested PR head before this documentation update: `e52e0e430ad9a60b3441b36cb89a6f5de0e6badf`.
@@ -1532,6 +1532,40 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Cloudflare PR Preview run `43787515633`: **success**. Preview creation, configuration validation and hosted browser suites passed. Duplicate Line Remover passed; Time Calculator **14/14**; Spreader Calibration **11/11**; Mulch Calculator **12/12**.
 - Isolated Worker preview: https://pr-93-utility-platform.saqibali49005.workers.dev
 - The workflow's production deploy job was **skipped** for the pull-request event. No merge or production deployment occurred.
-- Status: **Completed — Verified in the isolated PR preview and automated test environment.** The user’s visual review is still pending.
+- Status at the preview checkpoint: **Completed — Verified in the isolated PR preview and automated test environment.** The user’s production approval and release were recorded later in the release entry below.
 - Scope limitation: this phase records search intent and native browser validation errors, but it deliberately does not claim a successful-result event for all 22 tools. Mapping reliable per-tool success states remains separate work. The search-term privacy filter is conservative, not a guarantee against every possible personal identifier. Production GA4 collection still needs real-world observation after an explicitly approved release.
-- Production remains protected: do not merge or deploy until the user explicitly approves the specific release.
+- Release gate at the preview checkpoint: do not merge or deploy until the user explicitly approves the specific release. The user subsequently gave that approval; see the production release entry below.
+
+
+## 2026-11-16 — Privacy-safe analytics and problem-report privacy released to production
+
+### Approval and release
+- User explicitly instructed: **“Live kr do”** on 2026-11-16 after the changes had passed isolated preview and QA.
+- PR #93, https://github.com/saqibali49005-ship-it/utility-platform/pull/93, was marked ready and squash-merged.
+- Merge commit on `main`: `a3d9cb97b8192b9676e0829186db550a49d583c7`.
+- Cloudflare Production Deploy workflow run `43788487124`: **success**. Static asset deployment and Worker deployment both succeeded.
+- Production Worker version: `10daa18d-cfa3-43b9-96ad-b1d66a557fb2`.
+- Live Redirect Smoke Test run `43788487202`: **success**.
+
+### Live production verification
+- Apex HTTP to HTTPS redirect: **301** to `https://zemtools.com/`.
+- WWW to apex redirect: **301** to `https://zemtools.com/`.
+- Legacy HTML path to clean URL: **301**, with query parameters preserved.
+- Canonical Pilot Hole Calculator: **HTTP 200**.
+- Production `robots.txt`: **HTTP 200**.
+- Production `sitemap.xml`: **HTTP 200**.
+- Production deploy and endpoint smoke checks completed successfully. This verifies the deployment and the tested live routes; it does not by itself prove that real users have generated GA4 search events.
+
+### Released scope
+- Homepage, shared header and All Tools directory search now send GA4 `search` intent events; confirmed zero-result searches send `search_no_results`.
+- Search-term data is sent only when it passes conservative safety filters; aggregate search events can still be counted when the raw term is omitted. These heuristics reduce risk but cannot guarantee detection of every possible identifier.
+- Native browser constraint-validation failures on recognized calculator forms send `tool_validation_error`, without sending input values.
+- Existing `tool_calculate` / `tool_generate` click-intent events remain unchanged. No claim is made that these clicks equal successful calculations. Per-tool successful-result tracking remains a separate follow-up requiring reliable result-state mapping.
+- Public Report a Problem drafts now exclude calculator input values, selected options, textarea content, URL query parameters and URL fragments by default.
+- No redesign of the shared header/footer and no calculator formula changes were included.
+
+### Final status and follow-up
+- Status: **LIVE in production — deployment and live smoke verification passed**.
+- The same release candidate had passed Foundation Check and Cloudflare PR preview before merge, including the new GA4 search/privacy/validation tests and the public issue privacy regression.
+- Observe GA4 after real usage begins, maintaining the standing Pakistan exclusion in reports. Do not infer visits, rankings, revenue or successful calculator outcomes from deployment success alone.
+- Successful calculation-result events across all tools remain unimplemented; only search intent and native constraint-validation errors were added in this release.
