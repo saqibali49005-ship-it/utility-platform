@@ -33,6 +33,11 @@ try{
   assert.ok(schema.mainEntity.itemListElement.some(item=>item.url==='https://zemtools.com/mulch-calculator/'));
   const sitemap=await page.request.get(baseUrl+'/sitemap.xml');assert.equal(sitemap.status(),200);assert.ok((await sitemap.text()).includes('https://zemtools.com/mulch-calculator/'));
  });
+ await check('all generated input controls have programmatic labels',async()=>{
+  assert.equal(await page.locator('label:not([for])').count(),0);
+  const broken=await page.locator('label[for]').evaluateAll(labels=>labels.filter(label=>!document.getElementById(label.htmlFor)).map(label=>label.textContent));
+  assert.deepEqual(broken,[]);
+ });
  await check('one rectangular bed calculates volume without inventing package weight or prices',async()=>{
   await fresh();await page.locator('#calculateProject').click();
   assert.equal(await page.locator('#projectError').isVisible(),false);
