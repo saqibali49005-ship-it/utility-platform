@@ -75,7 +75,7 @@ try{
   await offer.locator('[data-offer="price"]').fill('6');
   await page.locator('#calculateProject').click();
   const result=await page.locator('#projectResults').innerText();
-  assert.match(result,/<em> 30(?:\\.00)?/);
+  assert.match(result,/<EM> 30(?:\\.00)?/);
   assert.equal(await page.locator('#projectResults em').count(),0);
  });
  await check('bulk minimum and order increment are read independently from bag order rules',async()=>{
