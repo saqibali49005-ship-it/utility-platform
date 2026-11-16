@@ -11,6 +11,59 @@
 - No reliable search-volume, keyword-difficulty, CPC or ranking-probability estimates are included. The OpenSEO keyword-metrics request was rejected because the connected organization did not have enough credits. **No paid keyword credits were spent.**
 - **No site code, title, description, content, URL, sitemap or production configuration was changed.** All existing tools remain under the project's observation/no-repeat rules.
 
+## Google Search Console URL Inspection — 22/22 tool pages indexed
+
+A separate free Search Console URL Inspection check was run for all 22 calculator/tool URLs in the audit. The result was consistent across all 22:
+
+- `verdict: PASS` and `coverageState: Submitted and indexed`.
+- `robotsTxtState: ALLOWED` and `indexingState: INDEXING_ALLOWED`.
+- `pageFetchState: SUCCESSFUL`.
+- Google-selected canonical exactly matched the declared user canonical.
+- Inspection reports `crawledAs: MOBILE` for every page.
+
+This establishes that indexing eligibility and current index inclusion are not the broad blocker for the 22-tool set at inspection time. It does **not** establish first-page rankings, query relevance, clicks, or mobile-usability approval.
+
+### Last crawl times reported by URL Inspection
+
+| Tool page | Last crawl (UTC) |
+|---|---|
+| Significant Figures | 2026-11-11 20:45 |
+| Pilot Hole | 2026-11-09 15:16 |
+| Time Calculator | 2026-11-09 15:16 |
+| Business Hours | 2026-11-09 15:12 |
+| Aspect Ratio | 2026-09-22 02:47 |
+| Remove Line Breaks | 2026-09-22 02:16 |
+| Case Converter | 2026-09-22 01:07 |
+| Word Counter | 2026-11-11 20:45 |
+| Find & Replace | 2026-09-22 10:51 |
+| Text Cleaner | 2026-09-22 00:52 |
+| Duplicate Line Remover | 2026-09-22 02:37 |
+| UUID Generator | 2026-09-22 03:02 |
+| Paver Edge Restraint | 2026-09-22 03:19 |
+| Deck Joist Blocking | 2026-09-22 03:10 |
+| Wire Size | 2026-11-11 12:12 |
+| Gravel | 2026-11-14 23:47 |
+| Mulch | 2026-11-16 01:14 |
+| Fence | 2026-09-22 01:25 |
+| Sod Staple | 2026-09-22 02:26 |
+| Spreader Calibration | 2026-11-15 23:28 |
+| Paint | 2026-09-22 01:43 |
+| Conduit Fill | 2026-11-09 15:14 |
+
+All times are from the Search Console inspection response. Some last crawls date back to September; being indexed does not imply that Google has recrawled every recent content update. Use normal recrawl/indexing observation rather than repeatedly requesting indexing without a material page change.
+
+### Inspection limitations
+
+- Search Console returned `VERDICT_UNSPECIFIED` for mobile usability on these inspected URLs. Do not translate that into a mobile-usability pass or failure.
+- Rich-results output detected Breadcrumbs and returned a PASS verdict, but the item label was `Unnamed item`; this is not evidence of a visible rich result or ranking boost.
+- This check uses only free connected Search Console URL Inspection. No paid credits were used.
+
+### Decision
+
+- **No page edit or index-request resubmission is justified by this inspection.** All 22 are already indexed and use the expected canonical.
+- The main growth bottleneck to investigate next is query-to-page relevance, ranking depth, authority/competition, and click-through after pages reach more competitive positions—not a sitewide failure to enter Google's index.
+- Preserve all current observation locks. No code, metadata, sitemap, internal link, or production change was made.
+ 
 ## Technical crawl snapshot
 
 Site audit: 50 pages crawled (free-plan crawl limit reached); all 22 tool URLs from the sitemap appeared in the page results.
