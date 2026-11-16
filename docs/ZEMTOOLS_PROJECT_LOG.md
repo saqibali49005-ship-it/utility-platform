@@ -1906,3 +1906,19 @@ The only defensible build direction to test is a **project-level product and cos
 - NFPA public committee report (proposal and committee disposition for 314.16(B)(4)): https://docinfofiles.nfpa.org/files/AboutTheCodes/70/70_A2025_NEC_P08_FD_PIResponses.pdf
 - ESFI NEC adoption map, effective June 2026: https://www.esfi.org/wp-content/uploads/2019/08/NEC-Adoption-06-2026.pdf
 - Washington State adoption rule (2026 NEC effective date): https://lawfilesext.leg.wa.gov/Law/WSR/2025/23/25-23-069.htm
+
+
+## 2026-11-17 — 22-tool keyword-to-page audit
+
+- Re-read the current main-branch master log and audited all **22 actual calculator/tool pages** in the current sitemap. See the companion report: `docs/ZEMTOOLS_KEYWORD_PAGE_AUDIT_2026-11-17.md`.
+- Read-only source review plus a 50-page OpenSEO crawl found all 22 tool pages with HTTP 200, `isIndexable=true`, exactly one H1, and a title and meta description. No missing-title, missing-description, missing-H1, canonical-conflict or noindex issue was reported for the tool pages.
+- One category-page metadata note: Home & Construction's description measured 170 characters. Low priority; no page was changed.
+- The crawler reported 17 broken internal links and 17 nested 404s from Time Calculator and Business Hours Calculator. Both source pages contain `<base href="/">` and relative navigation links, so the browser resolves them from the root while the crawler appears to resolve them from the current tool folder. Treat as likely crawler-resolution false positives; verify in a real browser before changing any link.
+- Crawl cap: 50 pages; it stopped at its free-plan limit. All 22 tool pages were included, but 260 additional discovered URLs were not crawled. Lighthouse was not run.
+- Search Console report: `sc-domain:zemtools.com`, Web, Pakistan excluded, final data **2026-10-17 to 2026-11-13**; 213 query/page rows. Only 7 of 22 tool pages surfaced query/page rows in this window. Wire Size had the highest tool-page visibility (343 impressions / 117 query rows, no clicks) and Time Calculator had 139 / 44 (no clicks). The primary `wire size calculator` query was at average position 55 with 22 impressions; `time calculator` was at position 37.6 with 42 impressions. Near-page-one examples such as `workday calculator` (position 5, one impression), `raceway fill calculator` (position 14, one impression), and `air compressor wire size calculator` (position 16, four impressions) are weak signals, not reliable opportunity estimates.
+- Historic GSC signals retained from the earlier observation register: Fence Material terms around positions 4.6–7.8, Gravel Calculator variants around 5.3–10.5, and Duplicate Line Remover / Paint variants with small query samples. These remain protected from generic re-optimization after recent work.
+- OpenSEO's requested keyword-volume/KD/CPC metric call was rejected because the organization did not have enough credits. No paid credits were spent; no volumes, KD, CPC, or ranking probabilities are claimed.
+- The companion report maps a primary target and secondary intent cluster for each of the 22 tools, flags the strongest actual query signals, and records cannibalization boundaries (Time vs Business Hours; Wire Size vs Conduit Fill; text utility tools; Sod Staple Calculator vs spacing guide).
+- **Decision: audit only; no tool, title, description, content, internal link, sitemap or production change was made.** All existing published tools remain under the established observation/no-repeat rules. Reopen only on a reproducible defect, sustained query evidence, clear intent mismatch, or material SERP change.
+- Documentation-only PR #98: https://github.com/saqibali49005-ship-it/utility-platform/pull/98. Keep Foundation Check and Cloudflare PR Preview green before merge; the production deploy job must remain skipped.
+
