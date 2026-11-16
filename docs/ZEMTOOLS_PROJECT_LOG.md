@@ -1851,3 +1851,58 @@ The only defensible build direction to test is a **project-level product and cos
 - Continue to collect a fuller post-release GSC window and production-host GA4 data before making any click-through or engagement decision. Revisit only if a reproducible tracking defect, a sustained query/page pattern, or other new material evidence appears.
 - Next reporting should separate (1) ranking opportunity, (2) SERP click-through rate, (3) production visits and (4) actual tool completion. Do not treat impressions, event clicks or button clicks as successful user task completion.
 - This checkpoint is documentation/measurement only. No website code, page metadata, sitemap, catalog, feature branch for product code, preview content or production deployment was changed.
+
+
+
+## 2026-11-17 — Electrical Junction Box Fill Calculator revalidation: no-build
+
+### Why this candidate was checked
+- This was the outstanding unapproved lead in the earlier research notes: a distinct NEC 314.16 outlet/junction-box fill task, separate from the existing Conduit Fill Calculator.
+- Re-read the current project log and current tool-observation rules before revalidation. No existing published page was reopened or edited.
+- Research only. No calculator code, page, catalog entry, category link, sitemap URL, feature branch or preview was created.
+
+### First-party ZemTools demand check
+- Connected Search Console property: `sc-domain:zemtools.com`; Web search; Pakistan excluded.
+- Checked 2026-10-17 to 2026-11-13 for query variants containing `junction box`, `box fill`, `outlet box` and `electrical box fill`.
+- The query-to-page pull returned **0 rows** for these filters.
+- This does not prove the wider market has no search demand; it means the available first-party ZemTools data provides no positive demand signal for this task in the checked period. Prior third-party keyword-volume estimates remain unverified and are not treated as confirmed traffic or demand.
+
+### Fresh current SERP / direct-competitor recheck
+- The current result set is more crowded and technically current than the earlier tentative lead suggested. Direct matching calculators or itemized tools include:
+  - ElectricalToolbox — core NEC 314.16(B) calculation for conductors, internal clamps, support fittings, device yokes and grounds; box-volume lookup/marked volume; scope boundaries for 4 AWG and larger.
+  - KVCalc — updated 2026-10-17; clearly defines scope, limits, code editions 2017/2020/2023, conductor range, marked-volume cases and unsupported conditions.
+  - Wireman — updated 2026-11-05; every item gets its own line with rule-level guidance, marked ring/extension volume and 2023 rule references.
+  - Electrician.wiki — supports editions 2017 through 2026, standard/marked box volumes, itemized calculation, remaining-conductor count, edition-specific grounding/terminal-block treatment and documented test examples.
+  - Turn2Engineering — exposes edition choices 2020/2023/2026 and itemized conductors, yokes, grounding conductors, clamps/support fittings and terminal-block assemblies.
+  - EEE Corp — presents a direct NEC 2026 box-fill calculator with conductor, ground, device-yoke and clamp/support-fittings inputs.
+  - BuildWorkPro — itemized by NEC rule, supports 2017/2020/2023 and reports the smallest box that fits.
+  - Castleport Test Prep and TradeTools — provide detailed examples, itemized math and explanations for edition differences and common counting errors.
+- The current SERP therefore already contains both straightforward calculators and advanced/code-version-specific alternatives. Itemized allowances, marked box volume, yokes, clamp/ground calculations, a pass/fail result, worked examples and code-edition selection are not durable ZemTools differentiators by themselves.
+
+### Accuracy and maintenance risk
+- This task depends on the exact adopted NEC edition and local AHJ amendments, not simply the newest published edition. Adoption varies by state and can also be local; current code-adoption references show 2017/2020/2023 jurisdictions alongside 2026 adoptions and future effective dates.
+- Current 2026-facing competitor pages explicitly handle more recent Article 314 details, including the terminal-block allowance and the wording around splicing connectors; some also distinguish the relevant table numbering by edition. An out-of-date or blended rule set could give a wrong result.
+- NFPA's public committee response records that the proposed triple allowance for GFCI/smart devices was **not accepted**; the panel retained the general double allowance for devices. Do not accidentally implement that rejected proposal as a rule or claim it as a 2026 differentiator.
+- A responsible ZemTools implementation would need independently verified rule profiles for each supported edition, defensible source/version notes, conductor-counting edge cases, terminal-block and grounding treatment, and a clear boundary between 314.16 boxes, 314.16(C) conduit bodies and 314.28 pull/junction box sizing for larger conductors. The current competitors already cover much of this scope.
+
+### Decision
+- **NO-BUILD — do not advance Electrical Junction Box Fill Calculator to implementation or present it as a qualified candidate.**
+- Reasons: (1) no first-party ZemTools query/page signal in the checked window; (2) several fresh, direct competitors already cover the core and advanced workflows, including 2026-aware implementations; (3) no two durable user-facing advantages over those tools were established; and (4) standards/version maintenance and electrical-safety accuracy requirements are material.
+- This is not a claim that the topic has no market demand or that a new tool could never compete. It is a decision that current evidence does not justify a ZemTools build.
+- **Anti-repetition:** do not repackage this same task as a separate “outlet box fill,” “junction box capacity,” “box wire count” or synonym-targeted URL. Reconsider only if a materially new user task and new evidence appear.
+- No existing tool was edited. No production change, PR for calculator code, preview, sitemap or catalog change was made.
+- Next research cycle must begin with a fresh, non-recycled user task inside the existing category strategy and the approved 100-useful-tool quality bar.
+
+### Public sources checked
+- ElectricalToolbox: https://electricaltoolbox.com/box-fill-calculator/
+- KVCalc (updated 2026-10-17): https://kvcalc.com/tools/box-fill-calculator/
+- Wireman (updated 2026-11-05): https://wireman.app/box-fill/
+- Electrician.wiki (2017–2026): https://electrician.wiki/calculators/box-fill/
+- Turn2Engineering: https://turn2engineering.com/calculators/box-fill-calculator
+- EEE Corp: https://www.eee-corp.com/boxfill
+- BuildWorkPro: https://buildworkpro.com/tools/box-fill-calculator/
+- Castleport Test Prep: https://castleporttestprep.com/box-fill-calculator/
+- TradeTools: https://tradetools.dev/tools/box-fill/
+- NFPA public committee report (proposal and committee disposition for 314.16(B)(4)): https://docinfofiles.nfpa.org/files/AboutTheCodes/70/70_A2025_NEC_P08_FD_PIResponses.pdf
+- ESFI NEC adoption map, effective June 2026: https://www.esfi.org/wp-content/uploads/2019/08/NEC-Adoption-06-2026.pdf
+- Washington State adoption rule (2026 NEC effective date): https://lawfilesext.leg.wa.gov/Law/WSR/2025/23/25-23-069.htm
