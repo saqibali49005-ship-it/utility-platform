@@ -14,6 +14,8 @@ async function check(name, fn) {
 async function fresh() {
   await page.goto(baseUrl + '/spreader-calibration-calculator/', { waitUntil: 'domcontentloaded' });
   await page.locator('#spreaderForm').waitFor();
+  await page.locator('header.site-header[data-zem-unified="1"]').waitFor();
+  await page.waitForFunction(() => [...document.styleSheets].some(sheet => sheet.href && sheet.href.includes('master-header.css')));
 }
 async function calculate() {
   await page.locator('#spreaderForm').evaluate(form => form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })));
