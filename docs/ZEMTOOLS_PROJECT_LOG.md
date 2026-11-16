@@ -1447,3 +1447,38 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - No changes were deployed to production. The Cloudflare production deploy job was explicitly skipped because this is a pull request preview.
 - Do not merge or deploy until the user has reviewed the preview and explicitly approved production release. Google indexing, ranking, page-one placement, traffic and revenue are not yet measured and are not guaranteed.
 - Next: give the user the isolated preview link for visual/functional review. Fix any review findings on the feature branch; only then request explicit production approval.
+
+
+## 2026-11-16 — Mulch Calculator final technical release-gate checkpoint
+
+### Current state
+- Latest reviewed code commit before this documentation checkpoint: `2ca807d1470bb27342560093b36a471dae0de519`.
+- PR #92 remains open on `feat/mulch-project-planner-preview-2026-11-16`; it is not merged. Production deployment remains explicitly skipped.
+- User has confirmed the preview looks visually acceptable. This is visual feedback only, not authorization to merge or deploy.
+
+### Independent code review and hardening
+- Reviewed the shared calculation engine and page adapter beyond the existing automated assertions: shape geometry, ring subtraction, metric/imperial conversion, top-up depth, zero-volume cases, package-label volume, supplier minimum/increments, full quote totals, tax assumption, currency comparability and reverse coverage.
+- Reviewed dynamic HTML rendering. A user-entered supplier currency code was inserted into result HTML without escaping. Fixed the display helper to HTML-escape that value before rendering; supplier names, product names and area names were already escaped.
+- Added a browser regression case that enters an HTML-like currency value and verifies it appears as literal text, not as a generated HTML element.
+- The new regression passed in the hosted preview suite. No project measurements or supplier prices are persisted or submitted by the Mulch page's calculation/export logic; calculations execute in the browser.
+
+### Latest verified test evidence
+- **Foundation Check run `43782552020`: success, 46/46 steps, zero failures.**
+- **Cloudflare PR Preview run `43782551989`: success.** Configuration validation passed; isolated preview creation, HTTP smoke checks and hosted browser suites passed. Preview job: 16/16 steps. Production deploy and preview cleanup jobs were skipped.
+- **Mulch Calculator browser suite: 12 passed, 0 failed**, including the new user-entered currency HTML-escaping regression.
+- **Time Calculator hosted browser regression: 14 passed, 0 failed.**
+- **Spreader Calibration hosted browser regression: 11 passed, 0 failed.**
+- Foundation run includes the wider existing regression suite and validators; all 46 steps passed.
+
+### Live preview and SEO/internal discovery verification
+- Latest isolated Worker preview: `https://pr-92-utility-platform.saqibali49005.workers.dev/mulch-calculator/`.
+- Live desktop and mobile preview fetches returned HTTP 200. Page title, meta description, canonical URL, `index,follow`, Open Graph/Twitter metadata and English language were present. The canonical points to `https://zemtools.com/mulch-calculator/`.
+- Hosted browser tests verified WebApplication and BreadcrumbList JSON-LD parse successfully; homepage, Home & Construction category, All Tools directory, central catalog, directory schema, breadcrumb/navigation and sitemap references are synchronized. Mobile browser test confirmed no horizontal page overflow.
+- The live preview's engine JavaScript asset also returned HTTP 200.
+- A separate “Related Tools” section is intentionally omitted. Existing tools in the broad construction category do not currently provide a genuine next step in the mulch-estimation workflow. Keep the master-plan rule: add a related link only when a future tool creates a real workflow relationship; do not add filler links.
+- The preview host currently serves the repository's shared `robots.txt` policy (`Allow: /`) while its page canonical points to the production domain. This is a preview-host behavior, not a production release check; if preview URLs are retained or broadly distributed long-term, consider a host-specific noindex/access guard.
+
+### Remaining release conditions
+- The code-level and hosted-preview gates above are passed. No Google Search Console crawl/indexing result, rankings, traffic or revenue can be verified before/after release without live production evidence; none is guaranteed.
+- The next production step remains blocked until the user separately gives explicit live/merge approval. Do not merge or deploy from this checkpoint alone.
+- After any further code change, rerun Foundation Check and the hosted Cloudflare preview suite against the final PR head, then confirm the final preview URL and PR state before requesting deployment approval.
