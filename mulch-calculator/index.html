@@ -165,7 +165,7 @@
 <div class="field"><label for="coverageProduct">Product label</label><select id="coverageProduct"></select></div>
 <div class="field"><label for="coverageQuantity">Available quantity</label><input id="coverageQuantity" type="number" min="0" step="any" value="5"></div>
 <div class="field" id="coverageVolumeField" hidden><label for="coverageVolumeUnit">Bulk volume unit</label><select id="coverageVolumeUnit"><option value="yd3">Cubic yards</option><option value="ft3">Cubic feet</option><option value="m3">Cubic metres</option><option value="L">Litres</option></select></div>
-<div class="field"><label for="coverageDepth">Planned depth</label><div class="unit-input"><input id="coverageDepth" type="number" min="0" step="any" value="2"><select id="coverageDepthUnit"><option value="in">Inches</option><option value="cm">Centimetres</option><option value="mm">Millimetres</option><option value="ft">Feet</option></select></div></div>
+<div class="field"><label for="coverageDepth">Planned depth</label><div class="unit-input"><input id="coverageDepth" type="number" min="0" step="any" value="2"><label class="visually-hidden" for="coverageDepthUnit">Coverage depth unit</label><select id="coverageDepthUnit"><option value="in">Inches</option><option value="cm">Centimetres</option><option value="mm">Millimetres</option><option value="ft">Feet</option></select></div></div>
 </div>
 <div class="button-row no-print"><button type="button" id="calculateCoverage">Calculate coverage</button></div>
 <div class="error" id="coverageError" role="alert"></div>
