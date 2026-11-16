@@ -94,6 +94,13 @@
       "contractVersion": 1
     },
     {
+      "slug": "mulch",
+      "implementation": "shared-module",
+      "modulePath": "/mulch-calculator-engine.js",
+      "browserGlobal": "ZemToolsMulchEngine",
+      "contractVersion": 1
+    },
+    {
       "slug": "spreader-calibration",
       "implementation": "shared-module",
       "modulePath": "/spreader-calibration-engine.js",
