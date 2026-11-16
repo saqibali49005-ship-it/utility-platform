@@ -1422,3 +1422,28 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - At this checkpoint, code and tests are implemented on the feature branch, but automated Foundation and hosted-preview workflows have not yet been observed to pass. Do not call this verified until the run logs and rendered preview have been inspected.
 - Next: open a draft PR, fix any CI/browser/preview failures on the same branch, inspect the hosted preview at desktop and mobile widths, check calculation examples independently, and review title/meta/canonical/structured data and internal discovery.
 - Production remains untouched. Merge and deployment require the user's separate, explicit approval after preview review.
+
+## 2026-11-16 — Mulch Calculator isolated preview verification
+
+### Verified implementation checkpoint
+- Code/test source commit reviewed by CI: `8985d1283559f7423824e34d64781b649ed515da` on `feat/mulch-project-planner-preview-2026-11-16`.
+- PR #92: https://github.com/saqibali49005-ship-it/utility-platform/pull/92. It remains an isolated preview PR; it has not been merged.
+- **Foundation Check run `43780676698`: success, all 46/46 steps completed, zero failures.** This includes `validate-foundation`, catalog/engine manifest contract, all five shared engine unit suites, all configured existing browser regression suites and the new Mulch browser suite.
+- **Cloudflare PR Preview run `43780676683`: success.** Wrangler preview configuration validation succeeded; isolated Worker preview deployment succeeded; Duplicate Line Remover, Spreader Calibration and Mulch URL HTTP smoke tests succeeded; general browser, Time Calculator, Spreader Calibration and Mulch Calculator browser suites all passed. Production deploy job was skipped.
+- Mulch browser checks: **11 passed, 0 failed**. Covered page title/canonical/robots/structured data/category navigation; catalog/homepage fallback/category/All Tools schema/sitemap; accessible names for every user input and select; rectangular project volume; package-label bag rounding and supplier price/tax totals; bulk minimum/increment and total-price logic; different products and tree-ring exclusion; reverse bag coverage; invalid ring rejection; JSON export; and mobile horizontal overflow.
+- Existing regression results on the hosted preview: Time Calculator **14 passed, 0 failed**; Spreader Calibration **11 passed, 0 failed**. The site's other configured browser regressions and Foundation validators also passed in the same respective workflows.
+- **Current isolated Worker preview URL:** https://pr-92-utility-platform.saqibali49005.workers.dev/mulch-calculator/ . The Cloudflare workflow posted this preview link on PR #92. A separate Pages preview deployment for commit `8985d12` also completed successfully: https://37ef9f2c.zemtools-review.pages.dev/mulch-calculator/ . Prefer the Worker URL for the tested PR-preview environment.
+
+### Findings corrected before verification passed
+- The All Tools directory now includes 22 linked tools with Mulch at position 1; the existing Spreader regression assertion was updated for the new count and newest-item order.
+- The shared header regression test now waits for the unified header stylesheet before measuring mobile overflow, preventing a race against asynchronous stylesheet loading.
+- The custom-area explanatory label was changed to a non-form label because it does not control an input. The reverse-coverage depth unit selector received its own visually-hidden accessible label; the browser suite checks that every user input/select has an accessible name.
+- Supplier order increments are now applied from the specified minimum (e.g. min 3, then increments of 2 → 3, 5, 7…), and a zero-volume bed does not trigger an artificial supplier minimum purchase.
+- Display assertions were aligned to intentional output formatting (e.g. `10 ft³`, `USD 46`, `48 sq ft`); the calculation engine's full-precision values are retained before output rounding.
+- Home page static fallback now matches the newest six central-catalog tools and shows Mulch and Spreader as the newest cards. The Home & Construction static count is synchronized to 9 tools.
+
+### Release and review status
+- Status: **Preview implementation — Completed, Automated Verification — Completed, User Visual Review — Pending.**
+- No changes were deployed to production. The Cloudflare production deploy job was explicitly skipped because this is a pull request preview.
+- Do not merge or deploy until the user has reviewed the preview and explicitly approved production release. Google indexing, ranking, page-one placement, traffic and revenue are not yet measured and are not guaranteed.
+- Next: give the user the isolated preview link for visual/functional review. Fix any review findings on the feature branch; only then request explicit production approval.
