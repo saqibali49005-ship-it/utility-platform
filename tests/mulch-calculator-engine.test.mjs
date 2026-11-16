@@ -31,7 +31,7 @@ run('rectangle top-up uses target minus existing depth and exact cubic-yard conv
   const result = engine.calculateProject(base);
   assert.equal(result.ok, true);
   assert.ok(Math.abs(result.data.zones[0].areaM2 - 3.7161216) < 1e-9);
-  assert.ok(Math.abs(result.data.zones[0].requiredVolumeM3 - 0.1885952) < 1e-7);
+  assert.ok(Math.abs(result.data.zones[0].requiredVolumeM3 - 0.18877897728) < 1e-7);
   assert.ok(Math.abs(result.data.totalRequiredM3 * 35.3146667215 - 6.6666667) < 1e-6);
 });
 
@@ -79,7 +79,7 @@ run('a bed already at or above target depth needs zero new material', () => {
 run('allowance is explicit and applied per selected zone', () => {
   const result = engine.calculateProject({ ...base, zones: [{ ...base.zones[0], allowancePercent: 10 }] });
   assert.equal(result.ok, true);
-  assert.ok(Math.abs(result.data.totalRequiredM3 - 0.20745472) < 1e-8);
+  assert.ok(Math.abs(result.data.totalRequiredM3 - 0.207656874008) < 1e-8);
 });
 
 run('compatible zones group by product without mixing different products', () => {
