@@ -6,6 +6,12 @@ const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 const base = 'http://zemtools.com:4173';
 const localTrackingScript = await readFile(new URL('../master-ui.js', import.meta.url), 'utf8');
+const infoPageFixtures = await Promise.all([
+  { route: '/about/', file: '../about/index.html' },
+  { route: '/privacy/', file: '../privacy/index.html' },
+  { route: '/contact/', file: '../contact/index.html' },
+  { route: '/terms/', file: '../terms/index.html' }
+].map(async item => ({ ...item, html: await readFile(new URL(item.file, import.meta.url), 'utf8') })));
 await page.route('http://zemtools.com:4173/master-ui.js*', route => route.fulfill({
   status: 200,
   contentType: 'application/javascript; charset=utf-8',
@@ -132,6 +138,60 @@ try {
   assert.equal(validationEvents.length,1,'native calculator validation should be recorded once');
   assert.equal(validationEvents[0].tool_path,'/paint-calculator/');
   assert.equal(validationEvents[0].validation_source,'native_constraint');
+
+
+  // The four informational pages must use the shared production-host-only analytics loader.
+  for (const infoPage of infoPageFixtures) {
+    await fresh(infoPage.route);
+    const productionAnalytics = await page.evaluate(() => ({
+      gtagType: typeof window.gtag,
+      configCount: (window.dataLayer || []).map(args => Array.from(args))
+        .filter(args => args[0] === 'config' && args[1] === 'G-LX61P24FYK').length
+    }));
+    assert.equal(productionAnalytics.gtagType, 'function', infoPage.route + ' should initialize GA4 on production');
+    assert.equal(productionAnalytics.configCount, 1, infoPage.route + ' should configure GA4 exactly once');
+  }
+
+  // Simulate the same informational pages on a *.pages.dev host.
+  const analyticsPreviewHost = 'https://analytics-host-guard-test.zemtools-review.pages.dev';
+  const previewPages = new Map(infoPageFixtures.map(item => [item.route, item.html]));
+  let previewGoogleTagRequests = 0;
+  page.on('request', request => {
+    if (request.url().includes('googletagmanager.com/gtag/js')) previewGoogleTagRequests += 1;
+  });
+  await page.route(analyticsPreviewHost + '/**', async route => {
+    const url = new URL(route.request().url());
+    if (url.pathname === '/master-ui.js') {
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/javascript; charset=utf-8',
+        body: localTrackingScript
+      });
+    }
+    if (url.pathname === '/tools-data.js') {
+      return route.fulfill({ status: 200, contentType: 'application/javascript; charset=utf-8', body: 'window.UTILITY_TOOLS = [];'});
+    }
+    const html = previewPages.get(url.pathname.endsWith('/') ? url.pathname : url.pathname + '/');
+    if (html) return route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html });
+    return route.fulfill({ status: 404, body: 'Not found' });
+  });
+  const previewRequestCountBefore = previewGoogleTagRequests;
+  for (const infoPage of infoPageFixtures) {
+    await page.goto(analyticsPreviewHost + infoPage.route, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => performance.getEntriesByType('resource')
+      .some(resource => new URL(resource.name).pathname === '/master-ui.js'));
+    const previewAnalytics = await page.evaluate(() => ({
+      gtagType: typeof window.gtag,
+      loaderFlag: window.__zemtoolsGa4Loaded
+    }));
+    assert.equal(previewAnalytics.gtagType, 'undefined', infoPage.route + ' must not initialize GA4 on a preview host');
+    assert.equal(previewAnalytics.loaderFlag, undefined, infoPage.route + ' must not set the production GA loader flag on a preview host');
+  }
+  assert.equal(
+    previewGoogleTagRequests,
+    previewRequestCountBefore,
+    'informational pages on *.pages.dev must never request the Google tag library'
+  );
 
   console.log('GA4 tool tracking checks: 4 original tool scenarios plus search/privacy/validation passed; preview navigation host check passed.');
 } finally {
