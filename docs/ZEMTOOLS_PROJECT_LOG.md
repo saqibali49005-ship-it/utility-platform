@@ -45,7 +45,7 @@ Before recommending, planning, coding, changing, merging or deploying anything:
 
 1. **Quality over quantity.** Improve useful existing tools and their actual user experience before adding many new tools.
 2. **Evidence over guesses.** Use real Google Search Console (GSC), GA4, competitor research, user feedback, and verified site behavior to decide what deserves work.
-3. **One proven category before expansion.** Establish traction in a focused category before scaling into unrelated topics.
+3. **Cluster-led expansion, not category lock-in.** Start with the strongest validated demand clusters, then broaden into adjacent or new categories only when each opportunity independently passes the user-demand, usefulness, differentiation, quality and policy checks. Do not scatter tools across unrelated topics merely to increase page count.
 4. **Every change needs a business reason.** State the problem, evidence, expected user benefit, expected business benefit, risk, and how success will be measured.
 5. Avoid random redesigns, unrelated categories, feature creep, mass-producing low-value tools/pages, spam backlinks, low-quality outreach, and SEO shortcuts.
 6. Do not chase AdSense aggressively before there is useful traffic and a sound user experience. Keep ads clearly separated from controls and preserve policy compliance.
@@ -123,7 +123,7 @@ For any page that is genuinely due for work, verify:
 **Do not take this list as a command to optimize all five pages again.** Fence and Gravel in particular have a repeated-optimization history. Require new evidence before reopening them.
 
 ### Days 31–50: Focused new tools
-Consider only a small number (roughly 3–5) of new tools in a proven topic, potentially construction/material estimation such as fence-related materials, gravel volume/weight/coverage, or paint coverage/material estimation. Build only after keyword demand, competition, intent, unique usefulness, and maintenance cost have been checked. Do not mass-produce thin pages.
+Execute the approved 100-tool expansion strategy in controlled batches. Research 5–10 candidate opportunities, then select only the strongest 3–5 that pass the acceptance criteria in Section 4B. Begin with validated clusters and expand to additional categories only when evidence supports them. Do not mass-produce thin pages or force weak tools to meet a numeric quota.
 
 ### Days 51–75: Genuine authority and audience
 Build trust through useful practical examples, relevant community participation, original problem-solving content, and legitimate links/mentions. No spam comments, bought low-quality backlinks, or mass outreach.
@@ -1576,3 +1576,46 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - **Anti-repetition rule:** do not re-implement, re-audit or re-open these same changes as routine work. Revisit only for a reproducible bug/regression, a specific user-reported problem, or new evidence that demonstrates a material gap.
 - **Observation only:** allow real usage to accumulate, then review GA4 events with Pakistan excluded. Deployment success is not evidence of traffic, rankings, revenue or successful calculations.
 - **Known separate gap — not included in this completed release:** reliable successful-result events for each calculator have not been implemented. Do not describe existing `tool_calculate` / `tool_generate` clicks as successful calculations. Consider result tracking only as a separately scoped task after each tool's true success/error state can be mapped safely.
+
+---
+
+## 2026-11-16 — Approved strategy: controlled expansion toward 100 useful tools
+
+### User decision and business direction
+- The user approved adding a long-term target of **100 genuinely useful tools** to the ZemTools master plan on 2026-11-16.
+- The purpose is to serve a wider range of real user needs and create more qualified search opportunities—not to inflate the sitemap or publish pages for their own sake.
+- **100 is a strategic target, not a deadline, minimum release quota, or permission to lower quality.** If a proposed tool is weak, duplicative, unsafe, or not genuinely useful, reject it even when the total is below 100.
+- This decision refines the previous “one proven category before expansion” principle into **cluster-led expansion**: begin with validated areas of demand, then expand to adjacent or additional categories only when each new opportunity independently meets the acceptance bar.
+
+### Verified starting baseline
+- The repository `main` branch `sitemap.xml` was checked on 2026-11-16. It contains **33 URLs total**, including the homepage, directory/category pages and static information/policy pages.
+- The current working baseline is **approximately 22 actual tool pages**; directory, category, homepage, guide/support and legal/information URLs must not be counted as tools. Recount the actual tool inventory from the current repository/catalog before every expansion batch; the sitemap URL total alone is not a tool count.
+- Existing tools remain in **observation mode**. Do not modify, re-optimize or re-audit them just because the expansion target has been approved. Reopen an existing tool only under the new-evidence rules in Section 10 (or on a specific user request).
+- Expansion research and new-tool development may proceed in parallel with observation of the existing tools. Waiting for old tools' data does not require freezing all new opportunity research.
+
+### Batch workflow
+1. Research a shortlist of roughly **5–10 candidate tools** using real user problems, search demand, competitor/search-result review, relevant community questions where useful, and the current ZemTools inventory.
+2. Screen the shortlist for distinct search intent, demand evidence, direct usefulness, competition/feasibility, differentiation, formula or logic reliability, privacy/policy risk, implementation effort and ongoing maintenance cost.
+3. Choose only the strongest **3–5 tools** for a batch. The selected count may be lower—or zero—when the evidence is weak.
+4. Build each selected tool in an isolated feature branch/preview, with independent formula/logic tests, edge cases, mobile/accessibility checks, SEO metadata/schema checks, and verified internal discovery/sitemap updates as applicable.
+5. Share the preview and obtain the user's explicit approval before production merge/deployment. Verify the live release, then update this master log with exact evidence.
+6. Start the next batch from the updated inventory and lessons from the previous batch. Do not rerun completed candidate research or rebuild an existing tool without new evidence.
+
+### Mandatory acceptance bar for every new tool
+A candidate must satisfy all of the following before it is approved for development:
+- **Real demand:** a clearly described user problem and credible demand evidence; do not invent search volume or treat a keyword idea as proof.
+- **Distinct purpose:** not a duplicate, near-duplicate, thin variation, or cannibalizing page. Compare against every current tool and the planned backlog.
+- **Useful output:** performs a real calculation, conversion, generation, validation or workflow—not merely a text page with a keyword-focused title.
+- **Correctness:** documented assumptions, reliable formula/logic, unit handling, sensible rounding, input validation and tested edge cases. Any domain-specific formula must be checked against credible references.
+- **User experience:** understandable inputs/results, helpful explanations/examples where needed, mobile usability, keyboard/accessibility basics, and no misleading controls or unsupported claims.
+- **Search readiness:** unique intent-matched title/description/content, accurate canonical/schema where applicable, crawlable route, sitemap inclusion and relevant internal links. Related Tools links must still obey the strict same-task/next-step rule in Section 2.
+- **Privacy and policy:** no unnecessary collection or exposure of personal data, no deceptive content, and no Google policy or safety issue.
+- **Business viability:** implementation and maintenance effort are proportionate to expected user value and opportunity. Reject candidates that add complexity without a credible benefit.
+
+### Measurement and guardrails
+- Track each batch by tool-level index coverage and, when enough data accumulates, non-Pakistan GSC impressions, clicks, queries, CTR and position; use non-Pakistan GA4 engagement/organic landing data under the standing country filter.
+- Where reliable result-state instrumentation exists, measure successful task completion; never treat button clicks or intent events as proof that a tool worked.
+- Interpret small samples cautiously. Indexing or publishing is not proof of ranking, traffic, revenue, or product-market fit. Do not promise a ranking, traffic or income outcome.
+- Preserve all production-safety, anti-repetition, privacy, quality-over-quantity and user-approval rules in this log. No direct production edits.
+- **Current status: Strategy approved and recorded. No new tool has been selected or implemented by this decision alone.** The next expansion batch requires a separate evidence-backed shortlist and documented selection.
+
