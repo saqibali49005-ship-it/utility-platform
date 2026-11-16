@@ -33,6 +33,8 @@ run('rectangle top-up uses target minus existing depth and exact cubic-yard conv
   assert.ok(Math.abs(result.data.zones[0].areaM2 - 3.7161216) < 1e-9);
   assert.ok(Math.abs(result.data.zones[0].requiredVolumeM3 - 0.18877897728) < 1e-7);
   assert.ok(Math.abs(result.data.totalRequiredM3 * 35.3146667215 - 6.6666667) < 1e-6);
+  assert.equal(result.data.products[0].packagesRequired, 4);
+  assert.ok(Math.abs(result.data.products[0].bagSurplusVolumeM3 / 0.028316846592 - 1.3333333) < 1e-6);
 });
 
 run('a circle uses its measured diameter and an existing depth per zone', () => {
@@ -164,6 +166,12 @@ run('reverse coverage converts available bags and depth into coverable area', ()
   });
   assert.equal(result.ok, true);
   assert.ok(Math.abs(result.data.areaFt2 - 48) < 1e-8);
+});
+
+run('reverse bag coverage requires a whole available package count', () => {
+  const result = engine.calculateCoverage({ quantityMode: 'bags', quantity: 2.5, depth: 2, depthUnit: 'in', product: product });
+  assert.equal(result.ok, false);
+  assert.equal(result.error.code, 'INVALID_COVERAGE_QUANTITY');
 });
 
 run('reverse coverage rejects a missing package label specification', () => {
