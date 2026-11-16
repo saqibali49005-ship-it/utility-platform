@@ -1646,3 +1646,55 @@ A candidate must satisfy all of the following before it is approved for developm
 - In AdSense, check the site's review status and ads.txt status. Do not remove and re-add/resubmit the site merely to restart the review; first act on an explicit dashboard issue. Record the exact status if the user supplies a screenshot.
 - Before enabling ads after approval, verify account settings, test the certified CMP/privacy message for relevant regions, and exclude no-content or navigation-only screens from ad placements.
 - **Status: Repository audit completed; AdSense account/crawler review remains unverified; no approval prediction or guarantee.**
+
+
+## 2026-11-16 — New-tool opportunity screening: Insulation Project Planner (conditional; research only)
+
+### User direction
+- User requested a genuinely new tool opportunity and specifically asked that changed/new competitor activity be considered.
+- Re-read the current catalog and this project log first. The 22 existing tools and all recent observation freezes were treated as exclusions; no recently shipped or previously rejected tool idea was recycled.
+- This review is research-only. No tool, page, feature, category, catalog entry, sitemap URL, branch, PR, preview or production deployment was created.
+
+### Best candidate to investigate further
+- **Proposed tool:** Insulation Project Planner (a single canonical Insulation Calculator page), within the existing Home & Construction category.
+- **External demand indicator:** a US Google Ads-derived keyword dataset (last update 2026-05-17) reports about 5,400 monthly searches for “insulation calculator”, with about 1,900 for “blown in insulation calculator”, 1,600 for “attic insulation calculator”, and 590 for “wall insulation calculator”. CPC is reported at $3.14 for the head term; the related terms show CPC around $4.20–$4.88. The dataset's ad competition value (0.09) is an advertiser-competition measure, **not organic SEO keyword difficulty**. Related phrases have overlapping SERPs and must not be summed as independent demand. These are third-party US estimates, not ZemTools traffic or proof of ranking potential.
+- **First-party check:** connected GSC Web query/page report for 2026-10-17 to 2026-11-13, with Pakistan excluded, returned 0 rows for queries containing “insulation”. This means ZemTools currently has no observed first-party insulation query signal in this window; it does not prove the market has no demand.
+- **Recent / current competitor activity:**
+  - Lowe's has a blown-in calculator that takes area and desired R-value and returns depth and insulation weight.
+  - MesuPro's blown-in attic calculator was updated 2026-11-12 and includes manufacturer/product coverage charts, existing-vs-target R-value, multiple attic areas, bag quantities, minimum thickness and ventilation-area inputs.
+  - Cinderblock provides a wider insulation estimator for batts, rolls and blown-in products, multiple areas/exclusions and user-entered label or manufacturer-chart coverage.
+  - HomeEquityMath combines a product-specific blown-in calculation with product price and store-shopping information.
+  - BuildersCalcs publishes manufacturer coverage tables and distinguishes bag count from minimum installed thickness.
+- The competitor landscape is active and already competitive. A generic area ÷ coverage calculator would not be worth building.
+
+### Required ZemTools differentiation before approval
+The only defensible build direction to test is a **project-level product and cost comparison**, not another basic bag counter:
+1. Support separate non-overlapping project zones/surfaces (at minimum attic, wall and ceiling) and calculate each from its chosen insulation type and exact product label/chart.
+2. Compare more than one user-selected product/offer on the same project using each product's own package coverage, target R-value chart row, pack size, price and any explicit delivery/tax inputs. Do not invent density, coverage, R-value or price.
+3. For blown-in insulation, keep manufacturer bag-count and minimum-installed-thickness checks separate; do not infer achieved R-value from bag quantity alone. Existing R-value is user-supplied or supported by a verified product chart, never guessed from an unknown insulation type.
+4. Provide a transparent per-zone material list, packaged quantity, leftover and total quote comparison. Run all measurements and prices in-browser; do not send them to analytics.
+5. Do not choose a recommended R-value or claim code compliance. The user must select the target or provide a verified source; region-specific code, air sealing, ventilation and installation are separate checks. DOE guidance highlights the importance of existing insulation, climate-zone context, uniform coverage and ventilation; product charts require their own bag and thickness criteria.
+
+### Alternatives screened and not promoted
+- **Tile Calculator / Tile Layout Planner:** third-party US estimate shows about 11,000 monthly searches and an estimated KD of 5 for the broad “tile calculator” term, but the query is ambiguous and current/new tools already include cut diagrams, tile layout and even integrated 2D/3D planning. A basic tile counter is not differentiated.
+- **Drywall Calculator / Sheet Planner:** third-party US report indicates about 13,000 monthly searches and KD around 41, but the new competitor set already includes board-by-board layout, opening placement, offcut reuse and material lists. A basic estimator would duplicate the field.
+- **Landscape Fabric Calculator:** several recent direct tools were found (single-bed, roll-count, overlap and staple estimators); exact reliable Google search-volume/KD evidence was not established. Watchlist only.
+- **Caulk / sealant calculators:** multiple fresh direct tools already calculate joint volume, cartridge counts and waste; no material gap established.
+- **Epoxy floor calculator:** several recent direct tools already cover label coverage, kit counts, coats, solids, film thickness, flakes and cost; also too close to the existing generic Paint Calculator for a standalone page without a distinct intent case.
+
+### Decision and next step
+- **Status: Conditional research candidate — not approved for build.** Insulation is the strongest current candidate based on external query demand and a possible combined-product/cost-comparison angle, but competitors already cover much of the base workflow.
+- Before authorizing a preview build, create a feature-by-feature matrix against MesuPro, Cinderblock, Lowe's and HomeEquityMath and confirm at least two durable advantages that those tools do not already provide. If the comparison shows no meaningful gap, reject the candidate rather than publish a clone.
+- No paid OpenSEO credits were used. No OpenSEO SEO-difficulty score or paid SERP report was purchased. No ranking, traffic, click or revenue forecast is made.
+- Current existing tools remain in their recorded observation periods. Production release still requires the user's separate explicit approval after preview and QA.
+
+### Public research references
+- Keyword estimate: https://www.seodata.dev/keyword/insulation-calculator
+- Lowe's: https://www.lowes.com/n/calculators/blown-in-insulation-calculator
+- MesuPro: https://www.mesupro.com/tools/insulation-calculator
+- Cinderblock: https://cinderblock.com/calculators/insulation-calculator/
+- HomeEquityMath: https://homeequitymath.com/blown-in-insulation-calculator
+- BuildersCalcs: https://builderscalcs.com/calculators/insulation-calculator/
+- DOE, Home Insulation guide: https://www.energy.gov/sites/default/files/2021-11/ES-HomeInsulation_081721E-a.pdf
+- Owens Corning AttiCat manufacturer coverage: https://www.owenscorning.com/en-us/insulation/products/atticat
+
