@@ -1741,3 +1741,34 @@ The only defensible build direction to test is a **project-level product and cos
 - HomeEquityMath installed cost calculator: https://homeequitymath.com/insulation-cost-calculator
 - BuildersCalcs insulation calculator: https://builderscalcs.com/calculators/insulation-calculator/
 - MegaCalcOnline insulation calculator: https://www.megacalconline.com/building/insulation-calculator.html
+
+## 2026-11-16 — Post-release growth and analytics-quality checkpoint
+
+### Scope and filters
+- Reviewed the latest project handover and the connected ZemTools Google Search Console property (`sc-domain:zemtools.com`) and GA4 property (`Zemtools Website`).
+- Applied the standing **exclude Pakistan** filter to all GSC and GA4 figures below.
+- The available reporting windows are not identical: GSC comparisons use two consecutive 15-day windows; GA4 data currently starts on 2026-11-11. These are early directional signals, not a mature growth study.
+
+### Search visibility — verified positive movement, clicks not yet growing
+- GSC, 2026-11-01 to 2026-11-15: **1,155 impressions and 2 clicks**.
+- GSC, 2026-10-17 to 2026-10-31: **119 impressions and 2 clicks**.
+- Impressions increased by about **9.7×** (approximately +871%) across equal-length windows. Clicks stayed flat at 2. The simple aggregate CTR implied by these totals fell from approximately 1.68% to 0.17%.
+- Directional page report highlights in the current period: Wire Size Calculator 503 impressions (reported weighted average position about 73.8); Time Calculator 179 (about 41.5); Calculator 51 (about 53.8); Conduit Fill Calculator 30 (about 75.3).
+- Important connector caveat: the current dimensioned page/query report returned 778 / 774 impressions respectively, below the 1,155 aggregate metric report. Treat the page/query breakdown as partial directional evidence, not a full reconciliation of the aggregate total. Do not claim clicks or ranking improvements for pages whose rows show zero clicks.
+
+### GA4 — preview-host contamination confirmed
+- GA4 reporting for 2026-11-11 to 2026-11-15 (Pakistan excluded) showed about 289 active users/sessions and 295 page views in the aggregate view, with only 8 engaged sessions. A separate hostname breakdown counted 290 sessions; this one-session discrepancy is retained as a connector/reporting caveat.
+- Hostname breakdown: **130 sessions on the production hostname `zemtools.com` and 160 sessions on `*.pages.dev` preview/test/live-preview hostnames**. Thus a substantial share of the apparent GA4 activity is not production-site audience activity and must not be reported as business growth.
+- The production-host filtered view showed 129 active users, 130 sessions, 132 page views and 4 engaged sessions in the same window. A separate production-host + non-Pakistan + Organic Search filter returned **1 Google organic session**. The period is too short and the traffic quality too weak to claim meaningful real-user growth.
+- The 2026-11-11 to 2026-11-15 window predates the 2026-11-16 production release of the new privacy-safe search tracking; it cannot measure the effect of the new `search` / `search_no_results` events. No matching production-host search-event row was returned for 2026-11-16 at the time of this check; this single partial-day result does not establish a tracking failure.
+
+### Product / release growth
+- The Mulch Calculator was released to production on 2026-11-16 (see the release record above), taking the documented baseline from 22 actual tools to **at least 23 live tools**. The GSC comparison ends on 2026-11-15, so it provides no post-release search visibility evidence for Mulch yet.
+- The privacy-safe GA4 search-intent and problem-report changes were also released on 2026-11-16 (see PR #93 release record). These are verified product/measurement improvements, not proof of user growth.
+
+### Decision and next handover
+- **Conclusion: search visibility has grown materially; organic clicks and qualified production traffic have not yet demonstrated corresponding growth.** Do not describe the 289/290 GA4 aggregate as 289/290 genuine production visitors.
+- New evidence justifies one focused analytics-quality task: inspect the current GA4 injection points and prepare an isolated change so `*.pages.dev` preview/test hosts do not send production GA4 traffic, while `https://zemtools.com` continues to collect correctly. Verify both allowed production collection and blocked preview collection in the hosted preview; do not change production until the user explicitly approves.
+- Until that measurement fix is verified, report GA4 results with a production-host filter and Pakistan excluded. Keep existing published tools in observation mode; do not repeat generic optimization of existing pages.
+- Observe the newly released Mulch Calculator separately after Google has had time to crawl/index it. No ranking, traffic, AdSense approval or revenue outcome is guaranteed.
+- **Status: Analytics snapshot reviewed and recorded; preview-host analytics cleanup is proposed / not implemented. No site code or production configuration was changed in this checkpoint.**
