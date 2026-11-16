@@ -206,7 +206,7 @@
 <details><summary>Can different beds use different mulch products?</summary><p>Yes. Add each product and assign it to the relevant beds. Quantities are grouped only for beds that use the same named product, so unlike products are not mixed into a single purchase total.</p></details>
 <details><summary>How are bag counts calculated?</summary><p>The calculator divides required product volume by the volume derived from the actual package label, then rounds up to a whole package. If the label gives area coverage, its stated coverage depth is required to derive volume.</p></details>
 <details><summary>Does mulch have a universal weight per cubic yard?</summary><p>No universal weight is assumed. Weight can vary with material, particle size, moisture and supplier. This calculator focuses on volume and only reports weight if a future, separately sourced product-specific input is implemented; the present version does not estimate weight.</p></details>
-<details><summary>Should I always apply a fixed mulch depth?</summary><p>No. Depth depends on the material, plants, site and local guidance. Enter the depth appropriate to your project and consult local horticultural extension or product guidance. Avoid piling mulch against tree trunks and plant stems.</p></details>
+<details><summary>Should I always apply a fixed mulch depth?</summary><p>No. Depth depends on the material, plants, site and local guidance. Enter the depth appropriate to your project and consult local horticultural extension or product guidance. Avoid piling mulch against tree trunks and plant stems. Extension advice illustrates why one depth should not be hard-coded: Colorado State University Extension describes 3–4 inches for many mulches, while its tree guidance advises keeping mulch at least 6 inches from the trunk. Mississippi State University's landscape table gives 2–3 inches for examples such as pine or hardwood bark and compost, and its tree guidance discusses pulling mulch 2–3 inches back from trunks. These are context-specific examples, not universal settings; use guidance suitable for your plants and site.</p></details>
 <details><summary>Are supplier prices and product sizes updated automatically?</summary><p>No. Enter the current package label and supplier quote. The calculator runs locally in your browser and does not fetch or verify live availability, prices, taxes or delivery terms.</p></details>
 </section>
 
@@ -215,6 +215,7 @@
 <p>Depth, material choice and placement should be based on the intended use and plant/site conditions. These extension references explain mulch selection and application considerations; follow local advice and product instructions where they differ.</p>
 <ul class="source-list">
 <li><a href="https://extension.colostate.edu/resource/mulches-for-home-gardens/" rel="noopener noreferrer">Colorado State University Extension — Mulches for Home Gardens</a></li>
+<li><a href="https://extension.colostate.edu/resource/mulching-trees-and-shrubs/" rel="noopener noreferrer">Colorado State University Extension — Mulching Trees and Shrubs</a></li>
 <li><a href="https://extension.msstate.edu/publications/mulches-for-the-landscape" rel="noopener noreferrer">Mississippi State University Extension — Mulches for the Landscape</a></li>
 </ul>
 <p class="muted">This is a quantity and purchasing-planning tool, not an agronomic recommendation, site inspection or guarantee of product coverage. Always verify measurements, label details and supplier order terms before purchasing.</p>
@@ -234,6 +235,9 @@ const fmt=(value,places=2)=>Number(value).toLocaleString(undefined,{maximumFract
 const areaFmt=m2=>fmt(m2/0.09290304,2)+' sq ft / '+fmt(m2,2)+' m²';
 const volumeFmt=m3=>fmt(m3/0.764554857984,3)+' yd³ / '+fmt(m3/0.028316846592,2)+' ft³ / '+fmt(m3,3)+' m³';
 const unitOptions=(units,selected)=>units.map(([v,t])=>'<option value="'+v+'" '+(v===selected?'selected':'')+'>'+t+'</option>').join('');
+function bindDynamicLabels(container,prefix){
+ container.querySelectorAll('.field').forEach((field,index)=>{const label=field.querySelector('label');const control=field.querySelector('input,select,textarea');if(!label||!control)return;const id=prefix+'-field-'+index;control.id=id;label.htmlFor=id;});
+}
 function addZone(data){
  if(zoneCount>=50)return;
  const id='zone-'+(++zoneCount);
@@ -244,7 +248,7 @@ function addZone(data){
  '<div class="shape-fields"><div class="field shape-field rectangle"><label>Length</label><input data-zone="length" type="number" min="0" step="any" value="'+esc(d.length??10)+'"></div><div class="field shape-field rectangle"><label>Width</label><input data-zone="width" type="number" min="0" step="any" value="'+esc(d.width??4)+'"></div><div class="field shape-field circle"><label>Diameter</label><input data-zone="diameter" type="number" min="0" step="any" value="6"></div><div class="field shape-field ring"><label>Outer diameter</label><input data-zone="outerDiameter" type="number" min="0" step="any" value="6"></div><div class="field shape-field ring"><label>Inner diameter to exclude</label><input data-zone="innerDiameter" type="number" min="0" step="any" value="1"></div><div class="field shape-field triangle"><label>Base</label><input data-zone="base" type="number" min="0" step="any" value="10"></div><div class="field shape-field triangle"><label>Height</label><input data-zone="height" type="number" min="0" step="any" value="5"></div><div class="field shape-field custom"><label>Measured net area</label><input data-zone="customArea" type="number" min="0" step="any" value="50"></div><div class="field shape-field custom"><label>Area unit</label><select data-zone="areaUnit">'+unitOptions([['ft2','sq ft'],['m2','sq m'],['yd2','sq yd'],['acre','acres']], 'ft2')+'</select></div><div class="field shape-field extra-exclusion"><label>Additional excluded area (optional)</label><input data-zone="excludedArea" type="number" min="0" step="any" placeholder="0"></div><div class="field shape-field extra-exclusion"><label>Excluded area unit</label><select data-zone="excludedAreaUnit">'+unitOptions([['ft2','sq ft'],['m2','sq m'],['yd2','sq yd'],['acre','acres']], 'ft2')+'</select></div></div>'+
  '<div class="depth-grid"><div class="field"><label>Target total depth</label><input data-zone="targetDepth" type="number" min="0" step="any" value="'+esc(d.targetDepth??3)+'"></div><div class="field"><label>Usable existing depth</label><input data-zone="existingDepth" type="number" min="0" step="any" value="'+esc(d.existingDepth??0)+'"></div><div class="field"><label>Optional allowance (%)</label><input data-zone="allowancePercent" type="number" min="0" max="100" step="any" value="'+esc(d.allowancePercent??0)+'"></div><div class="field"><label>What is included?</label><span class="hint">Only the entered extra depth and allowance are counted.</span></div></div>';
  card.querySelector('[data-zone="shape"]').value=d.shape||'rectangle';
- $('zoneList').appendChild(card);syncShape(card);refreshProductOptions();
+ bindDynamicLabels(card,id);$('zoneList').appendChild(card);syncShape(card);refreshProductOptions();
 }
 function syncShape(card){
  const shape=card.querySelector('[data-zone="shape"]').value;
@@ -277,7 +281,7 @@ function addOffer(card,data){
  '<div class="field bulk-only" hidden><label>Bulk order increment</label><input data-offer="orderIncrementBulk" type="number" min="0" step="any" value="'+esc(d.orderIncrementBulk??0)+'"></div>'+
  '</div><p class="hint">Leave the price blank until you have a current supplier quote. Taxes are applied to the entered material subtotal plus delivery.</p>';
  if(d.mode)offer.querySelector('[data-offer="mode"]').value=d.mode;
- card.querySelector('.offer-list').appendChild(offer);syncOffer(offer);
+ bindDynamicLabels(offer,id);card.querySelector('.offer-list').appendChild(offer);syncOffer(offer);
 }
 function syncOffer(offer){
  const mode=offer.querySelector('[data-offer="mode"]').value;
