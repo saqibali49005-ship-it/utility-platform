@@ -123,10 +123,11 @@ try {
   await fresh('/paint-calculator/');
   await page.evaluate(() => {
     const form=document.createElement('form');
-    form.innerHTML='<label for="analytics-required-test">Required test field</label><input id="analytics-required-test" required><button id="calculate" type="submit">Calculate</button>';
+    form.id='analytics-validation-test';
+    form.innerHTML='<label for="analytics-required-test">Required test field</label><input id="analytics-required-test" required><button id="analytics-calculate-submit" type="submit">Calculate</button>';
     document.querySelector('main').append(form);
   });
-  await page.locator('#calculate').click();
+  await page.locator('#analytics-validation-test form button').click();
   const validationEvents=await searchEvents('tool_validation_error');
   assert.equal(validationEvents.length,1,'native calculator validation should be recorded once');
   assert.equal(validationEvents[0].tool_path,'/paint-calculator/');

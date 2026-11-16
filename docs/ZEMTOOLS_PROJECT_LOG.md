@@ -1514,14 +1514,14 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 ## 2026-11-16 — Privacy-safe search analytics and public issue reporting (preview work)
 
 ### Problem and decision
-- Existing homepage, header and directory searches did not send a GA4 recommended \`search\` event. This prevented a useful view of the problems and tools visitors were trying to find.
-- Existing \`tool_calculate\` / \`tool_generate\` events are retained as action-intent signals; they do not prove a valid result was produced.
+- Existing homepage, header and directory searches did not send a GA4 recommended `search` event. This prevented a useful view of the problems and tools visitors were trying to find.
+- Existing `tool_calculate` / `tool_generate` events are retained as action-intent signals; they do not prove a valid result was produced.
 - The Report a Problem flow previously collected non-empty input/select values and placed them into a public GitHub issue draft, and used the full page URL. Both could expose user-entered values or query-string content.
 
 ### Changes prepared on the isolated feature branch
-- Added GA4 \`search\` events for homepage, shared-header and directory form submissions, plus selected search suggestions. Added \`search_no_results\` only when the tool catalog confirms zero matches.
-- Search event parameters contain the search surface and, when safe, a normalized short \`search_term\`. Queries containing digits, email markers, URL/markup patterns, more than six words or over 80 characters are omitted from the search-term parameter while the aggregate search event remains countable. This is a conservative heuristic, not a guarantee that every possible personal identifier can be detected.
-- Added \`tool_validation_error\` for native browser constraint-validation failures on calculator forms that contain a recognized calculate action. No calculator field values are sent.
+- Added GA4 `search` events for homepage, shared-header and directory form submissions, plus selected search suggestions. Added `search_no_results` only when the tool catalog confirms zero matches.
+- Search event parameters contain the search surface and, when safe, a normalized short `search_term`. Queries containing digits, email markers, URL/markup patterns, more than six words or over 80 characters are omitted from the search-term parameter while the aggregate search event remains countable. This is a conservative heuristic, not a guarantee that every possible personal identifier can be detected.
+- Added `tool_validation_error` for native browser constraint-validation failures on calculator forms that contain a recognized calculate action. No calculator field values are sent.
 - Preserved existing tool-click events. **Successful calculation events are not claimed or added in this phase**: the 22 existing tools use differing output and validation patterns, and treating a generic DOM change or button click as success would produce misleading data. A per-tool result contract is a separate follow-up after the output/error states are mapped safely.
 - Changed Report a Problem drafts to exclude all calculator inputs, select values and textarea content by default. Only the page origin/path is included; query strings and URL fragments are omitted. Users are told to manually add only non-sensitive example values after reviewing the public draft.
 - No header/footer design or calculator behavior was intentionally changed. No production files have been deployed or merged.
