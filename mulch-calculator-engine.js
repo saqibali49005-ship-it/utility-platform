@@ -239,14 +239,17 @@
       }
       const targetM = depthToM(target, depthUnit);
       const existingM = depthToM(existing, depthUnit);
+      if (!Number.isFinite(targetM) || !Number.isFinite(existingM)) return invalid('INVALID_DEPTH', 'The entered depth is outside the supported calculation range for ' + name + '.');
       const addedDepthM = Math.max(0, targetM - existingM);
       const rawM3 = geometry.areaM2 * addedDepthM;
+      if (!Number.isFinite(rawM3) || rawM3 > 1e12) return invalid('VOLUME_OUT_OF_RANGE', 'The calculated volume is outside the supported range for ' + name + '.');
       const waste = number(zone.allowancePercent);
       const allowance = waste === null ? 0 : waste;
       if (allowance < 0 || allowance > 100) {
         return invalid('INVALID_ALLOWANCE', 'Allowance must be between 0% and 100% for ' + name + '.');
       }
       const requiredM3 = rawM3 * (1 + allowance / 100);
+      if (!Number.isFinite(requiredM3) || requiredM3 > 1e12) return invalid('VOLUME_OUT_OF_RANGE', 'The adjusted volume is outside the supported range for ' + name + '.');
       const productId = String(zone.productId || '');
       const product = productMap.get(productId);
       if (!product) return invalid('UNKNOWN_PRODUCT', 'Choose a valid mulch product for ' + name + '.');
@@ -283,6 +286,10 @@
       const product = group.product;
       const offers = Array.isArray(product.offers) ? product.offers : [];
       if (offers.length > MAX_OFFERS_PER_PRODUCT) return invalid('TOO_MANY_OFFERS', 'Each product can have up to ' + MAX_OFFERS_PER_PRODUCT + ' supplier offers.');
+      const packageVolume = bagVolumeM3(product);
+      const productBagVolumeM3 = Number.isFinite(packageVolume) && packageVolume > 0 ? packageVolume : null;
+      const packagesRequired = productBagVolumeM3 === null ? null : (group.requiredVolumeM3 > 0 ? Math.ceil(group.requiredVolumeM3 / productBagVolumeM3 - 1e-10) : 0);
+      const bagSurplusVolumeM3 = packagesRequired === null ? null : Math.max(0, packagesRequired * productBagVolumeM3 - group.requiredVolumeM3);
       const quoteResults = [];
       const quoteErrors = [];
       for (const offer of offers) {
@@ -307,7 +314,9 @@
         rawVolumeM3: group.rawVolumeM3,
         allowanceVolumeM3: group.allowanceVolumeM3,
         requiredVolumeM3: group.requiredVolumeM3,
-        bagVolumeM3: bagVolumeM3(product),
+        bagVolumeM3: productBagVolumeM3,
+        packagesRequired: packagesRequired,
+        bagSurplusVolumeM3: bagSurplusVolumeM3,
         quotes: quoteResults,
         quoteErrors: quoteErrors,
         comparable: comparable,
@@ -346,6 +355,8 @@
     }
     let volumeM3;
     let bagCount = null;
+    if (mode !== 'bags' && mode !== 'bulk') return invalid('INVALID_COVERAGE_MODE', 'Choose labelled bags or bulk volume.');
+    if (mode === 'bags' && !Number.isInteger(quantity)) return invalid('INVALID_COVERAGE_QUANTITY', 'Enter a whole number of available bags.');
     if (mode === 'bags') {
       const product = input.product || {};
       const singleBagM3 = bagVolumeM3(product);
