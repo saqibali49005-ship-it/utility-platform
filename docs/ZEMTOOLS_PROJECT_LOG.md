@@ -1741,3 +1741,24 @@ The only defensible build direction to test is a **project-level product and cos
 - HomeEquityMath installed cost calculator: https://homeequitymath.com/insulation-cost-calculator
 - BuildersCalcs insulation calculator: https://builderscalcs.com/calculators/insulation-calculator/
 - MegaCalcOnline insulation calculator: https://www.megacalconline.com/building/insulation-calculator.html
+
+
+## 2026-11-16 — Expanded competition tolerance and next candidate screen (research only)
+
+### User's clarified acceptance
+- Medium competition is acceptable; do not restrict candidate discovery to low KD.
+- Quality and policy compliance remain non-negotiable.
+- Continue to require distinct intent, meaningful utility, verifiable formulas/data, a genuine competitor gap, good mobile UX, privacy-safe browser execution where practical, and AdSense/Search policy compliance.
+- This is permission to consider medium-competition candidates, not approval to build any particular one or to spend paid keyword-research credits.
+
+### New candidates checked in this pass
+- **Solar PV string sizing:** recent direct tools already cover temperature-corrected Voc/Vmp, inverter MPPT limits, parallel-string current and cold/hot cell temperatures. High electrical safety/correctness burden and no clear gap identified. References: https://episensor.com/knowledge-base/tools/solar-pv-string-sizing ; https://www.paritian.com/en/tools/pv-string-sizing-calculator/ ; https://solarcalclab.com/solar-string-size-calculator/ ; https://nextritech.com/calculators/solar/solar-string-sizing-calculator/
+- **Pool pump / filter sizing:** multiple current tools now include pool turnover, pipe velocity, pump curves, total dynamic head, filter area, equipment-specific limits and US/metric units. No obvious differentiating gap. References: https://poolcalculus.com/pool-pump-size-calculator/ ; https://smartpoolcalc.com/equipment/pool-pump-size-calculator/ ; https://poolcalculus.com/pool-filter-size-calculator/ ; https://www.activepoolsupply.com/pages/pool-pump-size-calculator
+- **Grout calculator:** third-party US estimates report about 3,600 average monthly searches for the head term, KD 27, CPC $4.20; related generic terms include tile grout calculator (320, KD 23) and custom grout calculator (350, KD 27). However, brand navigational terms MAPEI/LATICRETE dominate much of the query cluster and brand-specific calculators are already established. This is a possible candidate only if a generic multi-product estimator can add a real neutral comparison/coverage gap; not approved yet. References: https://www.kwstrends.com/keywords/us/grout-calculator ; https://tilelico.com/en/guides/tile-grout-width-calculator ; https://www.mapei.com/us/en-us/services-and-tools/tools/calculators ; https://www.laticrete.com/en/support-and-training/technical-design-tools/calculators
+- **Electrical junction box fill calculator:** a niche opportunity surfaced in a research directory with estimated query variants: NEC junction box size calculator (2,400, KD 18), electrical box fill calculator (1,900, KD 22), wires in a junction box (1,300, KD 14). These are third-party, not yet independently validated. This is a potentially distinct extension to existing Conduit Fill Calculator (box fill is not raceway fill), but it is safety-critical and must not be built until the exact applicable NEC edition, volume allowances, conductor/device/clamp/grounding rules, jurisdictional assumptions and trustworthy primary references are verified. Source lead: https://www.junctioncalculator.com/
+- No candidate selected or built in this pass. Junction-box fill is the strongest lead to investigate next, not a recommendation or build approval.
+
+### Research discipline
+- Do not sum overlapping keyword volumes. Separate generic tool-seeking intent from branded/navigational searches.
+- Verify current top-10 results and individual tools, not just a keyword difficulty number or one research directory.
+- No paid OpenSEO keyword research credits were used. No code, catalog, sitemap, preview or production changes made.
