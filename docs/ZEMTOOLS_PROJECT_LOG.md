@@ -1824,3 +1824,30 @@ The only defensible build direction to test is a **project-level product and cos
 - Post-merge Foundation Check run **43895320861** was still running when this release note was authored; monitor its terminal result separately. This does not change the already-successful Cloudflare production deployment.
 - **Production release status: LIVE and deployment verified.** The four-page direct GA4 bypass cleanup is complete.
 - **Remaining measurement task:** after sufficient new data accumulates, compare only post-release dates in GA4 with Pakistan excluded and review the `hostname` dimension. Historical `*.pages.dev` events remain in past reports and must not be interpreted as current production traffic. The historical 160 preview sessions were not all attributable to these four direct snippets.
+
+
+
+## 2026-11-17 — Post-release click and analytics observation checkpoint
+
+### Anti-repetition check
+- Re-read the canonical main-branch project log before selecting work.
+- **Time Calculator remains protected from re-optimization.** PR #89 recently released multi-duration functionality on 2026-11-16; the latest GSC query suggestions and impressions are not grounds to reopen it. This supersedes any informal suggestion to edit its title/content before checking the observation register.
+- The other visible high-impression / near-ranking pages (Wire Size, Significant Figures, Conduit Fill, Business Hours and other recently updated tools) remain in their recorded observation freezes. No page-level edit is authorized by this checkpoint.
+
+### Fresh Search Console data
+- Connector: `sc-domain:zemtools.com`, Web search, Pakistan excluded.
+- The latest query for 2026-11-14 through 2026-11-16 returned data **only for 2026-11-14**: 287 impressions and 0 clicks in the date/country/search-type aggregate. No rows were returned yet for 2026-11-15 or 2026-11-16.
+- Therefore the newest data does not yet measure the 2026-11-16 releases (Mulch Calculator, Spreader Calibration Calculator, privacy-safe search tracking and GA4 host-guard cleanup). Do not infer their search effect from this window.
+- This is a single-day result, not a comparable multi-day CTR baseline. Earlier dimensioned query/page pulls are partial and must not be used as a reconciled site total.
+
+### Fresh GA4 host check
+- Connector: GA4 property `Zemtools Website` (`563701545`), country filter excludes Pakistan.
+- For 2026-11-16 through 2026-11-17, the returned data contained **3 sessions / 3 active users**, all on three `*.zemtools-review.pages.dev` preview hostnames. The rows showed only the root path or `/privacy/`, with standard `first_visit`, `page_view`, `session_start` and `user_engagement` events.
+- The same date-range host report returned **no `zemtools.com` production-host row**. This does not prove that the production tracking code is broken or that there were zero real visitors: the date range is very small, GA4 reporting may lag, and the three preview-host sessions have not been independently identified as human or automated. Do not count them as production audience.
+- Keep the reporting guardrail: production business reporting must use the production hostname and exclude Pakistan. Historical preview-host activity must not be interpreted as live audience growth.
+
+### Decision
+- **No existing page is reopened and no title/description/content changes are justified yet.** Current GSC rows end before the latest releases, and the pages with the strongest visible signals were just improved and remain under observation.
+- Continue to collect a fuller post-release GSC window and production-host GA4 data before making any click-through or engagement decision. Revisit only if a reproducible tracking defect, a sustained query/page pattern, or other new material evidence appears.
+- Next reporting should separate (1) ranking opportunity, (2) SERP click-through rate, (3) production visits and (4) actual tool completion. Do not treat impressions, event clicks or button clicks as successful user task completion.
+- This checkpoint is documentation/measurement only. No website code, page metadata, sitemap, catalog, feature branch for product code, preview content or production deployment was changed.
