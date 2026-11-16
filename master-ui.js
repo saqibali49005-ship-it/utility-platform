@@ -92,6 +92,86 @@ function initUnifiedHeader(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){panel?.classList.remove('is-open');toggle?.setAttribute('aria-expanded','false');}});
 }
 
+
+function safeAnalyticsSearchTerm(value){
+ const term=String(value||'').replace(/\s+/g,' ').trim();
+ if(!term||term.length>80||term.split(' ').length>6)return null;
+ // Do not send digits, email-like strings, URLs or markup from free-text searches to Analytics.
+ if(/[0-9@<>]/.test(term)||/https?:\/\/|www\./i.test(term)||!/\p{L}/u.test(term))return null;
+ return term;
+}
+function countSearchMatches(form,query){
+ const tools=Array.isArray(window.UTILITY_TOOLS)?window.UTILITY_TOOLS:null;
+ if(!tools)return null;
+ const term=String(query||'').trim().toLowerCase();
+ if(!term)return null;
+ const isHeader=form.id==='toolHeaderSearchForm';
+ let category='';
+ if(form.id==='dir-search'){
+  const activeFilter=document.querySelector('#filters .filter.active');
+  category=activeFilter?.getAttribute('data-cat')||'';
+ }
+ return tools.filter(tool=>{
+  if(category&&tool.category!==category)return false;
+  const keywords=Array.isArray(tool.keywords)?tool.keywords.join(' '):'';
+  const parts=isHeader?[tool.title,tool.description,keywords]:[tool.title,tool.description,tool.category,keywords];
+  return parts.join(' ').toLowerCase().includes(term);
+ }).length;
+}
+function sendSearchAnalytics(query,matchCount,surface){
+ if(typeof window.gtag!=='function')return;
+ const params={search_surface:surface};
+ const safeTerm=safeAnalyticsSearchTerm(query);
+ if(safeTerm)params.search_term=safeTerm;
+ window.gtag('event','search',params);
+ if(matchCount===0)window.gtag('event','search_no_results',params);
+}
+function initSearchTracking(){
+ document.addEventListener('submit',function(event){
+  const form=event.target;
+  if(!form||!['home-search','toolHeaderSearchForm','dir-search'].includes(form.id))return;
+  const input=form.querySelector('input[type="search"], input[name="q"], input[type="text"]');
+  const query=String(input?.value||'').trim();
+  if(!query)return;
+  const surface=form.id==='home-search'?'homepage':form.id==='toolHeaderSearchForm'?'header':'directory';
+  sendSearchAnalytics(query,countSearchMatches(form,query),surface);
+ },true);
+ document.addEventListener('click',function(event){
+  const suggestion=event.target.closest&&event.target.closest('#search-suggestions [data-href], #toolHeaderSearchResults a[href]');
+  if(!suggestion)return;
+  const isHeader=!!suggestion.closest('#toolHeaderSearchResults');
+  const input=document.getElementById(isHeader?'toolHeaderSearchInput':'tool-search');
+  const query=String(input?.value||'').trim();
+  if(query)sendSearchAnalytics(query,1,isHeader?'header':'homepage');
+ },true);
+}
+function initToolValidationTracking(){
+ if(!document.body.classList.contains('tool-page'))return;
+ const calculateIds=/^(calculate|calculatebtn|calculatebetween|calculatedeadline|calcduration|calcadd|findratio|solvesize|resize|measure)$/i;
+ document.addEventListener('invalid',function(event){
+  const field=event.target;
+  const form=field&&field.form;
+  if(!form||form.dataset.zemValidationReported==='1'||typeof window.gtag!=='function')return;
+  const hasCalculateAction=Array.from(form.querySelectorAll('button, input[type="button"], input[type="submit"]')).some(button=>{
+   const label=String(button.textContent||button.value||'').replace(/\s+/g,' ').trim();
+   return /^calculate(?:\s|$)/i.test(label)||calculateIds.test(String(button.id||'').trim());
+  });
+  if(!hasCalculateAction)return;
+  form.dataset.zemValidationReported='1';
+  const heading=(document.querySelector('main h1, h1')?.textContent||document.title||'Unknown tool').trim();
+  window.gtag('event','tool_validation_error',{
+   tool_name:heading,
+   tool_path:location.pathname,
+   validation_source:'native_constraint'
+  });
+  if(!form.dataset.zemValidationResetBound){
+   form.dataset.zemValidationResetBound='1';
+   form.addEventListener('input',function(){delete form.dataset.zemValidationReported;});
+   form.addEventListener('change',function(){delete form.dataset.zemValidationReported;});
+  }
+ },true);
+}
+
 function initSearch(){
  const searchBtn=document.getElementById('toolHeaderSearch');
  const searchPanel=document.getElementById('toolHeaderSearchPanel');
@@ -141,27 +221,15 @@ function initReport(){
  const btn=document.createElement('button');btn.id='reportProblemBtn';btn.className='report-problem-btn';btn.type='button';btn.setAttribute('aria-label','Report a problem with this tool');btn.textContent='⚑ Report a problem';
  btn.addEventListener('click',()=>{
   const title=(document.querySelector('h1')?.textContent||'Utility Platform tool').trim();
-  const rows=[];let omittedTextarea=false;
-  document.querySelectorAll('main input, main select').forEach(el=>{
-   if(el.disabled||el.type==='hidden')return;
-   const label=el.id?document.querySelector('label[for="'+CSS.escape(el.id)+'"]'):null;
-   const name=(label?.textContent||el.getAttribute('aria-label')||el.name||el.id||el.type||'Field').trim().replace(/\s+/g,' ');
-   let value='';
-   if(el.tagName==='SELECT') value=el.options[el.selectedIndex]?.text||el.value;
-   else if(el.type==='checkbox'||el.type==='radio'){if(!el.checked)return;value='checked'}
-   else value=String(el.value||'').trim();
-   if(value)rows.push('- '+name+': ['+value.slice(0,160).replace(/\[/g,'\\[').replace(/\]/g,'\\]')+(value.length>160?'…':'')+']');
-  });
-  document.querySelectorAll('main textarea').forEach(el=>{if(String(el.value||'').trim())omittedTextarea=true});
+  // Privacy by default: never read calculator inputs, selects or textareas for a public issue draft.
   const body=[
    '## Problem report','',
-   'Tool: '+title,'Page: '+location.href,'',
-   '### Inputs captured',rows.length?rows.join('\n'):'- No non-textarea input values captured.',
-   omittedTextarea?'\n> Textarea content was not included automatically. Please paste only non-sensitive text needed to reproduce the issue.':'',
+   'Tool: '+title,'Page: '+location.origin+location.pathname,'',
+   '### Inputs captured','- No calculator input values, selected options, or textarea content were collected automatically.\n\n> To help reproduce the issue, manually add only non-sensitive example values after reviewing the public draft.',
    '','### What went wrong','Please describe what you expected and what actually happened.','',
    '### Technical details','Browser: '+navigator.userAgent
   ].join('\n');
-  const ok=window.confirm('This opens a public GitHub issue. Do not include passwords, payment details, or other sensitive information. Continue?');
+  const ok=window.confirm('This opens a public GitHub issue. Calculator inputs and URL query parameters are excluded automatically. Only add non-sensitive example values manually after reviewing the public draft. Continue?');
   if(!ok)return;
   const url='https://github.com/saqibali49005-ship-it/utility-platform/issues/new?title='+encodeURIComponent('[Tool Bug] '+title)+'&body='+encodeURIComponent(body);
   window.open(url,'_blank','noopener,noreferrer');
@@ -175,6 +243,6 @@ function initReport(){
  else if(main)main.appendChild(reportWrap);
  else document.body.appendChild(reportWrap);
 }
-function initAll(){initUnifiedHeader();initSearch();initUnifiedFooter();initReport();initToolCalculateTracking();}
+function initAll(){initUnifiedHeader();initSearch();initSearchTracking();initUnifiedFooter();initReport();initToolCalculateTracking();initToolValidationTracking();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){initPreviewNavigation();initAll();},{once:true});else{initPreviewNavigation();initAll();}
 })();
