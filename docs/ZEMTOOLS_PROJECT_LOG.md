@@ -1953,3 +1953,52 @@ The only defensible build direction to test is a **project-level product and cos
 - GA4 web-stream default URI is `https://www.zemtools.com`, while repository CNAME/canonical URLs use `zemtools.com` without www. Record as a non-blocking configuration discrepancy to verify; no setting or redirect changed. This does not itself prove broken tracking.
 - Measurement-health checks configuration only. It does not establish that current genuine production sessions are being captured, and it does not apply the project's Pakistan exclusion / production-host reporting guardrail. Continue to use production hostname + Pakistan exclusion for audience reporting.
 - No GA4 setting, event, custom definition, source, code or production configuration changed. This is an observation for a future separately approved task if real evidence shows a problem.
+
+## 2026-11-17 — Social channel setup and Windsor.ai free-trial handover
+
+### Purpose and channel strategy
+- Social distribution is a supporting acquisition channel for ZemTools, not a replacement for organic search.
+- Current priority order:
+  1. **Facebook** — primary publishing/community channel.
+  2. **Instagram** — supporting visual channel, using adapted versions of suitable Facebook content.
+  3. **Pinterest** — evergreen tool/problem-solving pins.
+  4. **Reddit** — selective, genuinely helpful participation; no spam or repetitive promotional posts.
+  5. **TikTok** — postponed for now.
+  6. **YouTube** — excluded in accordance with the user's stated preference.
+- Keep the audience/measurement objective aligned with the existing project rule: prioritize the intended non-Pakistan audience and exclude Pakistan from GA4/GSC reporting. Do not assume platform-level audience geography has been configured unless verified separately.
+- The ZemTools Facebook Page setup was previously reported as completed (Software Company category, website and page details). The publication status of the drafted introductory post is **not independently verified**; do not count it as published without checking the Page.
+
+### Windsor.ai — live connector verification on 2026-11-17
+- Re-checked the connected Windsor.ai sources using the live connector listing. The following accounts were returned:
+  - **Facebook Organic** — Page/account: ZemTools (account ID 1534483919742917). Available publishing actions returned: create_post, create_photo_post, and upload_photo.
+  - **Google Analytics 4** — account: Zemtools Website (property ID 563701545).
+  - **Google Search Console** — property: sc-domain:zemtools.com.
+- Instagram, Pinterest Organic and Reddit were **not present in the connected-account response** at this check. Authorization links had been prepared/shared earlier, but a prepared link is not proof of a completed connection.
+- This connector check confirms the connected accounts and the listed Facebook write actions only. It does not establish that every Page permission, inbox, comment, Instagram feature or platform capability is available.
+- No social post was created or published through Windsor.ai during this session. Before any future Windsor publishing action, show the complete final caption/text and the exact image/media to be used, then wait for the user's explicit approval. Never claim a post is live until the platform/tool confirms it.
+
+### Windsor.ai trial and free-only operating decision
+- User reported on **2026-11-17** that the Windsor.ai trial screen shows **25 days remaining**. This is a user-reported dashboard value; the connector API did not expose the trial start date or exact expiration timestamp. Do not convert the countdown into a guaranteed calendar expiry date without checking the account's Subscription Management screen.
+- The official Windsor.ai free-plan documentation reviewed on 2026-11-17 states that the first 30 days provide expanded capacity (10 data sources, 15 accounts and 5 destination tasks), after which the account steps down to **Forever Free**. Forever Free allows 1 data source, 1 account and 5 destination tasks; extra sources/accounts are paused rather than deleted. The free plan does not automatically turn into a paid subscription or charge the user.
+- Official references:
+  - https://windsor.ai/documentation/how-to-start-for-free/
+  - https://windsor.ai/pricing/
+  - https://windsor.ai/answers
+- The user explicitly chose to use the free trial only and **not purchase or upgrade**. When the extra capacity ends, the user's stated fallback is to publish manually on the social platforms rather than pay for a plan.
+- At the end of the trial, decide which single source/account (if any) should remain active on Forever Free. Do **not** disconnect, delete or switch any of the connected sources now; the choice has not been made. Preserve the distinction between social publishing needs (Facebook Organic) and ZemTools measurement needs (GA4/GSC).
+- Exact expiry/reminder date remains **unverified** until the Subscription Management page is checked. The user's 25-day remaining figure should be rechecked before scheduling or acting on a date.
+
+### Current status and anti-repetition guardrails
+- **Completed — Verified:** live Windsor connector snapshot confirms Facebook Organic / ZemTools, GA4 / Zemtools Website and GSC / sc-domain:zemtools.com; Facebook publishing action IDs are available.
+- **Decision recorded:** use free capacity only; do not upgrade or incur charges; switch to manual posting after the trial if necessary.
+- **Not verified / pending:** Instagram, Pinterest Organic and Reddit account connections; whether the Facebook introductory post was actually published; exact Windsor.ai trial expiry date; which single source/account should remain active on Forever Free.
+- **Not done:** no post was published in this session; no social account was removed; no Windsor plan/source setting was changed; no website code, analytics configuration, SEO setting, sitemap or production deployment was changed.
+- **Next action:** before the trial's extra capacity ends, check the exact Subscription Management date with the user, then make a deliberate source-retention decision. Meanwhile, prepare platform-appropriate content drafts and assets; require explicit user approval before publishing. If Windsor capacity is unavailable after downgrade, provide ready-to-post content for the user to publish manually.
+- This social/Windsor work is separate from the already merged PR #98 keyword-to-page audit. Do not repeat the 22-tool audit, index inspection or GA4 measurement-health check as part of routine social publishing work.
+
+### Handover / exact next action
+1. Continue from the verified connected Windsor accounts above; do not reconnect Facebook, GA4 or GSC unnecessarily.
+2. Confirm whether the introductory Facebook post is already live before drafting a duplicate.
+3. If the user wishes to activate Instagram, Pinterest or Reddit in Windsor, verify the actual connection result in the connector list before marking each platform connected.
+4. Re-check the user's displayed Windsor.ai remaining-trial count / exact expiry before creating a reminder or changing source selections.
+5. Do not spend money, upgrade, disconnect sources, or publish any content without the applicable explicit user approval.
