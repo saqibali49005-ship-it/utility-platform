@@ -1698,3 +1698,46 @@ The only defensible build direction to test is a **project-level product and cos
 - DOE, Home Insulation guide: https://www.energy.gov/sites/default/files/2021-11/ES-HomeInsulation_081721E-a.pdf
 - Owens Corning AttiCat manufacturer coverage: https://www.owenscorning.com/en-us/insulation/products/atticat
 
+
+
+## 2026-11-16 — Insulation candidate competitive recheck: rejected (no defensible product gap)
+
+### What changed since the initial shortlist
+- Continued the requested feature-by-feature competitor validation before any preview authorization.
+- New/updated SERP evidence materially changes the decision: MesuPro's free insulation calculator was updated **2026-11-12** and now clearly documents multiple attic areas, product-specific manufacturer charts, existing-to-target R-value addition, bag count plus minimum thickness, editable coverage, and ventilation-area calculations. Its contractor insulation survey also covers attic, exterior/foundation walls, rim joists, air sealing, hazards and ventilation.
+- Metandum's current insulation category presents a focused suite of five separate calculators: **Insulation Bay Batt Cut Order**, **Separate Insulation Layer Pack**, **Pipe Insulation Wrap Roll Cut**, **Insulation Fill Bags from Installed Density**, and **Spray Foam Kit Yield**. This directly removes several of the workflow gaps that were tentatively considered for ZemTools.
+- Cinderblock's calculator already supports batts, rolls and blown-in; wall/ceiling/attic applications; multiple areas and exclusions; label-based package coverage or piece dimensions; and product/chart-specific blown-in estimates. Its separate Build plan provides job costing, so basic job costing is not a durable advantage for a new standalone calculator.
+- HomeEquityMath already pairs product-specific insulation package estimates with nearby store shopping/product prices, and separately offers installed-cost estimates for multiple insulation types and old-insulation removal.
+- BuildersCalcs publishes detailed manufacturer coverage and thickness/bag-count tables for multiple blown-in products, with explicit separation of bag count and minimum thickness.
+- A further current competitor, MegaCalcOnline, advertises batt/roll, blown-in and spray-foam quantity/cost views with side-by-side method comparison. Therefore a single interface combining these three broad insulation methods or a basic cost comparison is also not unique.
+
+### Feature comparison and product gap test
+| Capability | Current competitor coverage | ZemTools durable advantage? |
+|---|---|---|
+| Multiple zones / areas | MesuPro, Cinderblock and others | No |
+| Batt / roll / blown-in methods | Cinderblock, MegaCalcOnline | No |
+| Manufacturer chart and minimum-thickness checks | MesuPro, BuildersCalcs, Cinderblock | No |
+| R-value / existing-to-target planning | MesuPro, HomeEquityMath and others | No |
+| Batt cut-order / offcut handling | Metandum Bay Batt Cut Order; other batt tools | No proven gap |
+| Pipe-wrap roll cuts, separate layers, spray-foam kit yield | Metandum specialist tools | No longer a clean workflow gap |
+| Product costs / local shopping | HomeEquityMath; Cinderblock job-costing ecosystem; MegaCalcOnline comparison view | No |
+| One project combining all methods and quotes | Some room may exist in implementation details, but no durable user advantage has been proven against the active suite | Not enough to qualify |
+
+### Revised decision
+- **Rejected — do not build the Insulation Project Planner as a new ZemTools page.**
+- The original candidate had an external-demand signal, but first-party ZemTools GSC had no insulation query rows in the checked window (2026-10-17 to 2026-11-13, Pakistan excluded). More importantly, the updated competitive landscape now covers the plausible differentiators, including the recent multi-tool Metandum suite and MesuPro update.
+- This is not a claim that insulation has no search demand. It is a product decision: a clone or broad aggregation of existing features would not meet ZemTools' differentiation bar or Google people-first quality standard.
+- Do not repackage the same concept under a new URL or split it into thin attic/wall/pipe/spray-foam pages absent a materially new user problem and evidence.
+- No code, page, category, branch, PR, preview, sitemap or production change was created. All existing tools remain under their logged observation rules.
+- Next search should start with a fresh candidate rather than implement the rejected insulation concept. The existing weekly Pass-Only Tool Hunt remains the recurring discovery mechanism. No paid OpenSEO credits were used in this comparison.
+
+### Current comparison sources
+- MesuPro insulation calculator (updated 2026-11-12): https://www.mesupro.com/tools/insulation-calculator
+- MesuPro contractor insulation survey: https://www.mesupro.com/trades/insulation
+- Metandum insulation calculator suite: https://metandum.com/insulation/
+- Cinderblock insulation calculator: https://cinderblock.com/calculators/insulation-calculator/
+- HomeEquityMath batt insulation calculator: https://homeequitymath.com/insulation-calculator
+- HomeEquityMath blown-in calculator: https://homeequitymath.com/blown-in-insulation-calculator
+- HomeEquityMath installed cost calculator: https://homeequitymath.com/insulation-cost-calculator
+- BuildersCalcs insulation calculator: https://builderscalcs.com/calculators/insulation-calculator/
+- MegaCalcOnline insulation calculator: https://www.megacalconline.com/building/insulation-calculator.html
