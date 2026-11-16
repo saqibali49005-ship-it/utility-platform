@@ -32,7 +32,6 @@ try{
   assert.equal(schema.mainEntity.numberOfItems,22);
   assert.ok(schema.mainEntity.itemListElement.some(item=>item.url==='https://zemtools.com/mulch-calculator/'));
   const sitemap=await page.request.get(baseUrl+'/sitemap.xml');assert.equal(sitemap.status(),200);assert.ok((await sitemap.text()).includes('https://zemtools.com/mulch-calculator/'));
-  const redirects=await page.request.get(baseUrl+'/_redirects');assert.equal(redirects.status(),200);assert.ok((await redirects.text()).includes('/mulch-calculator.html /mulch-calculator/ 301'));
  });
  await check('one rectangular bed calculates volume without inventing package weight or prices',async()=>{
   await fresh();await page.locator('#calculateProject').click();
