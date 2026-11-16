@@ -1922,3 +1922,13 @@ The only defensible build direction to test is a **project-level product and cos
 - **Decision: audit only; no tool, title, description, content, internal link, sitemap or production change was made.** All existing published tools remain under the established observation/no-repeat rules. Reopen only on a reproducible defect, sustained query evidence, clear intent mismatch, or material SERP change.
 - Documentation-only PR #98: https://github.com/saqibali49005-ship-it/utility-platform/pull/98. Keep Foundation Check and Cloudflare PR Preview green before merge; the production deploy job must remain skipped.
 
+
+
+## 2026-11-17 — User instruction: zero-paid operating policy
+
+- User explicitly instructed that all future ZemTools work must use free methods only: **do not use or purchase any paid SEO credits, paid keyword metrics, paid SERP/API calls, subscriptions, plan upgrades, paid crawlers, or other paid services for this project.**
+- This is stricter than earlier wording that allowed paid spend with explicit authorization. Treat the zero-paid instruction as superseding that earlier condition unless the user later changes it.
+- Preferred evidence sources: connected Google Search Console and GA4 data already available at no additional charge, repository/source inspection, GitHub free workflows where within the existing plan, browser checks, public documentation and public SERP/web research that does not trigger paid APIs.
+- Never retry a paid or credit-consuming endpoint merely because a request was declined for insufficient credits. No keyword volume, KD, CPC, ranking-probability or competitor metrics should be represented as verified unless they can be obtained without paid usage.
+- If a task cannot be completed reliably with free sources, mark the relevant field **not verified / unavailable on free sources**, explain the limitation, and continue with the free parts. Do not purchase, upgrade, enable a trial, or ask an integration to incur charges.
+- Existing production safety rules remain unchanged: inspect first, use branch/PR/preview, run available checks, do not deploy to production without explicit user approval.
