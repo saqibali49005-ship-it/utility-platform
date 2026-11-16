@@ -66,6 +66,18 @@ try{
   assert.match(result,/Garden Shop/);
   assert.match(result,/34\.65/);
  });
+ await check('user-entered currency text is rendered as text, not interpreted as HTML',async()=>{
+  await fresh();
+  const product=page.locator('.product-card').first();
+  await product.locator('[data-product="volume"]').fill('2');
+  const offer=product.locator('.offer-card').first();
+  await offer.locator('[data-offer="currency"]').fill('<em>');
+  await offer.locator('[data-offer="price"]').fill('6');
+  await page.locator('#calculateProject').click();
+  const result=await page.locator('#projectResults').innerText();
+  assert.match(result,/<em> 30(?:\\.00)?/);
+  assert.equal(await page.locator('#projectResults em').count(),0);
+ });
  await check('bulk minimum and order increment are read independently from bag order rules',async()=>{
   await fresh();
   const product=page.locator('.product-card').first();
