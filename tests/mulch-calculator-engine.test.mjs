@@ -130,6 +130,47 @@ run('bag and bulk offers compare whole purchase totals including delivery and su
   assert.equal(group.quotes.find(q => q.id === 'bulk-b').deliveryFee, 40);
 });
 
+run('supplier order increments are counted from the stated minimum, not from zero', () => {
+  const priced = {
+    ...product,
+    offers: [{
+      id: 'min-three-step-two',
+      mode: 'bag',
+      pricePerPackage: 6,
+      currency: 'USD',
+      minimumQuantity: 3,
+      orderIncrement: 2
+    }]
+  };
+  const result = engine.calculateProject({ ...base, products: [priced] });
+  assert.equal(result.ok, true);
+  assert.equal(result.data.products[0].quotes[0].orderQuantity, 5);
+});
+
+run('already-at-target areas do not trigger supplier minimum purchases', () => {
+  const priced = {
+    ...product,
+    offers: [{
+      id: 'min-ten',
+      mode: 'bag',
+      pricePerPackage: 6,
+      currency: 'USD',
+      minimumQuantity: 10,
+      orderIncrement: 1
+    }]
+  };
+  const result = engine.calculateProject({
+    ...base,
+    products: [priced],
+    zones: [{ ...base.zones[0], targetDepth: 3, existingDepth: 4 }]
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.data.products[0].noPurchaseNeeded, true);
+  assert.equal(result.data.products[0].packagesRequired, 0);
+  assert.equal(result.data.products[0].quotes.length, 0);
+  assert.equal(result.data.products[0].bestOfferId, null);
+});
+
 run('supplier offers in different currencies are not ranked against each other', () => {
   const priced = {
     ...product,
