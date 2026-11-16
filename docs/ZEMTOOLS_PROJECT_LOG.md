@@ -1772,3 +1772,34 @@ The only defensible build direction to test is a **project-level product and cos
 - Until that measurement fix is verified, report GA4 results with a production-host filter and Pakistan excluded. Keep existing published tools in observation mode; do not repeat generic optimization of existing pages.
 - Observe the newly released Mulch Calculator separately after Google has had time to crawl/index it. No ranking, traffic, AdSense approval or revenue outcome is guaranteed.
 - **Status: Analytics snapshot reviewed and recorded; preview-host analytics cleanup is proposed / not implemented. No site code or production configuration was changed in this checkpoint.**
+
+
+## 2026-11-16 — GA4 preview-host bypass cleanup (PR #95)
+
+### Fresh analytics evidence and root-cause boundary
+- GA4 reporting window 2026-11-11 to 2026-11-15, with Pakistan excluded, showed **130 sessions on `zemtools.com` and 160 sessions across `*.pages.dev` preview/test/live-preview hostnames**. The earlier aggregate figure of approximately 289 active users / 290 sessions must not be described as genuine production audience growth.
+- Historical commit `ffd58c7811cc9fb214699d3f8ff1a88c46cc784c` added a production-host guard to the shared `master-ui.js` on **2026-11-14 13:45 UTC**. This means the GA4 reporting window straddles a period before and after that protection; older preview-host events may be historical data from before the guard was added.
+- A source scan of current repository HTML/JS identified four remaining pages with their own direct, unguarded Google tag snippets: About, Privacy, Contact and Terms. These snippets bypassed the shared production-only loader. Other scanned site pages use the shared loader and did not contain a duplicate direct GA4 configuration.
+- The hostname/page-path breakdown also contains preview-host page views for more than just those four paths. Therefore the four snippets are a **confirmed remaining bypass**, but the available historical data does **not** prove they caused all 160 preview sessions. Do not claim that PR #95 will erase historical events or that all preview contamination has been fully eliminated until a new post-release GA4 window is checked.
+
+### Isolated fix prepared
+- Branch: `fix/ga4-production-host-guard-2026-11-16`.
+- PR #95: https://github.com/saqibali49005-ship-it/utility-platform/pull/95.
+- Removed the direct Google tag + config blocks from:
+  - `about/index.html`
+  - `privacy/index.html`
+  - `contact/index.html`
+  - `terms/index.html`
+- These pages now rely on the shared `master-ui.js` loader, which initializes GA4 only for `zemtools.com` and `www.zemtools.com`. The privacy-policy wording and each page's content/SEO metadata were left unchanged.
+- Extended `tests/ga4-tool-tracking.browser.mjs` to check all four pages on the production host (GA4 initializes once) and on a `*.pages.dev` host (no GA4 initialization and no Google tag library request).
+
+### Verification and release boundary
+- Foundation Check run **43890013850**: **success**; all configured unit, browser, responsive, analytics, privacy and SEO regression steps completed with no failures. The expanded GA4 browser test completed successfully.
+- Cloudflare PR Preview workflow run **43890013911**: **success**. The isolated preview job completed; the production deploy job was **skipped**.
+- PR #95 is still **open and unmerged**. Preview URL: https://fix-ga4-production-host-guar.zemtools-review.pages.dev/ . Example review paths: `/about/`, `/privacy/`, `/contact/`, `/terms/`.
+- **Production was not changed.** Merge/deployment still requires the user's separate, explicit approval after reviewing the PR/preview.
+
+### Next measurement
+- After an explicitly approved production merge/deploy, check GA4 with Pakistan excluded and compare fresh hostname activity. Historical `*.pages.dev` data will remain in the reporting period; evaluate only new post-release dates.
+- If new preview-host events continue after the release, trace the remaining source before making any further analytics change. Keep the production-host filter on current business reporting until this is verified.
+- Status: **Isolated implementation and automated verification completed; user review / production approval pending; post-release analytics confirmation pending.**
