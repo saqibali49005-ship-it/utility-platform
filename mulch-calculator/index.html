@@ -337,7 +337,7 @@ function collectZones(){
 }
 function showError(box,message){box.textContent=message;box.classList.add('show');}
 function clearErrors(){['projectError','coverageError'].forEach(id=>{$(id).textContent='';$(id).classList.remove('show');});}
-function money(value,currency){return currency+' '+fmt(value,2);}
+function money(value,currency){return esc(currency)+' '+fmt(value,2);}
 function renderResults(data){
  const total=data.totalRequiredM3;
  const depthUnit=$('depthUnit').value;
