@@ -1932,3 +1932,24 @@ The only defensible build direction to test is a **project-level product and cos
 - Never retry a paid or credit-consuming endpoint merely because a request was declined for insufficient credits. No keyword volume, KD, CPC, ranking-probability or competitor metrics should be represented as verified unless they can be obtained without paid usage.
 - If a task cannot be completed reliably with free sources, mark the relevant field **not verified / unavailable on free sources**, explain the limitation, and continue with the free parts. Do not purchase, upgrade, enable a trial, or ask an integration to incur charges.
 - Existing production safety rules remain unchanged: inspect first, use branch/PR/preview, run available checks, do not deploy to production without explicit user approval.
+
+
+## 2026-11-17 — Free Google index inspection for all 22 tools
+
+- Used the connected Google Search Console URL Inspection API (free/no paid credits) on all 22 live calculator/tool URLs.
+- **22/22 returned PASS / Submitted and indexed**, robots.txt ALLOWED, INDEXING_ALLOWED, page fetch SUCCESSFUL, crawled as MOBILE, and Google-selected canonical matched the declared user canonical.
+- Last crawl timestamps and per-page outcomes are recorded in `docs/ZEMTOOLS_KEYWORD_PAGE_AUDIT_2026-11-17.md` under “Google Search Console URL Inspection — 22/22 tool pages indexed”. Some URLs were last crawled in September; indexed does not mean recently recrawled after later content changes.
+- Search Console returned `VERDICT_UNSPECIFIED` for mobile usability. Do not claim mobile usability approval from this inspection. Breadcrumb rich-results output includes an unnamed item; no rich-result display or ranking benefit is claimed.
+- **Decision:** no index resubmission or page edit is justified. No broad indexing failure is blocking the 22-tool set; next growth work should focus on query relevance, ranking depth, competition/authority and CTR evidence. Keep existing observation freezes.
+- This was a free, read-only inspection. No paid credits, source changes, metadata edits, sitemap edits, internal-link changes or production deployments were made.
+- Documentation-only branch: `docs/2026-11-17-google-index-inspection`; CI and preview checks required before merge.
+
+
+## 2026-11-17 — Free GA4 measurement-health check
+
+- Checked the connected GA4 Admin property `Zemtools Website` (`properties/563701545`) using the free measurement-health endpoint; no paid credits used.
+- One web stream: `ZemTools`, measurement ID `G-LX61P24FYK`; Admin API reported **0 setup issues**. Enhanced Measurement settings for scrolls, outbound clicks, site search, video engagement, downloads, page changes and form interactions are enabled.
+- Three event-scoped custom dimensions exist: `tool_name`, `tool_path`, `action_type`. One key event, `purchase`, is configured. Do not describe this as a successful calculation or real purchase; successful calculator result events are not reliably mapped yet.
+- GA4 web-stream default URI is `https://www.zemtools.com`, while repository CNAME/canonical URLs use `zemtools.com` without www. Record as a non-blocking configuration discrepancy to verify; no setting or redirect changed. This does not itself prove broken tracking.
+- Measurement-health checks configuration only. It does not establish that current genuine production sessions are being captured, and it does not apply the project's Pakistan exclusion / production-host reporting guardrail. Continue to use production hostname + Pakistan exclusion for audience reporting.
+- No GA4 setting, event, custom definition, source, code or production configuration changed. This is an observation for a future separately approved task if real evidence shows a problem.
