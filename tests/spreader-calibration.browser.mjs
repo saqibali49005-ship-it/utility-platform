@@ -46,7 +46,7 @@ try {
     assert.equal(await page.locator('a[href*="agrilifeextension.tamu.edu"][href$="spreadercalibration.pdf"]').count(), 1);
   });
 
-  await check('category and all-tools discovery pages link this tool and directory schema matches 21 tools', async () => {
+  await check('category and all-tools discovery pages link this tool and directory schema matches 22 tools', async () => {
     const categoryResponse = await page.request.get(baseUrl + '/home-construction/');
     const categoryHtml = await categoryResponse.text();
     assert.equal(categoryResponse.status(), 200);
@@ -56,13 +56,13 @@ try {
     const directoryHtml = await directoryResponse.text();
     assert.equal(directoryResponse.status(), 200);
     assert.ok(directoryHtml.includes('href="/spreader-calibration-calculator/"'));
-    assert.ok(directoryHtml.includes('All 21 tools are linked directly above.'));
+    assert.ok(directoryHtml.includes('All 22 tools are linked directly above.'));
     const marker = '<script type="application/ld+json">';
     const start = directoryHtml.indexOf(marker);
     const end = directoryHtml.indexOf('</script>', start);
     assert.ok(start >= 0 && end > start);
     const listSchema = JSON.parse(directoryHtml.slice(start + marker.length, end));
-    assert.equal(listSchema.mainEntity.numberOfItems, 21);
+    assert.equal(listSchema.mainEntity.numberOfItems, 22);
     assert.equal(listSchema.mainEntity.itemListElement[0].url, 'https://zemtools.com/spreader-calibration-calculator/');
   });
 
