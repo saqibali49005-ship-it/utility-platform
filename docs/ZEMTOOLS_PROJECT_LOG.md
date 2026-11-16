@@ -1569,3 +1569,10 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - The same release candidate had passed Foundation Check and Cloudflare PR preview before merge, including the new GA4 search/privacy/validation tests and the public issue privacy regression.
 - Observe GA4 after real usage begins, maintaining the standing Pakistan exclusion in reports. Do not infer visits, rankings, revenue or successful calculator outcomes from deployment success alone.
 - Successful calculation-result events across all tools remain unimplemented; only search intent and native constraint-validation errors were added in this release.
+
+### Master-plan completion and anti-repetition register
+- **Completed — do not repeat:** GA4 search-intent tracking for homepage, shared header and All Tools directory; zero-result search tracking; privacy-filtered search terms; native calculator validation-error tracking; and privacy-safe public Report a Problem drafts. These items are implemented, merged in PR #93 and live in production.
+- **Completed verification:** production Worker deployment run `43788487124` succeeded; post-deploy Live Redirect Smoke Test `43788487202` succeeded; main-branch Foundation Check `43788487200` completed successfully. The isolated preview/browser regressions passed before release.
+- **Anti-repetition rule:** do not re-implement, re-audit or re-open these same changes as routine work. Revisit only for a reproducible bug/regression, a specific user-reported problem, or new evidence that demonstrates a material gap.
+- **Observation only:** allow real usage to accumulate, then review GA4 events with Pakistan excluded. Deployment success is not evidence of traffic, rankings, revenue or successful calculations.
+- **Known separate gap — not included in this completed release:** reliable successful-result events for each calculator have not been implemented. Do not describe existing `tool_calculate` / `tool_generate` clicks as successful calculations. Consider result tracking only as a separately scoped task after each tool's true success/error state can be mapped safely.
