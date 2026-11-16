@@ -1803,3 +1803,24 @@ The only defensible build direction to test is a **project-level product and cos
 - After an explicitly approved production merge/deploy, check GA4 with Pakistan excluded and compare fresh hostname activity. Historical `*.pages.dev` data will remain in the reporting period; evaluate only new post-release dates.
 - If new preview-host events continue after the release, trace the remaining source before making any further analytics change. Keep the production-host filter on current business reporting until this is verified.
 - Status: **Isolated implementation and automated verification completed; user review / production approval pending; post-release analytics confirmation pending.**
+
+
+## 2026-11-16 — PR #95 production release completed
+
+**This release record supersedes the earlier same-day PR #95 status lines above that said production approval was pending.**
+
+- User explicitly approved production release in chat on 2026-11-16.
+- PR #95 was squash-merged at **2026-11-16 15:20:40 UTC**. Merge commit / current main release SHA: `f586be4a70d4ecf4db6f40ba6c5f8025e6b0df25`.
+- Cloudflare Production Deploy workflow run **43895321140** (run #334) completed with **success** at 2026-11-16 15:21:06 UTC. The `wrangler deploy` step succeeded and the post-deploy live redirect/canonical/robots/sitemap verification step succeeded.
+- Live Redirect Smoke Test workflow run **43895321851** completed with **success**.
+- GitHub Pages build/deployment run **43895319401** completed with **success**.
+- Live production source verification was performed for:
+  - `https://zemtools.com/about/`
+  - `https://zemtools.com/privacy/`
+  - `https://zemtools.com/contact/`
+  - `https://zemtools.com/terms/`
+- All four live pages show the shared `master-ui.js` loader, contain no direct inline `gtag('config', 'G-LX61P24FYK')` configuration, and load the Google tag library once through the shared loader on the production host. This confirms the deployed markup/runtime path uses the intended central analytics initialization rather than each page's old direct snippet.
+- Pre-merge verification remains recorded above: PR Preview succeeded, and Foundation Check run **43891122495** passed, including the expanded GA4 browser regression tests for production vs `*.pages.dev` behavior.
+- Post-merge Foundation Check run **43895320861** was still running when this release note was authored; monitor its terminal result separately. This does not change the already-successful Cloudflare production deployment.
+- **Production release status: LIVE and deployment verified.** The four-page direct GA4 bypass cleanup is complete.
+- **Remaining measurement task:** after sufficient new data accumulates, compare only post-release dates in GA4 with Pakistan excluded and review the `hostname` dimension. Historical `*.pages.dev` events remain in past reports and must not be interpreted as current production traffic. The historical 160 preview sessions were not all attributable to these four direct snippets.
