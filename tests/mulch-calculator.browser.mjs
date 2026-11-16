@@ -6,7 +6,7 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 const page=await browser.newPage({viewport:{width:1365,height:900}});
 const failures=[];let passed=0;
 async function check(name,fn){try{await fn();passed++;console.log('PASS',name);}catch(error){failures.push({name,error:error.message});console.error('FAIL',name,error.message);}}
-async function fresh(){await page.goto(baseUrl+'/mulch-calculator/',{waitUntil:'domcontentloaded'});await page.locator('#zoneList .zone-card').waitFor();}
+async function fresh(){await page.goto(baseUrl+'/mulch-calculator/',{waitUntil:'domcontentloaded'});await page.locator('#zoneList .zone-card').waitFor();await page.locator('header.site-header[data-zem-unified="1"]').waitFor();await page.waitForFunction(()=>[...document.styleSheets].some(sheet=>sheet.href&&sheet.href.includes('master-header.css')));}
 
 try{
  await fresh();
