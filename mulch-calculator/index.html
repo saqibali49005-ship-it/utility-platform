@@ -272,9 +272,9 @@ function addOffer(card,data){
  '<div class="field"><label>Delivery / shipping</label><input data-offer="deliveryFee" type="number" min="0" step="any" value="'+esc(d.deliveryFee??0)+'"></div>'+
  '<div class="field"><label>Tax (%)</label><input data-offer="taxPercent" type="number" min="0" max="100" step="any" value="'+esc(d.taxPercent??0)+'"></div>'+
  '<div class="field bag-only"><label>Minimum bags</label><input data-offer="minimumQuantity" type="number" min="0" step="any" value="'+esc(d.minimumQuantity??0)+'"></div>'+
- '<div class="field bag-only"><label>Bag order increment</label><input data-offer="orderIncrement" type="number" min="0" step="any" value="'+esc(d.orderIncrement??1)+'"></div>'+
+ '<div class="field bag-only"><label>Bag order increment</label><input data-offer="orderIncrementBag" type="number" min="1" step="any" value="'+esc(d.orderIncrement??1)+'"></div>'+
  '<div class="field bulk-only" hidden><label>Minimum bulk volume</label><input data-offer="minimumVolume" type="number" min="0" step="any" value="'+esc(d.minimumVolume??0)+'"></div>'+
- '<div class="field bulk-only" hidden><label>Bulk order increment</label><input data-offer="orderIncrement" type="number" min="0" step="any" value="'+esc(d.orderIncrementBulk??0)+'"></div>'+
+ '<div class="field bulk-only" hidden><label>Bulk order increment</label><input data-offer="orderIncrementBulk" type="number" min="0" step="any" value="'+esc(d.orderIncrementBulk??0)+'"></div>'+
  '</div><p class="hint">Leave the price blank until you have a current supplier quote. Taxes are applied to the entered material subtotal plus delivery.</p>';
  if(d.mode)offer.querySelector('[data-offer="mode"]').value=d.mode;
  card.querySelector('.offer-list').appendChild(offer);syncOffer(offer);
@@ -318,7 +318,7 @@ function collectProducts(){
   const offers=[...card.querySelectorAll('.offer-card')].map(offer=>{
    const get=name=>offer.querySelector('[data-offer="'+name+'"]')?.value??'';
    const mode=get('mode');
-   return {id:offer.dataset.id,supplier:get('supplier'),mode,currency:get('currency'),pricePerPackage:mode==='bag'?get('price'):undefined,pricePerVolume:mode==='bulk'?get('price'):undefined,priceVolumeUnit:get('priceVolumeUnit'),deliveryFee:get('deliveryFee'),taxPercent:get('taxPercent'),minimumQuantity:get('minimumQuantity'),minimumVolume:get('minimumVolume'),orderIncrement:mode==='bag'?get('orderIncrement'):get('orderIncrement'),orderIncrementBulk:get('orderIncrementBulk')};
+   return {id:offer.dataset.id,supplier:get('supplier'),mode,currency:get('currency'),pricePerPackage:mode==='bag'?get('price'):undefined,pricePerVolume:mode==='bulk'?get('price'):undefined,priceVolumeUnit:get('priceVolumeUnit'),deliveryFee:get('deliveryFee'),taxPercent:get('taxPercent'),minimumQuantity:get('minimumQuantity'),minimumVolume:get('minimumVolume'),orderIncrement:mode==='bag'?get('orderIncrementBag'):get('orderIncrementBulk')};
   });
   const basis=val('basis');
   return {id:card.dataset.id,name:val('name'),type:val('type'),bag:basis==='coverage'?{basis:'coverage',coverageArea:val('coverageArea'),coverageAreaUnit:val('coverageAreaUnit'),coverageDepth:val('coverageDepth'),coverageDepthUnit:val('coverageDepthUnit')}:{basis:'volume',volume:val('volume'),volumeUnit:val('volumeUnit')},offers};
