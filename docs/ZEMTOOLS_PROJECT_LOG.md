@@ -2109,3 +2109,179 @@ The following tasks were examined against current public search results and the 
 ### Next action
 - Use the GSC Top-10/Top-20 query/page clusters as the first seed list for the next research pass. For each cluster, investigate at most a small number of genuinely adjacent user jobs, check their current SERPs and direct competitors, and surface only candidates that pass the full 100-tool acceptance bar. Do not start coding solely from a rank signal.
 
+## 2026-11-17 — Full Top-10 / Top-20 reference keyword inventory and comparable-keyword research
+
+### Scope and exact data
+- Applied the user's clarified method: treat ZemTools' own Top-10 / Top-20 query history as a **reference profile** for finding new keywords with comparable intent specificity, opportunity shape and rankability—not as a list of URLs to replicate.
+- Connected property: sc-domain:zemtools.com; Search type: Web; final data; Pakistan excluded.
+- Window: **2026-08-17 through 2026-11-14**.
+- Query-only report, average position 1–10: **47 unique queries, 124 visible query impressions, 0 clicks**.
+- Query-only report, average position 10.01–20: **20 unique queries, 61 visible query impressions, 0 clicks**.
+- Combined: **67 unique queries, 185 visible query impressions, 0 clicks**.
+- The separate query/page report returned **73 query/page pairs and 189 pair-level impressions**. Difference from the 67-query / 185-impression query-only table occurs because some query strings (notably the branded query) were attributed to more than one URL. Use query-only numbers for this unique keyword inventory; use query/page pairs to understand which current page Google associated with the query.
+- These are impressions for ZemTools only, **not total market search volume**. A query with one impression is an exploratory observation, not proof of demand. Anonymized queries are also not shown in the query table.
+- Average position is not a fixed live rank. Google defines it as the average of the topmost position occupied by a site/page over impressions; the actual position varies across searches, context and devices. Clicks, impressions and trend history must accompany it.
+
+### A. Full unique-query inventory — average position 1–10
+Format: exact query | impressions | average position | current page.
+
+| Query | Impr. | Avg. pos. | Current page |
+|---|---:|---:|---|
+| 0.2929 to 4 significant figures 45.51 average height calculation | 7 | 2.7 | /calculator.html |
+| 12.023 to 3 significant figures | 1 | 8 | /calculator/ |
+| 85279 to 2 significant figures | 1 | 1 | /calculator/ |
+| 90 times 1.25 | 1 | 3 | /time-calculator/ |
+| addition sig fig calculator | 1 | 7 | /calculator.html |
+| aggregate calculator gravel | 1 | 5 | /gravel-calculator/ |
+| aggregate calculator online | 1 | 5 | /gravel-calculator/ |
+| calculating significant figures calculator | 1 | 4 | /calculator.html |
+| calculator addition subtraction | 1 | 10 | /math-science/ |
+| clock times calculator | 1 | 1 | /time-calculator/ |
+| duplicate line remover | 1 | 7 | /duplicate-line-remover/ |
+| duplicate line remover online | 4 | 7 | /duplicate-line-remover/ |
+| duplicate remover online | 1 | 10 | /duplicate-line-remover/ |
+| fence lumber calculator | 1 | 3 | /fence-calculator/ |
+| fence material and post calculator | 6 | 7.8 | /fence-calculator/ |
+| fence material calculator | 16 | 6.8 | /fence-calculator/ |
+| gravel base calculator | 10 | 5.3 | /gravel-calculator/ |
+| gravel calculator in tons | 11 | 9.8 | /gravel-calculator/ |
+| gravel coverage per ton | 1 | 9 | /gravel-calculator/ |
+| how many significant digits calculator | 2 | 1 | /calculator.html |
+| how many significant figures calculator | 1 | 6 | /calculator.html |
+| how to calculate fence materials | 1 | 2 | /fence-calculator/ |
+| how to calculate fence panels | 3 | 5 | /fence-calculator/ |
+| is it calculator | 1 | 9 | /math-science/ |
+| kábel méretezés kalkulátor | 1 | 10 | /wire-size-calculator/ |
+| line break remover online | 1 | 8 | /remove-line-breaks/ |
+| online text format remover | 1 | 3 | /text-cleaner/ |
+| paint calculator | 1 | 8 | /paint-calculator.html |
+| post hole depth calculator | 2 | 7 | /fence-calculator/ |
+| quikrete fence post depth calculator | 1 | 6 | /fence-calculator/ |
+| remove duplicate lines online | 12 | 9.6 | /duplicate-line-remover/ |
+| round to significant figures calculator | 2 | 8 | /calculator.html |
+| sakrete calculator for post holes | 1 | 8 | /fence-calculator/ |
+| sig fig calculator online | 1 | 5 | /calculator.html |
+| significant figure calc | 1 | 6 | /calculator.html |
+| significantfigurescalcula28233.uzblog.net | 1 | 3 | /calculator.html |
+| test time calculator | 2 | 10 | /time-calculator/ |
+| time calculator and time addition tool | 1 | 8 | /time-calculator/ |
+| time calculator b | 1 | 4 | /time-calculator/ |
+| time calculator calculator | 1 | 9 | /time-calculator/ |
+| time correction | 1 | 2 | /time-calculator/ |
+| time difference calculator time math | 3 | 9.3 | /math-science/ |
+| time maths calculator | 1 | 1 | /time-calculator/ |
+| wire gauge calculator 12v | 1 | 7 | /wire-size-calculator/ |
+| wood fence material calculator | 11 | 4.6 | /fence-calculator/ |
+| workday calculator | 1 | 5 | /business-hours-calculator/ |
+| zemtools | 1 | 1 | / (also surfaced on other branded/navigation URLs in the query/page view) |
+
+### B. Full unique-query inventory — average position 10.01–20
+
+| Query | Impr. | Avg. pos. | Current page |
+|---|---:|---:|---|
+| 3849 to 2 significant figures | 1 | 13 | /calculator/ |
+| add hours to time calculator | 1 | 20 | /time-calculator/ |
+| adding time on a calculator | 1 | 18 | /time-calculator/ |
+| air compressor wire size calculator | 4 | 16 | /wire-size-calculator/ |
+| coverage calculator for gravel | 2 | 10.5 | /gravel-calculator/ |
+| duplicate line remover tool | 3 | 11.7 | /duplicate-line-remover/ |
+| electrical conduit fill calculator | 1 | 19 | /energy-electrical.html |
+| equation of time calculator | 2 | 10.5 | /math-science/ |
+| evaluate 724mm/41 to three significant figures | 2 | 14 | /calculator/ |
+| gravel calculator tons | 21 | 10.5 | /gravel-calculator/ |
+| gravel tons to cubic yards | 1 | 14 | /gravel-calculator/ |
+| how to figure yards of rock | 1 | 15 | /gravel-calculator/ |
+| metal fence calculator | 1 | 11 | /fence-calculator/ |
+| paint coverage calculator | 1 | 20 | /paint-calculator.html |
+| raceway fill calculator | 1 | 14 | /conduit-fill-calculator/ |
+| remove duplicate lines | 3 | 11 | /duplicate-line-remover/ |
+| report 0.02315621 to 3 sig figs. | 2 | 16.5 | /calculator/ |
+| round 25446 to 1 significant figure | 1 | 16 | /calculator.html |
+| significant figures calculator | 11 | 16.9 | /calculator.html |
+| wire amp calculator | 1 | 19 | /wire-size-calculator/ |
+
+### C. What the seed keywords tell us about potential, intent and competition
+
+| Reference cluster | Observed GSC signal | Intent | Current SERP competition (qualitative) | What it teaches us |
+|---|---|---|---|---|
+| Fence materials/posts | 10 query rows, 43 pair-level impressions | Tool-seeking / project material take-off | **High**: current direct calculators estimate posts, rails, pickets, post length/burial depth, concrete bags and costs | Specific project inputs and purchasable output are strong query patterns, but exact fence/post sub-URLs would duplicate the current tool and strong competitors. |
+| Gravel / aggregate / tons | 9 query rows, 49 pair-level impressions | Tool-seeking / quantity conversion / buying material | **High**: several dedicated calculators cover volume, tons, density, compaction, waste, price and take-off | Users want both a physical quantity and a supplier-ready unit. Do not split tons, base, coverage or conversion into separate pages. |
+| Significant figures / numeric examples | 18 query rows across /calculator.html and /calculator/, 35 pair-level impressions | Educational calculation / rounding / precision | **High** on the head term: Pearson plus multiple exact calculators; numeric example queries often represent one-off tasks | Exact calculations can surface at strong average positions, but individual math examples are not separate tool opportunities. |
+| Duplicate-line removal | 6 query rows, 24 pair-level impressions | Immediate online text processing | **High**: many new browser-local tools offer keep-first/last, duplicates-only, unique-only, case/whitespace options and file handling | Clear “do this now” intent is valuable. A new text tool needs a different job, not another duplicate-line variant. |
+| Time / workday | Time Calculator: 10 query rows and 11 pair-level impressions; Math & Science also received time-related queries | Duration, time addition/difference and work scheduling | **Moderate–high**: direct time-difference, timesheet and work-hour tools are established | Exact operation modifiers help clarify intent; do not separate synonyms or reopen the recently updated time pages. |
+| Wire / electrical | Wire Size: 4 query rows, 7 pair-level impressions; category and Conduit pages add small signals | Appliance-specific conductor sizing / conduit or raceway fill | **Moderate–high** and technically sensitive: specialist sizing tools and code references exist | A specific application modifier can expose a niche query, but it does not justify another overlapping wire-size page or an unverified electrical design tool. |
+| Paint / line-break / text-format | Each query family has only 1–2 impressions | Material coverage or one-step text cleanup | **High or crowded at broad intent level**; many free tool suites cover the common jobs | Exploratory only; not a demand case for separate pages. |
+| Equation-of-time / odd or branded queries | Very small samples, often 1–2 impressions | Mixed, sometimes ambiguous or navigational | Not enough evidence for a meaningful competition judgement | Do not use low-volume noise, misspellings, brand queries, or individual numeric expressions as a tool brief. |
+
+**Competition evidence sampled from current public results**
+- Fence: CalcFence's updated calculator covers posts, rails, pickets, post depth, concrete bag quantities and fasteners; FencingCalcs exposes a broad suite of fence material and cost calculators.
+- Gravel: MaterialTotals, Tool Belt Calc and Nest Quantum provide direct tonnage/volume calculators, editable density or waste assumptions and supplier-oriented outputs.
+- Significant figures: Pearson's calculator supports count, rounding and arithmetic with visual explanations; OpenWorkstand has a multi-number and CSV workflow.
+- Duplicate lines: IdeaFactory Lab, Hirantha, BelayTab, WerklyTools, ToolPlank and TextEditor.com are direct examples of current tools with overlapping functionality.
+- Time: TimeDifference.io explicitly handles overnight intervals, decimal hours, minutes and seconds.
+- Air compressor wire: GetAirCompressor.com now has a dedicated 2026 compressor breaker/wire size calculator based on motor horsepower, voltage and NEC motor rules.
+
+### D. Wide research: new keyword families with a similar tool-seeking profile
+
+These are independent market-research comparisons, not first-party ZemTools queries. Public competitor checks were made on the current search results.
+
+| Candidate keyword family | Similarity to our reference profile | Current competition and user intent | Decision |
+|---|---|---|---|
+| Roof pitch calculator / rafter length calculator | Exact, task-specific calculator intent; a third-party Ahrefs article (published about four months before this review) gives a US benchmark of roughly 11,000 searches and KD 13 for the broad roof-pitch term. These numbers are not a current ZemTools metric. | Clogik and OpenWorkstand have direct roof pitch calculators; FieldCalc has a detailed rafter-length tool; larger roofing calculator hubs also cover the task. Rise/run, angle, slope, rafter length and area are already served. | **Watchlist only / not approved.** Looks similar in keyword shape, but the SERP gap and two durable differentiators are not proven. |
+| Deck material calculator | Ahrefs' article gives a US benchmark around 1,200 searches and KD 9 for the broad term; this is external historical data, not an OpenSEO or GSC metric. | DeckMath has 121 calculators and 3D/project output; BuildPlot3D, Business-Opt and The Toolbox cover board, joist, screw and post take-off. | **Rejected for a new tool in this cycle.** Strong exact competition and close adjacency to the existing Deck Joist Blocking tool. |
+| Roof sheathing / plywood-for-roof calculator | Very specific purchase-planning intent, similar to gravel/material take-off. | At least six direct tools/pages are present: RoofingCalculator.io, Construclytic, HomeEquityMath, SmartCutList, Werx, MotionShine, Nest Quantum and others. Some include sheet count, pitch, waste, framing, H-clips, nails, underlayment, cost or cut lists. | **Rejected.** Direct result set is already crowded and feature-rich. |
+| Solar string sizing / PV array calculator | Narrow, actionable tool-seeking query, similar to the appliance-specific wire-size seed. | PowerTotals, Sandip Paudel, SolarYP, Voltfield, Wattbench, StringCalculator and Solispec already cover series/parallel layout, cold Voc, hot Vmp, MPPT windows and inverter limits. | **Rejected.** High technical and electrical-safety burden, plus multiple direct competitors. |
+| CSV deduplicate by selected column / remove duplicate CSV rows | Adjacent to the strong duplicate-line query but a distinct tabular-data task. | Dedupe.dev, Minitool, CSVViewerOnline, FindUtils, MediaZuno, OnSumo and OpenWorkstand provide local CSV/XLSX parsing, selected-key dedupe, keep-first/last and exports. | **Rejected for now.** Many direct current tools; no first-party query cluster for this task. |
+| Sort lines alphabetically online | Clear “do it now” text utility intent, similar to duplicate-line removal. | Toolcore, Tolz, ToolsOnDuty, Aveco, Tezmy, ponderloop, TinyToolz, Don's Tools and Privvert already provide this operation, often bundled with dedupe and cleanup. | **Rejected.** A crowded utility feature and too close to the existing line-tools cluster. |
+| Drip edge / ridge vent calculator | Specific roof-material quantity intent, similar to fence/gravel material take-off. | RooferTX, The Tool Mill, Construclytic and BuildMeter have direct drip-edge/ridge-vent tools; broader roofing suites also include them. | **Not qualified.** Exact competitors exist; no demonstrated gap or first-party demand. |
+| Metal roof panel calculator | Product/material count and supplier-planning intent. | CalcWebTools, Roofings Calculator, BuildersCalcs, HomeEquityMath and RoofingCalculator.io provide panels, lengths, screws, trim, closure and cut-list outputs. | **Rejected.** Strong direct competition. |
+| Model railroad turnout geometry calculator | Very niche exact calculator intent, potentially similar to low-volume long-tail searches. | ModelRailCalc currently offers 14 model-railroad calculators including turnout geometry, track grade, radius and scale conversion. The topic is outside ZemTools' current four core category families and no credible demand level was established. | **Do not promote.** Category fit and demand are not proven. |
+
+### E. Reference interpretation and decision
+
+1. The Top-10/Top-20 data shows the query profile that has already caused Google to surface ZemTools: direct calculator/tool intent, narrow practical problem, often material- or operation-specific, and a clearly understood output.
+2. The strongest examples have only **6–21 impressions over 90 days** for the individual query strings. This is a useful relevance signal, not proof of large traffic potential. The visible query-only rows had no clicks.
+3. Current direct competition is high for the strongest seed clusters: fence material, gravel, significant figures and duplicate-line removal. Therefore, ranking in the Top 10/20 does not mean the query itself has low competition or that ZemTools has a proven market-size advantage.
+4. The user's desired strategy is to find new keywords with a similar task-seeking shape but preferably lower or moderate competition. Do not require the exact same category or formula; require similar search specificity and clear task intent, then independently verify demand, competition, uniqueness, correctness and business value.
+5. External Ahrefs examples are a benchmark for how niche calculator terms can sometimes combine specificity with lower third-party KD. They do **not** establish exact current volume or difficulty for new candidate terms and must not override live SERP review.
+6. **No new tool is approved from this wider comparison.** Roof pitch/rafter work is retained only as a research watchlist item; roof sheathing, deck materials, PV string sizing, CSV dedupe, text sorting, drip edge, ridge vent and metal roofing are rejected/not qualified for the reasons above.
+7. This no-build decision does not stop expansion toward 100. It means the candidate set has not yet produced a defensible opportunity at the requested quality/competition level.
+
+### F. Exact next research method
+- Use the 67-keyword inventory above as the reference dataset.
+- Prioritize the eight strongest human-intent examples (fence material, wood fence material, fence material and post, gravel in tons, gravel base, gravel tons, remove duplicate lines online, significant figures calculator); exclude the malformed/ambiguous numeric and brand/noise query examples from user-task modelling.
+- Extract the *shape* of the queries: product/task + calculator/tool, use-case modifier, output/unit modifier, and one-step task verb.
+- Generate candidate topics in fresh user-task clusters, not synonyms or adjacent URLs for the same task.
+- Compare each new topic against current direct SERPs and require at least two lasting ZemTools advantages. A current low third-party KD figure alone is not enough.
+- Do not use paid volume/KD/CPC data under the zero-paid rule. Record demand as verified first-party, repeated public problem evidence, or unknown—never invent a volume estimate.
+- Surface only candidates that are comparable in specificity and user intent, have a credible demand basis, show a manageable live SERP, and pass the current 100-tool acceptance criteria.
+- Continue with the same PR #103 documentation branch; do not create a second master-plan file. No implementation, catalog, category, sitemap, preview, or production change is authorized by this research entry.
+
+### Sources reviewed for the comparative research
+- Ahrefs, The Free Tools SEO Strategy: https://ahrefs.com/blog/the-free-tools-seo-strategy/
+- CalcFence: https://www.calcfence.com/calculators/wood-fence-calculator
+- FencingCalcs: https://fencingcalcs.com/
+- MaterialTotals: https://materialtotals.com/gravel-calculator/
+- Tool Belt Calc: https://toolbeltcalc.com/gravel-calculator
+- Nest Quantum gravel calculator: https://nestquantum.com/calculators/gravel-calculator/
+- Pearson Significant Figures Calculator: https://www.pearson.com/channels/calculators/significant-figures-calculator
+- OpenWorkstand Significant Figures Calculator: https://www.openworkstand.com/sig-fig-calculator
+- Hirantha Duplicate Line Remover: https://hirantha.me/tools/remove-duplicate-lines
+- IdeaFactory Lab: https://lab.ideafactorys.com/remove-duplicate-lines/
+- GetAirCompressor wire/breaker calculator: https://getaircompressor.com/air-compressor-breaker-wire-size-calculator/
+- TimeDifference.io: https://timedifference.io/
+- Roof pitch examples: https://tools.clogik.com/roof-pitch-calculator ; https://www.openworkstand.com/roof-pitch-calculator ; https://fieldcalc.net/rafter-length-calculator
+- Roof sheathing examples: https://roofingcalculator.io/calculators/roof-sheathing-calculator ; https://construclytic.com/calculators/roofing/roof-sheathing ; https://homeequitymath.com/roof-sheathing-calculator ; https://smartcutlist.com/tools/plywood-calculator/roof
+- Solar string tools: https://powertotals.com/solar-panel-string-calculator/ ; https://sandippaudel.com/tools/solar-string-sizing-calculator/ ; https://solaryp.com/solar-tools/solar-panel-string-calculator/ ; https://voltfield.org/calculators/solar-string.html ; https://wattbench.ai/solar-string-sizing-calculator ; https://stringcalculator.com/ ; https://solispec.com/en/calculators/strings
+- CSV tools: https://dedupe.dev/ ; https://minitool.io/tools/csv-deduplicate ; https://csvvieweronline.com/csv-dedupe ; https://findutils.com/convert/csv-dedupe/ ; https://www.openworkstand.com/dedupe-csv
+- Sorting tools: https://toolcore.dev/tools/sort-lines ; https://tolz.me/text/sort-lines ; https://aveco.app/en/tools/sort-lines-alphabetically
+- Roofing accessories: https://roofertx.net/tools/drip-edge-calculator/ ; https://thetoolmill.com/tools/drip-edge-length-calculator ; https://construclytic.com/calculators/roofing/drip-edge ; https://construclytic.com/calculators/roofing/ridge-vent ; https://buildmeter.net/ridge-vent-calculator/
+- Model railroad tools: https://modelrailcalc.com/calculators/
+- Google Search Console definition of impressions and average position: https://support.google.com/webmasters/answer/7042828?hl=en
+
+### Status and safety
+- Research/documentation only. No existing page or tool reopened, no new candidate implementation, code, feature branch for product development, catalog, category, URL, internal link, sitemap, preview or production deployment.
+- No paid SEO credit, paid tool, or paid metric used. External volume/KD values are cited only as historical third-party examples where explicitly stated.
+- Existing observation freezes and anti-repetition rules remain active, including Fence, Gravel, Time, Significant Figures, Wire Size, Conduit Fill and recently released tools.
+- This entry is being added to the existing documentation-only PR #103 branch. PR #103 remains unmerged; production deployment remains skipped.
+
