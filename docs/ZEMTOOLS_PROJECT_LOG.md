@@ -1953,3 +1953,64 @@ The only defensible build direction to test is a **project-level product and cos
 - GA4 web-stream default URI is `https://www.zemtools.com`, while repository CNAME/canonical URLs use `zemtools.com` without www. Record as a non-blocking configuration discrepancy to verify; no setting or redirect changed. This does not itself prove broken tracking.
 - Measurement-health checks configuration only. It does not establish that current genuine production sessions are being captured, and it does not apply the project's Pakistan exclusion / production-host reporting guardrail. Continue to use production hostname + Pakistan exclusion for audience reporting.
 - No GA4 setting, event, custom definition, source, code or production configuration changed. This is an observation for a future separately approved task if real evidence shows a problem.
+
+## 2026-11-17 — Low-competition preference and new-tool research batch
+
+### User direction
+- User reaffirmed the long-term expansion goal toward **100 useful tools** and asked that research prioritize opportunities with **lower competition or a more credible chance to rank**.
+- Apply this preference in candidate selection: favor low-to-moderate competition, focused long-tail intent, and a specific underserved user task. Moderate competition remains acceptable where ZemTools can offer a clear, durable advantage. Competition level alone is not proof of rankability; demand, usefulness, intent fit, differentiation, accuracy, and no-cannibalization checks remain mandatory.
+- Do not claim exact keyword difficulty, volume, CPC, ranking probability, or a guaranteed top-10 route from free public SERP inspection. Those paid metrics remain unavailable under the zero-paid rule.
+
+### First-party demand check
+- Connected Search Console project: ZemTools; property `sc-domain:zemtools.com`.
+- Date range: **2026-10-17 through 2026-11-14**, Web search, final data, **Pakistan excluded**.
+- Retrieved **242 query rows**. The query set did not show a convincing cluster for the newly screened candidate tasks listed below. This is an absence of a first-party signal in this selected window; it does not establish that external market demand is zero.
+- The Pakistan-excluded date aggregation for the same period was 1,274 impressions and 4 clicks; page/query rows remain subject to anonymization and aggregation differences. Do not treat this as a list of all market demand.
+- A striking-distance query/page filter (average position 5–20, at least 5 impressions) returned **zero rows**. This reinforces the need to avoid over-interpreting isolated one-impression terms as standalone-tool demand.
+
+### Candidate screening — no tool passed this batch
+
+The following tasks were examined against current public search results and the current 22-tool ZemTools catalog. These are research decisions only, not tool approvals.
+
+| User task / possible tool | Current competition / evidence | Decision |
+|---|---|---|
+| French drain material and slope planner | Several direct calculators already cover trench dimensions, gravel, pipe, fabric, fall/slope and sometimes cost or reports (Utilities Bunker, HomeEquityMath, Reuven Engineering, FrenchDrainCalc, Mulch Planner, HomeBuild Atlas). | **Do not build now** — no durable gap identified. |
+| Drip irrigation flow / zone planner | Current specialist calculators support emitters, dripline length, flow and supply; authoritative manufacturer/extension resources also cover design and sizing (Fieldwynn, Rispri Labs, Garden Field Book, Rain Bird, WSU Extension, Toro). | **Do not build now** — established specialist coverage and accuracy/source-maintenance burden. |
+| Wood slat wall spacing / cut planner | Direct tools already offer spacing, stock/cut planning, kerf, to-scale layouts and materials (Countfolk, WallPanelPlanner, CalcWood, Well-Measured Home, AccentWallPlanner, CutOnce, Timbrivo). | **Do not build now** — crowded and not differentiated. |
+| Sonotube / concrete form tube calculator | Current direct calculators cover multiple tube diameters, concrete volume and bag quantities, including bell-footing cases (FigureSure, BuildRefs). | **Do not build now** — direct task already served. |
+| Deck screw quantity calculator | DeckCalc and other current tools already connect boards, joist crossings, waste and fastener-box quantities. | **Do not build now** — no proven workflow gap. |
+| Drywall screw spacing / quantity | Numerous dedicated drywall calculators already cover screw counts and layout, with possible standards/manufacturer-specific assumptions. | **Do not build now** — competition and maintenance risk exceed demonstrated opportunity. |
+| Wood movement / moisture-change estimator | Multiple specialist tools and extension/woodworking references already cover dimensional movement and moisture-content calculations (including NC State Extension, WoodshopMath, Builderology, Woodweb and others). | **Do not build now** — no defensible differentiation; reference accuracy matters. |
+| Lawn topdressing material planner | Several current calculators already provide area/depth/volume; some support multi-pass, split mixtures and price (ConcreteCalculate, GardenMaths, LawnToolbox, 123Calculus). | **Do not build now** — direct matches exist; no ZemTools-specific demand signal in the checked GSC window. |
+| Grass seed / overseeding calculator | Many existing calculators handle area, seed rate, new lawn vs overseeding, coverage and bag quantities (MeasureList, gardenUP, Megatools, Mathulate, Measure & Build, NerdDS, Calcipedia, Fieldwynn and others). | **Do not build now** — crowded generic intent. |
+| Cabinet shelf-pin hole spacing / 32-mm layout | Deep review found multiple exact tools already calculate pitch, first/last positions, row setback, 32-mm layouts and printable/position schedules (MachineCalcs, Calculation Machine, JusTheTool, MaazTools, Carpentry Calculators). Community discussions show the task exists, but do not establish sufficient demand or an uncovered use case. | **Not qualified** — the plausible idea has too many direct feature-complete competitors and no first-party query cluster. Do not present it as a build candidate. |
+| Conduit bending / offset and multi-bend layout | Multiple current direct calculators are available, including advanced multi-bend tools (TapForge, Fieldwatt, VIOX, WattsCalc, conduitbending.app, IntrySys, ElectricianDB, VoltageLab, ElectricalSuite). | **Do not build now** — crowded and standards/accuracy-sensitive. |
+| Paint sprayer tip sizing / selection | Dedicated tools and manufacturer guidance already cover tip selection; Graco provides a direct selection tool and product-specific documentation. | **Do not build now** — manufacturer-specific data and established first-party guidance reduce the opportunity for a generic clone. |
+| Cable diameter / outside-diameter conversion | Search Console shows scattered low-position impressions on the existing Wire Size page, but the intent overlaps wire/cable sizing and multiple specialist diameter/conversion references already exist. The existing Wire Size tool is also under observation. | **Do not split into a new URL** — no distinct demand or safe cannibalization case. |
+| Insulation project planner | Previously revalidated and rejected on 2026-11-17 after updated MesuPro and Metandum competitors covered the apparent product-comparison gap. | **Do not reopen** absent materially new evidence. |
+| Junction-box fill / outlet-box capacity | Previously recorded no-build on 2026-11-17 after fresh 2026-aware direct competitors, zero relevant GSC rows, and substantial standards-version risk. | **Do not repackage or reopen** absent a materially new task and evidence. |
+
+### Interpretation
+- Low competition is a preference, not a substitute for actual user demand. A low-competition phrase with one impression, no clear task, or no defensible user value is not enough.
+- A strong direct competitor does not make a market automatically impossible, but a generic clone is not a sensible ZemTools investment. A moderate-competition tool can still qualify when a specific user workflow is underserved and ZemTools can deliver a real advantage.
+- The latest GSC window contains no convincing candidate query cluster from this batch. Current public SERPs for the strongest brainstormed tasks contain several direct and often feature-rich tools.
+- **Outcome: no new standalone tool passed all required gates. No new tool is approved for coding or publication from this batch.** This is a deliberate quality decision, not a reason to stop research toward 100.
+
+### Operating rule for the next research cycle
+1. Prefer low-to-moderate competition and a focused, attainable long-tail user task.
+2. Start from a problem/job and a coherent query family, not a keyword permutation.
+3. Check current ZemTools catalog and all previous rejected/watchlist ideas before researching further.
+4. Use first-party GSC (Pakistan excluded) where it provides signal; supplement it with public query/community evidence and live competitor inspection. Do not invent search volumes or KD.
+5. Compare the actual user workflow—not just titles—across competitors. Record what they already do and the precise gap that remains.
+6. Require two durable user-facing advantages, a reliable source/formula, reasonable maintenance effort, and a non-cannibalization decision.
+7. Present only candidates that pass. If none pass, explicitly report no-build and continue with a fresh area rather than weakening the standard.
+8. Maintain the one-tool-at-a-time feature branch, test, preview, user review and explicit production approval process.
+
+### Release / project safety
+- This is a documentation/research update only. No calculator source, catalog, route, content, metadata, category, sitemap, GA4 setup, preview or production configuration changed.
+- No paid credits or services were used.
+- Existing tool observation locks remain in force, including the recently updated Wire Size, Time, Significant Figures and Conduit Fill pages, plus the repeated-optimization restrictions on Fence and Gravel.
+- The approved 100-tool target remains strategic, not a quota or deadline. Current catalog baseline must be recounted before the next build batch.
+- No branch/PR for calculator implementation or production deployment was created by this research. This log entry is being submitted separately as a documentation-only PR and must not be merged without the user's explicit approval.
+- **Exact next step:** continue a fresh low-to-moderate-competition research batch in a new user-task cluster; do not turn any of the no-build items above into a tool by changing its keyword or URL.
+
