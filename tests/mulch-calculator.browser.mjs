@@ -30,6 +30,7 @@ try{
   const schemaStart=directoryHtml.indexOf('<script type="application/ld+json">');const schemaEnd=directoryHtml.indexOf('</script>',schemaStart);
   const schema=JSON.parse(directoryHtml.slice(schemaStart+'<script type="application/ld+json">'.length,schemaEnd));
   assert.equal(schema.mainEntity.numberOfItems,22);
+  assert.equal(schema.mainEntity.itemListElement[0].url,'https://zemtools.com/mulch-calculator/');
   assert.ok(schema.mainEntity.itemListElement.some(item=>item.url==='https://zemtools.com/mulch-calculator/'));
   const sitemap=await page.request.get(baseUrl+'/sitemap.xml');assert.equal(sitemap.status(),200);assert.ok((await sitemap.text()).includes('https://zemtools.com/mulch-calculator/'));
  });
