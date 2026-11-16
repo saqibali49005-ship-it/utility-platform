@@ -115,11 +115,11 @@
   function roundOrderQuantity(required, minimum, increment) {
     const min = minimum === null ? 0 : minimum;
     const step = increment === null ? 0 : increment;
-    if (min < 0 || step < 0) return null;
-    const base = Math.max(required, min);
-    if (step === 0) return base;
-    const steps = Math.ceil((base - 1e-11) / step);
-    return Math.max(min, steps * step);
+    if (!Number.isFinite(required) || required < 0 || min < 0 || step < 0) return null;
+    if (required <= min) return min;
+    if (step === 0) return required;
+    const steps = Math.ceil((required - min - 1e-11) / step);
+    return min + steps * step;
   }
   function cents(value) {
     return Math.round((value + Number.EPSILON) * 100) / 100;
@@ -293,6 +293,7 @@
       const quoteResults = [];
       const quoteErrors = [];
       for (const offer of offers) {
+        if (group.requiredVolumeM3 <= 0) break;
         const result = offerResult(offer || {}, product, group.requiredVolumeM3);
         if (result.skipped) continue;
         if (!result.ok) {
@@ -317,6 +318,7 @@
         bagVolumeM3: productBagVolumeM3,
         packagesRequired: packagesRequired,
         bagSurplusVolumeM3: bagSurplusVolumeM3,
+        noPurchaseNeeded: group.requiredVolumeM3 <= 0,
         quotes: quoteResults,
         quoteErrors: quoteErrors,
         comparable: comparable,
