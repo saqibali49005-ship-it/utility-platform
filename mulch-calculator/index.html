@@ -307,7 +307,7 @@ function addProduct(data){
  if(d.volumeUnit)card.querySelector('[data-product="volumeUnit"]').value=d.volumeUnit;
  if(d.coverageArea)card.querySelector('[data-product="coverageArea"]').value=d.coverageArea;
  if(d.coverageDepth)card.querySelector('[data-product="coverageDepth"]').value=d.coverageDepth;
- $('productList').appendChild(card);
+ bindDynamicLabels(card,id);$('productList').appendChild(card);
  addOffer(card);
  syncProduct(card);refreshProductOptions();
 }
