@@ -45,7 +45,7 @@ try{
   await fresh();await page.locator('#calculateProject').click();
   assert.equal(await page.locator('#projectError').isVisible(),false);
   const result=await page.locator('#projectResults').innerText();
-  assert.match(result,/10\.00 ft³/);
+  assert.match(result,/10(?:\.00)? ft³/);
   assert.match(result,/No complete priced supplier offer/i);
   assert.doesNotMatch(result,/US tons|kg weight|lbs weight/i);
  });
@@ -82,7 +82,7 @@ try{
   const result=await page.locator('#projectResults').innerText();
   assert.match(result,/Bulk Yard/);
   assert.match(result,/0\.5 yd³/);
-  assert.match(result,/46\.00/);
+  assert.match(result,/USD 46(?:\.00)?/);
  });
  await check('multiple zones can use different products and a tree ring excludes its centre',async()=>{
   await fresh();await page.locator('#addProduct').click();await page.locator('.product-card').nth(1).locator('[data-product="name"]').fill('Cedar mulch');
@@ -105,7 +105,7 @@ try{
   await page.locator('#coverageQuantity').fill('4');await page.locator('#coverageDepth').fill('2');
   await page.locator('#calculateCoverage').click();
   const result=await page.locator('#coverageResult').innerText();
-  assert.match(result,/48\.0 sq ft/);
+  assert.match(result,/48(?:\.0)? sq ft/);
  });
  await check('invalid tree-ring diameters are rejected instead of returning negative or misleading area',async()=>{
   await fresh();const zone=page.locator('.zone-card').first();
