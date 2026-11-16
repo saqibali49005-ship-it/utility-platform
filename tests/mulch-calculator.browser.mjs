@@ -36,10 +36,12 @@ try{
   assert.ok(schema.mainEntity.itemListElement.some(item=>item.url==='https://zemtools.com/mulch-calculator/'));
   const sitemap=await page.request.get(baseUrl+'/sitemap.xml');assert.equal(sitemap.status(),200);assert.ok((await sitemap.text()).includes('https://zemtools.com/mulch-calculator/'));
  });
- await check('all generated input controls have programmatic labels',async()=>{
+ await check('all user inputs and selects have accessible names and valid label targets',async()=>{
   assert.equal(await page.locator('label:not([for])').count(),0);
   const broken=await page.locator('label[for]').evaluateAll(labels=>labels.filter(label=>!document.getElementById(label.htmlFor)).map(label=>label.textContent));
   assert.deepEqual(broken,[]);
+  const unlabeled=await page.locator('input:not([type="hidden"]),select,textarea').evaluateAll(nodes=>nodes.filter(node=>!(node.labels&&node.labels.length)&&!node.getAttribute('aria-label')&&!node.getAttribute('aria-labelledby')).map(node=>({tag:node.tagName,id:node.id,name:node.name})));
+  assert.deepEqual(unlabeled,[]);
  });
  await check('one rectangular bed calculates volume without inventing package weight or prices',async()=>{
   await fresh();await page.locator('#calculateProject').click();
