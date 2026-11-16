@@ -11,6 +11,20 @@
 - No reliable search-volume, keyword-difficulty, CPC or ranking-probability estimates are included. The OpenSEO keyword-metrics request was rejected because the connected organization did not have enough credits. **No paid keyword credits were spent.**
 - **No site code, title, description, content, URL, sitemap or production configuration was changed.** All existing tools remain under the project's observation/no-repeat rules.
 
+## Free GA4 measurement-health check
+
+The connected GA4 Admin property `Zemtools Website` (`properties/563701545`) was checked using the free measurement-health endpoint:
+
+- One web stream is configured, named `ZemTools`, with measurement ID `G-LX61P24FYK`.
+- The Admin API reported **0 setup issues**.
+- Enhanced Measurement reports scrolls, outbound clicks, site search, video engagement, file downloads, page changes and form interactions enabled.
+- Three event-scoped custom dimensions are present: `tool_name`, `tool_path`, and `action_type`.
+- One key event is configured: `purchase`. This is **not evidence of a real purchase or successful calculator completion**. The project log already notes that reliable successful-result events are not mapped across all tools; do not use this key event as a tool-completion KPI.
+- GA4's web-stream default URI is `https://www.zemtools.com`, while the repository `CNAME`, site canonicals and project URLs use `zemtools.com` (without `www`). This is a **non-blocking configuration discrepancy to verify**, not proof of broken tracking. Do not change the property or production redirect behavior without a separate review and approval.
+- GA4 Admin measurement-health does not verify that real production sessions are currently being recorded, nor does it filter out Pakistan or preview hostnames from user reports. Keep production business reporting restricted to the production hostname and exclude Pakistan as required.
+
+No GA4 property setting, event/key-event configuration, source code or production deployment was changed during this check.
+ 
 ## Google Search Console URL Inspection — 22/22 tool pages indexed
 
 A separate free Search Console URL Inspection check was run for all 22 calculator/tool URLs in the audit. The result was consistent across all 22:
