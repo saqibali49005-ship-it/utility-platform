@@ -2060,3 +2060,52 @@ The following tasks were examined against current public search results and the 
 - Continue to prefer low-to-moderate competition, but only approve a candidate after establishing a plausible demand signal, a material direct-SERP weakness, two defensible ZemTools advantages, a correct/maintainable method and a non-cannibalization check.
 - Continue the existing one-tool-at-a-time branch/preview/QA/user-approval workflow and zero-paid rule.
 
+## 2026-11-17 — Adopt GSC Top-10 / Top-20 query-led tool discovery
+
+### User's proposed method
+- User proposed using keywords for which Google has already surfaced ZemTools in approximately the Top 10 or Top 20 as a research reference, then examining the underlying task, competition and wider SERP before deciding which new tools to create.
+- **Decision: adopt this as a recurring opportunity-discovery method.** Treat existing visibility as a useful seed signal that Google has associated ZemTools with a query/task. Do not mistake it for proof of market size, low competition, stable rankings, clicks, or an approval to build.
+- Use Search Console query + page pairs, not just a list of query strings, so each signal is tied to the page Google selected.
+- Search Console's reported position is an average over impressions and can vary by time, device, country, and query context. It is not a guaranteed live fixed rank. A Top-10/Top-20 average position with one impression is an exploratory clue only.
+- Search Console filters must continue to exclude Pakistan. Use final data and a date range that has had time to settle; do not use incomplete last-days data for candidate selection.
+
+### First application of the method
+- Connected property: sc-domain:zemtools.com; Search type: Web; country filter excludes Pakistan; data state: final.
+- Window: **2026-08-17 through 2026-11-14**.
+- Query/page filter: average position from **1 through 20**, minimum **1 impression**.
+- Retrieved **73 query/page pairs**, totalling **189 impressions and 0 clicks** in the returned visible query/page rows.
+- With a minimum of 3 impressions, **15 pairs** remained. With a minimum of 5 impressions, **9 pairs** remained. This stricter subset is more useful for prioritization, but it remains a small data sample.
+- Stronger existing clusters:
+  - **Fence Calculator:** 43 impressions across 10 query/page pairs. Examples: wood fence material calculator (11 impressions, average position 4.6), fence material calculator (16, position 6.8), fence material and post calculator (6, position 7.8), how to calculate fence panels (3, position 5), plus lower-volume post-hole/fence-depth variants.
+  - **Gravel Calculator:** 49 impressions across 9 pairs. Examples: gravel calculator tons (21, position 10.5), gravel calculator in tons (11, position 9.8), gravel base calculator (10, position 5.3), and smaller coverage/conversion variants.
+  - **Duplicate Line Remover:** 24 impressions across 6 pairs. remove duplicate lines online accounted for 12 impressions at average position 9.6; duplicate line remover online had 4 at position 7.
+  - **Significant Figures / Calculator:** 35 impressions across 18 pairs between the legacy calculator URL and canonical Calculator route; the cluster includes significant figures calculator (9 impressions, average position 8) plus low-volume arithmetic/rounding examples.
+  - **Time and time-difference queries:** 14 impressions across the Time Calculator and Math & Science pages, mostly low-volume variants.
+  - **Wire Size:** 7 impressions across 4 pairs, including air compressor wire size calculator (4 impressions, average position 16).
+- These figures are query/page-pair totals in the filtered Search Console response. Do not treat them as a complete count of all searches or as a substitute for the date-dimension aggregate; anonymized queries and reporting aggregation can differ.
+
+### How to use these signals for new-tool discovery
+1. **Seed:** collect GSC query/page pairs with average position 1–20. Maintain separate exploratory (1–2 impressions), emerging (3–4 impressions), and stronger observed (5+ impressions) groups. Do not set 5 impressions as an absolute threshold that discards all other discovery clues.
+2. **Cluster:** group related queries by the real job the searcher is trying to finish, not by spelling variants. Identify which existing page Google associates with the task.
+3. **Interpret:** ask whether the query exposes (a) an unmet sub-task in an existing workflow, (b) a genuinely adjacent task, or (c) only another wording/example of the same existing tool intent.
+4. **Discover adjacent jobs:** use qualifying query themes to investigate what users do immediately before or after the current task. New tools must still be meaningfully distinct and must not be split out simply to capture a synonym.
+5. **Verify live SERPs:** manually inspect current top results for the exact query and related task queries. Compare actual features, formulas, assumptions, freshness, UX and limitations. A low-competition opportunity requires a visible gap in the current SERP; our own average position does not prove that competition is low.
+6. **Confirm demand:** combine repeated GSC observations with public user discussions, public documentation, credible problem evidence and any future first-party site-search evidence. Do not invent monthly volume, KD, CPC or ranking probability under the zero-paid policy.
+7. **Select:** require a distinct user task, plausible demand, at least two defensible user benefits, correct/maintainable logic, a no-cannibalization decision, and a viable preview/test/release plan. Only then can a new tool enter the 3–5 candidate build batch.
+8. **Measure:** after a tool is released, assess whether it earns its own query cluster, impressions, clicks, engagement and successful task completion. Do not assume an adjacent tool will inherit the seed page's rankings.
+
+### Immediate interpretation and no-repeat rules
+- The 73 Top-20 query/page pairs in this window all map to existing ZemTools pages. The strongest clusters describe existing Fence, Gravel, Duplicate Line Remover and Significant Figures jobs; they do **not** currently validate a separate new standalone tool.
+- Several query variants (for example post-hole depth under Fence; tons/aggregate/base under Gravel; arithmetic examples under Significant Figures) must not be converted into extra URLs merely because they appear in the Top 20.
+- Existing observation and anti-repetition locks remain in force. In particular, do not use this method to reopen generic Fence or Gravel optimization, or recently updated Time, Significant Figures, Wire Size, Conduit Fill, Duplicate Line Remover or other protected pages without specific new evidence/user authorization.
+- One illustrative external SERP check found a current wood-fence calculator explicitly handling posts, post-hole depth and concrete bag totals. That supports caution against splitting a separate fence-post-concrete page from the existing Fence workflow; it is not a claim about every competitor or the whole SERP.
+- **Outcome for this data window: adopt the method; no new tool is approved from the present Top-10/Top-20 query sample.** The next discovery cycle should start from these observed task clusters and investigate truly adjacent jobs, while respecting all existing no-build decisions.
+- No existing page, title, content, calculator, category, navigation, catalog, sitemap, preview or production deployment was changed by this analysis.
+
+### Public competitor evidence sampled
+- CalcFence's current Wood Fence Calculator exposes posts, rails, pickets, post length/bury depth, concrete bags per post and total concrete: https://www.calcfence.com/calculators/wood-fence-calculator
+- The live results for remove-duplicate-lines show many direct competitors already offering case/whitespace handling, stable ordering, keep-first/keep-last, duplicate-only/unique-only views, local processing and related CSV operations. Examples reviewed: https://texttools.com/remove-duplicate-lines/ ; https://utilab.online/tools/dedupe-lines ; https://www.toolzone.live/remove-duplicate-lines
+
+### Next action
+- Use the GSC Top-10/Top-20 query/page clusters as the first seed list for the next research pass. For each cluster, investigate at most a small number of genuinely adjacent user jobs, check their current SERPs and direct competitors, and surface only candidates that pass the full 100-tool acceptance bar. Do not start coding solely from a rank signal.
+
