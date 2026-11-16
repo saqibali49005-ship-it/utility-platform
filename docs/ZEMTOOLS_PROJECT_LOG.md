@@ -1920,5 +1920,5 @@ The only defensible build direction to test is a **project-level product and cos
 - OpenSEO's requested keyword-volume/KD/CPC metric call was rejected because the organization did not have enough credits. No paid credits were spent; no volumes, KD, CPC, or ranking probabilities are claimed.
 - The companion report maps a primary target and secondary intent cluster for each of the 22 tools, flags the strongest actual query signals, and records cannibalization boundaries (Time vs Business Hours; Wire Size vs Conduit Fill; text utility tools; Sod Staple Calculator vs spacing guide).
 - **Decision: audit only; no tool, title, description, content, internal link, sitemap or production change was made.** All existing published tools remain under the established observation/no-repeat rules. Reopen only on a reproducible defect, sustained query evidence, clear intent mismatch, or material SERP change.
-- PR: to be added after documentation-only CI verification.
+- Documentation-only PR #98: https://github.com/saqibali49005-ship-it/utility-platform/pull/98. Keep Foundation Check and Cloudflare PR Preview green before merge; the production deploy job must remain skipped.
 
