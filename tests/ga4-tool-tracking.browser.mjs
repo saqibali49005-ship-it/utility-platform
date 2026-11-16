@@ -96,6 +96,7 @@ try {
   assert.equal((await searchEvents('search_no_results')).length,0);
 
   await fresh('/');
+  await page.locator('#toolHeaderSearch').click();
   await submitSearchWithoutNavigation('#toolHeaderSearchForm','#toolHeaderSearchInput','mulch');
   searches=await searchEvents('search');
   assert.equal(searches.length,1,'header search should send one GA4 search event');
