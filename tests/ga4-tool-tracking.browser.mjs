@@ -34,6 +34,19 @@ async function assertEvent(expectedName, expectedAction, expectedPath) {
   assert.ok(params.tool_name, 'tool_name should be populated');
   assert.ok(params.button_label, 'button_label should be populated');
 }
+async function submitSearchWithoutNavigation(formSelector,inputSelector,value){
+  await page.locator(inputSelector).fill(value);
+  await page.evaluate(() => {
+    document.addEventListener('submit', event => event.stopPropagation(), { capture: true, once: true });
+  });
+  await page.locator(formSelector).evaluate(form => {
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+  });
+}
+async function searchEvents(name){
+  const events=await recordedEvents();
+  return events.filter(args=>args[1]===name).map(args=>args[2]||{});
+}
 
 try {
   await fresh('/paint-calculator/');
@@ -73,7 +86,54 @@ try {
   await page.waitForURL('https://preview-test.zemtools-review.pages.dev/tools/');
   assert.equal(new URL(page.url()).hostname, 'preview-test.zemtools-review.pages.dev');
 
-  console.log('GA4 tool tracking checks: 4 scenarios passed; preview navigation host check passed.');
+
+  await fresh('/');
+  await submitSearchWithoutNavigation('#home-search','#tool-search','mulch');
+  let searches=await searchEvents('search');
+  assert.equal(searches.length,1,'homepage search should send one GA4 search event');
+  assert.equal(searches[0].search_term,'mulch');
+  assert.equal(searches[0].search_surface,'homepage');
+  assert.equal((await searchEvents('search_no_results')).length,0);
+
+  await fresh('/');
+  await page.locator('#toolHeaderSearch').click();
+  await submitSearchWithoutNavigation('#toolHeaderSearchForm','#toolHeaderSearchInput','mulch');
+  searches=await searchEvents('search');
+  assert.equal(searches.length,1,'header search should send one GA4 search event');
+  assert.equal(searches[0].search_term,'mulch');
+  assert.equal(searches[0].search_surface,'header');
+
+  await fresh('/tools/');
+  await submitSearchWithoutNavigation('#dir-search','#dir-input','zemtools-query-with-no-matching-results-xyz');
+  searches=await searchEvents('search');
+  const noResults=await searchEvents('search_no_results');
+  assert.equal(searches.length,1,'directory search should send one GA4 search event');
+  assert.equal(searches[0].search_surface,'directory');
+  assert.equal(noResults.length,1,'zero directory matches should send search_no_results');
+
+  await fresh('/');
+  await submitSearchWithoutNavigation('#home-search','#tool-search','private.user@example.com');
+  searches=await searchEvents('search');
+  const privateNoResults=await searchEvents('search_no_results');
+  assert.equal(searches.length,1,'privacy-filtered search should still count the search action');
+  assert.equal(Object.hasOwn(searches[0],'search_term'),false,'email-like search text must not be sent to GA4');
+  assert.equal(Object.hasOwn(privateNoResults[0]||{},'search_term'),false,'email-like search text must not be sent in no-results analytics');
+  assert.ok(!JSON.stringify(await recordedEvents()).includes('private.user@example.com'),'raw email must never enter analytics events');
+
+  await fresh('/paint-calculator/');
+  await page.evaluate(() => {
+    const form=document.createElement('form');
+    form.id='analytics-validation-test';
+    form.innerHTML='<label for="analytics-required-test">Required test field</label><input id="analytics-required-test" required><button id="analytics-calculate-submit" type="submit">Calculate</button>';
+    document.querySelector('main').append(form);
+  });
+  await page.locator('#analytics-validation-test button').click();
+  const validationEvents=await searchEvents('tool_validation_error');
+  assert.equal(validationEvents.length,1,'native calculator validation should be recorded once');
+  assert.equal(validationEvents[0].tool_path,'/paint-calculator/');
+  assert.equal(validationEvents[0].validation_source,'native_constraint');
+
+  console.log('GA4 tool tracking checks: 4 original tool scenarios plus search/privacy/validation passed; preview navigation host check passed.');
 } finally {
   await browser.close();
 }

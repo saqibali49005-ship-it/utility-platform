@@ -87,11 +87,25 @@ try {
         assert.deepEqual(geometry.overlaps, [], 'report button overlaps another page control: ' + JSON.stringify(geometry.overlaps));
 
         if (viewport.name === 'mobile') {
+          await page.evaluate(() => {
+            history.replaceState({}, '', location.pathname + '?private_query=must_not_leak#private-fragment');
+            const field = document.createElement('input');
+            field.type = 'text';
+            field.value = 'SENSITIVE_CALCULATOR_VALUE';
+            field.setAttribute('aria-label', 'Private example field');
+            document.querySelector('main').append(field);
+          });
           await reportButton.click();
           const reportUrl = await page.evaluate(() => window.__capturedReportUrl || '');
           assert.ok(reportUrl.includes('github.com/saqibali49005-ship-it/utility-platform/issues/new'),
             'report button should still open a prefilled GitHub issue URL');
           assert.equal(new URL(reportUrl).searchParams.get('title'), '[Tool Bug] ' + item.title);
+          const reportBody = new URL(reportUrl).searchParams.get('body') || '';
+          assert.ok(!reportBody.includes('SENSITIVE_CALCULATOR_VALUE'), 'calculator inputs must never be prefilled into a public issue');
+          assert.ok(!reportBody.includes('private_query'), 'URL query parameters must not be included in the issue draft');
+          assert.ok(!reportBody.includes('private-fragment'), 'URL fragments must not be included in the issue draft');
+          assert.ok(reportBody.includes('No calculator input values, selected options, or textarea content were collected automatically.'),
+            'public issue draft should explain that form values were excluded by default');
         }
 
         passed++;
