@@ -25,6 +25,8 @@ jobs:
         run: node tests/spreader-calibration-engine.test.mjs
       - name: Run significant-figures engine unit checks
         run: node tests/significant-figures-engine.test.mjs
+      - name: Run mulch calculator engine unit checks
+        run: node tests/mulch-calculator-engine.test.mjs
       - name: Validate homepage site-name SEO signals
         run: node scripts/validate-site-name.mjs
       - name: Install Playwright
@@ -77,6 +79,8 @@ jobs:
         run: node tests/sod-staple.browser.mjs
       - name: Run spreader calibration browser regression tests
         run: node tests/spreader-calibration.browser.mjs
+      - name: Run mulch calculator browser regression tests
+        run: node tests/mulch-calculator.browser.mjs
       - name: Run paint calculator browser regression tests
         run: node tests/paint-calculator.browser.mjs
       - name: Run business-hours calculator browser regression tests
