@@ -1392,3 +1392,33 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Status: **Authorized for isolated preview build — not yet implemented**.
 - Feature branch work may begin under the preview workflow. The documentation PR must be merged/recorded on main before it is described as the updated main-branch master plan.
 - No page, feature code, catalogue entry, category navigation, sitemap URL or production deployment has yet been made for Mulch. Explicit user production approval remains mandatory after preview review.
+
+## 2026-11-16 — Mulch Calculator first preview implementation checkpoint
+
+### Status
+- **In Progress — isolated preview build.** The user's product-quality mandate and build authorization are recorded in the merged master plan on main through PR #91. No production permission has been given or inferred.
+- Feature branch: `feat/mulch-project-planner-preview-2026-11-16` (based on master-plan merge `4e3d1641d9c7e83e14da01b2e8fcf0b9ef98b5d7`).
+- Current branch head at this checkpoint: `65545e5cf15bf44ff233127b8c519475b9c12dcc`. Further CI fixes may add commits.
+
+### Implemented on the isolated branch
+- Added `mulch-calculator-engine.js` as a standalone shared browser engine with an `execute(request)` contract. It handles normalized imperial/metric dimensions, rectangles, circles, rings with inner-area subtraction, triangles, measured custom areas and explicit exclusions.
+- Per-zone calculations use net measured area multiplied by the positive difference between target total depth and usable existing depth; optional allowance is explicit. A bed already at/above its target needs zero new volume.
+- Zones are assigned to separate product records. The engine groups only zones assigned to the same product ID; unlike products are never combined into one package count.
+- Added label-driven package-volume handling: users can enter net package volume or labelled coverage plus its stated depth. Product-specific whole-bag quantity and surplus are calculated independently of price entry.
+- Added multiple supplier offers per product for bag or bulk purchases. The quote engine includes user-entered price, order minimum/increment, delivery and tax; it compares full totals only within the same currency and exposes ordered quantity and surplus. Missing prices remain unpriced, never treated as zero/free.
+- Added reverse coverage from a whole number of labelled bags or user-entered bulk volume at a chosen depth. Fractional bag counts are rejected.
+- Mulch quantity stays volume-based; the engine does not assume a density or invent weight. Measurements and price inputs run in the browser; project JSON/area CSV export and printing are user-initiated.
+- Added a responsive page with project inputs, product setup, supplier offers, per-area results, package counts, surplus, reverse coverage, worked example, formulas, FAQs and extension references. Dynamically generated controls are associated with programmatic labels.
+- Added one catalog entry (addedOrder 22), a canonical sitemap URL, legacy `.html` redirect, Home & Construction category text/card, and a crawlable All Tools fallback card + 22-item CollectionPage list. Shared global header/footer were not modified.
+- Added engine unit tests and browser tests for formulas, top-up depth, area shapes, tree-ring exclusions, multiple products, package coverage, whole-bag rounding, bag/bulk offers, price totals, currencies, reverse coverage, invalid inputs, mobile overflow, accessibility labels and catalog/category/directory/sitemap integration.
+- Updated the platform manifest validator for five shared engines and added both tests to Foundation Check. Added a Mulch HTTP smoke test and browser suite to the existing isolated Cloudflare PR Preview workflow.
+
+### Competitor and source recheck that informed the design
+- Fresh public result checks confirm direct competitors Project Calc Lab, Metandum and ToolVore already cover several features such as multiple beds, existing-depth top-ups, bag/bulk estimates or local exports. These are not claimed as unique advantages.
+- The design therefore keeps its differentiation focused on per-zone product assignment, multiple independent supplier offers for each product, product-label-based package volume/coverage, and an explicit multi-product project output. These features must pass tests before the page is called complete.
+- Colorado State University Extension explains that application depth varies by mulch material and advises against excessive depth; its tree guidance separately covers keeping mulch away from trunks. Mississippi State Extension's material-specific table also uses varying depths. The page presents these only as local/material context, never as a universal preset or prescription.
+
+### Verification and release gate
+- At this checkpoint, code and tests are implemented on the feature branch, but automated Foundation and hosted-preview workflows have not yet been observed to pass. Do not call this verified until the run logs and rendered preview have been inspected.
+- Next: open a draft PR, fix any CI/browser/preview failures on the same branch, inspect the hosted preview at desktop and mobile widths, check calculation examples independently, and review title/meta/canonical/structured data and internal discovery.
+- Production remains untouched. Merge and deployment require the user's separate, explicit approval after preview review.
