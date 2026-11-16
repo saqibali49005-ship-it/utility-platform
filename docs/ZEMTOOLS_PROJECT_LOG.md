@@ -2002,3 +2002,11 @@ The only defensible build direction to test is a **project-level product and cos
 3. If the user wishes to activate Instagram, Pinterest or Reddit in Windsor, verify the actual connection result in the connector list before marking each platform connected.
 4. Re-check the user's displayed Windsor.ai remaining-trial count / exact expiry before creating a reminder or changing source selections.
 5. Do not spend money, upgrade, disconnect sources, or publish any content without the applicable explicit user approval.
+
+### Manual-first platform decision (user confirmed)
+- The user confirmed that the Windsor.ai trial countdown is approximately 25 days and wants to prioritize only social platforms that remain easy to manage manually after trial capacity ends.
+- The operating model is **copy/paste publishing**: ChatGPT prepares platform-ready professional post copy, captions, relevant hashtags, and creative/image assets; the user manually pastes/uploads and publishes using each platform's native app/site. No paid scheduler or paid subscription is required or authorized.
+- **Primary manual channels:** Facebook first; Instagram second; Pinterest third for evergreen tool/problem-solving pins. Continue only where the user finds the native publishing workflow straightforward.
+- **Reddit is not a routine copy/paste promotional channel**; keep it optional and use only genuinely useful, community-rule-compliant participation. TikTok remains postponed; YouTube remains excluded.
+- After Windsor trial capacity ends, do not treat this as a blocker: switch to the same prepared-content/manual-publishing workflow. No need to retain Windsor social publishing solely to keep posting.
+- No accounts were disconnected and no posts were published as part of this decision.
