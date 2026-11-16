@@ -20,6 +20,20 @@ try{
   assert.equal(await page.locator('#toolHeaderMenuPanel a[href="/home-construction/"]').count(),1);
   assert.match(await page.locator('body').innerText(),/Mulches for Home Gardens/i);
  });
+ await check('catalog, category, All Tools directory schema, sitemap and legacy redirect are synchronized',async()=>{
+  const category=await page.request.get(baseUrl+'/home-construction/');const categoryHtml=await category.text();
+  assert.equal(category.status(),200);assert.ok(categoryHtml.includes('href="mulch-calculator/"')||categoryHtml.includes('href="/mulch-calculator/"'));
+  assert.ok(categoryHtml.includes('Mulch Calculator'));
+  const directory=await page.request.get(baseUrl+'/tools/');const directoryHtml=await directory.text();
+  assert.equal(directory.status(),200);assert.ok(directoryHtml.includes('href="/mulch-calculator/"'));
+  assert.ok(directoryHtml.includes('All 22 tools are linked directly above.'));
+  const schemaStart=directoryHtml.indexOf('<script type="application/ld+json">');const schemaEnd=directoryHtml.indexOf('</script>',schemaStart);
+  const schema=JSON.parse(directoryHtml.slice(schemaStart+'<script type="application/ld+json">'.length,schemaEnd));
+  assert.equal(schema.mainEntity.numberOfItems,22);
+  assert.ok(schema.mainEntity.itemListElement.some(item=>item.url==='https://zemtools.com/mulch-calculator/'));
+  const sitemap=await page.request.get(baseUrl+'/sitemap.xml');assert.equal(sitemap.status(),200);assert.ok((await sitemap.text()).includes('https://zemtools.com/mulch-calculator/'));
+  const redirects=await page.request.get(baseUrl+'/_redirects');assert.equal(redirects.status(),200);assert.ok((await redirects.text()).includes('/mulch-calculator.html /mulch-calculator/ 301'));
+ });
  await check('one rectangular bed calculates volume without inventing package weight or prices',async()=>{
   await fresh();await page.locator('#calculateProject').click();
   assert.equal(await page.locator('#projectError').isVisible(),false);
