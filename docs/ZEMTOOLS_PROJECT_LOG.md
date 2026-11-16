@@ -1771,3 +1771,11 @@ The only defensible build direction to test is a **project-level product and cos
 - Keep the existing 22 tools in their current observation state. Do not create separate Workday or Raceway pages from the low-volume GSC signals.
 - Next research should start with fresh, non-recycled clusters; continue to apply the mandatory demand, distinct-intent, direct-utility, correctness, UX, search-readiness, privacy/policy and business-viability acceptance bar. Any approved build must remain isolated in a feature branch/preview and require separate explicit production approval.
 - No paid OpenSEO keyword-research credits were used for this screen. External keyword volumes are third-party US estimates, not ZemTools traffic or forecast; no ranking or revenue projection is made.
+
+
+### Expanded competition tolerance — user clarification (2026-11-16)
+- User confirms medium competition is acceptable; quality and policy compliance remain non-negotiable.
+- New lead: **Electrical Junction Box Fill Calculator**. Research directory estimates: NEC junction box size calculator 2,400 searches/KD 18; electrical box fill calculator 1,900/KD 22; wires in a junction box 1,300/KD 14. These are unverified third-party estimates, not a paid keyword report.
+- This is distinct from existing conduit fill intent, but a direct competitor already covers NEC 314.16(B), conductor counts, internal clamps, support fittings, device yokes, grounding conductors and marked box capacity: https://electricaltoolbox.com/box-fill-calculator/
+- Primary/technical references located: NFPA public code-development report with 314.16(B) table and rules (https://docinfofiles.nfpa.org/files/AboutTheCodes/70/70_A2022_NEC_P09_FD_PIReport_rev_1029.pdf), IAEI technical explanation (https://iaeimagazine.org/electrical-fundamentals/box-fill-calculations/), and EC&M explanation (https://www.ecmweb.com/national-electrical-code/code-basics/article/20904411/nec-requirements-for-sizing-outlet-boxes).
+- **Decision remains unapproved.** Need a current top-10 SERP review, applicable NEC edition/adoption verification, and a demonstrable usability/coverage gap versus the existing direct competitor. Do not build until those pass. Medium KD alone is not a reason to proceed.
