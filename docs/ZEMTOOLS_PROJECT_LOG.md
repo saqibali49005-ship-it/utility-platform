@@ -2048,3 +2048,62 @@ The only defensible build direction to test is a **project-level product and cos
 - Glen-Gery US brick dimensions: https://www.glengery.com/brick-sizes
 - Brick Industry Association Technical Note 10: https://www.gobrick.com/media/file/10-dimensioning-and-estimating-brick-masonry.pdf
 - General Shale technical note: https://generalshale.com/wp-content/uploads/2022/04/GS-Rule-of-Thumb-Conversion-Factors.pdf
+
+
+## 2026-11-17 — Window Screen Spline Size Finder: conditional Top-10 opportunity
+
+### User direction and research objective
+- User clarified that **low search volume is acceptable** when a keyword offers a credible path to Google's Top 10. Volume is a secondary filter; the primary selection question is whether ZemTools can serve a clearly defined task materially better than the current search results.
+- Screened candidate tasks across Math & Science, Digital & Developer, Home & Construction, and Energy & Electrical. Several apparently attractive tasks (solar tilt / solar charge time, JSONL validation, CSV delimiter / encoding detection, landscape fabric, extension-cord sizing, and common statistics calculators) already returned multiple relevant, capable direct tools. They were not promoted in this pass.
+- A more specific home-repair task surfaced a narrower SERP gap: choosing the correct window-screen spline diameter for a known frame channel and mesh type.
+
+### Candidate and intent cluster
+- **Candidate status: CONDITIONAL RESEARCH PASS — suitable for a focused build brief, not yet approved for implementation.**
+- Primary US query: `window screen spline size calculator`.
+- Closely related intent cluster for one canonical page: `screen spline size finder`, `what size window screen spline do I need`, `window screen spline size chart`, and `screen spline diameter by groove and mesh`.
+- This is a compatibility-selection task, not a mathematically universal calculator. The result depends on the frame system, channel geometry, screen material/thickness and the manufacturer's instructions.
+- Current sitemap was checked. No window-screen, spline-size, screen-mesh or closely equivalent calculator page exists. This does not overlap a current published ZemTools tool or the recent rejected Brick / Electrical Junction Box / Insulation / Paver Sand / Fire Pit research.
+
+### Live public SERP and competitor findings
+- Current public results for the primary/related queries include manufacturer instructions, supplier sizing charts, DIY repair guides, and one clearly interactive general-purpose spline finder:
+  - UD5 Window Screen Spline Size Guide: accepts groove width and returns a size range / recommendation. Its rule says to select a spline 0.015–0.025 in larger than the groove and to move up when between sizes.
+  - Phifer's official sizing page says to measure the spline groove; for standard fiberglass or aluminum screening the spline size should match the groove width, with product-specific exceptions. It says PetScreen, TuffScreen, SunTex and Super Solar require one size smaller due to fabric thickness. Its compatibility table is limited to named screen types and frame profiles.
+  - Quality Screen Company publishes a supplier chart by screen material and common frame profiles, and explicitly asks buyers to verify channel size before ordering.
+  - Screen Tight publishes product-system-specific guidance (.175 in for fiberglass and .160 in for aluminum on most of its systems), illustrating why a generic universal rule is inappropriate.
+  - Other returned pages were retailer/supplier charts, fit guides, and how-to pages rather than interactive selection tools.
+- The clearest gap is not that no information exists. It is that a searcher has to reconcile different supplier/frame charts and can be misled by a generic groove-width formula. Phifer's official guidance does not support UD5's universal `groove + 0.015–0.025 in` rule for the standard combinations it lists.
+- This is a qualitative live-result review, not a fully rank-tracked Google Top-10 audit. Result order and page-one stability have not been measured across devices, locations, or time. No exact SERP position is claimed for any named result.
+
+### First-party ZemTools signal and measurement limits
+- Connected Search Console: `sc-domain:zemtools.com`; Web search; Pakistan excluded.
+- Checked query/page rows from **2026-08-18 to 2026-11-14** for query substrings `screen`, `spline`, and `window screen`. Each returned **0 rows**.
+- Therefore, current first-party ZemTools GSC does not establish existing query demand for this task. Zero rows do not prove that the wider US market has no demand.
+- No free, reliable search-volume, KD, CPC, or traffic estimate was established for the exact primary term. Do not invent one or use paid keyword credits. The user's direction permits a small-volume opportunity, but the absence of first-party evidence must remain visible.
+- All research used free public pages and the connected no-credit Search Console read. No paid SEO credits, paid APIs, paid crawlers, plan upgrades or subscriptions were used.
+
+### Why a Top-10 attempt may be realistic
+- The exact intent is narrow and practical: people are already measuring an existing screen-frame channel and trying not to buy spline that will not hold the mesh or will not seat.
+- The reviewed result set contains strong primary-source guides and supplier charts, but only one obvious general-purpose interactive spline-size finder. That creates a plausible route for a well-grounded tool to occupy a result type that is less represented than informational guides.
+- The existing UD5 selector's universal numeric heuristic conflicts with Phifer's stated match-to-groove rule for standard fiberglass/aluminum and its explicit mesh exceptions. A more accurate, source-attributed selector could provide a real reason to choose ZemTools.
+- This is a **qualitative opportunity assessment, not a numerical ranking probability or ranking guarantee**. Phifer and established supplier brands have authority; their guide pages may continue to outrank a new ZemTools page.
+
+### Required ZemTools differentiation before any build approval
+1. Build a source-attributed compatibility selector using named manufacturer/system/frame/mesh combinations only where a published chart supports that combination. Do not blend Phifer, Screen Tight, Quality Screen Company or generic supplier rows into one false universal chart.
+2. Let the user enter the measured groove/channel size, frame profile or system, and mesh type. Show the cited match only when the combination is documented; otherwise return **No verified match — check the exact frame/mesh maker and test-fit a short sample**, rather than guessing.
+3. Display decimal inches as the primary US measurement and millimetres as a conversion. Preserve the source's decimal sizes; independently verify fractional labels before showing them. The current Phifer page's fraction labels beside .175 in and .210 in appear arithmetically inconsistent, so do not repeat those fractions without manufacturer confirmation.
+4. Explain how to measure the groove and identify screen material, why thick mesh can change the selection, and why an arbitrary “add a fixed amount to every groove” formula is unsafe.
+5. Keep the purpose distinct from a general window-screen material/roll calculator. Do not create multiple synonym URLs or quietly expand into screen-cut nesting, roll yield or general rescreening estimation under this keyword.
+
+### Go / no-go gates still required
+- Before code is authorized, recheck the live US page-one results for the primary term and its closest intent variants; compare the exact page-one result types and all interactive selectors, not just snippets.
+- Confirm every proposed compatibility row against the current official manufacturer's own chart or installation document. Where charts conflict or omit the specific frame/mesh, the result must remain unknown / test-fit; do not interpolate a recommendation.
+- Test boundary measurements, inch/mm conversions, missing/unsupported combinations, thick-mesh exceptions, flat/proprietary spline profiles, and a damaged/worn channel. Do not advise a larger spline as a universal remedy for a worn groove.
+- Validate the page's unique user value against UD5 and the manufacturer pages, avoid cannibalization, and then prepare a focused build brief. Any implementation must follow the established isolated branch, automated tests, preview, user review and explicit production approval workflow.
+- **Current decision: shortlist for the next focused validation step; do not start implementation or add a sitemap/category entry yet.** If the second SERP/source audit cannot establish at least two durable user-facing differentiators with reliable primary references, mark NO-GO and move on.
+
+### Public sources checked
+- Phifer — How to Choose the Right Screen Spline Size: https://www.phifer.com/screening/diy/sizing/
+- UD5 — Window Screen Spline Size Guide / online finder: https://en.ud5.com/tool/window-screen-repair-measure
+- Quality Screen Company — Screen Spline Size Guide: https://www.qualitywindowscreen.com/howto-spline-size-guide.html
+- Screen Tight — Product Resources and spline-size guidance: https://www.screentight.com/resources/
+- Phifer — replacement / DIY screening resources: https://www.phifer.com/screening/diy/
