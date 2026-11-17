@@ -1953,3 +1953,72 @@ The only defensible build direction to test is a **project-level product and cos
 - GA4 web-stream default URI is `https://www.zemtools.com`, while repository CNAME/canonical URLs use `zemtools.com` without www. Record as a non-blocking configuration discrepancy to verify; no setting or redirect changed. This does not itself prove broken tracking.
 - Measurement-health checks configuration only. It does not establish that current genuine production sessions are being captured, and it does not apply the project's Pakistan exclusion / production-host reporting guardrail. Continue to use production hostname + Pakistan exclusion for audience reporting.
 - No GA4 setting, event, custom definition, source, code or production configuration changed. This is an observation for a future separately approved task if real evidence shows a problem.
+
+
+# 2026-11-18 — Google ranking competitiveness framework (master-plan addition)
+
+## Purpose
+Use a repeatable, evidence-led process to improve the chance that a ZemTools page can move from deep search results toward page one. Google does not publish a fixed ranking formula, exact signal weights, or a guaranteed route from position 50 to top 5. The framework below is an opportunity and quality-control process, not a ranking guarantee.
+
+## Ranking opportunity workflow — required before new tools or page-level SEO work
+
+1. **Identify the exact search task and intent.** Group closely related queries that express the same user job. Inspect what Google actually returns (calculators, guides, product pages, videos, local results, etc.). A page must solve the same task searchers are trying to complete; a keyword phrase alone is not sufficient.
+2. **Audit the real page-one competition.** Inspect direct competitors, not just domain names or headline snippets. Record what each result does well, the inputs/outputs and assumptions it supports, who it serves, how current/reliable it is, and what meaningful user problem remains unsolved. A low-looking domain authority or a weak snippet is not proof of an easy SERP.
+3. **Require substantial user-facing differentiation.** ZemTools must offer at least two concrete, defensible advantages that matter to the same searcher (for example, a genuinely missing workflow, clearer validated calculations, materially better input/output handling, or a useful decision aid). Extra words, a longer FAQ, cosmetic differences, and synonym-targeted URLs do not count as differentiation.
+4. **Prove usefulness, accuracy and trust.** Show the formula/method, units, assumptions, limits, worked examples and credible references where relevant. Test normal, boundary, invalid and conversion cases. For electrical, structural, financial, health or other high-impact topics, apply a stricter evidence and subject-matter review boundary; do not present an estimator as professional design/code approval.
+5. **Pass technical eligibility and usability checks.** Ensure the intended canonical URL is indexable, fetchable and internally discoverable through crawlable links; use descriptive anchor text; avoid accidental noindex, canonical and redirect conflicts; keep the tool operable on mobile, secure and accessible. Monitor Core Web Vitals and overall page experience, but do not chase a perfect score as a substitute for relevance or usefulness. Technical eligibility is a hygiene gate, not a top-five guarantee.
+6. **Build relevant internal discovery and genuine authority.** Link from pages that genuinely help the same user journey, using natural contextual anchor text. Earn legitimate, relevant citations/mentions by publishing useful original work and participating appropriately in relevant communities. Never buy spam links, mass-comment, manufacture reviews or use manipulative link schemes.
+7. **Make the search snippet accurate and compelling.** Use a truthful title, clear H1 and helpful description aligned with the task and page experience. Avoid keyword stuffing, clickbait, unsupported claims and promises. Use mature Search Console impression/CTR data to diagnose snippet presentation; do not treat CTR as a guaranteed ranking lever.
+8. **Measure before changing again.** Use connected first-party Google Search Console data, Web search, USA only, with Pakistan excluded. State exact dates, query/page dimensions, impressions, clicks, CTR and average position. Map queries to their landing pages, look for sustained patterns and meaningful samples, and account for reporting lag and anonymized queries. Use GA4 only with both Pakistan excluded and production hostname filtering. Compare after a sufficient observation period (normally at least 28 complete days where data volume allows); do not reopen recently changed pages based on one or two impressions.
+9. **Apply the pass-only opportunity gate.** A new tool or substantial page change proceeds only when all are supported: distinct search intent; credible demand evidence; a material, inspectable page-one gap; at least two meaningful ZemTools advantages; no overlap/cannibalization with existing pages; feasible independent accuracy testing and ongoing maintenance; acceptable safety/policy risk; and a plausible competitive path. If any gate fails or remains unknown, keep researching or reject/postpone. **Zero qualified candidates is an acceptable result.**
+10. **Protect the anti-repetition rule.** Before every proposal, check the current sitemap/catalog, project log, previous candidate decisions and observation locks. Do not repackage rejected candidates with synonyms or re-optimize recently changed pages without new material evidence.
+
+## Interpretation guardrails
+- Google uses many systems and signals; there is no published fixed formula or signal-weight table that can be used to calculate a top-five position.
+- Helpful, reliable, people-first content and satisfying the search task are central quality goals; do not confuse word count with usefulness.
+- Page experience and Core Web Vitals are part of the overall picture, not a standalone ranking shortcut. Passing a performance threshold does not guarantee a high position.
+- Crawlable links help discovery; link quality, relevance and context matter more than manufactured link counts.
+- E-E-A-T (Experience, Expertise, Authoritativeness and Trust) is a quality concept, not one single standalone ranking factor or a score to mechanically optimize. Risk-sensitive topics need stronger sourcing and review.
+- This framework does not authorize repeated changes to protected pages, paid SEO services, or production deployment.
+
+## Google Search Central references
+- Helpful, reliable, people-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Page experience: https://developers.google.com/search/docs/appearance/page-experience
+- Crawlable links: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- Search Essentials: https://developers.google.com/search/docs/essentials
+- Google ranking systems guide: https://developers.google.com/search/docs/appearance/ranking-systems-guide
+
+## 2026-11-18 — Fresh free keyword hunt under the new framework
+
+### Scope and evidence
+- Re-read the current canonical project log, main-branch sitemap, central tool catalog and the 2026-11-17 22-tool keyword-to-page audit before research.
+- Market: English / United States. GSC property: `sc-domain:zemtools.com`; Search type: Web; country filter `usa` (Pakistan excluded); final available window **2026-08-14 to 2026-11-14**.
+- Country aggregate for USA: **1,276 impressions, 3 clicks, 0.24% CTR, average position 47.5**. These are Search Console impressions/clicks, not keyword monthly search volume, unique visitors or a ranking promise.
+- Free Search Console-derived keyword suggestions:
+  - `time calculator b` — close-to-top-three suggestion, maps to the recently released Time Calculator; protected.
+  - `workday calculator` — close-to-top-three suggestion, maps to the recently updated Business Hours Calculator; protected.
+  - `raceway fill calculator` — close-to-page-one suggestion, maps to the recently updated Conduit Fill Calculator; protected.
+  - `wire amp calculator` — close-to-page-one suggestion, maps to the recently updated Wire Size Calculator; protected.
+- The query dataset also surfaced small existing-tool signals (examples: `gravel calculator tons`, `gravel base calculator`, `fence material calculator`, `wood fence material calculator`, and `duplicate line remover online`). These map to protected/recently optimized pages and do not justify another round.
+- One-impression queries such as `post hole depth calculator`, `pocket hole screw length calculator`, `pullbox calculator`, and other isolated niche phrases are not reliable standalone demand proof. No new URL should be created from a one-impression row.
+
+### Public SERP screening — qualitative discovery only
+- French drain calculators: multiple direct calculator results already cover the basic planning task; no clear material gap or two durable advantages established.
+- Landscape fabric calculators: several direct tools already calculate coverage, roll quantities, overlap/seams and related materials; no defensible user-facing gap established.
+- Drip irrigation zone/flow calculators: multiple dedicated irrigation calculators already serve the task; no clear competitive opening established.
+- Pocket-hole screw length calculators: multiple direct woodworking calculators already cover screw length selection; no meaningful gap established.
+- Trailer tongue-weight calculators: multiple direct tools already provide the core calculation; this also carries vehicle/towing safety considerations, so no superficial duplicate is justified.
+- Pull-box sizing calculators: multiple electrical/NEC-specific tools already exist; standards/version maintenance and electrical-safety accuracy raise the quality bar. Do not repackage the rejected Junction Box Fill idea.
+- Lawn topdressing/leveling calculators: a direct specialist calculator already exists; no clear gap established.
+- Public search results were used to discover and inspect competing pages. This is not a complete rank-tracked SERP study, and it does not establish exact search volume, keyword difficulty, CPC or ranking probability.
+
+### Final decision
+- **ZERO QUALIFIED NEW-TOOL CANDIDATES — no build recommended in this cycle.**
+- The free GSC opportunities point back to existing protected tools. Fresh public SERP checks for screened new topics showed established direct competition and did not establish two defensible ZemTools advantages.
+- Do not present rejected topics above again under synonym URLs unless materially new demand, SERP or user-task evidence appears.
+- No paid credits or money spent. No volume, KD, CPC, traffic forecast or top-five probability invented.
+- No tool code, page content, catalog entry, sitemap, internal link, staging, production asset, DNS or deployment changed in this research cycle.
+- Existing tool observation freezes remain unchanged. Continue the existing pass-only keyword-hunt automation and report a candidate only when every qualification gate is evidenced.
+
+### Exact next action
+- Keep researching distinct task clusters with free public sources and first-party US GSC evidence. For the next cycle, seek a problem where page-one results visibly fail to solve a meaningful workflow, not merely a keyword with low apparent competition. If no candidate passes, record zero and do not force a build.
