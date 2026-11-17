@@ -1953,3 +1953,13 @@ The only defensible build direction to test is a **project-level product and cos
 - GA4 web-stream default URI is `https://www.zemtools.com`, while repository CNAME/canonical URLs use `zemtools.com` without www. Record as a non-blocking configuration discrepancy to verify; no setting or redirect changed. This does not itself prove broken tracking.
 - Measurement-health checks configuration only. It does not establish that current genuine production sessions are being captured, and it does not apply the project's Pakistan exclusion / production-host reporting guardrail. Continue to use production hostname + Pakistan exclusion for audience reporting.
 - No GA4 setting, event, custom definition, source, code or production configuration changed. This is an observation for a future separately approved task if real evidence shows a problem.
+
+
+## 2026-11-18 — Firefox homepage header targeted fix (staging implementation)
+
+- User approved proceeding with the previously diagnosed homepage header bug. Opened feature branch `fix/firefox-home-header-visibility-2026-11-18`; production/main remains untouched.
+- Narrow change in `master-ui.js`: compare the resolved current stylesheet URL with the target URL; if the correct stylesheet is already present and `link.sheet` exists, reveal the unified header immediately rather than waiting for a second event on an identical URL. For a real URL change, bind `load/error` listeners before changing `href`, re-check `link.sheet` after assignment, and use an idempotent 2.5-second defensive reveal fallback.
+- Strengthened `tests/sitewide-responsive.browser.mjs` to assert visible computed header state, nonzero header height and removal of the prepaint guard on every checked route and viewport.
+- Added `tests/home-header-visibility.browser.mjs`: fresh homepage load, category navigation, browser Back and reload on both Chromium (Chrome/Edge engine) and Firefox; asserts visibility, geometry, brand/search controls and no uncaught page errors.
+- Updated Foundation Check and Cloudflare PR Preview workflows to install Chromium+Firefox and run the dedicated regression test against local test server and isolated preview.
+- **Status: Implemented on feature branch — verification pending.** Wait for Foundation Check and isolated Cloudflare Preview workflows; Firefox browser automation is included. Do not merge/deploy to production without explicit user approval.
