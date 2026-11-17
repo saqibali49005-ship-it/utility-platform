@@ -2281,3 +2281,111 @@ Use a repeatable, evidence-led process to improve the chance that a ZemTools pag
 - 3dprints.tools resin cost calculator: https://3dprints.tools/calculators/resin/
 - MetriFab resin printing cost calculator: https://metrifab.com/3d-printing/resin-print-cost-calculator/
 - 3DPrinterVerdicts tool catalogue: https://3dprinterverdicts.com/tools/
+
+
+## 2026-11-18 — Overall-category keyword and weak-competitor sweep (not UPS-only)
+
+### Scope and research controls
+
+- User clarified that the hunt must cover ZemTools overall, not only UPS / battery topics.
+- Re-checked the live main sitemap and 22-tool catalogue, the Stage 1 keyword inventory, the PR #111 master log, the latest 22-tool US GSC ranking workbook and the connected free Search Console query export before selecting topics. Existing topics and prior no-build / hold decisions were not recycled as new URL proposals.
+- Market focus for keyword snapshots: United States / English. First-party demand check: `sc-domain:zemtools.com`, Google Web search, United States only, data available 2026-10-18 through 2026-11-15. The connector returned 687 all-country rows and 327 US Web rows. No US query rows surfaced for: brick, mortar, masonry, board foot, drywall, sourdough, pizza, insulation, fuel cost, salary-to-hourly or UPS. A missing row is not proof of zero market demand; it only means there was no visible first-party query signal in this export.
+- No paid SEO credits, paid APIs, paid trials or paid keyword tools used. Public keyword estimates below are third-party estimates / Google Keyword Planner ranges as reproduced by KWS Trends, not first-party ZemTools demand or guaranteed monthly traffic. Do not treat KWS difficulty/domain scores as Google's ranking factors. Google Ads Competition Index measures advertiser competition, not organic ranking difficulty.
+- This is a broad research sweep across home/construction, materials/lumber, electrical/energy, math/education, developer utilities, food/cooking, logistics/shipping and business calculations. It is not an exhaustive scan of every possible search query or a stable rank-tracked SERP dataset.
+
+### Highest-priority investigation lead — Brick Calculator
+
+- Exact query: `brick calculator`.
+- KWS Trends US report updated 2026-11-10: 6,600 estimated average monthly searches; Google Keyword Planner shows a range bucket represented as 8,100 monthly searches; third-party SEO difficulty 1/100; Google Ads Competition Index 2/100; estimated top-of-page bid $1.05–$3.88. Treat these as directional external estimates, not verified ZemTools demand and not an organic ranking forecast.
+- KWS Trends' reported US organic list places:
+  1. General Shale brick calculators
+  2. `brickcalculator.co`
+  3. LimeWorks brick calculator
+  4. Google Play app
+  5. Patron Group brick-work calculator
+  6. Consumers Builders Supply
+  7. YouTube
+  8. AWBS UK brick and block calculator
+  9. MK Budyog India brick calculator
+  10. Hedberg Home masonry calculators.
+- Directly opening `https://brickcalculator.co/` returned a Namecheap Auctions parked-domain page, not a working brick calculator. This is a concrete weak-result signal for the page listed at reported position #2 in that KWS snapshot. The snapshot is dated 2026-11-10 and is only one third-party SERP capture: **do not claim that the parked page's US Google top-10 placement or exact position is stable/current until independently checked on repeat days and devices.**
+- Patron Group's result is a basic metric brick-work / mortar estimate built around fixed 230 × 115 × 75 mm brick dimensions, a 10 mm joint and a 1:6 cement:sand ratio. It is not tailored to common US modular / queen / utility brick options and US bag yields. It is a possible intent/locale mismatch, not proof that the page is useless for its intended audience.
+- General Shale offers a product-oriented Brick Cost Calculator; LimeWorks offers a detailed product-specific brick repointing/building material calculator with selectable product, mix ratio, custom brick dimensions, joint dimensions, deductions and adjustment factor; Hedberg offers masonry calculators with fixed brick and mortar-coverage assumptions. These pages cover parts of the task but not necessarily a neutral project takeoff across products.
+- Stronger direct competitors exist beyond that KWS top-10 snapshot:
+  - BuildByCalc covers 10 common US brick sizes, wall dimensions, openings, mortar joint and wall thickness, waste, mortar bag estimates, prices and print/share list.
+  - BuildersCount supports bricks or blocks, modular/queen/king/utility brick sizes, wall or brick-count input, openings, separate brick/mortar waste, Type N/S, bag counts, water, cement/sand mix and costs.
+- Potential ZemTools differentiation to investigate — not yet proven unique:
+  1. A **multi-wall project takeoff**: enter separate wall segments, returns/corners and openings in one project, with per-wall and combined totals rather than only one rectangular wall.
+  2. A transparent **US materials/procurement breakdown** across brick count, selected brick dimensions/bond assumption, mortar volume / bag yields, adjustable waste and entered local prices, plus a consolidated printable purchase list.
+  3. Clear distinction between generic brick-laying estimates, product-specific lime mortar / repointing and structural/retaining-wall work; cite the applicable BIA / CMHA / manufacturer assumptions and avoid structural approval claims.
+- BuildByCalc and BuildersCount already cover much of the basic wall, openings, mortar, waste and cost workflow. The multi-wall/project list concept must be checked against their full pages and other current SERP tools before it can count as two durable advantages.
+- US GSC contains no visible brick/mortar query rows in the inspected export. This does not prove no demand; it means the project has no first-party evidence for it yet.
+- **Decision: PRIORITY INVESTIGATION ONLY — not build-approved.** The parked result plus the metric/locale mismatch justify deeper, repeated US SERP checking, but no stable top-10 gap or two defensible advantages are proven yet. Do not create a tool page or catalog entry at this stage.
+
+### Other candidates checked across categories
+
+| Category / query | External US estimate (where available) | Weak-page / competitor finding | Decision |
+|---|---:|---|---|
+| Board foot calculator | KWS average 24,000/mo; Google Keyword Planner 33,100/mo; third-party difficulty 25/100 | KWS list contains a simple result around #8, but higher-ranked results include SM Restore and Calcnaut; ToolNeko has 20-row lumber input, billing-vs-measured dimensions and per-row prices; Rough Estimator links USDA/NHLA references; other current lumber tools provide multi-row and cut-list workflows. | HOLD / NO BUILD: volume is attractive, but meaningful differentiation beyond existing multi-row/billing tools was not established. |
+| Drywall calculator | KWS average 13,000/mo; Google Keyword Planner 14,800/mo; third-party difficulty 41/100 | Some lower results appear small, but Toolwick covers sheets, screws, tape, compound and costs; BOQ Estimations covers 4×8 / 4×12 sheets, mud and tape; DryCalcPro is a linked 5-in-1 suite for sheets, cost, mud, screws and weight; ArcSite is another established direct tool. | REJECT for now: crowded and richer direct workflows already exist. |
+| Sourdough calculator | KWS average 2,000/mo; Google Keyword Planner 2,400/mo; third-party difficulty 1/100 | A simple calculator result appears high in KWS results, but That Sourdough Gal, DoughDough at Home, OmniCalculator, OpenWorkstand and newer sourdough tools already cover hydration, starter ratios, scaling and fermentation workflows. | HOLD / NO BUILD: low reported difficulty is not a material gap; no two distinct advantages. |
+| Pizza dough calculator | KWS average 2,900/mo; Google Keyword Planner 3,600/mo; third-party difficulty 25/100 | ChefsBinge covers multiple styles, dough size, flour, hydration, salt/oil, yeast/starter, fermentation, temperature and baking schedule. Several other pizza dough calculators are also established. | REJECT: direct specialist competition is strong. Broad `pizza calculator` also mixes dough, party and nutrition intent. |
+| Test grade calculator | KWS average 15,000/mo; third-party difficulty 65/100 | A lower result around #8 is comparatively simple, but current results include Omni, RapidTables, Calculator.net, Canva, Pearson, and dedicated grade tools. The inspected TestGradesCalculator page includes questions/points, adjustable grade scale, chart, final/semester/GPA related tools. | HOLD / NO BUILD: the weak result does not outweigh the strong SERP and the task is already solved by several direct tools. |
+| Exponent / square-root / logarithm calculators | KWS estimates: exponent 13,000/mo (difficulty 53); square root 22,000/mo (56); log 15,000/mo (58) | Search results include Calculator.net, Symbolab, CalculatorSoup, Mathway, OmniCalculator, RapidTables and established math tools. | REJECT: no credible weak-result opening or meaningful differentiation found. |
+| Fuel cost calculator | KWS average 33,000/mo; Google Keyword Planner 49,500/mo; difficulty 69/100 | AAA uses current average prices; FuelEconomy.gov offers vehicle-specific routes/stops and vehicle selection; further direct competition includes established motoring / fuel data services. | REJECT: high competition and data freshness requirements. |
+| Salary-to-hourly calculator | KWS average 61,000/mo; Google Keyword Planner 49,500/mo; difficulty 59/100 | PaycheckCity, Omni, Wagecalculator, Everhour and numerous HR/payroll tools already serve the conversion and compensation context. | REJECT: crowded, no material gap. |
+| UPS runtime calculator | Prior PR #111 follow-on: no US GSC UPS query; USA Tech Deals uses a generic Wh/W × fixed-efficiency estimate, but HoldBackup uses manufacturer runtime charts, Galco includes battery-condition factors and CyberPower offers its model calculator. | HOLD: no verified stable weak US top-10 result and no two unique advantages. |
+| Shipping dimensional-weight calculator | — | FedEx and carrier-specific / multi-carrier tools already implement live carrier divisors, thresholds, rounding and billable weight. | REJECT. |
+| JSON diff / cron parser (developer) | — | Current pages cover nested JSON diffs, tree views, patch/validation and cron next-run/time-zone features; no material gap established. | REJECT / do not clone. |
+| Existing electrical / construction clusters | — | Existing Wire Size, Conduit Fill, Time, Gravel, Fence, Paint, Mulch, Deck, Paver and other live tool clusters remain protected by their observation / no-repeat rules. | NO duplicate URL; reopen only on new material evidence. |
+
+### Additional prior-screen categories retained as no-build / hold
+
+- Woodworking cut lists / nesting and stair/joinery calculators: multiple specialist tool libraries already cover these jobs.
+- Rainwater harvesting, native seed / pure live seed, grass seed / overseeding, crafts (quilt binding, curtains, cross-stitch), two-stroke oil mix and ice-melt: direct calculators or authoritative product/rate references already cover the core tasks; exact assumptions are product, species or region dependent.
+- Pallet strapping, pallet packaging, generator runtime, air compressor fill time, dehumidifier sizing and well pressure tank sizing: already screened in this PR's preceding log entries; do not repackage them with synonyms.
+- Horse arena footing, French drains, landscape fabric, drip irrigation, trailer tongue weight, pull-box sizing, concrete joints, recipe cost, container loading, spray nozzle flow, weld heat input, screw conveyor, cooling tower cycles, boat propeller pitch, grain-bin capacity and speaker-box sizing: prior no-build / hold decisions remain in force.
+- No-health / dosage calculator or other high-risk regulated/safety-critical tool is proposed in this round.
+
+### Overall outcome and next gate
+
+- Cross-category screening found **one priority lead only: Brick Calculator**. Board Foot is retained as a lower-priority hold because external volume estimates look attractive but direct competition already includes capable multi-row and supplier-billing calculators. Drywall, sourdough, pizza dough and test grade were screened and not advanced.
+- **No new tool is approved for implementation yet.** The next research action is to independently verify the Brick Calculator US SERP on repeat days/devices; confirm whether the parked #2 result still appears; inspect all leading direct competitors, especially General Shale, LimeWorks, BuildByCalc and BuildersCount; and prove two lasting user-facing advantages. If those gates fail, record zero qualified candidates rather than forcing a build.
+- The KWS report's Google Ads Competition Index is advertiser competition and must never be mislabeled as organic SEO difficulty. Third-party difficulty values are directional only. No search position in this report is guaranteed.
+- No paid credits/API, paid trials or money used. No verified volume/KD/CPC beyond the explicitly labeled third-party estimates. No code, page content, catalog, sitemap, internal links, staging, production, DNS, PR merge or deployment changed by this research pass. This section updates documentation on PR #111 only.
+
+### Public sources checked
+
+- KWS Trends US Brick Calculator report (updated 2026-11-10): https://www.kwstrends.com/keywords/us/brick-calculator
+- Parked #2 result from that report: https://brickcalculator.co/
+- Patron Group brick-work calculator: https://www.patrongroup.org/tools/calc/civil-works/brick-work
+- General Shale brick calculators: https://generalshale.com/brick-calculators/
+- LimeWorks brick / repointing calculator: https://www.limeworks.us/calculator/calc_brick.php
+- Hedberg masonry product calculators: https://www.hedberghome.com/resources/masonry-product-calculators/
+- BuildByCalc brick calculator: https://buildbycalc.com/brick-calculator/
+- BuildersCount mortar calculator: https://builderscount.com/mortar-calculator/
+- KWS Trends Board Foot report: https://www.kwstrends.com/keywords/us/board-foot-calculator
+- SM Restore board-foot calculator: https://sm2restore.com/board-foot-calculator/
+- Calcnaut board-foot calculator: https://calcnaut.com/board-foot-calculator/
+- ToolNeko board-footage calculator: https://toolneko.com/en/tools/board-footage-calculator/
+- Rough Estimator board-foot calculator: https://roughestimator.com/board-foot-calculator
+- BoardFeetCalculator: https://boardfeetcalculator.com/Online-Board-Foot-Calculator.php
+- KWS Trends Drywall report: https://www.kwstrends.com/keywords/us/drywall-calculator
+- Toolwick drywall calculator: https://toolwick.com/drywall-calculator/
+- BOQ Estimations drywall calculator: https://boqestimations.com/drywall-calculator/
+- DryCalcPro: https://drywallcalculators.org/
+- KWS Trends Sourdough report: https://www.kwstrends.com/keywords/us/sourdough-calculator
+- KWS Trends Pizza Dough report: https://www.kwstrends.com/keywords/us/pizza-dough-calculator
+- ChefsBinge pizza dough calculator: https://chefsbinge.com/pizza-dough-calculator/
+- KWS Trends Test Grade report: https://www.kwstrends.com/keywords/us/test-grade-calculator
+- TestGradesCalculator: https://testgradescalculator.com/
+- RapidTables test calculator: https://www.rapidtables.com/calc/grade/test-calculator.html
+- KWS Trends exponent report: https://www.kwstrends.com/keywords/us/exponent-calculator
+- KWS Trends square-root report: https://www.kwstrends.com/keywords/us/square-root-calculator
+- KWS Trends logarithm report: https://www.kwstrends.com/keywords/us/log-calculator
+- KWS Trends Fuel Cost report: https://www.kwstrends.com/keywords/us/fuel-cost-calculator
+- KWS Trends Salary-to-Hourly report: https://www.kwstrends.com/keywords/us/salary-to-hourly-calculator
+- AAA Fuel Cost Calculator: https://gasprices.aaa.com/aaa-gas-cost-calculator/
+- FuelEconomy.gov Trip Calculator: https://fueleconomy.gov/trip/
+- FedEx dimensional-weight calculator: https://page.message.fedex.com/weight_calculator/
+- PackageTheWorld multi-carrier dimensional-weight tool: https://www.packagetheworld.com/tools/dimensional-weight-calculator
