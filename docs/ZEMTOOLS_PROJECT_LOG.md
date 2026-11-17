@@ -3014,3 +3014,18 @@ All metrics below are **third-party estimates**, not Google-confirmed organic tr
 ### Google Search policy and content-quality references
 - Helpful, reliable, people-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
 - Spam policies (including scaled content abuse, doorway abuse and misleading functionality): https://developers.google.com/search/docs/essentials/spam-policies
+
+
+---
+
+## 2026-11-18 — Raised Bed Soil Calculator implementation handoff
+
+- Implemented the candidate on isolated feature branch `feat/raised-bed-soil-mix-calculator` and opened draft PR #112: https://github.com/saqibali49005-ship-it/utility-platform/pull/112.
+- New canonical preview page: `/raised-bed-soil-calculator/`. It is registered in the central tool catalog, Home & Construction category, homepage discovery cards, All Tools static directory and CollectionPage ItemList schema, sitemap, tool-engine manifest and CI workflows.
+- Functionality: multiple rectangular/circular beds, matching-bed counts, Imperial/Metric dimensions, existing usable-fill subtraction, user-defined ingredient names and percentages, 100% ratio validation, ingredient-volume breakdown, labelled package-volume and whole-bag estimate, optional user-entered bag cost, project summary, copy and print.
+- Trust and safety: the 60/30/10 recipe appears as a clearly labelled editable example with attribution to Gardener's Supply, not as a universal growing recommendation. The tool does not prescribe fertilizer, pH, crop suitability or treatment. Package volume and price remain user-provided; no product weight, density, live price or coverage is invented. Formula and limitations are explained on-page.
+- Automated unit tests cover imperial/metric calculations, rectangular/circular geometry, multiple beds, existing-fill deduction, mix total validation, bag rounding, and invalid inputs. Browser regression tests cover metadata, navigation/discovery, results, unsafe text rendering and mobile overflow.
+- Initial browser run found two **test expectation** errors only: the example bed is named “Backyard bed”, not “Bed 1”, and a 6-ft diameter / 12-inch deep circle rounds to 800.6 L, not 800.8 L. Both test expectations were corrected on the feature branch. Do not describe the corrected latest run as passing until its final workflow conclusion confirms success.
+- At the 2026-11-18 22:47 UTC checkpoint, the latest PR #112 commit is `9fc3e290077f4ec459607aeb75aadb7334addb14`; a fresh Foundation Check and Cloudflare isolated preview workflow were triggered. Production deploy job is skipped by PR workflow conditions; the PR remains draft, open and unmerged. Latest preview/CI final result remains pending at this checkpoint.
+- Preview branch/workers domain is isolated from `zemtools.com`; use only the PR #112 preview URL for review. Do not merge or deploy until the user explicitly approves after inspecting the final preview and all tests pass.
+- This implementation modifies no main-branch production assets. Existing tool count is 23 on the feature branch only; dependent Mulch and Spreader browser assertions were updated to expect 23 so existing test contracts stay in sync.
