@@ -2167,3 +2167,43 @@ The only defensible build direction to test is a **project-level product and cos
 4. Recheck the Time / Business Hours nested-link crawler flags in a real browser before treating them as defects. Do not touch the shared header/footer or protected calculator pages without a reproduced issue.
 5. Do not claim fresh PageSpeed improvement until Lighthouse or field data is measured.
 - **Overall verdict on 17 Nov:** indexing and technical baseline look substantially healthier; Google visibility has increased sharply; actual US production organic traffic and stable non-branded Top-10 performance are still at an early, unproven stage.
+
+
+## 2026-11-17 — Fresh Top-10-first keyword screen: statistics, developer and maker tasks
+
+### Scope and first-party demand check
+- Continued the user's preference for a low-volume keyword with a credible first-page opportunity; volume is secondary to intent fit, live competition and durable user value.
+- Re-read the Top-10-first strategy, 22-tool keyword map, all earlier no-build records and the current sitemap. Existing pages and all previously rejected/watchlist tasks remain excluded; this was a fresh SERP screen, not an invitation to reopen them.
+- Connected Search Console property: `sc-domain:zemtools.com`; Web search; **Pakistan excluded**; final query/page data for **2026-08-14 to 2026-11-14**.
+- The 90-day query/page report returned **373 rows**. After excluding existing calculator/tool routes, the homepage, category pages and branded queries, only 16 surfaced rows remained. They were small/weak category-page or previously screened signals (including equation-of-time, edge-tape, pull-box and countersink wording); none established a new, unserved task cluster.
+- Targeted query filters for `spearman`, `fleiss`, `bland`, `mann-whitney`, `mcnemar`, `modbus`, `yaml`, `apca`, `measurement` and `picture frame` each returned **0 rows** in that period.
+- Zero GSC rows mean no measurable ZemTools query signal surfaced in this period; they do **not** prove zero market-wide searches. No exact search volume, KD, CPC or ranking probability is claimed. No paid tools, credits, SERP APIs or subscriptions were used.
+
+### Fresh public-result screen — no candidate qualified
+The following exact-task families were checked in public search results. These are qualitative result-page checks, not a rank-tracker report or a stable, location/device-controlled Google Top-10 measurement.
+
+| Candidate query / task | Direct-result findings | Decision |
+|---|---|---|
+| Bland–Altman plot / method-agreement calculator | Several current direct tools already compute bias, limits of agreement, confidence intervals, proportional bias and publication-ready plots (PubMed.info, ChatPPG, NR Tech Studio, SciFig, ToolFoundry, FigCanvas); MedCalc is an established method-comparison product. | **NO-BUILD** — multiple feature-rich exact-task competitors; no durable ZemTools advantage. |
+| Fleiss' kappa / multi-rater agreement | Direct browser tools include Free Statistical Tools, CitationEasy, PaperSurvey, SurvIQ, SolveGrid and Yuan Doctor; broader reliability suites also include Fleiss' kappa. | **NO-BUILD** — exact intent is already served by several specialized tools. |
+| Gwet's AC1 agreement | MetricGate documents and provides an AC1 calculator; Online Internet Cafe / Salar Cafe, Tagaroo and other reliability suites also expose the method. | **NO-BUILD** — specialist alternatives exist and correct statistical implementation / interpretation requires careful source validation. |
+| Mann–Whitney U, McNemar and point-biserial statistics | Public results include several live direct calculators and statistical suites (Open Qstat, StatCompute, Toolardo, StatsUnlock, Mathulate, Social Science Statistics, Crosstabs, GraphPad and others). | **NO-BUILD** — direct result saturation; no specific uncovered workflow established. |
+| Standard Error of Measurement / Minimal Detectable Change | Current direct tools cover SEM, score bands, reliability reversal, MDC/SDC and confidence intervals (Calculator Academy, NR Tech Studio, PaperSurvey, MetricGate, Tagaroo and others). | **NO-BUILD** — no durable gap over the existing task-specific tools. |
+| Spearman–Brown prophecy / test-length planning | The exact specialist result from Shahzeb Speaks already supports forward reliability prediction, reverse target-reliability length solving, split-half correction and a length comparison table; PaperSurvey also exposes an embedded calculator. | **NOT QUALIFIED** — fewer exact specialist results than broader statistics terms, but the leading direct tool already covers the plausible differentiators. Exact demand is unverified. Do not clone it. |
+| APCA contrast calculator | The APCA maintainers' third-party tool list already identifies several APCA checkers / contrast tools, including a11ycolor.tools, Achecks, Polypane and others. | **NO-BUILD** — established specialist tools; no durable gap demonstrated. |
+| CRC-16 / Modbus CRC calculator | Direct tools include Ijinorin's protocol-focused CRC calculator, OpenWorkstand's 40-algorithm CRC tool and ProtoFlow's 34-algorithm calculator with code output. | **NO-BUILD** — current specialist coverage is already broad. |
+| YAML duplicate-key checker / CSV duplicate-header checker | Several live developer utilities directly detect nested YAML duplicate keys or duplicate / missing CSV headers, including Happytails, Utilify, TinyToolz, Nelstack, FeuTex, Torinoa and ToolSorcerer. | **NO-BUILD** — the specific validation jobs are already served by multiple browser tools. |
+| Box-joint / finger-joint layout | TNAADO, Vriksai and The Tool Mill have direct box-joint calculators; other woodworking suites include related layout functions. | **NO-BUILD** — no meaningful workflow advantage identified. |
+| Picture-frame rabbet-depth fit checker | PortraitGift has a dedicated rabbet-depth fit calculator; FRAMEIT includes rabbet depth in its broader frame and cut-list workflow. | **NO-BUILD** — the exact fit-check job is already handled; no distinct demand signal. |
+
+### Interpretation and decision
+- The user is right to prefer a small, attainable Top-10 opportunity over a high-volume term that ZemTools is unlikely to reach. However, small volume by itself is not a ranking advantage, and one apparently sparse search result is not enough to approve a tool.
+- The public-result screen found several recently updated direct competitors even in niche statistical and maker queries. The Spearman–Brown term looked comparatively less crowded, but its strongest result already offers the obvious forward / reverse planning features; no second durable ZemTools advantage was established.
+- **Outcome: NO NEW TOOL APPROVED from this research pass.** Do not build a Bland–Altman, kappa, SEM/MDC, Spearman–Brown, APCA, CRC/Modbus, YAML/CSV validation, box-joint or rabbet-depth page from these queries.
+- This is not a claim that these markets have no demand. It is a decision that the available free evidence does not justify a ZemTools build now. Do not invent 100–500 monthly search volumes or claim a Top-10 probability.
+- Continue fresh research across all four existing category families. Start with actual user tasks; use the query/page GSC report where signal exists, then inspect direct competitors for the current page-one result types and compare at least two durable user-facing advantages. Keep returning no-build when evidence does not pass.
+
+### Work status and release safety
+- Research and documentation only. No published page, calculator logic, metadata, category, navigation, Related Tools section, sitemap URL, analytics setting, feature branch for calculator code, preview or production deployment was changed.
+- Existing page observation locks and the project's zero-paid rule remain in force.
+- This record is being appended to the existing documentation-only Top-10-first PR #105 branch. PR #105 remains open and unmerged; production deployment remains unauthorized and must remain skipped.
