@@ -3522,3 +3522,34 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - User's global-first instruction is retained; the previously US-focused schedule now instructs worldwide GSC first, all-country research, country/language splits, and relevant non-Google market awareness.
 - Keep user-facing output PASS-only. Existing-page global signals may be shown as **PASS / OBSERVE** but must not be described as new-tool approvals.
 - No page, code, URL, catalogue entry, sitemap, navigation link, preview, merge, production deployment or DNS setting was changed. Documentation-only update on existing draft PR branch.
+
+
+## 2026-11-18 — Global follow-on hunt: agriculture, industrial fabrication, Unicode, locale CSV and regional land units
+
+### Scope
+- Rescreened global farming/irrigation workflows (sprayer calibration, spreader calibration, silage clamp/face, grain moisture shrink, irrigation catch-can uniformity and first-flush rainwater diverter sizing); industrial fabrication (press brake tonnage, sheet-metal bend allowance, heat exchanger LMTD); developer/text (invisible Unicode, homoglyphs, Excel formula separators, CSV locale/delimiter conversion); and regional land units (Nepal Ropani-Aana-Paisa-Daam / Bigha-Kattha-Dhur, Bangladesh Decimal-Katha-Bigha).
+- Research was global discovery, not US-only. Search result discovery is not treated as a verified fixed-country SERP rank or direct search-volume metric.
+
+### Screening outcomes (internal)
+- Sprayer/spreader calibration: many exact-purpose free tools already provide metric/imperial, measured nozzle/tray flow, speed, spacing/swath, target rate and tank/field calculations; some cite extension sources. No defensible gap.
+- Irrigation catch-can uniformity: multiple dedicated tools calculate precipitation rate, CU, DU and run-time adjustment, including irrigation-design and extension sources. No defensible gap.
+- First-flush diverter sizing: more than one exact calculator exists across global markets; public rainwater-harvesting guidance from several countries gives formulae and region-specific depth/rate rules. Existing tools already convert volume to pipe length. No defensible gap without a verified weak result and credible demand signal.
+- Grain moisture shrink: several direct tools now include water-only shrink, elevator/commercial factors, crop presets, bushel/metric units and tables. No defensible gap.
+- Silage clamp/pile: exact competitors provide geometry, density, dry matter, feed-out days/removal rate and regional crop presets; university/extension spreadsheets and guidance also exist. No defensible gap.
+- Press-brake, bend allowance and LMTD: multiple industrial tools provide the core equations, units, worked examples and safety/engineering caveats. No defensible gap.
+- Invisible Unicode / homoglyph detection: many direct pages already cover zero-width, bidi, unusual whitespace, confusable mapping, mixed scripts and Unicode security; some implement current standards and local privacy. No defensible gap.
+- Excel formula separator and CSV delimiter/decimal-locale conversion: direct pages now cover quote-safe formula argument conversion, locale separators, auto-detected CSV delimiters, quoting, BOM and line endings. Regional pain is real, but current direct coverage is sufficient; no meaningful weakness established.
+- Nepal/Bangladesh land area conversion: several direct local tools already support Ropani-Aana-Paisa-Daam, Bigha-Kattha-Dhur, Decimal/Katha/Bigha and metric/imperial outputs with local references; some also accept length × width. Official/local-unit variations and transaction accuracy mean a generic clone would be risky and not differentiated.
+- **No new-tool candidate passed all gates in this round.** No fabricated volume/KD/CPC or claimed fixed Google position.
+
+### Positive existing-page signal carried forward (not a new build)
+- Existing global visibility remains as previously logged: Fence Material Calculator / Wood Fence Material Calculator in UK, Canada and USA; Duplicate Line Remover in Bangladesh, India, Italy, USA and Vietnam; Significant Figures Calculator in multiple countries. These are observation signals only and do not authorize new pages or another recent-page optimization.
+
+### Public sources checked
+- Sprayer: https://nextritech.com/calculators/agriculture/sprayer-calibration-calculator/ ; https://agromachhub.com/sprayer-calibration-calculator/ ; https://tools.tnaado.ca/calculators/crop-farming/sprayer-calibration-gpa-calculator/ ; https://kristools.com/calculator/sprayer-calibration-calculator
+- Irrigation/first flush: https://irrigationcalculators.com/calculators/sprinklers/distribution-uniformity-calculator ; https://www.risprilabs.com/tools/first-flush-diverter-calculator ; https://watersystemsbench.com/tools/first-flush-diverter-sizing-calculator/ ; https://www.studiomatrx.org/utilities/first-flush-calculator
+- Silage: https://www.toolfoundry.app/agriculture/silage-clamp-volume-calculator ; https://toolcroze.com/silage-clamp-calculator/ ; https://calculatorlib.com/silage-pile-volume-calculator ; https://farmergrows.com/silage-density-calculator/
+- Fabrication: https://ruthensystems.com/tools/press-brake-tonnage-calculator ; https://www.noramark.com/resources/press-brake-tonnage-calculator/ ; https://engitech.in/heat-exchanger-lmtd-calculator/
+- Unicode/security: https://www.unicodenow.com/invisible-character-remover/ ; https://zeroserver.tools/zero-width-char-detector/ ; https://tools.scholartool.net/invisible-character-tool/ ; https://tools.tnaado.ca/dev/unicode-confusable-detector/ ; https://utf8.ai/
+- Excel/CSV locale: https://www.exceltutorial.net/formula-separator-converter/ ; https://www.nelstack.com/data-tools/csv-delimiter-converter ; https://csvundo.com/convert-csv-tsv ; https://toea.com/number-format-converter
+- Regional land conversion: https://www.engineeringnepal.com.np/p/jagga-napi.html ; https://neplaws.com/tools/land/land-unit-converter/ ; https://app.gharnaksa.com/tools/land-area-converter ; https://gonona.bd/calculators/land/ ; https://www.getbangla.com/en/land-calculator/
