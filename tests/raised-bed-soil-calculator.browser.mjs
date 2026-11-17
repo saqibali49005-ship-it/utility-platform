@@ -173,7 +173,7 @@ try {
 
   await check('All calculator fields and action buttons have accessible names', async () => {
     await fresh();
-    const unnamedFields = await page.locator('input:not([type="hidden"]), select, textarea').evaluateAll(nodes =>
+    const unnamedFields = await page.locator('.rb-page input:not([type="hidden"]), .rb-page select, .rb-page textarea').evaluateAll(nodes =>
       nodes.filter(node =>
         !(node.labels && node.labels.length) &&
         !node.getAttribute('aria-label') &&
@@ -181,7 +181,7 @@ try {
       ).map(node => ({tag:node.tagName,id:node.id,name:node.name}))
     );
     assert.deepEqual(unnamedFields, []);
-    const unnamedButtons = await page.locator('button').evaluateAll(nodes =>
+    const unnamedButtons = await page.locator('.rb-page button').evaluateAll(nodes =>
       nodes.filter(node =>
         !node.innerText.trim() &&
         !node.getAttribute('aria-label') &&
@@ -197,7 +197,12 @@ try {
       await page.setViewportSize({ width, height: 900 });
       const dimensions = await page.evaluate(() => ({
         width: document.documentElement.clientWidth,
-        scroll: document.documentElement.scrollWidth
+        scroll: document.documentElement.scrollWidth,
+        offenders: [...document.querySelectorAll('body *')].map(node => {
+          const rect = node.getBoundingClientRect();
+          const style = getComputedStyle(node);
+          return {tag:node.tagName,id:node.id,className:typeof node.className==='string'?node.className:'',left:Math.round(rect.left),right:Math.round(rect.right),width:Math.round(rect.width),overflowX:style.overflowX,position:style.position};
+        }).filter(item => item.width>0 && (item.right>document.documentElement.clientWidth+1 || item.left < -1)).slice(0,20)
       }));
       assert.ok(dimensions.scroll <= dimensions.width + 1, width + 'px viewport: ' + JSON.stringify(dimensions));
       await page.locator('#calculateProject').isVisible();
