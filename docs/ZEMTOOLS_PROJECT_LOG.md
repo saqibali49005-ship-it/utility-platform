@@ -3359,3 +3359,31 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - Commercial cleaning bid tools: https://clearfm.io/commercial-cleaning-bid-calculator/ ; https://directory.mycleanbid.com/commercial-cleaning-calculator ; https://provebid.com/calculator ; https://getbidclean.com/calculator ; https://sealthebid.com/tools/cleaning-bid-calculator ; https://www.veltexai.com/tools/cleaning-bid-calculator ; https://workloadwise.com/tools/commercial-cleaning-bid-calculator ; https://mopmath.com/tools/cleaning-bid-calculator
 - Deicing and salt: https://surfacemeasure.io/parking-lot-salt-calculator ; https://fieldwynn.com/tools/field-service/deicing-salt-calculator ; https://fieldwynn.com/tools/field-service/salt-brine-application-rate-calculator ; https://concretecalculate.com/material-calculators/salt-coverage-calculator/ ; https://mnltap.umn.edu/guides/smartwintersalt/contractors/rates/howmuch ; https://www.uvm.edu/seagrant/deicing-product-application-rate-calculator/
 - Roofing edge materials: https://roofgenius.com/calculators/drip-edge-ridge-cap-calculator/ ; https://www.contruva.com/tools/roofing-calculator.html ; https://measurethenbuild.com/exterior/roofing-calculator/ ; https://materialscope.com/roofing-calculator/
+
+
+## 2026-11-18 — Follow-on free hunt: industrial maintenance, bakery production and freight workflows
+
+### Scope
+- Tested narrower industrial maintenance, small-bakery production/costing and warehouse/freight calculations.
+- Used public search discovery only. No paid metrics, credit-consuming endpoints, or first-party GSC demand/position evidence for these new terms.
+
+### Leads checked and decisions
+
+| Candidate | What current results already provide | Decision |
+|---|---|---|
+| Conveyor belt length / speed / capacity | Jealco publishes conveyor belt speed/capacity, gearbox and shaft tools; BisonConvey offers CEMA/DIN/ISO-based belt length, tension, speed and capacity tools; Texas Belting has a detailed replacement-belt length tool with extra rollers, take-up and splice allowance. | **REJECT.** Specialist industrial distributors already provide credible, detailed tools; formula and equipment assumptions require engineering care. |
+| Belt & pulley drive calculator | Galco's calculator solves driven speed, pulley size, belt length, center distance, wrap angle and belt speed, with US/metric units and a scaled diagram. ValiCalc lists an extensive belt/pulley module. | **REJECT.** Direct feature-rich competition; a basic clone has no durable advantage. |
+| Bakery recipe costing / batch scaling | BakeryFlow covers ingredients, labor and overhead; Jackdough provides ingredient normalization, batch yield, waste and margin; BakeryMath includes baker's percentage, recipe cost, scaling and menu pricing; Batch Scale has 128 public maker tools across production and costing workflows. | **REJECT.** Several purpose-built tools already cover the exact workflow; no verifiable weak page-one gap or differentiated subtask established. |
+| Pallet / carton / container loading | Morsa, Loadwise, Palletly, CargoFormula, FreightNerd, ShipMathLab, CargoKit, Warelium, PalletDeck and others offer pallet patterns, mixed cartons, 3D truck/container loading, DIM weight, CBM, carrier rules and exports. | **REJECT.** Very crowded, rapidly expanding exact-intent category; advanced tools already exceed a realistic narrow ZemTools clone. |
+
+### Decision
+- **ZERO qualified candidates from this pass.** No defensible opportunity met demand evidence, verified Google US page-one weakness, distinct task, two durable advantages and manageable accuracy/maintenance risk.
+- Do not infer keyword volume or top-10 potential from search result counts or tool existence.
+- No page, code, URL, catalogue entry, category/homepage link, sitemap entry, preview, merge, deployment or DNS change was created or modified.
+- Continue research-only; any candidate must be presented with a plain-language opportunity brief and receive explicit approval before implementation.
+
+### Public sources checked
+- Industrial conveyor: https://www.jealco.com/calculators ; https://bisonconvey.com/en/tools/ ; https://texasbelting.com/pages/conveyor-belt-length-calculator
+- Belt/pulley: https://www.galco.com/engineering-calculators/belt-pulley-calculator ; https://www.valicalc.com/
+- Bakery: https://www.inventory.bakeryflow.app/ ; https://www.jackdough.com/toolsdough-yield-calculator/ ; https://bakerymath.com/ ; https://batchscale.com/help/article/general/public_maker_tools.md
+- Freight and warehouse: https://morsa.ai/tools ; https://loadwiseplan.com/ ; https://palletly.org/ ; https://cargoformula.com/about/ ; https://freightnerd.com/tools ; https://www.shipmathlab.com/ ; https://www.cargokit.net/ ; https://www.warelium.com/ ; https://palletdeck.com/
