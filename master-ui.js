@@ -82,11 +82,17 @@ function initUnifiedHeader(){
  header.innerHTML='<div class="header-inner"><a class="brand" href="/" aria-label="ZemTools home"><span class="brand-mark" aria-hidden="true">Z</span><span class="brand-copy"><strong>ZemTools</strong><small>Practical online tools</small></span></a><nav class="top-nav" aria-label="Primary navigation">'+links+'<button class="nav-categories-toggle" id="zemCategoriesToggle" type="button" aria-expanded="false" aria-controls="zemCategoriesPanel">Categories <span aria-hidden="true">⌄</span></button></nav><div class="header-actions" aria-label="Header actions"><button class="icon-btn" id="toolHeaderSearch" type="button" aria-label="Search tools" aria-expanded="false" aria-controls="toolHeaderSearchPanel" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"></circle><path d="M15.4 15.4L20 20"></path></svg></button><button class="icon-btn menu-btn" id="toolHeaderMenu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="toolHeaderMenuPanel" title="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div><div class="search-panel" id="toolHeaderSearchPanel"><form id="toolHeaderSearchForm" role="search"><label class="sr-only" for="toolHeaderSearchInput">Search tools</label><input id="toolHeaderSearchInput" type="search" placeholder="Search calculators and tools…" autocomplete="off" aria-label="Search tools"><button type="submit">Search</button></form><div id="toolHeaderSearchResults" class="zem-search-results" aria-live="polite"></div></div><section class="zem-categories-panel" id="zemCategoriesPanel" aria-label="Browse tool categories"><div class="zem-panel-heading"><div><strong>Explore categories</strong><span>Find the right tool for the job</span></div><a href="/tools/">Browse all tools →</a></div><div class="zem-category-grid">'+categoryLinks+'</div></section><nav class="mobile-nav" id="toolHeaderMenuPanel" aria-label="Mobile navigation"><a href="/">Home</a><a href="/tools/">All Tools</a><div class="mobile-nav-label">Categories</div>'+active.map(c=>'<a href="/'+c.href.replace(/^\//,'')+'">'+c.title+' <span>'+countFor(c.id)+'</span></a>').join('')+'</nav></div>';
  let link=document.querySelector('link[rel="stylesheet"][href*="master-header.css"]');
  if(!link){link=document.createElement('link');link.rel='stylesheet';document.head.appendChild(link);}
- let headerRevealed=false,revealFallback=null;
+ function headerStylesheetReady(){
+  if(!link.sheet)return false;
+  try{
+   // CSSStyleSheet exists before its rules are necessarily parsed. Only expose
+   // the rebuilt header after the same-origin stylesheet has populated its rules.
+   return link.sheet.cssRules.length>0;
+  }catch(_){
+   return false;
+  }
+ }
  function revealUnifiedHeader(){
-  if(headerRevealed)return;
-  headerRevealed=true;
-  if(revealFallback!==null){window.clearTimeout(revealFallback);revealFallback=null;}
   const prepaint=document.getElementById('zem-header-prepaint');
   if(prepaint)prepaint.remove();
   header.dataset.zemUnified='1';
@@ -94,21 +100,18 @@ function initUnifiedHeader(){
  }
  const targetHeaderCss=new URL('/master-header.css?v=20261115-tap-highlight-1',document.baseURI).href;
  const stylesheetAlreadyCurrent=link.href===targetHeaderCss;
- if(stylesheetAlreadyCurrent&&link.sheet){
-  // Homepage already loaded this exact stylesheet in its HTML; do not wait
-  // for a second load event after reassigning the same URL.
+ if(headerStylesheetReady()){
+  // The stylesheet is already parsed (including the homepage's HTML-loaded
+  // copy), so no second load event is needed.
   revealUnifiedHeader();
  }else{
-  // Attach listeners before changing the URL so fast cached responses cannot
-  // complete before the reveal handlers are registered.
-  link.addEventListener('load',revealUnifiedHeader,{once:true});
-  link.addEventListener('error',revealUnifiedHeader,{once:true});
+  // Keep the header hidden until parsed CSS is confirmed; this avoids exposing
+  // unstyled navigation while the stylesheet is still loading.
+  link.addEventListener('load',function(){
+   if(headerStylesheetReady())revealUnifiedHeader();
+  },{once:true});
   if(!stylesheetAlreadyCurrent)link.href=targetHeaderCss;
-  if(link.sheet)revealUnifiedHeader();
-  if(!headerRevealed){
-   // A failed or suppressed stylesheet event must never leave navigation hidden.
-   revealFallback=window.setTimeout(revealUnifiedHeader,2500);
-  }
+  if(headerStylesheetReady())revealUnifiedHeader();
  }
  const toggle=header.querySelector('#zemCategoriesToggle'),panel=header.querySelector('#zemCategoriesPanel');
  if(toggle&&panel){toggle.addEventListener('click',e=>{e.stopPropagation();const open=!panel.classList.contains('is-open');panel.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));});}
