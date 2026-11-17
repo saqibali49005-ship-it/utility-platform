@@ -3300,3 +3300,37 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - Build Blueprint shed-foundation calculator: https://buildblueprint.com/diy-shed-calculators/shed-foundation-calculator/
 - NDS Flo-Well dry-well calculator resource: https://www.ndspro.com/us/en/resources/calculators/flo-well-calculator
 - Virginia PWSWCD VCAP stormwater calculator resources: https://www.pwswcd.org/vcap
+
+
+## 2026-11-18 — Follow-on free hunt: seed workflows, aquarium substrate and RV propane
+
+### Scope
+- Continued the approved research-only hunt after the earlier US gardening/construction pass. Existing sitemap/tool catalogue and protected calculator intents were respected; no paid metrics or credit-consuming endpoint was used.
+- Search was qualitative public US-oriented discovery. No stable Google US top-10 position capture, reliable first-party demand data for these new terms, or exact search-volume/KD/CPC evidence was obtained in this pass. Do not infer ranking positions from search discovery order.
+
+### Leads checked and decisions
+
+| Candidate | What current direct results already provide | Decision |
+|---|---|---|
+| Aquarium substrate calculator | Aquendium, UtilsWorld, Handeware, MyAquariumCalculator, FishCompat, NumUtility, AquariumToolbox, Tropical Fish & Aquariums, Aquarithmetic and TankBloom all have direct tools. Several include sloped beds, multiple substrates, material density, bag size and purchase quantities. | **REJECT.** Direct specialist competition is already numerous and well-featured; no defensible top-10 weakness. |
+| Compost volume calculator | Compost Check, BulkMaterialCalculator, OnCalculator, BuildQuivo and CalcurHome offer area/depth, bags, bulk units, allowances and in some cases cost or purchasing comparisons. This overlaps existing ZemTools Mulch and Raised Bed material-estimation workflows. | **REJECT.** Crowded and close to existing pages; high cannibalization risk. |
+| Seed starting date calculator | PencilMath, USFrostDates, Seed & Season, Teamz Lab, Plantedwell, MoneyDeck, HomeEquityMath and others already offer frost-date/crop sowing schedules, some with crop libraries, tray counts, repeat sowings and calendars. | **REJECT.** Direct competition is strong; no distinct gap. |
+| Seed tray / greenhouse seedling planner | Toolmoz offers tray/cell/seed count planning; CalcBee has commercial greenhouse trays, survival, bench space, bench-weeks and costs; other seed tray planners also appear. | **REJECT.** A more complete tool would be possible, but the current direct result set already includes a strong feature-rich competitor. |
+| Seed germination rate calculator | Garden Field Book, MoneyDeck, CalcBee, MiniWebtool, GreenBioLife, NR Tech Studio and BioExplorer provide basic germination rates or richer sample/time-series/viability metrics. | **REJECT.** Not an open, weak SERP on present evidence. |
+| Succession planting planner | Seeds for Generations, BloomOS, Urban Farmer, SimpleMoney, Calendula's Garden, Seedledge, SproutScale, Garden Field Book, Enbilex, PlotPlan and Seasonwise cover repeat sowing schedules; some add frost windows, crop presets, bed occupancy or harvest timelines. | **REJECT.** Crowded specialist results and no verified weak page. |
+| RV propane usage calculator | RV Dump Finder, Freedom Road Living, The Camping Nerd, CampingCalc, RV Help Center, MotorhomeChef and others cover tank size, appliance BTU and runtime; several add trip cost, season or appliance duty cycle. | **REJECT.** Multiple direct tools already cover the task; assumptions about actual burner runtime and appliance specs need careful qualification. |
+| Trailer payload calculator | BigLoads, TowCheck, CalWise, Tow Capacity Lab, RightSizeTools, TNAADO and TowingMath already cover GVWR, empty weight, cargo, water, propane, options and related ratings. | **REJECT.** Safety-critical and strongly served by specialist sites. |
+
+### Decision and next action
+- **ZERO qualified candidates.** No new tool opportunity passed demand evidence, a verified US page-one weakness, a distinct task, two durable ZemTools advantages, and manageable accuracy/maintenance risk.
+- No page, code, URL, catalogue entry, category/homepage link, sitemap entry, preview, PR feature change, merge, deployment or DNS change was created.
+- Continue the research-only filter. Do not treat a new niche or an apparent low-volume phrase as a build instruction. A future candidate must first have a concise opportunity brief and explicit user approval.
+
+### Public pages checked
+- Aquarium substrate tools: https://aquendium.com/calculators/substrate/ ; https://utilsworld.com/aquariumsubstrate/ ; https://handeware.com/apps/pets/aquarium-substrate-calculator/ ; https://myaquariumcalculator.com/calculators/tank-size/aquarium-substrate-calculator ; https://aquariumtoolbox.com/calculators/substrate
+- Compost: https://www.compostcheck.com/tools/compost-volume-calculator ; https://bulkmaterialcalculator.com/compost-calculator ; https://oncalculator.tech/tools/construction/compost-calculator ; https://buildquivo.com/tools/compost-calculator/ ; https://calcurhome.com/calculators/compost-calculator
+- Seed starting: https://pencilmath.com/seed-starting-calculator/ ; https://usfrostdates.com/planner/ ; https://www.seedstartingcalculator.app/ ; https://tool.teamzlab.com/garden/seed-starting-calculator/ ; https://homeequitymath.com/seed-starting-calculator
+- Seed trays and germination: https://toolmoz.com/tools/seed-trays/ ; https://calcbee.com/calculators/agriculture/seeds/greenhouse-seedling/ ; https://gardenfieldbook.com/seed-germination-rate-calculator/ ; https://moneydeck.io/tools/germination-rate-calculator ; https://nrtechstudio.com/tools/seed-germination-rate-calculator/
+- Succession planting: https://seedsforgenerations.com/succession-planting-calculator-tool/ ; https://bloomos.app/calculators/succession-planting ; https://www.ufseeds.com/pages/vegetable-succession-planting-calculator-for-vegetables ; https://calendulasgarden.com/succession-planting-schedule-calculator/ ; https://gardenfieldbook.com/succession-planting-planner/
+- RV propane: https://rvdumpfinder.com/propane-calculator ; https://freedomroadliving.com/tools/rv-propane-usage-calculator/ ; https://thecampingnerd.com/tools/propane-calculator/ ; https://campingcalc.com/propane/propane-usage-calculator/
+- Trailer payload: https://www.bigloads.com/tools/trailer-payload-calculator ; https://www.towcheck.ca/calculators/trailer-payload ; https://calwise.tools/calculators/trailer-payload-calculator/ ; https://www.towcapacitylab.com/calculators/trailer-payload-calculator
