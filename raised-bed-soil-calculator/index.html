@@ -120,7 +120,23 @@
 <section class="panel" aria-labelledby="beds-heading">
 <h2 id="beds-heading">2. Add your raised beds</h2>
 <p class="panel-intro">Measure inside the bed, not the outside frame. For a round bed choose Circle. For an L-shaped or irregular bed, split it into separate rectangles and add each one.</p>
-<div id="bedList" class="bed-list"></div>
+<div id="bedList" class="bed-list">
+<article class="bed-card" data-bed-id="bed-1">
+<div class="bed-head"><strong>Backyard bed</strong><button class="btn btn-danger remove-bed no-print" type="button">Remove</button></div>
+<div class="grid">
+<div class="field"><label>Bed name</label><input data-field="name" maxlength="60" value="Backyard bed"></div>
+<div class="field"><label>Bed shape</label><select data-field="shape"><option value="rectangle" selected>Rectangle / square</option><option value="circle">Circle</option></select></div>
+<div class="field"><label>Number of matching beds</label><input data-field="count" type="number" min="1" max="100" step="1" value="1"></div>
+</div>
+<div class="shape-fields">
+<div class="field" data-shape="rectangle"><label>Inside length (ft)</label><input data-field="length" type="number" min="0" step="any" value="6"></div>
+<div class="field" data-shape="rectangle"><label>Inside width (ft)</label><input data-field="width" type="number" min="0" step="any" value="3"></div>
+<div class="field" data-shape="circle" hidden><label>Inside diameter (ft)</label><input data-field="diameter" type="number" min="0" step="any" value="4"></div>
+<div class="field"><label>Target fill depth (in)</label><input data-field="depth" type="number" min="0" step="any" value="10"></div>
+<div class="field"><label>Usable existing fill (in)</label><input data-field="existingDepth" type="number" min="0" step="any" value="0"></div>
+</div>
+</article>
+</div>
 <div class="buttons no-print"><button class="btn" id="addBed" type="button">+ Add another bed</button></div>
 </section>
 
@@ -128,7 +144,35 @@
 <h2 id="mix-heading">3. Define your soil mix</h2>
 <p class="panel-intro">Enter the percentage of the total mix made up by each ingredient. All percentages must add up to exactly 100% (within normal rounding).</p>
 <div class="example-note"><strong>Editable example only:</strong> The starting 60% topsoil / 30% compost / 10% soilless mix split is an example published by Gardener's Supply. It is not a universal recommendation. Replace it with the proportions from the recipe or supplier you have chosen. <a href="https://www.gardeners.com/blogs/vegetable-gardening-articles/soil-calculator" target="_blank" rel="noopener noreferrer">Read the example source</a>.</div>
-<div id="ingredientList" class="ingredient-list" style="margin-top:13px"></div>
+<div id="ingredientList" class="ingredient-list" style="margin-top:13px">
+<article class="ingredient-card" data-ingredient-id="ingredient-1">
+<div class="ingredient-head"><strong>Mix ingredient 1</strong><button class="btn btn-danger remove-ingredient no-print" type="button">Remove</button></div>
+<div class="grid">
+<div class="field"><label>Ingredient name</label><input data-field="name" maxlength="50" value="Topsoil" placeholder="e.g. Compost"></div>
+<div class="field"><label>Mix percentage (%)</label><input data-field="percentage" type="number" min="0" max="100" step="any" value="60"></div>
+<div class="field"><label>Bag volume (litres)</label><input data-field="bagVolumeL" type="number" min="0" step="any" value="30"></div>
+<div class="field"><label>Price per bag (optional)</label><input data-field="pricePerBag" type="number" min="0" step="any" value="8" placeholder="Enter your price"></div>
+</div><p class="small">Use the volume printed on the actual bag. The example 30 L value is editable and is not a standard bag size.</p>
+</article>
+<article class="ingredient-card" data-ingredient-id="ingredient-2">
+<div class="ingredient-head"><strong>Mix ingredient 2</strong><button class="btn btn-danger remove-ingredient no-print" type="button">Remove</button></div>
+<div class="grid">
+<div class="field"><label>Ingredient name</label><input data-field="name" maxlength="50" value="Compost" placeholder="e.g. Compost"></div>
+<div class="field"><label>Mix percentage (%)</label><input data-field="percentage" type="number" min="0" max="100" step="any" value="30"></div>
+<div class="field"><label>Bag volume (litres)</label><input data-field="bagVolumeL" type="number" min="0" step="any" value="30"></div>
+<div class="field"><label>Price per bag (optional)</label><input data-field="pricePerBag" type="number" min="0" step="any" value="6" placeholder="Enter your price"></div>
+</div><p class="small">Use the volume printed on the actual bag. The example 30 L value is editable and is not a standard bag size.</p>
+</article>
+<article class="ingredient-card" data-ingredient-id="ingredient-3">
+<div class="ingredient-head"><strong>Mix ingredient 3</strong><button class="btn btn-danger remove-ingredient no-print" type="button">Remove</button></div>
+<div class="grid">
+<div class="field"><label>Ingredient name</label><input data-field="name" maxlength="50" value="Soilless growing mix" placeholder="e.g. Compost"></div>
+<div class="field"><label>Mix percentage (%)</label><input data-field="percentage" type="number" min="0" max="100" step="any" value="10"></div>
+<div class="field"><label>Bag volume (litres)</label><input data-field="bagVolumeL" type="number" min="0" step="any" value="30"></div>
+<div class="field"><label>Price per bag (optional)</label><input data-field="pricePerBag" type="number" min="0" step="any" value="10" placeholder="Enter your price"></div>
+</div><p class="small">Use the volume printed on the actual bag. The example 30 L value is editable and is not a standard bag size.</p>
+</article>
+</div>
 <div class="buttons no-print"><button class="btn" id="addIngredient" type="button">+ Add ingredient</button></div>
 </section>
 
@@ -200,6 +244,12 @@ function showShapeFields(card){
  const shape=card.querySelector('[data-field="shape"]').value;
  card.querySelectorAll('[data-shape]').forEach(field=>{field.hidden=field.dataset.shape!==shape;});
 }
+function bindBedCard(card,id){
+ wireLabels(card,id);showShapeFields(card);
+ card.querySelector('[data-field="shape"]').addEventListener('change',()=>showShapeFields(card));
+ card.querySelector('.remove-bed').addEventListener('click',()=>{if($('bedList').children.length>1)card.remove();});
+ card.querySelector('[data-field="name"]').addEventListener('input',e=>{card.querySelector('.bed-head strong').textContent=e.target.value||'Unnamed bed';});
+}
 function addBed(data){
  if($('bedList').children.length>=engine.MAX_BEDS)return;
  const d=data||{};const id='bed-'+(++bedId);const units=unitText();
@@ -215,10 +265,11 @@ function addBed(data){
  '<div class="field" data-shape="circle" hidden><label>Inside diameter ('+units.length+')</label><input data-field="diameter" type="number" min="0" step="any" value="'+esc(d.diameter===undefined?(currentSystem==='imperial'?4:1.2192):d.diameter)+'"></div>'+
  '<div class="field"><label>Target fill depth ('+units.depth+')</label><input data-field="depth" type="number" min="0" step="any" value="'+esc(d.depth===undefined?(currentSystem==='imperial'?10:25.4):d.depth)+'"></div>'+
  '<div class="field"><label>Usable existing fill ('+units.depth+')</label><input data-field="existingDepth" type="number" min="0" step="any" value="'+esc(d.existingDepth===undefined?0:d.existingDepth)+'"></div></div>';
- $('bedList').appendChild(card);wireLabels(card,id);showShapeFields(card);
- card.querySelector('[data-field="shape"]').addEventListener('change',()=>showShapeFields(card));
- card.querySelector('.remove-bed').addEventListener('click',()=>{if($('bedList').children.length>1)card.remove();});
- card.querySelector('[data-field="name"]').addEventListener('input',e=>{card.querySelector('.bed-head strong').textContent=e.target.value||'Unnamed bed';});
+ $('bedList').appendChild(card);bindBedCard(card,id);
+}
+function bindIngredientCard(card,id){
+ wireLabels(card,id);
+ card.querySelector('.remove-ingredient').addEventListener('click',()=>{if($('ingredientList').children.length>1)card.remove();});
 }
 function addIngredient(data){
  if($('ingredientList').children.length>=engine.MAX_INGREDIENTS)return;
@@ -231,8 +282,15 @@ function addIngredient(data){
  '<div class="field"><label>Bag volume (litres)</label><input data-field="bagVolumeL" type="number" min="0" step="any" value="'+esc(d.bagVolumeL===undefined?30:d.bagVolumeL)+'"></div>'+
  '<div class="field"><label>Price per bag (optional)</label><input data-field="pricePerBag" type="number" min="0" step="any" value="'+esc(d.pricePerBag===undefined?'':d.pricePerBag)+'" placeholder="Enter your price"></div></div>'+
  '<p class="small">Use the volume printed on the actual bag. The example 30 L value is editable and is not a standard bag size.</p>';
- $('ingredientList').appendChild(card);wireLabels(card,id);
- card.querySelector('.remove-ingredient').addEventListener('click',()=>{if($('ingredientList').children.length>1)card.remove();});
+ $('ingredientList').appendChild(card);bindIngredientCard(card,id);
+}
+function hydrateInitialCards(){
+ const existingBeds=[...$('bedList').querySelectorAll('.bed-card')];
+ bedId=existingBeds.length;
+ existingBeds.forEach((card,index)=>bindBedCard(card,card.dataset.bedId||('bed-'+(index+1))));
+ const existingIngredients=[...$('ingredientList').querySelectorAll('.ingredient-card')];
+ ingredientId=existingIngredients.length;
+ existingIngredients.forEach((card,index)=>bindIngredientCard(card,card.dataset.ingredientId||('ingredient-'+(index+1))));
 }
 function readBeds(){
  return [...$('bedList').querySelectorAll('.bed-card')].map(card=>{
@@ -319,10 +377,13 @@ $('copyResult').addEventListener('click',async()=>{
  catch(error){showError('Copy is unavailable in this browser. You can select the result text and copy it manually.');}
 });
 $('printResult').addEventListener('click',()=>window.print());
-addBed({name:'Backyard bed',length:6,width:3,depth:10,existingDepth:0,count:1});
-addIngredient({name:'Topsoil',percentage:60,bagVolumeL:30});
-addIngredient({name:'Compost',percentage:30,bagVolumeL:30});
-addIngredient({name:'Soilless growing mix',percentage:10,bagVolumeL:30});
+hydrateInitialCards();
+if(!$('bedList').children.length)addBed({name:'Backyard bed',length:6,width:3,depth:10,existingDepth:0,count:1});
+if(!$('ingredientList').children.length){
+ addIngredient({name:'Topsoil',percentage:60,bagVolumeL:30,pricePerBag:8});
+ addIngredient({name:'Compost',percentage:30,bagVolumeL:30,pricePerBag:6});
+ addIngredient({name:'Soilless growing mix',percentage:10,bagVolumeL:30,pricePerBag:10});
+}
 })();
 </script>
 <script src="/master-ui.js?v=20261114-shell-final"></script>
