@@ -90,7 +90,7 @@ function initToolActionSuccessTracking(){
  function sendSuccess(type,button){
   if(typeof window.gtag!=='function')return;
   const heading=(document.querySelector('main h1, h1')?.textContent||document.title||'Unknown tool').trim();
-  const label=String(button?.textContent||button?.value||'').replace(/\\s+/g,' ').trim();
+  const label=String(button?.textContent||button?.value||'').replace(/\s+/g,' ').trim();
   window.gtag('event','tool_action_success',{
    action_type:type,
    tool_name:heading,
@@ -101,17 +101,17 @@ function initToolActionSuccessTracking(){
  }
  function textFor(node){
   const value=typeof node.value==='string'?node.value:node.innerText||node.textContent||'';
-  return String(value).replace(/\\s+/g,' ').trim();
+  return String(value).replace(/\s+/g,' ').trim();
  }
  function isVisible(node){
   return !!node&&node.isConnected&&!node.hidden&&node.getAttribute('aria-hidden')!=='true'&&node.getClientRects().length>0;
  }
  function isErrorOutput(node,text){
   const className=typeof node.className==='string'?node.className:'';
-  if(/(^|\\s)(error|err|invalid|danger)(\\s|$)/i.test(className))return true;
+  if(/(^|\s)(error|err|invalid|danger)(\s|$)/i.test(className))return true;
   if(node.matches('[role="alert"],.error,.err,.invalid')||node.querySelector('[role="alert"],.error,.err,.invalid'))return true;
-  if(/^(?:please\\s+)?(?:enter\\b|paste\\b|select\\b|choose\\b|invalid\\b|error\\b|failed\\b|unable\\b|check the inputs\\b)/i.test(text))return true;
-  if(/\\b(?:is required|are required|must be a valid|must be smaller|must be greater|calculation failed|not a valid value)\\b/i.test(text))return true;
+  if(/^(?:please\s+)?(?:enter\b|paste\b|select\b|choose\b|invalid\b|error\b|failed\b|unable\b|check the inputs\b)/i.test(text))return true;
+  if(/\b(?:is required|are required|must be a valid|must be smaller|must be greater|calculation failed|not a valid value)\b/i.test(text))return true;
   return false;
  }
  function hasUsefulOutput(node){
@@ -125,7 +125,7 @@ function initToolActionSuccessTracking(){
   const button=event.target.closest&&event.target.closest('button, input[type="button"], input[type="submit"]');
   if(!button||button.disabled||button.closest('.faq,[data-analytics-ignore],header,footer,[role="tab"]'))return;
   const id=String(button.id||'').trim();
-  const label=String(button.textContent||button.value||'').replace(/\\s+/g,' ').trim();
+  const label=String(button.textContent||button.value||'').replace(/\s+/g,' ').trim();
   const identity=(id+' '+label).trim();
   if(!actionPattern.test(identity)||ignoredPattern.test(identity))return;
   const main=document.querySelector('main')||document.body;
@@ -158,13 +158,13 @@ function initToolActionSuccessTracking(){
  const liveInputActions={'/word-counter':'count','/case-converter':'convert'};
  document.addEventListener('click',function(event){
   const button=event.target.closest&&event.target.closest('button');
-  const path=location.pathname.replace(/\\/+$/,'');
+  const path=location.pathname.replace(/\/+$/,'');
   const field=document.getElementById('inputText');
   if(path in liveInputActions&&button&&button.id==='clearBtn'&&field)delete field.dataset.zemActionSuccessReported;
  },true);
  document.addEventListener('input',function(event){
   const field=event.target;
-  const path=location.pathname.replace(/\\/+$/,'');
+  const path=location.pathname.replace(/\/+$/,'');
   if(!(path in liveInputActions)||!field||field.id!=='inputText')return;
   if(!String(field.value||'').trim()){
    delete field.dataset.zemActionSuccessReported;
