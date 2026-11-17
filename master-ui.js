@@ -70,7 +70,7 @@ function initToolCalculateTracking(){
 function initToolActionSuccessTracking(){
  if(!document.body.classList.contains('tool-page'))return;
  const outputSelector='[aria-live="polite"],[role="status"],.result-card,.results,.result,.status,.output,.coverage-result,[id*="result" i],[id*="output" i]';
- const actionPattern=/(calculate|calc(?:ulate)?|generate|convert|process|clean|replace|dedupe|duplicate|measure|inspect|validate|resize|solve|count|remove duplicates|find ratio)/i;
+ const actionPattern=/(calculate|calc(?:ulate)?|generate|convert|process|run|clean|replace|dedupe|duplicate|measure|inspect|validate|resize|solve|count|remove|strip|find ratio)/i;
  const ignoredPattern=/(copy|download|print|reset|clear|sample|faq|tab|swap|preset|add (?:row|zone|room|duration)|remove (?:row|zone|room|area|duration))/i;
  function actionType(button){
   const value=(String(button.id||'')+' '+String(button.textContent||button.value||'')).toLowerCase();
@@ -78,7 +78,8 @@ function initToolActionSuccessTracking(){
   if(/convert/.test(value))return 'convert';
   if(/clean/.test(value))return 'clean';
   if(/replace/.test(value))return 'replace';
-  if(/dedupe|remove duplicates/.test(value))return 'remove';
+  if(/dedupe|remove|strip/.test(value))return 'remove';
+  if(/run/.test(value))return 'process';
   if(/count/.test(value))return 'count';
   if(/validate|inspect/.test(value))return 'validate';
   if(/measure/.test(value))return 'measure';
