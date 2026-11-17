@@ -2455,3 +2455,34 @@ This is a qualitative public-result check, not a location/device-controlled rank
 ### Work status and release safety
 - Research and documentation only. No website code, tool implementation, copy, metadata, category, navigation, sitemap, analytics setting, preview or production deployment changed.
 - This entry is appended to the existing documentation-only Top-10-first PR #105 branch. PR #105 remains open and unmerged; production deployment remains unauthorized.
+
+
+## 2026-11-17 — Math & Science category query review: Equation of Time is watchlist-only
+
+### First-party US GSC evidence
+- Separate country=`usa`, Web search, final data, **2026-08-14 to 2026-11-14** query/page report for `https://zemtools.com/math-science/` returned **9 rows**.
+- Non-specific rows such as `is it calculator`, `0.03x0.03`, `how many times calculator`, `show work calculator` and generic addition/subtraction wording were not treated as tool opportunities.
+- The only clear, narrow task term was `equation of time calculator`: **2 US impressions, 0 clicks, average position 10.5**, currently associated with the Math & Science category page rather than a dedicated tool.
+- This is an extremely small first-party signal. It does not reveal monthly market volume and does not establish a stable page-one result. No paid keyword metrics or tools were used.
+
+### Public SERP review
+| Exact task | Current direct results | Decision |
+|---|---|---|
+| Equation of Time / solar-noon calculator | CalculatorLib provides a dedicated year-based equation-of-time and solar-noon tool with user-selected interval, annual graph/table, leap-year handling, formula and worked explanation. NOAA's Solar Calculator includes equation of time, solar declination, solar noon, sunrise/sunset and sun position, although NOAA states the tool is no longer actively maintained or supported. BirimCeviri has a city/longitude-based true-solar-time and local-mean-time calculator with equation of time, solar noon, time-zone and daylight-saving explanations. Paritian's solar-position tool also outputs equation of time, solar noon and shadow length. Solar-Noon.com offers an annual solar-noon table. | **WATCHLIST / NO-BUILD for now** — exact query has some US visibility but only two impressions and zero clicks; multiple live tools already directly serve the task. No two durable ZemTools differentiators over CalculatorLib/BirimCeviri/NOAA were established. Do not create a standalone URL from this signal. |
+
+### Product distinction and safety
+- This task is related to apparent vs mean solar time and the clock-time of solar noon, not ordinary elapsed-time arithmetic. It could fit Math & Science conceptually, but there is not enough demand or product-gap evidence to justify a build.
+- CalculatorLib already covers the likely graph/year table differentiator; BirimCeviri handles the location/time-zone/DST conversion workflow. Merely combining these established features would not itself prove an attainable Top-10 opportunity.
+- If this topic is ever reconsidered, first obtain a larger repeat GSC sample and identify a precise search task still not served. Any solar position claims must state algorithm accuracy and limitations; NOAA marks its older tool unsupported, so do not present its results as independently validated current ephemeris output.
+- **Outcome: no new tool, URL, or category copy change approved.** No changes to Time Calculator or Math & Science page were made.
+
+### Public sources checked
+- CalculatorLib: https://calculatorlib.com/solar-noon-equation-of-time-calculator
+- NOAA Solar Calculator and support notice: https://www.gml.noaa.gov/grad/solcalc/
+- BirimCeviri Solar Time Calculator: https://www.birimceviri.app/en/solar-time-calculator
+- Paritian Sun Position and Shadow Length Calculator: https://www.paritian.com/en/tools/sun-position-calculator/
+- Solar Noon annual table: https://www.solar-noon.com/
+
+### Work status and release safety
+- Research and documentation only. No implementation, category/page content, metadata, navigation, sitemap, analytics setting, preview or production deployment changed.
+- This entry is appended to the existing documentation-only Top-10-first PR #105 branch. PR #105 remains open and unmerged; production deployment remains unauthorized.
