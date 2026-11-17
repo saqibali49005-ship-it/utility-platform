@@ -58,6 +58,50 @@ try {
   await fresh('/paint-calculator/');
   await page.locator('#calculate').click();
   await assertEvent('tool_calculate', 'calculate', '/paint-calculator/');
+  await page.waitForTimeout(30);
+  let successEvents=(await recordedEvents()).filter(args=>args[1]==='tool_action_success');
+  assert.equal(successEvents.length,1,'a successful paint calculation should send exactly one success event');
+  assert.equal(successEvents[0][2].action_type,'calculate');
+  assert.equal(successEvents[0][2].tool_path,'/paint-calculator/');
+  assert.ok(!JSON.stringify(successEvents[0][2]).includes('room'),'success analytics must not include input values');
+
+  // A validation error must not count as a successful tool action.
+  await fresh('/paint-calculator/');
+  await page.evaluate(() => {
+    const button=document.createElement('button');
+    button.id='syntheticCalculateError';
+    button.textContent='Calculate';
+    const status=document.createElement('div');
+    status.id='syntheticResult';
+    status.setAttribute('role','status');
+    status.textContent='Ready';
+    document.querySelector('main').append(button,status);
+    button.addEventListener('click',()=>{status.textContent='Enter a valid input.';});
+  });
+  await page.locator('#syntheticCalculateError').click();
+  await page.waitForTimeout(30);
+  successEvents=(await recordedEvents()).filter(args=>args[1]==='tool_action_success');
+  assert.equal(successEvents.length,0,'validation-error output must not be counted as success');
+
+  // Live text utilities are counted without collecting the text content.
+  await fresh('/case-converter/');
+  await page.locator('#inputText').fill('PRIVATE TEXT MUST NEVER BE SENT 2026');
+  await page.waitForTimeout(30);
+  successEvents=(await recordedEvents()).filter(args=>args[1]==='tool_action_success');
+  assert.equal(successEvents.length,1,'typing into the live case converter should count one tool use');
+  assert.equal(successEvents[0][2].action_type,'convert');
+  assert.equal(successEvents[0][2].tool_path,'/case-converter/');
+  assert.ok(!JSON.stringify(successEvents[0][2]).includes('PRIVATE TEXT MUST NEVER BE SENT'));
+  assert.ok(!JSON.stringify(await recordedEvents()).includes('PRIVATE TEXT MUST NEVER BE SENT 2026'),'raw text must never enter GA4 events');
+
+  await fresh('/word-counter/');
+  await page.locator('#inputText').fill('This private sentence should never be sent to analytics.');
+  await page.waitForTimeout(30);
+  successEvents=(await recordedEvents()).filter(args=>args[1]==='tool_action_success');
+  assert.equal(successEvents.length,1,'word counter typing should count one tool use');
+  assert.equal(successEvents[0][2].action_type,'count');
+  assert.equal(successEvents[0][2].tool_path,'/word-counter/');
+  assert.ok(!JSON.stringify(await recordedEvents()).includes('This private sentence'),'word-counter text must never enter GA4 events');
 
   await fresh('/business-hours-calculator/');
   await page.locator('#deadlineTab').click();
@@ -193,7 +237,7 @@ try {
     'informational pages on *.pages.dev must never request the Google tag library'
   );
 
-  console.log('GA4 tool tracking checks: 4 original tool scenarios plus search/privacy/validation passed; preview navigation host check passed.');
+  console.log('GA4 tracking checks: calculate/generate attempts, successful calculation, validation rejection, live text-tool use, input privacy, search privacy and preview host guard passed.');
 } finally {
   await browser.close();
 }
