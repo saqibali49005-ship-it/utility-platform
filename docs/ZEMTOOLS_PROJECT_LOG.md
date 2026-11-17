@@ -1953,3 +1953,32 @@ The only defensible build direction to test is a **project-level product and cos
 - GA4 web-stream default URI is `https://www.zemtools.com`, while repository CNAME/canonical URLs use `zemtools.com` without www. Record as a non-blocking configuration discrepancy to verify; no setting or redirect changed. This does not itself prove broken tracking.
 - Measurement-health checks configuration only. It does not establish that current genuine production sessions are being captured, and it does not apply the project's Pakistan exclusion / production-host reporting guardrail. Continue to use production hostname + Pakistan exclusion for audience reporting.
 - No GA4 setting, event, custom definition, source, code or production configuration changed. This is an observation for a future separately approved task if real evidence shows a problem.
+
+
+## 2026-11-17 — GA4 successful tool-action measurement (PR #106)
+
+### Why
+- GA4's existing `tool_calculate` and `tool_generate` events record button actions / attempts. They do not reliably prove that a useful result appeared, so they must not be used as completed-tool-use KPIs.
+- The user's immediate next priority is to distinguish (1) page views, (2) attempted actions, and (3) successful tool actions, while keeping production traffic separate from staging/preview activity.
+
+### Proposed implementation
+- New isolated branch: `feat/ga4-tool-success-events`; PR #106: https://github.com/saqibali49005-ship-it/utility-platform/pull/106
+- Adds a shared `tool_action_success` event when a matching tool action causes a visible result/status output to update and the observed output is not recognised as an error/validation message.
+- Supports action labels such as calculate, generate, convert, process, clean, replace, measure, inspect, validate, resize, solve and count. Includes an explicit line-break-removal mapping.
+- Word Counter and Case Converter have live-input workflows instead of a Calculate button; a one-per-edit use signal is recorded for each when non-empty input first appears.
+- Event parameters are limited to static metadata: `action_type`, tool heading/name, path, control ID and static control label. **No calculator input values, textarea contents, generated identifiers, selected values, calculated results, or URL query values are included.**
+- Existing `tool_calculate`, `tool_generate`, search and validation events remain unchanged for compatibility. The former are action-attempt signals, not proof of success.
+- The success event is a client-side observer heuristic, not a server-verified completion record. It is a better signal than a click alone, but should be validated against real user sessions before using it as a definitive business KPI.
+
+### GA4 setup and reporting
+- No Admin-side GA4 setting, key-event configuration, stream, custom dimension, or property binding is changed by this PR.
+- The current GA4 Admin property still has `purchase` as its only configured key event. **Do not describe `tool_action_success` as a configured GA4 key event yet**; the event will need to be observed after an approved production release, and any key-event decision is a separate explicit configuration task.
+- Existing host guard in `master-ui.js` loads GA4 only on `zemtools.com` / `www.zemtools.com`. Preview/staging hosts must remain untracked. Historical preview-host rows in GA4 must not be retroactively interpreted as real audience.
+- Future production reporting should filter by exact production hostname and exclude Pakistan per the project guardrail. Use GSC for Google Search performance and GA4 for actual on-site use; keep those denominators separate.
+
+### Validation and release controls
+- Extended `tests/ga4-tool-tracking.browser.mjs` for successful calculator output, rejection of validation-error output, UUID generation, live Case Converter / Word Counter usage, Remove Line Breaks action, and checks that typed/generated values are absent from the event payload.
+- PR #106 adds only `master-ui.js`, `tests/ga4-tool-tracking.browser.mjs`, and this project-log entry.
+- Latest isolated Cloudflare Preview run: success (16 steps); Cloudflare Wrangler config validation: success (7 steps); production deploy job: skipped. An earlier Preview attempt had one Spreader Calibration header wait timeout, but the retry on the newer commit passed all preview steps; treat the earlier timeout as transient rather than a source regression.
+- Latest Foundation Check run is still in progress at the time of this log entry; do not mark the complete suite green until its final conclusion is successful and the new GA4 tracking test step has passed.
+- **No production code, GA4 settings, key-event configuration, page metadata, formulas, sitemap, links or deployment changed. PR remains open and unmerged.** Explicit user approval remains required before merge / production rollout.
