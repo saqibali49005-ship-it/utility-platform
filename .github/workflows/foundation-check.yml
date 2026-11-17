@@ -55,6 +55,8 @@ jobs:
         run: node tests/sitewide-responsive.browser.mjs
       - name: Run homepage header visibility checks in Chromium and Firefox
         run: node tests/home-header-visibility.browser.mjs
+      - name: Run mobile navigation/interstitial regression tests
+        run: node tests/mobile-navigation.browser.mjs
       - name: Run homepage search suggestions browser regression tests
         run: node tests/home-search-suggestions.browser.mjs
       - name: Run mobile tap-highlight browser regression tests
