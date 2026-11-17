@@ -3040,3 +3040,67 @@ All metrics below are **third-party estimates**, not Google-confirmed organic tr
 - Cloudflare Pages branch preview also reported successful deployment for commit `9fc3e29`: `https://feat-raised-bed-soil-mix-cal.zemtools-review.pages.dev`.
 - PR #112 remains open, draft, mergeable and unmerged. It must remain unmerged until the user reviews the preview and explicitly approves.
 - Final decision: candidate implementation is functionally and technically ready for user preview review, **not approved for production release**. After user review, any requested refinements must be made on the feature branch and re-tested before merge/deploy.
+
+
+---
+
+## 2026-11-18 — Mandatory two-stage keyword approval and tool quality gates
+
+### Rule A — Opportunity brief must come before any page/code creation
+- The user clarified that selecting a keyword and building a page are **two separate decisions**. The assistant must never move directly from keyword selection into creating a page, engine, tool catalog entry, category card, sitemap URL, or internal links.
+- After a candidate is selected, first prepare a **short, plain-language opportunity brief** and wait for the user's explicit approval before implementation.
+- Required brief fields:
+  1. **Why this keyword?** In simple words, explain the specific user problem and why this topic was chosen over other screened ideas.
+  2. **Future opportunity:** credible demand signals, worldwide estimate separated from country-level estimates, countries/markets, and sensible related query cluster.
+  3. **Top-10 chance:** state a realistic chance band (low / medium / promising), target entry range (first aim positions 6–10), the exact competitor/result weakness, date and country of the SERP snapshot, and why ZemTools could serve the task better. Never state a guaranteed ranking.
+  4. **Risk:** competition, SERP uncertainty, overlap/cannibalization with existing tools, accuracy/maintenance needs, Google policy and user-trust concerns.
+  5. **Recommendation:** build / hold / reject, with a one- or two-sentence reason.
+- Use simple, short wording, not a long SEO report. Clearly label third-party search estimates as estimates and live/country SERPs as dated snapshots. Distinguish first-party GSC observations from third-party keyword metrics.
+- **Hard stop:** no source code, page, catalog entry, category link, homepage card, sitemap entry, new URL or internal links for a new candidate until the user explicitly approves that candidate's opportunity brief. If the user says no, stop and do not implement. Approval of research is not approval to build.
+- The Raised Bed Soil Calculator in PR #112 is the current, already-started exception because it was created before this explicit clarification. It remains a draft preview for the user's review; do not treat that historical sequence as precedent for future candidates.
+
+### Rule B — Mandatory full QA before user review / release
+Every newly approved calculator/page must pass a complete page and tool audit on an isolated preview before it is presented as ready for review. A green CI run alone is not a substitute for these checks.
+
+**1. Calculator functionality and calculation accuracy**
+- Test ordinary, minimum, maximum, decimal, empty, invalid and boundary inputs; zero, negative, fractional-count and unit-conversion cases where relevant.
+- Independently verify formulas and example outputs using a separate calculation/oracle, not only the same engine used by the UI.
+- Verify every supported mode, shape, unit, optional input, reset, add/remove, copy, download/print and validation state.
+- Ensure no fabricated defaults, density, product weight, yield, bag size, prices, safety instructions or universal recommendations. Clearly label editable examples and user-supplied assumptions.
+- Escape user-entered content safely; do not allow entered names, labels or currency strings to become executable HTML.
+- If a calculation touches health, money, construction safety, electrical sizing, chemicals or other safety-sensitive decisions, use stronger authoritative validation and limit claims accordingly.
+
+**2. Page SEO and indexability**
+- Check a unique, descriptive title, meta description, H1 and logical heading structure; canonical URL; intended index/follow directive; crawlable HTML content; structured data that matches visible content; Open Graph/Twitter metadata; favicon; correct status code; and no unintended noindex, duplicate canonical, redirect or orphan-page issue.
+- Match the real search intent naturally. No keyword stuffing, hidden text, cloned/synonym doorway pages, fake functionality or invented expertise/authorship.
+- Confirm visible content explains the calculation, assumptions, units, limitations and relevant source material. Do not add content solely to meet a word-count target.
+
+**3. Visual design and user experience**
+- Inspect desktop and mobile layouts at narrow and common viewport widths (including ~320/360/390 px and tablet/desktop).
+- Check visual hierarchy, form grouping, spacing, text readability, contrast, field labels, error messaging, result clarity, buttons, keyboard/focus states, header, footer, search, menu and cross-page consistency.
+- Test the complete user task from first input through understandable results, correction of errors, reset and useful next step.
+- Avoid horizontal overflow, clipped content, unstable layout, intrusive ads or confusing defaults.
+
+**4. Speed and accessibility**
+- Run free Lighthouse lab audits on both mobile and desktop previews. Initial minimum gates: **mobile Performance ≥80; desktop Performance ≥90; Accessibility ≥95; Best Practices ≥95; SEO ≥95** on both profiles.
+- Review LCP, CLS, Total Blocking Time, FCP and other reported diagnostics; improve heavy assets, render-blocking resources, excessive JavaScript, layout shifts and interaction delays where identified.
+- Lighthouse lab data does not equal real-user Core Web Vitals. After deployment and when eligible field data exists, inspect GSC/CrUX field metrics separately, especially LCP, INP and CLS. Do not claim field INP from a lab test.
+- Use free/local CI and browser tools. Do not purchase Lighthouse services, PageSpeed credits, paid SEO credits or subscriptions for these checks.
+
+**5. Internal linking and site integration**
+- Every accepted page must have a clear inbound discovery path from its category and suitable homepage/All Tools directory surfaces, and at least one contextual inbound link from an existing, genuinely related page when appropriate.
+- Add relevant, useful outbound links to closely related ZemTools pages and credible primary sources where helpful. Do not add arbitrary cross-links or exact-match anchors unnaturally.
+- Verify the central catalog, category card, homepage discovery/fallback, All Tools directory and schema item counts, sitemap, breadcrumbs, search, and all link destinations. No orphan pages or dead internal links.
+
+**6. Technical, privacy and release verification**
+- Run the site's foundation/catalog validators and all affected existing browser regression tests plus the new page's unit/browser tests.
+- Check no JavaScript errors, failed assets, broken routes, wrong HTTP status, duplicate IDs, unlabeled inputs or console errors. Verify mobile layout and actual preview response.
+- Prefer local/browser-only processing; state clearly when data stays on-device. Do not send user-entered measurements or prices to a server unless the product explicitly needs it and the user is told.
+- Fix all failures on the feature branch and rerun the relevant tests. Do not describe a pending or failed test as passed.
+- Only after the opportunity brief was approved, the preview QA is green and the user has inspected/approved the implementation may a merge/release be considered. **Never merge or deploy to production without explicit user approval.**
+
+### Current Raised Bed preview — follow-up QA work
+- Added contextual inbound links from Mulch Calculator and Gravel Calculator to Raised Bed Soil Calculator; the new tool already links back to those relevant tools. Added browser assertions for these navigation paths.
+- Added free mobile and desktop Lighthouse audits to the isolated Cloudflare preview workflow. The CI gate checks mobile Performance ≥80, desktop Performance ≥90, and Accessibility / Best Practices / SEO ≥95 on both profiles. These checks were added after the earlier 11/11 browser run and must be rerun on the latest commit before calling the page fully QA-ready.
+- The earlier 11/11 dedicated browser suite and full Foundation Check pass apply to commit `9fc3e290077f4ec459607aeb75aadb7334addb14` only. Do not reuse those as final verification for subsequent internal-link and Lighthouse workflow changes.
+- PR #112 remains isolated, draft and unmerged; production deploy remains forbidden until the user reviews and explicitly approves.
