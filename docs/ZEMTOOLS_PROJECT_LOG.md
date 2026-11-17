@@ -2114,3 +2114,49 @@ Use a repeatable, evidence-led process to improve the chance that a ZemTools pag
 - U.S. Army Materiel Command unitization procedure hosted by DAU (specific ammunition unit-load scope): https://www.dau.edu/sites/default/files/Migrated/CopDocuments/Unit%2019-48-4326-20PM1012%20-%20Revision%204.pdf
 - Generator tools: https://tools.viox.com/generator-fuel-consumption-calculator/ ; https://wattfort.com/tools/generator-fuel-runtime-calculator/ ; https://www.atlascopco.com/en-us/rental/resources/calculation-tools/generator-fuel-consumption-generator ; https://fuelgo.co/generator-fuel-consumption-chart/ ; https://factsaboutgenerators.com/blog/generator-fuel-consumption-runtime
 - Compressor tools: https://aircompressors.ai/pump-up-calculator.html ; https://calculator.academy/air-compressor-fill-time-calculator/ ; https://aircompdx.com/calculators/pump-up
+
+## 2026-11-18 — Weak-page investigation: boat propeller pitch / prop-slip calculator
+
+### Query / task investigated
+- Query cluster: `boat propeller pitch calculator`, `boat propeller slip calculator`, `propeller pitch calculator`, `prop slip calculator`.
+- User task: boat owner wants to estimate theoretical speed/slip from measured RPM, gear ratio, prop pitch and GPS speed, or reverse-solve a candidate pitch for a target speed.
+- Public web results surfaced multiple direct tools: This Calculator, Reuven Engineering Tools, Starlight Tools, Countfolk, Engineering Bible, Outboard Trading and BoatCalculators. Official manufacturer tools/resources include Mercury Racing's Prop Slip Calculator and Yamaha's Prop Selector guidance.
+
+### Provisional weak-page signal
+- The This Calculator result page (`https://this-calculator.com/boat-propeller-pitch-calculator.php`) publishes: `Boat Speed (knots) = (Engine RPM ÷ Gear Ratio) × (Pitch ÷ 12) × (1 − Slip ÷ 100) ÷ 6076`.
+- Dimensional check: RPM/gear ratio is propeller revolutions per minute; pitch/12 is feet per revolution; multiplying gives feet per minute. Dividing by approximately 6,076 feet per nautical mile produces nautical miles per minute, **not knots**. To convert to nautical miles per hour (knots), the formula needs an additional ×60. Equivalent correct forms include theoretical knots = prop-shaft RPM × pitch(inches) ÷ 1,215.2, or theoretical mph = engine RPM × pitch(inches) ÷ (gear ratio × 1,056). The displayed published knots equation is therefore incomplete by a factor of 60.
+- A second This Calculator page describes the mph formula using ×60/5280, which is unit-consistent; the specific error is in the published knots equation on the pitch calculator page. The actual JavaScript calculator output was **not independently run** because the page fetch was unavailable. Record this as a confirmed published-formula defect, not a fully reproduced runtime defect.
+- The returned public search results surfaced the suspect page prominently alongside other direct calculator results. However, the available search interface did not provide a stable, verifiable Google US position for each result, and Google's direct SERP URL could not be fetched. **Do not claim that this page is confirmed inside Google's US top 10 or assign it a specific rank.** Under the one-weak-result rule this remains a provisional lead until actual US top-10 inclusion/stability can be verified.
+
+### Correctness / user need evidence
+- Reuven Engineering Tools explicitly derives 1,056 for mph as 63,360 inches per mile divided by 60 minutes per hour, then converts knots from mph using 1.15078. Engineering Bible gives the knots equivalent using 1,215.2 as the inch-pitch conversion constant. These independently agree with the dimensional check.
+- Mercury Racing explains that slip is not itself a measure of propeller efficiency and asks users to enter GPS-verified speed, gear ratio, maximum RPM and prop pitch. It says many setups fall in a 5–20% slip range, while negative slip can signal wrong input data.
+- Yamaha's propeller FAQ refers owners to its Prop Selector and performance bulletins; Yamaha manual guidance warns that incorrect propeller selection can harm engine performance and potentially damage the motor. The operating RPM range under realistic load must be checked against the engine specification.
+- Reddit discussions show recurring real-world confusion about prop pitch, WOT RPM, gear ratio, tachometer readings and choosing the right prop. In one thread, a boater says Mercury's slip calculator is useful when there is a functioning vessel and comparable RPM/speed data; other users emphasize checking the engine's WOT range and that one-inch pitch changes can alter RPM materially. These are anecdotal task-friction signals, not keyword-volume evidence.
+
+### Competitor strengths and possible ZemTools advantages
+- Strong existing competition: Reuven provides a four-way slip solver (speed, slip, pitch and RPM), unit conversions and hull-type guidance; Starlight calculates measured slip and explains diagnostics; Countfolk supports multiple inversions and mph/knots/km/h; Engineering Bible documents assumptions and worked examples; Mercury offers a manufacturer-backed prop-slip tool; Yamaha points to its proprietary selector and engine-specific performance bulletins.
+- Potential product requirements to investigate, not yet established as unique: (1) one transparent solver for measured slip, theoretical/actual speed and reverse pitch/RPM; (2) explicit WOT manufacturer-range check using the user's manual values and load notes; (3) input-quality diagnostics for gear ratio direction, GPS speed conditions, tachometer mismatch, negative/high slip and incompatible measurements; (4) mph/knots/km/h support with unit-consistent formula display.
+- At least two durable ZemTools advantages over the strong competing tools have **not** yet been established. Several competitors already cover multi-way solving, unit conversions and some diagnostics.
+
+### First-party demand check
+- Connected GSC property: `sc-domain:zemtools.com`; Web; US only; Pakistan excluded; final available period **2025-07-17 to 2026-11-14**.
+- Two free query/page pulls for US queries containing `propeller` and `boat` returned zero rows. This does not prove zero market demand; it means no first-party ZemTools query evidence was surfaced in the checked window. No free reliable exact monthly search-volume, KD or CPC figure was available.
+
+### Decision
+- **HOLD — not a qualified new-tool candidate and no build.** The published knots formula defect is a meaningful competitor-page quality weakness and justifies keeping the query under investigation. However, actual inclusion in Google's US top 10/stability is unverified, current direct competition includes strong specialist and manufacturer tools, exact demand for ZemTools is not established, and two unique competitive advantages have not been proven.
+- Do not describe the suspect result as a confirmed Google top-10 listing. Do not assume its live calculator is wrong until its running output is independently tested. Do not present a prop selection estimate as manufacturer-approved advice.
+- If this lead is reopened, require an independently verified Google US page-one position, repeat SERP stability, more credible exact-query demand evidence and two distinct practical features not already matched by Reuven/Countfolk/Mercury/Yamaha. Any calculator must remain a planning aid, prominently defer to the engine maker's published WOT RPM range and real-world loaded test, and state that a propeller mismatch can damage the engine.
+- No paid tools/credits or money spent. No code, category, tool catalog, sitemap, internal links, staging, production or DNS changes made.
+
+### Public sources checked
+- This Calculator formula: https://this-calculator.com/boat-propeller-pitch-calculator.php
+- This Calculator mph page: https://this-calculator.com/boat-propeller-calculator-per-speed-and-rpm.php
+- Reuven Engineering Tools: https://reuven.tools/tools/propeller-sizing/
+- Starlight Tools: https://starlighttools.org/marine/boat-propeller-pitch-slip-calculator
+- Countfolk: https://countfolk.com/boat-propeller-slip-pitch-calculator/
+- Engineering Bible: https://engineeringbible.com/maritime/prop-pitch-speed/
+- Mercury Racing: https://www.mercuryracing.com/propellers-overview/prop-slip-calculator.html
+- Yamaha Outboards Propellers FAQ: https://yamahaoutboards.com/owner-center/faqs/propellers
+- Yamaha Prop School: https://www.mercuryracing.com/blog/prop-school-part-2-terminology.html
+- Reddit examples: https://www.reddit.com/r/boating/comments/1q54omv/what_size_propeller_should_i_get_for_my_boat/ ; https://www.reddit.com/r/boating/comments/1ja2081/ ; https://www.reddit.com/r/boating/comments/1kmtl2u
