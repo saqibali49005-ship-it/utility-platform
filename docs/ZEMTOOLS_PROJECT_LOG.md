@@ -2415,3 +2415,43 @@ This is qualitative public-result research, not a stable, location/device-contro
 - Research and documentation only. No production code, calculator pages, formulas, metadata, category/catalog, navigation, related links, sitemap, GA4 configuration, implementation branch or preview changed.
 - No production deployment or live-site modification occurred.
 - This entry is appended to the existing documentation-only Top-10-first PR #105 branch. PR #105 remains open and unmerged; production deployment remains unauthorized.
+
+
+## 2026-11-17 — US-only GSC opportunity check: existing near-page-one clusters remain observation-locked
+
+### First-party US Search Console snapshot
+- Ran a separate country-equals-`usa` report (not merely Pakistan-excluded) for property `sc-domain:zemtools.com`, Web search, **final** data, **2026-08-14 to 2026-11-14**.
+- The query/page report returned **218 US query/page rows** and the US page report returned the site's current surfaced landing pages. The returned organic query/page rows recorded **zero clicks**; impressions and average positions are early visibility signals, not proof of organic traffic or stable rank.
+- Strongest US-only existing-page clusters surfaced:
+  - **Fence Calculator**: 25 page impressions, page average position **9.6**. Query examples: `wood fence material calculator` — 8 impressions, position **5.5**; `fence material and post calculator` — 6, position **7.8**; `how to calculate fence panels` — 3, position **5**; `quikrete fence post depth calculator` — 1, position **6**.
+  - **Gravel Calculator**: 52 page impressions, page average position **14.0**. Query examples: `gravel calculator tons` — 20 impressions, position **10.5**; `gravel calculator in tons` — 11, position **9.8**; `gravel base calculator` — 10, position **5.3**; `coverage calculator for gravel` — 2, position **10.5**.
+  - **Duplicate Line Remover**: 12 page impressions, page average position **10.5**. Query examples: `remove duplicate lines online` — 7 impressions, position **11.1**; `remove duplicate lines` — 3, position **11**; `duplicate line remover online` — 2, position **7.5**.
+  - **Significant Figures**: the legacy `/calculator.html` and canonical `/calculator/` continue to show mixed query/page rows. `round to significant figures calculator` appeared once at position **9** on the legacy URL; `significant figures calculator` appeared twice at position **10.5** there, while the canonical URL has other weaker variants. Treat as a URL/query observation only; do not infer a new tool opportunity or reopen the recent canonical/precision work.
+- Other one- or two-impression rows are too sparse to promote to a target. Pakistan traffic was excluded through country=`usa`, not `notEquals pak`; this is a genuinely US-only report.
+
+### Public SERP/competitor check for surfaced clusters
+This is a qualitative public-result check, not a location/device-controlled rank-tracker snapshot.
+
+| Existing query cluster | Direct competitors observed | Assessment |
+|---|---|---|
+| Fence material / wood fence material | Current tools include Vegé Club and fieldcalc for post/rail/picket counts, plus RoviDev and MeasureIt with gates, costs, concrete/hardware or stain estimates. | The intent is commercially useful and the US GSC signal is real but small. Direct result coverage is strong; no new standalone URL is warranted. |
+| Gravel tons / gravel base | CalculatorEver, TallyMaterials, Calcivia, DIYCalcLab, ToolsRuby, RightSums, TheGravelCalculators and others expose US/metric units, editable densities, compaction/waste, bag/truck/cost or supplier assumptions. | Many capable direct competitors cover the query family; no additional gravel sub-tool is justified. |
+| Remove duplicate lines | Current direct tools include BelayTab, WerklyTools, Hirantha, MySafeInfo, AMTools, LocalTools, ToolPlank and others. Feature sets commonly include keep-first/last, unique/repeated-only views, case/space handling, file import/export and client-side privacy. | The query is near page one but current results are active and feature-complete. No duplicate utility or immediate repeat optimization is approved. |
+| Significant figures | Current results include Toolipedia, Minitool, significantfigurescalculator.com, openWorkstand, UtilsWorld and other specialist tools with counting, rounding and arithmetic; some explain applied rules and precision limitations. | Current canonical/legacy URL observations are mixed, and the recent precision/canonical changes are under observation. No edit is approved. |
+
+### Decision and next move
+- The most useful discovery this pass was **not a new tool keyword**: the US-specific GSC data shows several existing page/query clusters nearer page one than the earlier blended non-Pakistan view made clear.
+- However, Fence, Gravel, Duplicate Line Remover, Significant Figures, Time, Wire Size and Conduit Fill are explicitly listed in the main project observation register as recently changed/locked. This report is evidence to retain in the log, not permission to ignore their observation freezes. Do not touch their title, metadata, formulas, page copy, links or canonical handling in this pass.
+- Competitor checks do not reveal an underserved second workflow for a new page. Keep these as watch signals only; require a larger repeat sample and non-zero clicks before claiming a reliable growth win.
+- **Outcome: no new calculator or content URL approved; no existing page reopened.** Do not split fence post concrete, gravel tons, duplicate removal or sig-fig variants into separate pages.
+- User's Top-10-first milestone remains: a stable non-branded US Top-10 query with actual organic clicks and successful tool use. Impressions alone are not the milestone.
+
+### Public sources checked
+- Fence: https://tools.vege.club/en/fence-calculator/ ; https://fieldcalc.net/fence-calculator ; https://rovidev.com/en/tools/fence-calculator/ ; https://measureit.net/fence/calculator/
+- Gravel: https://www.calculatorever.com/gravel-calculator ; https://tallymaterials.com/gravel-calculator ; https://www.calcivia.com/gravel-calculator/ ; https://diycalclab.com/landscaping/gravel-calculator/ ; https://www.toolsruby.com/aggregate-tonnage-calculator ; https://rightsums.com/tools/gravel-calculator
+- Duplicate lines: https://belaytab.com/tools/remove-duplicate-lines/ ; https://www.werklytools.com/en/remove-duplicate-lines ; https://hirantha.me/tools/remove-duplicate-lines ; https://www.mysafeinfo.com/tools/remove-duplicates ; https://amtools.in/tools/duplicate-line-remover.html ; https://toolplank.com/tools/remove-duplicate-lines/
+- Significant figures: https://toolipedia.app/significant-figures-calculator ; https://minitool.io/tools/significant-figures-calculator ; https://significantfigurescalculator.com/ ; https://www.openworkstand.com/sig-fig-calculator ; https://utilsworld.com/sigfigs/
+
+### Work status and release safety
+- Research and documentation only. No website code, tool implementation, copy, metadata, category, navigation, sitemap, analytics setting, preview or production deployment changed.
+- This entry is appended to the existing documentation-only Top-10-first PR #105 branch. PR #105 remains open and unmerged; production deployment remains unauthorized.
