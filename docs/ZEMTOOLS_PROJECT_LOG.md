@@ -2526,3 +2526,50 @@ This is a qualitative public-result check, not a location/device-controlled rank
 - Research and documentation only. No website code, tool pages, formulas, metadata, category/catalog, navigation, sitemap or analytics setting changed.
 - No feature branch for implementation, preview approval or production deployment was created or performed.
 - This entry is appended to the existing documentation-only Top-10-first PR #105 branch. PR #105 remains open and unmerged; production deployment remains unauthorized.
+
+
+## 2026-11-17 — Fresh US screen: developer security and energy-cost workflows
+
+### First-party US Search Console checks
+- Screened new Digital & Developer and Energy & Electrical task families: CSV formula-injection scanning/sanitizing, CSP/SRI hash generation, UPS battery runtime, generator fuel/runtime, EV charging cost and commercial demand-charge analysis.
+- Connected Search Console property: `sc-domain:zemtools.com`; country exactly `usa`; Web search; final data for **2026-08-14 to 2026-11-14**.
+- All 10 targeted query filters returned zero rows: `csv formula injection`, `csv injection`, `spreadsheet formula injection`, `CSP hash`, `SRI hash generator`, `UPS runtime calculator`, `UPS battery runtime`, `generator runtime calculator`, `generator fuel consumption` and `portable power station runtime`.
+- Zero rows mean no surfaced ZemTools US query evidence for these exact filters in the selected 90-day window; they do not indicate zero search demand in the wider US market. No search volume, KD, CPC or ranking probability is claimed. No paid tools/credits were used.
+
+### Public-result checks — no candidate qualified
+This is a qualitative public-result screen, not a location/device-controlled rank-tracker report.
+
+| Candidate task | Current direct-result landscape | Decision |
+|---|---|---|
+| CSV formula-injection scanner / sanitizer | CleanYourDataset, SimpleVerifier, NoAtMark and ToolHub already provide local CSV detection/sanitization; broader ToolFoundry CSV validator detects formula-injection risks with structure and column inspection. OWASP warns that no single escaping strategy is universally safe across spreadsheet products and imports, and that CSV quoting, delimiter/quote handling, control characters and Excel re-open behavior matter. | **NO-BUILD** — several exact direct tools exist, and security claims require nuanced per-application handling. Do not market a simplistic prefixer as universally safe. |
+| CSP inline hash generator / SRI hash generator | OpenWorkstand, HeaderHawk, Script Sentinel, CentralCSP, WebOps, 1234.nu, SecuriTool and ToolzBelt provide CSP hashes; CentralCSP and HeaderHawk also expose SRI hash workflows. | **NO-BUILD** — exact search intent is already covered by numerous browser-local specialist tools. |
+| UPS / battery backup runtime estimate | CyberPower offers model-specific tested runtime curves; Normal Tools and Toolstic offer general battery-voltage/Ah/load/efficiency/usable-capacity estimates. Both explain nonlinear discharge, battery age, cutoff and environmental limitations. | **NO-BUILD** — the general workflow already has direct competitors, while OEM curves and battery chemistry matter for a credible model. Avoid pretending linear Wh/load is an accurate UPS discharge curve. |
+| Generator fuel consumption / outage runtime | GeneratorRuntime.com uses quick estimates, verified model data and manufacturer data; Spark Powered, Voltfield, AllThingsN and A2Z Tools cover tank size, fuel type, load factor, manufacturer rates, runtime, gallons/litres per hour and/or cost per kWh. Calcpanel and CalculatorHub add load-based fuel modelling and safety notes. | **NO-BUILD** — multiple recent direct calculators cover simple and advanced cases. A generic average consumption factor would not outperform model-specific published curves. Generator safety and fuel assumptions require clear caveats. |
+| EV charging cost | WattHourLab, WebKitool, UtilsWorld, ToolFigure and Calxo already calculate charge energy/cost, charging efficiency/losses, cost per distance/month and petrol comparison. The surfaced public examples are recent and have transparent assumptions. | **NO-BUILD** — strong direct competition and frequently refreshed result pages; no unique ZemTools workflow identified. |
+| Commercial electricity demand charge | Commercial Energy Advisors and PowerCost Lab model demand charges and ratchet floors; Countfolk separates energy/demand charges and estimates reduction savings; Ihuapower models battery peak-shaving; D-Central and Dear Calculator provide broader load-factor or payback views; TexasElectricityRatings has tariff/ratchet inputs. | **NO-BUILD** — current results already offer billed peak, $/kW rate, ratchet, load reduction, savings, and sometimes battery shaving or payback. Tariff-specific intervals and ratchet rules prevent safe generic bill promises. |
+
+### Important accuracy / safety notes
+- OWASP documents CSV/formula injection as a real spreadsheet-opening risk and notes edge cases around formula prefix characters, field separators, quoting and control characters. Its guidance explicitly says there is no universal safe CSV sanitization strategy for every spreadsheet and downstream consumer. The correct output depends on intended spreadsheet applications and whether the CSV is later re-imported programmatically.
+- UPS runtime is nonlinear and depends on chemistry, discharge rate, temperature, battery age, inverter overhead and manufacturer cutoff curves; model-specific runtime data should take precedence over a generic formula.
+- Generator runtime must be based on the maker's fuel-consumption figures at the expected load or clearly labelled planning estimates. Do not encourage indoor operation or unsafe refueling.
+- Demand charges depend on tariff-defined demand intervals, ratchets, seasonal or coincident-peak rules and billed-demand definitions. A simple monthly kWh-only model cannot represent them.
+
+### Decision
+- **Outcome: NO NEW TOOL APPROVED from this batch.** Do not create CSV formula-injection, CSP/SRI hash, UPS runtime, generator fuel/runtime, EV charging cost or commercial demand-charge URLs based on the current free evidence.
+- The result does not prove zero demand; it proves only that no ZemTools US query signal surfaced in the selected GSC window and direct competition is already substantial.
+- Preserve the four-category balance. Do not introduce a new security/energy subcategory around one unsupported query.
+- Continue the Top-10-first gate: precise query/task, first-party signal where available, live direct-result comparison, reliable source/formula and two durable user-facing advantages. Keep no-build when any critical gate fails.
+
+### Public sources checked
+- CSV sanitizer tools: https://www.cleanyourdataset.com/tools/csv-formula-sanitizer ; https://simpleverifier.com/tools/csv-formula-injection-sanitizer ; https://noatmark.com/tools/csv-injection-sanitizer/ ; https://toolhuben.com/en/csv-formula-injection-scanner/ ; https://www.toolfoundry.app/file-tools/csv-structure-checker
+- OWASP CSV injection guidance: https://owasp.org/www-community/attacks/CSV_Injection ; https://owasp.github.io/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Injection/21-CSV_Injection/
+- CSP/SRI tools: https://www.openworkstand.com/csp-script-hasher ; https://headerhawk.com/tools/hash-generator/ ; https://script-sentinel.com/csp-hash-generator ; https://centralcsp.com/en/tools/csp-hash/ ; https://webops.tools/security/csp-hash-generator ; https://toolzbelt.com/csp-hash-generator.html ; https://textarray.com/subresource-integrity-generator
+- UPS runtime: https://www.cyberpowersystems.com/tools/runtimes/ ; https://www.normaltools.com/tools/ups-runtime-calculator ; https://toolstic.net/electrical-electronics-tools/ups-runtime-calculator/
+- Generator runtime: https://generatorruntime.com/how-it-works ; https://sparkpowered.com/generator-runtime-calculator ; https://voltfield.org/calculators/generator-runtime.html ; https://allthingsn.com/tools/generator-runtime-calculator/ ; https://a2z.tools/generator-fuel-consumption-calculator ; https://calcpanel.com/tools/generator-fuel-runtime ; https://calculatorhub.com/tools/generator-fuel-runtime-calculator/
+- EV charge cost: https://watthourlab.com/tools/ev-charging-cost-calculator/ ; https://webkitool.com/calculators/ev-charging-cost-calculator ; https://utilsworld.com/evchargecost/ ; https://toolfigure.com/text-utility/ev-charging-cost-calculator/ ; https://www.calxo.ai/ev-charging-cost-public-station-calculator
+- Demand charges: https://commercialenergyadvisors.com/tools/demand-charge-calculator/ ; https://powercostlabs.com/calculators/demand-charge/ ; https://countfolk.com/electricity-demand-charge-calculator/ ; https://www.ihuapower.com/tools/demand-charge-calculator ; https://d-central.tech/commercial-demand-charge-calculator/ ; https://dearcalculator.com/business/commercial-demand-charge-calculator/ ; https://www.texaselectricityratings.com/commercial-electricity/tools/demand-charges-explained
+
+### Work status and release safety
+- Research and documentation only. No website code, tool logic, formulas, metadata, sitemap, category/catalog, navigation, related links, GA4 setting, implementation branch or preview changed.
+- No production deployment or live-site modification occurred.
+- This record is appended to the existing documentation-only Top-10-first PR #105 branch. PR #105 remains open and unmerged; production deployment remains unauthorized.
