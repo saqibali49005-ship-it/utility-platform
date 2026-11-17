@@ -31,8 +31,8 @@ jobs:
         run: node scripts/validate-site-name.mjs
       - name: Install Playwright
         run: npm install --no-save --no-package-lock playwright@1.56.1
-      - name: Install Chromium
-        run: npx playwright install chromium
+      - name: Install Chromium and Firefox browsers
+        run: npx playwright install --with-deps chromium firefox
       - name: Start local site
         run: |
           python3 -m http.server 4173 --directory . > /tmp/zemtools-http.log 2>&1 &
@@ -53,6 +53,8 @@ jobs:
         run: node tests/math-science-category.browser.mjs
       - name: Run sitewide responsive and Home navigation browser audit
         run: node tests/sitewide-responsive.browser.mjs
+      - name: Run homepage header visibility checks in Chromium and Firefox
+        run: node tests/home-header-visibility.browser.mjs
       - name: Run homepage search suggestions browser regression tests
         run: node tests/home-search-suggestions.browser.mjs
       - name: Run mobile tap-highlight browser regression tests
