@@ -80,10 +80,10 @@ jobs:
         env:
           PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
 
-      - name: Install Playwright browser
+      - name: Install Playwright browsers
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install chromium
+          npx playwright install --with-deps chromium firefox
 
       - name: Run browser regression tests against the isolated Preview
         run: node tests/duplicate-line-remover.browser.mjs
@@ -99,6 +99,10 @@ jobs:
           BASE_URL: ${{ steps.preview.outputs.preview_url }}
       - name: Run Mulch Calculator browser regression tests against the isolated Preview
         run: node tests/mulch-calculator.browser.mjs
+        env:
+          BASE_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Verify homepage header in Chromium and Firefox on the isolated Preview
+        run: node tests/home-header-visibility.browser.mjs
         env:
           BASE_URL: ${{ steps.preview.outputs.preview_url }}
 
