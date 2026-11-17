@@ -2160,3 +2160,65 @@ Use a repeatable, evidence-led process to improve the chance that a ZemTools pag
 - Yamaha Outboards Propellers FAQ: https://yamahaoutboards.com/owner-center/faqs/propellers
 - Yamaha Prop School: https://www.mercuryracing.com/blog/prop-school-part-2-terminology.html
 - Reddit examples: https://www.reddit.com/r/boating/comments/1q54omv/what_size_propeller_should_i_get_for_my_boat/ ; https://www.reddit.com/r/boating/comments/1ja2081/ ; https://www.reddit.com/r/boating/comments/1kmtl2u
+
+## 2026-11-18 — Follow-on weak-page hunt: greenhouse, grain-bin, audio, irrigation and industrial calculators
+
+### New weak-page signals investigated
+
+#### 1) Grain Bin Capacity Calculator — published cone-volume mismatch
+- SamsungCalculator result (`https://grain-bin-capacity-calculator.samsungcalculator.com/`) says it calculates capacity including a peaked cone above the eave and exposes a `Peaked cone height` input. Its published formula is only `π × r² × depth × 0.8036`, and the page says every result comes from that formula. That expression calculates only the cylindrical volume; it omits the required cone term `(π × r² × peak height) / 3`. This is a material published formula / scope mismatch.
+- Direct correct alternatives were found: Nebraska CropWatch and University of Arkansas grain-management tools; The Farm Mill documents cylinder plus cone; AgromachHub models grain peak, grain type, packing and hopper; GrainPosition includes peak, hopper and crop weight; StatGarden states its cylinder-only boundary; and Calculator Academy supports peak shape and test weight.
+- The slow exact US search did not surface the suspect Samsung calculator among its returned results; its exact stable Google US top-10 position is therefore **not verified**. The page surfaced in a broader public search result, which is a lead, not proof of first-page placement.
+- US GSC (`sc-domain:zemtools.com`, Web, Pakistan excluded), 2025-07-17 to 2026-11-14: query/page filters containing `grain` and `bin` each returned 0 rows.
+- **Decision: HOLD / NOT BUILD-READY.** One formula-content weakness is real, but no verified US top-10 placement, no first-party GSC demand signal, and several stronger university/specialist alternatives already solve the task. Do not build a duplicate grain-bin calculator from this signal alone.
+
+#### 2) Speaker Box / Subwoofer Calculator — sealed-volume exponent mismatch
+- OnlineMiniTools' public `Speaker Box Calculator` page (`https://onlineminitools.com/speaker-box-calculator`) publishes sealed enclosure volume as `Vas / ((Qtc/Qts)^3 − 1)`. The standard closed-box Thiele–Small relation is `Vb = Vas / ((Qtc/Qts)^2 − 1)`. This is a material published formula error in the page text.
+- Manufacturer/technical grounding: Celestion's enclosure handbook states the compliance ratio `(Qtc/Qts)^2 − 1` and `Vb = Vas / alpha`. NearfieldTools, RFTools, CarAudioCalc and other current calculators publish the squared relationship. Reddit discussion also shows users encountering inconsistent results among speaker box calculators, but it does not establish demand for ZemTools' exact target term.
+- Strong current competition includes SubBoxCalculator (large driver database, response/excursion/port-speed graphs, 3D plans and DXF), DIYSounds (sealed/ported/bandpass/horn, SPL, impedance, excursion, vent speed and 3D cut list), Jacktoolkit, NearfieldTools, RFTools and calculator.pro.
+- The slow exact US searches surfaced these stronger alternatives but did not verify a stable Google US top-10 placement for the specific OnlineMiniTools weak page. Do not label it a confirmed top-10 result.
+- US GSC, same 16-month final window: `speaker`, `subwoofer` and `port length` query/page filters each returned 0 rows.
+- **Decision: HOLD / NOT BUILD-READY.** The published exponent is wrong, but the suspect page's exact US page-one position is unverified; audio design competition is unusually strong and at least two defensible ZemTools advantages have not been demonstrated.
+
+### Other SERP screens — no build
+
+| Workflow | Current result / why it did not pass |
+|---|---|
+| Greenhouse heater sizing | The Farm Mill uses a simplified volume × temperature-difference × loss-factor approach. University/extension references describe transmission loss from exposed surface area × U × ΔT plus a separate air-infiltration term. However, GreenhouseSetup, Gera Tools, Sierra Greenhouse and GrowGrid offer geometry/glazing/infiltration or energy-cost models, so a robust entrant would face strong specialist competitors. The simple model is a provisional quality gap, not a verified Google US top-10 weakness. |
+| Concrete control-joint spacing | Calculator Academy, Craft Quantities, VibeCalc, Zerdly, GeniesMag, ConcreteSwift and The Tool Mill already provide spacing, panel layout, saw-cut depth and/or footage. Several show ACI/trade assumptions and safety boundaries; no material gap established. |
+| Restaurant recipe cost | RestoMetrics, FoodCostTools, Calcority, UseLaurel, FoodProfitLab, TrueTare, Nommy and others already cover yield-adjusted ingredient cost, unit conversion, portions, menu prices, CSV/export or local data. A basic competitor with same-unit-only inputs and a 12-ingredient cap is not enough against these richer pages. |
+| Sprinkler precipitation / application rate | Washington State University and IrrigationCalculators provide design-rate methods; LawnToolbox and other tools add catch-can measurements, triangular spacing, matched precipitation and runtime. No distinct two-advantage gap established. |
+| Container loading | Search results include 3D multi-cargo planners with orientation, stacking, weight, pallet support and exports (e.g. ContainerLoadCalculator, YAM Logistics, CBM3, 3PLGuys, Spoterix and others). Extremely crowded. |
+| Nozzle flow rate | A three-year-old SprayNozzlesOnline calculator is marked “under construction”, but exact US top-10 presence was not established. Manufacturer SprayWare and other tools already cover flow-at-pressure, and advanced tools handle density, discharge coefficient, wear and manifolds. |
+| Weld heat input | Several specialist calculators provide ASME/AWS gross arc energy, EN efficiency-adjusted heat input, reverse WPS limits and multi-pass records. No clear gap; standards/process differences make superficial duplication unwise. |
+| Screw conveyor capacity | EngiTech and eQUIP already cover diameter, pitch, RPM, trough loading, inclination, material and mass/volumetric throughput. Engineering validation burden is high. |
+| Cooling tower cycles / blowdown | A narrow specialist tool already calculates cycles of concentration, blowdown, evaporation, makeup and drift with exposed assumptions; no strong demand or differentiated gap surfaced. |
+
+### First-party US GSC cross-check
+- Property `sc-domain:zemtools.com`; Web; final data; USA only; Pakistan excluded; 2025-07-17 to 2026-11-14.
+- Query/page contains filters returned 0 rows for: `greenhouse`, `sprinkler`, `recipe`, `nozzle`, `weld`, `container`, `grain`, `bin`, `speaker`, `subwoofer` and `port length`.
+- Zero rows do not prove zero market demand. They mean the current ZemTools property supplied no visible first-party query/page signal in this period for these terms.
+
+### Final decision for this research round
+- The new weak-page rule did its job as a discovery trigger: at least two published formula/content mismatches were identified (grain-bin cone omitted from the stated formula; sealed speaker-box formula exponent shown as 3 rather than 2).
+- However, neither suspect page was verified as a stable Google US top-10 result, and direct competitors include university resources or significantly stronger specialist tools. No candidate has two proven, durable ZemTools advantages plus credible US demand.
+- **ZERO QUALIFIED BUILD CANDIDATES.** Do not build grain-bin, speaker-box, greenhouse-heating, sprinkler, container-loading, nozzle-flow, recipe-cost, or concrete-joint pages from this cycle. Revisit only if stable US page-one placement of a materially weak result and better demand/differentiation evidence are obtained.
+- No paid keyword/SERP credits, APIs, trials or money used. No volume, KD, CPC, traffic or ranking probability invented. No code, tool page, category, sitemap, catalog, internal links, staging, production, DNS or deployment changed.
+
+### Public sources checked
+- Nebraska CropWatch grain-bin calculator: https://cropwatch.unl.edu/grain-bin-volume-calculator/
+- University of Arkansas grain-management calculator: https://grainmanagement.uada.edu/pages/bin-capacity.html
+- Farm Mill grain-bin formula: https://thefarmmill.com/tools/grain-bin-capacity-calculator
+- AgromachHub: https://agromachhub.com/grain-bin-capacity-calculator/
+- GrainPosition: https://grainposition.com/grain-bin-capacity-calculator/
+- Samsung grain-bin calculator: https://grain-bin-capacity-calculator.samsungcalculator.com/
+- Celestion enclosure handbook: https://celestion.com/wp-content/uploads/2019/10/109.pdf
+- OnlineMiniTools speaker-box calculator: https://onlineminitools.com/speaker-box-calculator
+- Strong audio tools: https://subboxcalculator.com/ ; https://diysounds.com/ ; https://jacktoolkit.com/speakers-home-theater-car-audio/subwoofer-box-calculator/ ; https://nearfieldtools.com/speaker-box-calculator/
+- Greenhouse university/extension references: https://www.uaf.edu/ces/publications/database/gardening/controlling-greenhouse-environment.php ; https://aggie-horticulture.tamu.edu/ornamental/greenhouse-management/greenhouse-heating/ ; https://extension.uga.edu/publications/detail.html?number=B792
+- Greenhouse competitors: https://greenhousesetup.com/calculators/greenhouse-heater-btu-calculator/ ; https://thefarmmill.com/tools/greenhouse-heater-btu-calculator ; https://geratools.com/greenhouse-heating-calculator ; https://growgrid.io/tools/greenhouse-heating-calculator/
+- Concrete joint tools: https://calculator.academy/concrete-control-joint-spacing-calculator/ ; https://craftquantities.com/calculators/materials-quantities/concrete-control-joint-spacing-calculator/ ; https://vibecalc.app/concrete-control-joint-calculator/
+- Recipe-cost results: https://restaurantmetric.com/tools/recipe-cost-calculator ; https://foodcosttools.com/tools/recipe-cost-calculator/ ; https://calcority.com/recipe-cost-calculator ; https://uselaurel.app/resources/restaurant-recipe-cost-calculator/
+- Sprinkler references: https://irrigation.wsu.edu/Content/Calculators/Sprinkler/Sprinkler-Application-Rate.php ; https://irrigationcalculators.com/calculators/sprinklers/sprinkler-precipitation-rate-calculator ; https://lawntoolbox.com/calculators/sprinkler-precipitation-rate
+- Nozzle flow sources: https://spraynozzlesonline.com/nozzle-flow-rate-calculator/ ; https://www.spray.com/resources/sprayware-calculators-and-tools ; https://eddypump.com/calculators-tools/nozzle-flow-rate-calculator/
+- Welding and screw-conveyor tools: https://utilitiesbunker.com/tools/weld-heat-input-calculator ; https://machinistcentral.com/tools/weld-heat-input.html ; https://www.equipsilo.com/calculator/screw-conveyor-capacity-calculator/
