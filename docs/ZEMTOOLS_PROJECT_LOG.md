@@ -2012,3 +2012,39 @@ The only defensible build direction to test is a **project-level product and cos
 - Research and this log update only. No new calculator code, category page, catalog entry, sitemap URL, metadata, internal link, preview build, production configuration or deployment was created or changed.
 - No paid keyword credits, paid APIs, plan upgrades, paid crawlers or paid backlinks were used.
 - Existing 22-tool audit, index inspection, observation locks and previous project decisions remain in force.
+
+
+## 2026-11-17 — Brick Calculator final SERP validation: NO-GO
+
+- Rechecked the candidate against the current publicly visible US Google results and source pages after the earlier provisional assessment. Also checked the live results for the related intent terms `brick wall calculator`, `brick and mortar calculator` and `brick calculator for wall`.
+- KWS Trends US report (updated 2026-11-10) estimates `brick calculator` at 6,600 monthly searches, KD 1 and CPC $2.47; its Google Ads Planner field reports 8,100 monthly searches and a $1.05–$3.88 top-of-page bid. It lists a mixed top 10 including General Shale, BrickCalculator.co, LimeWorks, a Play Store app, Patron Group, Consumer Builders Supply, YouTube, AWBS, an India-focused calculator and Hedberg Home. These are third-party estimates and a collected SERP snapshot, not direct Google search-volume truth, a stable difficulty score or a ranking forecast.
+- A fresh broad search also surfaced multiple additional direct calculator pages for the same task, including:
+  - BuildByCalc: BIA-based table for 10 common brick sizes, wall dimensions, openings, mortar, waste, cost, formula checks and offline use.
+  - Calcivia: US/metric inputs, brick presets, openings, wall thickness, mortar joint, waste and material costs; updated November 2026.
+  - DIYdigits: brick, mortar, openings, waste, material costs and multiple-wall takeoff examples.
+  - MaterialMath: US/metric, BIA-derived brick sizes/counts, wall dimensions, mortar joint, openings and material price.
+  - HomeEquityMath: US/metric, modular/standard/queen/king/engineer modular/Norman/utility presets, mortar joint, openings, waste, mortar volume and bag estimates.
+  - FreeBrickCalculator: wall/patio/custom modes and country-specific size presets.
+  - ConstructionCalculator.co: unit dimensions, custom size, multiple wythes, openings, waste, mortar bag yield and price.
+  - BrickCalculator.co: wall, multiple walls/house, patio/pavers, preset/custom sizes, bond selector, wall thickness, openings, waste, mortar mix, cement/sand/water, cost and result breakdown.
+- Competitor feature review found that the proposed earlier differentiators (US presets, actual vs nominal dimensions, multiple walls/openings, mortar and cost estimates, Imperial/Metric, formula explanations) are already present in one or more direct competitors. BrickCalculator.co itself documents all of these, including bond and wall thickness; another direct competitor now provides an even wider US-specific estimating workflow. BIA and manufacturer references are public, but sourcing them correctly is not itself a distinctive user benefit.
+- The public KWS report's low estimated KD does not reconcile with the observed number of direct tools now targeting the same intent; treat this as an unreliable standalone decision signal. Search volume estimates do not establish a gap or ZemTools ranking likelihood.
+- **Decision: NO-GO — do not build a generic Brick Calculator or closely synonymous thin page now.** The search demand estimate is attractive, but the live SERP is crowded with numerous dedicated calculators and no two durable, demonstrable ZemTools advantages remained after comparison. Anti-repetition: do not repackage this idea as `brick wall calculator`, `brick and mortar calculator`, `how many bricks do I need calculator`, or separate synonym pages.
+- Reopen only if a materially different user task is found and first-party/public evidence demonstrates a defensible gap that is not already served by the listed tools. Otherwise move on to a different candidate rather than forcing a build.
+- No calculator code, content page, catalog/category link, sitemap entry, metadata, preview or production deployment was created or changed. This is a research decision only. The earlier provisional Brick candidate section is superseded by this final NO-GO.
+- Free-source validation only; no paid keyword credits, paid SERP/API calls, paid crawlers, subscriptions or upgrades were used.
+
+### Public sources checked in final validation
+- KWS Trends US report and its listed top organic results: https://www.kwstrends.com/keywords/us/brick-calculator
+- BrickCalculator.co feature list and page: https://brickcalculator.co/
+- BuildByCalc: https://buildbycalc.com/brick-calculator/
+- Calcivia: https://www.calcivia.com/brick-calculator/
+- DIYdigits: https://diydigits.com/brick-mortar-calculator
+- MaterialMath: https://materialmath.app/structural/brick-calculator/
+- HomeEquityMath: https://homeequitymath.com/brick-calculator
+- FreeBrickCalculator: https://freebrickcalculator.com/
+- ConstructionCalculator.co: https://www.constructioncalculator.co/brick-calculator/
+- BuildMeasurement: https://buildmeasurement.com/concrete/brick-calculator/
+- Glen-Gery US brick dimensions: https://www.glengery.com/brick-sizes
+- Brick Industry Association Technical Note 10: https://www.gobrick.com/media/file/10-dimensioning-and-estimating-brick-masonry.pdf
+- General Shale technical note: https://generalshale.com/wp-content/uploads/2022/04/GS-Rule-of-Thumb-Conversion-Factors.pdf
