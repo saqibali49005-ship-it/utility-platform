@@ -3158,3 +3158,39 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - The preview can now be reviewed for its visual design, calculator workflow, displayed results and content. Any requested refinements must stay on the feature branch and be re-tested.
 - Do not mark the tool as live, increase the production tool count, merge, or deploy until the user explicitly approves the final PR after review.
 - No paid SEO credits, crawlers, subscriptions or services were used.
+
+
+---
+
+## 2026-11-18 — Raised Bed Soil Calculator production release completed
+
+### User approval and merge
+- The user explicitly instructed: **"Live kr do"** after reviewing the passed preview QA.
+- PR #112 was marked ready and squash-merged into `main`.
+- Merge commit: `026357958d4d59759fe571694efb33ac1b05a29a` — `Add Raised Bed Soil Mix Calculator`.
+- PR #112 is **closed and merged**. Its code, catalogue entry, Home & Construction card, All Tools listing/schema, homepage discovery, sitemap entry and Mulch/Gravel contextual links are now part of `main`.
+
+### Production deployment evidence
+- Cloudflare Pages project: `zemtools-live`; production branch: `main`; connected custom domains include `zemtools.com`.
+- Latest Pages production deployment: `308220f3-d55c-4afa-a823-1bae2adc7353`.
+- Pages deployment was triggered by `github:push` on branch `main`, commit `026357958d4d59759fe571694efb33ac1b05a29a`.
+- Pages build stage: **success**. Pages deploy stage: **success**. Production deployment completed at **2026-11-17 23:26:21 UTC**.
+- The Cloudflare Pages project reports `zemtools.com` as an active custom domain and the new deployment as the latest `production` deployment. Apex DNS CNAME points to `zemtools-live.pages.dev`.
+- GitHub Actions Cloudflare Production Deploy run **44199279980** / #**443**: **success**. The production Worker static-asset deployment completed.
+- Live Redirect Smoke Test run **44199279884** / #**180**: **success**. It verified apex HTTP-to-HTTPS redirect, WWW-to-apex redirect, a legacy clean-URL redirect, an existing canonical calculator page (HTTP 200), `robots.txt` (HTTP 200) and `sitemap.xml` (HTTP 200).
+- Important scope note: the existing smoke-test script did not independently request the newly added Raised Bed URL. The Pages production deployment record proves that the main-branch commit containing the page was built and deployed and that `zemtools.com` is attached to that project; do not misstate the generic smoke test as a direct Raised Bed endpoint response.
+- Firecrawl's connected credits were unavailable during the optional independent page fetch; no paid credits or services were purchased or used.
+
+### Final QA retained from the pre-release checkpoint
+- Foundation Check run **44197914777** / #**1216**: **success**; 23-tool catalogue/engine manifest validation passed and sitewide navigation regression was **96/96**.
+- PR #112 isolated preview run **44197914795** / #**441**: **success**; Raised Bed **14/14**, Time **14/14**, Spreader Calibration **11/11**, Mulch **12/12** browser tests.
+- Mobile Lighthouse: all four categories **100/100**; LCP 1.0 s, CLS 0, TBT 40 ms, FCP 1.0 s.
+- Desktop Lighthouse: all four categories **100/100**; LCP 0.3 s, CLS 0, TBT 0 ms, FCP 0.3 s.
+- Lighthouse lab tests do not provide field INP or real-user Core Web Vitals results.
+
+### Current production/release state
+- **Raised Bed Soil Calculator: LIVE in the production Pages release for `zemtools.com`.**
+- Production tool catalogue is now 23 tools. Do not treat the page as a preview-only task.
+- No manual DNS change was made as part of this release.
+- Next useful check after deployment: verify the exact production URL returns HTTP 200 and its delivered HTML contains the intended title, canonical, `index,follow` and working calculator, then observe indexing in Search Console separately. Do not request repeated indexing or infer indexing from deployment success.
+- Future calculator opportunities remain subject to the mandatory short opportunity brief and explicit user approval before any implementation.
