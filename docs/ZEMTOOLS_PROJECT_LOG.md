@@ -2207,3 +2207,45 @@ The following exact-task families were checked in public search results. These a
 - Research and documentation only. No published page, calculator logic, metadata, category, navigation, Related Tools section, sitemap URL, analytics setting, feature branch for calculator code, preview or production deployment was changed.
 - Existing page observation locks and the project's zero-paid rule remain in force.
 - This record is being appended to the existing documentation-only Top-10-first PR #105 branch. PR #105 remains open and unmerged; production deployment remains unauthorized and must remain skipped.
+
+
+## 2026-11-17 — Fresh Top-10-first keyword screen: rainwater, solar maintenance, home fitment and SVG tasks
+
+### Scope and first-party demand check
+- Continued the user's Top-10-first direction with new exact user tasks; previously rejected Brick, Insulation, Window Screen Spline, statistics, pull-box, conduit bending, roofing accessories, window-screen materials, closet/drawer hardware and other logged no-build/watchlist ideas were not reopened as build candidates.
+- Connected Search Console property: `sc-domain:zemtools.com`; Web search; **Pakistan excluded**; final query/page data for **2026-08-14 to 2026-11-14**.
+- Targeted query filters for `first flush`, `rainwater`, `soiling`, `solar panel cleaning`, `window well`, `egress window`, `closet shelf`, `closet spacing`, `svg path`, `dasharray`, `drip edge` and `hinge cup` each returned **0 rows**.
+- Zero query rows mean no measurable ZemTools signal for these phrases in the selected 90-day period; they do not establish zero market-wide demand. No search volumes, KD, CPC or ranking probabilities are asserted. No paid keyword/serp credits or other paid services were used.
+
+### Fresh public-result checks — none qualified
+The following are qualitative public search-result checks. They do not constitute a stable, location/device-controlled rank-tracker snapshot.
+
+| User task / candidate query family | What direct competitors already provide | Decision |
+|---|---|---|
+| Rainwater first-flush diverter volume and pipe sizing | Rispri Labs calculates roof catchment area × flush depth, litres, pipe length and stock lengths; Water Systems Bench supports a locally selected rule; WaterTankCalculator supports US/metric units, runoff coefficient, local guidance references and pipe sizing. | **NO-BUILD** — several direct task-specific tools already cover the core workflow. A generic first-flush calculator would be a clone; authoritative local rules and roof/catchment assumptions would need maintenance. |
+| Solar panel soiling loss / cleaning interval economics | Wattlyst and CircuitMix already provide soiling loss, lost kWh, cash impact and cleaning-benefit estimates; SolarYP covers cleaning cost versus energy recovered; goWith.Solar provides a measured-input break-even model; PV Performance Analytics offers a plant-scale cleaning planner with monthly profiles, rain and effectiveness. | **NO-BUILD** — more than one current competitor covers the economics task, from residential to plant scale. A claim of a uniquely underserved solar-cleaning calculator is not supportable. Avoid hard-coded universal dust rates: published studies show site- and season-dependent soiling. |
+| Egress window / window-well sizing and gravel | BuildItCalc combines IRC egress checks, well dimensions, gravel quantities and cover recommendation; MoneyDeck offers a current code-oriented egress and window-well compliance calculator; BuildMeter publishes a dedicated window-well drainage/gravel guide and links a calculator. | **NO-BUILD** — direct competitors already combine the proposed outputs. Code adoption and local building requirements add material accuracy/maintenance risk. |
+| Closet shelf spacing / rod layout | OneCalc provides equal shelf-gap and on-centre spacing calculations; Pro100 offers rod length and multi-level rod layout with clearances; several full closet planners offer layout and storage zones. | **NO-BUILD** — exact basic spacing is already served and broader layouts are served by planners; no durable ZemTools advantage identified. |
+| 35 mm concealed cabinet hinge cup layout | HingeCalc provides brand/overlay templates and bore-depth analysis; ToolHuts creates printable full-height door drilling templates; CabDesign supports manufacturer-specific hinge/plate selection and dimensioned drilling positions. | **NO-BUILD** — specialist tools already cover the likely differentiators. Manufacturer-specific hinge compatibility makes a generic universal recommendation unsafe. |
+| SVG path length / stroke-dasharray generation | BasicFreeTools and Dank Tools have dedicated path-length calculators; Made Good Designs and Lee Johnson's SVG editors report path length and bounding boxes; Veomark has a dedicated stroke-dasharray line-draw generator. | **NO-BUILD** — exact calculator and editing tools are already available. No two durable advantages over the current specialist results were established. |
+
+### Interpretation and decision
+- This pass found that niche exact tasks can still have several capable direct tools. Search-result count alone is not enough: the best competing pages already serve the key workflow and, in some cases, expose stronger source/standards detail.
+- The solar-cleaning subject looked promising at first because the query is highly actionable, but current competitors already handle both the output-loss and cleaning break-even jobs. The public technical material also warns against universal daily soiling defaults; a safe and defensible version would require measured or explicitly user-entered site data, yet that alone would not be enough to outperform current tools.
+- **Outcome: NO NEW TOOL APPROVED from this pass.** Do not create first-flush, solar cleaning/soiling, egress-window, window-well, closet-shelf, 35 mm hinge or SVG path-length pages from this research.
+- No-build does not mean the wider market has no demand. It means the current free evidence—especially zero matching GSC query rows plus direct competitors—does not justify a ZemTools build. Exact monthly volumes remain unknown.
+- Continue fresh research across all four existing categories, but do not weaken the acceptance bar to meet the 100-tool ambition.
+
+### Public sources checked
+- First-flush sizing: https://www.risprilabs.com/tools/first-flush-diverter-calculator ; https://watersystemsbench.com/tools/first-flush-diverter-sizing-calculator/ ; https://watertankcalculator.com/calculators/rainwater/first-flush-diverter-size-calculator
+- Solar cleaning / soiling: https://wattlyst.com/solar/solar-panel-cleaning-loss-calculator/ ; https://tools.circuitmix.com/solar-panel-cleaning-loss-calculator/ ; https://solaryp.com/solar-tools/solar-panel-cleaning-cost-calculator/ ; https://gowith.solar/tools/solar-cleaning-break-even ; https://www.pvpa.energy/calculations/ ; NREL soiling/cleaning guidance: https://www.nrel.gov/docs/fy19osti/73822.pdf ; IEA-PVPS Task 13 soiling report: https://iea-pvps.org/wp-content/uploads/2023/01/IEA-PVPS-T13-21-2022-REPORT-Soiling-Losses-PV-Plants.pdf
+- Egress / well: https://www.builditcalc.com/egress-window-calculator.html ; https://moneydeck.io/tools/egress-window-calculator ; https://buildmeter.net/guides/window-well-drainage-gravel-guide/
+- Closet layout: https://onecalc.app/en/closet-shelf-spacing/ ; https://www.pro100usa.com/industries-included/closet-design-software/closet-layout-calculator ; https://sporganhome.com/tools/closet-zone-planner/
+- Hinge cup: https://www.hingecalc.com/ ; https://toolhuts.com/woodworking/hinge-cup-boring-template ; https://cabdesign.app/modules/salice-hinge-calculator/salice-hinge-calculator-v3
+- SVG path / dash: https://basicfreetools.com/svg-path-length-calculator/ ; https://dank.tools/svg-path-length-calculator ; https://www.madegooddesigns.com/tools/svg-path-editor/ ; https://leej.uk/tools/svg-path-editor ; https://www.veomark.com/tools/svg-stroke-dasharray-line-draw-animation-generator/
+- SVG calculations should follow the W3C / MDN definitions of user-agent path length and dash patterns: https://www.w3.org/TR/SVG/latest/paths.html ; https://developer.mozilla.org/en-US/docs/Web/API/SVGPathElement/getTotalLength
+
+### Work status and release safety
+- Research and documentation only. No website code, tool page, formulas, metadata, catalog, category, navigation, Related Tools section, sitemap, GA4 setting, feature implementation branch, preview or production deployment changed.
+- All existing observation locks and the zero-paid operating rule remain in force.
+- This record is appended to the existing documentation-only Top-10-first PR #105 branch. PR #105 remains open/unmerged; production deployment remains unauthorized and must stay skipped.
