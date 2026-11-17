@@ -2118,3 +2118,52 @@ The only defensible build direction to test is a **project-level product and cos
 - **Revised business assessment:** as a single micro-tool, this is unlikely to drive material early site growth because exact query demand is unverified and likely limited. It might earn a small, highly relevant long-tail foothold, but it is not a growth anchor and should not be chosen ahead of a candidate with clearer demand and a similarly attainable SERP.
 - **Revised candidate status: WATCHLIST / conditional only, not a priority build and not an asserted Top-10 opportunity.** A Top-10 attempt remains conceivable if a reliable manufacturer-specific compatibility tool is materially more accurate than generic selectors, but probability cannot be responsibly estimated. Before any build, a fresh free US SERP review must show that the exact primary phrase is not consistently held by strong direct selectors, and the official source matrix must support enough useful combinations.
 - No implementation, sitemap entry, category change, preview, production deployment, or paid research occurred.
+
+
+## 2026-11-17 — Website health and growth checkpoint (as of 17 November)
+
+### Executive assessment
+- **Technical foundation: materially improved. Organic search visibility: materially higher. Qualified organic growth: not yet proven.** Google is showing ZemTools for many more queries, but the non-branded tool queries with the most impressions are still generally outside page one and are not producing proportional clicks.
+- Current sitemap: **33 URLs**, including **22 calculator/tool pages**. The existing four category families remain unchanged.
+- This is a read-only status checkpoint plus documentation. No tool code, page content, metadata, sitemap URL, internal link, category navigation, GA4 setting, production configuration or deployment was changed by this review.
+
+### Google Search Console — Pakistan excluded
+- Property: `sc-domain:zemtools.com`; Web search; country filter excludes Pakistan.
+- Latest complete comparison: **2026-11-01 to 2026-11-14** versus **2026-10-18 to 2026-10-31** (14 days each).
+- Current period: **1,200 impressions / 6 clicks / 0.50% CTR**.
+- Previous period: **112 impressions / 2 clicks / 1.79% CTR**.
+- Impressions rose by about **10.7× (+971%)**; clicks rose from 2 to 6. This is a real positive visibility signal, but the lower CTR reflects that many of the newly surfaced impressions are at low average positions. Do not describe this as a tenfold increase in qualified visits or rankings.
+- The approximate impression-weighted daily average position calculated from daily rows is about **47.1** in the current period versus **12.1** in the previous period. Treat this as a directional aggregate only; page/query rows are not a complete reconciled substitute for date totals.
+- Page-level query report examples (1–14 Nov): Wire Size Calculator **506 impressions, 0 clicks, average position 73.4**; Time Calculator **182 impressions, 1 click, position 41.2**; Significant Figures **57 impressions, 0 clicks, position 49.1**; Conduit Fill **30 impressions, 0 clicks, position 75.3**. Homepage: 23 impressions / 2 clicks, mostly branded `zemtools` query activity.
+- Query examples (1–14 Nov): `wire size calculator` 33 impressions / position 55.5; `cable size calculator` 19 / 66.1; `time calculator` 61 / 35.2 with 1 click. Near-page-one examples remain tiny: `test time calculator` 2 impressions / position 10; `air compressor wire size calculator` 4 / position 16. These do not establish stable non-branded Top-10 rankings.
+- Provisional recent data: 15 Nov returned 121 impressions / 1 click; 16 Nov returned 148 / 0; 17 Nov had not populated in the report. These rows came from `dataState=all` and are **not final**; do not mix them into the completed 14-day comparison.
+- **Conclusion:** Google has broadened query exposure substantially. Ranking depth and click acquisition remain the growth bottleneck. Keep recently changed pages in their observation windows; do not re-open Wire Size, Time, Significant Figures, Conduit Fill, Fence, Gravel or other protected pages without fresh, specific evidence.
+
+### Indexing, crawl and technical status
+- Free Search Console URL Inspection on 17 Nov: **22/22 tool URLs returned PASS / Submitted and indexed**, robots allowed, indexing allowed, successful page fetch, and Google-selected canonical matched the declared canonical. This establishes current index inclusion, not page-one ranking or mobile-usability approval.
+- Latest 50-page crawl includes all 22 tool pages: each returned HTTP 200, was marked indexable, had exactly one H1, a title and meta description. No tool-page missing title/description/H1, noindex or canonical-conflict issue was reported.
+- The crawler reported **17 broken internal links and 17 nested 404s** from Time Calculator and Business Hours Calculator. The earlier source review of both pages found `<base href="/">` with relative navigation links; browsers should resolve these from the root, while the crawler appears to resolve them relative to the current tool folder. Retain as **likely crawler-resolution false positives, not a verified production defect**. Do not rewrite links until a real browser reproduces a failure.
+- One low-priority note: Home & Construction category description was measured at 170 characters. No edit is justified by this alone.
+- The crawl was capped at 50 pages; 260 additional discovered URLs were not crawled. Lighthouse was **not** run, so no new PageSpeed/Core Web Vitals score is asserted. One fetch-time outlier was Duplicate Line Remover at about 990 ms; this single crawler response-time sample is not a Lighthouse or field-performance verdict.
+- The sitemap remains 33 URLs. No index resubmission, sitemap edit or metadata update was justified in this checkpoint.
+
+### GA4 — data-quality warning retained
+- Property: `Zemtools Website`; report timezone Asia/Karachi. For 1–16 Nov, the organic-search overview returned **8 sessions / 8 active users / 2 engaged sessions / 25% engagement / 0 key events**. The period comparison returned no previous-period data, so do not claim a GA4 growth trend.
+- Organic country breakdown for the same period returned **7 US sessions and 1 Pakistan session**. Pakistan remains excluded from business reporting.
+- Organic landing-page host breakdown for 1–16 Nov returned **6 sessions on four `*.pages.dev` preview/live-preview hosts and 2 sessions on `zemtools.com`**. Therefore the raw 8-session organic overview is not an 8-session production audience figure. The separate country and hostname reports cannot be cross-tabbed together by the available reporting action; do not claim an exact US + production intersection.
+- A short 15–17 Nov landing-page report was clamped to 16 Nov and returned one organic landing session on `zemtools.com` and no preview-host row. This is directionally reassuring after the GA4 production-host guard release, but it is a very small sample and not yet proof that preview traffic is fully eliminated.
+- GA4 Admin measurement-health: **0 configuration issues**, one web stream, three event dimensions (`tool_name`, `tool_path`, `action_type`), and one key event named `purchase`. The current period returned no key-event rows. The `purchase` key event is not a reliable calculator-completion metric; successful tool-result events remain unmapped across the tool set.
+- The web stream default URI remains `https://www.zemtools.com`, while repository canonicals use `https://zemtools.com` (no www). Keep this as a non-blocking discrepancy to verify separately; no setting or redirect was changed.
+
+### Production and release status
+- Current Cloudflare Worker script `utility-platform`: latest production deployment record is version **84**, carrying **100% traffic**, created **2026-11-16 20:23:39 UTC (2026-11-17 01:23:39 Asia/Karachi)**. Cloudflare reports it as a Wrangler deployment. Its version includes the established legacy `.html` to clean-path 301 redirect rules. This is a deployment-record check, not a fresh external browser confirmation of every route.
+- Recent user-visible/product improvements already recorded in earlier handovers include the **Mulch Calculator** and **Spreader Calibration Calculator** releases, Time Calculator multi-duration add/subtract mode, Duplicate Line Remover result modes, privacy-safe search/problem-report work, and the GA4 production-host guard cleanup.
+- PR #105 remains **open and unmerged**. Its latest documentation commit passed Foundation Check and isolated preview/config validation. The workflow's production `deploy` job was **skipped**; PR #105 did not change the live site.
+
+### Decision and next priorities
+1. **Do not add another tool just to raise the tool count.** Keep the new-tool gate centered on a realistic Top-10 opportunity and a genuine product gap across all four existing categories.
+2. Wait for a complete post-release GSC window before attributing ranking changes to the 15–16 Nov product releases. Keep Pakistan excluded.
+3. Confirm preview-host GA4 events remain absent over a fuller post-guard date range, and plan a separate accurate successful-tool-completion event rather than using `purchase`.
+4. Recheck the Time / Business Hours nested-link crawler flags in a real browser before treating them as defects. Do not touch the shared header/footer or protected calculator pages without a reproduced issue.
+5. Do not claim fresh PageSpeed improvement until Lighthouse or field data is measured.
+- **Overall verdict on 17 Nov:** indexing and technical baseline look substantially healthier; Google visibility has increased sharply; actual US production organic traffic and stable non-branded Top-10 performance are still at an early, unproven stage.
