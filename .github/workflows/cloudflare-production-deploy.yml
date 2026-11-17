@@ -105,6 +105,10 @@ jobs:
         run: node tests/home-header-visibility.browser.mjs
         env:
           BASE_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Verify mobile navigation on the isolated Cloudflare Preview
+        run: node tests/mobile-navigation.browser.mjs
+        env:
+          BASE_URL: ${{ steps.preview.outputs.preview_url }}
 
       - name: Share isolated Preview URL on pull request
         run: |
