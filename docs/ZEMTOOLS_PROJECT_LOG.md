@@ -3178,6 +3178,8 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - The Cloudflare Pages project reports `zemtools.com` as an active custom domain and the new deployment as the latest `production` deployment. Apex DNS CNAME points to `zemtools-live.pages.dev`.
 - GitHub Actions Cloudflare Production Deploy run **44199279980** / #**443**: **success**. The production Worker static-asset deployment completed.
 - Live Redirect Smoke Test run **44199279884** / #**180**: **success**. It verified apex HTTP-to-HTTPS redirect, WWW-to-apex redirect, a legacy clean-URL redirect, an existing canonical calculator page (HTTP 200), `robots.txt` (HTTP 200) and `sitemap.xml` (HTTP 200).
+- Post-merge Foundation Check run **44199279880** / #**1218**: **success**. All **48 steps** completed; no failed regression step.
+
 - Important scope note: the existing smoke-test script did not independently request the newly added Raised Bed URL. The Pages production deployment record proves that the main-branch commit containing the page was built and deployed and that `zemtools.com` is attached to that project; do not misstate the generic smoke test as a direct Raised Bed endpoint response.
 - Firecrawl's connected credits were unavailable during the optional independent page fetch; no paid credits or services were purchased or used.
 
