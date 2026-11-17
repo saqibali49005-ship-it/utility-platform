@@ -5,6 +5,8 @@ const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] }
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
 const baseUrl = (process.env.BASE_URL || 'http://127.0.0.1:4173').replace(/\/+$/, '');
 const failures = [];
+const pageErrors = [];
+page.on('pageerror', error => pageErrors.push(error.message));
 let passed = 0;
 
 async function check(name, fn) {
@@ -165,6 +167,45 @@ try {
     assert.ok(dimensions.scroll <= dimensions.width + 1, JSON.stringify(dimensions));
     await page.locator('#calculateProject').isVisible();
     await page.locator('#addBed').isVisible();
+  });
+
+  await check('All calculator fields and action buttons have accessible names', async () => {
+    await fresh();
+    const unnamedFields = await page.locator('input:not([type="hidden"]), select, textarea').evaluateAll(nodes =>
+      nodes.filter(node =>
+        !(node.labels && node.labels.length) &&
+        !node.getAttribute('aria-label') &&
+        !node.getAttribute('aria-labelledby')
+      ).map(node => ({tag:node.tagName,id:node.id,name:node.name}))
+    );
+    assert.deepEqual(unnamedFields, []);
+    const unnamedButtons = await page.locator('button').evaluateAll(nodes =>
+      nodes.filter(node =>
+        !node.innerText.trim() &&
+        !node.getAttribute('aria-label') &&
+        !node.getAttribute('title')
+      ).map(node => node.outerHTML)
+    );
+    assert.deepEqual(unnamedButtons, []);
+    assert.equal(await page.locator('h1').count(), 1);
+  });
+
+  await check('Responsive layout fits phone, tablet and desktop breakpoints', async () => {
+    for (const width of [320, 360, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const dimensions = await page.evaluate(() => ({
+        width: document.documentElement.clientWidth,
+        scroll: document.documentElement.scrollWidth
+      }));
+      assert.ok(dimensions.scroll <= dimensions.width + 1, width + 'px viewport: ' + JSON.stringify(dimensions));
+      await page.locator('#calculateProject').isVisible();
+      await page.locator('.hero h1').isVisible();
+    }
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
+  await check('Page interactions produce no uncaught JavaScript errors', async () => {
+    assert.deepEqual(pageErrors, []);
   });
 } finally {
   await browser.close();
