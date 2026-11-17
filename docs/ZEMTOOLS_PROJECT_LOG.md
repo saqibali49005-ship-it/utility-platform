@@ -3407,3 +3407,33 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - One validated positive signal is worth surfacing: **Conductor sizing calculator — PASS for existing-page visibility / OBSERVE; no code or page edit authorised**.
 - No new tool or URL is approved from this data alone. New-build opportunities still require evidence of demand, a verifiable US SERP gap, two durable differentiators, and manageable accuracy/maintenance risk.
 - No production file, page, code, sitemap, navigation, preview, deployment, or DNS setting was changed. This is a documentation-only note on the existing draft PR branch.
+
+
+## 2026-11-18 — Follow-on free hunt: print production, agriculture, AV and facility micro-tools
+
+### Scope
+- Screened specific print-production workflows (label roll geometry, screen-print ink estimation, embroidery thread/hoop fit), planter/drill calibration, AV rack cooling, electric-fence planning and pavement marking takeoffs.
+- Public search discovery only. No paid metrics, credits or keyword subscriptions. No new first-party GSC evidence of demand for these candidate phrases was available.
+
+### Internal screening outcomes (retain for anti-repeat)
+| Candidate | Finding | Internal decision |
+|---|---|---|
+| Label roll diameter / label capacity | Exact dedicated tools from LabelOps Lab, LabelPrintTools, Packaging Webtech360, ToolHuts, Netray, Countfolk, Sunavin, plus industry manufacturer calculators from Avery Dennison and Lauterbach Group. | REJECT — exact-purpose competition already extensive. |
+| Planter / seed drill calibration | Direct calculators from University of Arkansas Extension, King's AgriSeeds, Great Plains Ag and multiple newer specialist tools (NR Tech Studio, Agricalc, The Yield Grid, Field & Farm Calc). | REJECT — credible direct and authoritative coverage; accuracy depends on machine method and field conditions. |
+| AV rack heat load / cooling airflow | BrowserTools, DIY Smart Home Hub and AV/IT integrator platforms such as Avitly offer direct rack heat/cooling/airflow tools. | REJECT — direct competition and engineering assumptions; no independent gap/demand evidence. |
+| Electric fence energizer sizing / voltage | Multiple dedicated calculators and manufacturer tools (InfyCalculator, The Yield Grid, Powerflex, Progressive Farming, Complete Calculators, etc.). | REJECT — direct competition and electrical/livestock safety implications. |
+| Parking lot / line striping paint | Craft Quantities, MUTCDSearch, SheetFor, Pave.Tools, EstiCube, SurfaceMeasure, Roadly and others provide material or cost takeoffs. | REJECT — crowded exact-intent tools; compliance/material specs increase upkeep. |
+| Screen-printing ink usage / mesh count | Artysan, BentoUtils, Screenprintcalc and Deco Tech offer direct tools ranging from simple estimation to mesh/thread/deposit models. | REJECT — direct specialist competitors already cover the workflow. |
+| Embroidery thread usage / hoop fit | Stitch Tuner, Embroidery Commissions, Stitch Toolbox, Embrizo, ThreadShifter, Hobby Corner and NR Tech Studio provide direct calculators and machine/hoop references. | REJECT — growing specialist coverage; machine compatibility data needs ongoing accuracy maintenance. |
+
+### Decision
+- **No new PASS candidate from this pass.** A result being niche or having a few search listings is not enough without credible demand evidence, repeatable weak Google US results and two distinct user-serving advantages.
+- No tool/page, code, URL, tool-catalogue record, category/homepage link, sitemap entry, preview, merge, deployment or DNS setting was created or changed.
+- User reporting preference: show only PASS opportunities in user-facing reports. Keep rejected screening details in this internal project log to prevent duplicate research.
+
+### Public sources checked
+- Label roll: https://labelops.tools/label-roll-diameter-calculator/ ; https://www.countdownconverter.com/label-roll-calculator/ ; https://www.labelprinttools.com/label-roll/labels-per-roll-calculator/ ; https://www.labelprinttools.com/label-roll/roll-diameter-calculator/ ; https://packaging.webtech360.com/tools/label-roll-capacity-calculator/ ; https://toolhuts.com/packaging/label-roll-calculator ; https://netray.co/tools/label-roll-length-and-outer-diameter-calculator ; https://label.averydennison.com/na/en/home/customer-tools-na/roll-calculators.html ; https://www.lauterbachgroup.com/label-roll-calculator/
+- Planter/drill: https://nrtechstudio.com/tools/planter-calibration-calculator/ ; https://forageadvisor.uada.edu/Drill-Calibration-Calculator.html ; https://agricalc.online/tools/seed-drill-calibration.html ; https://theyieldgrid.com/seed-drill-calibration-calculator/ ; https://fieldandfarmcalc.com/drill-calibration ; https://www.greatplainsag.com/drill-calibration-calculator
+- AV and electric fence: https://browsertools.ai/calc/rack-cooling-calculator/ ; https://www.diysmarthomehub.com/rack-cooling-airflow-calculator/ ; https://avitly.com/free-tools ; https://infycalculator.com/calculator/electric-fence-energizer-joules-calculator ; https://theyieldgrid.com/electric-fence-calculator/ ; https://powerflexfence.com/pages/electric-fence-charger-sizing-guide
+- Marking and print: https://craftquantities.com/calculators/auto-utility/line-striping-paint-calculator/ ; https://mutcdsearch.com/tools/hub/striping/ ; https://surfacemeasure.io/parking-lot-line-painting ; https://iroraartisan.com/craft-calculators/ink-coverage ; https://bentoutils.com/apps/screen-print-ink-calculator/ ; https://screenprintcalc.com/ink/ ; https://www.decotechgroup.com/resources/screen-printing-ink-calculator
+- Embroidery: https://stitchtuner.com/tools/thread-usage-calculator/ ; https://stitchtoolbox.com/tools/stitch-count-price-calculator ; https://www.embrizo.com/tools/embroidery-density-calculator ; https://www.threadshifter.com/hoop-size-calculator ; https://hobby-corner.com/tools/embroidery-design-hoop-fit-calculator/ ; https://nrtechstudio.com/tools/embroidery-hoop-size-calculator/
