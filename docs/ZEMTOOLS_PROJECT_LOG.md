@@ -2022,3 +2022,37 @@ Use a repeatable, evidence-led process to improve the chance that a ZemTools pag
 
 ### Exact next action
 - Keep researching distinct task clusters with free public sources and first-party US GSC evidence. For the next cycle, seek a problem where page-one results visibly fail to solve a meaningful workflow, not merely a keyword with low apparent competition. If no candidate passes, record zero and do not force a build.
+
+## 2026-11-18 — Follow-on free keyword hunt: adjacent hobby, home and B2B workflows
+
+### Screened clusters and outcomes
+
+| Cluster / query family | Public evidence found | Decision |
+|---|---|---|
+| Woodworking workshop calculators (stair, sheet nesting, joinery, stock cutting) | Multiple specialist libraries/catalogues with 38, 46 and 62 tools, plus dedicated cut-list and nesting products. | Rejected for now: dense direct competition; no task-specific SERP gap or two ZemTools advantages established. |
+| Rain barrel / rainwater harvesting calculator | Direct tools cover roof catchment, rainfall, collection efficiency, barrels, monthly yield, garden demand and sometimes payback. Reddit discussion confirms users ask how much roof runoff reaches a barrel, but the core formula is already well served. | Rejected: several direct calculators and no meaningful gap. |
+| Native seed mix / pure live seed (PLS) calculator | Official NRCS/state spreadsheets, Tallgrass Prairie Center and NDSU resources, seed suppliers and direct PLS/mix calculators cover purity, germination, species shares, seeds/ft² and bulk quantities. | Rejected: high specialist-data and regional-accuracy burden; direct tools already cover the specific workflows. |
+| Grass seed / overseeding calculator | Multiple direct tools provide species rates, new-lawn vs overseeding, seed bag amounts, and label/extension-source handling. | Rejected: crowded SERP and rates are region/species/product dependent. |
+| Quilt binding/backing, curtain fabric and cross-stitch fabric calculators | Multiple craft-specific tools cover strip layouts, directional backing, seam allowances, pattern repeats, stitch counts and fabric counts. | Rejected: specialist results already solve the task well. |
+| 2-stroke fuel/oil mix calculator | Multiple dedicated sites and manufacturer/product pages offer reverse calculations, ratio presets, metric/US units, batch mixing and mix charts. | Rejected: direct calculator competition is already established; incorrect ratio advice can damage equipment. |
+| Ice-melt / de-icer calculator | Several direct tools estimate product weight and bags; the better tools require exact product-label rates or source-specific pavement-temperature rates rather than a generic universal figure. | Rejected: multiple competitors and application-rate/surface/environmental accuracy constraints. |
+| Pallet stretch-film / strapping consumption | Specialist packaging tools calculate film use, pre-stretch, overlap, cost, strapping length, coil use and annual consumption. Packaging supplier catalogs expose many adjacent logistics/packaging calculators. | Broad pallet packaging calculator rejected: existing specialist coverage is extensive. |
+| Pallet edge protector calculator | Same core calculator wording and simple four-corner quantity/length logic appears across multiple packaging supplier sites and associated tool catalogues. | Rejected: no differentiating gap. |
+
+### Narrow lead retained — not approved
+
+**Query family:** pallet strap length calculator; pallet strapping length; strap length per pallet.
+
+- Exact public search results surfaced two direct calculator pages (The Boxes Canada and Pack Canada) with vertical/horizontal strap-loop calculations, strap count, overlap and pallet quantity. A broader PaperDNA packaging calculator also includes user-entered strap length, strap counts, coil length/cost and annual volume.
+- A recent WarehouseWorkers Reddit discussion (2026-09-09) shows a small operator asking about pallet strapping materials and tool compatibility for a roughly 2,200 lb, 43-inch-high load. It is evidence of a real pallet-strapping task and novice uncertainty, but it does not establish demand for the exact length-calculation query.
+- A U.S. Defense Acquisition University-hosted Army Materiel Command unitization procedure (Revision 3, July 2023) documents different length formulas for specific load-strap, horizontal-strap and tiedown paths (including distinct overlap allowances). This source is specific to its stated military unit-load procedure; it must not be presented as a universal commercial pallet rule.
+- Possible differentiation to investigate, not yet validated: (1) explicit strap-route selection with route-specific formulas and editable seal/overlap allowance; (2) multi-pallet batch and coil-length procurement output rather than only per-loop length. PaperDNA already covers much of the purchasing/batch angle, and The Boxes/Pack Canada cover basic loop paths.
+- No reliable no-cost monthly search-volume, KD or CPC figure was available. The U.S. GSC query set did not surface a pallet-strapping signal in the current inspected rows. Search-result existence plus one adjacent Reddit discussion is not enough to certify demand or a top-10 path.
+- **Decision: UNQUALIFIED / HOLD — do not build or present as a passing candidate.** Reconsider only if stronger demand evidence and a direct, inspectable U.S. SERP gap are established, with at least two durable advantages beyond the current competitors.
+
+### Research controls and conclusion
+
+- This follow-on pass used public web/search and free first-party GSC data only. No paid credits, keyword-metric APIs, paid trials or money were used.
+- No search volume, KD, CPC, traffic estimate or ranking probability is claimed.
+- No production code, tool page, catalog, sitemap, internal links, staging or deployment was changed.
+- **Outcome remains: zero newly qualified build candidates.** Keep the pass-only gate strict; a plausible keyword or a narrower phrase alone does not justify a new URL.
