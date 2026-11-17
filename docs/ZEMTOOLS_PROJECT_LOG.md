@@ -1998,65 +1998,42 @@ The only defensible build direction to test is a **project-level product and cos
 
 ### Handover / exact next action
 1. Continue from the verified connected Windsor accounts above; do not reconnect Facebook, GA4 or GSC unnecessarily.
-2. Confirm whether the introductory Facebook post is already live before drafting a duplicate.
-3. If the user wishes to activate Instagram, Pinterest or Reddit in Windsor, verify the actual connection result in the connector list before marking each platform connected.
-4. Re-check the user's displayed Windsor.ai remaining-trial count / exact expiry before creating a reminder or changing source selections.
-5. Do not spend money, upgrade, disconnect sources, or publish any content without the applicable explicit user approval.
 
-### Manual-first platform decision (user confirmed)
-- The user confirmed that the Windsor.ai trial countdown is approximately 25 days and wants to prioritize only social platforms that remain easy to manage manually after trial capacity ends.
-- The operating model is **copy/paste publishing**: ChatGPT prepares platform-ready professional post copy, captions, relevant hashtags, and creative/image assets; the user manually pastes/uploads and publishes using each platform's native app/site. No paid scheduler or paid subscription is required or authorized.
-- **Primary manual channels:** Facebook first; Instagram second; Pinterest third for evergreen tool/problem-solving pins. Continue only where the user finds the native publishing workflow straightforward.
-- **Reddit is not a routine copy/paste promotional channel**; keep it optional and use only genuinely useful, community-rule-compliant participation. TikTok remains postponed; YouTube remains excluded.
-- After Windsor trial capacity ends, do not treat this as a blocker: switch to the same prepared-content/manual-publishing workflow. No need to retain Windsor social publishing solely to keep posting.
-- No accounts were disconnected and no posts were published as part of this decision.
+## 2026-11-17 — Pinterest board setup and first organic Pin published (user-reported)
 
+### Completed by the user
+- User created the five planned public Pinterest Business boards:
+  1. **Free Online Calculators**
+  2. **Home & Construction Calculators**
+  3. **Electrical & Engineering Tools**
+  4. **Writing & Productivity Tools**
+  5. **Time & Date Calculators**
+- User added the description to Board 1, later located the other created boards and added their descriptions. The user confirmed this setup was completed in chat.
+- A first Pin was prepared for **Free Online Calculators** using an original AI-generated vertical promotional graphic for ZemTools.
+- Pin metadata prepared:
+  - Title: **Free Online Calculators for Everyday Use**
+  - Description: “Need a quick calculation? Explore free online calculators for math, time, measurements and everyday tasks. Simple, practical and easy-to-use tools at ZemTools.”
+  - Alt text: “A collection of free online calculators for everyday math, time and measurement tasks at ZemTools.”
+  - Destination: https://zemtools.com/calculator/
+  - Board: **Free Online Calculators**
+  - Pinterest “Mark as AI-Modified” was enabled; “This Pin includes an AI-generated person” remained unchecked because no AI-generated person was depicted.
+- User explicitly reported pressing **Publish**. Record the Pin as **Published — user-reported; not independently verified through Pinterest analytics/profile readback yet**. Do not claim independent platform verification or infer impressions/clicks.
+- No Pins have yet been confirmed on the other four boards.
 
-## 2026-11-17 — Facebook + Pinterest organic operating workflow (verified)
+### Workflow / anti-repetition
+- First Pinterest native-site publishing workflow was completed with step-by-step user guidance. User published manually; no Windsor or third-party Pinterest publishing automation was used.
+- Keep the existing rule: Pinterest publishing remains native/manual because the connected Windsor Pinterest integration has no write actions and Pinterest policy prohibits unapproved automation.
+- Do not recreate this first Pin. First verify that the published Pin is visible on the board/profile before preparing another.
+- The generated artwork is a promotional concept, not a literal screenshot of the live website. Do not describe the displayed laptop UI as an exact verified product screenshot.
+- The destination /calculator/ is present in the verified main-branch sitemap checked on 2026-11-17.
 
-### Active channel decision
-- The user now wants **Facebook and Pinterest only** as the active organic channels. Instagram setup/authorization is paused and must not be treated as connected or active. Do not spend time troubleshooting Instagram unless the user reopens it.
-- Keep all public marketing copy in US English for the intended US audience. No paid ads, paid promotion, paid tools, paid schedulers, or paid plan upgrades.
+### Next action
+1. Ask the user to open **Free Online Calculators** and confirm the Pin appears (or review Pinterest profile/Pin read data if the connected read-only integration exposes the new Pin).
+2. Once confirmed, prepare one distinct Pin for **Home & Construction Calculators**, using a relevant verified live URL and a fresh original 2:3 creative. Do not reuse the same graphic/copy with only a changed title.
+3. Add the remaining boards' Pins gradually, ensuring each Pin solves the board's topic and links to an exact current sitemap URL. No duplicate Pins, keyword stuffing or misleading claims.
+4. Keep Facebook/Pinterest cadence and all free-only / no-paid-spend rules unchanged.
 
-### Windsor.ai connection and capability verification
-- **Facebook Organic:** connected account **ZemTools**, ID `1534483919742917`.
-  - Live write actions verified: `create_post`, `create_photo_post`, `upload_photo`.
-  - `create_post` supports text and/or a direct link; `create_photo_post` supports a public image URL or an uploaded photo ID.
-  - Read fields include Page/post metrics and public comment records (`comment_text`, `comment_timestamp`, etc.).
-  - The connected Facebook Organic action list does **not** expose comment replies or private Messenger inbox/DM retrieval. Do not claim private messages are monitored or reply automatically. Report public comments for the user to handle; the user must monitor Meta Business Suite/native notifications for private inbox messages.
-- **Pinterest Organic:** connected account `zemtools`; profile data confirms business account / business name `ZemTools`.
-  - Read-only integration for this workflow: `list_actions` returned an empty action list. Windsor can read account, board, Pin and organic-performance fields, but no Pinterest publishing/scheduling/comment/message action is available here.
-  - Live baseline returned: 0 followers, 0 boards, 0 Pins. `account_monthly_views=-1` is an unavailable/unknown API value, **not** a negative real view count.
-  - Do not claim Windsor has published, scheduled, or managed Pins.
-- **Instagram:** not connected. No account or publishing permission verified. Keep paused.
-
-### Verified publishing and baseline state on 2026-11-17
-- Facebook recent-post read confirms one introductory ZemTools Page post exists, created at `2026-11-16T22:55:37+0000`; do not re-create it.
-- 30-day Page snapshot returned: 0 Page likes, 0 follows, 4 Page impressions (4 organic). The intro post showed 0 impressions at the time of this snapshot. Last-7-day public comment query returned 0 comments.
-- Pinterest Business account currently has no boards and no Pins. The next manual Pinterest setup task is to create relevant boards before publishing the first Pin.
-- Current public sitemap was fetched from the repository's `main/sitemap.xml` on 2026-11-17. It includes live destination paths such as `/calculator/`, `/time-calculator/`, `/business-hours-calculator/`, `/aspect-ratio-calculator/`, `/word-counter/`, `/find-replace/`, `/text-cleaner/`, `/wire-size-calculator/`, `/conduit-fill-calculator/`, `/fence-calculator/`, `/paint-calculator/`, `/gravel-calculator/` and others. Use exact verified URLs; never invent tool URLs or promote a URL not present in the current sitemap.
-
-### Platform policy and cadence
-- Pinterest Community Guidelines page was checked on 2026-11-17; it says automation not explicitly approved by Pinterest is prohibited, and prohibits repetitive/irrelevant Pins, keyword stuffing, artificial engagement, misleading links and unsolicited repetitive messages. Therefore **do not use Windsor or another unverified third-party service to publish Pins**.
-- Pinterest's native Business scheduler supports scheduling standard Pins up to 30 days ahead and allows up to 10 future Pins at a time. Pinterest recommends fresh original content, avoiding duplicate Pins, using clear context/titles/descriptions and mobile-friendly vertical imagery; its performance guidance recommends a 2:3 image/video aspect ratio.
-- Meta's public guidance (April 2025) warns against spammy content such as long/distracting captions, excessive hashtags, unrelated captions and accounts flooding feeds; such behavior can reduce distribution. Avoid engagement bait, fake engagement, irrelevant hashtags, repetitive copy and very high-frequency posting.
-- Operating cadence selected as a careful starting point, not a platform-mandated rule:
-  - Facebook: at most one original helpful post on Monday, Wednesday and Friday (3 per week), using the verified connected Facebook Organic `create_post` action and an exact live sitemap URL. Do not publish duplicates if a user/manual post already exists that day.
-  - Pinterest: prepare one fresh Pin package on Tuesday, Thursday and Saturday (3 per week) for the user to publish or schedule through Pinterest's own app/site. Each package includes title, description, board suggestion, alt text, direct verified URL and vertical 2:3 creative brief. Do not use third-party automation to publish.
-  - Daily work is daily review/reporting, **not daily posting on both platforms**. Post frequency may be adjusted only with new performance evidence and platform-policy review.
-- Never use paid ads or paid promotion. Do not use spammy mass comments, unsolicited DMs, follow/unfollow schemes, engagement exchanges or bought followers.
-
-### Daily automation created
-- Created enabled automation **ZemTools Social Desk** on 2026-11-17.
-- Schedule: daily at approximately 9:00 AM `Asia/Karachi`, from 2026-11-18 through 2026-12-11 inclusive (24 daily runs), based on the user's report of approximately 24 Windsor trial days remaining. The precise Windsor subscription expiry timestamp remains unverified; do not present 2026-12-11 as the confirmed billing expiry.
-- Workflow: daily review of Facebook post metrics/public comments and Pinterest account/board/Pin analytics; Facebook post on Mon/Wed/Fri only; Pinterest Pin drafts on Tue/Thu/Sat only; daily report distinguishes verified posts from drafts; no paid spend; no website/repository/production changes.
-- The automation explicitly records that private Facebook DMs and Pinterest messages are not exposed by the current connected tools; never claim to scan or notify on private messages. User must monitor native inbox notifications.
-- Automation is a scheduled operating task, not a guarantee that platform APIs will be available on every run. Report any connector/auth failure rather than claiming work succeeded.
-
-### Current no-repeat handover
-1. Do not recreate the Facebook intro post; it is already verified live from post data.
-2. Do not reconnect Facebook or Pinterest; both connected accounts were confirmed on 2026-11-17.
-3. Do not attempt Pinterest publishing through Windsor; no write actions are available and current Pinterest policy restricts unapproved automated actions.
-4. Next manual Pinterest setup: create focused boards, recommended names: **Free Online Calculators**, **Home & Construction Calculators**, **Electrical & Engineering Tools**, **Writing & Productivity Tools**, **Time & Date Calculators**. Then publish unique Pins through the native Pinterest app/site.
-5. Private messages remain a manual inbox-notification responsibility; no current Windsor action or data field grants access to them.
-6. Keep this work in the existing documentation-only PR #104. **Do not merge PR #104 without explicit user approval.**
+### Scope
+- User-created Pinterest boards and the first Pin only.
+- No website source code, sitemap, SEO metadata, analytics configuration, GitHub production code, deployment or live website content was changed by this social task.
+- This is a documentation-only update on the existing PR #104 branch; do not merge PR #104 without explicit user approval.
