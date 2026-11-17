@@ -1953,3 +1953,62 @@ The only defensible build direction to test is a **project-level product and cos
 - GA4 web-stream default URI is `https://www.zemtools.com`, while repository CNAME/canonical URLs use `zemtools.com` without www. Record as a non-blocking configuration discrepancy to verify; no setting or redirect changed. This does not itself prove broken tracking.
 - Measurement-health checks configuration only. It does not establish that current genuine production sessions are being captured, and it does not apply the project's Pakistan exclusion / production-host reporting guardrail. Continue to use production hostname + Pakistan exclusion for audience reporting.
 - No GA4 setting, event, custom definition, source, code or production configuration changed. This is an observation for a future separately approved task if real evidence shows a problem.
+
+
+## 2026-11-17 — User-approved growth principle: rankability before tool count
+
+### Strategic direction
+- User explicitly clarified that a useful / well-built tool has limited business value if it cannot reach searchers, particularly Google's first page. This is now a core growth decision rule, not a request for guaranteed rankings.
+- **Prioritise a defensible Top-10 search opportunity before building or expanding a tool.** Do not treat tool quality, indexing, impressions, or page count as proof of market traction.
+- For every proposed new tool or major page-target change, assess the intended US query and current organic SERP before implementation:
+  1. Verify the actual task and search intent, not just a keyword label or estimated volume.
+  2. Inspect the current top 10 and identify the types and strength of result pages (direct tools, manufacturers, retailers, publishers, apps, videos), freshness, actual usefulness, and any genuine unmet user need.
+  3. Compare the proposed ZemTools result with direct competitors. Require at least two defensible, user-facing differentiators, not cosmetic changes or a longer FAQ.
+  4. Use first-party Search Console evidence where available; distinguish real query/page impressions from third-party estimated demand.
+  5. Reject or defer candidates when the SERP is saturated with strong, functionally similar tools or when the differentiator is not clear.
+  6. Only proceed to a build after the candidate passes this screen. Keep the established preview/PR, regression test, user approval and no-production-change rules.
+- **First growth milestone:** earn one stable Top-10 placement for a relevant non-branded US query, then verify organic clicks and actual completed tool use before replicating the approach. A one-impression Top-10 appearance is not a stable win.
+- This is an opportunity-selection strategy intended to reduce wasted effort; it is not a ranking guarantee. Google/Bing rankings remain outside our control.
+- Continue the zero-paid policy. Do not use credit-consuming keyword metrics, paid SERP/API calls, subscriptions, upgrades, paid crawlers or paid backlinks. Use free first-party GSC/GA4, public SERP research, source inspection and official public references.
+
+### New-tool keyword research — provisional candidate: Brick Calculator
+
+**Candidate status: CONDITIONAL RESEARCH CANDIDATE — not approved for implementation.**
+
+- Proposed primary query: `brick calculator` (US English).
+- Closely related intent cluster to validate on one page rather than splitting into synonym URLs: `brick wall calculator`, `brick calculator for wall`, `brick and mortar calculator`, `brick wall cost calculator`, and `how many bricks do I need calculator`.
+- Public KWS Trends report dated 2026-11-10 estimates `brick calculator` at approximately 6,600 US monthly searches (its Google Ads Keyword Planner field shows 8,100), estimated SEO difficulty 1/100, estimated CPC $2.47 (Keyword Planner top-of-page bid range $1.05–$3.88). Related estimates include `brick wall calculator` 650 searches / KD 28; `brick calculator for wall` 350 / KD 17; `brick wall cost calculator` 190 / KD 3; `brick and mortar calculator` 150 / KD 7. These are third-party estimates, not verified ZemTools demand, not a ranking forecast, and not a guarantee. Do not cite KD 1 as proof that top 10 will be easy.
+- The same report's top organic set is mixed: General Shale's manufacturer calculators, BrickCalculator.co, LimeWorks' product calculator, an app, Patron Group's civil-works calculator, Consumer Builders Supply, YouTube, AWBS, an India-specific brick calculator, and Hedberg Home's masonry product calculators. Some results are supplier/manufacturer or non-tool results rather than direct independent universal calculators.
+- Competitor spot-check:
+  - BrickCalculator.co is a strong direct competitor: wall, house/multiple-wall and patio modes; editable brick dimensions and mortar joints; bond and wall thickness choices; openings; wastage; mortar material and cost/labor estimates; worked explanations and formulas.
+  - Consumer Builders Supply presents a simpler wall-dimension workflow with modular, oversize and utility brick options, brick count, mortar bags and sand quantities.
+  - Patron Group presents a brick/mortar calculation with example formula steps and cement/sand ratio calculations.
+  - General Shale's result is primarily brand/product cost calculator territory. Glen-Gery publishes US brick dimensional references, brick-per-square-foot data and mortar reference information. Brick Industry Association publishes masonry estimating guidance and cost calculators.
+- Why this remains a candidate, not a GO decision: the broad query has meaningful estimated demand and the observed top 10 is not ten equally strong direct calculator competitors, but at least one direct competitor is comprehensive and brand/manufacturer authority is present. A low third-party KD score alone cannot offset that competition.
+- Potential differentiation to test before build (must be demonstrably better than the top direct tools):
+  1. US-first preset library that clearly separates actual vs nominal dimensions for common modular, standard, queen, Norman and utility sizes, with provenance from manufacturer / Brick Industry Association references and editable actual dimensions.
+  2. A simple, transparent wall takeoff workflow for several wall runs with per-wall openings and waste, returning a clean brick order list and traceable formula breakdown.
+  3. Mortar/cement/sand estimates only where the selected mix, manufacturer bag yield and assumptions are explicit; never hard-code an unverified universal bag yield or claim exact site quantities.
+  4. Imperial-first input with metric option, printable/copyable estimate, and clear planning-only limitations (not structural design advice).
+- Any differentiator that is already matched by BrickCalculator.co or another top result does not count. Before build approval, recheck the live US top 10 for `brick calculator` and `brick calculator for wall`, compare result overlap/intent, test at least two proposed differentiators against the strongest direct competitor, and confirm formula/source accuracy. If no defensible gap remains, mark NO-BUILD and move to another candidate.
+- Existing sitemap was checked: no brick calculator page currently exists. Keep it as one canonical task if approved; do not create separate URLs for the listed synonyms.
+- Supporting public sources checked:
+  - KWS Trends US keyword report: https://www.kwstrends.com/keywords/us/brick-calculator
+  - BrickCalculator.co live tool: https://brickcalculator.co/
+  - General Shale calculators: https://generalshale.com/brick-calculators/
+  - Consumer Builders Supply calculator: https://www.consumersbuilderssupply.com/index.php/brick-calculator/
+  - Patron Group brick/mortar calculator: https://www.patrongroup.org/tools/calc/civil-works/brick-work
+  - LimeWorks brick calculator: https://www.limeworks.us/calculator/calc_brick.php
+  - Glen-Gery US brick dimensions: https://www.glengery.com/brick-sizes
+  - Brick Industry Association calculators: https://www.gobrick.com/resources/calculators-and-tools
+  - BIA Technical Note 10 (Dimensioning and Estimating Brick Masonry): https://www.gobrick.com/media/file/10-dimensioning-and-estimating-brick-masonry.pdf
+
+### Alternatives screened out in this research pass
+- Paver Sand / Paver Base: estimated US search opportunity appears substantial (`paver sand calculator` about 2,600/month, KD 13; `paver base calculator` about 2,100/month, KD 15 in the public KWS Trends `paver calculator` report), but the live results already include multiple dedicated, detailed tools (PaverPlan, BuildRefs, PileMath, Solvory, DIY Totals, PatioFinds and others). Do not build unless a later recheck proves a specific unmet use case that current competitors do not satisfy.
+- Fire Pit Brick / Block Calculator: narrow long-tail ideas exist, but several direct, recently published calculators already serve round/square pits and block rings (FirePitSurplus, BuildRefs, BuildItCalc, Grow & Ground, MaterialMath and others). Not a qualified candidate in this pass.
+- Anti-repetition: don't repackage these rejected tasks under close synonyms or create separate thin URLs.
+
+### Work status and safety
+- Research and this log update only. No new calculator code, category page, catalog entry, sitemap URL, metadata, internal link, preview build, production configuration or deployment was created or changed.
+- No paid keyword credits, paid APIs, plan upgrades, paid crawlers or paid backlinks were used.
+- Existing 22-tool audit, index inspection, observation locks and previous project decisions remain in force.
