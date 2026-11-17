@@ -259,3 +259,83 @@ This section is a new live public-web review made on 2026-11-18. It supplements,
 - Google Search spam policies: https://developers.google.com/search/docs/essentials/spam-policies
 
 **Research-only decision:** No new calculator is approved or built from this review. Do not duplicate any of the six reference phrases as new pages. Use the verified patterns for a separate search-intent concept. No paid SEO credits/API calls were used.
+
+
+# 2026-11-18 — New concept discovery round from reference keyword patterns
+
+## Scope and rule
+
+- User said “Go” to start finding genuinely different new tool concepts using the intent/competition pattern of the six ranking-reference queries.
+- Re-read the live main-branch catalogue (`tools-data.js`) and sitemap before brainstorming. All 22 current live tools were treated as protected from duplicate / near-duplicate expansion.
+- The site has four currently used category families: Math & Science, Home & Construction, Energy & Electrical, Digital & Developer. Research intentionally ranged beyond Home & Construction to avoid category imbalance.
+- Used public web search / public pages only. No paid SEO credits, DataForSEO calls, paid SERP API, paid crawlers, subscriptions, trials or upgrades. Did not use GSC impressions to select any concept.
+- Master-plan pass-only rule remains binding: incomplete/borderline leads are not surfaced as build candidates. Need distinct intent, credible demand evidence, material SERP gap, two defensible user advantages, no cannibalization, accurate/maintainable logic and plausible page-one route.
+
+## Concepts screened and why they did not pass
+
+| Concept / query family | Public demand or difficulty evidence | Live SERP / competitor finding | Decision |
+|---|---|---|---|
+| Grass seed calculator | KWsTrends US estimate about 4,400 searches/month; directional KD 0 (2026-11-17 report) | Eartheasy, InchCalculator, CalcShed and others already support area, seeding type, grass species, overseed/new lawn, rates, bag sizes, price/waste guidance. | **Do not build generic grass seed calculator.** Low KD does not mean SERP feature gap. |
+| Pure Live Seed / seed-lot value comparator | Exact US monthly volume and organic KD not verified. University/USDA sources establish a genuine seed-lot quality and cost-comparison task. | Direct tools include Calculator.Farm PLS/rate calculator, Fieldwynn with viability, rate, bags and export, and Greedy Grass' explicit PLS cost comparison. | **Watch only; no pass.** Useful task evidence exists, but the central comparison concept already has direct competitors and no demand/KD proof. |
+| Insulation calculator | SEODATA Google Ads-derived US estimates include insulation calculator 5,400; blown-in 1,900; attic 1,600/month. These are not SEO KD. | AtticCalculator, MesuPro, DIYdigits, HomeEquityMath and others cover R-values, product/bag types, depth, material coverage, cost and brand data. | **Reject generic version** — no gap. |
+| Drywall mud / tape calculator | KWsTrends US estimate for drywall calculator 13k/month, KD41; drywall mud calculator 2.2k/month, KD21. | Current direct tools cover joint compound, tape, drywall levels, board counts, coverage, waste and product bag estimates. | **Reject generic version** — feature-rich direct SERP. |
+| Tile grout calculator | KWsTrends US estimate about 3.6k/month, KD27. | Mapei and Laticrete brand calculators plus other tile/grout calculators dominate relevant intent; brand-specific product data is a core need. | **Reject generic version** — high-brand/product-data burden, no clear gap. |
+| CMU / block core grout calculator | No reliable exact demand/KD verified. | ConcreteBlockCalculator already covers block dimensions, core counts/fill patterns, mortar and bag estimates. | **Do not build** — direct specialist competitor already solves central workflow. |
+| Mortar calculator | KWsTrends US estimate about 2.9k/month, KD21. | BuildMeasurement, OfoTools, BuildByCalc, SteelToeTools and other recent pages cover brick/block wall dimensions, joint sizes, bag yields, mortar/sand/water, price and waste. | **Reject generic version** — crowded direct SERP. |
+| Brick calculator | KWsTrends US estimate about 6.6k/month, KD1. | Multiple current, comprehensive tools include wall openings, brick sizes, joint thickness, wastage, mortar and costs. | **Reject generic version** — a good example that KD1 can coexist with a crowded SERP. |
+| Dilution / dilution ratio calculator | KWsTrends parent dilution calculator estimate ~12k US/month, KD35; dilution ratio ~1.6k, KD15; solution dilution ~1.3k, KD19. | Current SERP has many fresh exact calculators (Textoolbox, StatGarden, LazyTools, Nanocalcs, FreeTooler, PandaToolbox, PlainTools, Mathulate and others), several offering ratio-convention explanations, reverse calculation, batch and serial modes. | **Reject** — initial lead was falsified by deeper SERP inspection. |
+| Serial dilution calculator | Exact volume/KD not verified in the free public pass. | Direct tools from ResearchTools, Pearson, Toolardo, OpenWorkStand, MoneyDeck, MolDraw, Websarb, Bytetricks, MoldChem, OfoTools and CalculDilution include tube/plate plans, transfer/diluent amounts and exports. | **Reject generic version** — crowded specialist SERP and high formula/documentation burden. |
+| Measurement uncertainty / GUM budget | Exact US volume/KD not verified. | NR Tech Studio, QuimCalc, LabKitPro, MetraVera and AccuTouch already provide Type A/B components, uncertainty budgets, combined and expanded uncertainty; standards expertise required. | **Reject for current site** — no demonstrated SERP gap and high technical validation/standards risk. |
+| Gutter slope calculator | KWsTrends related term estimate in the US slope report: about 1,100/month, KD11. | Calculator Academy, CalcSlope, HomeEquityMath, RoofingCalculator, Calcumatix, YardsNeeded and others each have dedicated drop/pitch calculators; some support center outlet, end outlets, measured slope, chalk-line marks and multiple units. | **Reject** — low KD, but many direct tools already satisfy the exact task. |
+| ADA / wheelchair ramp slope calculator | KWsTrends related terms: ADA ramp slope ~1,400/month, KD29; wheelchair ramp slope ~1,600/month, KD22; ramp slope ~530/month, KD20. | Mahelak, Harth, NR Tech Studio, BenchCalcs, SubcontractorHub and MyStair have detailed ADA/reference-code calculators, landing/run/handrail planning and caveats. | **Reject generic version** — multiple direct and code-aware competitors; accuracy/code maintenance is high. |
+| Pipe / drain slope calculator | No exact US volume/KD verified in the surfaced report; the broader slope report showed pipe slope as a rising search. | PipeSlopeCalculator, Calculator Academy and CloseCrew already offer pipe fall/slope tools, and some include IPC/UPC/NPC rules, invert elevations and velocity checks. | **Do not advance** — direct tools and plumbing-code maintenance. |
+| JSONPath tester | Exact US volume/KD not verified. | Many fresh current tools support RFC 9535, filters, slices, recursive descent, live highlights, normalized paths and local-only privacy. | **Reject** — direct specialist competition is already strong. |
+| JSON diff / compare | KWsTrends parent diff checker about 33k/month KD49; related JSON diff checker about 650/month KD27. | Numerous current direct tools (OpenToolLab, JSONBody, ToolboxKit, PrivacyTools, DataSort, jsonfmt.dev, DevToolbelt, NeatJSON, DiffResolver, etc.) cover nested structural diff, path reporting, arrays by key, JSON Patch, local privacy and file inputs. | **Reject generic version** — the low-KD related phrase has a populated, feature-rich SERP. |
+| Linear interpolation calculator | Exact current US volume/KD not verified. | LinearInterpolationCalculator.com, Utilifie, CitationEasy, ToolSorcerer, Toolmoz, NumberBench, InterpCalc and other fresh pages include multi-point tables, graph, CSV, reverse solve, polynomial/cubic-spline and bilinear interpolation. | **Reject generic version** — multiple direct tools already serve the intent. |
+| Final grade / required exam score calculator | Third-party sources report high US demand for final-grade phrases; KWsTrends test-grade calculator 15k/month, KD65 (2026-11-16). | RogerHub is highly visible, alongside GradeCalculator, Juniata, GradeCalc and others. Specific required-score tools also appear. | **Reject generic version** — authority-led SERP, and educational grading methods vary by course. |
+| Reverse sales tax calculator | KWsTrends sales tax calculator parent about 100k/month KD59; related reverse sales tax calculator about 4.9k/month KD23. | Calculator.net, IRS, Avalara, TaxJar, TaxCloud, Omni and many newly-published reverse-tax calculators appear; some include state/local rates, rounding and receipt breakdowns. | **Reject for now** — tax rates, locality and taxability add a maintenance/policy burden; numerous direct tools already serve reverse-tax intent. |
+| Profit margin calculator | KWsTrends US parent about 20k/month KD59; related calculate profit margin 9.9k/month KD11, gross margin 8.1k/month KD16. | Broad finance calculator SERPs are established and basic margin arithmetic is easy to copy; no material differentiated gap verified in this pass. | **Do not advance without a narrower genuine task.** |
+
+## Key findings from the screening
+
+1. **Low KD is a discovery filter, not an approval condition.** The grass-seed example (KD0 estimate) and gutter slope (KD11) both return many direct feature-rich tools. Never equate low KD with a weak page-one SERP.
+2. **A high search-volume parent can conceal a better sub-intent, but the sub-intent must not duplicate an existing ZemTools page.** Time-duration illustrates the principle but belongs to the existing Time Calculator. A similar pattern must be found in a different task family.
+3. **Freshly published tools have saturated several apparent long-tail gaps.** Dilution, JSONPath, JSON Diff, interpolation, gutter slope and reverse sales tax all returned multiple 2026 tools with substantial feature sets.
+4. **Search volume is not the missing piece in every category.** Sometimes a meaningful task exists but standards, regional rules, lab methodology, product data or formula validation make the opportunity unsuitable for ZemTools right now.
+5. **No candidate from this discovery round passed every master-plan gate.** Do not promote any row above into a build queue or present it as a qualified shortlist. Continue research in other distinct tasks/categories.
+
+## Strong research principles extracted
+
+- Search for a narrowly bounded task, not just a low-KD keyword.
+- Read at least several actual page-one results and compare the inputs, outputs, edge cases, worked examples, freshness, references, and mobile/privacy behavior.
+- Distinguish third-party SEO difficulty from Google Ads competition indexes.
+- Distinguish estimated Google search volume from ZemTools Search Console impressions.
+- Treat technical standards and legal/tax/medical content as a higher verification burden; a nice SERP gap is not enough if we cannot maintain correctness.
+- Require two meaningful user advantages that the competitors do not already demonstrate.
+- No keyword-synonym URL, near-duplicate calculator or thin page.
+
+## Free sources consulted for this discovery round
+
+- KWsTrends reports (US): slope calculator https://www.kwstrends.com/keywords/us/slope-calculator; sales tax calculator https://www.kwstrends.com/keywords/us/sales-tax-calculator; profit margin calculator https://www.kwstrends.com/keywords/us/profit-margin-calculator; test grade calculator https://www.kwstrends.com/keywords/us/test-grade-calculator.
+- Penn State Extension, PLS price calculation: https://extension.psu.edu/calculating-the-price-of-pure-live-seed
+- USDA NRCS Plant Materials, PLS and seed-lot cost comparison: https://www.nrcs.usda.gov/plantmaterials/capmctn12904.pdf
+- Calculator.Farm PLS: https://calculator.farm/pls-calculator/
+- Fieldwynn PLS: https://fieldwynn.com/tools/field-service/pure-live-seed-calculator
+- Greedy Grass PLS cost comparison: https://greedygrass.com/grass-seed-cost-comparison-tool/
+- Calculator Academy gutter slope: https://calculator.academy/gutter-slope-calculator/
+- CalcSlope gutter slope: https://calcslope.com/en/gutter-slope-calculator/
+- HomeEquityMath gutter slope: https://homeequitymath.com/gutter-slope-calculator
+- RoofingCalculator gutter slope: https://roofingscalculator.com/gutters/gutter-slope/
+- Harth ramp gradient: https://harth.build/free-tools/ramp-gradient-calculator/
+- NR Tech Studio wheelchair ramp: https://nrtechstudio.com/tools/wheelchair-ramp-calculator/
+- CloseCrew pipe slope: https://closecrew.ai/tools/plumbing/pipe-slope-calculator
+- CornerTools JSONPath: https://cornertools.com/jsonpath-tester
+- ToolCreek JSONPath: https://www.toolcreek.com/jsonpath-tester/
+- DiffResolver JSON diff: https://www.diffresolver.com/diff-json/
+- DevToolbelt JSON diff: https://devtoolbelt.tech/tools/json-diff
+- LinearInterpolationCalculator: https://linearinterpolationcalculator.com/
+- CitationEasy interpolation: https://www.citationeasy.com/en/tools/linear-interpolation-calculator
+- SBA break-even calculator: https://www.sba.gov/counseling/plan-your-business/break-even-point-calculator/
+- Reverse sales tax report: https://www.kwstrends.com/keywords/us/sales-tax-calculator
+
+**Decision: Research-only / NO BUILD.** No new tool is approved. No existing tool, code, URL, category, metadata, sitemap, production setting or deployment was changed. All methods used were free.
