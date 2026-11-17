@@ -3124,3 +3124,37 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 
 - Keep the brief short enough to read quickly. Deep evidence stays in the research log, but every decision-critical claim must be backed by that evidence.
 - The only valid transition from the brief to implementation is the user's explicit approval of that selected opportunity. Silence, “go” to continue researching, or approval of the research process is not approval to build the page.
+
+
+---
+
+## 2026-11-18 — Raised Bed Soil Calculator final preview QA checkpoint
+
+### What changed after the previous handover
+- Continued only the outstanding QA work on PR #112; no new calculator/page was selected or created.
+- Latest PR #112 feature commit: `ddcc98c8b7ccd93361968eb49a321bf069d7b5bb` on `feat/raised-bed-soil-mix-calculator`.
+- Added the page's shared header stylesheet in the document head to prevent the header from shifting after first paint.
+- Fixed the two Lighthouse accessibility findings within the Raised Bed page scope: the visible brand tagline now uses a text colour with sufficient contrast, and the rebuilt brand link no longer overrides its visible accessible name with a conflicting `aria-label`.
+- The earlier Lighthouse report treated the isolated `*.workers.dev` preview as non-crawlable. The preview-only Lighthouse command now skips only the `is-crawlable` audit; this does not change the page's HTML robots directive or canonical. The Raised Bed browser test still asserts `robots=index,follow` and the intended canonical URL. A staging-only crawlability result is not evidence of production indexing.
+
+### Latest verified CI and preview evidence
+- Foundation Check run **44197914777** / run #**1216**: **success**.
+  - Foundation validator confirmed **23 catalogue tools** against their URLs and page structure; engine manifest covers all 23.
+  - Sitewide navigation regression: **96/96 passed**.
+  - Raised Bed calculator browser suite: **14 passed, 0 failed**.
+  - Other affected existing suites also passed: Time 14/14, Spreader Calibration 11/11, Mulch 12/12; remaining Foundation regression steps completed with no failures.
+- Cloudflare preview workflow run **44197914795** / run #**441**: **success**.
+  - Wrangler config validation and preview route checks passed.
+  - Preview browser suites: Raised Bed **14/14**, Time **14/14**, Spreader Calibration **11/11**, Mulch **12/12**; no failures.
+  - Preview Lighthouse threshold step: **success**.
+  - Mobile Lighthouse: Performance **100**, Accessibility **100**, Best Practices **100**, SEO **100**; LCP **1.0 s**, CLS **0**, TBT **40 ms**, FCP **1.0 s**.
+  - Desktop Lighthouse: Performance **100**, Accessibility **100**, Best Practices **100**, SEO **100**; LCP **0.3 s**, CLS **0**, TBT **0 ms**, FCP **0.3 s**.
+  - Field INP was not measured by these Lighthouse lab runs; do not claim a field Core Web Vitals result.
+- Current isolated preview: https://pr-112-utility-platform.saqibali49005.workers.dev
+- **Production deploy job: SKIPPED.** No production deployment or main-branch site change occurred.
+
+### Current release boundary / next step
+- PR #112 remains **open, draft, unmerged and mergeable**. It is now **preview QA passed — awaiting user review**, not production-approved.
+- The preview can now be reviewed for its visual design, calculator workflow, displayed results and content. Any requested refinements must stay on the feature branch and be re-tested.
+- Do not mark the tool as live, increase the production tool count, merge, or deploy until the user explicitly approves the final PR after review.
+- No paid SEO credits, crawlers, subscriptions or services were used.
