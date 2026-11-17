@@ -22,17 +22,18 @@ try{
  });
  await check('catalog, category, homepage fallback, All Tools directory schema and sitemap are synchronized',async()=>{
   const homepage=await page.request.get(baseUrl+'/');const homepageHtml=await homepage.text();
-  assert.equal(homepage.status(),200);assert.ok(homepageHtml.includes('href="/mulch-calculator/"'));assert.ok(homepageHtml.includes('<h3>Mulch Calculator</h3>'));assert.ok(homepageHtml.includes('9 tools · Explore →'));
+  assert.equal(homepage.status(),200);assert.ok(homepageHtml.includes('href="/mulch-calculator/"'));assert.ok(homepageHtml.includes('<h3>Mulch Calculator</h3>'));assert.ok(homepageHtml.includes('10 tools · Explore →'));
   const category=await page.request.get(baseUrl+'/home-construction/');const categoryHtml=await category.text();
   assert.equal(category.status(),200);assert.ok(categoryHtml.includes('href="mulch-calculator/"')||categoryHtml.includes('href="/mulch-calculator/"'));
   assert.ok(categoryHtml.includes('Mulch Calculator'));
   const directory=await page.request.get(baseUrl+'/tools/');const directoryHtml=await directory.text();
   assert.equal(directory.status(),200);assert.ok(directoryHtml.includes('href="/mulch-calculator/"'));
-  assert.ok(directoryHtml.includes('All 22 tools are linked directly above.'));
+  assert.ok(directoryHtml.includes('All 23 tools are linked directly above.'));
   const schemaStart=directoryHtml.indexOf('<script type="application/ld+json">');const schemaEnd=directoryHtml.indexOf('</script>',schemaStart);
   const schema=JSON.parse(directoryHtml.slice(schemaStart+'<script type="application/ld+json">'.length,schemaEnd));
-  assert.equal(schema.mainEntity.numberOfItems,22);
-  assert.equal(schema.mainEntity.itemListElement[0].url,'https://zemtools.com/mulch-calculator/');
+  assert.equal(schema.mainEntity.numberOfItems,23);
+  assert.equal(schema.mainEntity.itemListElement[0].url,'https://zemtools.com/raised-bed-soil-calculator/');
+  assert.equal(schema.mainEntity.itemListElement[1].url,'https://zemtools.com/mulch-calculator/');
   assert.ok(schema.mainEntity.itemListElement.some(item=>item.url==='https://zemtools.com/mulch-calculator/'));
   const sitemap=await page.request.get(baseUrl+'/sitemap.xml');assert.equal(sitemap.status(),200);assert.ok((await sitemap.text()).includes('https://zemtools.com/mulch-calculator/'));
  });
