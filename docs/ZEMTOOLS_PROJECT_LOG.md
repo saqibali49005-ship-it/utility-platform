@@ -2614,3 +2614,140 @@ KWS Trends' 2026-11-10 US Google Web snapshot reported this top organic order:
 - FigureSure: https://figuresure.com/concrete-block-calculator/
 - Tekscape: https://tekscape.io/tools/construction/concrete-block-calculator
 - GlobalCalc: https://globalcalc.net/c/us/concrete-block-calculator/
+
+
+## 2026-11-18 — Global hunt round 2: aquarium, pool, subtitle, print and specialist utility workflows
+
+### Scope, data and controls
+
+- Continued the global English-language hunt after the user confirmed ZemTools is a worldwide site, not US-only.
+- Re-read the prior global-hunt decisions and the live sitemap to avoid duplicating the prior brick/tile/cement/grout/roof-pitch/unit-converter/working-days/UPS/etc. candidates.
+- Fresh Search Console export for `sc-domain:zemtools.com`, Web, 2026-10-18 to 2026-11-15: **687 query/page rows from 47 countries**. There were **zero surfaced query rows** containing aquarium, fish tank, pool salt, subtitle, SRT, bleed, book spine, coffee ratio, spoke length, paper GSM or FPS. This is no first-party signal in the available export, not proof that worldwide demand is zero.
+- No paid keyword tools, SEO credits or trials were used. Public market estimates are explicitly marked third-party, and no SERP snapshot is represented as a verified global ranking. Country-specific SERP snapshots are labelled by country and capture date.
+- No website/code/catalog/sitemap/production changes were made; this entry is documentation-only on PR #111.
+
+### Highest new global-market investigation lead — Aquarium Volume Calculator
+
+#### Demand estimate and geography
+- KWS Trends US report updated 2026-11-13 estimates **11,000 average monthly searches worldwide across 74 countries** for `aquarium volume calculator`. US share 29%, UK 15%, India 11%, Australia 8.7%, Canada 8.7%, Philippines 8.7%, Malaysia 1.7%, UAE 1.1%, Bangladesh 1.1%, South Africa 0.8%, and 64 other countries 14%.
+- A separate UK report updated 2026-11-15 gives **9,100 worldwide searches/month**, with a similar mix (US 29%, UK 15%, India 10%, Australia 8.6%, Canada 8.6%, Philippines 8.6%). Because the two report captures disagree on the global total, use a directional range of **about 9,100–11,000/month**, not a falsely precise single number.
+- KWS estimates SEO difficulty 18/100 for the US and UK reports. This is a third-party metric, not Google's score or ranking probability. US Keyword Planner volume is 4,400/month and UK Keyword Planner 1,600/month; these country-specific Ads figures differ from global search totals and are not organic-competition measures.
+- Related query examples include US report estimates of `volume of aquarium calculator` 3,600/mo, `calculate aquarium volume` 2,400/mo, `aquarium volume calculator gallons` 480/mo and UK `aquarium volume calculator litres` 150/mo. These are directional report estimates, not GSC counts.
+
+#### Two country-specific page-one snapshots
+
+**United States — KWS Trends capture 2026-11-13:**
+1. Google Play aquarium calculator app
+2. CalculatorSoup tank calculator
+3. AqAdvisor
+4. Advanced Aquarium Concepts
+5. Child Liberation Foundation profile page whose body is an unrelated SEO-style aquarium-volume article with outbound keyword-stuffed links
+6. Google Play aquarium calculator app
+7. FishTankMath
+8. Diesyst reef calculator
+9. Cavrei profile page with aquarium-volume SEO content
+10. TankVolume-Calculator.com aquarium page
+
+**United Kingdom — KWS Trends capture 2026-11-15:**
+1. AquaCadabra
+2. Swell UK
+3. OmniCalculator
+4. Charterhouse Aquatics
+5. Bulk Reef Supply
+6. GetAquariumTracker
+7. Hamza's Reef
+8. FinSwap water-volume calculator
+9. AllPondSolutions
+10. AquaticCommunity volume converter
+
+- The US snapshot includes at least two obvious poor search-result matches: Child Liberation Foundation's page is an unrelated nonprofit profile populated with SEO copy and unrelated keyword links; Cavrei is likewise a profile/SEO-content URL, not a dedicated calculator. These are weak/mismatched results, but do not mean the legitimate nonprofit or profile domain itself is a weak business.
+- FishTankMath is shown at reported US #7 with a third-party domain score of 7. Direct fetch failed, so no claim about its actual runtime functionality is made.
+- TankVolume-Calculator.com is shown at #10 with a third-party domain score of 9. Directly inspected page offers a basic rectangular aquarium form with length, width, height and optional water fill depth; reports total and filled volume in US gallons, litres, cubic feet, cubic metres and UK gallons. It recommends a generic 10–15% substrate/hardscape deduction in text but the visible main form has no separate measured substrate or decoration inputs, and it has no direct glass-thickness input despite describing glass thickness in its FAQ. This is a genuine feature-depth / method-transparency gap; it is not a broken calculator. The site links separate pages for several other tank and vessel shapes.
+- UK #6 GetAquariumTracker (domain score 11), #7 Hamza's Reef, #8 FinSwap (score 9) and #10 AquaticCommunity provide lower-authority/older looking results, but the fetch did not establish that all are technically broken. Hamza's Reef timed out and FinSwap/AquaticCommunity returned no readable page lines; do not claim they are broken from failed extraction alone.
+
+#### Strong direct competitors outside / within the page-one snapshots
+- OmniCalculator is a high-strength direct result in the UK snapshot.
+- CalculatorSoup and AqAdvisor appear in the US snapshot.
+- AquariumVolume.com offers 20 tank shapes, internal dimensions, fill height, brand/size references, a displacement calculator and a separate sump-volume calculator, and supports multiple languages.
+- FishComfort advertises 54+ aquarium tools including volume for six tank shapes, tank weight, glass thickness, substrate, stocking, water chemistry, dosing, filter turnover, lighting, pumps and other reef/freshwater workflows.
+- Fishhear calculates rectangular/cylinder/bowl volume in litres, UK/US gallons, adjusts for glass thickness, estimates a 90% fill/net water volume and provides a stocking guideline and CSV/print/copy.
+- HabitatCalc offers 14 aquarium/terrarium tools, including true water volume after glass, fill level, substrate and decor displacement, weight, substrate, heater/lighting/filter tools and a shared habitat project.
+- AquaRithmetic and Aquarium Compass add net volume, units, weight, substrate, heater/filter and other husbandry tools; GillCalc also offers several fishkeeping calculators.
+- These new specialist tools significantly narrow the gap suggested by the old US/UK SERP snapshots. A simple multi-shape calculator, metric/imperial units, substrate deduction, weight or sump total is not a unique differentiator.
+
+#### Potential ZemTools advantages to test — not yet proven
+1. A truly measured net-volume estimator that separately calculates internal water dimensions after glass thickness, actual waterline height, measured substrate depth/shape (including sloped beds) and entered hardscape/equipment displacement, rather than applying a generic fixed 10–15% deduction.
+2. A multi-compartment system-volume builder for display tank + one or more sumps/refugia/canister chambers, with each compartment's geometry/fill state and displacement visible in one auditable result.
+- Both ideas must be tested against AquariumVolume.com, HabitatCalc, FishComfort, Fishhear and the stronger SERP results. AquariumVolume.com already has 20 shapes and a separate sump calculator; HabitatCalc already handles displacement and shared projects. Neither proposed idea currently counts as a proven durable advantage over all strong competitors.
+- Because aquarium calculations can be used to dose aquatic treatments, any future dosing-related feature should only apply a user-entered manufacturer's label rate to a clearly stated net-water volume. It must not prescribe treatment or imply species/medication safety.
+
+#### Decision
+- The weak-page investigation trigger is present in both country snapshots: the US list includes mismatched profile/SEO pages at reported #5 and #9, as well as lower-strength direct listings; the UK list includes low-strength/older-looking results around #6–8. These are single dated third-party rank snapshots, not repeatable independent Google observations.
+- **Decision: HOLD / NOT BUILD-READY.** The demand is genuinely international and strong enough to keep in the investigation queue, but direct competition has rapidly become deep and specialist; a simple calculator would duplicate existing tools. Two durable ZemTools advantages are not yet established. Do not create a page or catalogue entry yet.
+
+### Other fresh global/category screens
+
+#### Pool Salt Calculator — reject as a global-first target
+- KWS Trends US report updated 2026-11-10 estimates 12,000 searches/month worldwide across 23 countries; **83% comes from the US**, with Australia 6.0%, Canada 4.9%, New Zealand 1.1%, and only small shares elsewhere. This is substantially more US-dependent than the aquarium query.
+- US organic snapshot top ten: Pentair (manufacturer), OmniCalculator, Swim University, The Pool Nerd, XtremePowerUSA, Hayward (manufacturer), InyoPools, PoolChemicalCalculator, YouTube, Zion Pool Service.
+- The reported #10 Zion Pool Service page has a low third-party domain score (9), and #8 PoolChemicalCalculator score 22, but this does not establish that their formulas are weak. Manufacturer and specialist competitors occupy the higher positions.
+- Related terms include salt calculator for pool (2,700/mo), salt water pool calculator (2,200/mo), calculating salt for pool (1,800/mo), swimming pool salt calculator (1,000/mo) in the US report. The Google Ads Competition Index 1/100 is advertiser competition, not organic SEO difficulty.
+- Decision: REJECT for current global hunt because demand is 83% US-centric and the SERP includes Pentair/Hayward/Omni/strong pool specialists. Do not prioritize it as a global site opportunity.
+
+#### Subtitle timing / SRT shift / FPS conversion — reject clone
+- Fresh results show many dedicated tools with overlapping functionality: VisoraApp supports SRT/VTT and two-point synchronization for gradual frame-rate drift; ReelCaption supports SRT/VTT/SBV, global shift, partial shift, drift correction and encoding cleanup; ToolCMB supports range-limited shifts, several output formats/encodings and batch files; Subtitleiy supports many formats, partial sync and subtitle cleaning; additional tools include FaxiClip, SubtitleRocket, Sycamore, Toolus, Piezee and CaptionKit.
+- A generic SRT time shifter or subtitle-delay calculator is therefore not a defensible new page. No reliable worldwide monthly search estimate was verified for this round.
+- Decision: REJECT / NO BUILD. Reopen only for a distinct, underserved subtitle workflow with evidence beyond a single long-tail phrase.
+
+#### Print bleed / book spine / publishing calculator — no separate tool now
+- BookPrintTools already exposes 14 browser tools spanning spine width, cover dimensions/template, print bleed, trim size, DPI/pixels, margins/gutter, manuscript page/word count, print costs, book weight and royalty.
+- OpenWorkstand has a privacy-focused Print Bleed / Trim / Safe Margin calculator covering standard paper sizes, custom sizes, mm/inches, pixels at selected DPI, a diagram and offline capability.
+- A generic standalone print-bleed calculator or KDP spine calculator would duplicate multi-feature publishing tools and printer/publisher-specific workflows. Exact worldwide demand was not independently verified in the available free sources.
+- Decision: HOLD / NO BUILD; research only if a specific printer-standard conversion or file-preflight gap becomes visible.
+
+#### Coffee Ratio Calculator — reject clone
+- A historical keyword list (not a current global measurement) listed `coffee ratio calculator` at 590 searches/month and KD 57.31; this figure is old and must not be treated as current volume.
+- Fresh competitor pages include TextArray, Radiatus Tools, Brewio (12 brewing methods), Siip Coffee, Coffee Made Clear, CoffeeHQ and TheCoffeeRatio, with custom ratios, brewing methods, recipe scaling, bloom/pour schedules and yield calculations.
+- Decision: REJECT / NO BUILD; small uncertain demand and established specialist tools.
+
+#### Bike Spoke Length Calculator — reject speculative tool
+- Fresh pages include TNAADO Tools (left/right spokes, ERD, hub flange and 0–4 cross geometry with independent vector tests), Electrobike Zone (Bafang/e-bike hub presets and left/right lengths), Icebike (measurement guide and safety caveats), b2KIT (3D lacing view/offline), and other dedicated calculators.
+- Incorrect spoke length can affect wheel safety, and the public search pass did not verify worldwide monthly search demand or an under-served task.
+- Decision: REJECT / NO BUILD at this time; no top-10 page-one opening proved.
+
+### Global round 2 final outcome
+- **Zero build-approved new tools.** Aquarium Volume Calculator is the only fresh globally distributed, material-demand lead retained for further investigation (directional worldwide estimate 9.1k–11k/month across 74 countries; US share 29%). It is a HOLD, not a build approval.
+- Pool Salt is too US-centric for the global strategy. SRT shift, print bleed/book-spine and coffee ratio clusters already have multiple capable specialist tools. Bike spoke length has no validated demand and safety/accuracy constraints.
+- Continue the global discovery policy: evaluate actual markets across countries, keep the US and UK ranking snapshots distinct, and do not infer worldwide rankings from a single-country report.
+- No paid services/credits/APIs, paid trials, or keyword subscriptions used. No search volume, KD, CPC, traffic or ranking probability invented beyond clearly labelled dated third-party estimates.
+- No tool code, category, page, internal link, catalogue, sitemap, staging or production change. The research notes are recorded on PR #111 only.
+
+### Public sources checked
+- KWS Trends Aquarium Volume US report (updated 2026-11-13): https://www.kwstrends.com/keywords/us/aquarium-volume-calculator
+- KWS Trends Aquarium Volume UK report (updated 2026-11-15): https://www.kwstrends.com/zh/keywords/uk/aquarium-volume-calculator
+- AquariumVolume.com (20 tank shapes and separate displacement/sump calculators): https://www.aquariumvolume.com/
+- FishComfort 54+ aquarium calculators: https://fishcomfort.com/
+- HabitatCalc (aquarium/terrarium calculators): https://habitatcalc.com/
+- Fishhear net-volume tool: https://fishhear.com/
+- AquaRithmetic: https://aquarithmetic.com/
+- Aquarium Compass: https://aquariumcompass.com/tools
+- GillCalc: https://gillcalc.com/
+- AquariumCalcs: https://aquariumcalcs.com/tank-setup/tank-volume-calculator/
+- TankVolume-Calculator.com reported US #10 page: https://tankvolume-calculator.com/aquarium-volume-calculator/
+- Child Liberation profile page reported US #5 (SEO/content mismatch): https://childliberation.org/profile/aquarium-volume-calculator-gallons8767/
+- FishTankMath reported US #7: https://fishtankmath.com/calculators/aquarium-volume
+- Hamza's Reef reported UK #7: https://www.hamzasreef.com/Contents/Calculators/TankVolume.php
+- FinSwap reported UK #8: https://finswap.co.uk/tools/water-volume-calculator
+- AquaticCommunity reported UK #10: https://aquaticcommunity.com/converter/volume-calculator.php
+- Pool Salt Calculator US report: https://www.kwstrends.com/keywords/us/pool-salt-calculator
+- Pentair salt calculator: https://www.pentair.com/en-us/pool-spa/education-support/homeowner-support/calculators/salinity-calculator.html
+- Omni pool salt calculator: https://www.omnicalculator.com/everyday-life/pool-salt
+- Swim University: https://www.swimuniversity.com/pool-salt-calculator/
+- The Pool Nerd: https://thepoolnerd.com/pool-salt-calculator
+- PoolChemicalCalculator: https://poolchemicalcalculator.com/salt
+- Zion Pool Service: https://zionpoolservice.com/pool-salt-calculator
+- SRT/subtitle tools: https://tools.visoraapp.com/srt-shift/ ; https://reelcaption.cc/tools/subtitle-time-shift ; https://www.azrscorp.com/quickfix/subtitle-srt-vtt-editor/ ; https://toolcmb.com/srt-editor/ ; https://subtitleiy.com/ ; https://formatter.org/srt-time-shifter ; https://caption-kit.com/en/
+- BookPrintTools: https://bookprinttools.com/
+- OpenWorkstand print bleed: https://www.openworkstand.com/print-bleed-calculator
+- Coffee ratio examples: https://textarray.com/coffee-ratio-calculator ; https://online-tools.radiatus.com/tools/coffee-ratio-calculator ; https://brewio.app/tools/ ; https://www.siip.coffee/tools ; https://coffeemadeclear.com/tools/coffee-ratio-calculator ; https://coffeehq.app/tools/coffee-to-water-ratio-calculator
+- Bike spoke tools: https://tools.tnaado.ca/calculators/sports/bike-spoke-length-calculator/ ; https://electrobikezone.com/en/pages/calculateur-rayons ; https://www.icebike.org/bike-spoke-length-calculator/ ; https://b2kit.com/tools/bike-spoke-length-calculator/
