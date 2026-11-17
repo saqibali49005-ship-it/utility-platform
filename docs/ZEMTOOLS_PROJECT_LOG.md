@@ -2573,3 +2573,50 @@ This is a qualitative public-result screen, not a location/device-controlled ran
 - Research and documentation only. No website code, tool logic, formulas, metadata, sitemap, category/catalog, navigation, related links, GA4 setting, implementation branch or preview changed.
 - No production deployment or live-site modification occurred.
 - This record is appended to the existing documentation-only Top-10-first PR #105 branch. PR #105 remains open and unmerged; production deployment remains unauthorized.
+
+
+## 2026-11-17 — Fresh US screen: finishing, ventilation and building-detail calculators
+
+### First-party US Search Console checks
+- Screened additional exact tasks not represented in the recent batches: drywall corner-bead stock planning, speaker-wire loss/gauge, house-wrap roll quantity and lap geometry, attic/crawl-space ventilation area, deck-baluster spacing, dryer-duct equivalent length, deck-ledger fastener spacing and blown-in insulation bag quantity.
+- Connected Search Console property: `sc-domain:zemtools.com`; country exactly `usa`; Web search; final data for **2026-08-14 to 2026-11-14**.
+- All nine targeted query filters returned **0 rows**: `corner bead`, `speaker wire gauge`, `house wrap calculator`, `attic ventilation`, `deck railing baluster`, `dryer vent length`, `crawl space ventilation`, `deck ledger bolt` and `blown in insulation`.
+- This records no surfaced ZemTools US query evidence for these strings during this period, not zero market-wide demand. No volumes, KD, CPC or ranking probabilities were asserted. No paid tools or credits were used.
+
+### Public competitor screen — no new tool qualified
+This is a qualitative public-result check, not a stable, location/device-controlled rank-tracker snapshot.
+
+| Candidate task | Current direct-result landscape | Decision |
+|---|---|---|
+| Drywall corner-bead stick count / offcut plan | DrywallPlanner handles multiple outside corners, returns, openings, soffits and offcut reuse; drywallscalculator has detailed bead-piece, splice and fastener planning; BuildMeter and MeasureNest cover stock length, waste and fasteners; Homemeasurelab, Construction Calculator USA and CalcBlueprint also target the exact task. | **NO-BUILD** — unusually crowded exact-intent SERP, including detailed cut planning. |
+| Speaker-wire gauge by length, impedance and loss | DomuLab, The Audio Collective, Ohmpal, Speakers Guru, CinemaConfig and Producer Society provide direct loss/gauge tools; some add multi-run lists, in-wall ratings, cable material and cost. | **NO-BUILD** — direct specialist saturation and close overlap with existing Wire Size Calculator; do not create a duplicate URL. |
+| House-wrap rolls / lap allowance | SidingCalcs and Calculator Academy calculate coverage, wall dimensions, openings, overlap and rolls; TryBuildCalc adds course geometry, vertical lap, piece pooling and bin-packing roll usage. | **NO-BUILD** — several direct calculators already address basic and advanced material planning. |
+| Attic ventilation net-free area / soffit-ridge balance | CalcBuilt, HomeEquityMath and ToolsAA provide IRC ratio, NFA, vent count, ridge/soffit split and product-specific hardware options. | **NO-BUILD** — multiple direct tools cover the core calculation; local adopted code and manufacturer NFA govern. |
+| Deck railing / baluster spacing | DeckHelm, Toolwick, Handyman Toolkits and FreeDeckBoardCalculator offer code-gap checks, evenly spaced balusters, per-run layout, mark-out dimensions, cut/order quantities and visualization; an additional page displays a formula but has its own calculator switched off. | **NO-BUILD** — multiple capable interactive tools directly serve the task, including detailed layout planning. |
+| Dryer exhaust duct equivalent-length check | Reuven Engineering Tools, HomeEquityMath, CalculateThis and other current results implement IRC fitting deductions, straight run, manufacturer limits and pass/fail breakdowns. | **NO-BUILD** — several exact-code tools exist; code version, local adoption and appliance listing require careful qualification. |
+| Crawl-space ventilation / sealed-space fan sizing | HomeEnergyDecisions exposes IRC R408 vent NFA/count for vented spaces and a separate fan airflow estimate for sealed spaces; exact result set also includes broader foundation moisture/encapsulation guidance. | **NO-BUILD** — at least one current direct calculator already combines the obvious branches, and humidity/ground moisture/local code complicate generic prescriptions. |
+| Deck-ledger bolt / lag-screw spacing | DeckMath and Toolwick offer IRC R507.9.1.3 fastener spacing; DeckMath further lists snow load, framing type, multiple fastener options, edge/end distances, row staggering, flashing and bill-of-materials; other results include current table calculators and charts. | **NO-BUILD** — direct engineering/code tools exist and the subject is structural-safety sensitive; an inaccurate generic output could be dangerous. |
+| Blown-in insulation bag count by coverage and target R-value | InsulationMath has a direct bag calculator that correctly makes product bag-chart coverage at the chosen R-value the controlling input, explains settled thickness and waste, and links ENERGY STAR / NRCan guidance. | **NOT QUALIFIED / WATCH ONLY** — one current exact direct calculator surfaced in this pass and no ZemTools US query signal exists. Without a validated, product-specific coverage database or a clear second differentiator, do not build a generic bag-count clone. |
+
+### Interpretation and decision
+- Many apparently narrow construction jobs now have newly updated specialist pages with more than area-only arithmetic: corner-bead tools handle offcuts, deck rails output mark-out plans, house-wrap tools account for physical course laps, and vent tools map outputs to product NFA.
+- The one comparatively less crowded idea, blown-in insulation bag count, is still not a qualified opportunity. Bag coverage is product- and R-value-specific, and the competitor already instructs users to copy the actual bag chart rather than rely on a generic default. There is no measured US demand signal or second durable advantage.
+- **Outcome: NO NEW TOOL APPROVED from this batch.** Do not create corner-bead, speaker-wire, house-wrap, attic/crawl-space vent, deck-baluster, dryer-duct, ledger-fastener or blown-in-insulation pages from these results.
+- Do not reopen the Wire Size, Deck Joist Blocking or other existing/locked calculator pages based on related query ideas. Keep the project's four-category balance and Top-10-first standard.
+- Continue to seek a stable, non-branded US Top-10 query with actual clicks and verified tool use; impressions alone are not the milestone.
+
+### Public sources checked
+- Corner bead: https://drywallplanner.com/corner-bead-calculator ; https://drywallscalculator.com/finishing/corner-bead/ ; https://buildmeter.net/drywall-corner-bead-calculator/ ; https://www.measurenestpro.com/calculator/drywall-corner-bead-calculator ; https://homemeasurelab.com/calculators/drywall-corner-bead-calculator/ ; https://constructioncalculatorusa.com/drywall-corner-bead-calculator/ ; https://calcblueprint.com/corner-bead-calculator/
+- Speaker wire: https://www.domulab.com/en/blog/speaker-cable-calculator/ ; https://www.theaudiocollectivetx.com/tools/speaker-wire-gauge-calculator ; https://ohmpal.com/en/speaker-wire-gauge-calculator/ ; https://speakersguru.com/tools/speaker-wire-gauge-calculator/ ; https://cinemaconfig.com/tools/speaker-wire
+- House wrap: https://sidingcalcs.com/calculators/house-wrap-calculator/ ; https://calculator.academy/house-wrap-calculator/ ; https://trybuildcalc.com/calculators/house-wrap-calculator
+- Attic vents: https://www.calcbuilt.com/attic-ventilation-calculator/ ; https://homeequitymath.com/attic-ventilation-calculator ; https://toolsaa.com/tools/attic-ventilation-calculator
+- Deck railing: https://www.deckhelm.com/calculators/deck-railing-calculator ; https://toolwick.com/deck-railing-baluster-spacing-calculator/ ; https://handymantoolkits.com/en/tools/deck-railing-calculator ; https://freedeckboardcalculator.com/deck-railing-calculator/
+- Dryer duct: https://reuven.tools/tools/dryer-duct-length/ ; https://homeequitymath.com/dryer-vent-length-calculator ; https://calculatethis.net/dryer-vent-length/
+- Crawl space: https://homeenergydecisions.com/tools/crawl-space-ventilation-calculator
+- Ledger fasteners: https://deckmath.com/calculators/ledger-bolt-calculator ; https://tylerbarndominiums.com/barndominium-deck-ledger-bolt-spacing-calculator/ ; https://toolwick.com/deck-ledger-board-lag-bolt-calculator/
+- Insulation: https://insulationmath.com/blown-in-insulation-calculator/
+
+### Work status and release safety
+- Research and documentation only. No website code, tool implementation, formulas, metadata, catalogue, category, navigation, sitemap, analytics setting, preview or production deployment changed.
+- No feature implementation branch was created. No existing page was reopened.
+- This record is appended to the existing documentation-only Top-10-first PR #105 branch. PR #105 remains open and unmerged; production deployment remains unauthorized.
