@@ -1978,3 +1978,16 @@ The only defensible build direction to test is a **project-level product and cos
 - Never conflate third-party SEO difficulty with Google Ads competition, or these estimates with GSC impressions. No ranking probability or traffic guarantee inferred.
 - Google Search people-first guidance and scaled-content/doorway spam policy considerations remain mandatory: each new calculator must satisfy a distinct genuine user task and offer original utility; no synonym clones, near-duplicate URLs or keyword-only pages.
 - **Decision:** this review strengthens the reference dataset but approves no new tool. Use the winning pattern (precise task, high clarity, useful output, attainable sub-intent, mixed SERP) to research different concepts. No paid credits/API calls, code changes, existing tool changes, sitemap edits, production config changes or deployment.
+
+
+## 2026-11-18 — Reference-led new concept discovery round (read-only)
+
+- Re-read the live main-branch `tools-data.js` and `sitemap.xml` (22 existing tools) before ideation. Existing tool intents and the no-cannibalization rule were preserved; research ranged across Math & Science, Home & Construction, Energy & Electrical, Digital & Developer and Finance rather than defaulting to Home & Construction.
+- Completed a free public-web screening of new concept areas: grass seed / PLS seed-lot value, insulation, drywall mud/tape, grout, block grout, mortar, brick, dilution / serial dilution, measurement uncertainty, gutter slope, ADA ramp slope, pipe slope, JSONPath, JSON diff, linear interpolation, final grade / required exam score, reverse sales tax and profit margin.
+- Detailed competition and demand evidence, source links and reject / watch decisions are recorded in the companion `docs/ZEMTOOLS_RANKING_REFERENCE_KEYWORDS_2026-11-18.md` under “New concept discovery round”.
+- Important examples: grass seed (estimated KD 0) and gutter slope (estimated KD 11) both have many direct feature-rich calculators; JSONPath, JSON Diff, dilution and interpolation have many fresh 2026 direct competitors. Low KD was therefore treated only as a discovery clue, not evidence of a ranking gap.
+- Pure Live Seed has well-supported educational/extension use cases, but exact US demand was not verified and direct PLS/rate and PLS cost-comparison tools already exist. Measurement uncertainty has multiple GUM Type A/B tools and significant standards burden. Neither passed.
+- Reverse sales tax shows a related term estimate around 4.9k US/month, KD23, but the live SERP includes several dedicated tools and strong sales-tax brands; local rates, exemptions and rounding increase maintenance burden.
+- **No new concept passed every master-plan approval gate. No build candidate is approved.** Continue research rather than presenting a weak or borderline idea as a recommendation.
+- **Zero-paid rule upheld:** no paid SEO credits, APIs, crawlers, tools, trials or upgrades used. No GSC impressions were used to select concepts.
+- **No source code, existing tool, page content, metadata, URL, category, sitemap, production setting or deployment changed.** This is documentation-only work on the existing research branch/PR #107, pending review; no merge/deploy.
