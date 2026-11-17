@@ -86,7 +86,7 @@ jobs:
 
       - name: Install Playwright browser
         run: |
-          npm install --no-save --no-package-lock playwright@1.56.1
+          npm install --no-save --no-package-lock playwright@1.56.1 lighthouse
           npx playwright install chromium
 
       - name: Run browser regression tests against the isolated Preview
@@ -110,6 +110,49 @@ jobs:
         env:
           BASE_URL: ${{ steps.preview.outputs.preview_url }}
 
+      - name: Run mobile Lighthouse audit for Raised Bed Soil Calculator
+        run: |
+          export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          npx lighthouse "$PREVIEW_URL/raised-bed-soil-calculator/" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/raised-bed-mobile-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Run desktop Lighthouse audit for Raised Bed Soil Calculator
+        run: |
+          export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          npx lighthouse "$PREVIEW_URL/raised-bed-soil-calculator/" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/raised-bed-desktop-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Enforce Raised Bed Lighthouse quality thresholds and report metrics
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const profiles = [
+            {name:'Mobile', path:'/tmp/raised-bed-mobile-lighthouse.json', minimums:{performance:0.80, accessibility:0.95, 'best-practices':0.95, seo:0.95}},
+            {name:'Desktop', path:'/tmp/raised-bed-desktop-lighthouse.json', minimums:{performance:0.90, accessibility:0.95, 'best-practices':0.95, seo:0.95}}
+          ];
+          let failed = false;
+          for (const profile of profiles) {
+            const report = JSON.parse(fs.readFileSync(profile.path, 'utf8'));
+            const categories = report.categories;
+            const audits = report.audits;
+            const score = key => Math.round((categories[key]?.score ?? 0) * 100);
+            const metric = key => audits[key]?.displayValue ?? 'not reported';
+            const rows = Object.keys(profile.minimums).map(key => {
+              const actual = score(key);
+              const minimum = Math.round(profile.minimums[key] * 100);
+              const pass = actual >= minimum;
+              if (!pass) failed = true;
+              return {category:key, score:actual, minimum, pass};
+            });
+            console.log(profile.name + ' Lighthouse: ' + rows.map(r => r.category + ' ' + r.score + '/100 (min ' + r.minimum + ')').join(' | '));
+            console.log(profile.name + ' lab metrics: LCP=' + metric('largest-contentful-paint') + ', CLS=' + metric('cumulative-layout-shift') + ', TBT=' + metric('total-blocking-time') + ', FCP=' + metric('first-contentful-paint'));
+            console.log(profile.name + ' field INP: not measured by this Lighthouse lab run; validate field Core Web Vitals in Search Console after eligible real-user data exists.');
+          }
+          if (failed) {
+            console.error('Raised Bed page did not meet the preview Lighthouse quality thresholds.');
+            process.exitCode = 1;
+          }
+          NODE
       - name: Share isolated Preview URL on pull request
         run: |
           gh pr comment "${{ github.event.pull_request.number }}" --body "Cloudflare staging preview: ${{ steps.preview.outputs.preview_url }}" --edit-last --create-if-none
