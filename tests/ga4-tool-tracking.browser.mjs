@@ -119,6 +119,12 @@ try {
   await fresh('/uuid-generator-calculator/');
   await page.locator('#generate').click();
   await assertEvent('tool_generate', 'generate', '/uuid-generator-calculator/');
+  await page.waitForTimeout(30);
+  const generationSuccess=(await recordedEvents()).filter(args=>args[1]==='tool_action_success');
+  assert.equal(generationSuccess.length,1,'successful UUID generation should send one success event');
+  assert.equal(generationSuccess[0][2].action_type,'generate');
+  assert.equal(generationSuccess[0][2].tool_path,'/uuid-generator-calculator/');
+  assert.ok(!JSON.stringify(generationSuccess[0][2]).match(/[0-9a-f]{8}-[0-9a-f-]{27}/i),'generated UUID values must not be sent');
 
   await page.route('https://preview-test.zemtools-review.pages.dev/**', route => route.fulfill({
     status: 200,
