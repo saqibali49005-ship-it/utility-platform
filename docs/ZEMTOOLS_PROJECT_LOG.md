@@ -3252,3 +3252,51 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - Pump-head tools: https://www.pipingx.com/tools/pump-head-calculator ; https://sizingkit.com/pump-head-calculator ; https://www.defucc.com/pump-head-calculator/ ; https://eddypump.com/calculators-tools/tdh-calculator/
 - Radiant floor tools: https://toolwick.com/pex-radiant-floor-heating-layout-calculator/ ; https://reuven.tools/tools/radiant-floor-tubing/ ; https://buildmeter.net/radiant-floor-heating-calculator/
 - Fresh Brick calculator result set: https://www.calcivia.com/brick-calculator/ ; https://freebrickcalculator.com/ ; https://uscalculators.com/concrete/brick-wall-calculator/ ; https://tapandtrowel.com/calculators/brick-calculator/ ; https://allconcretecalculator.com/calculators/materials/brick-calculator ; https://constructlytools.com/material-calculators/brick-calculator/
+
+
+## 2026-11-18 — Additional free US keyword hunt: landscaping, deck, pond and foundation sub-tasks
+
+### Scope and guardrails
+- Re-read the current project log, current main-branch sitemap, the existing tool-catalogue snapshot in the log, and the same-day research entry above before searching. Existing Fence, Gravel, Mulch, Raised Bed, Spreader Calibration, Wire Size, Conduit Fill, Time, and text tools remain protected from generic re-optimization or synonym-page expansion.
+- Target market: United States, English. GSC reporting excludes Pakistan. Connected GSC window: **2026-08-14 to 2026-11-14**, Web, country exactly **USA**.
+- Free GSC returned **218 visible query/page pairs** in the US window. This is a visible row sample, not reconciled sitewide impressions; do not sum it as total property impressions. Existing suggested queries (time calculator, workday calculator, raceway fill calculator, wire amp calculator) map to current pages/tasks and do not justify new URLs.
+- OpenSEO showed only **1 remaining credit**. No credit-consuming keyword metrics or paid SERP/API requests were made; no paid services, trials, subscriptions or upgrades were used. Public search and the connected GSC read were the only evidence sources used.
+
+### New leads reviewed
+
+| Candidate | Evidence and competitive review | Decision |
+|---|---|---|
+| Grass seed calculator | Public KWS Trends US report dated 2026-11-17 estimates roughly 4,400 average monthly searches, SEO difficulty 0/100 and Google Ads competition 4/100, with marked seasonality. These are third-party estimates, not measured search counts or guaranteed organic difficulty. Its reported top ten includes Eartheasy, Lowe's, United Seeds, CityMowing, InchCalculator, Boston Seeds, OmniCalculator, GrassPeople, CalcShed and McCoy's. Eartheasy supports multiple shapes, new lawn/overseeding, species, custom rates, bag size and price; CityMowing and CalcShed also offer functional species/rate and bag calculations. A label-based or multi-zone feature alone is not a defensible gap against this set. | **HOLD — not approved.** Demand looks interesting, but the top ten is not weak enough on current evidence and two durable ZemTools advantages were not established. Do not build or create a URL. |
+| Deck baluster / spindle spacing calculator | KWS Trends US report indicates about 1,600 monthly searches, KD 21 and CPC $7.47 (third-party estimates). Current results already include Decks.com, DeckMath, HandymanToolKits, BasedFrame, StatGarden, NumberBench, MoneyDeck, CutOnce, DeckHelm, RedBison and Mister Baluster. Several give exact gaps, centre marks and even multi-section layouts; some add code explanations and cut lists. | **REJECT for now.** Real demand signal, but a highly populated specialist SERP with no verified material weakness or two durable differentiators. |
+| Retaining wall block calculator | Fresh results surfaced direct interactive tools from DIYdigits, 2x4 Math, BasedFrame, CountBySpec, TrustTheCalcs, Normal Tools, Craft Quantities, TakeoffYard, SwiftTools and i24app. Several calculate buried courses, block/cap counts, base and drainage aggregate, waste, price and geogrid/corner options; some include explicit engineering/code cautions. | **REJECT.** Direct competition is already broad and feature-rich; structural/design caveats increase maintenance risk. |
+| Landscape edging calculator | Fresh results include HomeEquityMath, MoneyDeck, Hammer Calculator, Craft Quantities, Measure to Order, MyGuy Tools, SwiftTools and others. They already calculate separate runs, product lengths/rolls, overlaps, connectors, stake spacing, curves and price. | **REJECT.** The user problem is real but the direct SERP is already well-served; no meaningful unserved workflow was proven. |
+| Pond liner calculator | Results include PondLinersOnline, Viaflex, Normal Tools, BuildMetricLab, PondLinerCalc, Material Calculate, MyHouseLogic, TallyBrix and other direct tools. Existing tools cover liner dimensions, overlap, underlay, area, shape/volume, standard stock sizes and cost. | **REJECT.** Crowded exact-intent SERP; no stable weak page or two defensible advantages. |
+| Lawn fertilizer calculator | Direct tools include Purdue's authoritative turfgrass fertilizer calculator plus LawnStarter, LawnDominator, MoneyDeck, HomeGardenLot, Free Tool Arena, and others. They already calculate nutrient-to-product amounts from N-P-K labels, lawn area, target rate, bags and price; Purdue also compares multiple products. Fertilizer rates, soil-test needs, product labels and state rules make careless recommendations environmentally risky. | **REJECT.** Authoritative and specialist competition is strong; not worth duplicating a quantity-only tool or prescribing rates. |
+| Shed foundation calculator | Current results include Build Blueprint, NR Tech Studio, BuildCalculatorsHQ, USCalc, QuantiYard, DIYBuyList and others, with gravel, slab, piers, blocks, skids, material costs and foundation layouts. Soil, frost, loads, drainage and code requirements materially affect design. | **REJECT.** Strong competing coverage plus structural/code complexity. |
+| Dry well sizing calculator | Current results include the NDS Flo-Well product calculator, stormwater-conservation district spreadsheets, BuildMetricLab, WrenCalculator, VibeCalc, Smart Roofing Calculator and specialist drainage calculator directories. Credible sizing needs local rainfall, runoff coefficients, verified soil infiltration/percolation, groundwater/setbacks, overflow and local stormwater rules. | **REJECT.** This is not safe as a generic universal sizing promise; product-specific and professional/municipal tools already exist. |
+
+### Decision
+- **ZERO qualified new-tool candidates from this pass.** Grass Seed Calculator is the only lead worth retaining for future observation, but **HOLD is not approval** and the current evidence does not justify a feature brief or build.
+- “Low KD” from a third-party report does not establish a weak Google page-one competitor. Search volume, KD, CPC and positions above are explicitly third-party estimates/report outputs, not free first-party GSC measurements. No ranking probabilities are asserted.
+- Do not repackage rejected tasks as near-synonym URLs. Reopen only if new first-party demand, a repeatable US page-one capture showing a real weakness, or two durable user-serving advantages appear.
+- No calculator page, feature code, page content, new URL, tool-catalogue entry, category link, homepage card, sitemap URL, internal link, preview, merge, production deployment or DNS change was created or changed in this research pass.
+- This entry is documentation-only on the existing draft docs PR branch. The PR remains open/draft; do not merge it without the user's separate approval.
+
+### Public sources checked
+- Grass Seed US estimates and reported top-ten set (KWS Trends, report updated 2026-11-17): https://www.kwstrends.com/keywords/us/grass-seed-calculator
+- Eartheasy grass-seed tool: https://eartheasy.com/grow-grass-seed-calculator/
+- CityMowing grass-seed tool: https://citymowing.com/grass-seed-calculator/
+- CalcShed lawn-seed tool: https://calcshed.com/lawn-seed-calculator/
+- Deck calculator keyword estimates (KWS Trends): https://www.kwstrends.com/keywords/us/deck-calculator
+- Decks.com baluster calculator: https://www.decks.com/calculators/baluster-spacing-calculator/
+- DeckMath baluster calculator: https://deckmath.com/calculators/baluster-spacing-calculator
+- 2x4 Math retaining-wall calculator: https://2x4math.com/retaining-wall-calculator/
+- BasedFrame retaining-wall calculator: https://www.basedframe.com/free-tools/retaining-wall-calculator
+- CountBySpec retaining-wall calculator: https://countbyspec.com/calculators/retaining-wall/
+- HomeEquityMath landscape edging calculator: https://homeequitymath.com/landscape-edging-calculator
+- Craft Quantities lawn edging calculator: https://craftquantities.com/calculators/materials-quantities/lawn-edging-calculator/
+- TallyBrix pond-liner calculator: https://tallybrix.com/pond-liner-calculator/
+- Purdue Turfgrass Fertilizer Calculator: https://turf.purdue.edu/fertilizer-calculator/
+- Build Blueprint shed-foundation calculator: https://buildblueprint.com/diy-shed-calculators/shed-foundation-calculator/
+- NDS Flo-Well dry-well calculator resource: https://www.ndspro.com/us/en/resources/calculators/flo-well-calculator
+- Virginia PWSWCD VCAP stormwater calculator resources: https://www.pwswcd.org/vcap
