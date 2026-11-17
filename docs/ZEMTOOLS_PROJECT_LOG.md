@@ -1987,10 +1987,10 @@ The only defensible build direction to test is a **project-level product and cos
 ### Regression protection added
 - Added `tests/mobile-navigation.browser.mjs` to exercise the mobile viewport path **Home → All Tools → Math & Science → Home** in Chromium and Firefox.
 - The test asserts every destination document response is HTTP 200 HTML, remains on the same preview/site host, has the expected title and H1, keeps the shared header visible, and does not contain common Cloudflare/error-interstitial text.
-- Added the test to both local Foundation Check and isolated Cloudflare PR Preview workflows. CI verification is pending for the new commit.
+- Added the test to both local Foundation Check and isolated Cloudflare PR Preview workflows. Verification completed on the diagnostic commit: Foundation Check run #1172 completed successfully (48/48 steps, zero failures); Cloudflare PR Preview run #396 completed successfully. The mobile navigation regression passed in Chromium and Firefox on both the local Foundation server and the isolated Worker preview. The earlier transient Firefox page-error assertion (`undefined`) was not reproduced in the instrumented final run.
 
 ### Current status / safety
-- **Root cause of the user's device-specific flash is not yet confirmed.** No speculative production CSS or route change was made.
+- **Root cause of the user's device-specific flash is not yet confirmed.** The browser regression passes, but the user's exact visible flash was not reproduced. No speculative production CSS or route change was made.
 - This task remains staging-only on PR #109's feature branch so the new mobile regression can be checked alongside the header fix. Main and production remain unchanged.
 - If the new browser test passes but the user still sees the flash on their phone, obtain the exact displayed screen (a screenshot or short screen recording) before changing the static routing/navigation architecture. Do not blindly convert the site to SPA navigation or hide possible error pages with CSS.
 - PR #109 stays draft/open. No merge or production deployment without explicit user approval.
