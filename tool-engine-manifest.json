@@ -106,6 +106,10 @@
       "modulePath": "/spreader-calibration-engine.js",
       "browserGlobal": "ZemToolsSpreaderEngine",
       "contractVersion": 1
+    },
+    {
+      "slug": "raised-bed-soil",
+      "implementation": "page-adapter"
     }
   ]
 }
