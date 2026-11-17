@@ -42,6 +42,7 @@
 .rb-page .hero p{margin:0;color:#53677f;max-width:760px}
 .rb-page .crumbs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;color:#61758d;font-size:13px}
 .rb-page .crumbs a{color:#315b87;text-decoration:none}
+body.tool-page .site-header .brand-copy small{color:#53677f!important}
 .rb-page .intro-callout{margin-top:14px;padding:14px 16px;border:1px solid #cfe1f3;border-radius:13px;background:#f6fbff;color:#31516f}
 .rb-page .panel{background:#fff;border:1px solid #dbe4ee;border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 6px 24px rgba(15,35,60,.045)}
 .rb-page .panel h2{margin:0 0 8px;font-size:21px;color:#163555}
@@ -388,5 +389,15 @@ if(!$('ingredientList').children.length){
 })();
 </script>
 <script src="/master-ui.js?v=20261114-shell-final"></script>
+<script>
+(function(){
+  function fixHeaderBrandName(){
+    const brand=document.querySelector('header.site-header .brand');
+    if(brand)brand.removeAttribute('aria-label');
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fixHeaderBrandName,{once:true});
+  else fixHeaderBrandName();
+})();
+</script>
 </body>
 </html>
