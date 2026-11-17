@@ -1953,3 +1953,15 @@ The only defensible build direction to test is a **project-level product and cos
 - GA4 web-stream default URI is `https://www.zemtools.com`, while repository CNAME/canonical URLs use `zemtools.com` without www. Record as a non-blocking configuration discrepancy to verify; no setting or redirect changed. This does not itself prove broken tracking.
 - Measurement-health checks configuration only. It does not establish that current genuine production sessions are being captured, and it does not apply the project's Pakistan exclusion / production-host reporting guardrail. Continue to use production hostname + Pakistan exclusion for audience reporting.
 - No GA4 setting, event, custom definition, source, code or production configuration changed. This is an observation for a future separately approved task if real evidence shows a problem.
+
+
+## 2026-11-18 — Position-improvement reference keyword research
+
+- User approved using the improving query patterns from the US Search Console ranking-history report as **reference signals for discovering different tool concepts**; these original query phrases are not to be copied as new page targets.
+- Position-only method: compare first vs last average position for the exact query + landing-page pair; lower is better. Impressions are explicitly excluded from candidate scoring. Of 83 pairs with 2+ dates, 41 improved, 35 worsened and 7 were unchanged. 70 single-observation pairs were excluded from movement classification.
+- The new companion register, `docs/ZEMTOOLS_RANKING_REFERENCE_KEYWORDS_2026-11-18.md`, lists all 41 improving query/page pairs, observation counts, position movement, the reference clusters (Wire/DC cable sizing, Time, Significant Figures), daily volatility cautions, and a preliminary free SERP scan of distinct concepts.
+- Historical limitation: the original numerical KD, volume, CPC or initial competition scores for Wire Size, Time and Significant Figures were not preserved in the canonical record. Do not invent retrospective scores. Current public SERP spot-checks show direct tool competition in all three clusters, but are qualitative rather than verified KD.
+- The preliminary scan did not approve a new build: solar charge-controller/PV string sizing, battery runtime, generator sizing, scientific notation, timesheet and measurement-uncertainty tools all have direct competitors and/or material technical, standards, cannibalization or validation burdens. Deeper screening is required.
+- Google Search people-first / scaled-content / doorway safeguards and AdSense ad-placement distinction are included in the companion register.
+- **Zero-paid rule remains mandatory:** no paid credits, KD/volume/CPC metrics, paid SERP/API calls, trials, crawlers or plan upgrades used.
+- **No code, existing tool, URL, title, metadata, sitemap, production configuration or deployment changed.** Documentation-only research record; PR review and approval required before merge.
