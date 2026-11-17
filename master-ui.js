@@ -67,6 +67,116 @@ function initToolCalculateTracking(){
   });
  },true);
 }
+function initToolActionSuccessTracking(){
+ if(!document.body.classList.contains('tool-page'))return;
+ const outputSelector='[aria-live="polite"],[role="status"],.result-card,.results,.result,.status,.output,.coverage-result,[id*="result" i],[id*="output" i]';
+ const actionPattern=/(calculate|calc(?:ulate)?|generate|convert|process|run|clean|replace|dedupe|duplicate|measure|inspect|validate|resize|solve|count|remove|strip|find ratio)/i;
+ const ignoredPattern=/(copy|download|print|reset|clear|sample|faq|tab|swap|preset|add (?:row|zone|room|duration)|remove (?:row|zone|room|area|duration))/i;
+ function actionType(button){
+  const value=(String(button.id||'')+' '+String(button.textContent||button.value||'')).toLowerCase();
+  if(/generate/.test(value))return 'generate';
+  if(/convert/.test(value))return 'convert';
+  if(/clean/.test(value))return 'clean';
+  if(/replace/.test(value))return 'replace';
+  if(/dedupe|remove|strip/.test(value))return 'remove';
+  if(/run/.test(value))return 'process';
+  if(/count/.test(value))return 'count';
+  if(/validate|inspect/.test(value))return 'validate';
+  if(/measure/.test(value))return 'measure';
+  if(/process/.test(value))return 'process';
+  if(/resize/.test(value))return 'resize';
+  if(/solve/.test(value))return 'solve';
+  return 'calculate';
+ }
+ function sendSuccess(type,button){
+  if(typeof window.gtag!=='function')return;
+  const heading=(document.querySelector('main h1, h1')?.textContent||document.title||'Unknown tool').trim();
+  const label=String(button?.textContent||button?.value||'').replace(/\s+/g,' ').trim();
+  window.gtag('event','tool_action_success',{
+   action_type:type,
+   tool_name:heading,
+   tool_path:location.pathname,
+   control_id:String(button?.id||'(none)').slice(0,80),
+   control_label:label.slice(0,100)
+  });
+ }
+ function textFor(node){
+  const value=typeof node.value==='string'?node.value:node.innerText||node.textContent||'';
+  return String(value).replace(/\s+/g,' ').trim();
+ }
+ function isVisible(node){
+  return !!node&&node.isConnected&&!node.hidden&&node.getAttribute('aria-hidden')!=='true'&&node.getClientRects().length>0;
+ }
+ function isErrorOutput(node,text){
+  const className=typeof node.className==='string'?node.className:'';
+  if(/(^|\s)(error|err|invalid|danger)(\s|$)/i.test(className))return true;
+  if(node.matches('[role="alert"],.error,.err,.invalid')||node.querySelector('[role="alert"],.error,.err,.invalid'))return true;
+  if(/^(?:please\s+)?(?:enter\b|paste\b|select\b|choose\b|invalid\b|error\b|failed\b|unable\b|check the inputs\b)/i.test(text))return true;
+  if(/\b(?:is required|are required|must be a valid|must be smaller|must be greater|calculation failed|not a valid value)\b/i.test(text))return true;
+  return false;
+ }
+ function hasUsefulOutput(node){
+  if(!isVisible(node))return false;
+  const text=textFor(node);
+  if(!text||/^(?:—+|-+|your result will appear here|enter .* to see .*|start typing .*|paste .* above.*)$/i.test(text))return false;
+  if(isErrorOutput(node,text))return false;
+  return true;
+ }
+ document.addEventListener('click',function(event){
+  const button=event.target.closest&&event.target.closest('button, input[type="button"], input[type="submit"]');
+  if(!button||button.disabled||button.closest('.faq,[data-analytics-ignore],header,footer,[role="tab"]'))return;
+  const id=String(button.id||'').trim();
+  const label=String(button.textContent||button.value||'').replace(/\s+/g,' ').trim();
+  const identity=(id+' '+label).trim();
+  if(!actionPattern.test(identity)||ignoredPattern.test(identity))return;
+  const main=document.querySelector('main')||document.body;
+  let completed=false;
+  const observer=new MutationObserver(records=>{
+   if(completed)return;
+   const touched=new Set();
+   for(const record of records){
+    const target=record.target&&record.target.nodeType===1?record.target:record.target?.parentElement;
+    const candidate=target?.closest&&target.closest(outputSelector);
+    if(candidate&&candidate.closest('main')&&!candidate.closest('.faq,[data-analytics-ignore]'))touched.add(candidate);
+   }
+   if(!touched.size)return;
+   window.setTimeout(()=>{
+    if(completed)return;
+    for(const candidate of touched){
+     if(!hasUsefulOutput(candidate))continue;
+     completed=true;
+     observer.disconnect();
+     sendSuccess(actionType(button),button);
+     return;
+    }
+   },0);
+  });
+  observer.observe(main,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','hidden','aria-hidden']});
+  window.setTimeout(()=>observer.disconnect(),1200);
+ },true);
+ // Live text utilities do not have a Calculate button. Count one use when a visitor
+ // first enters non-empty text; the text itself is never included in the event.
+ const liveInputActions={'/word-counter':'count','/case-converter':'convert'};
+ document.addEventListener('click',function(event){
+  const button=event.target.closest&&event.target.closest('button');
+  const path=location.pathname.replace(/\/+$/,'');
+  const field=document.getElementById('inputText');
+  if(path in liveInputActions&&button&&button.id==='clearBtn'&&field)delete field.dataset.zemActionSuccessReported;
+ },true);
+ document.addEventListener('input',function(event){
+  const field=event.target;
+  const path=location.pathname.replace(/\/+$/,'');
+  if(!(path in liveInputActions)||!field||field.id!=='inputText')return;
+  if(!String(field.value||'').trim()){
+   delete field.dataset.zemActionSuccessReported;
+   return;
+  }
+  if(field.dataset.zemActionSuccessReported==='1')return;
+  field.dataset.zemActionSuccessReported='1';
+  sendSuccess(liveInputActions[path],null);
+ },true);
+}
+
 function initUnifiedHeader(){
  const header=document.querySelector('header.site-header');
  if(!header||header.dataset.zemUnified==='1')return;
@@ -243,6 +353,6 @@ function initReport(){
  else if(main)main.appendChild(reportWrap);
  else document.body.appendChild(reportWrap);
 }
-function initAll(){initUnifiedHeader();initSearch();initSearchTracking();initUnifiedFooter();initReport();initToolCalculateTracking();initToolValidationTracking();}
+function initAll(){initUnifiedHeader();initSearch();initSearchTracking();initUnifiedFooter();initReport();initToolCalculateTracking();initToolValidationTracking();initToolActionSuccessTracking();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){initPreviewNavigation();initAll();},{once:true});else{initPreviewNavigation();initAll();}
 })();
