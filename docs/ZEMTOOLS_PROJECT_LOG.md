@@ -3437,3 +3437,27 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - AV and electric fence: https://browsertools.ai/calc/rack-cooling-calculator/ ; https://www.diysmarthomehub.com/rack-cooling-airflow-calculator/ ; https://avitly.com/free-tools ; https://infycalculator.com/calculator/electric-fence-energizer-joules-calculator ; https://theyieldgrid.com/electric-fence-calculator/ ; https://powerflexfence.com/pages/electric-fence-charger-sizing-guide
 - Marking and print: https://craftquantities.com/calculators/auto-utility/line-striping-paint-calculator/ ; https://mutcdsearch.com/tools/hub/striping/ ; https://surfacemeasure.io/parking-lot-line-painting ; https://iroraartisan.com/craft-calculators/ink-coverage ; https://bentoutils.com/apps/screen-print-ink-calculator/ ; https://screenprintcalc.com/ink/ ; https://www.decotechgroup.com/resources/screen-printing-ink-calculator
 - Embroidery: https://stitchtuner.com/tools/thread-usage-calculator/ ; https://stitchtoolbox.com/tools/stitch-count-price-calculator ; https://www.embrizo.com/tools/embroidery-density-calculator ; https://www.threadshifter.com/hoop-size-calculator ; https://hobby-corner.com/tools/embroidery-design-hoop-fit-calculator/ ; https://nrtechstudio.com/tools/embroidery-hoop-size-calculator/
+
+
+## 2026-11-18 — Follow-on free hunt: specialty manufacturing, print-prepress and AV/audio tools
+
+### Scope
+- Screened powder-coating coverage, hose reel capacity, compressed-air receiver/leak tasks, welding gas consumption, print bleed/book spine/timecode/audio-video bitrate, and a small set of specialist production tools.
+- Public web discovery only. No paid metrics or credit-consuming endpoints.
+
+### Internal screening outcomes
+| Candidate | Finding | Internal decision |
+|---|---|---|
+| Air compressor / receiver fill-time | Exact tools found at Calculator Academy, BuildMeter, PneumaForge, ToolNoza, The Tool Mill, NR Tech Studio, AirCompressorCalculator, IMX and MAXScanner. Multiple pages model FAD, pressure basis, temperature, demand/efficiency or inverse calculations. | REJECT — direct and increasingly feature-rich competition; industrial assumptions need careful handling. |
+| Hose reel / drum capacity | Copely has a manufacturer calculator; Tool Croze's recent tool adds reel presets, packing factor, layer calculations, coupling clearance, target length and hose-type guidance. | REJECT — the strongest exact competitor already has the likely differentiators; no demand volume evidence. |
+| Compressed-air leak cost | Kaeser, EngiTech, ToolNoza, Compressed Air Simulator, Airstahl, BIZOMAT and LeanSuite have direct calculators, with varying hole/flow, pressure, power, hours and cost models. | REJECT — established manufacturer and specialist tools, no clear unserved task. |
+| Powder-coating coverage/usage | DAMEI, GarageCalcs, ToolFoundry, Coatech, MIT Powder Coatings and Prismatic provide direct tools. Coverage/transfer efficiency/reclaim/film thickness already well served, with some strong batch-cost and multi-part features. | REJECT — demand not demonstrated by first-party data and no meaningful gap against direct competitors. |
+| Welding shielding-gas use/cylinder life | GemsMakers, WeldFabWorld, FormulaFactory, Tool Croze, Netray, Machinist Central and Utilities Bunker provide direct calculators covering flow, arc-on time, pre/post-flow, purge, cylinder capacity and cost. | REJECT — direct feature-rich coverage already exists. |
+| Print bleed / trim / safe area | OpenWorkstand, MoneyDeck, ReadyForPrint, Solvory, Polotno, OneTask, Prepressa, CityPrint and others provide full bleed, trim, safe-area and pixel calculations. | REJECT — crowded simple arithmetic intent. |
+| Book spine width | Nueel, Trimbe, BookSpineWidth, Tellurin, OpenWorkstand, PrintLayoutToolkit, Kolt Printing, Fablemora and others provide printer-specific paper/binding options and cover spread outputs. | REJECT — many direct pages and printer-specific correctness burden. |
+| Video bitrate / timecode / audio file size / BPM-ms | Multiple dedicated tools found across Minitool, Playcut, ProMedia, Timecode Pro, UtilsWorld, Paritian, Kristools, BPmtoms and TappingBPM. | REJECT — exact and adjacent intents already have dedicated tools; no clear competitive opening. |
+
+### Decision
+- **No additional PASS candidate from this round.** Do not misrepresent SERP discovery as search demand, or an isolated ranking tool as a weak competitor. The only PASS/OBSERVE signal remains the previously logged existing-page query, “conductor sizing calculator” (3 US impressions, average position 8.7); it is not permission for a new URL or another edit.
+- No tool/page, code, URL, tool catalogue, category/homepage link, sitemap entry, preview, merge, deployment, production file or DNS setting was created or changed.
+- Continue applying the user's PASS-only reporting preference. Detailed rejected leads remain internal in this log to reduce duplicate work and must not be shown in routine user-facing reports.
