@@ -2843,3 +2843,103 @@ All metrics below are **third-party estimates**, not Google-confirmed organic tr
 - Gravel competitors: https://aggregatecalc.com/ ; https://rightsums.com/tools/gravel-calculator ; https://projectmeasured.com/gravel-calculator/ ; https://www.calculatorever.com/gravel-calculator ; https://www.calcivia.com/gravel-calculator/
 - Paver-base specialists: https://www.thediycalculator.com/paver-base-calculator/ ; https://homeequitymath.com/paver-base-calculator ; https://pavercalc.app/paver-base-calculator/ ; https://brickcalculator.info/paver-base-calculator/
 - UK Type 1 examples: https://builderscount.com/uk/type-1-calculator/ ; https://www.brickcalculator.co.uk/calculators/sub-base-calculator/ ; https://plankley.co.uk/calculators/sub-base/
+
+
+---
+
+## 2026-11-18 — Fresh Math, Energy and Developer opportunity hunt
+
+### Scope and safeguards
+- Inspected the current main-branch sitemap and the historical keyword-screening log before selecting topics. Previously reviewed work such as board-foot/lumber tools, solar battery/UPS topics, broad construction calculators, and existing Wire Size / Conduit Fill pages was not reopened as a build candidate.
+- Focus for this pass: new Math & Science, Energy & Electrical and Digital & Developer tasks. The user's global English-language requirement was retained. Worldwide demand totals are separated from country-specific SERP captures; US data is never called a global rank.
+- GSC reads used the connected property `sc-domain:zemtools.com`, Web search, final data **2026-08-14 to 2026-11-14**, with Pakistan excluded from the query-country checks. No paid SEO credits, subscriptions, API trials or code changes were used.
+
+### First-party GSC cross-check
+- No relevant non-Pakistan query-country rows were returned for: `pythagorean`, `resistor`, `hydraulic`, `motor current`, `gpa`, `json to typescript`, `css clamp`, or `grouped data`.
+- The query filter for `log` returned one unrelated, spam-looking hostname string (`significantfigurescalcula28233.uzblog.net`), not a logarithm calculator search.
+- The `solar` filter returned one row: `solar panel cable size calculator`, New Zealand, 3 impressions, 0 clicks, average position 93.7. This is a weak existing Wire Size query, not evidence of solar-system/string-sizing demand.
+- Absence in this GSC export does not prove absence of market demand. These rows are only first-party signals available to ZemTools in this final window.
+
+### Math & Science screens
+
+#### Pythagorean Theorem Calculator — HOLD / no new URL
+- KWS Trends US report updated 2026-11-16 estimates **about 78,000 worldwide searches/month across 108 countries**; the US share is about 58%, India 21%, Canada 5% and the Philippines 3.3%. The US report's third-party SEO difficulty is 34/100. KWS volume and KD are estimates, not Google traffic or ranking guarantees.
+- The US-only top-10 snapshot (2026-11-16) is led by Calculator.net, OmniCalculator and CalculatorSoup; it also includes Pearson, Cuemath and other established educational resources. CelloExpressions appears at reported #6 with a simple side-solving form. The fetched page is brief and less explanatory than the leading tools, but it does provide a working basic solve intent; it was **not** proven broken or materially misleading. CalcTool/Coddy extraction failures were not treated as proof of a broken page.
+- CalculatorSoup and OmniCalculator directly provide missing-side solving, units / precision options, formulas, worked steps and additional geometry outputs. A generic visual triangle, units, steps or area/perimeter alone would not be a durable advantage over the strong leaders.
+- Decision: **HOLD / DO NOT BUILD.** One partial lower-page-one result triggered inspection, as required by the user's weak-result rule, but the page still satisfies the core missing-side task and two durable ZemTools advantages were not established.
+
+#### Log Calculator — reject new page
+- KWS Trends US report updated 2026-11-16 estimates **about 35,000 worldwide searches/month across 119 countries**; US share about 43%, India 16%, Canada 4.6%, and UK/Australia about 3.1% each. US SEO difficulty is estimated at 58/100.
+- The US top-10 snapshot is led by Calculator.net, RapidTables, Symbolab and Mathway. AJ Designer appears at #6 and provides solve-for-log, antilog and unknown-base modes; direct inspection confirms it can solve any one of the three variables and explains change of base. CameraMath appears twice at #9/#10 in the report; duplicate rows are not two separate weak competitors.
+- Fresh additional tools now offer exact rational answers, step-by-step derivations, antilog, unknown-base solving, logarithm laws, graphs and worked examples. The task is technically simple but commercially well served.
+- Decision: **REJECT / NO BUILD.** Moderate third-party KD does not override strong exact-intent competitors or the absence of a distinct workflow gap.
+
+#### Slope Calculator — reject for global-first priority
+- KWS Trends estimate: about 520,000 worldwide searches/month, but approximately 87% is US; US reported KD is 63/100. The query is highly US-concentrated and difficult for a new small tool site. Existing Math & Science coverage also includes broader algebra/geometry tools.
+- Decision: **REJECT for this global-first batch**; reconsider only if a clear non-US segment or a distinct underserved task is found.
+
+#### Resistor Color Code Calculator — reject clone
+- KWS Trends US report updated 2026-10-30 estimates **about 18,000 worldwide searches/month**; India accounts for about 27% and the US 18%. US local average is estimated at 3,200/month, with third-party KD 48/100.
+- Current direct tools from Jameco, RedBison, Stax, FigureSure, ResistorCode, SMTInsider, Gera Tools, CalcEngines, ElectroCalculators, Calcnio, NumberBench and openWorkstand already cover combinations of 3/4/5/6 bands, reverse value-to-colour conversion, tolerance ranges, temperature coefficient, E-series preferred values, SMD codes, visual resistor previews and browser-local processing.
+- Decision: **REJECT / NO BUILD.** The core workflow is well served and the newer specialist competitors have already closed the obvious feature gaps.
+
+### Energy & Electrical screens
+
+#### Solar Panel Calculator — reject general clone
+- KWS Trends US report updated 2026-11-02 estimates **about 21,000 worldwide searches/month across 116 countries**; US share about 43%, India 13%, Australia and the UK about 6.7% each, and the Philippines about 5.2%. The US report estimates KD 50/100.
+- The US-only SERP snapshot includes NREL PVWatts, SunWatts, OmniCalculator, Google Project Sunroof, Lowe's, EnergySage, an Illinois solar association, Energy Saving Trust and YouTube. The Reddit result is a weak format match for a calculator intent, but multiple established direct tools remain in the same SERP.
+- Current competitors beyond that snapshot include SolarSystemCalc (panel/system sizing, batteries, inverter and tilt), OffGridCalcs (large off-grid system-builder catalogue), and localized tools such as RedBison's Pakistan calculator. A general panel-count / daily-output / battery / inverter tool would be a direct clone.
+- Decision: **REJECT / NO BUILD** for a general Solar Panel Calculator. Volume is meaningful but not enough to overcome direct competitors and the maintenance burden of weather, irradiance, component and locale assumptions.
+
+#### Solar Panel Tilt / Angle Calculator — no build
+- Related US-only KWS estimates in the Solar Panel report include `solar panel tilt angle calculator` about 1,100/month (KD 6), `solar panel angle calculator` about 1,100/month (KD 13), and `solar panel tilt calculator` about 650/month (KD 4). These are US estimates; no reliable global volume for the tilt-specific phrases was verified.
+- Current direct tools include OpenWorkstand (annual/seasonal/monthly tilt and browser export), DQYDJ (large city/latitude data), solarposition.org (coordinate/time solar position), Maplity and several specialist solar-angle products. Hemisphere, monthly, seasonal and location-specific modes are already covered.
+- Decision: **HOLD / NO BUILD.** The low third-party KD figures are not enough; the exact query's worldwide demand and two durable feature advantages remain unproven.
+
+#### PV String Sizing Calculator — no build; technical watchlist only
+- No reliable free worldwide monthly-search estimate or confirmed fixed Google top-10 ranking was obtained for the exact PV-string-sizing query family.
+- Fresh direct tools include PV Performance Analytics' datasheet-reader / cold-and-hot-case string sizer, EpiSensor's voltage-and-current checks, Florida Solar Design Group's large CEC module/inverter library, SurgePV and VoltageLab with code-oriented checks, StringCalculator, CircuitMix, Countfolk, Paritian and a UK-specific PV Code tool.
+- Paritian's visible form is partial: it accepts cold Voc coefficient and inverter maximum voltage / minimum MPPT voltage, but does not visibly collect the full hot-case temperature, separate Vmp coefficient or MPPT current constraints. This is a possible feature limitation, **not** proof of a broken calculator and not proof it ranks in Google's top 10. Several other competitors already do the fuller multi-limit workflow.
+- Decision: **NO BUILD.** Need exact demand and a verified page-one weakness before considering a technically safety-sensitive solar string tool.
+
+#### Hydraulic Cylinder Force and Motor Full-Load Current — no build
+- Fresh searches surfaced many free hydraulic cylinder force tools from Clogik, Kod5, TNAADO, CalcToolsKit, Zerdly, ISOHydraulic, Toolipedia, Taha Engineering, trysys, NumberBench, ToolsRail and FixFaults. Several already calculate push/pull force, flow speed, efficiency, unit conversion and formulas.
+- Motor full-load current tools surfaced from A2Z Tools and Online Tool Store, supporting single/three-phase inputs, kW/HP, voltage, efficiency and power factor. No reliable free worldwide demand estimate or verified page-one weakness was established for either task in this pass.
+- Decision: **HOLD / NO BUILD** for both: strong existing tool coverage and insufficient demand evidence.
+
+### Digital & Developer screens
+- **JSON to TypeScript converter:** BrowserUtils, JSONWorks and Schemato already offer browser-local conversion; Schemato advertises a broad 149-converter catalogue spanning JSON/JSON Schema/OpenAPI/GraphQL/SQL and multiple target languages. No reliable worldwide monthly volume was verified, and a generic converter would be a direct clone. **REJECT / NO BUILD.**
+- **CSS clamp calculator:** current results from KDF Tech and Minitool already calculate responsive `clamp()` values; no global demand evidence or two durable differentiators found. **HOLD / NO BUILD.**
+- **Robots.txt checker / generator:** Veritas, CrawlKit and TechnicalSEO-style products already cover syntax, crawler-specific rules, tester and generation. No exact global volume or weak page-one result confirmed. **REJECT / NO BUILD.**
+- **LLMs.txt generator:** current evidence describes `llms.txt` as an unadopted proposal, not a confirmed requirement of major search/answer engines. A 10,000-domain crawl dated 2026-10-23 reported a small minority serving a real file and near-zero use in the crawler logs; another crawl similarly found low adoption. This does not establish durable search demand or user value. **REJECT / NO BUILD.**
+- **Grouped-data / frequency-distribution calculator:** recent direct tools cover class intervals, frequency tables, mean/median/mode, variance, standard deviation, quartiles and histograms. No reliable worldwide search estimate was verified; the market is already populated by specialist calculators. **HOLD / NO BUILD.**
+
+### Overall decision and next gate
+- **Zero new tools approved in this category pass.** Pythagorean is the closest math lead because a simpler direct page appears in a country-specific page-one snapshot, but the leading competitors are strong and the lower result still solves the basic task. Solar Panel Calculator has real worldwide demand, but the US snapshot and specialist system-builder ecosystem do not leave two durable advantages. The remaining screens either have dense current competition, safety / standards burdens, or no verified demand.
+- Do not create a URL or catalogue entry from a KD score, an isolated query, a low-authority domain, a crawler fetch failure or a third-party volume estimate alone.
+- Keep the one-weak-page rule: a genuinely weak, directly competing top-10 result triggers investigation; it does not automatically pass build approval. In this pass, partial or low-authority results were checked against their actual page function and the rest of the SERP rather than treated as proof of an opening.
+- No source code, calculator page, page metadata, category, sitemap, catalogue, internal link, staging, production asset, DNS or repository deployment changed. This is documentation-only research on PR #111.
+
+### Public research sources checked
+- Pythagorean Calculator KWS report and US top-ten snapshot: https://www.kwstrends.com/keywords/us/pythagorean-theorem-calculator
+- CalculatorSoup Pythagorean tool: https://www.calculatorsoup.com/calculators/geometry-plane/pythagorean-theorem-calculator.php
+- OmniCalculator Pythagorean tool: https://www.omnicalculator.com/math/pythagorean-theorem
+- CelloExpressions Pythagorean tool: https://www.celloexpressions.com/tools/pythagorean-theorem-calculator/
+- Log Calculator KWS report and US top-ten snapshot: https://www.kwstrends.com/keywords/us/log-calculator
+- AJ Designer logarithm calculator: https://www.ajdesigner.com/logarithm/
+- GoCalculator log tool: https://www.gocalculator.com/math/log-calculator
+- Ulkaa logarithm calculator: https://tool.ulkaa.com/mathematics/logarithm-calculator
+- KWS slope calculator report: https://www.kwstrends.com/keywords/us/slope-calculator
+- Resistor Color Code KWS report: https://www.kwstrends.com/keywords/us/resistor-color-code-calculator
+- Resistor tools: https://www.jameco.com/Jameco/conversion-calculators/resistor-color-code-calculator.html ; https://www.redbison.dev/resistor-color-code-calculator ; https://stax.tools/resistor-color-code ; https://figuresure.com/resistor-calculator/ ; https://resistorcode.app/ ; https://www.smtinsider.com/resistor-color-calculator ; https://geratools.com/resistor-color-code-calculator ; https://calcengines.com/electronics/component-codes/resistor-color-code-calculator/ ; https://www.electrocalculators.com/resistor-color-code ; https://www.calcnio.com/resistor-calculator ; https://numberbench.com/resistor-calculator ; https://www.openworkstand.com/resistor-color-code
+- Solar Panel Calculator KWS report / US top ten: https://www.kwstrends.com/keywords/us/solar-panel-calculator
+- Solar system tools: https://solarsystemcalc.com/ ; https://offgridcalcs.com/ ; https://redbison.dev/solar-calculator
+- Solar tilt-angle competitors: https://www.openworkstand.com/solar-panel-angle ; https://dqdj.com/solar/angle/ ; https://solarposition.org/ ; https://maplity.com/solar-tools/
+- PV string sizing examples: https://www.pvpa.energy/calculations/string-sizer/ ; https://episensor.com/knowledge-base/tools/solar-pv-string-sizing ; https://floridasolardesigngroup.com/mppt-calculator ; https://www.surgepv.com/tools/string-sizing-calculator ; https://voltagelab.com/nec/pv-string-sizing-calculator/ ; https://stringcalculator.com/ ; https://tools.circuitmix.com/solar-string-sizing-calculator/ ; https://www.paritian.com/en/tools/pv-string-sizing-calculator/ ; https://www.batterystorageprep.co.uk/calculators/pv-string-sizing/
+- Hydraulic force competitors: https://tools.clogik.com/hydraulic-cylinder-force-calculator ; https://www.kod5.com/k-hydraulic-force-calculator.html ; https://tools.tnaado.ca/calculators/science/hydraulic-cylinder-force-calculator/ ; https://calctoolskit.com/hydraulic-cylinder-calculator ; https://www.zerdly.com/tools/hydraulic-cylinder-force-calculator/ ; https://isohydraulic.com/hydraulic-cylinder-force-calculator/ ; https://toolipedia.app/hydraulic-cylinder-calculator ; https://www.tahaengineeringtools.com/calculators/hydraulic-cylinder-force-calculator/
+- Motor full-load current examples: https://a2z.tools/motor-full-load-current-calculator ; https://onlinetoolstore.io/tools/motor-full-load-current-calculator
+- JSON to TypeScript examples: https://browserutils.com/ ; https://jsonworks.io/ ; https://schemato.com/
+- CSS clamp examples: https://kdf-tech.com/tools/clamp-calculator/ ; https://miniwebtool.com/clamp-calculator/
+- Robots.txt tools: https://veritas.tools/robots-txt-checker ; https://crawlkit.com/tools/robots-txt-generator
+- LLMs.txt adoption evidence: https://chumphrey.com/blog/llms-txt-adoption-crawl-2026/ ; https://host0.com/blog/llms-txt-crawl-data
+- Grouped-data calculators: https://www.citationeasy.com/grouped-data-calculator/ ; https://mathcalculate.com/statistics/grouped-data-calculator/ ; https://tools.tnaado.ca/calculators/statistics/grouped-data-calculator/ ; https://freetoolcabin.com/mean-median-mode-calculator-grouped-data/ ; https://sofritools.com/statistics/grouped-data-calculator ; https://histogrammaker.com/grouped-data-calculator/ ; https://meanmedianmodetool.com/calculators/grouped-data-mean-median-mode/ ; https://vrcacademy.com/calculators/grouped-data-mean-median-mode-calculator/
