@@ -146,6 +146,13 @@ jobs:
             });
             console.log(profile.name + ' Lighthouse: ' + rows.map(r => r.category + ' ' + r.score + '/100 (min ' + r.minimum + ')').join(' | '));
             console.log(profile.name + ' lab metrics: LCP=' + metric('largest-contentful-paint') + ', CLS=' + metric('cumulative-layout-shift') + ', TBT=' + metric('total-blocking-time') + ', FCP=' + metric('first-contentful-paint'));
+            for (const categoryKey of Object.keys(profile.minimums)) {
+              const refs = categories[categoryKey]?.auditRefs ?? [];
+              const issues = refs.map(ref => ({id:ref.id, audit:audits[ref.id]}))
+                .filter(item => item.audit && item.audit.score !== null && item.audit.score < 1)
+                .map(item => item.id + ' (' + Math.round(item.audit.score * 100) + '/100): ' + item.audit.title + (item.audit.displayValue ? ' — ' + item.audit.displayValue : ''));
+              if (issues.length) console.log(profile.name + ' ' + categoryKey + ' audit findings: ' + issues.join(' | '));
+            }
             console.log(profile.name + ' field INP: not measured by this Lighthouse lab run; validate field Core Web Vitals in Search Console after eligible real-user data exists.');
           }
           if (failed) {
