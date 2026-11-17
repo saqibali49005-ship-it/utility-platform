@@ -51,6 +51,8 @@ try {
     assert.match(text, /5 × 30 L/);
     assert.match(text, /Soilless growing mix/);
     assert.match(text, /2 × 30 L/);
+    assert.deepEqual(await page.locator('.ingredient-card [data-field="pricePerBag"]').evaluateAll(nodes => nodes.map(node => node.value)), ['', '', '']);
+    assert.match(text, /Add a price for each ingredient with a non-zero percentage/i);
   });
 
   await check('Several beds combine into one project and preserve per-bed results', async () => {
