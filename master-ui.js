@@ -153,18 +153,26 @@ function initToolActionSuccessTracking(){
   observer.observe(main,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','hidden','aria-hidden']});
   window.setTimeout(()=>observer.disconnect(),1200);
  },true);
- // Word Counter updates continuously rather than through a Calculate button.
- // Count one use when the visitor first enters non-empty text; never transmit the text.
+ // Live text utilities do not have a Calculate button. Count one use when a visitor
+ // first enters non-empty text; the text itself is never included in the event.
+ const liveInputActions={'/word-counter':'count','/case-converter':'convert'};
+ document.addEventListener('click',function(event){
+  const button=event.target.closest&&event.target.closest('button');
+  const path=location.pathname.replace(/\\/+$/,'');
+  const field=document.getElementById('inputText');
+  if(path in liveInputActions&&button&&button.id==='clearBtn'&&field)delete field.dataset.zemActionSuccessReported;
+ },true);
  document.addEventListener('input',function(event){
   const field=event.target;
-  if(location.pathname.replace(/\\/+$/,'')!=='/word-counter'||!field||field.id!=='inputText')return;
+  const path=location.pathname.replace(/\\/+$/,'');
+  if(!(path in liveInputActions)||!field||field.id!=='inputText')return;
   if(!String(field.value||'').trim()){
    delete field.dataset.zemActionSuccessReported;
    return;
   }
   if(field.dataset.zemActionSuccessReported==='1')return;
   field.dataset.zemActionSuccessReported='1';
-  sendSuccess('count',null);
+  sendSuccess(liveInputActions[path],null);
  },true);
 }
 
