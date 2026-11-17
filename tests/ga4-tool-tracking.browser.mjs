@@ -103,6 +103,17 @@ try {
   assert.equal(successEvents[0][2].tool_path,'/word-counter/');
   assert.ok(!JSON.stringify(await recordedEvents()).includes('This private sentence'),'word-counter text must never enter GA4 events');
 
+  // Remove Line Breaks also produces a processed output after its action button.
+  await fresh('/remove-line-breaks/');
+  await page.locator('#inputText').fill('First line\\nSecond line\\nThird line');
+  await page.locator('#runBtn').click();
+  await page.waitForTimeout(30);
+  successEvents=(await recordedEvents()).filter(args=>args[1]==='tool_action_success');
+  assert.equal(successEvents.length,1,'line-break processing should count one successful use');
+  assert.equal(successEvents[0][2].action_type,'remove');
+  assert.equal(successEvents[0][2].tool_path,'/remove-line-breaks/');
+  assert.ok(!JSON.stringify(await recordedEvents()).includes('First line'),'input text must not enter the success event');
+
   await fresh('/business-hours-calculator/');
   await page.locator('#deadlineTab').click();
   await page.locator('#calculateDeadline').click();
