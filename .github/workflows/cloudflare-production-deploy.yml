@@ -79,6 +79,10 @@ jobs:
         run: curl --fail --show-error --silent "$PREVIEW_URL/mulch-calculator/" > /dev/null
         env:
           PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Verify Raised Bed Soil Calculator Preview responds
+        run: curl --fail --show-error --silent "$PREVIEW_URL/raised-bed-soil-calculator/" > /dev/null
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
 
       - name: Install Playwright browser
         run: |
@@ -99,6 +103,10 @@ jobs:
           BASE_URL: ${{ steps.preview.outputs.preview_url }}
       - name: Run Mulch Calculator browser regression tests against the isolated Preview
         run: node tests/mulch-calculator.browser.mjs
+        env:
+          BASE_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Run Raised Bed Soil Calculator browser regression tests against the isolated Preview
+        run: node tests/raised-bed-soil-calculator.browser.mjs
         env:
           BASE_URL: ${{ steps.preview.outputs.preview_url }}
 
