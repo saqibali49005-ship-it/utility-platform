@@ -1953,3 +1953,44 @@ The only defensible build direction to test is a **project-level product and cos
 - GA4 web-stream default URI is `https://www.zemtools.com`, while repository CNAME/canonical URLs use `zemtools.com` without www. Record as a non-blocking configuration discrepancy to verify; no setting or redirect changed. This does not itself prove broken tracking.
 - Measurement-health checks configuration only. It does not establish that current genuine production sessions are being captured, and it does not apply the project's Pakistan exclusion / production-host reporting guardrail. Continue to use production hostname + Pakistan exclusion for audience reporting.
 - No GA4 setting, event, custom definition, source, code or production configuration changed. This is an observation for a future separately approved task if real evidence shows a problem.
+
+
+## 2026-11-18 — Firefox homepage header targeted fix (staging implementation)
+
+- User approved proceeding with the previously diagnosed homepage header bug. Opened feature branch `fix/firefox-home-header-visibility-2026-11-18`; production/main remains untouched.
+- Narrow change in `master-ui.js`: compare the resolved current stylesheet URL with the target URL; if the correct stylesheet is already present and `link.sheet` exists, reveal the unified header immediately rather than waiting for a second event on an identical URL. For a real URL change, bind `load/error` listeners before changing `href`, re-check `link.sheet` after assignment, and use an idempotent 2.5-second defensive reveal fallback.
+- Strengthened `tests/sitewide-responsive.browser.mjs` to assert visible computed header state, nonzero header height and removal of the prepaint guard on every checked route and viewport.
+- Added `tests/home-header-visibility.browser.mjs`: fresh homepage load, category navigation, browser Back and reload on both Chromium (Chrome/Edge engine) and Firefox; asserts visibility, geometry, brand/search controls and no uncaught page errors.
+- Updated Foundation Check and Cloudflare PR Preview workflows to install Chromium+Firefox and run the dedicated regression test against local test server and isolated preview.
+- **Status: Implemented on feature branch — verification pending.** Wait for Foundation Check and isolated Cloudflare Preview workflows; Firefox browser automation is included. Do not merge/deploy to production without explicit user approval.
+
+
+- **2026-11-18 verification result:** Foundation Check completed successfully (47/47 workflow steps, zero failures). Both dedicated `home-header-visibility.browser.mjs` and strengthened `sitewide-responsive.browser.mjs` passed. Dedicated test ran on Chromium and Firefox and covered fresh homepage load, Math & Science category navigation, browser Back, and homepage reload.
+- **Cloudflare PR Preview workflow:** success. Wrangler config validation, isolated preview creation, required page-response checks, existing browser regressions, and the new Chromium+Firefox header regression all passed. Production `deploy` job was skipped.
+- Verified isolated Worker preview URL: `https://pr-109-utility-platform.saqibali49005.workers.dev/`. A live scrape of the Worker preview returned HTTP 200 and the unified header with inline `visibility: visible`, brand, primary navigation and search control in the rendered DOM. The branch Pages preview URL was later found to return Cloudflare `Deployment Not Found` (HTTP 404); do not use that Pages URL for review.
+- **Status: Implemented — Verified on isolated staging preview.** Actual user-side Firefox desktop confirmation remains recommended before any production release. PR #109 remains draft/open; main and production remain unchanged. Explicit user approval is still required before merge/deployment.
+
+
+## 2026-11-18 — Mobile navigation flash report (targeted investigation)
+
+### User report
+- User observed an unexpected “Cloudflare/coding” page flash when switching between Home, All Tools and category pages on mobile.
+- This is a new reported issue and may be revisited independently of the Firefox homepage header-visibility fix.
+
+### Evidence checked
+- The isolated Worker PR preview returned HTTP 200 for Home, All Tools, Math & Science and Home & Construction category routes; rendered documents contained the expected ZemTools page content.
+- Internal links on the Worker preview resolve to the same preview host; no inspected internal link pointed to production.
+- The live production Home, All Tools and Math & Science URLs also returned HTTP 200 and their expected page titles/headers in read-only checks.
+- The repository uses ordinary static HTML document navigation for these page links; no SPA/page-transition library or custom intermediate-page navigation was found in the inspected shared JavaScript.
+- **Important preview-link correction:** The earlier `*.zemtools-review.pages.dev` branch-preview URL recorded above is not a working preview endpoint at this check: it returns Cloudflare's **Deployment Not Found (HTTP 404)** page. Do not use that Pages URL to review navigation. The isolated PR Worker preview is the verified staging endpoint: `https://pr-109-utility-platform.saqibali49005.workers.dev/`. The Pages 404 is a real preview-link problem, but it has not been proven to be the exact flash seen by the user on their device.
+
+### Regression protection added
+- Added `tests/mobile-navigation.browser.mjs` to exercise the mobile viewport path **Home → All Tools → Math & Science → Home** in Chromium and Firefox.
+- The test asserts every destination document response is HTTP 200 HTML, remains on the same preview/site host, has the expected title and H1, keeps the shared header visible, and does not contain common Cloudflare/error-interstitial text.
+- Added the test to both local Foundation Check and isolated Cloudflare PR Preview workflows. Verification completed on the diagnostic commit: Foundation Check run #1172 completed successfully (48/48 steps, zero failures); Cloudflare PR Preview run #396 completed successfully. The mobile navigation regression passed in Chromium and Firefox on both the local Foundation server and the isolated Worker preview. The earlier transient Firefox page-error assertion (`undefined`) was not reproduced in the instrumented final run.
+
+### Current status / safety
+- **Root cause of the user's device-specific flash is not yet confirmed.** The browser regression passes, but the user's exact visible flash was not reproduced. No speculative production CSS or route change was made.
+- This task remains staging-only on PR #109's feature branch so the new mobile regression can be checked alongside the header fix. Main and production remain unchanged.
+- If the new browser test passes but the user still sees the flash on their phone, obtain the exact displayed screen (a screenshot or short screen recording) before changing the static routing/navigation architecture. Do not blindly convert the site to SPA navigation or hide possible error pages with CSS.
+- PR #109 stays draft/open. No merge or production deployment without explicit user approval.

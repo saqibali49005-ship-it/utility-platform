@@ -42,6 +42,9 @@ for (const route of routes) {
         const categoryToggle = header?.querySelector('#zemCategoriesToggle');
         return {
           header: Boolean(header),
+          headerVisibility: header ? getComputedStyle(header).visibility : 'missing',
+          headerHeight: header ? header.getBoundingClientRect().height : 0,
+          prepaintStillActive: Boolean(document.getElementById('zem-header-prepaint')),
           brandHome: Boolean(brand),
           brandVisible: Boolean(brand && getComputedStyle(brand).display !== 'none' && brand.getBoundingClientRect().width > 0),
           desktopHomeLink: Boolean(homeNav),
@@ -57,6 +60,9 @@ for (const route of routes) {
       });
 
       assert.ok(state.header, 'missing shared site header');
+      assert.equal(state.headerVisibility, 'visible', 'shared site header remained hidden after initialization');
+      assert.ok(state.headerHeight > 0, 'shared site header has no visible height');
+      assert.equal(state.prepaintStillActive, false, 'homepage prepaint hide guard was not removed');
       assert.ok(state.brandHome && state.brandVisible, 'header logo is not a visible Home link');
       assert.ok(state.desktopHomeLink, 'primary navigation has no Home link');
       assert.equal(state.sticky, 'sticky', 'header is not sticky');
