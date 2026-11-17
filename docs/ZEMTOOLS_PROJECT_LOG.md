@@ -2056,3 +2056,24 @@ Use a repeatable, evidence-led process to improve the chance that a ZemTools pag
 - No search volume, KD, CPC, traffic estimate or ranking probability is claimed.
 - No production code, tool page, catalog, sitemap, internal links, staging or deployment was changed.
 - **Outcome remains: zero newly qualified build candidates.** Keep the pass-only gate strict; a plausible keyword or a narrower phrase alone does not justify a new URL.
+
+## 2026-11-18 — User refinement: one genuinely weak page-one competitor is an opportunity trigger
+
+- User emphasized that even one weak competitor in Google's top 10 may create an opening for ZemTools. Adopt this as an explicit opportunity-discovery rule: **one genuinely weak, directly competing page in the top 10 is enough to trigger deeper investigation; do not reject a keyword merely because the other results include strong brands or specialist sites.**
+- This is an investigation trigger, not an automatic build approval or a promise that ZemTools can rank. A single weak result may indicate an opening for a lower top-10 position; it does not by itself prove a top-5 route.
+- Assess the **ranking page**, not just its domain or third-party Domain Authority / Domain Rating score. Low DA/DR, few backlinks, a small website or a plain design alone do not establish page weakness. Google says its systems evaluate pages using many signals and may use both page-level and site-wide signals.
+- Classify each of the ten organic results for the exact US query and intended device as:
+  1. **Strong direct competitor:** solves the same task accurately and usefully, with credible assumptions, suitable features and good usability.
+  2. **Partial / moderate competitor:** relevant, but misses one or more meaningful user needs or workflow steps.
+  3. **Genuinely weak result:** mismatched intent, no usable calculator where a calculator is expected, materially incomplete functionality, unsupported/outdated assumptions, broken experience, or a page that answers only a small part of the task.
+- For every weak result, record its exact position, page URL, what works, the specific shortcoming, whether the weakness is material to searchers, and whether the result repeatedly appears in a stable US SERP check. Do not label a result weak based only on snippets or a single temporary fetch.
+- **One weak result in positions 4–10:** keep the keyword as a potential lower-page-one opening if ZemTools can solve the task materially better. **One weak result in positions 1–3:** investigate urgently, but check for hidden strengths such as exact intent fit, links, brand demand, freshness or user value before inferring the page is easy to displace. Multiple weak results strengthen the opportunity signal.
+- Next compare ZemTools' proposed page with the entire SERP: exact intent fit, functionality, correctness, evidence/trust, mobile experience, relevant authority/link context and the remaining strong competitors. Require at least two meaningful ZemTools advantages and all existing pass-only gates before recommending a build.
+- A Reddit/SEO practitioner report or weak-looking third-party metric can help discover a hypothesis, but it is not proof of ranking causality or Google ranking weights. Use Google's official documentation as the ranking-system baseline and community discussion as anecdotal context.
+- **New decision rule:** one genuinely weak top-10 page = investigate; not enough evidence = hold; a validated material gap + two ZemTools advantages + credible demand + feasible accuracy/maintenance = candidate may pass. Never dismiss a promising query solely because nine other results look strong.
+
+### Basis checked
+- Google Search ranking systems guide: https://developers.google.com/search/docs/appearance/ranking-systems-guide
+- Google explanation of ranking results: https://www.google.com/intl/en_us/search/howsearchworks/how-search-works/ranking-results/
+- Google Search Essentials: https://developers.google.com/search/docs/essentials
+- Practitioner discussion on competitor relevance, SERP inspection and weak page-one results: https://www.reddit.com/r/Agentic_SEO/comments/1wth3va/how_do_you_actually_find_keywords_your/
