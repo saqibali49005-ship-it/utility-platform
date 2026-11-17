@@ -3387,3 +3387,23 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - Belt/pulley: https://www.galco.com/engineering-calculators/belt-pulley-calculator ; https://www.valicalc.com/
 - Bakery: https://www.inventory.bakeryflow.app/ ; https://www.jackdough.com/toolsdough-yield-calculator/ ; https://bakerymath.com/ ; https://batchscale.com/help/article/general/public_maker_tools.md
 - Freight and warehouse: https://morsa.ai/tools ; https://loadwiseplan.com/ ; https://palletly.org/ ; https://cargoformula.com/about/ ; https://freightnerd.com/tools ; https://www.shipmathlab.com/ ; https://www.cargokit.net/ ; https://www.warelium.com/ ; https://palletdeck.com/
+
+
+## 2026-11-18 — PASS-only reporting preference and latest US GSC validation
+
+### User reporting preference
+- User asked to see **PASS results only**, not long lists of rejected ideas.
+- Future user-facing keyword reports should present only candidates that meet the opportunity gate. Internal research may still reject weak ideas, but do not burden the user with rejection catalogues unless asked.
+
+### Positive first-party signal (existing page, not a new-tool approval)
+- Connected Google Search Console, US country filter, Web search, query + page dimensions.
+- Latest complete 28-day window available: **2026-10-18 to 2026-11-14** (GSC lag excludes the newest days).
+- conductor sizing calculator → existing /wire-size-calculator/ page: **3 impressions, 0 clicks, average position 8.7**.
+- This is a genuine page-one visibility signal for a specific intent. It validates that Google has already tested the existing page in the US top ten for this query, but the tiny sample does not establish stable ranking, search volume, or traffic potential.
+- Anti-repetition register: the Wire Size Calculator received a content/guidance update on 2026-11-14. **Do not make another edit now**; allow the recent update to be observed. This is a PASS signal for monitoring, not approval for a new page or another optimization round.
+- Other fresh query samples on recently edited tools (for example, time/business-hours and wire) remain observation-only under the existing register.
+
+### Decision
+- One validated positive signal is worth surfacing: **Conductor sizing calculator — PASS for existing-page visibility / OBSERVE; no code or page edit authorised**.
+- No new tool or URL is approved from this data alone. New-build opportunities still require evidence of demand, a verifiable US SERP gap, two durable differentiators, and manageable accuracy/maintenance risk.
+- No production file, page, code, sitemap, navigation, preview, deployment, or DNS setting was changed. This is a documentation-only note on the existing draft PR branch.
