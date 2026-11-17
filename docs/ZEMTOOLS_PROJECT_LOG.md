@@ -2751,3 +2751,95 @@ KWS Trends' 2026-11-10 US Google Web snapshot reported this top organic order:
 - OpenWorkstand print bleed: https://www.openworkstand.com/print-bleed-calculator
 - Coffee ratio examples: https://textarray.com/coffee-ratio-calculator ; https://online-tools.radiatus.com/tools/coffee-ratio-calculator ; https://brewio.app/tools/ ; https://www.siip.coffee/tools ; https://coffeemadeclear.com/tools/coffee-ratio-calculator ; https://coffeehq.app/tools/coffee-to-water-ratio-calculator
 - Bike spoke tools: https://tools.tnaado.ca/calculators/sports/bike-spoke-length-calculator/ ; https://electrobikezone.com/en/pages/calculateur-rayons ; https://www.icebike.org/bike-spoke-length-calculator/ ; https://b2kit.com/tools/bike-spoke-length-calculator/
+
+
+---
+
+## 2026-11-18 — GSC-led Fence and Gravel competitor-gap audit
+
+### Scope and anti-repetition guardrail
+- This was a **single focused competitor-gap audit**, not a new generic optimization round. The main-branch source pages and browser tests were inspected: `fence-calculator/index.html`, `gravel-calculator/index.html`, `tests/fence-calculator.browser.mjs`, and `tests/gravel-calculator.browser.mjs`. The existing `FENCE-CALCULATOR-AUDIT.md` (dated 2026-11-11) and the historical report of roughly 10–12 prior Fence/Gravel optimization rounds were also reviewed.
+- Existing project rules remain: do not reopen Fence/Gravel for generic title, description, FAQ, content, internal-link or layout recommendations. Reconsider only when new evidence proves a specific material feature gap, a reproducible defect, sustained new query demand, or a material SERP change.
+- Research used the connected first-party GSC property and public search/competitor pages only. No paid SEO credits, subscriptions, APIs, trials, repository page edits, or production changes were used.
+
+### First-party Search Console evidence
+Property: `sc-domain:zemtools.com`; search type Web; final data window **2026-08-14 to 2026-11-14**. GSC query/page/country rows are sparse and anonymized queries may be absent. The query-level samples below all show zero clicks; do not treat them as total page impressions or exact traffic.
+
+**Fence Calculator — visible query/country observations**
+| Query | Country | Impressions | Average position | Clicks |
+|---|---|---:|---:|---:|
+| fence material calculator | UK | 15 | 7.2 | 0 |
+| wood fence material calculator | US | 8 | 5.5 | 0 |
+| fence material and post calculator | US | 6 | 7.8 | 0 |
+| how to calculate fence panels | US | 3 | 5.0 | 0 |
+| post hole depth calculator | US | 2 | 7.0 | 0 |
+| wood fence material calculator | Canada | 2 | 3.0 | 0 |
+| wood fence material calculator | UK | 1 | 1.0 | 0 |
+
+**Gravel Calculator — visible query/country observations**
+| Query | Country | Impressions | Average position | Clicks |
+|---|---|---:|---:|---:|
+| gravel calculator tons | US | 20 | 10.5 | 0 |
+| gravel calculator in tons | US | 11 | 9.8 | 0 |
+| gravel base calculator | US | 10 | 5.3 | 0 |
+| coverage calculator for gravel | US | 2 | 10.5 | 0 |
+| gravel calculator tons | Australia | 1 | 11.0 | 0 |
+| gravel tons to cubic yards | US | 1 | 14.0 | 0 |
+
+- These results show topical relevance in multiple countries, but samples are too small to call them stable page-one rankings or meaningful demand. Average position is an aggregated metric, not a live rank check.
+- A brand query surfaced on the Gravel page from Pakistan; it is not part of the non-brand opportunity assessment and is excluded from the interpretation.
+
+### Public demand estimates and country mix
+All metrics below are **third-party estimates**, not Google-confirmed organic traffic or ranking probabilities. KD is the provider's metric, not a Google score. Country rows should not be mistaken for a global ranking.
+
+**Fence calculator — KWS Trends US report updated 2026-11-12**
+- Estimated **11,000 worldwide searches/month across 40 countries**; the US contributes about 9,000 (82%), UK 800 (7.3%), Canada 530 (4.8%) and Australia 360 (3.3%).
+- US local estimate: 9,000 average monthly searches; reported SEO difficulty 32/100 (moderate). Google Ads Keyword Planner showed 9,900 US searches and advertiser Competition Index 24/100. Advertiser competition is not organic SEO difficulty.
+- Related US terms: fence post depth calculator 2,900 (KD 3); picket fence calculator 2,300 (KD 30); fence cost calculator 2,000 (KD 21); fence post concrete calculator 1,400 (KD 9); fence stain calculator 1,100 (KD 9).
+- The same report's US organic snapshot contains LS-USA, a Lowe's PDF, Everbilt, Ironcraft Fences, Garden Fence Panels UK, Illinois Fencing, FenceMaster Houston, Northwest Cedar Products, a Reddit discussion and DIYCalcTools. Several results are local businesses, suppliers or reference material, not weak direct calculator pages merely because a third-party domain metric is low.
+
+**Gravel calculator — KWS Trends US report updated 2026-11-06**
+- Estimated **63,000 worldwide searches/month across 68 countries**; US about 50,000 (79%), Canada 5,400 (8.6%), UK 4,400 (7.0%), Australia 890 (1.4%), India 400 (0.6%) and other markets the balance.
+- US local estimate: 50,000 average monthly searches; reported SEO difficulty 23/100. Google Ads Keyword Planner showed 60,500 US searches and advertiser Competition Index 1/100. That advertiser index is not organic SEO competition.
+- Related US terms include pea gravel calculator 5,400 (KD 8), gravel driveway calculator 2,400 (KD 20), gravel calculator tons 1,100 (KD 24), gravel tonnage calculator 880 (KD 9), gravel calculator in tons 790 (KD 23), and gravel base calculator 210 (KD not supplied in this report).
+- The same report's US organic snapshot is led by Calculator.net (#1), OmniCalculator (#2), Gravelshop (#3), InchCalculator (#4), Fick Supply (#5), followed by a Google Play app, BuildVisionAI, Decorative Aggregates, VizGPT and Mulzer. The top two and #4 are strong general calculator sites; other results include suppliers and niche tools. Low domain scores among some of the lower results do not themselves prove a weak calculator.
+
+### Current ZemTools page capability versus the gaps
+**Fence Calculator — already implemented**
+- Supports multiple individual straight runs, shared-corner deduction, imperial/metric conversion, privacy/picket/panel modes, post spacing, rail courses and stock length, gate count and width, material waste, post-hole dimensions, square/round post displacement, gravel base, concrete bag yield, optional unit prices, visible formulas and planning caveats.
+- Existing audit and browser suite already cover multi-run arithmetic, shared corners, gate validation, panel/picket counts, unit round-trips, post fit, concrete, reset, clipboard and responsive overflow.
+- Material gaps observed against fresh competitors: exact gate positions are not collected (the model distributes gate width proportionally); gate frame/hardware and fastener takeoff are not included; chain-link/metal fence models are outside scope; local frost-depth/post-depth recommendations and installed labour costs are not calculated.
+- Direct competitors already cover these gaps in various combinations: GableMath (side-by-side runs, gate positions, live layout, shopping list, concrete and fasteners); ToolsQue (straight/L/U/enclosed layouts, multiple fence types, gates, frost-depth input and costs); FenceAndDeckCalculator (materials, screws, concrete, DIY/installed cost and cited methodology); and specialist pages for exact post-depth and fence-post concrete workflows. These are material differences, but no two durable ZemTools advantages over the current competitor set were verified.
+
+**Gravel Calculator — already implemented**
+- Supports imperial/metric measurements, multiple project areas split into rectangles/circles/triangles, pea gravel/crushed stone/river rock/paver base/crusher-run/custom density presets, supplier density, ordering allowance, supplier minimum load, bag sizes and optional bulk/bag prices plus delivery, weight/volume conversions and worked formulas.
+- It already addresses the current GSC phrases `gravel calculator tons`, `gravel calculator in tons` and `gravel base calculator`; do not create synonym pages for these.
+- A potential depth distinction is visible: the current single ordering allowance is explicitly not a universal compaction factor. Fresh specialists increasingly separate finished compacted volume from loose volume to order, and may also model bedding sand, joint sand, bag counts, bulk-order increments, lifts, or paver layers.
+- This does not currently form an open gap: AggregateCalc advertises a 28-calculator materials suite; RightSums publishes material densities and multiple purchase units; ProjectMeasured distinguishes loose and compacted depth; TheDIYCalculator and HomeEquityMath show paver-base compaction/loose-order workflows; PaverCalc and several other specialists calculate paver base plus bedding/joint materials. Generic gravel or base calculators are therefore heavily served.
+
+### Adjacent higher-intent keyword screens
+- **Fence post depth calculator — 2,900 US searches/month, reported KD 3:** an apparent low-KD opportunity, but the exact task depends on frost-line geography, fence height, post class, soil and local requirements. FrostLineDepth already advertises ZIP-based frost-line comparison, embedment depth, post length, hole width, concrete and gravel. This is not a safe generic rule to bolt onto the global tool without authoritative location data; no new URL approved.
+- **Fence post concrete calculator — 1,400 US searches/month, reported KD 9:** existing Fence already estimates post-hole concrete using hole/post dimensions, gravel base and bag yield. Dedicated alternatives now group line/corner/end/gate posts and include gravel, soil cap, bag-specific yield, waste and per-post results. No unique feature gap and high duplication risk.
+- **Picket fence calculator — 2,300 US searches/month, reported KD 30:** current Fence supports open picket width/gap, per-run materials and gates; direct fence material competitors cover similar workflows. No separate URL.
+- **Fence cost calculator — 2,000 US searches/month, reported KD 21:** current page accepts user-entered unit prices for posts, rails, boards/panels and concrete, but several specialists also add fasteners, labour and installed price. Local product/labour prices are variable and the direct results are well served; no build approval.
+- **Fence stain calculator — 1,100 US searches/month, reported KD 9:** separate staining intent, but current SERP research found many dedicated pages calculating one/both faces, fence style, coats, product-label coverage, rough/smooth wood, cost and rails/posts. Existing Paint Calculator also creates overlap/cannibalization risk. No separate page or code change.
+- **Paver base calculator — 2,100 US searches/month, reported KD 15 in the paver keyword cluster:** related to Gravel's existing paver-base material preset, but direct pages already calculate base gravel, bedding/joint sand, compaction, loose volume, tons, bags and project costs. A separate synonym page would overlap; no build approval.
+- **MOT Type 1 / UK sub-base:** localised UK workflow has direct pages from BuildersCount, BrickCalculator.co.uk, Plankley and others covering packed depth, tonnes, bulk bags, waste/compaction and local prices. No reliable worldwide demand estimate was established in this audit; hold rather than label it a global opportunity.
+- Other adjacent queries do not become build candidates solely because a third-party KD is low. Require country demand, actual page-one gaps and two defensible user-facing advantages.
+
+### Decision
+- **Fence: NO NEW PAGE; NO GENERIC RE-OPTIMIZATION.** Search demand is real but heavily US-concentrated; the current page has small multi-country GSC relevance and already covers its core intent. Specialist competitors close the apparent feature gaps.
+- **Gravel: NO NEW PAGE; NO GENERIC RE-OPTIMIZATION.** It has a larger global estimated demand pool but 79% is US; the main page-one sites are strong, and specialist calculators now cover most obvious feature ideas. GSC samples are small and have no clicks, so no claim of traction or CTR failure is made.
+- **No new tool passes the current pass-only bar in this audit.** Keep both pages in their existing protected/observation state. Reopen only with sustained fresh non-Pakistan GSC evidence, a verified SERP change or a clearly defensible feature gap not already served by multiple specialists.
+- No source code, tool page, metadata, internal link, sitemap, catalogue, staging, branch deployment, DNS or production asset was changed. This is a documentation-only research record on PR #111.
+
+### Public sources checked
+- Fence demand / related keywords / US SERP snapshot (KWS Trends, updated 2026-11-12): https://www.kwstrends.com/keywords/us/fence-calculator
+- Gravel demand / related keywords / US SERP snapshot (KWS Trends, updated 2026-11-06): https://www.kwstrends.com/keywords/us/gravel-calculator
+- Paver calculator US SERP snapshot: https://www.kwstrends.com/keywords/us/paver-calculator
+- Fence competitor examples: https://gablemath.com/fence/fence-calculator ; https://toolsque.com/tools/fence-calculator/ ; https://www.fenceanddeckcalculator.com/fence-calculators/ ; https://www.frostlinedepth.com/fence-post-depth-calculator/
+- Fence-stain competitors: https://www.picketkit.com/tools/fence-stain-calculator ; https://www.homegardenlot.com/fence-stain-calculator/ ; https://construclytic.com/calculators/fencing/fence-stain
+- Fence-post concrete competitors: https://www.myfencecalculator.com/fence-post-concrete-calculator ; https://buildmateriallist.com/fence-post-concrete-calculator ; https://cutoncecalc.com/concrete/fence-post-concrete-calculator/
+- Gravel competitors: https://aggregatecalc.com/ ; https://rightsums.com/tools/gravel-calculator ; https://projectmeasured.com/gravel-calculator/ ; https://www.calculatorever.com/gravel-calculator ; https://www.calcivia.com/gravel-calculator/
+- Paver-base specialists: https://www.thediycalculator.com/paver-base-calculator/ ; https://homeequitymath.com/paver-base-calculator ; https://pavercalc.app/paver-base-calculator/ ; https://brickcalculator.info/paver-base-calculator/
+- UK Type 1 examples: https://builderscount.com/uk/type-1-calculator/ ; https://www.brickcalculator.co.uk/calculators/sub-base-calculator/ ; https://plankley.co.uk/calculators/sub-base/
