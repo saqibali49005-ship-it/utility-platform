@@ -2077,3 +2077,40 @@ Use a repeatable, evidence-led process to improve the chance that a ZemTools pag
 - Google explanation of ranking results: https://www.google.com/intl/en_us/search/howsearchworks/how-search-works/ranking-results/
 - Google Search Essentials: https://developers.google.com/search/docs/essentials
 - Practitioner discussion on competitor relevance, SERP inspection and weak page-one results: https://www.reddit.com/r/Agentic_SEO/comments/1wth3va/how_do_you_actually_find_keywords_your/
+
+## 2026-11-18 — Follow-on SERP weakness hunt: pallet, generator and compressor workflows
+
+### New opportunity trigger investigated: pallet strapping length
+- Query family: `pallet strapping length calculator`, `pallet strap length calculator`, `strap length per pallet`.
+- Current public search results surfaced The Boxes Canada and Pack Canada calculators with essentially the same basic vertical/horizontal loop formulas; Pack Canada exposes load dimensions, direction, straps per pallet, overlap and pallet count. CalcZero also surfaced a direct calculator with lengthwise/widthwise strap counts, but its explanatory copy is generic/repetitive and provides no clear worked example in the retrieved page content. This is a **provisional weak-page/content-quality signal**, not a verified broken tool.
+- PaperDNA covers strap length plus stretch-film consumption, costs, coil length and annual pallet usage. Half Cost Boxes USA lists a pallet strapping length calculator within a much larger packaging-tool catalogue. Other results include manufacturer/supplier strapping tools and technical unitization documents. This makes the SERP more competitive than the first narrow query suggested.
+- Reddit discussion shows practical warehouse questions: a logistics operator asked about securing 800 lb pallets for long-term storage and occasional forklift-jack transport; a separate high-engagement pallet-strapping discussion shows operator familiarity/friction with manual strapping. These confirm that pallet securing is a real operational task, but they do **not** prove search volume for the exact length-calculator query.
+- The U.S. Defense Acquisition University-hosted Army Materiel Command unitization procedure (Revision 4) specifies certain strap-length formulas for its particular ammunition unit loads, including a route under the pallet deck. It also says the base procedure must be used with configuration-specific appendices. These formulas are **not universal commercial pallet rules** and must not be generalized. The PDF text was inspected, but its screenshot fetch failed; do not claim independent visual-page verification.
+- Potential differentiation to investigate, not approved: explicitly distinguish over/through-deck loops from under-deck tie-down/unitizing routes using only a clearly named and sourced applicable procedure; add a transparent custom-measured route when the load path is outside a supported profile; and present procurement quantities with a visible overlap/seal allowance breakdown. The route-profile concept is not yet proven unique, and the existing PaperDNA / Half Cost Boxes tools may cover parts of the procurement workflow.
+- **Weak-result rule outcome:** one result (CalcZero) looks weak in explanatory quality, and two other direct results appear to share very similar minimal explanatory content. But the free public search connector does not expose reliable fixed Google US rank numbers, device-specific stability or a complete verified top-10 ordering. Therefore the condition “a weak page is confirmed inside Google's US top 10” is **not yet proven**. Keep this as a provisional investigation lead only.
+- GSC US query/page results in the current inspected final window (2026-08-14 to 2026-11-14) did not surface a pallet-strapping query signal. No reliable free monthly search volume, KD or CPC data was available.
+- **Decision: HOLD / NOT BUILD-READY.** Real operational relevance and one provisional weak-content signal justify follow-up only if free evidence can confirm a stable US page-one weakness and stronger exact-keyword demand; existing specialist competition prevents a pass today.
+
+### Other distinct workflow screens
+
+| Topic | Evidence and competition | Decision |
+|---|---|---|
+| Horse arena footing / arena sand | HorseCalcs, SandCalculator, AggregateCalc, Performance Footing, SandCalculators, CapillaryFlow and PaddockCalc all surfaced directly relevant arena footing/sand tools. A generic volume/tonnage tool would overlap the existing Gravel quantity task and enter an equestrian-specific accuracy domain. | Rejected: crowded, overlap and specialist depth/material assumptions. |
+| Generator fuel/runtime | VIOX offers a fuel/runtime tool but relies on fixed load-point SFC values and nearest-point selection without interpolation; disclosed gasoline/propane multipliers are planning estimates. However Atlas Copco USA, WattFort (including user-entered maker runtime), Terex Diesel, FuelGo (28 spec-sheet set) and FactsAboutGenerators (large model/spec dataset) are substantial direct competitors. | Rejected: one partial competitor does not outweigh a strong specialist field; no defensible ZemTools advantage. |
+| Air-compressor tank fill time / pump-up | AirCompressors.ai, Calculator Academy, AirCompDX, BuildMeter, AirCompressorCalculator and BentoUtils surfaced direct calculators. They cover pressure intervals, tank size, delivered free-air flow, concurrent demand, pump-up testing, or duty-cycle checks. | Rejected: specialist calculators already cover key workflows; no material gap. |
+| Dehumidifier sizing | Multiple pages explicitly use AHAM/ENERGY STAR/DOE rating conditions and room/humidity adjustments. | Rejected: several standards-aware competitors and no validated gap. |
+| Well pressure tank sizing | TNAADO, PressureTankCalc and RoughInCalc already show drawdown, pump-flow, pressure-switch and precharge workflows with references to Water Systems Council/manufacturer guidance. | Rejected: direct competition and well-system accuracy/maintenance requirements. |
+
+### Overall conclusion for this pass
+- The new weak-page rule was applied as an investigation trigger, not an automatic approval. Pallet strapping is the only provisional weak-content lead in this pass; its actual Google US top-10 position, stable ranking, exact-query demand and two durable differentiators remain unverified.
+- **No newly qualified build candidate.** Do not add a pallet strapping URL, generator tool, horse-arena tool or compressor tool based on this pass.
+- No paid metrics/SERP credits or money spent. No new volume, KD, CPC, traffic or ranking estimates claimed. No code, catalog, sitemap, page content, staging, production or DNS changes made.
+
+### Sources checked
+- Pallet length calculators: https://theboxes.ca/pallet-strap-length-calculator/ ; https://packcanada.ca/pallet-strap-length-calculator/ ; https://calczero.com/manufacturing/pallet-strapping-length-calculator.html
+- Packaging cost tool: https://paperdna.ai/tools/film-strap
+- US packaging tool catalogue: https://halfcostboxes.com/shop/
+- Pallet operator discussions: https://www.reddit.com/r/logistics/comments/1wpg2hg/need_help_with_a_long_term_pallet_storage/ ; https://www.reddit.com/r/toolgifs/comments/1xjr3zy/pallet_strap_goarounder/
+- U.S. Army Materiel Command unitization procedure hosted by DAU (specific ammunition unit-load scope): https://www.dau.edu/sites/default/files/Migrated/CopDocuments/Unit%2019-48-4326-20PM1012%20-%20Revision%204.pdf
+- Generator tools: https://tools.viox.com/generator-fuel-consumption-calculator/ ; https://wattfort.com/tools/generator-fuel-runtime-calculator/ ; https://www.atlascopco.com/en-us/rental/resources/calculation-tools/generator-fuel-consumption-generator ; https://fuelgo.co/generator-fuel-consumption-chart/ ; https://factsaboutgenerators.com/blog/generator-fuel-consumption-runtime
+- Compressor tools: https://aircompressors.ai/pump-up-calculator.html ; https://calculator.academy/air-compressor-fill-time-calculator/ ; https://aircompdx.com/calculators/pump-up
