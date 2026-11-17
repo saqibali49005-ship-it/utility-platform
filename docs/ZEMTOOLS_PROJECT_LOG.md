@@ -2222,3 +2222,62 @@ Use a repeatable, evidence-led process to improve the chance that a ZemTools pag
 - Sprinkler references: https://irrigation.wsu.edu/Content/Calculators/Sprinkler/Sprinkler-Application-Rate.php ; https://irrigationcalculators.com/calculators/sprinklers/sprinkler-precipitation-rate-calculator ; https://lawntoolbox.com/calculators/sprinkler-precipitation-rate
 - Nozzle flow sources: https://spraynozzlesonline.com/nozzle-flow-rate-calculator/ ; https://www.spray.com/resources/sprayware-calculators-and-tools ; https://eddypump.com/calculators-tools/nozzle-flow-rate-calculator/
 - Welding and screw-conveyor tools: https://utilitiesbunker.com/tools/weld-heat-input-calculator ; https://machinistcentral.com/tools/weld-heat-input.html ; https://www.equipsilo.com/calculator/screw-conveyor-capacity-calculator/
+
+
+## 2026-11-18 — PR #111 follow-on keyword hunt: UPS runtime and adjacent battery workflows
+
+### Best provisional weak-page lead — UPS runtime calculator
+
+- Primary query family: `UPS runtime calculator`, `UPS battery backup runtime calculator`, `UPS battery runtime`, `how long will a UPS run my devices`.
+- User task: estimate how long a UPS can power a chosen collection of devices, or check whether the chosen UPS can carry their combined watt / VA load.
+- A public search result for USA Tech Deals exposes a simple estimator:
+  - Runtime (minutes) = battery Wh × 0.85 ÷ total load W × 60.
+  - When only VA is known, it estimates battery energy at about 0.5 Wh per VA.
+  - Suggested UPS VA = total load W ÷ 0.6.
+  - The page does disclose that these are estimates and mentions battery age, temperature and load variation. The limitation is the broad, fixed assumptions and simple linear Wh/W runtime model, not a verified arithmetic bug. The live page could not be fetched independently in this pass, so only its returned public page content/snippet was assessed.
+- This is a **provisional weak-page / feature-gap signal**, not a verified Google US page-one competitor. Public search-result inclusion does not prove that the page is in Google's US top 10, at a particular rank, or stable across dates/devices.
+- Better-established direct competitors make this a difficult SERP:
+  - HoldBackup reads manufacturer runtime charts for named APC and CyberPower models, does not linearly interpolate between chart points, and explains its coverage limits.
+  - Galco provides DC and AC UPS modes and accounts for factors such as Peukert effect, temperature, battery aging, usable depth of discharge and converter efficiency.
+  - CyberPower has a model-specific manufacturer runtime calculator.
+- Possible differentiators to test only if page-one weakness and demand are later verified:
+  1. A transparent generic battery-bank mode with selectable chemistry, series/parallel configuration, inverter efficiency, usable DoD, battery age/temperature and a stated Peukert treatment, with assumptions visible in the result.
+  2. A practical device-load builder that checks both UPS W and VA ratings and returns a conservative runtime range; distinguish calculated estimates from manufacturer-chart results and never imply that a model-specific chart was tested when it was not.
+- These are **not yet proven unique advantages**: Galco already covers much of the battery-model physics, while HoldBackup already combines device loads and manufacturer curves for its supported UPS models. A broader UPS model dataset would require reliable sourced runtime tables and continuing maintenance.
+- First-party US GSC cross-check: for 2026-10-18 to 2026-11-15, the available query/page export returned 327 US Web rows. The only query containing “battery” was `dc battery cable size calculator` (one impression, position 98) landing on the existing Wire Size Calculator; there were no UPS query rows. This is not evidence of demand for UPS runtime, and missing rows do not prove zero market demand.
+- No exact free monthly search volume, KD or CPC was verified. Do not invent any of these metrics.
+
+### Adjacent battery query family screened — battery charge time calculator
+
+- FreeToolCabin's page says it includes a slower final stage, but its main published formula is the constant-current capacity/current/efficiency estimate; its explanation approximates the slower stage at about half current on average. This is a coarse approximation rather than a demonstrated formula defect.
+- Ahmedonics shows chemistry-aware bulk/absorption stages and charging-current guidance. ProtoFlow supports chemistry-specific CC/CV phases and describes its taper as an estimate. These direct tools materially reduce the apparent gap.
+- No US GSC query signal for battery charge-time intent was surfaced in the inspected rows. Exact stable US top-10 placement of a weak page was not verified.
+- Decision: hold; do not build a duplicate battery charge-time tool from this evidence.
+
+### Other adjacent checks — rejected
+
+- Tile grout calculator: RoughInCalc uses named manufacturers' coverage data, tile/joint dimensions and product comparison; YardsNeeded provides manufacturer-data-sheet coverage and worked examples. No material weak-page opening established.
+- 3D-print resin cost/volume calculator: 3dprints.tools offers model-volume, support allowance, density and cost; MetriFab and 3DPrinterVerdicts cover broader production cost components such as electricity and failed-print allowance. No verified weak top-10 result or GSC demand signal.
+- Search-result checks surfaced multiple established direct tools in each cluster; no candidate here passes the page-one weakness + two differentiators gate.
+
+### Decision and controls
+
+- **Outcome: ZERO QUALIFIED BUILD CANDIDATES.** Retain `UPS runtime calculator` as the single provisional investigation lead only. Do not create a page or add a tool to the catalog yet.
+- To promote this lead, a later free check must verify a specific weak result inside Google's US organic top 10 on repeat checks, establish meaningful demand beyond a one-off impression, and demonstrate two durable advantages over both HoldBackup and Galco. If not, reject it.
+- No paid credits, paid APIs, paid trials or paid keyword metrics used. No search volume, KD, CPC, traffic forecast or ranking probability invented.
+- No tool code, page content, catalog, sitemap, internal links, staging, production, DNS or deployment changed in this research pass. This documentation entry is on the existing PR #111 branch only.
+
+### Public sources checked
+
+- USA Tech Deals UPS runtime estimator: https://usatechdeals.com/tools/ups-runtime-calculator/
+- HoldBackup UPS runtime calculator and stated manufacturer-chart method: https://holdbackup.com/ups-runtime-calculator
+- Galco UPS and battery runtime calculator: https://www.galco.com/engineering-calculators/ups-battery-runtime-calculator
+- CyberPower manufacturer UPS runtime calculator: https://www.cyberpower.com/pk/en/tools/calculator/ups
+- FreeToolCabin battery charge time calculator: https://freetoolcabin.com/battery-charge-time-calculator/
+- Ahmedonics battery charge time calculator: https://ahmedonics.com/tools/energy/battery-charge-time-calculator/
+- ProtoFlow battery charge time calculator: https://www.protoflow.ai/tools/battery-charge-time-calculator
+- RoughInCalc grout calculator: https://roughincalc.com/grout-calculator
+- YardsNeeded grout calculator: https://yardsneeded.com/grout-calculator/
+- 3dprints.tools resin cost calculator: https://3dprints.tools/calculators/resin/
+- MetriFab resin printing cost calculator: https://metrifab.com/3d-printing/resin-print-cost-calculator/
+- 3DPrinterVerdicts tool catalogue: https://3dprinterverdicts.com/tools/
