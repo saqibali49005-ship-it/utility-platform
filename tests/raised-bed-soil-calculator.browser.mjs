@@ -146,6 +146,17 @@ try {
     const sitemap = await page.request.get(`${baseUrl}/sitemap.xml`);
     assert.equal(sitemap.status(), 200);
     assert.ok((await sitemap.text()).includes('https://zemtools.com/raised-bed-soil-calculator/'));
+
+    const mulchPage = await page.request.get(`${baseUrl}/mulch-calculator/`);
+    assert.equal(mulchPage.status(), 200);
+    assert.ok((await mulchPage.text()).includes('href="/raised-bed-soil-calculator/"'));
+
+    const gravelPage = await page.request.get(`${baseUrl}/gravel-calculator/`);
+    assert.equal(gravelPage.status(), 200);
+    assert.ok((await gravelPage.text()).includes('href="/raised-bed-soil-calculator/"'));
+
+    assert.ok(await page.locator('a[href="/mulch-calculator/"]').count() >= 1);
+    assert.ok(await page.locator('a[href="/gravel-calculator/"]').count() >= 1);
   });
 
   await check('Mobile viewport has no horizontal page overflow', async () => {
