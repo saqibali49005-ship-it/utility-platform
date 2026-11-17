@@ -3461,3 +3461,35 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - **No additional PASS candidate from this round.** Do not misrepresent SERP discovery as search demand, or an isolated ranking tool as a weak competitor. The only PASS/OBSERVE signal remains the previously logged existing-page query, “conductor sizing calculator” (3 US impressions, average position 8.7); it is not permission for a new URL or another edit.
 - No tool/page, code, URL, tool catalogue, category/homepage link, sitemap entry, preview, merge, deployment, production file or DNS setting was created or changed.
 - Continue applying the user's PASS-only reporting preference. Detailed rejected leads remain internal in this log to reduce duplicate work and must not be shown in routine user-facing reports.
+
+
+## 2026-11-18 — Global-first keyword research scope correction
+
+### User direction
+- User explicitly corrected the previous US-only focus: research must be **worldwide/global**, not US-dependent.
+- Scan all countries and relevant languages; include UK, Canada, Australia, Europe, South Asia, Southeast Asia, Middle East, Africa and Latin America. Do not exclude Pakistan or any other country from global opportunity discovery.
+- US is one market among many. A candidate may pass based on a credible regional opportunity even when global aggregate demand is modest.
+- User-facing reporting must show **PASS candidates only**; keep routine rejected screening notes in the internal log.
+- Continue using free-only research and approval-first implementation process.
+
+### First global Search Console baseline
+- Connected property: `sc-domain:zemtools.com`; Google Web Search; date window **2026-08-14 to 2026-11-14**.
+- All-country query + page report returned 381 visible query/page rows; there was no country filter.
+- Query examples across worldwide searches:
+  - `fence material calculator`: 16 impressions, average position 6.8 globally.
+  - `wood fence material calculator`: 11 impressions, average position 4.6 globally.
+  - `significant figures calculator`: 9 impressions, average position 8.0 globally.
+  - `remove duplicate lines online`: 12 impressions, average position 9.6 globally.
+  - `time calculator`: 61 impressions, average position 35.2 globally.
+- Country dimension showed distribution beyond the US: examples included UK (15 impressions for `fence material calculator`, avg position 7.2), Canada; Philippines, Bahrain, Egypt, Spain, Malta and Saudi Arabia for significant-figure variants; India, Italy and Vietnam for duplicate-line variants; Brazil, Netherlands, Poland, Iraq, Turkey, Indonesia and Japan for time-related variants; Hungary and Colombia for wire-related variants.
+- These are early first-party visibility signals on **existing pages**, not proof of stable rankings, large search volumes, or approval to create near-duplicate pages. Continue protecting recent-work/observation register.
+
+### Automation scope update
+- Existing **Daily ZemTools Keyword Hunt** automation was updated in place; task ID remains `6aad9e66cfbc8191bc803549dddcb6f6`.
+- Existing schedule retained (custom 5-hour cadence; Asia/Karachi timezone).
+- New prompt requires worldwide GSC first, country/language breakdowns, regional opportunities, and awareness of non-Google search engines in markets where relevant. It also explicitly says not to exclude Pakistan or any geography from global research.
+- Free-only research, PASS-only user-facing reports, no-build/no-production-change and explicit approval gates remain intact.
+
+### Decision
+- Global scope is now the governing rule for future research. No new tool candidate is approved by this baseline alone; existing-page visibility is observation-only.
+- No website code, live URL, tool catalogue, sitemap, category/navigation, deployment or DNS was changed. This is a documentation-only note on the existing draft PR branch.
