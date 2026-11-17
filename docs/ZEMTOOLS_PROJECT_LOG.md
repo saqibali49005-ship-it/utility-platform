@@ -3334,3 +3334,28 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - Succession planting: https://seedsforgenerations.com/succession-planting-calculator-tool/ ; https://bloomos.app/calculators/succession-planting ; https://www.ufseeds.com/pages/vegetable-succession-planting-calculator-for-vegetables ; https://calendulasgarden.com/succession-planting-schedule-calculator/ ; https://gardenfieldbook.com/succession-planting-planner/
 - RV propane: https://rvdumpfinder.com/propane-calculator ; https://freedomroadliving.com/tools/rv-propane-usage-calculator/ ; https://thecampingnerd.com/tools/propane-calculator/ ; https://campingcalc.com/propane/propane-usage-calculator/
 - Trailer payload: https://www.bigloads.com/tools/trailer-payload-calculator ; https://www.towcheck.ca/calculators/trailer-payload ; https://calwise.tools/calculators/trailer-payload-calculator/ ; https://www.towcapacitylab.com/calculators/trailer-payload-calculator
+
+
+## 2026-11-18 — Follow-on free hunt: contractor micro-workflows
+
+### Scope
+- Expanded beyond generic small-business calculators into janitorial bidding, winter deicing/salt estimation and roofing edge-material takeoffs.
+- Public search discovery only; no paid metrics, no credit-consuming keyword/SERP endpoint. No reliable first-party demand metrics or independently verified Google US page-one ranking positions were obtained for these phrases.
+
+### Leads checked and decisions
+
+| Candidate | What current results already provide | Decision |
+|---|---|---|
+| Commercial cleaning / janitorial bid calculator | ClearFM provides a downloadable Excel bid workbook and detailed guide; MyCleanBid, ProveBid, GetBidClean, SealTheBid, Veltex AI, WorkloadWise, MopMath, Cleaning Proposal, Janitorial Blueprint and Pillar offer direct browser calculators. Feature coverage includes cleanable area, facility type, production rates, restroom fixtures, labor burden, visit frequency, overhead, margin, add-ons and bid/proposal outputs. | **REJECT.** Numerous recent direct competitors, including free browser tools with richer scope inputs. No repeatable weak US page-one result or two durable ZemTools advantages established. |
+| Parking lot salt / deicing calculator | SurfaceMeasure offers area, pavement-temperature rates, season stockpile, bag/ton conversion and price; Fieldwynn has salt and brine calculators with surface, temperature, event count, package and export options; ConcreteCalculate offers salt coverage. University/agency resources publish interactive or reference application-rate guidance. | **REJECT.** Existing direct tools plus temperature/material-specific environmental and safety assumptions make a generic clone both difficult to differentiate and risky to maintain. Official guidance stresses calibrated equipment and conditions-specific rates. |
+| Drip edge / ridge cap / starter strip calculator | RoofGenius directly calculates separate eaves, rakes, hips, ridges, piece overlap and bundle coverage. Other roofing takeoff tools also include starter, drip edge, ridge cap and underlayment quantities. | **REJECT.** Exact task already served by a direct calculator; no material gap found. |
+
+### Decision
+- **ZERO qualified candidates from this pass.** The commercial-cleaning lead initially looked like a niche contractor workflow, but the current search results show it is already a crowded micro-category.
+- No new page/tool, code, URL, catalogue entry, category link, homepage card, sitemap URL, internal link, preview, merge, production deployment or DNS change was created or changed.
+- Continue research-only. Do not create from a low-competition assumption; require actual demand evidence, a repeatable page-one weakness, two clear user-serving advantages and acceptable accuracy/maintenance risk before presenting a candidate for approval.
+
+### Public sources checked
+- Commercial cleaning bid tools: https://clearfm.io/commercial-cleaning-bid-calculator/ ; https://directory.mycleanbid.com/commercial-cleaning-calculator ; https://provebid.com/calculator ; https://getbidclean.com/calculator ; https://sealthebid.com/tools/cleaning-bid-calculator ; https://www.veltexai.com/tools/cleaning-bid-calculator ; https://workloadwise.com/tools/commercial-cleaning-bid-calculator ; https://mopmath.com/tools/cleaning-bid-calculator
+- Deicing and salt: https://surfacemeasure.io/parking-lot-salt-calculator ; https://fieldwynn.com/tools/field-service/deicing-salt-calculator ; https://fieldwynn.com/tools/field-service/salt-brine-application-rate-calculator ; https://concretecalculate.com/material-calculators/salt-coverage-calculator/ ; https://mnltap.umn.edu/guides/smartwintersalt/contractors/rates/howmuch ; https://www.uvm.edu/seagrant/deicing-product-application-rate-calculator/
+- Roofing edge materials: https://roofgenius.com/calculators/drip-edge-ridge-cap-calculator/ ; https://www.contruva.com/tools/roofing-calculator.html ; https://measurethenbuild.com/exterior/roofing-calculator/ ; https://materialscope.com/roofing-calculator/
