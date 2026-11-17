@@ -3493,3 +3493,32 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 ### Decision
 - Global scope is now the governing rule for future research. No new tool candidate is approved by this baseline alone; existing-page visibility is observation-only.
 - No website code, live URL, tool catalogue, sitemap, category/navigation, deployment or DNS was changed. This is a documentation-only note on the existing draft PR branch.
+
+
+## 2026-11-18 — Global-first follow-on hunt: packaging, textile production and construction workflows
+
+### Scope
+- Screened stretch-wrap usage, pallet film/cost, pipe insulation, chargeable freight weight, textile yarn/fabric production, fabric GSM and garment consumption, tile adhesive coverage, plastering, pressure-tank sizing, and gutter/irrigation tasks.
+- Public web search and all-country Search Console only. No paid keyword/SERP metrics or subscriptions.
+
+### Positive global first-party visibility signals (existing URLs only)
+- Search Console property: `sc-domain:zemtools.com`; date window **2026-08-14 to 2026-11-14**; Google Web; all countries.
+- `fence material calculator` → existing `/fence-calculator/`: **16 impressions, avg position 6.8** globally. Country split: UK 15 impressions at 7.2; Canada 1 at 1.
+- `wood fence material calculator` → same existing fence page: **11 impressions, avg position 4.6** globally. Country split: US 8 at 5.5; Canada 2 at 3; UK 1 at 1.
+- `fence lumber calculator` → same page: Canada 1 impression at position 3.
+- `duplicate line remover online` → existing `/duplicate-line-remover/`: **12 impressions, avg position 9.6** globally; observed markets include Bangladesh, India, Italy, USA and Vietnam.
+- `significant figures calculator` → existing `/calculator.html`: **9 impressions, avg position 8.0** globally, with observed impressions across Bahrain, Egypt, Spain, Malta, Philippines, Saudi Arabia and USA.
+- These are useful international visibility signals, but query counts are small and do not prove stable rankings, scaled volume or clicks. They are not approvals for duplicate localized URLs or another edit to recently changed pages.
+- Existing fence and duplicate-line tool work is protected by the anti-repetition/observation register; continue monitoring rather than re-optimizing immediately.
+
+### New-tool screening (internal outcomes)
+- **Stretch wrap usage / film-per-pallet:** direct calculators already cover geometry, overlap, prestretch, roll length, film mass and sometimes cost/calibration (ToolFoundry, The Boxes Canada, Supply Tie, MAXScanner, Countfolk, Nalyquo and MFG Calcs). No defensible gap.
+- **Yarn count / textile production:** multiple direct yarn converters and fabric consumption/GSM calculators found (TextileNotes, GlobalCalcs, TextileSuite, Scientific Converters, Sohoz Tools, Forecut, Tekstil Rehberi, Weaverine, Calculator Academy, EngicalcHub, ScanERP and others). No defensible gap.
+- **Tile adhesive, plastering and pressure tank:** manufacturer and specialist calculators already serve these tasks, often with detailed product/specification or engineering inputs. No defensible gap and/or avoidable technical risk.
+- **Freight chargeable/DIM weight:** existing international and carrier comparison calculators already cover metric/imperial units and multiple carrier divisor presets. No defensible gap.
+- **No new candidate passed** the demand, inspectable weak-page, two-differentiator, distinctness and technical-risk gates in this pass.
+
+### Decision
+- User's global-first instruction is retained; the previously US-focused schedule now instructs worldwide GSC first, all-country research, country/language splits, and relevant non-Google market awareness.
+- Keep user-facing output PASS-only. Existing-page global signals may be shown as **PASS / OBSERVE** but must not be described as new-tool approvals.
+- No page, code, URL, catalogue entry, sitemap, navigation link, preview, merge, production deployment or DNS setting was changed. Documentation-only update on existing draft PR branch.
