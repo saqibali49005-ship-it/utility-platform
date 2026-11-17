@@ -3029,3 +3029,14 @@ All metrics below are **third-party estimates**, not Google-confirmed organic tr
 - At the 2026-11-18 22:47 UTC checkpoint, the latest PR #112 commit is `9fc3e290077f4ec459607aeb75aadb7334addb14`; a fresh Foundation Check and Cloudflare isolated preview workflow were triggered. Production deploy job is skipped by PR workflow conditions; the PR remains draft, open and unmerged. Latest preview/CI final result remains pending at this checkpoint.
 - Preview branch/workers domain is isolated from `zemtools.com`; use only the PR #112 preview URL for review. Do not merge or deploy until the user explicitly approves after inspecting the final preview and all tests pass.
 - This implementation modifies no main-branch production assets. Existing tool count is 23 on the feature branch only; dependent Mulch and Spreader browser assertions were updated to expect 23 so existing test contracts stay in sync.
+
+
+### Final preview and CI verification — 2026-11-18
+- Latest implementation commit: `9fc3e290077f4ec459607aeb75aadb7334addb14`.
+- **Foundation Check:** completed successfully. Repository foundation validation, public catalog/engine contract, all engine unit tests, sitewide navigation/responsive/search/analytics/SEO checks, and all existing tool browser regression tests completed with no failing steps.
+- **Raised Bed Soil Calculator browser suite:** **11 passed, 0 failed**. Covered page metadata and schema, default example arithmetic, multi-bed aggregation, existing-fill subtraction, 100% ratio validation, metric conversion, circle geometry, bag/pricing validation, HTML-safe ingredient rendering, homepage/category/directory/catalog/sitemap discovery, and mobile overflow.
+- **Dedicated Cloudflare PR Preview workflow:** completed successfully. Raised Bed page response check passed; Duplicate Line Remover, Time Calculator, Spreader Calibration, Mulch, and Raised Bed Playwright checks all passed. The preview URL is `https://pr-112-utility-platform.saqibali49005.workers.dev`.
+- Production deploy job: **SKIPPED**. Preview cleanup job: **SKIPPED** while the PR remains open, so the isolated preview stays available for review. No deployment to `zemtools.com`.
+- Cloudflare Pages branch preview also reported successful deployment for commit `9fc3e29`: `https://feat-raised-bed-soil-mix-cal.zemtools-review.pages.dev`.
+- PR #112 remains open, draft, mergeable and unmerged. It must remain unmerged until the user reviews the preview and explicitly approves.
+- Final decision: candidate implementation is functionally and technically ready for user preview review, **not approved for production release**. After user review, any requested refinements must be made on the feature branch and re-tested before merge/deploy.
