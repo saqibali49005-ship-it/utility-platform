@@ -2389,3 +2389,93 @@ Use a repeatable, evidence-led process to improve the chance that a ZemTools pag
 - FuelEconomy.gov Trip Calculator: https://fueleconomy.gov/trip/
 - FedEx dimensional-weight calculator: https://page.message.fedex.com/weight_calculator/
 - PackageTheWorld multi-carrier dimensional-weight tool: https://www.packagetheworld.com/tools/dimensional-weight-calculator
+
+
+## 2026-11-18 — Deep US SERP verification: Brick Calculator opportunity
+
+### Exact keyword evidence
+- Primary query: brick calculator.
+- KWS Trends US / Google Web report updated 2026-11-10: estimated average monthly searches 6,600; Google Keyword Planner bucket represented as 8,100 monthly searches; third-party estimated SEO difficulty 1/100; top-of-page bid $1.05–$3.88; Google Ads Competition Index 2/100. The Ads Competition Index is advertiser competition, not organic ranking difficulty.
+- KWS estimates a May 2026 peak of 11,000 monthly searches and a much lower September value; seasonal variation matters.
+- Related estimates: brick wall calculator 650/mo (KD 28); brick wall cost calculator 190/mo (KD 3); brick and mortar calculator 150/mo (KD 7); brick paver calculator 170/mo (KD 32); fire pit brick calculator 53/mo (KD 0); brick weight calculator 67/mo (KD 5).
+- These are third-party/KWS estimates, not first-party GSC demand or guarantees. No paid keyword tools were used.
+
+### Reported US top-10 snapshot and live page inspection
+KWS Trends' 2026-11-10 US Google Web snapshot reported this top organic order:
+1. General Shale — generalshale.com/brick-calculators/
+2. BrickCalculator.co — brickcalculator.co/
+3. LimeWorks — limeworks.us/calculator/calc_brick.php
+4. Google Play brick calculator app
+5. Patron Group — patrongroup.org/tools/calc/civil-works/brick-work
+6. Consumer Builders Supply — consumersbuilderssupply.com/index.php/brick-calculator/
+7. YouTube result
+8. AWBS — awbsltd.com/brick-and-block-calculator
+9. MKB Udyog — mkbudyog.com/brick-calculator-india
+10. Hedberg Home — hedberghome.com/resources/masonry-product-calculators/
+
+### Weak-page investigation findings
+- #2 BrickCalculator.co — strong inactive-page signal. KWS still records it as result #2 in its 10 Nov snapshot. Directly opening the live URL on 18 Nov returns a Namecheap parked/auction landing page, not an operational calculator. Public search indexing still contains cached calculator copy and input details (wall dimensions, wall thickness, openings, waste, mortar and cost). This is a material index/live mismatch. Do not claim a current stable #2 position: the evidence is one dated capture, not repeated independent Google-US checks.
+- #5 Patron Group — weak content/method fit. It publishes an example rather than a clear US-native calculator. It assumes 230 × 115 × 75 mm bricks, a 10 mm joint and a 1:6 cement:sand ratio. It prints a cement-volume arithmetic typo: 0.2926 × (1/7) is approximately 0.0418 m³, not the displayed 0.425 m³. Its subsequent 1.22-bag result is closer to the smaller value, suggesting a decimal-place typo in the intermediate figure. This is a published-example defect, not proof that a runtime engine is wrong.
+- #8 AWBS — UK supplier tool, metric-only; uses standard house bricks or concrete blocks, single/double skin and a fixed 10 mm mortar joint. The inspected page describes one wall and does not show opening deduction controls. Useful for its UK market, but weaker for US-specific intent.
+- #9 MKB Udyog — India-local tool. It supports feet/metres, selected or custom sizes, mortar gap, rupee pricing, cement/sand rates and waste. Its guidance says doors/windows are not deducted, multiple walls must be calculated separately, and curved walls/columns are not handled. Its India-specific size/rates make it a weaker fit for the US query, but it is not a broken tool for its intended market.
+- #1 General Shale — established manufacturer brand, not a weak company. Its current directory lists Brick Cost and Thin Brick Cost calculators, but the linked Brick Wall Cost Calculator target is a downloadable .xls.zip file, not a browser-native interactive tool. This is a delivery-format/usability limitation for users seeking an instant web calculation.
+- #3 LimeWorks — relevant but product-specific. Its tool estimates LimeWorks NHL/Ecologic mortar and other product materials, including brick repointing/building, product, mix ratio, joint and brick dimensions. It is not a neutral multi-supplier US project takeoff.
+- #4 Google Play app — requires installation rather than an instant browser-first interaction. The app listing itself is not evidence of poor functionality.
+- #6 Consumer Builders Supply — inconclusive. The page parser exposes image/input placeholders but no readable form labels or usable output. Insufficient evidence to call it broken.
+- #7 YouTube — video format rather than a direct interactive calculator; partial result, not a broken page.
+- #10 Hedberg Home — product-coverage calculators: mortar coverage by brick size/product, stone/veneer coverage, brick count per bag and wall ties per 16 bricks. It does not expose a full neutral wall-quantity project estimate, but is a useful supplier reference.
+
+### Strong direct competitors outside the reported top ten
+- BuildByCalc (US): ten brick sizes from BIA tables; opening-area deduction; wall thickness; waste; mortar volume; premix bags; masonry cement and sand; user-entered prices; copy/share/print; examples and sources. Strong one-wall estimator. The inspected form did not show bond-pattern selection or multi-wall project list.
+- BuildersCount (US): bricks or blocks; modular/queen/king/utility; wall or brick-count input; doors/windows; independent brick and mortar waste; Type N/S; water, premix, cement/sand, price and sources.
+- Metre2: browser tool with US and other regional presets/custom sizes; multiple named wall sections; solid/cavity walls; outer/inner leaves; wall ties, corners/returns, mortar, cement/sand, prices, pack counts, course checks and HTML export. This is a capable project-level competitor and defeats simplistic differentiation based only on multi-wall totals, cavity walls, ties, coursing, procurement or export.
+- Other current tools include CalcBuilt, NumberBench, HomeEquityMath, Calk-USA, MoneyDeck and YardsAndTons. Several already support US sizes, openings, waste, mortar bags and cost breakdowns. A new ZemTools page must compare against these, not only the ten results in the KWS snapshot.
+
+### Distinct feature-gap assessment
+- A basic US brick calculator (one rectangular wall, common brick size, opening area, 5–10% waste and mortar estimate) would be a duplicate. BuildByCalc, BuildersCount, Metre2, CalcBuilt and others already cover much of it.
+- A simple multi-wall takeoff is not unique: Metre2 supports multiple wall sections, whole-job totals, cavity walls, returns, ties, courses and export.
+- An editable US materials bill of quantities is not unique: BuildersCount and BuildByCalc already provide bricks, mortar, cement/sand and user-entered costs.
+- One potential distinctive feature remains worth testing: bond-pattern-aware quantity corrections. The Brick Industry Association's Technical Note 10 discusses correction factors for bonds incorporating headers (for example, common bond) beyond ordinary running/stack bond base quantities. The inspected direct competitor forms did not show a user-selectable bond-pattern correction workflow. This must be designed and checked against the exact BIA tables; do not improvise factors.
+- A second possible feature to test is a per-wall takeoff with named opening schedules and pattern/coursing breakdowns. However, Metre2 already has multi-wall sections and a coursing check, and BrickCalculator.co's cached version exposed individual opening controls. This is not yet a proven durable advantage.
+- Generic claims such as “more accurate”, “better UI”, “more detailed FAQ” or “all-in-one” are not differentiators. Proposed advantages must be implemented and compared directly with BuildByCalc, BuildersCount and Metre2.
+
+### Secondary query decisions
+- Brick wall cost calculator — estimated 190/mo, KD 3. BuildRefs, HomeEquityMath, RemodelingExpense, Brick Industry Association and Angi cover cost/material/labour, wall types, columns/footings, state/regional prices or cost ranges. Do not create a separate URL; cost mode may be a supporting feature within a qualified brick page.
+- Fire pit brick calculator — estimated 53/mo, KD 0. SwiftTools, BuildValu, BrickCalculator.info and Backyard Toasty already calculate round/square rings, courses, joints, waste and some cost, with firebrick/refractory mortar cautions. Do not create a duplicate from low KD alone.
+- Brick weight calculator — estimated 67/mo, KD 5. Calculator Academy supports dimensions, density, void fraction, quantity, payload limits and unit conversion. No material gap; no separate tool recommended.
+- Brick patio calculator — estimated 170/mo, KD 32. Direct patio calculators include rectangles/circles, paver patterns, base gravel, sand, edging and cost. This is distinct from wall brickwork and needs separate research if ever considered; no build proposed here.
+
+### First-party GSC and market evidence
+- Connected Search Console: sc-domain:zemtools.com; Web; United States; 2026-10-18 to 2026-11-15. The export returned 327 US query rows, but zero rows containing brick, mortar or masonry.
+- This does not prove no US demand; it means ZemTools has no surfaced first-party query evidence in the available export.
+- External search estimates and one SERP snapshot warrant investigation, but do not establish rankability on their own.
+
+### Final decision — priority lead for further validation, not build approval
+- The weak-page investigation trigger is satisfied: a reported #2 result now resolves to a parked auction page; #5 has a published intermediate arithmetic typo and non-US method; #8 and #9 are respectively UK- and India-localized for a US query. The report is dated 2026-11-10; stable current US positions have not been independently repeated.
+- Brick Calculator remains the single priority investigation lead, but is NOT approved for implementation. Direct competition outside the top ten is strong and a generic estimator would be a duplicate. Bond-pattern-aware BIA corrections look like one potential differentiator, but a second durable advantage over Metre2 / BuildByCalc / BuildersCount has not been proved.
+- Before build approval, the next free gate must: (1) obtain at least one additional independent/repeat US SERP capture and record date/device; (2) verify exact BIA bond correction factors and establish a second meaningful advantage that the strongest competitors do not already provide; (3) prepare a tested feature comparison and small calculation prototype against known BIA examples.
+- If these gates fail, retain HOLD and do not create a URL. No claim of easy top-10 or top-5 likelihood is justified.
+- No paid SEO credits/APIs, trials or services used. No unverified volume/KD/CPC or ranking probability represented as first-party fact. No source code, tool page, category, catalog, sitemap, internal links, staging, production, DNS, merge or deployment changed.
+
+### Public sources checked
+- KWS Trends US Brick Calculator report / US Google Web snapshot (2026-11-10): https://www.kwstrends.com/keywords/us/brick-calculator
+- BrickCalculator.co live direct fetch (currently Namecheap parked page): https://brickcalculator.co/
+- General Shale directory: https://generalshale.com/brick-calculators/
+- General Shale linked calculator spreadsheet: https://generalshale.com/wp-content/uploads/2020/08/Brick-Wall-Cost-Calculator.xls.zip
+- LimeWorks: https://www.limeworks.us/resources/brick-calculator/
+- Patron Group: https://www.patrongroup.org/tools/calc/civil-works/brick-work
+- Consumer Builders Supply: https://www.consumersbuilderssupply.com/index.php/brick-calculator/
+- AWBS UK: https://www.awbsltd.com/brick-and-block-calculator
+- MKB Udyog India: https://www.mkbudyog.com/brick-calculator-india
+- Hedberg Home: https://www.hedberghome.com/resources/masonry-product-calculators/
+- BuildByCalc: https://buildbycalc.com/brick-calculator/
+- BuildersCount: https://builderscount.com/mortar-calculator/
+- Metre2: https://www.metre2.co.uk/brickblockcalculator.html
+- CalcBuilt: https://www.calcbuilt.com/brick-calculator/
+- NumberBench: https://numberbench.com/brick-calculator
+- HomeEquityMath: https://homeequitymath.com/brick-calculator
+- Calk-USA: https://www.calk-usa.com/calculator/brick/
+- Brick Industry Association Technical Note 10: https://www.gobrick.com/media/file/10-dimensioning-and-estimating-brick-masonry.pdf
+- Fire-pit calculators: https://swiftoolsapp.com/fire-pit-brick-calculator/ ; https://buildvalu.com/calculators/concrete-masonry/fire-pit-brick-calculator/ ; https://brickcalculator.info/brick-fire-pit-calculator/ ; https://backyardtoasty.com/fire-pit-brick-calculator/
+- Brick weight calculator: https://calculator.academy/brick-weight-calculator/
+- Brick wall cost sources: https://buildrefs.com/cost-estimators/concrete-masonry/brick-wall-cost-calculator/ ; https://homeequitymath.com/brick-wall-cost-calculator ; https://www.remodelingexpense.com/costs/cost-of-brick-walls/ ; https://www.gobrick.com/resources/square-foot-pricing
