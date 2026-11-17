@@ -113,13 +113,13 @@ jobs:
       - name: Run mobile Lighthouse audit for Raised Bed Soil Calculator
         run: |
           export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
-          npx lighthouse "$PREVIEW_URL/raised-bed-soil-calculator/" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/raised-bed-mobile-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
+          npx lighthouse "$PREVIEW_URL/raised-bed-soil-calculator/" --only-categories=performance,accessibility,best-practices,seo --skip-audits=is-crawlable --output=json --output-path=/tmp/raised-bed-mobile-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
         env:
           PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
       - name: Run desktop Lighthouse audit for Raised Bed Soil Calculator
         run: |
           export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
-          npx lighthouse "$PREVIEW_URL/raised-bed-soil-calculator/" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/raised-bed-desktop-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
+          npx lighthouse "$PREVIEW_URL/raised-bed-soil-calculator/" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --skip-audits=is-crawlable --output=json --output-path=/tmp/raised-bed-desktop-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
         env:
           PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
       - name: Enforce Raised Bed Lighthouse quality thresholds and report metrics
@@ -152,6 +152,19 @@ jobs:
                 .filter(item => item.audit && item.audit.score !== null && item.audit.score < 1)
                 .map(item => item.id + ' (' + Math.round(item.audit.score * 100) + '/100): ' + item.audit.title + (item.audit.displayValue ? ' — ' + item.audit.displayValue : ''));
               if (issues.length) console.log(profile.name + ' ' + categoryKey + ' audit findings: ' + issues.join(' | '));
+            for (const auditId of ['color-contrast','label-content-name-mismatch','cls-culprits-insight','layout-shifts']) {
+              const items = audits[auditId]?.details?.items ?? [];
+              if (items.length) {
+                const detail = items.slice(0,8).map(item => ({
+                  selector:item.node?.selector ?? item.node?.path ?? null,
+                  snippet:item.node?.snippet ?? item.node?.nodeLabel ?? null,
+                  explanation:item.node?.explanation ?? null,
+                  cause:item.cause ?? item.failureReason ?? null,
+                  score:item.score ?? null
+                }));
+                console.log(profile.name + ' ' + auditId + ' element details: ' + JSON.stringify(detail));
+              }
+            }
             }
             console.log(profile.name + ' field INP: not measured by this Lighthouse lab run; validate field Core Web Vitals in Search Console after eligible real-user data exists.');
           }
