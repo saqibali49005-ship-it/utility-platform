@@ -161,3 +161,101 @@ Official policy sources:
 8. Continue to use only free sources. The user's 2026-11-17 zero-paid operating rule remains in force: no SEO credits, paid KD/volume/CPC, paid SERP/API calls, paid crawlers, trials or upgrades.
 
 **Decision:** Adopt this reference-led method. Keep this register as a research reference. No existing tool was edited; no new tool was approved or built; no production, sitemap, source-code or deployment change was made.
+
+
+## 2026-11-18 — Deeper live re-check of all six reference queries
+
+This section is a new live public-web review made on 2026-11-18. It supplements, rather than rewrites, the earlier GSC movement register. The exact GSC query phrases are not all proven to have been the original hand-picked target seeds: the 2026-11-17 page audit maps the main pages to `wire size calculator`, `time calculator` and `significant figures calculator`; the six phrases here are observed query/page variants associated with those pages. The canonical log does **not** contain a preserved original keyword shortlist or original SERP/KD snapshot from the date they were selected.
+
+### 1) `cable calculator`
+
+- **Intent:** ambiguous/moderately broad. Searchers may mean cable sizing, cable length, voltage drop, resistance or a trade/industry-specific cable calculation.
+- **US demand/KD:** no reliable exact US search-volume or SEO-KD figure was found for this exact phrase in the free public sources checked. A UK-only public database surfaced 5,400 monthly searches and SEO difficulty 21 for this phrase, but that is **UK data and must not be presented as US opportunity evidence**.
+- **Live competing results:** Syston presents a suite covering DC voltage drop, wire gauge/current review and conduit fill; Atlas Copco has a cable sizing tool for generators/compressors; Apokris offers cross-standard cable size selection (IEC/NEC/GB), copper/aluminium, single/three phase, temperature, grouping and voltage-drop settings; other specialist wire-sizing tools also appear.
+- **Visible weakness/gap:** the phrase itself has mixed intent. A single generic cable calculator would be hard to position clearly. The public results include specialist tools with strong technical scope; no defensible broad SERP weakness was established.
+- **Assessment:** **high/ambiguous competition; poor standalone reference target.** Use only as a clue that specific cable-sizing problems have tool intent; do not clone a generic cable calculator.
+
+### 2) `wire size calculator dc`
+
+- **Intent:** clear practical DC conductor-sizing task, usually for a low-voltage circuit, solar, RV, marine, battery or other DC run; users need a recommended wire size from current/power, voltage, cable length, conductor and acceptable voltage drop.
+- **US demand evidence:** the free SEODATA public report returned `wire size calculator` at about **9,900 US searches/month** (report says Google Ads API; report updated 2026-07-25) and `dc wire size calculator` at about **1,600/month** (updated 2026-05-18). A related-phrase list gives around **1,300/month** for the exact order `wire size calculator dc`. These are third-party Google Ads-derived volume estimates, not GSC impressions and not exact future traffic.
+- **Competition metric caution:** SEODATA's 0.1 and 0.01 figures are Google Ads competition values, not organic SEO KD. No free organic KD score for the exact DC phrase was verified here. Do not call this “low SEO competition” just because Ads competition is low.
+- **Live competitors/features:** Engyna supports DC/AC, current or power input, length, material, temperature, allowed voltage drop, mm²/AWG/kcmil and an ampacity cross-check; WireSizes covers NEC-based wire size, voltage drop, ampacity, derating, equipment grounding, EV, AC, pool pump and other equipment contexts; Green Engineering Tools targets 12V/24V/48V and solar/camper/boat runs and exposes required size, voltage drop, maximum length/current and power-loss modes; FixFaults includes DC/AC voltage drop and NEC 3% checks.
+- **Visible weakness/gap:** the results are not thin or obviously neglected. They already provide multi-mode sizing, standards, dual units and worked calculations. Electrical correctness and jurisdiction-specific limits raise the trust bar. A simple solar/12V re-skin would not be enough.
+- **Assessment:** **strong user demand; organic competition high/specialist; no broad SERP weakness demonstrated.** This is a good example of a query family with clear intent and real demand, but not proof that its market is easy to enter.
+
+### 3) `wire calculator`
+
+- **Intent:** less precise than `wire size calculator`; current public results resolve mostly toward electrical wire sizing, voltage drop, conductor/ampacity and electrical calculations, but the phrase could have other meanings.
+- **US demand/KD:** no exact phrase-specific US volume or organic KD was verified from free public sources in this pass.
+- **Live competing results:** WireCalculator describes NEC table-based wire sizing, breaker protection, ampacity constraints, voltage drop, copper/aluminium, and explicitly documents code-rule scope and limitations; WireSizes offers a broad NEC calculator suite; other results include manufacturer and specialist tools.
+- **Visible weakness/gap:** the term is broad and competitors show credible technical depth. A page targeting only the phrase without a precise user task would have weak intent focus. No material page-one weakness was proven.
+- **Assessment:** **high competition / broad phrase.** Treat it as a semantic query pattern, not a separate build target.
+
+### 4) `time calculator`
+
+- **Intent:** broad umbrella; may mean add/subtract durations, compare clock times, time cards, time clocks, work hours, dates and time zones. The phrase mixes several different user tasks.
+- **US demand/KD:** KWsTrends reported about **610,000 average US monthly searches** and **SEO difficulty 77/100 (high)** for `time calculator`, report updated 2026-11-07. Google Ads data on the same report shows a low advertiser-competition index; that does not negate the high organic SEO difficulty.
+- **Live SERP:** reported top organic mix includes Calculator.net (domain report score 89), CalculatorSoup (80), TimeandDate (100), Omni Calculator (84), but also CalculateHours (47) and TimeRewards (40). This indicates large incumbents plus a few smaller specialist entries.
+- **Competitor features:** Toggl combines clock-time/date ranges, multiple time blocks, break deductions, decimal-hour output and CSV export. MiniWebTool supports add/subtract, time-between, date/time addition, pasted lists and overnight spans. TimeMath supports multiple rows, subtraction, multiplication, pasted lines, decimal and total minutes.
+- **Visible weakness/gap:** broad intent ambiguity and incumbents with very strong authority make the head term difficult. There is no obvious general-feature gap. The specific time arithmetic task can, however, have lower-competition sub-intents.
+- **Assessment:** **very high head-term competition despite large demand.** It is a useful caution against choosing a broad high-volume keyword without narrowing its task.
+
+### 5) `three significant digits calculator`
+
+- **Intent:** likely an exact-language variant of significant-figures counting/rounding, but “digits” and “figures” phrasing may differ by searcher. The GSC result maps to the existing Significant Figures calculator; it is not proof of a unique separate task.
+- **US volume/KD:** no reliable separate metric was surfaced for the exact wording `three significant digits calculator`. The closest measured related variants are `3 significant figures calculator` (~170 US searches/month, KD 31) and `three significant figures calculator` (~150/month, KD 36).
+- **SERP:** the live broader `significant figures calculator` report shows both established sites and smaller niche calculator domains in the top ten. This is a mixed-authority SERP, not an empty SERP.
+- **Visible weakness/gap:** no separate “three significant digits” tool/page is justified. It would likely be a synonym/parameter variant of the existing tool and risk keyword cannibalization or doorway-like duplication.
+- **Assessment:** **moderate related-term competition, small exact long-tail demand, excellent intent clarity but not a standalone page opportunity.**
+
+### 6) `three significant figures calculator`
+
+- **Intent:** educational/calculation intent: count figures, round to N significant figures, and potentially apply precision rules to arithmetic.
+- **US demand/KD:** KWsTrends reports `significant figures calculator` at about **7,300 US average monthly searches** and **SEO difficulty 37/100 (moderate)**, updated 2026-11-14. Its related-term table reports `three significant figures calculator` at about **150/month, KD 36**, and `3 significant figures calculator` about **170/month, KD 31**. `rounding significant figures calculator` is about **120/month, KD 0** in that same dataset. These are third-party estimates, not a promise of traffic or rankings.
+- **Search intent:** the report classifies the parent term's related intent terms as informational. The specific tool action is immediate counting/rounding, often in a school, chemistry, physics or lab context.
+- **Live SERP:** the reported US top organic mix includes sigfigscalculator.com (domain report score 13) at #1, CalculatorSoup (80), Omni Calculator (84), Pearson (77), significantfigscalculator.org (29), Ostermiller (39), and sigfigcalculators.com (8), among others. Smaller specialist domains appearing near the top is a meaningful visible opening, though scores from this data provider are directional indicators, not Google ranking factors.
+- **Competitor quality:** Pearson's tool already supports counting, rounding, arithmetic, digit-by-digit explanation, step-by-step solutions, scientific notation and worked examples. Other specialist pages include ambiguity handling for trailing zeros and local/private calculation. So the gap is not “competitors lack features”; the opening is that some smaller, focused pages also appear in the SERP, and this is a moderate-KD topic rather than an entirely authority-locked one.
+- **Assessment:** **best of the six as a pattern reference**: clear tool intent, meaningful US demand, moderate SEO difficulty and a mixed-authority SERP. It remains one task on the existing page, not permission to create another sig-fig synonym page.
+
+## Overall judgement from the six re-checks
+
+| Reference cluster | Demand signal | Organic competition / SERP | Main gap or weakness | Use as reference |
+|---|---|---|---|---|
+| Cable calculator | Exact US volume not verified; UK-only estimate not transferable | Mixed broad/technical SERP | Intent ambiguity; many specialist competitors | Low |
+| DC wire sizing | ~1,300–1,600 US monthly related-term estimates; broad wire-size head ~9,900 | High/specialist; standards-rich competitors | No clear general feature gap; safety/trust bar | Medium (clear task pattern only) |
+| Wire calculator | Exact US volume/KD not verified | Broad, many established technical tools | Ambiguous phrase, no clear feature gap | Low |
+| Time calculator | ~610k US monthly; KD77 | Very competitive head SERP, large authorities | Broad intent; narrower duration task looks easier | High as a contrast / long-tail pattern |
+| Three significant digits calculator | Exact wording volume not verified; related sig-fig variants ~150–170 | Moderate/mixed SERP | Synonym overlap; no separate page | Medium |
+| Three significant figures calculator | Parent ~7.3k/month KD37; exact long-tail ~150/month KD36 | Mixed authority; small niche sites visible | Need better-than-basic precision explanations, not another synonym page | **Highest pattern reference** |
+
+### What we can now safely infer about the earlier keyword selection
+
+- The **primary intent choices** in the existing page audit were coherent: wire sizing, time arithmetic and significant-figure calculation all correspond to genuine tasks and existing tools.
+- The six visible phrases are **queries Google surfaced for those landing pages**, not a complete preserved record proving the original seed list or the exact competition scores that were seen at selection time.
+- The current data suggests the selection likely benefited from a mix of strong utility intent and narrower query variants. It does **not** prove that the broad head terms were low competition at launch.
+- Do not transfer Google Ads competition values into SEO difficulty. Do not compare the UK `cable calculator` estimate to US Search Console.
+- No conclusion is made about “chance of ranking” as a percentage. The evidence supports qualitative potential only.
+
+### Public evidence checked (live, 2026-11-18)
+
+- KWsTrends US report — time calculator: https://www.kwstrends.com/keywords/us/time-calculator (updated 2026-11-07)
+- KWsTrends US report — time duration calculator: https://www.kwstrends.com/keywords/us/time-duration-calculator (updated 2026-11-09)
+- KWsTrends US report — significant figures calculator: https://www.kwstrends.com/keywords/us/significant-figures-calculator (updated 2026-11-14)
+- SEODATA US report — wire size calculator: https://www.seodata.dev/keyword/wire-size-calculator (updated 2026-07-25; Google Ads-derived data)
+- SEODATA US report — DC wire gauge calculator: https://www.seodata.dev/keyword/dc-wire-gauge-calculator (updated 2026-05-18; Google Ads-derived data)
+- WireSizes calculator suite: https://wiresizes.com/calculators
+- Engyna wire size calculator: https://engyna.com/tools/wire-size-calculator
+- Green Engineering Tools DC wire-size calculator: https://greenengineeringtools.com/electrical/dc-wire-size-calculator
+- WireCalculator methodology/about: https://wirecalculator.com/about
+- Syston cable calculators: https://www.systoncable.com/calculators/
+- Apokris cable sizing calculator: https://www.apokris.com/en/cable-calc
+- Atlas Copco electric cable sizing calculator: https://www.atlascopco.com/en-us/rental/resources/calculation-tools/electric-cable-sizing-generator-calculator
+- Toggl time-duration calculator: https://toggl.com/online-tools/time-duration-calculator
+- MiniWebTool time calculator: https://miniwebtool.com/time-calculator/
+- TimeMath calculator: https://timemath.tools/time-calculator
+- Pearson significant-figures calculator: https://www.pearson.com/channels/calculators/significant-figures-calculator
+- Google Search people-first guidance: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Google Search spam policies: https://developers.google.com/search/docs/essentials/spam-policies
+
+**Research-only decision:** No new calculator is approved or built from this review. Do not duplicate any of the six reference phrases as new pages. Use the verified patterns for a separate search-intent concept. No paid SEO credits/API calls were used.
