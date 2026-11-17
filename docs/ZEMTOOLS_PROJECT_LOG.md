@@ -2249,3 +2249,58 @@ The following are qualitative public search-result checks. They do not constitut
 - Research and documentation only. No website code, tool page, formulas, metadata, catalog, category, navigation, Related Tools section, sitemap, GA4 setting, feature implementation branch, preview or production deployment changed.
 - All existing observation locks and the zero-paid operating rule remain in force.
 - This record is appended to the existing documentation-only Top-10-first PR #105 branch. PR #105 remains open/unmerged; production deployment remains unauthorized and must stay skipped.
+
+
+## 2026-11-17 — Fresh Top-10-first keyword screen: production, network, packaging and material-planning tasks
+
+### First-party Search Console checks
+- Continued with new task families not included in previous no-build batches: sump-pump cycling, embroidery thread consumption, screen-print ink estimation, wood movement, PoE power budgets, wallpaper pattern matching, label-roll sizing and pallet layer patterns.
+- Connected Search Console property: `sc-domain:zemtools.com`; Web search; **Pakistan excluded**; final 90-day query/page report for **2026-08-14 to 2026-11-14**.
+- Each targeted query filter — `sump basin`, `sump pump cycle`, `embroidery thread`, `screen printing ink`, `wood movement`, `PoE power budget`, `wallpaper pattern repeat` and `label roll` — returned **0 rows**.
+- This is absence of visible ZemTools query evidence in this window, not evidence that market demand is zero. Exact search volume, KD, CPC and ranking probability remain unknown. No paid tools or credits were used.
+
+### Fresh public-result screen — no candidate qualified
+Public results below are qualitative competitor checks, not a location/device-controlled Google rank report.
+
+| Candidate task | Direct-result competition / gap check | Decision |
+|---|---|---|
+| Sump basin cycle time / starts-per-hour estimator | Pumpendium has a dedicated basin-cycle calculator and guide; InstrumentationBlog has the reverse wet-well working-volume / maximum-starts calculation; HomeTally has measured pit storage and cycling; PumpCalcs and LogicCommons cover sump sizing with cycle estimates. | **NO-BUILD** — the apparent single-result niche expands into several current direct or adjacent tools, including reverse sizing. No two durable unserved workflows remain. |
+| Embroidery thread consumption / cones and bobbins | Stitch Tuner directly estimates top and bobbin thread plus cone/bobbin counts from stitch count; AMANN offers embroidery production time based on stitch count, machine speed, quantity and machine heads. | **NO-BUILD** — a direct thread-consumption tool already covers the likely differentiators; supplier-specific consumption is also highly dependent on design, stitch type, trims and machine settings. |
+| Screen-print ink usage / job costing | Screenprintcalc estimates measured ink-per-impression, handling allowance, setup/tool reserve and cost; BentoUtils estimates by print area, colours, mesh, ink type and underbase; BuildFigure and 4Calculators provide film-deposit / coverage approaches. | **NO-BUILD** — several exact tools already serve both measured-run and geometry-estimate workflows. A further calculator would need validated ink/mesh deposition data that cannot safely be inferred from generic defaults. |
+| Wood movement across grain | WoodshopMath, Sawdust Math and Woodworking Commissions publish direct seasonal movement calculators with species/shrinkage coefficients, board width, grain orientation and moisture swing. | **NO-BUILD** — three current exact-task tools already expose the core species/orientation workflow and cite the Wood Handbook. |
+| PoE switch power budget | Radiatus, ItsyTools, LowVoltCalc, DCIM Professionals and NLC provide PoE budget calculators; current competitors cover port counts, IEEE class, per-port limits, cable loss, reserve, thermal derating and/or device lists. | **NO-BUILD** — multiple specialist tools already cover the credible differentiators. Standards and cable-loss calculations also require careful electrical validation. |
+| Wallpaper roll / pattern-repeat quantity | openWorkstand, DIY Material Math, MeasureHaven, BasedFrame, CalcRocket, PasteZap, CalcGallery, BeTheMesh, QuantityWise, 4Calculators and others already provide strip/drop-based pattern-repeat calculations, with some handling half-drop, openings, offcuts or costs. | **NO-BUILD** — heavy direct-tool saturation; no defensible product gap. |
+| Label-roll length / outside diameter / max quantity | Northern Labels and Pack Canada directly calculate label count, web width, repeat, core and liner/material thickness to estimate roll length or outside diameter / reverse quantity. | **NO-BUILD** — the exact manufacturing geometry task is already served by multiple direct supplier tools; no two durable differentiators established. |
+| Pallet case pattern / cases per layer and stack | Grimaldi Engineering, Teal Packaging, Palletly and Netray already provide case orientation, cases per layer, stack height/weight and/or alternative patterns. | **NO-BUILD** — current direct tools cover the central workflow; true mixed/interlocked stability optimization is a substantially different engineering problem. |
+| Round/rectangular HVAC duct equivalence | Intrysys provides the equivalent-size formula; Eastern Sheet Metal adds CFM, velocity, friction rate and total friction; current ASHRAE Handbook material documents the same design basis. | **NO-BUILD** — authoritative reference and capable direct tools already exist; no unmet simple conversion workflow identified. |
+| Aquarium GH/KH water change / remineralizer | TheAquariumCalculators combines post-change GH, tap/RO blend and product-parameter dosing; DoseMyTank supplies current manufacturer-specific GH/KH references and warns against conflating products and parameters. | **NO-BUILD** — direct tools already cover the workflow, and dosing advice depends on exact product chemistry and test measurements. |
+
+### Existing-page evidence surfaced separately — do not misclassify as new tools
+- OpenSEO's free Search Console suggestions surfaced `workday calculator`, `raceway fill calculator`, `wire amp calculator` and `time calculator b` as terms associated with existing pages. A Pakistan-excluded 90-day query/page check returned:
+  - `workday calculator` → `/business-hours-calculator/`: **1 impression**, average position **5**.
+  - `raceway fill calculator` → `/conduit-fill-calculator/`: **1 impression**, average position **14**.
+  - `wire amp calculator` → `/wire-size-calculator/`: **1 impression**, average position **19**.
+  - `time calculator b` → `/time-calculator/`: **1 impression**, average position **4**.
+- These are very small impressions and not stable ranking proof. They are existing-page query variants, not authorization to add duplicate pages or reopen locked tools. Do not call a single impression a Top-10 win or start an optimization pass without additional evidence.
+
+### Decision
+- **Outcome: NO NEW TOOL APPROVED from this batch.** Do not build sump-cycle, embroidery-thread, screen-print-ink, wood-movement, PoE-budget, wallpaper-repeat, label-roll, pallet-pattern, HVAC-duct-equivalence or aquarium GH/KH pages based on this evidence.
+- Low search volume alone is not a moat; a niche needs visible user intent and at least two durable ways to outperform direct results. Where competitors already solve the core task, maintain no-build.
+- Continue to prioritize a stable, non-branded US Top-10 result and actual organic clicks / successful tool use over increasing page count. No exact market volume, keyword difficulty, CPC or rank probability is claimed.
+
+### Public sources checked
+- Sump cycles: https://pumpendium.com/tools/sump-basin-cycle-calculator/ ; https://www.instrumentationblog.in/calculators/level/sump-pump-cycle-time-calculator/ ; https://hometally.win/en/calculators/sump-pit-cycle-screen ; https://pumpcalcs.com/calculators/sump-pump-sizing/ ; https://www.logiccommons.com/calculators/sump-pump-sizing-calculator
+- Embroidery: https://stitchtuner.com/tools/thread-usage-calculator/ ; https://www.amann.com/knowledgehub/calculate/embroidery/
+- Screen printing: https://screenprintcalc.com/ink/ ; https://bentoutils.com/apps/screen-print-ink-calculator/ ; https://buildfigure.org/screen-print-ink-coverage-calculator ; https://4calculators.com/calculators/screen-print-ink-usage-calculator/
+- Wood movement: https://www.woodshopmath.com/tools/wood-movement-calculator ; https://sawdustmath.com/tools/wood-movement-calculator/ ; https://woodworkingcommissions.com/tools/wood-movement/
+- PoE: https://online-tools.radiatus.com/tools/poe-power-budget-calculator ; https://itsytools.com/poe-budget/ ; https://lowvoltcalc.com/poe-budget/ ; https://www.dcimprofessionals.com/tools/security-surveillance/poe-power-budget/ ; https://www.nlc.com.sa/tools.html
+- Wallpaper: https://www.openworkstand.com/wallpaper-calculator ; https://diymaterialmath.com/wallpaper-calculator/ ; https://www.measurehaven.com/wallpaper-calculator/ ; https://www.basedframe.com/free-tools/wallpaper-calculator ; https://www.calcrocket.com/calculators/wallpaper-calculator
+- Label rolls: https://northernlabels.co.uk/technical-help/roll-size-calculator/ ; https://packcanada.ca/roll-label-length-calculator/
+- Pallet: https://engineeringgrimaldi.com/tools/pallet-pattern-calculator ; https://tealpackaging.com/tools/pallet-calculator/ ; https://palletly.org/cases-per-pallet-calculator/ ; https://netray.co/tools/pallet-pattern-cases-per-layer-and-pallet-calculator
+- Duct: https://www.intrysys.com/tools/hvac/duct-size-calculator/round-to-rectangular ; https://www.easternsheetmetal.com/Tools/Equivalent-Round-Duct-Calc-App ; https://handbook.ashrae.org/handbooks/F25/SI/F25_Ch21/F25_Ch21_si.aspx
+- Aquarium: https://www.theaquariumcalculators.com/calculators/water-change-gh-kh-calculator/ ; https://dosemytank.com/gh-kh-remineraliser-water-calculations.html
+
+### Work status and release safety
+- Research and documentation only. No production code, tool pages, formulas, metadata, catalog, categories, navigation, Related Tools section, sitemap or analytics settings changed.
+- No feature implementation branch or preview was created. Production was not touched.
+- This entry is appended to the existing documentation-only Top-10-first PR #105 branch. PR #105 remains open and unmerged; production deployment remains unauthorized.
