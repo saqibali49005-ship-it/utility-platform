@@ -2304,3 +2304,52 @@ Public results below are qualitative competitor checks, not a location/device-co
 - Research and documentation only. No production code, tool pages, formulas, metadata, catalog, categories, navigation, Related Tools section, sitemap or analytics settings changed.
 - No feature implementation branch or preview was created. Production was not touched.
 - This entry is appended to the existing documentation-only Top-10-first PR #105 branch. PR #105 remains open and unmerged; production deployment remains unauthorized.
+
+
+## 2026-11-17 — Fresh Top-10-first keyword screen: caption QC, cabinet production and workshop calculators
+
+### First-party Search Console checks
+- Screened new exact-task families outside the earlier research batches: subtitle/caption CPS quality control, cabinet edge-banding totals, laser kerf calibration, concrete maturity monitoring, pool/aquarium filter turnover, pipe insulation, water-softener salt/regeneration, drywall fastener spacing and related shop tasks.
+- Connected Search Console property: `sc-domain:zemtools.com`; Web search; **Pakistan excluded**; final 90-day query/page data for **2026-08-14 to 2026-11-14**.
+- Targeted filters for `edge banding`, `edge band`, `laser kerf`, `subtitle`, `caption reading speed`, `concrete maturity`, `pool turnover`, `pipe insulation`, `softener salt` and `drywall screw` each returned **0 rows**.
+- These zero-row results establish no surfaced ZemTools query signal for those exact phrases during this period; they do not establish zero market demand. Search volume, KD, CPC and ranking probability remain unknown. No paid tools, paid credits or subscriptions were used.
+
+### Public-result competitor screen — no new tool qualified
+This is a qualitative public-result check, not a stable, location/device-controlled Top-10 rank tracker.
+
+| Candidate task | Direct-result findings | Decision |
+|---|---|---|
+| Subtitle CPS / SRT-VTT reading-speed quality check | ToolCMB, CueCheck, A2Z Tools, AriaDEV, Small Video Tools, TooLongToListen, SceneDub, Supreminders, Subtidy, Caption Plug and others already parse timed caption files and report cue-level CPS, line length, thresholds and downloadable reports. | **NO-BUILD** — the exact workflow is served by multiple free, client-side, file-based checkers; a new parser/checker would be a clone absent a separate validated differentiator. |
+| Cabinet edge-banding length and quantity | Berta Store has a focused panel/edge calculator with per-part exposed-edge selection and waste; moducut offers a dedicated edge-banding calculator; CutRun and Tektonis include edge banding per part, CSV/Excel parts lists, material planning and cutting plans. | **NO-BUILD** — both focused tools and broader cabinet/cut-list suites already serve the core workflow. |
+| Laser kerf measurement and joint compensation | LBplugins has a kerf calculator with multiple measurement methods, material presets and joint compensation; Laser Generator Studio and sparq.tools have kerf calibration/test workflows; Beam Settings provides kerf and joint-fit formulas. | **NO-BUILD** — credible specialist tools cover measurement and compensation, and the task overlaps the previously rejected box/finger-joint family. Do not reopen it as a new page. |
+| Concrete maturity / equivalent age | ToolFoundry has a reviewed Nurse-Saul calculator with reverse targets and clear limitations; Pavement Interactive provides an ASTM C1074-focused multi-reading temperature-history tool with Nurse-Saul / Arrhenius options and mix maturity-strength curve workflow. | **NO-BUILD** — a trustworthy strength estimate requires a maturity-strength relationship calibrated for the actual concrete mixture. A generic temperature-time calculator would be easy to clone but unsafe to present as a strength release result; existing tools already cover the relevant method. |
+| Hydraulic cylinder force / speed | Toolipedia, Kod5, Clogik, Zerdly, Toolnoza, TNAADO and others provide direct push/pull force and, in some cases, speed, oil volume, return pressure and efficiency. | **NO-BUILD** — too many direct tools already cover the proposed outputs; hydraulic design accuracy adds extra validation burden. |
+| Pool pump turnover / runtime | Home Depot documents the standard volume/flow turnover calculation; TNAADO has a dedicated calculator with target turnovers, runtime and required flow. | **NO-BUILD** — central arithmetic is already exposed directly; no differentiated workflow established. |
+| Aquarium filter turnover | NumUtility, Tankstash, AquaPulse, GetAquariumTracker, Scape Eden, CalcuPaw, ToolFoundry, Goldie and UtilsWorld expose variants with measured/rated flow, derating, tank displacement, target flow and limitations. | **NO-BUILD** — specialist result saturation; avoid universal filtration or stocking recommendations. |
+| Coffee extraction yield | Kirikuba and PourXLab already calculate extraction yield from TDS, beverage mass and dose; PourXLab includes brew-method distinctions and cited formulas/reference ranges. | **NO-BUILD** — the measurable task and additional method/context detail are already available in direct tools. |
+| Multi-colour 3D-print purge waste | CalciTools and TNAADO provide direct flush/purge waste, prime tower, cost and per-copy calculations. | **NO-BUILD** — the core workflow is already covered by current specialized calculators. |
+| Cabinet drawer-box / slide clearances and overlay | ToolHuts, Browser Tool Lab, Wood Formulas, OfoTools, Northstar Calculators and others provide direct dimension and hardware-clearance tasks. | **NO-BUILD** — several direct calculators already exist; exact manufacturer-specific hardware clearances require their own data and should not be generalized. |
+| Sewing/fabric yardage and quilting materials | FabricYardageCalculator, UtilsWorld, Dart Sewing and The Craft Mat provide pattern-piece, fabric-width, yardage, cutting and quilting/backing planning workflows. | **NO-BUILD** — current specialist sites already cover the core purchase-planning jobs. |
+| Water-softener salt / resin sizing | Calcomniverse covers salt per regeneration; Filtsap has a broader hardness, usage, resin, vessel and salt sizing workflow. | **NO-BUILD** — there are current dedicated calculators, and resin capacity / salt settings need product and operating-condition assumptions. |
+
+### Existing-page signals and interpretation
+- Earlier free Search Console suggestions still map to existing pages (`workday calculator`, `raceway fill calculator`, `wire amp calculator`, `time calculator b`). Their previously recorded one-impression rows are not stable rankings or reasons to add duplicate tools.
+- The new candidate families above all returned zero matching GSC rows in the selected 90-day window. This is not proof of no market-wide demand, but it provides no first-party demand evidence to offset the competitor saturation found in public results.
+- Apparent niche-ness is not enough. A candidate must have a specific query/task, credible user demand, reliable calculation/data and at least two durable user-facing advantages over actual direct result pages.
+- **Outcome: NO NEW TOOL APPROVED from this batch.** Do not create subtitle CPS, edge-banding, laser kerf, concrete maturity, hydraulic cylinder, pool/aquarium turnover, coffee extraction, 3D-printer purge, drawer/cabinet hardware, sewing yardage or water-softener tools from these results.
+
+### Public sources checked
+- Subtitle/caption checks: https://toolcmb.com/subtitle-cps-calculator/ ; https://cuecheck.dpdns.org/ ; https://a2z.tools/subtitle-reading-speed-checker ; https://ariaeren.dev/captions ; https://toolongtolisten.com/tools/subtitle-reading-speed ; https://subtidy.io/ ; https://www.captionplug.com/tools/caption-reading-speed
+- Edge banding / cut lists: https://moducut.com/en/tools/ ; https://bertastore.com/pages/edge-banding-calculator ; https://cutrun.app/ ; https://tektonis.co/en/cut-list-optimizer
+- Kerf: https://lbplugins.com/ ; https://lasergenerator.com/tools/kerf-calculator/ ; https://sparq.tools/laser-kerf-calculator/ ; https://beamsettings.com/tools/laser-kerf-calculator/
+- Concrete maturity: https://www.toolfoundry.app/engineering/concrete-maturity-calculator ; https://pavementinteractive.org/tools/concrete-maturity/
+- Hydraulic cylinder: https://toolipedia.app/hydraulic-cylinder-calculator ; https://www.kod5.com/k-hydraulic-force-calculator.html ; https://tools.clogik.com/hydraulic-cylinder-force-calculator ; https://www.zerdly.com/tools/hydraulic-cylinder-force-calculator/
+- Pool / aquarium turnover: https://www.homedepot.com/c/ab/how-to-select-a-pool-pump/9ba683603be9fa5395fab90b3b83c96 ; https://tools.tnaado.ca/calculators/garden/pool-pump-turnover-calculator/ ; https://numutility.com/aquarium-filter-turnover-calculator/ ; https://www.toolfoundry.app/veterinary/aquarium-filter-turnover-calculator
+- Coffee extraction: https://kirikuba.com/tools/coffee-extraction-yield-calculator/ ; https://pourxlab.com/tools/extraction-calculator/
+- 3D-print waste: https://calcitools.com/3d-printing/multicolor-waste ; https://tools.tnaado.ca/hobbies/multicolor-3d-print-purge-waste-calculator/
+- Cabinet/fabric/softener: https://toolhuts.com/woodworking/drawer-slide-clearance-calculator ; https://ofotools.com/tools/cabinet-door-overlay-calculator/ ; https://www.fabricyardagecalculator.com/sewing ; https://thecraftmat.com/ ; https://www.calcomniverse.com/en/diy/water-softener-salt-dosage-calculator ; https://www.filtsap.com/tools/water-softener-calculator/
+
+### Work status and release safety
+- Research and documentation only. No tool implementation, formulas, production code, metadata, category/catalog, navigation, related links, sitemap, analytics settings, feature implementation branch or preview was changed.
+- No production deployment or production-site modification occurred.
+- This entry is appended to the existing documentation-only Top-10-first PR #105 branch. PR #105 remains open and unmerged; production deployment remains unauthorized.
