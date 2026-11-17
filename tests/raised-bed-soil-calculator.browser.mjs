@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
-const baseUrl = (process.env.BASE_URL || 'http://127.0.0.1:4173').replace(/\\/+$/, '');
+const baseUrl = (process.env.BASE_URL || 'http://127.0.0.1:4173').replace(/\/+$/, '');
 const failures = [];
 let passed = 0;
 
@@ -123,17 +123,17 @@ try {
   });
 
   await check('Catalog, homepage, All Tools, category page and sitemap all discover the calculator', async () => {
-    const homepage = await page.request.get(`${baseUrl}/');
+    const homepage = await page.request.get(`${baseUrl}/`);
     const homepageHtml = await homepage.text();
     assert.equal(homepage.status(), 200);
     assert.ok(homepageHtml.includes('href="/raised-bed-soil-calculator/"'));
 
-    const category = await page.request.get(`${baseUrl}/home-construction/');
+    const category = await page.request.get(`${baseUrl}/home-construction/`);
     const categoryHtml = await category.text();
     assert.equal(category.status(), 200);
     assert.ok(categoryHtml.includes('href="raised-bed-soil-calculator/"'));
 
-    const directory = await page.request.get(`${baseUrl}/tools/');
+    const directory = await page.request.get(`${baseUrl}/tools/`);
     const directoryHtml = await directory.text();
     assert.equal(directory.status(), 200);
     assert.ok(directoryHtml.includes('href="/raised-bed-soil-calculator/"'));
@@ -143,7 +143,7 @@ try {
     assert.equal(schema.mainEntity.numberOfItems, 23);
     assert.ok(schema.mainEntity.itemListElement.some(item => item.url === 'https://zemtools.com/raised-bed-soil-calculator/'));
 
-    const sitemap = await page.request.get(`${baseUrl}/sitemap.xml');
+    const sitemap = await page.request.get(`${baseUrl}/sitemap.xml`);
     assert.equal(sitemap.status(), 200);
     assert.ok((await sitemap.text()).includes('https://zemtools.com/raised-bed-soil-calculator/'));
   });
