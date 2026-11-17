@@ -58,7 +58,7 @@ try {
     await calculate();
     const text = await resultText();
     assert.match(text, /2 total/);
-    assert.match(text, /Bed 1/);
+    assert.match(text, /Backyard bed/);
     assert.match(text, /Bed 2/);
   });
 
@@ -97,7 +97,7 @@ try {
     await bed.locator('[data-field="diameter"]').fill('6');
     await bed.locator('[data-field="depth"]').fill('12');
     await calculate();
-    assert.match(await resultText(), /800\.8? L/);
+    assert.match(await resultText(), /800\.6? L/);
   });
 
   await check('Zero or invalid bag volume and negative pricing cannot produce a false package quote', async () => {
