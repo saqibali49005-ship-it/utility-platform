@@ -1953,3 +1953,14 @@ The only defensible build direction to test is a **project-level product and cos
 - GA4 web-stream default URI is `https://www.zemtools.com`, while repository CNAME/canonical URLs use `zemtools.com` without www. Record as a non-blocking configuration discrepancy to verify; no setting or redirect changed. This does not itself prove broken tracking.
 - Measurement-health checks configuration only. It does not establish that current genuine production sessions are being captured, and it does not apply the project's Pakistan exclusion / production-host reporting guardrail. Continue to use production hostname + Pakistan exclusion for audience reporting.
 - No GA4 setting, event, custom definition, source, code or production configuration changed. This is an observation for a future separately approved task if real evidence shows a problem.
+
+
+## 2026-11-18 — Firefox homepage header visibility diagnosis (read-only)
+
+- User reported that the desktop homepage header sometimes stays hidden in Firefox on a fresh visit, while Chrome appears normal and internal category/tool pages show the header.
+- Confirmed source-level failure path: homepage `index.html` pre-hides `header.site-header` with `#zem-header-prepaint { visibility:hidden!important }`. Homepage already loads `master-header.css?v=20261115-tap-highlight-1`, and `master-ui.js` later attaches stylesheet `load/error` listeners then assigns the identical URL. The reveal function depends on those new listeners firing; there is no already-loaded `link.sheet` check or independent fallback.
+- Category page `math-science/index.html` initially loads `master-header.css?v=20261112-2`; `master-ui.js` changes it to the newer version, triggering an actual URL change. This difference matches the user's report that category/tool headers show while the homepage may remain hidden.
+- Diagnosis: **confirmed source-level race / failure path; Firefox-specific manifestation strongly suspected, not directly reproduced on a Firefox engine.** A Firecrawl-hosted Chromium-like browser showed the header visible on fresh homepage load, category navigation, back navigation and reload, with no reported JavaScript errors; this does not rule out Firefox behaviour.
+- Detailed evidence and staged fix recommendation are recorded in `docs/FIREFOX_HOMEPAGE_HEADER_DIAGNOSIS_2026-11-18.md`.
+- Recommended minimal staged fix: detect the already-loaded identical stylesheet (`link.sheet`) and reveal immediately; otherwise attach events before changing the href only when different; add a defensive fallback. Do not alter unrelated CSS or remove the prepaint guard without regression review.
+- **No code, CSS, JS, sitemap, production setting or live deployment changed.** This is documentation only. Actual Firefox, Chrome, Edge and mobile preview validation are required before any implementation or release.
