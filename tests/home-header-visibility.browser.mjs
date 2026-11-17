@@ -48,7 +48,7 @@ for (const target of targets) {
   const browser = await target.launch();
   const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
   const pageErrors = [];
-  page.on('pageerror', error => pageErrors.push(error.message));
+  page.on('pageerror', error => pageErrors.push({ type: typeof error, value: String(error), name: error && error.name, message: error && error.message, stack: error && error.stack }));
 
   try {
     await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded' });
