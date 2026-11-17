@@ -2479,3 +2479,138 @@ KWS Trends' 2026-11-10 US Google Web snapshot reported this top organic order:
 - Fire-pit calculators: https://swiftoolsapp.com/fire-pit-brick-calculator/ ; https://buildvalu.com/calculators/concrete-masonry/fire-pit-brick-calculator/ ; https://brickcalculator.info/brick-fire-pit-calculator/ ; https://backyardtoasty.com/fire-pit-brick-calculator/
 - Brick weight calculator: https://calculator.academy/brick-weight-calculator/
 - Brick wall cost sources: https://buildrefs.com/cost-estimators/concrete-masonry/brick-wall-cost-calculator/ ; https://homeequitymath.com/brick-wall-cost-calculator ; https://www.remodelingexpense.com/costs/cost-of-brick-walls/ ; https://www.gobrick.com/resources/square-foot-pricing
+
+
+## 2026-11-18 — Global English-language keyword hunt (not US-only)
+
+### Scope and evidence
+
+- User explicitly clarified that ZemTools targets a global audience and future keyword hunts must not be US-only.
+- Research scope for this round: English-language search tasks with measurable international demand, using global country distributions and non-US market examples from the UK, Australia, South Africa, Philippines, Nigeria and other countries. The website's current sitemap and Stage 1 keyword inventory were checked to avoid duplicate tools, recently optimized pages and previously rejected subjects.
+- Fresh connected GSC export: property sc-domain:zemtools.com; Search type Web; 2026-10-18 through 2026-11-15 (latest returned data). It returned **687 query/page rows across 47 countries**, with **360 rows outside the United States**. Largest non-US country row totals: UK 129, Australia 69, Canada 22, Netherlands 16, New Zealand 10, India 10, Germany 9, France 6. These are query rows, not users, visits or unique queries.
+- No returned global GSC query row contained tile, grout, cement, plaster, screed, unit converter, working days, business days or roof pitch. This is not proof of zero worldwide demand; it means the property has not yet surfaced those terms in this short export.
+- All external search-volume and difficulty values below are third-party KWS Trends estimates, not Google-confirmed monthly counts or ranking guarantees. The country report URL is often a US Google Web snapshot with a country-distribution module showing estimated worldwide totals. Keep the distinction clear: worldwide demand totals do not turn a US-only organic ranking snapshot into a global SERP.
+- No paid credits, keyword APIs, subscriptions or trials used. No code, URLs, tool catalogue, sitemap, internal links, staging or production changed.
+
+### Main global demand screen
+
+| Query | Estimated worldwide monthly searches | Distribution / competition note | Outcome |
+|---|---:|---|---|
+| Tile calculator | 26,000 | 84 countries; US 42%, Philippines 12%, UK 10%, Australia 5.4%, South Africa 3.8%, Pakistan 3.1%, Canada 2.5%, Nigeria 2.5%, plus 74 other countries. The US report shows KD 5, but this is US keyword difficulty, not a global score. | PRIORITY INVESTIGATION, then HOLD after expanded worldwide competitor review. |
+| Working days calculator | 42,000 | 92 countries; US 31%, UK 14%, India 9.5%, Australia 5%, Canada 4.3%, Philippines 3.3%, NZ 2.6%, Germany 2.3%, Singapore 1.9%, plus 82 other countries. | Do not add a duplicate URL: overlaps the existing Time / Business Hours cluster and prior Stage 1 intent mapping. Global public-holiday data and several established country-aware competitors already serve the job. |
+| Cement calculator | 14,000 | 67 countries; US 47%, India 21%, Nigeria 7.1%, Canada 6.3%, UK 4.2%, Philippines 2.8%, Australia 1.9%, South Africa 1.9%. US report KD 40. | Reject as a standalone candidate for now: the US organic snapshot is led by Calculator.net and major cement/concrete manufacturers, and a global version requires clear mix, bag-size and local standards boundaries. |
+| Grout calculator | 6,100 | 53 countries; US 59%, UK 12%, Australia 6.6%, Canada 6.6%, India 2.8%, plus 43 other countries. | Reject as a standalone page: search intent is heavily brand/product-specific (Mapei, Laticrete, TEC, Bostik, etc.) and manufacturers already supply coverage estimators. Consider grout as a materials feature only if another distinct tool passes. |
+| Roof pitch calculator | 30,000 | 84 countries; US 60%, Canada 9.7%, Australia 7.7%, UK 7.7%, India 2.4%, NZ 1.9%, Philippines 1.9%, Ireland 1.6%, plus 74 other countries. Intent in the report is 100% informational. | Reject for now: page-one results include OmniCalculator, MyCarpentry, RoofSnap, SubcontractorHub, TimberBuild and Calculator.net; roof design / structural limits raise the trust bar. |
+| Unit converter | 480,000 | 121 countries; US 42%, India 15%, Philippines 6.9%, Malaysia 4.6%, Mexico 3.8%, Vietnam 2.5%, Egypt 2.0%, Canada 1.7%, Türkiye 1.7%, UK 1.7%, plus 111 other countries. | Reject as a new standalone tool on present evidence: very large demand but highly established converter domains and broad intent; no defensible weak page or focused wedge established. |
+| Time calculator | 1,200,000 | 121 countries; US 51%, India 18%, Philippines 5.6%, UK 4.6%, Canada 3.1%, Australia 2.5%, plus 111 other countries. | Existing ZemTools tool; high third-party US KD 77 and no-new-URL / observation rules apply. |
+
+### Tile Calculator — expanded global competitor review
+
+#### Demand and initial SERP signal
+- KWS Trends' Tile Calculator report (updated 2026-10-30) estimates **26,000 worldwide searches/month across 84 countries**, with only 42% in the US. This makes it materially more international than US-centric queries such as paver or roofing calculator.
+- The same report's US organic snapshot lists Frank Key at #1, House of Petra / Petra Palumbo at #2, Sonata Tiles at #3, a mobile app at #4, Amazing Floors Canada at #5, an iOS app at #6, YouTube at #7, Awajis at #8, VizualizeAI at #9 and Awajis again at #10. The order is specifically a US snapshot checked 2026-10-30; it is not a global/country-by-country rank report.
+- Potential weak-result evidence in that snapshot:
+  - House of Petra's indexed Tile Calculator page currently exposes the title but no calculator fields/results in the fetched live content; it functions largely as a tile retailer/product page. Treat as a weak or stale search-result match, not proof of a deliberately broken calculator.
+  - Sonata Tiles' fetched calculator URL exposed only a minimal page body with no readable calculator controls or output. This is an incomplete-fetch signal; do not claim the live JavaScript calculator is broken without browser execution.
+  - Amazing Floors' page is a basic room length/width and tile size calculator with waste allowance and a project cost estimator including substrate prep, waterproofing and electric heating. It is not weak overall, but its tile-count section is more basic.
+  - Awajis' calculator accepts tile dimensions, area dimensions or area, grout gap, box size and optional unit price. It explicitly calculates coverage with grout gap. This is a relevant working competitor, though primarily a simple quantity estimator.
+  - VizualizeAI exposes multiple areas, room presets, fixture exclusions, common tile presets, layout pattern selector, boxes and box pricing. This is already a capable tool; a generic tile-count page would not beat it on basic scope.
+- Google AI Overview in the report names OmniCalculator and Calculator.net as tile-estimation resources. These are established direct alternatives and must be included in any comparison.
+
+#### International market examples checked
+- South Africa:
+  - Build It calculator is a very simple surface-dimensions / 10% waste estimator.
+  - Construction South Africa explicitly says its tool uses tile face area, does not account for grout-joint spacing, does not calculate cutting layout, and excludes adhesive/grout.
+  - 99Tools SA is a basic tile / box / waste quantity tool.
+  - Mzansi Tools describes a browser-only simple tile/box calculator, with the public crawler showing a JavaScript-dependent empty state; do not call it broken from that fetch alone.
+  - Strong local competitors also exist: CalcSA estimates tiles, adhesive and grout; BouWise handles floor/wall/shower/backsplash, adhesive, grout and a copy/link/material list; Italtile supports multiple areas, several room shapes, floors and walls; CTM supports multiple rooms and wall measurements.
+- Nigeria:
+  - OdotTools calculates tile cartons, quantity, a cement laying bed and optional local price; NigeriaBuildingCost covers tile quantity, adhesive/grout and editable local rates. Both are credible local alternatives.
+- Philippines:
+  - Home Solutions Depot supports length × width or total area, multiple measurement units, tile presets, waste and a grout estimate.
+  - Floor Center offers tile quantity, 10% allowance, tile adhesive and grout estimates using its stated coverage assumptions.
+- UK / other markets:
+  - Frank Key is the UK supplier result in the US report's page-one snapshot.
+  - Petra Palumbo is an international tile retailer that ships worldwide, but its fetched page did not expose a working calculator interface.
+  - Worldwide availability of tools does not itself prove that any specific page ranks in every local Google SERP. No repeatable Google rank position was obtained for the South African, Nigerian or Philippine examples during this pass.
+
+#### Advanced competitors defeat the obvious differentiation
+- Simple “tiles + box count + waste” is already served by numerous local and global tools.
+- Adding grout-gap calculation alone is not unique: Awajis and other tools include it.
+- Adding adhesive and grout coverage alone is not unique: CalcSA, BouWise and Floor Center cover those materials.
+- Adding multiple room/wall areas, fixtures/openings, patterns and costs is not a sufficient claim on its own: VizualizeAI, CTM and Italtile already offer major parts of that workflow.
+- Most importantly, detailed tile-layout/cut-list/true offcut planning is now served by strong specialist tools:
+  - Layometry: 3D connected wall/floor surfaces, niches/openings/columns, uneven walls, patterns, cut list and CSV/JSON export.
+  - Herron: actual room geometry, pattern library, per-piece cut dimensions, sliver warnings, offcut reuse, material/pack costing.
+  - Tilerio: L/T/U-shaped rooms, grid orientation, patterns, grout and offcut reuse.
+  - LayingPlanner: layout optimisation, material estimate, room shapes and PDF/share.
+  - TileLayoutPlanner.com: multi-wall layouts, obstacle cut calculations, corner strategy and cut list.
+  - TilePlan Pro: multi-pattern layout, dimensions, cut lists and export.
+  - Anyone Can Lay A Floor: exact piece dimensions, edge cuts and layout-centering workflow.
+- This means the most plausible product advantage (a visual cut-aware layout and offcut optimizer) is itself a well-served specialist niche, not an unoccupied gap.
+
+#### Tile Calculator decision
+- The weak-result trigger is present in one US snapshot: at least one listed page (#2 House of Petra) currently has no visible functioning calculator in the fetched content, and another (#3 Sonata Tiles) cannot be verified from the returned page content. However, the current US snapshot is only one capture and the same query family has capable worldwide/regional competitors.
+- **Decision: HOLD / DO NOT BUILD.** Do not create a simple Tile Calculator page from the global volume and US KD score alone. No two durable ZemTools differentiators over Awajis, VizualizeAI, regional material calculators and specialist layout planners have been proven. Reopen only if a material, user-tested workflow gap remains after comparing those tools, and repeat local SERP checks confirm weak direct pages in more than one target country.
+
+### Other global topics screened
+
+- **Cement calculator:** 14,000 worldwide monthly searches from 67 countries, but US page-one snapshot is headed by Calculator.net, Quikrete, Smyrna Ready Mix, Concrete Network and Sakrete; lower results include Source4Me UK, CTS Cement and ConcreteCalculatorMax. It would require strict distinction between ready-mix concrete volume and cement/sand/aggregate mix proportions plus locale-specific bag weights and product yields. No clear two-feature advantage found; reject as a new general cement/concrete page.
+- **Cement block calculator:** KWS related-query estimate shows 4,000/month for the US related keyword, but global volume was not verified. Competitors already offer US/UK/Australian presets, opening deductions, wall courses, mortar/cement/sand, core fill, costs and regional bag sizes (ConcreteBlockCal, ConcreteCalculator.uk, FigureSure, Tekscape, GlobalCalc). No meaningful opening; reject.
+- **Grout calculator:** 6,100/month worldwide, but the reported results are product-led and dominated by Mapei, Laticrete, Merkrete, Bostik, SGM, TEC and Weber. No neutral calculator gap proven; reject standalone URL.
+- **Working days calculator:** 42,000/month worldwide. The task overlaps the existing Time / Business Hours tools and previous Stage 1 keyword mapping, so no duplicate URL. Public competitors OpenWorkdays (246 countries/territories), Day Off Atlas (243+ countries), Calendar Universe (10 countries) and BusinessDaysCalc already handle holidays and country-aware dates. Reopen only as a measured feature opportunity in an existing page after checking the current supported workflow, not as a synonym URL.
+- **Roof pitch calculator:** 30,000/month worldwide; KWS top organic snapshot includes OmniCalculator, MyCarpentry, RoofSnap, SubcontractorHub, TimberBuild and Calculator.net. Structural/roofing accuracy and informational intent make it a poor speculative duplicate.
+- **Unit converter:** 480,000/month worldwide, but broad query and major incumbents; no focused competitive wedge.
+- **Time calculator:** 1.2 million/month worldwide but existing ZemTools page, third-party US KD 77 and strong competition. No new URL.
+- **Business days / time, working hours and related date queries:** protect the existing Business Hours / Time pages; no cannibalising variants.
+
+### Global hunt conclusion
+
+- The worldwide search data corrects the earlier US-only perspective and shows that ZemTools already receives query impressions from a broad set of countries.
+- This global sweep surfaced attractive volumes, but most topics either overlap existing tools or have stronger regional/specialist competitors than the headline difficulty number suggests.
+- **ZERO QUALIFIED NEW-TOOL CANDIDATES IN THIS GLOBAL PASS.** Tile Calculator is the main hold for future reconsideration, not a build approval. Cement/block, grout, roof pitch and unit conversion were rejected; working days remains within existing Time/Business Hours scope.
+- Continue global English-language discovery and always state the country coverage of any SERP snapshot. Do not present a US ranking list as a worldwide ranking list. If a keyword is important in only one country, mark it country-specific rather than calling it global.
+- No paid tools/credits/API usage. No estimated worldwide volume has been passed off as verified first-party search volume. No code, page, catalogue, sitemap, internal links, staging, production, PR merge or deployment changed.
+
+### Public sources checked
+
+- KWS Trends Tile Calculator (US report with worldwide distribution): https://www.kwstrends.com/keywords/us/tile-calculator
+- House of Petra tile calculator: https://houseofpetra.com/pages/tile-calculator
+- Sonata Tiles calculator: https://sonatatile.com/Calculator/
+- Frank Key tile calculator: https://www.frank-key.co.uk/calculators/tile-calculator
+- Amazing Floors tile estimator: https://amazingfloors.ca/tile-contractor-online-estimate
+- Awajis tile calculator: https://calc.awajis.com/home/tile-calculator/
+- VizualizeAI tile calculator: https://www.vizualizeai.com/tile-calculator
+- Build It South Africa: https://www.buildit.co.za/Calculators/tile
+- Construction South Africa: https://www.constructionsouthafrica.co.za/tile-calculator/
+- 99Tools SA: https://99tools.co.za/construction/tile-calculator/
+- Mzansi Tools: https://mzansitools.co.za/tile-estimator
+- CalcSA: https://calcsa.co.za/tiles/
+- BouWise: https://bouwise.co.za/za/calc/tile/
+- Italtile: https://www.italtile.co.za/tile-calculator
+- CTM South Africa: https://www.ctm.co.za/help/quotes-orders/tile-calculator-page-category.html
+- OdotTools Nigeria: https://odotservices.com.ng/tools/tile-calculator
+- NigeriaBuildingCost: https://nigeriabuildingcost.ng/wall-tile-calculator
+- Home Solutions Depot Philippines: https://www.homesolutions.com.ph/tile-calculator
+- Floor Center Philippines: https://www.floorcenter.com/
+- Layometry: https://layometry.com/en/planner
+- Herron: https://herron.app/
+- Tilerio: https://tilerio.com/
+- LayingPlanner: https://layingplanner.com/en
+- TileLayoutPlanner: https://tilelayoutplanner.com/
+- TilePlan Pro: https://tileplan.cc/
+- Anyone Can Lay A Floor: https://anyonecanlayafloor.com/tools/tile-layout-planner
+- KWS Trends Cement Calculator (US report with worldwide distribution): https://www.kwstrends.com/keywords/us/cement-calculator
+- KWS Trends Grout Calculator (US report with worldwide distribution): https://www.kwstrends.com/keywords/us/grout-calculator
+- KWS Trends Roof Pitch Calculator (US report with worldwide distribution): https://www.kwstrends.com/keywords/us/roof-pitch-calculator
+- KWS Trends Unit Converter (US report with worldwide distribution): https://www.kwstrends.com/keywords/us/unit-converter
+- KWS Trends Working Days Calculator (UK report with worldwide distribution): https://www.kwstrends.com/keywords/uk/working-days-calculator
+- OpenWorkdays: https://openworkdays.com/
+- Calendar Universe: https://calendaruniverse.com/tools/working-days-calculator/
+- Day Off Atlas: https://dayoffatlas.com/
+- BusinessDaysCalc: https://businessdayscalc.com/en
+- Concrete Block Calculator: https://concreteblockcal.com/
+- ConcreteCalculator.uk: https://concretecalculator.uk/block-calculator/
+- FigureSure: https://figuresure.com/concrete-block-calculator/
+- Tekscape: https://tekscape.io/tools/construction/concrete-block-calculator
+- GlobalCalc: https://globalcalc.net/c/us/concrete-block-calculator/
