@@ -3104,3 +3104,23 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - Added free mobile and desktop Lighthouse audits to the isolated Cloudflare preview workflow. The CI gate checks mobile Performance ≥80, desktop Performance ≥90, and Accessibility / Best Practices / SEO ≥95 on both profiles. These checks were added after the earlier 11/11 browser run and must be rerun on the latest commit before calling the page fully QA-ready.
 - The earlier 11/11 dedicated browser suite and full Foundation Check pass apply to commit `9fc3e290077f4ec459607aeb75aadb7334addb14` only. Do not reuse those as final verification for subsequent internal-link and Lighthouse workflow changes.
 - PR #112 remains isolated, draft and unmerged; production deploy remains forbidden until the user reviews and explicitly approves.
+
+
+### Mandatory short opportunity-brief format (copy for every future candidate)
+
+**Keyword:** [primary phrase + close-intent cluster]
+
+**Why this one?** [One or two simple sentences: the real user problem and the evidence that makes this keyword worth choosing.]
+
+**What could it do for ZemTools?** [Demand estimate, main countries and future related-task potential; label estimates and GSC facts separately.]
+
+**Top-10 chance:** [Low / Medium / Promising] — [specific dated country SERP weakness, realistic first target such as positions 6–10, and why ZemTools can serve it better. State uncertainty; never promise a rank.]
+
+**Risks:** [Strong competitors, weak/uncertain data, overlap with existing tools, technical/accuracy/policy/maintenance risk.]
+
+**My recommendation:** [Build / Hold / Reject] + one plain-language reason.
+
+**Status:** Awaiting user approval — no page or code has been created.
+
+- Keep the brief short enough to read quickly. Deep evidence stays in the research log, but every decision-critical claim must be backed by that evidence.
+- The only valid transition from the brief to implementation is the user's explicit approval of that selected opportunity. Silence, “go” to continue researching, or approval of the research process is not approval to build the page.
