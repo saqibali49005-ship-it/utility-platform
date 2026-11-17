@@ -65,8 +65,9 @@ try {
     assert.ok(start >= 0 && end > start);
     const listSchema = JSON.parse(directoryHtml.slice(start + marker.length, end));
     assert.equal(listSchema.mainEntity.numberOfItems, 23);
-    assert.equal(listSchema.mainEntity.itemListElement[0].url, 'https://zemtools.com/mulch-calculator/');
-    assert.equal(listSchema.mainEntity.itemListElement[1].url, 'https://zemtools.com/spreader-calibration-calculator/');
+    assert.equal(listSchema.mainEntity.itemListElement[0].url, 'https://zemtools.com/raised-bed-soil-calculator/');
+    assert.equal(listSchema.mainEntity.itemListElement[1].url, 'https://zemtools.com/mulch-calculator/');
+    assert.equal(listSchema.mainEntity.itemListElement[2].url, 'https://zemtools.com/spreader-calibration-calculator/');
   });
 
   await check('drop-spreader before/after test calculates rate, target weight and bag quantity', async () => {
