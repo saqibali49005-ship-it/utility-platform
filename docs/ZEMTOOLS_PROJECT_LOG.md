@@ -1953,3 +1953,16 @@ The only defensible build direction to test is a **project-level product and cos
 - GA4 web-stream default URI is `https://www.zemtools.com`, while repository CNAME/canonical URLs use `zemtools.com` without www. Record as a non-blocking configuration discrepancy to verify; no setting or redirect changed. This does not itself prove broken tracking.
 - Measurement-health checks configuration only. It does not establish that current genuine production sessions are being captured, and it does not apply the project's Pakistan exclusion / production-host reporting guardrail. Continue to use production hostname + Pakistan exclusion for audience reporting.
 - No GA4 setting, event, custom definition, source, code or production configuration changed. This is an observation for a future separately approved task if real evidence shows a problem.
+
+
+## 2026-11-18 — Time Calculator CTR snippet test (PR / preview only)
+
+- User approved a focused search-snippet experiment after reviewing the Time Calculator CTR audit. No production or main-branch changes were made.
+- Google Search Console fresh data snapshot for 2026-11-17 to 2026-11-18 (Pacific reporting dates; may be incomplete): exact query **“time calculator”** on the Time Calculator URL had 394 impressions, 1 click, 0.25% CTR and average position 5.1. United States: 220 impressions, average position 4.7, 0 clicks. Desktop: 264 impressions, average position 4.6, 0 clicks; mobile: 130 impressions, average position 6.1, 1 click.
+- Public competitor page review found clearer feature-led snippets on Toggl (time duration, date range, break deduction, decimal output), OnlineClock.app (multi-mode and work-shift options), and MiniWebtool (free/no-sign-up and overnight handling). Their ranking positions were not verified from this comparison.
+- Proposed title in this branch: **Time Calculator – Time Difference, Add & Subtract | ZemTools**.
+- Proposed description in this branch: **Find the time between two clock times, add or subtract time, or total multiple durations. Get h:mm:ss and decimal-hour results. Free, no sign-up.**
+- Metadata only: synchronized the HTML title, Open Graph title, meta description and Open Graph description. No tool functionality, visible page content, canonical, robots, structured data behavior, links, sitemap or analytics settings changed.
+- This is a CTR hypothesis, not a guaranteed CTR/ranking improvement. Google may generate a different title link/snippet based on the query and page content; measure after any eventual approval and recrawl.
+- Branch: `seo-time-calculator-ctr-test-2026-11-18`. Keep the existing Time Calculator browser regression test and Cloudflare isolated PR preview green. **Do not merge or deploy to production until the user inspects the preview and explicitly approves.**
+- No paid SEO credits or paid SERP/API services used.
