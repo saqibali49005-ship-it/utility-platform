@@ -53,7 +53,7 @@ try {
     assert.equal(await page.locator('.category-faq details').count(), 5);
     const teaFaq = page.locator('.category-faq details').last();
     assert.match(await teaFaq.locator('summary').innerText(), /tea outturn/i);
-    assert.match(await teaFaq.locator('p').innerText(), /made tea.*green leaf/i);
+    assert.match((await teaFaq.locator('p').textContent()) || '', /made tea.*green leaf/i);
   });
 
   await check('Guide links remain normal readable text instead of collapsing into narrow tool cards', async () => {
