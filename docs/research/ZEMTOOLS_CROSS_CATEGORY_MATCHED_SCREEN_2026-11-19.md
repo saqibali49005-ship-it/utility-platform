@@ -4,7 +4,7 @@
 
 Continue the approved Deck Joist benchmark strategy without selecting a tool prematurely. This is a free-source research screen only.
 
-- Research across all four ZemTools categories; the first matched experiment must remain outside Home & Construction.
+- This pass adds new candidate checks in Digital & Developer and Energy & Electrical, cross-checks Home & Construction without making it eligible for the first experiment, and carries forward the prior Math & Science decisions from the earlier screen. The first matched experiment must remain outside Home & Construction.
 - The Deck Joist exact US volume/KD remains unknown. The closest KWS Trends US neighbor phrases are 10 searches/month and KD 16, but they are **not** the exact Deck Joist phrase. Treat 7–13 monthly searches and KD 11–21 only as a provisional filter, not as a verified benchmark.
 - Compare US volumes and KD only from the same KWS Trends source/method. Keep CPC and Google Ads competition separate from SEO KD.
 - Never transfer parent-keyword metrics to a child phrase.
