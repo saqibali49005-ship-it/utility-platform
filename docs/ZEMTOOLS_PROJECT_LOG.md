@@ -2194,3 +2194,14 @@ Compare future candidates on US search volume and trends, KD, CPC, Google Ads co
 - Continue cross-category research. The exact Deck Joist volume and KD must remain marked unknown until a free source supplies the exact phrase. No paid metrics or paid SERP calls were used.
 - Full report: `docs/research/DECK_JOIST_FREE_METRIC_RECONSTRUCTION_AND_MATCHED_SCREEN_2026-11-19.md`.
 - **Lock:** no Deck Joist page edits, no new code/page/content/metadata/internal links/category/sitemap/production changes. Research only.
+
+
+## 2026-11-19 — Expanded cross-category matched-keyword screen
+
+- Continued free-only research across Digital & Developer, Energy & Electrical, Math & Science and a Home & Construction cross-check.
+- Screened Java Regex Generator (10 US searches/month; KD unavailable), AI Regex Generator (24/month, KD18), ClickHouse SQL Formatter (20/month, KD10), and Six-Band Resistor Color Code Calculator (14/month; KD unavailable). Metrics are KWS Trends US related-keyword estimates, not exact Deck Joist benchmark metrics. Parent phrase metrics were kept separate.
+- Java Regex Generator remains the closest conditional lead because its child volume matches the provisional 10-search neighbor proxy; it has no verified KD and no demonstrated SERP gap. AI Regex and ClickHouse formatting have direct capable competitors; ClickHouse also fails the provisional numeric band. Six-band resistor coding is already covered by DigiKey and several dedicated tools.
+- Home & Construction cross-check surfaced contractor markup calculator (71/month, KD11), HVAC service markup calculator (110/month, KD4) and labor markup calculator (33/month, KD0). These are not eligible for the first experiment outside Home & Construction and the live SERP has multiple direct contractor-markup tools.
+- **Decision: no new candidate passes; no tool selected or approved.** Do not lower the bar. Continue cross-category research, with exact child metrics and a genuine user-serving top-10 gap required.
+- Full report: `docs/research/ZEMTOOLS_CROSS_CATEGORY_MATCHED_SCREEN_2026-11-19.md`.
+- Deck Joist remains locked for observation only. Research only; no page/code/site/sitemap changes, and no paid tools or credits were used.
