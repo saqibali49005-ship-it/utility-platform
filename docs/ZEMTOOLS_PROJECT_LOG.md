@@ -3617,3 +3617,34 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - Sri Lanka Tea Board, Annual Report 2022 / 4.65:1 conversion: https://srilankateaboard.lk/wp-content/uploads/2024/01/Annual-Report-2022.pdf
 - KTDA, green leaf to made tea conversion and payment context: https://ktdateas.com/faqs/
 - Competitor / adjacent tools: https://greenlankatea.com/ ; https://iot.factoraerp.com/industries/manufacturing/tea ; https://techdestinationsrilanka.lk/source/ceylon-tea/green-leaf-price-calculator/
+
+
+## 2026-11-18 — Tea Outturn keyword volume feasibility check
+
+### Request
+- User asked for a rough idea of search volume for the proposed Tea Outturn Calculator before deciding on a build.
+
+### Findings
+- Public web searches for exact and close variants (`tea outturn calculator`, `made tea outturn calculator`, `green leaf to made tea calculator`, `tea processing outturn calculator`) did **not** return a credible, attributable monthly search-volume figure from a free public source.
+- All-country ZemTools GSC query filters for `tea` and `outturn` across 2025-07-18 to 2026-11-15 returned zero rows; this only says ZemTools has no recorded visibility for an unbuilt topic, not that the global market has zero demand.
+- The exact calculator phrase appears to be highly specialized and has no obvious standalone calculator SERP. This supports a **low-volume / niche-intent hypothesis**, not a numeric measured volume.
+- Industry scale confirms the underlying sector is substantial, but it must not be confused with search volume: WITS/World Bank Comtrade data shows Kenya exported 652,798,000 kg of tea in 2025, including 235,137,000 kg to Pakistan, 56,395,700 kg to the UK and 90,701,400 kg to Egypt. Commodity Origins' 2024 trade summary lists Kenya, China, India and Sri Lanka among the largest global tea exporters. These figures support an addressable professional audience, not monthly keyword searches.
+- Related terminology and user problem are documented by official and technical sources: Kenya Tea Board manual (average 22.5% outturn / 4.5 kg green leaf per kg made tea), Tea Research Institute of Sri Lanka technical paper on net outturn variability, and TeaHQ explanation of green leaf vs made tea measurement. These validate the task, not keyword volume.
+
+### Planning estimate (explicitly unverified)
+- Exact head phrase `tea outturn calculator`: likely **0–10 searches/month globally** as a working hypothesis.
+- Close calculator-intent cluster (`made tea outturn calculator`, `green leaf to made tea calculator`, `tea conversion ratio calculator`, `made tea yield calculator`): likely **10–50 searches/month globally** as a working hypothesis.
+- Confidence: **low**. These ranges are not supplied by Google Keyword Planner, Search Console, or a measured SEO database. They are not to be presented as factual volume or used as a sole build justification.
+- Practical implication: likely a very small specialist keyword opportunity; potential value would come from highly qualified factory/producer users, low competition for a narrow calculator intent, and adjacent long-tail discovery—not traffic scale. If the user's minimum target requires hundreds/thousands of monthly searches, this is not yet a suitable candidate.
+
+### Decision
+- Keep Tea Outturn as **PASS for product/task distinctness and niche intent; volume evidence = weak / unverified**. Do not promote it as a proven traffic opportunity.
+- Recommend no build decision until user accepts the niche/low-volume profile or further free demand validation is obtained from local tea-industry discussions, query autocomplete and any free keyword planner access.
+- No code, URL, sitemap, category, tool card, preview or production change was made.
+
+### Public sources
+- WITS / World Bank Comtrade, Kenya tea exports 2025: https://wits.worldbank.org/trade/comtrade/en/country/KEN/year/2025/tradeflow/Exports/partner/ALL/product/0902
+- Commodity Origins, global tea exporter distribution 2024: https://commodityorigins.com/commodities/tea/
+- Kenya Tea Board manual: https://teaboard.or.ke/images/downloads/manuals-handbooks/tea-cultivation-manual-for-good-agricultural-practices.pdf
+- Sri Lanka Tea Research Institute technical paper: https://dl.nsf.gov.lk/server/api/core/bitstreams/c8413e7e-337e-408d-839e-6ce5c0073cf0/content
+- TeaHQ green leaf vs made tea explainer: https://teahq.app/guides/green-leaf-and-made-tea
