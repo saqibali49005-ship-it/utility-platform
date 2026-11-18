@@ -3771,3 +3771,16 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - An immediately preceding Lighthouse run had a transient desktop Best Practices score of 77. The diagnostic rerun on the final revision returned 100/100 for both mobile and desktop Best Practices; no reproducible failing audit remained. The diagnostic output addition in `.github/workflows/cloudflare-production-deploy.yml` remains useful if a future run drops below threshold.
 - Final isolated preview URL: https://pr-113-utility-platform.saqibali49005.workers.dev/tea-outturn-calculator/
 - PR #113 remains **open/draft/unmerged**. No production deploy, merge, DNS or production setting change was made. User review and separate explicit approval are still required before release.
+
+## 2026-11-18 — Tea Outturn Calculator approved production release
+
+- User explicitly approved the production release in chat after reviewing the verified preview.
+- PR #113 was marked ready and squash-merged into `main`: [PR #113](https://github.com/saqibali49005-ship-it/utility-platform/pull/113).
+- Merge commit / current `main` HEAD at release verification: `fcf3fe07272d01bb1f216ebac9f57d8c9d9a3642`.
+- Cloudflare Worker production deployment: run [44215965007](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44215965007) — **success**. Uploaded 1 asset, reused 74 already-uploaded assets, and deployed `utility-platform` Worker version `00f3bcfe-761d-4253-9eec-37e229736e3a`.
+- Cloudflare Pages `zemtools-live` production build/deploy: run [44215964848](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44215964848) — **success**. Preview deployment for the main commit: https://a6bb02b1.zemtools-live.pages.dev .
+- Live smoke-test run [44215965158](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44215965158) — **success**: apex HTTP to HTTPS, www to apex, legacy .html to clean URL with query preservation, canonical page HTTP 200, robots.txt HTTP 200, sitemap.xml HTTP 200.
+- Cloudflare Workers Builds and all three Pages projects (`zemtools-live`, `zemtools-pages-test`, `zemtools-review`) report success for merge commit `fcf3fe0`.
+- The production URL is https://zemtools.com/tea-outturn-calculator/ . The connected browsing/network tools could not directly fetch this hostname in this session, so the live route's exact HTTP body was not independently retrieved from this chat; deployment and existing live-site smoke tests are successful.
+- Post-merge Foundation Check #1263 (run [44215965036](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44215965036)) is still running at the time of this log update. PR #113 preview/Foundation pre-merge checks were green (Preview 26/26; Foundation 50/50). Check #1263 again before declaring all post-merge checks complete.
+- No DNS or production configuration was changed. This release used the existing deployment pipeline.
