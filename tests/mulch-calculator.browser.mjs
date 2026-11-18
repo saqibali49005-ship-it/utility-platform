@@ -28,13 +28,18 @@ try{
   assert.ok(categoryHtml.includes('Mulch Calculator'));
   const directory=await page.request.get(baseUrl+'/tools/');const directoryHtml=await directory.text();
   assert.equal(directory.status(),200);assert.ok(directoryHtml.includes('href="/mulch-calculator/"'));
-  assert.ok(directoryHtml.includes('All 23 tools are linked directly above.'));
   const schemaStart=directoryHtml.indexOf('<script type="application/ld+json">');const schemaEnd=directoryHtml.indexOf('</script>',schemaStart);
+  assert.ok(schemaStart>=0&&schemaEnd>schemaStart);
   const schema=JSON.parse(directoryHtml.slice(schemaStart+'<script type="application/ld+json">'.length,schemaEnd));
-  assert.equal(schema.mainEntity.numberOfItems,23);
-  assert.equal(schema.mainEntity.itemListElement[0].url,'https://zemtools.com/raised-bed-soil-calculator/');
-  assert.equal(schema.mainEntity.itemListElement[1].url,'https://zemtools.com/mulch-calculator/');
-  assert.ok(schema.mainEntity.itemListElement.some(item=>item.url==='https://zemtools.com/mulch-calculator/'));
+  const directoryItems=schema.mainEntity.itemListElement;
+  assert.equal(schema.mainEntity.numberOfItems,directoryItems.length);
+  assert.ok(directoryHtml.includes(`All ${directoryItems.length} tools are linked directly above.`));
+  const directoryUrls=new Set(directoryItems.map(item=>item.url));
+  for(const url of [
+   'https://zemtools.com/raised-bed-soil-calculator/',
+   'https://zemtools.com/mulch-calculator/',
+   'https://zemtools.com/spreader-calibration-calculator/'
+  ]) assert.ok(directoryUrls.has(url),'Missing directory schema URL: '+url);
   const sitemap=await page.request.get(baseUrl+'/sitemap.xml');assert.equal(sitemap.status(),200);assert.ok((await sitemap.text()).includes('https://zemtools.com/mulch-calculator/'));
  });
  await check('all user inputs and selects have accessible names and valid label targets',async()=>{
