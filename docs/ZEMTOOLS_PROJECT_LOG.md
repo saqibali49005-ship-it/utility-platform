@@ -3741,3 +3741,14 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - Final isolated preview: https://pr-113-utility-platform.saqibali49005.workers.dev/tea-outturn-calculator/
 - The preview workflow's production `deploy` job was **skipped**. PR #113 remains open/draft/unmerged. No production branch, live page, sitemap, DNS or production setting was changed. User review and separate explicit approval remain required before merge or deployment.
 - Analytics dependency remains: PR #106 is still open/unmerged. Do not report `tool_action_success` as live until a separately approved release is deployed and verified.
+
+## 2026-11-18 — Tea Outturn responsive alignment and Report a problem placement fix
+
+- User reported mobile/desktop alignment issues and that the footer appeared before the `Report a problem` control.
+- Feature branch: `experiment/tea-outturn-calculator-2026-11-18`; PR #113 remains draft/open/unmerged.
+- Updated `master-ui.js`: for tool pages without a `.layout` wrapper, insert the Report a problem control immediately before the main footer rather than appending it after the footer. The control wrapper is width-constrained to 1120px and centered so its right edge follows the tool content edge.
+- Updated `tea-outturn-calculator/index.html`: responsive main content now uses an 1180px outer container with 1120px desktop content width, 20px tablet gutters, and 16px mobile gutters. The footer's inner content area is adjusted to align with the calculator panels at desktop/tablet widths; on mobile it uses the same 16px gutters as the page content.
+- Updated `tests/tea-outturn-calculator.browser.mjs`: at 390px, 768px and 1365px, assert no horizontal overflow; assert Report a problem appears after the content and before the footer; assert its left/right edges match the first calculator panel; assert the footer does not overlap it; assert footer inner content edges match the panel.
+- Latest feature revision with the complete fix and regression assertions: `3246b98d0f96ad1f63bbf260d9a7c8ecb9450d4a`.
+- Validation for that exact revision is in progress: Foundation Check #1259 (run [44214384062](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44214384062)) and Cloudflare Preview #485 (run [44214384323](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44214384323)). Do not mark the layout fix fully verified until the Tea browser regression and full preview/Foundation runs complete successfully.
+- No production merge, deployment, DNS or production configuration change was made. Keep the separate explicit user-approval release gate for PR #113.
