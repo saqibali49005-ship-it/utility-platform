@@ -1953,3 +1953,1997 @@ The only defensible build direction to test is a **project-level product and cos
 - GA4 web-stream default URI is `https://www.zemtools.com`, while repository CNAME/canonical URLs use `zemtools.com` without www. Record as a non-blocking configuration discrepancy to verify; no setting or redirect changed. This does not itself prove broken tracking.
 - Measurement-health checks configuration only. It does not establish that current genuine production sessions are being captured, and it does not apply the project's Pakistan exclusion / production-host reporting guardrail. Continue to use production hostname + Pakistan exclusion for audience reporting.
 - No GA4 setting, event, custom definition, source, code or production configuration changed. This is an observation for a future separately approved task if real evidence shows a problem.
+
+
+# 2026-11-18 — Google ranking competitiveness framework (master-plan addition)
+
+## Purpose
+Use a repeatable, evidence-led process to improve the chance that a ZemTools page can move from deep search results toward page one. Google does not publish a fixed ranking formula, exact signal weights, or a guaranteed route from position 50 to top 5. The framework below is an opportunity and quality-control process, not a ranking guarantee.
+
+## Ranking opportunity workflow — required before new tools or page-level SEO work
+
+1. **Identify the exact search task and intent.** Group closely related queries that express the same user job. Inspect what Google actually returns (calculators, guides, product pages, videos, local results, etc.). A page must solve the same task searchers are trying to complete; a keyword phrase alone is not sufficient.
+2. **Audit the real page-one competition.** Inspect direct competitors, not just domain names or headline snippets. Record what each result does well, the inputs/outputs and assumptions it supports, who it serves, how current/reliable it is, and what meaningful user problem remains unsolved. A low-looking domain authority or a weak snippet is not proof of an easy SERP.
+3. **Require one real user-facing edge, not a two-advantage hurdle.** A single meaningful advantage over relevant page-one results is enough to keep a candidate under active consideration. Examples include a weak or incomplete direct result, a gated/non-functional public calculator experience, a missing user step, a more useful workflow, or materially clearer validated calculations. A second advantage is welcome but is no longer mandatory. Small search volumes and long-tail terms are acceptable; there is no fixed minimum-volume threshold when exact intent and credible demand signals exist.
+4. **Prove usefulness, accuracy and trust.** Show the formula/method, units, assumptions, limits, worked examples and credible references where relevant. Test normal, boundary, invalid and conversion cases. For electrical, structural, financial, health or other high-impact topics, apply a stricter evidence and subject-matter review boundary; do not present an estimator as professional design/code approval.
+5. **Pass technical eligibility and usability checks.** Ensure the intended canonical URL is indexable, fetchable and internally discoverable through crawlable links; use descriptive anchor text; avoid accidental noindex, canonical and redirect conflicts; keep the tool operable on mobile, secure and accessible. Monitor Core Web Vitals and overall page experience, but do not chase a perfect score as a substitute for relevance or usefulness. Technical eligibility is a hygiene gate, not a top-five guarantee.
+6. **Build relevant internal discovery and genuine authority.** Link from pages that genuinely help the same user journey, using natural contextual anchor text. Earn legitimate, relevant citations/mentions by publishing useful original work and participating appropriately in relevant communities. Never buy spam links, mass-comment, manufacture reviews or use manipulative link schemes.
+7. **Make the search snippet accurate and compelling.** Use a truthful title, clear H1 and helpful description aligned with the task and page experience. Avoid keyword stuffing, clickbait, unsupported claims and promises. Use mature Search Console impression/CTR data to diagnose snippet presentation; do not treat CTR as a guaranteed ranking lever.
+8. **Measure globally and by country.** Use connected first-party Google Search Console data across all countries except Pakistan, then break important query/page signals out by country. Combine this with country-specific SERP checks and global demand estimates; never label a US snapshot as a global ranking. State exact dates, query/page/country dimensions, impressions, clicks, CTR and average position. Small or long-tail samples can trigger research, but are not proof of stable rankings or demand. Use GA4 only with Pakistan excluded and production-host filtering. Respect reporting lag and anonymized queries.
+9. **Use a softer opportunity gate with hard safety rails.** Promote a keyword to a build candidate when: (a) its exact search task is clear; (b) there is at least one credible demand signal, however modest; (c) one inspectable weakness, underserved sub-intent or user-facing gap exists in the page-one set; and (d) ZemTools can solve it with at least one meaningful advantage. Do not require two advantages, a large search volume, multiple weak competitors or proof of a top-five route. One genuinely weak direct result in positions 4–10 is enough to trigger deeper investigation and can justify a lower-page-one attempt. A single third-party snapshot or crawler failure keeps the candidate provisional until the actual user experience is checked. Hard gates remain non-negotiable: real working functionality; correct, transparent calculations; clear assumptions and sources; no misleading claims; no duplicate/synonym doorway page; no harmful or unmaintainable advice; no cannibalization; mobile/accessibility/technical eligibility; and compliance with Google spam policies. If the candidate can meet the hard gates, prefer a controlled preview test over endless research. Aim first for a credible chance at positions 6–10; do not promise ranking.
+10. **Protect the anti-repetition rule.** Before every proposal, check the current sitemap/catalog, project log, previous candidate decisions and observation locks. Do not repackage rejected candidates with synonyms or re-optimize recently changed pages without new material evidence.
+
+## Interpretation guardrails
+- Google uses many systems and signals; there is no published fixed formula or signal-weight table that can be used to calculate a top-five position.
+- Helpful, reliable, people-first content and satisfying the search task are central quality goals; do not confuse word count with usefulness.
+- Page experience and Core Web Vitals are part of the overall picture, not a standalone ranking shortcut. Passing a performance threshold does not guarantee a high position.
+- Crawlable links help discovery; link quality, relevance and context matter more than manufactured link counts.
+- E-E-A-T (Experience, Expertise, Authoritativeness and Trust) is a quality concept, not one single standalone ranking factor or a score to mechanically optimize. Risk-sensitive topics need stronger sourcing and review.
+- This framework does not authorize repeated changes to protected pages, paid SEO services, or production deployment.
+
+## Google Search Central references
+- Helpful, reliable, people-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Page experience: https://developers.google.com/search/docs/appearance/page-experience
+- Crawlable links: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- Search Essentials: https://developers.google.com/search/docs/essentials
+- Google ranking systems guide: https://developers.google.com/search/docs/appearance/ranking-systems-guide
+
+## 2026-11-18 — Fresh free keyword hunt under the new framework
+
+### Scope and evidence
+- Re-read the current canonical project log, main-branch sitemap, central tool catalog and the 2026-11-17 22-tool keyword-to-page audit before research.
+- Market: English / United States. GSC property: `sc-domain:zemtools.com`; Search type: Web; country filter `usa` (Pakistan excluded); final available window **2026-08-14 to 2026-11-14**.
+- Country aggregate for USA: **1,276 impressions, 3 clicks, 0.24% CTR, average position 47.5**. These are Search Console impressions/clicks, not keyword monthly search volume, unique visitors or a ranking promise.
+- Free Search Console-derived keyword suggestions:
+  - `time calculator b` — close-to-top-three suggestion, maps to the recently released Time Calculator; protected.
+  - `workday calculator` — close-to-top-three suggestion, maps to the recently updated Business Hours Calculator; protected.
+  - `raceway fill calculator` — close-to-page-one suggestion, maps to the recently updated Conduit Fill Calculator; protected.
+  - `wire amp calculator` — close-to-page-one suggestion, maps to the recently updated Wire Size Calculator; protected.
+- The query dataset also surfaced small existing-tool signals (examples: `gravel calculator tons`, `gravel base calculator`, `fence material calculator`, `wood fence material calculator`, and `duplicate line remover online`). These map to protected/recently optimized pages and do not justify another round.
+- One-impression queries such as `post hole depth calculator`, `pocket hole screw length calculator`, `pullbox calculator`, and other isolated niche phrases are not reliable standalone demand proof. No new URL should be created from a one-impression row.
+
+### Public SERP screening — qualitative discovery only
+- French drain calculators: multiple direct calculator results already cover the basic planning task; no clear material gap or two durable advantages established.
+- Landscape fabric calculators: several direct tools already calculate coverage, roll quantities, overlap/seams and related materials; no defensible user-facing gap established.
+- Drip irrigation zone/flow calculators: multiple dedicated irrigation calculators already serve the task; no clear competitive opening established.
+- Pocket-hole screw length calculators: multiple direct woodworking calculators already cover screw length selection; no meaningful gap established.
+- Trailer tongue-weight calculators: multiple direct tools already provide the core calculation; this also carries vehicle/towing safety considerations, so no superficial duplicate is justified.
+- Pull-box sizing calculators: multiple electrical/NEC-specific tools already exist; standards/version maintenance and electrical-safety accuracy raise the quality bar. Do not repackage the rejected Junction Box Fill idea.
+- Lawn topdressing/leveling calculators: a direct specialist calculator already exists; no clear gap established.
+- Public search results were used to discover and inspect competing pages. This is not a complete rank-tracked SERP study, and it does not establish exact search volume, keyword difficulty, CPC or ranking probability.
+
+### Final decision
+- **ZERO QUALIFIED NEW-TOOL CANDIDATES — no build recommended in this cycle.**
+- The free GSC opportunities point back to existing protected tools. Fresh public SERP checks for screened new topics showed established direct competition and did not establish two defensible ZemTools advantages.
+- Do not present rejected topics above again under synonym URLs unless materially new demand, SERP or user-task evidence appears.
+- No paid credits or money spent. No volume, KD, CPC, traffic forecast or top-five probability invented.
+- No tool code, page content, catalog entry, sitemap, internal link, staging, production asset, DNS or deployment changed in this research cycle.
+- Existing tool observation freezes remain unchanged. Continue the existing pass-only keyword-hunt automation and report a candidate only when every qualification gate is evidenced.
+
+### Exact next action
+- Keep researching distinct task clusters with free public sources and first-party US GSC evidence. For the next cycle, seek a problem where page-one results visibly fail to solve a meaningful workflow, not merely a keyword with low apparent competition. If no candidate passes, record zero and do not force a build.
+
+## 2026-11-18 — Follow-on free keyword hunt: adjacent hobby, home and B2B workflows
+
+### Screened clusters and outcomes
+
+| Cluster / query family | Public evidence found | Decision |
+|---|---|---|
+| Woodworking workshop calculators (stair, sheet nesting, joinery, stock cutting) | Multiple specialist libraries/catalogues with 38, 46 and 62 tools, plus dedicated cut-list and nesting products. | Rejected for now: dense direct competition; no task-specific SERP gap or two ZemTools advantages established. |
+| Rain barrel / rainwater harvesting calculator | Direct tools cover roof catchment, rainfall, collection efficiency, barrels, monthly yield, garden demand and sometimes payback. Reddit discussion confirms users ask how much roof runoff reaches a barrel, but the core formula is already well served. | Rejected: several direct calculators and no meaningful gap. |
+| Native seed mix / pure live seed (PLS) calculator | Official NRCS/state spreadsheets, Tallgrass Prairie Center and NDSU resources, seed suppliers and direct PLS/mix calculators cover purity, germination, species shares, seeds/ft² and bulk quantities. | Rejected: high specialist-data and regional-accuracy burden; direct tools already cover the specific workflows. |
+| Grass seed / overseeding calculator | Multiple direct tools provide species rates, new-lawn vs overseeding, seed bag amounts, and label/extension-source handling. | Rejected: crowded SERP and rates are region/species/product dependent. |
+| Quilt binding/backing, curtain fabric and cross-stitch fabric calculators | Multiple craft-specific tools cover strip layouts, directional backing, seam allowances, pattern repeats, stitch counts and fabric counts. | Rejected: specialist results already solve the task well. |
+| 2-stroke fuel/oil mix calculator | Multiple dedicated sites and manufacturer/product pages offer reverse calculations, ratio presets, metric/US units, batch mixing and mix charts. | Rejected: direct calculator competition is already established; incorrect ratio advice can damage equipment. |
+| Ice-melt / de-icer calculator | Several direct tools estimate product weight and bags; the better tools require exact product-label rates or source-specific pavement-temperature rates rather than a generic universal figure. | Rejected: multiple competitors and application-rate/surface/environmental accuracy constraints. |
+| Pallet stretch-film / strapping consumption | Specialist packaging tools calculate film use, pre-stretch, overlap, cost, strapping length, coil use and annual consumption. Packaging supplier catalogs expose many adjacent logistics/packaging calculators. | Broad pallet packaging calculator rejected: existing specialist coverage is extensive. |
+| Pallet edge protector calculator | Same core calculator wording and simple four-corner quantity/length logic appears across multiple packaging supplier sites and associated tool catalogues. | Rejected: no differentiating gap. |
+
+### Narrow lead retained — not approved
+
+**Query family:** pallet strap length calculator; pallet strapping length; strap length per pallet.
+
+- Exact public search results surfaced two direct calculator pages (The Boxes Canada and Pack Canada) with vertical/horizontal strap-loop calculations, strap count, overlap and pallet quantity. A broader PaperDNA packaging calculator also includes user-entered strap length, strap counts, coil length/cost and annual volume.
+- A recent WarehouseWorkers Reddit discussion (2026-09-09) shows a small operator asking about pallet strapping materials and tool compatibility for a roughly 2,200 lb, 43-inch-high load. It is evidence of a real pallet-strapping task and novice uncertainty, but it does not establish demand for the exact length-calculation query.
+- A U.S. Defense Acquisition University-hosted Army Materiel Command unitization procedure (Revision 3, July 2023) documents different length formulas for specific load-strap, horizontal-strap and tiedown paths (including distinct overlap allowances). This source is specific to its stated military unit-load procedure; it must not be presented as a universal commercial pallet rule.
+- Possible differentiation to investigate, not yet validated: (1) explicit strap-route selection with route-specific formulas and editable seal/overlap allowance; (2) multi-pallet batch and coil-length procurement output rather than only per-loop length. PaperDNA already covers much of the purchasing/batch angle, and The Boxes/Pack Canada cover basic loop paths.
+- No reliable no-cost monthly search-volume, KD or CPC figure was available. The U.S. GSC query set did not surface a pallet-strapping signal in the current inspected rows. Search-result existence plus one adjacent Reddit discussion is not enough to certify demand or a top-10 path.
+- **Decision: UNQUALIFIED / HOLD — do not build or present as a passing candidate.** Reconsider only if stronger demand evidence and a direct, inspectable U.S. SERP gap are established, with at least two durable advantages beyond the current competitors.
+
+### Research controls and conclusion
+
+- This follow-on pass used public web/search and free first-party GSC data only. No paid credits, keyword-metric APIs, paid trials or money were used.
+- No search volume, KD, CPC, traffic estimate or ranking probability is claimed.
+- No production code, tool page, catalog, sitemap, internal links, staging or deployment was changed.
+- **Outcome remains: zero newly qualified build candidates.** Keep the pass-only gate strict; a plausible keyword or a narrower phrase alone does not justify a new URL.
+
+## 2026-11-18 — User refinement: one genuinely weak page-one competitor is an opportunity trigger
+
+- User emphasized that even one weak competitor in Google's top 10 may create an opening for ZemTools. Adopt this as an explicit opportunity-discovery rule: **one genuinely weak, directly competing page in the top 10 is enough to trigger deeper investigation; do not reject a keyword merely because the other results include strong brands or specialist sites.**
+- This is an investigation trigger, not an automatic build approval or a promise that ZemTools can rank. A single weak result may indicate an opening for a lower top-10 position; it does not by itself prove a top-5 route.
+- Assess the **ranking page**, not just its domain or third-party Domain Authority / Domain Rating score. Low DA/DR, few backlinks, a small website or a plain design alone do not establish page weakness. Google says its systems evaluate pages using many signals and may use both page-level and site-wide signals.
+- Classify each of the ten organic results for the exact US query and intended device as:
+  1. **Strong direct competitor:** solves the same task accurately and usefully, with credible assumptions, suitable features and good usability.
+  2. **Partial / moderate competitor:** relevant, but misses one or more meaningful user needs or workflow steps.
+  3. **Genuinely weak result:** mismatched intent, no usable calculator where a calculator is expected, materially incomplete functionality, unsupported/outdated assumptions, broken experience, or a page that answers only a small part of the task.
+- For every weak result, record its exact position, page URL, what works, the specific shortcoming, whether the weakness is material to searchers, and whether the result repeatedly appears in a stable US SERP check. Do not label a result weak based only on snippets or a single temporary fetch.
+- **One weak result in positions 4–10:** keep the keyword as a potential lower-page-one opening if ZemTools can solve the task materially better. **One weak result in positions 1–3:** investigate urgently, but check for hidden strengths such as exact intent fit, links, brand demand, freshness or user value before inferring the page is easy to displace. Multiple weak results strengthen the opportunity signal.
+- Next compare ZemTools' proposed page with the entire SERP: exact intent fit, functionality, correctness, evidence/trust, mobile experience, relevant authority/link context and the remaining strong competitors. Require at least two meaningful ZemTools advantages and all existing pass-only gates before recommending a build.
+- A Reddit/SEO practitioner report or weak-looking third-party metric can help discover a hypothesis, but it is not proof of ranking causality or Google ranking weights. Use Google's official documentation as the ranking-system baseline and community discussion as anecdotal context.
+- **New decision rule:** one genuinely weak top-10 page = investigate; not enough evidence = hold; a validated material gap + two ZemTools advantages + credible demand + feasible accuracy/maintenance = candidate may pass. Never dismiss a promising query solely because nine other results look strong.
+
+### Basis checked
+- Google Search ranking systems guide: https://developers.google.com/search/docs/appearance/ranking-systems-guide
+- Google explanation of ranking results: https://www.google.com/intl/en_us/search/howsearchworks/how-search-works/ranking-results/
+- Google Search Essentials: https://developers.google.com/search/docs/essentials
+- Practitioner discussion on competitor relevance, SERP inspection and weak page-one results: https://www.reddit.com/r/Agentic_SEO/comments/1wth3va/how_do_you_actually_find_keywords_your/
+
+## 2026-11-18 — Follow-on SERP weakness hunt: pallet, generator and compressor workflows
+
+### New opportunity trigger investigated: pallet strapping length
+- Query family: `pallet strapping length calculator`, `pallet strap length calculator`, `strap length per pallet`.
+- Current public search results surfaced The Boxes Canada and Pack Canada calculators with essentially the same basic vertical/horizontal loop formulas; Pack Canada exposes load dimensions, direction, straps per pallet, overlap and pallet count. CalcZero also surfaced a direct calculator with lengthwise/widthwise strap counts, but its explanatory copy is generic/repetitive and provides no clear worked example in the retrieved page content. This is a **provisional weak-page/content-quality signal**, not a verified broken tool.
+- PaperDNA covers strap length plus stretch-film consumption, costs, coil length and annual pallet usage. Half Cost Boxes USA lists a pallet strapping length calculator within a much larger packaging-tool catalogue. Other results include manufacturer/supplier strapping tools and technical unitization documents. This makes the SERP more competitive than the first narrow query suggested.
+- Reddit discussion shows practical warehouse questions: a logistics operator asked about securing 800 lb pallets for long-term storage and occasional forklift-jack transport; a separate high-engagement pallet-strapping discussion shows operator familiarity/friction with manual strapping. These confirm that pallet securing is a real operational task, but they do **not** prove search volume for the exact length-calculator query.
+- The U.S. Defense Acquisition University-hosted Army Materiel Command unitization procedure (Revision 4) specifies certain strap-length formulas for its particular ammunition unit loads, including a route under the pallet deck. It also says the base procedure must be used with configuration-specific appendices. These formulas are **not universal commercial pallet rules** and must not be generalized. The PDF text was inspected, but its screenshot fetch failed; do not claim independent visual-page verification.
+- Potential differentiation to investigate, not approved: explicitly distinguish over/through-deck loops from under-deck tie-down/unitizing routes using only a clearly named and sourced applicable procedure; add a transparent custom-measured route when the load path is outside a supported profile; and present procurement quantities with a visible overlap/seal allowance breakdown. The route-profile concept is not yet proven unique, and the existing PaperDNA / Half Cost Boxes tools may cover parts of the procurement workflow.
+- **Weak-result rule outcome:** one result (CalcZero) looks weak in explanatory quality, and two other direct results appear to share very similar minimal explanatory content. But the free public search connector does not expose reliable fixed Google US rank numbers, device-specific stability or a complete verified top-10 ordering. Therefore the condition “a weak page is confirmed inside Google's US top 10” is **not yet proven**. Keep this as a provisional investigation lead only.
+- GSC US query/page results in the current inspected final window (2026-08-14 to 2026-11-14) did not surface a pallet-strapping query signal. No reliable free monthly search volume, KD or CPC data was available.
+- **Decision: HOLD / NOT BUILD-READY.** Real operational relevance and one provisional weak-content signal justify follow-up only if free evidence can confirm a stable US page-one weakness and stronger exact-keyword demand; existing specialist competition prevents a pass today.
+
+### Other distinct workflow screens
+
+| Topic | Evidence and competition | Decision |
+|---|---|---|
+| Horse arena footing / arena sand | HorseCalcs, SandCalculator, AggregateCalc, Performance Footing, SandCalculators, CapillaryFlow and PaddockCalc all surfaced directly relevant arena footing/sand tools. A generic volume/tonnage tool would overlap the existing Gravel quantity task and enter an equestrian-specific accuracy domain. | Rejected: crowded, overlap and specialist depth/material assumptions. |
+| Generator fuel/runtime | VIOX offers a fuel/runtime tool but relies on fixed load-point SFC values and nearest-point selection without interpolation; disclosed gasoline/propane multipliers are planning estimates. However Atlas Copco USA, WattFort (including user-entered maker runtime), Terex Diesel, FuelGo (28 spec-sheet set) and FactsAboutGenerators (large model/spec dataset) are substantial direct competitors. | Rejected: one partial competitor does not outweigh a strong specialist field; no defensible ZemTools advantage. |
+| Air-compressor tank fill time / pump-up | AirCompressors.ai, Calculator Academy, AirCompDX, BuildMeter, AirCompressorCalculator and BentoUtils surfaced direct calculators. They cover pressure intervals, tank size, delivered free-air flow, concurrent demand, pump-up testing, or duty-cycle checks. | Rejected: specialist calculators already cover key workflows; no material gap. |
+| Dehumidifier sizing | Multiple pages explicitly use AHAM/ENERGY STAR/DOE rating conditions and room/humidity adjustments. | Rejected: several standards-aware competitors and no validated gap. |
+| Well pressure tank sizing | TNAADO, PressureTankCalc and RoughInCalc already show drawdown, pump-flow, pressure-switch and precharge workflows with references to Water Systems Council/manufacturer guidance. | Rejected: direct competition and well-system accuracy/maintenance requirements. |
+
+### Overall conclusion for this pass
+- The new weak-page rule was applied as an investigation trigger, not an automatic approval. Pallet strapping is the only provisional weak-content lead in this pass; its actual Google US top-10 position, stable ranking, exact-query demand and two durable differentiators remain unverified.
+- **No newly qualified build candidate.** Do not add a pallet strapping URL, generator tool, horse-arena tool or compressor tool based on this pass.
+- No paid metrics/SERP credits or money spent. No new volume, KD, CPC, traffic or ranking estimates claimed. No code, catalog, sitemap, page content, staging, production or DNS changes made.
+
+### Sources checked
+- Pallet length calculators: https://theboxes.ca/pallet-strap-length-calculator/ ; https://packcanada.ca/pallet-strap-length-calculator/ ; https://calczero.com/manufacturing/pallet-strapping-length-calculator.html
+- Packaging cost tool: https://paperdna.ai/tools/film-strap
+- US packaging tool catalogue: https://halfcostboxes.com/shop/
+- Pallet operator discussions: https://www.reddit.com/r/logistics/comments/1wpg2hg/need_help_with_a_long_term_pallet_storage/ ; https://www.reddit.com/r/toolgifs/comments/1xjr3zy/pallet_strap_goarounder/
+- U.S. Army Materiel Command unitization procedure hosted by DAU (specific ammunition unit-load scope): https://www.dau.edu/sites/default/files/Migrated/CopDocuments/Unit%2019-48-4326-20PM1012%20-%20Revision%204.pdf
+- Generator tools: https://tools.viox.com/generator-fuel-consumption-calculator/ ; https://wattfort.com/tools/generator-fuel-runtime-calculator/ ; https://www.atlascopco.com/en-us/rental/resources/calculation-tools/generator-fuel-consumption-generator ; https://fuelgo.co/generator-fuel-consumption-chart/ ; https://factsaboutgenerators.com/blog/generator-fuel-consumption-runtime
+- Compressor tools: https://aircompressors.ai/pump-up-calculator.html ; https://calculator.academy/air-compressor-fill-time-calculator/ ; https://aircompdx.com/calculators/pump-up
+
+## 2026-11-18 — Weak-page investigation: boat propeller pitch / prop-slip calculator
+
+### Query / task investigated
+- Query cluster: `boat propeller pitch calculator`, `boat propeller slip calculator`, `propeller pitch calculator`, `prop slip calculator`.
+- User task: boat owner wants to estimate theoretical speed/slip from measured RPM, gear ratio, prop pitch and GPS speed, or reverse-solve a candidate pitch for a target speed.
+- Public web results surfaced multiple direct tools: This Calculator, Reuven Engineering Tools, Starlight Tools, Countfolk, Engineering Bible, Outboard Trading and BoatCalculators. Official manufacturer tools/resources include Mercury Racing's Prop Slip Calculator and Yamaha's Prop Selector guidance.
+
+### Provisional weak-page signal
+- The This Calculator result page (`https://this-calculator.com/boat-propeller-pitch-calculator.php`) publishes: `Boat Speed (knots) = (Engine RPM ÷ Gear Ratio) × (Pitch ÷ 12) × (1 − Slip ÷ 100) ÷ 6076`.
+- Dimensional check: RPM/gear ratio is propeller revolutions per minute; pitch/12 is feet per revolution; multiplying gives feet per minute. Dividing by approximately 6,076 feet per nautical mile produces nautical miles per minute, **not knots**. To convert to nautical miles per hour (knots), the formula needs an additional ×60. Equivalent correct forms include theoretical knots = prop-shaft RPM × pitch(inches) ÷ 1,215.2, or theoretical mph = engine RPM × pitch(inches) ÷ (gear ratio × 1,056). The displayed published knots equation is therefore incomplete by a factor of 60.
+- A second This Calculator page describes the mph formula using ×60/5280, which is unit-consistent; the specific error is in the published knots equation on the pitch calculator page. The actual JavaScript calculator output was **not independently run** because the page fetch was unavailable. Record this as a confirmed published-formula defect, not a fully reproduced runtime defect.
+- The returned public search results surfaced the suspect page prominently alongside other direct calculator results. However, the available search interface did not provide a stable, verifiable Google US position for each result, and Google's direct SERP URL could not be fetched. **Do not claim that this page is confirmed inside Google's US top 10 or assign it a specific rank.** Under the one-weak-result rule this remains a provisional lead until actual US top-10 inclusion/stability can be verified.
+
+### Correctness / user need evidence
+- Reuven Engineering Tools explicitly derives 1,056 for mph as 63,360 inches per mile divided by 60 minutes per hour, then converts knots from mph using 1.15078. Engineering Bible gives the knots equivalent using 1,215.2 as the inch-pitch conversion constant. These independently agree with the dimensional check.
+- Mercury Racing explains that slip is not itself a measure of propeller efficiency and asks users to enter GPS-verified speed, gear ratio, maximum RPM and prop pitch. It says many setups fall in a 5–20% slip range, while negative slip can signal wrong input data.
+- Yamaha's propeller FAQ refers owners to its Prop Selector and performance bulletins; Yamaha manual guidance warns that incorrect propeller selection can harm engine performance and potentially damage the motor. The operating RPM range under realistic load must be checked against the engine specification.
+- Reddit discussions show recurring real-world confusion about prop pitch, WOT RPM, gear ratio, tachometer readings and choosing the right prop. In one thread, a boater says Mercury's slip calculator is useful when there is a functioning vessel and comparable RPM/speed data; other users emphasize checking the engine's WOT range and that one-inch pitch changes can alter RPM materially. These are anecdotal task-friction signals, not keyword-volume evidence.
+
+### Competitor strengths and possible ZemTools advantages
+- Strong existing competition: Reuven provides a four-way slip solver (speed, slip, pitch and RPM), unit conversions and hull-type guidance; Starlight calculates measured slip and explains diagnostics; Countfolk supports multiple inversions and mph/knots/km/h; Engineering Bible documents assumptions and worked examples; Mercury offers a manufacturer-backed prop-slip tool; Yamaha points to its proprietary selector and engine-specific performance bulletins.
+- Potential product requirements to investigate, not yet established as unique: (1) one transparent solver for measured slip, theoretical/actual speed and reverse pitch/RPM; (2) explicit WOT manufacturer-range check using the user's manual values and load notes; (3) input-quality diagnostics for gear ratio direction, GPS speed conditions, tachometer mismatch, negative/high slip and incompatible measurements; (4) mph/knots/km/h support with unit-consistent formula display.
+- At least two durable ZemTools advantages over the strong competing tools have **not** yet been established. Several competitors already cover multi-way solving, unit conversions and some diagnostics.
+
+### First-party demand check
+- Connected GSC property: `sc-domain:zemtools.com`; Web; US only; Pakistan excluded; final available period **2025-07-17 to 2026-11-14**.
+- Two free query/page pulls for US queries containing `propeller` and `boat` returned zero rows. This does not prove zero market demand; it means no first-party ZemTools query evidence was surfaced in the checked window. No free reliable exact monthly search-volume, KD or CPC figure was available.
+
+### Decision
+- **HOLD — not a qualified new-tool candidate and no build.** The published knots formula defect is a meaningful competitor-page quality weakness and justifies keeping the query under investigation. However, actual inclusion in Google's US top 10/stability is unverified, current direct competition includes strong specialist and manufacturer tools, exact demand for ZemTools is not established, and two unique competitive advantages have not been proven.
+- Do not describe the suspect result as a confirmed Google top-10 listing. Do not assume its live calculator is wrong until its running output is independently tested. Do not present a prop selection estimate as manufacturer-approved advice.
+- If this lead is reopened, require an independently verified Google US page-one position, repeat SERP stability, more credible exact-query demand evidence and two distinct practical features not already matched by Reuven/Countfolk/Mercury/Yamaha. Any calculator must remain a planning aid, prominently defer to the engine maker's published WOT RPM range and real-world loaded test, and state that a propeller mismatch can damage the engine.
+- No paid tools/credits or money spent. No code, category, tool catalog, sitemap, internal links, staging, production or DNS changes made.
+
+### Public sources checked
+- This Calculator formula: https://this-calculator.com/boat-propeller-pitch-calculator.php
+- This Calculator mph page: https://this-calculator.com/boat-propeller-calculator-per-speed-and-rpm.php
+- Reuven Engineering Tools: https://reuven.tools/tools/propeller-sizing/
+- Starlight Tools: https://starlighttools.org/marine/boat-propeller-pitch-slip-calculator
+- Countfolk: https://countfolk.com/boat-propeller-slip-pitch-calculator/
+- Engineering Bible: https://engineeringbible.com/maritime/prop-pitch-speed/
+- Mercury Racing: https://www.mercuryracing.com/propellers-overview/prop-slip-calculator.html
+- Yamaha Outboards Propellers FAQ: https://yamahaoutboards.com/owner-center/faqs/propellers
+- Yamaha Prop School: https://www.mercuryracing.com/blog/prop-school-part-2-terminology.html
+- Reddit examples: https://www.reddit.com/r/boating/comments/1q54omv/what_size_propeller_should_i_get_for_my_boat/ ; https://www.reddit.com/r/boating/comments/1ja2081/ ; https://www.reddit.com/r/boating/comments/1kmtl2u
+
+## 2026-11-18 — Follow-on weak-page hunt: greenhouse, grain-bin, audio, irrigation and industrial calculators
+
+### New weak-page signals investigated
+
+#### 1) Grain Bin Capacity Calculator — published cone-volume mismatch
+- SamsungCalculator result (`https://grain-bin-capacity-calculator.samsungcalculator.com/`) says it calculates capacity including a peaked cone above the eave and exposes a `Peaked cone height` input. Its published formula is only `π × r² × depth × 0.8036`, and the page says every result comes from that formula. That expression calculates only the cylindrical volume; it omits the required cone term `(π × r² × peak height) / 3`. This is a material published formula / scope mismatch.
+- Direct correct alternatives were found: Nebraska CropWatch and University of Arkansas grain-management tools; The Farm Mill documents cylinder plus cone; AgromachHub models grain peak, grain type, packing and hopper; GrainPosition includes peak, hopper and crop weight; StatGarden states its cylinder-only boundary; and Calculator Academy supports peak shape and test weight.
+- The slow exact US search did not surface the suspect Samsung calculator among its returned results; its exact stable Google US top-10 position is therefore **not verified**. The page surfaced in a broader public search result, which is a lead, not proof of first-page placement.
+- US GSC (`sc-domain:zemtools.com`, Web, Pakistan excluded), 2025-07-17 to 2026-11-14: query/page filters containing `grain` and `bin` each returned 0 rows.
+- **Decision: HOLD / NOT BUILD-READY.** One formula-content weakness is real, but no verified US top-10 placement, no first-party GSC demand signal, and several stronger university/specialist alternatives already solve the task. Do not build a duplicate grain-bin calculator from this signal alone.
+
+#### 2) Speaker Box / Subwoofer Calculator — sealed-volume exponent mismatch
+- OnlineMiniTools' public `Speaker Box Calculator` page (`https://onlineminitools.com/speaker-box-calculator`) publishes sealed enclosure volume as `Vas / ((Qtc/Qts)^3 − 1)`. The standard closed-box Thiele–Small relation is `Vb = Vas / ((Qtc/Qts)^2 − 1)`. This is a material published formula error in the page text.
+- Manufacturer/technical grounding: Celestion's enclosure handbook states the compliance ratio `(Qtc/Qts)^2 − 1` and `Vb = Vas / alpha`. NearfieldTools, RFTools, CarAudioCalc and other current calculators publish the squared relationship. Reddit discussion also shows users encountering inconsistent results among speaker box calculators, but it does not establish demand for ZemTools' exact target term.
+- Strong current competition includes SubBoxCalculator (large driver database, response/excursion/port-speed graphs, 3D plans and DXF), DIYSounds (sealed/ported/bandpass/horn, SPL, impedance, excursion, vent speed and 3D cut list), Jacktoolkit, NearfieldTools, RFTools and calculator.pro.
+- The slow exact US searches surfaced these stronger alternatives but did not verify a stable Google US top-10 placement for the specific OnlineMiniTools weak page. Do not label it a confirmed top-10 result.
+- US GSC, same 16-month final window: `speaker`, `subwoofer` and `port length` query/page filters each returned 0 rows.
+- **Decision: HOLD / NOT BUILD-READY.** The published exponent is wrong, but the suspect page's exact US page-one position is unverified; audio design competition is unusually strong and at least two defensible ZemTools advantages have not been demonstrated.
+
+### Other SERP screens — no build
+
+| Workflow | Current result / why it did not pass |
+|---|---|
+| Greenhouse heater sizing | The Farm Mill uses a simplified volume × temperature-difference × loss-factor approach. University/extension references describe transmission loss from exposed surface area × U × ΔT plus a separate air-infiltration term. However, GreenhouseSetup, Gera Tools, Sierra Greenhouse and GrowGrid offer geometry/glazing/infiltration or energy-cost models, so a robust entrant would face strong specialist competitors. The simple model is a provisional quality gap, not a verified Google US top-10 weakness. |
+| Concrete control-joint spacing | Calculator Academy, Craft Quantities, VibeCalc, Zerdly, GeniesMag, ConcreteSwift and The Tool Mill already provide spacing, panel layout, saw-cut depth and/or footage. Several show ACI/trade assumptions and safety boundaries; no material gap established. |
+| Restaurant recipe cost | RestoMetrics, FoodCostTools, Calcority, UseLaurel, FoodProfitLab, TrueTare, Nommy and others already cover yield-adjusted ingredient cost, unit conversion, portions, menu prices, CSV/export or local data. A basic competitor with same-unit-only inputs and a 12-ingredient cap is not enough against these richer pages. |
+| Sprinkler precipitation / application rate | Washington State University and IrrigationCalculators provide design-rate methods; LawnToolbox and other tools add catch-can measurements, triangular spacing, matched precipitation and runtime. No distinct two-advantage gap established. |
+| Container loading | Search results include 3D multi-cargo planners with orientation, stacking, weight, pallet support and exports (e.g. ContainerLoadCalculator, YAM Logistics, CBM3, 3PLGuys, Spoterix and others). Extremely crowded. |
+| Nozzle flow rate | A three-year-old SprayNozzlesOnline calculator is marked “under construction”, but exact US top-10 presence was not established. Manufacturer SprayWare and other tools already cover flow-at-pressure, and advanced tools handle density, discharge coefficient, wear and manifolds. |
+| Weld heat input | Several specialist calculators provide ASME/AWS gross arc energy, EN efficiency-adjusted heat input, reverse WPS limits and multi-pass records. No clear gap; standards/process differences make superficial duplication unwise. |
+| Screw conveyor capacity | EngiTech and eQUIP already cover diameter, pitch, RPM, trough loading, inclination, material and mass/volumetric throughput. Engineering validation burden is high. |
+| Cooling tower cycles / blowdown | A narrow specialist tool already calculates cycles of concentration, blowdown, evaporation, makeup and drift with exposed assumptions; no strong demand or differentiated gap surfaced. |
+
+### First-party US GSC cross-check
+- Property `sc-domain:zemtools.com`; Web; final data; USA only; Pakistan excluded; 2025-07-17 to 2026-11-14.
+- Query/page contains filters returned 0 rows for: `greenhouse`, `sprinkler`, `recipe`, `nozzle`, `weld`, `container`, `grain`, `bin`, `speaker`, `subwoofer` and `port length`.
+- Zero rows do not prove zero market demand. They mean the current ZemTools property supplied no visible first-party query/page signal in this period for these terms.
+
+### Final decision for this research round
+- The new weak-page rule did its job as a discovery trigger: at least two published formula/content mismatches were identified (grain-bin cone omitted from the stated formula; sealed speaker-box formula exponent shown as 3 rather than 2).
+- However, neither suspect page was verified as a stable Google US top-10 result, and direct competitors include university resources or significantly stronger specialist tools. No candidate has two proven, durable ZemTools advantages plus credible US demand.
+- **ZERO QUALIFIED BUILD CANDIDATES.** Do not build grain-bin, speaker-box, greenhouse-heating, sprinkler, container-loading, nozzle-flow, recipe-cost, or concrete-joint pages from this cycle. Revisit only if stable US page-one placement of a materially weak result and better demand/differentiation evidence are obtained.
+- No paid keyword/SERP credits, APIs, trials or money used. No volume, KD, CPC, traffic or ranking probability invented. No code, tool page, category, sitemap, catalog, internal links, staging, production, DNS or deployment changed.
+
+### Public sources checked
+- Nebraska CropWatch grain-bin calculator: https://cropwatch.unl.edu/grain-bin-volume-calculator/
+- University of Arkansas grain-management calculator: https://grainmanagement.uada.edu/pages/bin-capacity.html
+- Farm Mill grain-bin formula: https://thefarmmill.com/tools/grain-bin-capacity-calculator
+- AgromachHub: https://agromachhub.com/grain-bin-capacity-calculator/
+- GrainPosition: https://grainposition.com/grain-bin-capacity-calculator/
+- Samsung grain-bin calculator: https://grain-bin-capacity-calculator.samsungcalculator.com/
+- Celestion enclosure handbook: https://celestion.com/wp-content/uploads/2019/10/109.pdf
+- OnlineMiniTools speaker-box calculator: https://onlineminitools.com/speaker-box-calculator
+- Strong audio tools: https://subboxcalculator.com/ ; https://diysounds.com/ ; https://jacktoolkit.com/speakers-home-theater-car-audio/subwoofer-box-calculator/ ; https://nearfieldtools.com/speaker-box-calculator/
+- Greenhouse university/extension references: https://www.uaf.edu/ces/publications/database/gardening/controlling-greenhouse-environment.php ; https://aggie-horticulture.tamu.edu/ornamental/greenhouse-management/greenhouse-heating/ ; https://extension.uga.edu/publications/detail.html?number=B792
+- Greenhouse competitors: https://greenhousesetup.com/calculators/greenhouse-heater-btu-calculator/ ; https://thefarmmill.com/tools/greenhouse-heater-btu-calculator ; https://geratools.com/greenhouse-heating-calculator ; https://growgrid.io/tools/greenhouse-heating-calculator/
+- Concrete joint tools: https://calculator.academy/concrete-control-joint-spacing-calculator/ ; https://craftquantities.com/calculators/materials-quantities/concrete-control-joint-spacing-calculator/ ; https://vibecalc.app/concrete-control-joint-calculator/
+- Recipe-cost results: https://restaurantmetric.com/tools/recipe-cost-calculator ; https://foodcosttools.com/tools/recipe-cost-calculator/ ; https://calcority.com/recipe-cost-calculator ; https://uselaurel.app/resources/restaurant-recipe-cost-calculator/
+- Sprinkler references: https://irrigation.wsu.edu/Content/Calculators/Sprinkler/Sprinkler-Application-Rate.php ; https://irrigationcalculators.com/calculators/sprinklers/sprinkler-precipitation-rate-calculator ; https://lawntoolbox.com/calculators/sprinkler-precipitation-rate
+- Nozzle flow sources: https://spraynozzlesonline.com/nozzle-flow-rate-calculator/ ; https://www.spray.com/resources/sprayware-calculators-and-tools ; https://eddypump.com/calculators-tools/nozzle-flow-rate-calculator/
+- Welding and screw-conveyor tools: https://utilitiesbunker.com/tools/weld-heat-input-calculator ; https://machinistcentral.com/tools/weld-heat-input.html ; https://www.equipsilo.com/calculator/screw-conveyor-capacity-calculator/
+
+
+## 2026-11-18 — PR #111 follow-on keyword hunt: UPS runtime and adjacent battery workflows
+
+### Best provisional weak-page lead — UPS runtime calculator
+
+- Primary query family: `UPS runtime calculator`, `UPS battery backup runtime calculator`, `UPS battery runtime`, `how long will a UPS run my devices`.
+- User task: estimate how long a UPS can power a chosen collection of devices, or check whether the chosen UPS can carry their combined watt / VA load.
+- A public search result for USA Tech Deals exposes a simple estimator:
+  - Runtime (minutes) = battery Wh × 0.85 ÷ total load W × 60.
+  - When only VA is known, it estimates battery energy at about 0.5 Wh per VA.
+  - Suggested UPS VA = total load W ÷ 0.6.
+  - The page does disclose that these are estimates and mentions battery age, temperature and load variation. The limitation is the broad, fixed assumptions and simple linear Wh/W runtime model, not a verified arithmetic bug. The live page could not be fetched independently in this pass, so only its returned public page content/snippet was assessed.
+- This is a **provisional weak-page / feature-gap signal**, not a verified Google US page-one competitor. Public search-result inclusion does not prove that the page is in Google's US top 10, at a particular rank, or stable across dates/devices.
+- Better-established direct competitors make this a difficult SERP:
+  - HoldBackup reads manufacturer runtime charts for named APC and CyberPower models, does not linearly interpolate between chart points, and explains its coverage limits.
+  - Galco provides DC and AC UPS modes and accounts for factors such as Peukert effect, temperature, battery aging, usable depth of discharge and converter efficiency.
+  - CyberPower has a model-specific manufacturer runtime calculator.
+- Possible differentiators to test only if page-one weakness and demand are later verified:
+  1. A transparent generic battery-bank mode with selectable chemistry, series/parallel configuration, inverter efficiency, usable DoD, battery age/temperature and a stated Peukert treatment, with assumptions visible in the result.
+  2. A practical device-load builder that checks both UPS W and VA ratings and returns a conservative runtime range; distinguish calculated estimates from manufacturer-chart results and never imply that a model-specific chart was tested when it was not.
+- These are **not yet proven unique advantages**: Galco already covers much of the battery-model physics, while HoldBackup already combines device loads and manufacturer curves for its supported UPS models. A broader UPS model dataset would require reliable sourced runtime tables and continuing maintenance.
+- First-party US GSC cross-check: for 2026-10-18 to 2026-11-15, the available query/page export returned 327 US Web rows. The only query containing “battery” was `dc battery cable size calculator` (one impression, position 98) landing on the existing Wire Size Calculator; there were no UPS query rows. This is not evidence of demand for UPS runtime, and missing rows do not prove zero market demand.
+- No exact free monthly search volume, KD or CPC was verified. Do not invent any of these metrics.
+
+### Adjacent battery query family screened — battery charge time calculator
+
+- FreeToolCabin's page says it includes a slower final stage, but its main published formula is the constant-current capacity/current/efficiency estimate; its explanation approximates the slower stage at about half current on average. This is a coarse approximation rather than a demonstrated formula defect.
+- Ahmedonics shows chemistry-aware bulk/absorption stages and charging-current guidance. ProtoFlow supports chemistry-specific CC/CV phases and describes its taper as an estimate. These direct tools materially reduce the apparent gap.
+- No US GSC query signal for battery charge-time intent was surfaced in the inspected rows. Exact stable US top-10 placement of a weak page was not verified.
+- Decision: hold; do not build a duplicate battery charge-time tool from this evidence.
+
+### Other adjacent checks — rejected
+
+- Tile grout calculator: RoughInCalc uses named manufacturers' coverage data, tile/joint dimensions and product comparison; YardsNeeded provides manufacturer-data-sheet coverage and worked examples. No material weak-page opening established.
+- 3D-print resin cost/volume calculator: 3dprints.tools offers model-volume, support allowance, density and cost; MetriFab and 3DPrinterVerdicts cover broader production cost components such as electricity and failed-print allowance. No verified weak top-10 result or GSC demand signal.
+- Search-result checks surfaced multiple established direct tools in each cluster; no candidate here passes the page-one weakness + two differentiators gate.
+
+### Decision and controls
+
+- **Outcome: ZERO QUALIFIED BUILD CANDIDATES.** Retain `UPS runtime calculator` as the single provisional investigation lead only. Do not create a page or add a tool to the catalog yet.
+- To promote this lead, a later free check must verify a specific weak result inside Google's US organic top 10 on repeat checks, establish meaningful demand beyond a one-off impression, and demonstrate two durable advantages over both HoldBackup and Galco. If not, reject it.
+- No paid credits, paid APIs, paid trials or paid keyword metrics used. No search volume, KD, CPC, traffic forecast or ranking probability invented.
+- No tool code, page content, catalog, sitemap, internal links, staging, production, DNS or deployment changed in this research pass. This documentation entry is on the existing PR #111 branch only.
+
+### Public sources checked
+
+- USA Tech Deals UPS runtime estimator: https://usatechdeals.com/tools/ups-runtime-calculator/
+- HoldBackup UPS runtime calculator and stated manufacturer-chart method: https://holdbackup.com/ups-runtime-calculator
+- Galco UPS and battery runtime calculator: https://www.galco.com/engineering-calculators/ups-battery-runtime-calculator
+- CyberPower manufacturer UPS runtime calculator: https://www.cyberpower.com/pk/en/tools/calculator/ups
+- FreeToolCabin battery charge time calculator: https://freetoolcabin.com/battery-charge-time-calculator/
+- Ahmedonics battery charge time calculator: https://ahmedonics.com/tools/energy/battery-charge-time-calculator/
+- ProtoFlow battery charge time calculator: https://www.protoflow.ai/tools/battery-charge-time-calculator
+- RoughInCalc grout calculator: https://roughincalc.com/grout-calculator
+- YardsNeeded grout calculator: https://yardsneeded.com/grout-calculator/
+- 3dprints.tools resin cost calculator: https://3dprints.tools/calculators/resin/
+- MetriFab resin printing cost calculator: https://metrifab.com/3d-printing/resin-print-cost-calculator/
+- 3DPrinterVerdicts tool catalogue: https://3dprinterverdicts.com/tools/
+
+
+## 2026-11-18 — Overall-category keyword and weak-competitor sweep (not UPS-only)
+
+### Scope and research controls
+
+- User clarified that the hunt must cover ZemTools overall, not only UPS / battery topics.
+- Re-checked the live main sitemap and 22-tool catalogue, the Stage 1 keyword inventory, the PR #111 master log, the latest 22-tool US GSC ranking workbook and the connected free Search Console query export before selecting topics. Existing topics and prior no-build / hold decisions were not recycled as new URL proposals.
+- Market focus for keyword snapshots: United States / English. First-party demand check: `sc-domain:zemtools.com`, Google Web search, United States only, data available 2026-10-18 through 2026-11-15. The connector returned 687 all-country rows and 327 US Web rows. No US query rows surfaced for: brick, mortar, masonry, board foot, drywall, sourdough, pizza, insulation, fuel cost, salary-to-hourly or UPS. A missing row is not proof of zero market demand; it only means there was no visible first-party query signal in this export.
+- No paid SEO credits, paid APIs, paid trials or paid keyword tools used. Public keyword estimates below are third-party estimates / Google Keyword Planner ranges as reproduced by KWS Trends, not first-party ZemTools demand or guaranteed monthly traffic. Do not treat KWS difficulty/domain scores as Google's ranking factors. Google Ads Competition Index measures advertiser competition, not organic ranking difficulty.
+- This is a broad research sweep across home/construction, materials/lumber, electrical/energy, math/education, developer utilities, food/cooking, logistics/shipping and business calculations. It is not an exhaustive scan of every possible search query or a stable rank-tracked SERP dataset.
+
+### Highest-priority investigation lead — Brick Calculator
+
+- Exact query: `brick calculator`.
+- KWS Trends US report updated 2026-11-10: 6,600 estimated average monthly searches; Google Keyword Planner shows a range bucket represented as 8,100 monthly searches; third-party SEO difficulty 1/100; Google Ads Competition Index 2/100; estimated top-of-page bid $1.05–$3.88. Treat these as directional external estimates, not verified ZemTools demand and not an organic ranking forecast.
+- KWS Trends' reported US organic list places:
+  1. General Shale brick calculators
+  2. `brickcalculator.co`
+  3. LimeWorks brick calculator
+  4. Google Play app
+  5. Patron Group brick-work calculator
+  6. Consumers Builders Supply
+  7. YouTube
+  8. AWBS UK brick and block calculator
+  9. MK Budyog India brick calculator
+  10. Hedberg Home masonry calculators.
+- Directly opening `https://brickcalculator.co/` returned a Namecheap Auctions parked-domain page, not a working brick calculator. This is a concrete weak-result signal for the page listed at reported position #2 in that KWS snapshot. The snapshot is dated 2026-11-10 and is only one third-party SERP capture: **do not claim that the parked page's US Google top-10 placement or exact position is stable/current until independently checked on repeat days and devices.**
+- Patron Group's result is a basic metric brick-work / mortar estimate built around fixed 230 × 115 × 75 mm brick dimensions, a 10 mm joint and a 1:6 cement:sand ratio. It is not tailored to common US modular / queen / utility brick options and US bag yields. It is a possible intent/locale mismatch, not proof that the page is useless for its intended audience.
+- General Shale offers a product-oriented Brick Cost Calculator; LimeWorks offers a detailed product-specific brick repointing/building material calculator with selectable product, mix ratio, custom brick dimensions, joint dimensions, deductions and adjustment factor; Hedberg offers masonry calculators with fixed brick and mortar-coverage assumptions. These pages cover parts of the task but not necessarily a neutral project takeoff across products.
+- Stronger direct competitors exist beyond that KWS top-10 snapshot:
+  - BuildByCalc covers 10 common US brick sizes, wall dimensions, openings, mortar joint and wall thickness, waste, mortar bag estimates, prices and print/share list.
+  - BuildersCount supports bricks or blocks, modular/queen/king/utility brick sizes, wall or brick-count input, openings, separate brick/mortar waste, Type N/S, bag counts, water, cement/sand mix and costs.
+- Potential ZemTools differentiation to investigate — not yet proven unique:
+  1. A **multi-wall project takeoff**: enter separate wall segments, returns/corners and openings in one project, with per-wall and combined totals rather than only one rectangular wall.
+  2. A transparent **US materials/procurement breakdown** across brick count, selected brick dimensions/bond assumption, mortar volume / bag yields, adjustable waste and entered local prices, plus a consolidated printable purchase list.
+  3. Clear distinction between generic brick-laying estimates, product-specific lime mortar / repointing and structural/retaining-wall work; cite the applicable BIA / CMHA / manufacturer assumptions and avoid structural approval claims.
+- BuildByCalc and BuildersCount already cover much of the basic wall, openings, mortar, waste and cost workflow. The multi-wall/project list concept must be checked against their full pages and other current SERP tools before it can count as two durable advantages.
+- US GSC contains no visible brick/mortar query rows in the inspected export. This does not prove no demand; it means the project has no first-party evidence for it yet.
+- **Decision: PRIORITY INVESTIGATION ONLY — not build-approved.** The parked result plus the metric/locale mismatch justify deeper, repeated US SERP checking, but no stable top-10 gap or two defensible advantages are proven yet. Do not create a tool page or catalog entry at this stage.
+
+### Other candidates checked across categories
+
+| Category / query | External US estimate (where available) | Weak-page / competitor finding | Decision |
+|---|---:|---|---|
+| Board foot calculator | KWS average 24,000/mo; Google Keyword Planner 33,100/mo; third-party difficulty 25/100 | KWS list contains a simple result around #8, but higher-ranked results include SM Restore and Calcnaut; ToolNeko has 20-row lumber input, billing-vs-measured dimensions and per-row prices; Rough Estimator links USDA/NHLA references; other current lumber tools provide multi-row and cut-list workflows. | HOLD / NO BUILD: volume is attractive, but meaningful differentiation beyond existing multi-row/billing tools was not established. |
+| Drywall calculator | KWS average 13,000/mo; Google Keyword Planner 14,800/mo; third-party difficulty 41/100 | Some lower results appear small, but Toolwick covers sheets, screws, tape, compound and costs; BOQ Estimations covers 4×8 / 4×12 sheets, mud and tape; DryCalcPro is a linked 5-in-1 suite for sheets, cost, mud, screws and weight; ArcSite is another established direct tool. | REJECT for now: crowded and richer direct workflows already exist. |
+| Sourdough calculator | KWS average 2,000/mo; Google Keyword Planner 2,400/mo; third-party difficulty 1/100 | A simple calculator result appears high in KWS results, but That Sourdough Gal, DoughDough at Home, OmniCalculator, OpenWorkstand and newer sourdough tools already cover hydration, starter ratios, scaling and fermentation workflows. | HOLD / NO BUILD: low reported difficulty is not a material gap; no two distinct advantages. |
+| Pizza dough calculator | KWS average 2,900/mo; Google Keyword Planner 3,600/mo; third-party difficulty 25/100 | ChefsBinge covers multiple styles, dough size, flour, hydration, salt/oil, yeast/starter, fermentation, temperature and baking schedule. Several other pizza dough calculators are also established. | REJECT: direct specialist competition is strong. Broad `pizza calculator` also mixes dough, party and nutrition intent. |
+| Test grade calculator | KWS average 15,000/mo; third-party difficulty 65/100 | A lower result around #8 is comparatively simple, but current results include Omni, RapidTables, Calculator.net, Canva, Pearson, and dedicated grade tools. The inspected TestGradesCalculator page includes questions/points, adjustable grade scale, chart, final/semester/GPA related tools. | HOLD / NO BUILD: the weak result does not outweigh the strong SERP and the task is already solved by several direct tools. |
+| Exponent / square-root / logarithm calculators | KWS estimates: exponent 13,000/mo (difficulty 53); square root 22,000/mo (56); log 15,000/mo (58) | Search results include Calculator.net, Symbolab, CalculatorSoup, Mathway, OmniCalculator, RapidTables and established math tools. | REJECT: no credible weak-result opening or meaningful differentiation found. |
+| Fuel cost calculator | KWS average 33,000/mo; Google Keyword Planner 49,500/mo; difficulty 69/100 | AAA uses current average prices; FuelEconomy.gov offers vehicle-specific routes/stops and vehicle selection; further direct competition includes established motoring / fuel data services. | REJECT: high competition and data freshness requirements. |
+| Salary-to-hourly calculator | KWS average 61,000/mo; Google Keyword Planner 49,500/mo; difficulty 59/100 | PaycheckCity, Omni, Wagecalculator, Everhour and numerous HR/payroll tools already serve the conversion and compensation context. | REJECT: crowded, no material gap. |
+| UPS runtime calculator | Prior PR #111 follow-on: no US GSC UPS query; USA Tech Deals uses a generic Wh/W × fixed-efficiency estimate, but HoldBackup uses manufacturer runtime charts, Galco includes battery-condition factors and CyberPower offers its model calculator. | HOLD: no verified stable weak US top-10 result and no two unique advantages. |
+| Shipping dimensional-weight calculator | — | FedEx and carrier-specific / multi-carrier tools already implement live carrier divisors, thresholds, rounding and billable weight. | REJECT. |
+| JSON diff / cron parser (developer) | — | Current pages cover nested JSON diffs, tree views, patch/validation and cron next-run/time-zone features; no material gap established. | REJECT / do not clone. |
+| Existing electrical / construction clusters | — | Existing Wire Size, Conduit Fill, Time, Gravel, Fence, Paint, Mulch, Deck, Paver and other live tool clusters remain protected by their observation / no-repeat rules. | NO duplicate URL; reopen only on new material evidence. |
+
+### Additional prior-screen categories retained as no-build / hold
+
+- Woodworking cut lists / nesting and stair/joinery calculators: multiple specialist tool libraries already cover these jobs.
+- Rainwater harvesting, native seed / pure live seed, grass seed / overseeding, crafts (quilt binding, curtains, cross-stitch), two-stroke oil mix and ice-melt: direct calculators or authoritative product/rate references already cover the core tasks; exact assumptions are product, species or region dependent.
+- Pallet strapping, pallet packaging, generator runtime, air compressor fill time, dehumidifier sizing and well pressure tank sizing: already screened in this PR's preceding log entries; do not repackage them with synonyms.
+- Horse arena footing, French drains, landscape fabric, drip irrigation, trailer tongue weight, pull-box sizing, concrete joints, recipe cost, container loading, spray nozzle flow, weld heat input, screw conveyor, cooling tower cycles, boat propeller pitch, grain-bin capacity and speaker-box sizing: prior no-build / hold decisions remain in force.
+- No-health / dosage calculator or other high-risk regulated/safety-critical tool is proposed in this round.
+
+### Overall outcome and next gate
+
+- Cross-category screening found **one priority lead only: Brick Calculator**. Board Foot is retained as a lower-priority hold because external volume estimates look attractive but direct competition already includes capable multi-row and supplier-billing calculators. Drywall, sourdough, pizza dough and test grade were screened and not advanced.
+- **No new tool is approved for implementation yet.** The next research action is to independently verify the Brick Calculator US SERP on repeat days/devices; confirm whether the parked #2 result still appears; inspect all leading direct competitors, especially General Shale, LimeWorks, BuildByCalc and BuildersCount; and prove two lasting user-facing advantages. If those gates fail, record zero qualified candidates rather than forcing a build.
+- The KWS report's Google Ads Competition Index is advertiser competition and must never be mislabeled as organic SEO difficulty. Third-party difficulty values are directional only. No search position in this report is guaranteed.
+- No paid credits/API, paid trials or money used. No verified volume/KD/CPC beyond the explicitly labeled third-party estimates. No code, page content, catalog, sitemap, internal links, staging, production, DNS, PR merge or deployment changed by this research pass. This section updates documentation on PR #111 only.
+
+### Public sources checked
+
+- KWS Trends US Brick Calculator report (updated 2026-11-10): https://www.kwstrends.com/keywords/us/brick-calculator
+- Parked #2 result from that report: https://brickcalculator.co/
+- Patron Group brick-work calculator: https://www.patrongroup.org/tools/calc/civil-works/brick-work
+- General Shale brick calculators: https://generalshale.com/brick-calculators/
+- LimeWorks brick / repointing calculator: https://www.limeworks.us/calculator/calc_brick.php
+- Hedberg masonry product calculators: https://www.hedberghome.com/resources/masonry-product-calculators/
+- BuildByCalc brick calculator: https://buildbycalc.com/brick-calculator/
+- BuildersCount mortar calculator: https://builderscount.com/mortar-calculator/
+- KWS Trends Board Foot report: https://www.kwstrends.com/keywords/us/board-foot-calculator
+- SM Restore board-foot calculator: https://sm2restore.com/board-foot-calculator/
+- Calcnaut board-foot calculator: https://calcnaut.com/board-foot-calculator/
+- ToolNeko board-footage calculator: https://toolneko.com/en/tools/board-footage-calculator/
+- Rough Estimator board-foot calculator: https://roughestimator.com/board-foot-calculator
+- BoardFeetCalculator: https://boardfeetcalculator.com/Online-Board-Foot-Calculator.php
+- KWS Trends Drywall report: https://www.kwstrends.com/keywords/us/drywall-calculator
+- Toolwick drywall calculator: https://toolwick.com/drywall-calculator/
+- BOQ Estimations drywall calculator: https://boqestimations.com/drywall-calculator/
+- DryCalcPro: https://drywallcalculators.org/
+- KWS Trends Sourdough report: https://www.kwstrends.com/keywords/us/sourdough-calculator
+- KWS Trends Pizza Dough report: https://www.kwstrends.com/keywords/us/pizza-dough-calculator
+- ChefsBinge pizza dough calculator: https://chefsbinge.com/pizza-dough-calculator/
+- KWS Trends Test Grade report: https://www.kwstrends.com/keywords/us/test-grade-calculator
+- TestGradesCalculator: https://testgradescalculator.com/
+- RapidTables test calculator: https://www.rapidtables.com/calc/grade/test-calculator.html
+- KWS Trends exponent report: https://www.kwstrends.com/keywords/us/exponent-calculator
+- KWS Trends square-root report: https://www.kwstrends.com/keywords/us/square-root-calculator
+- KWS Trends logarithm report: https://www.kwstrends.com/keywords/us/log-calculator
+- KWS Trends Fuel Cost report: https://www.kwstrends.com/keywords/us/fuel-cost-calculator
+- KWS Trends Salary-to-Hourly report: https://www.kwstrends.com/keywords/us/salary-to-hourly-calculator
+- AAA Fuel Cost Calculator: https://gasprices.aaa.com/aaa-gas-cost-calculator/
+- FuelEconomy.gov Trip Calculator: https://fueleconomy.gov/trip/
+- FedEx dimensional-weight calculator: https://page.message.fedex.com/weight_calculator/
+- PackageTheWorld multi-carrier dimensional-weight tool: https://www.packagetheworld.com/tools/dimensional-weight-calculator
+
+
+## 2026-11-18 — Deep US SERP verification: Brick Calculator opportunity
+
+### Exact keyword evidence
+- Primary query: brick calculator.
+- KWS Trends US / Google Web report updated 2026-11-10: estimated average monthly searches 6,600; Google Keyword Planner bucket represented as 8,100 monthly searches; third-party estimated SEO difficulty 1/100; top-of-page bid $1.05–$3.88; Google Ads Competition Index 2/100. The Ads Competition Index is advertiser competition, not organic ranking difficulty.
+- KWS estimates a May 2026 peak of 11,000 monthly searches and a much lower September value; seasonal variation matters.
+- Related estimates: brick wall calculator 650/mo (KD 28); brick wall cost calculator 190/mo (KD 3); brick and mortar calculator 150/mo (KD 7); brick paver calculator 170/mo (KD 32); fire pit brick calculator 53/mo (KD 0); brick weight calculator 67/mo (KD 5).
+- These are third-party/KWS estimates, not first-party GSC demand or guarantees. No paid keyword tools were used.
+
+### Reported US top-10 snapshot and live page inspection
+KWS Trends' 2026-11-10 US Google Web snapshot reported this top organic order:
+1. General Shale — generalshale.com/brick-calculators/
+2. BrickCalculator.co — brickcalculator.co/
+3. LimeWorks — limeworks.us/calculator/calc_brick.php
+4. Google Play brick calculator app
+5. Patron Group — patrongroup.org/tools/calc/civil-works/brick-work
+6. Consumer Builders Supply — consumersbuilderssupply.com/index.php/brick-calculator/
+7. YouTube result
+8. AWBS — awbsltd.com/brick-and-block-calculator
+9. MKB Udyog — mkbudyog.com/brick-calculator-india
+10. Hedberg Home — hedberghome.com/resources/masonry-product-calculators/
+
+### Weak-page investigation findings
+- #2 BrickCalculator.co — strong inactive-page signal. KWS still records it as result #2 in its 10 Nov snapshot. Directly opening the live URL on 18 Nov returns a Namecheap parked/auction landing page, not an operational calculator. Public search indexing still contains cached calculator copy and input details (wall dimensions, wall thickness, openings, waste, mortar and cost). This is a material index/live mismatch. Do not claim a current stable #2 position: the evidence is one dated capture, not repeated independent Google-US checks.
+- #5 Patron Group — weak content/method fit. It publishes an example rather than a clear US-native calculator. It assumes 230 × 115 × 75 mm bricks, a 10 mm joint and a 1:6 cement:sand ratio. It prints a cement-volume arithmetic typo: 0.2926 × (1/7) is approximately 0.0418 m³, not the displayed 0.425 m³. Its subsequent 1.22-bag result is closer to the smaller value, suggesting a decimal-place typo in the intermediate figure. This is a published-example defect, not proof that a runtime engine is wrong.
+- #8 AWBS — UK supplier tool, metric-only; uses standard house bricks or concrete blocks, single/double skin and a fixed 10 mm mortar joint. The inspected page describes one wall and does not show opening deduction controls. Useful for its UK market, but weaker for US-specific intent.
+- #9 MKB Udyog — India-local tool. It supports feet/metres, selected or custom sizes, mortar gap, rupee pricing, cement/sand rates and waste. Its guidance says doors/windows are not deducted, multiple walls must be calculated separately, and curved walls/columns are not handled. Its India-specific size/rates make it a weaker fit for the US query, but it is not a broken tool for its intended market.
+- #1 General Shale — established manufacturer brand, not a weak company. Its current directory lists Brick Cost and Thin Brick Cost calculators, but the linked Brick Wall Cost Calculator target is a downloadable .xls.zip file, not a browser-native interactive tool. This is a delivery-format/usability limitation for users seeking an instant web calculation.
+- #3 LimeWorks — relevant but product-specific. Its tool estimates LimeWorks NHL/Ecologic mortar and other product materials, including brick repointing/building, product, mix ratio, joint and brick dimensions. It is not a neutral multi-supplier US project takeoff.
+- #4 Google Play app — requires installation rather than an instant browser-first interaction. The app listing itself is not evidence of poor functionality.
+- #6 Consumer Builders Supply — inconclusive. The page parser exposes image/input placeholders but no readable form labels or usable output. Insufficient evidence to call it broken.
+- #7 YouTube — video format rather than a direct interactive calculator; partial result, not a broken page.
+- #10 Hedberg Home — product-coverage calculators: mortar coverage by brick size/product, stone/veneer coverage, brick count per bag and wall ties per 16 bricks. It does not expose a full neutral wall-quantity project estimate, but is a useful supplier reference.
+
+### Strong direct competitors outside the reported top ten
+- BuildByCalc (US): ten brick sizes from BIA tables; opening-area deduction; wall thickness; waste; mortar volume; premix bags; masonry cement and sand; user-entered prices; copy/share/print; examples and sources. Strong one-wall estimator. The inspected form did not show bond-pattern selection or multi-wall project list.
+- BuildersCount (US): bricks or blocks; modular/queen/king/utility; wall or brick-count input; doors/windows; independent brick and mortar waste; Type N/S; water, premix, cement/sand, price and sources.
+- Metre2: browser tool with US and other regional presets/custom sizes; multiple named wall sections; solid/cavity walls; outer/inner leaves; wall ties, corners/returns, mortar, cement/sand, prices, pack counts, course checks and HTML export. This is a capable project-level competitor and defeats simplistic differentiation based only on multi-wall totals, cavity walls, ties, coursing, procurement or export.
+- Other current tools include CalcBuilt, NumberBench, HomeEquityMath, Calk-USA, MoneyDeck and YardsAndTons. Several already support US sizes, openings, waste, mortar bags and cost breakdowns. A new ZemTools page must compare against these, not only the ten results in the KWS snapshot.
+
+### Distinct feature-gap assessment
+- A basic US brick calculator (one rectangular wall, common brick size, opening area, 5–10% waste and mortar estimate) would be a duplicate. BuildByCalc, BuildersCount, Metre2, CalcBuilt and others already cover much of it.
+- A simple multi-wall takeoff is not unique: Metre2 supports multiple wall sections, whole-job totals, cavity walls, returns, ties, courses and export.
+- An editable US materials bill of quantities is not unique: BuildersCount and BuildByCalc already provide bricks, mortar, cement/sand and user-entered costs.
+- One potential distinctive feature remains worth testing: bond-pattern-aware quantity corrections. The Brick Industry Association's Technical Note 10 discusses correction factors for bonds incorporating headers (for example, common bond) beyond ordinary running/stack bond base quantities. The inspected direct competitor forms did not show a user-selectable bond-pattern correction workflow. This must be designed and checked against the exact BIA tables; do not improvise factors.
+- A second possible feature to test is a per-wall takeoff with named opening schedules and pattern/coursing breakdowns. However, Metre2 already has multi-wall sections and a coursing check, and BrickCalculator.co's cached version exposed individual opening controls. This is not yet a proven durable advantage.
+- Generic claims such as “more accurate”, “better UI”, “more detailed FAQ” or “all-in-one” are not differentiators. Proposed advantages must be implemented and compared directly with BuildByCalc, BuildersCount and Metre2.
+
+### Secondary query decisions
+- Brick wall cost calculator — estimated 190/mo, KD 3. BuildRefs, HomeEquityMath, RemodelingExpense, Brick Industry Association and Angi cover cost/material/labour, wall types, columns/footings, state/regional prices or cost ranges. Do not create a separate URL; cost mode may be a supporting feature within a qualified brick page.
+- Fire pit brick calculator — estimated 53/mo, KD 0. SwiftTools, BuildValu, BrickCalculator.info and Backyard Toasty already calculate round/square rings, courses, joints, waste and some cost, with firebrick/refractory mortar cautions. Do not create a duplicate from low KD alone.
+- Brick weight calculator — estimated 67/mo, KD 5. Calculator Academy supports dimensions, density, void fraction, quantity, payload limits and unit conversion. No material gap; no separate tool recommended.
+- Brick patio calculator — estimated 170/mo, KD 32. Direct patio calculators include rectangles/circles, paver patterns, base gravel, sand, edging and cost. This is distinct from wall brickwork and needs separate research if ever considered; no build proposed here.
+
+### First-party GSC and market evidence
+- Connected Search Console: sc-domain:zemtools.com; Web; United States; 2026-10-18 to 2026-11-15. The export returned 327 US query rows, but zero rows containing brick, mortar or masonry.
+- This does not prove no US demand; it means ZemTools has no surfaced first-party query evidence in the available export.
+- External search estimates and one SERP snapshot warrant investigation, but do not establish rankability on their own.
+
+### Final decision — priority lead for further validation, not build approval
+- The weak-page investigation trigger is satisfied: a reported #2 result now resolves to a parked auction page; #5 has a published intermediate arithmetic typo and non-US method; #8 and #9 are respectively UK- and India-localized for a US query. The report is dated 2026-11-10; stable current US positions have not been independently repeated.
+- Brick Calculator remains the single priority investigation lead, but is NOT approved for implementation. Direct competition outside the top ten is strong and a generic estimator would be a duplicate. Bond-pattern-aware BIA corrections look like one potential differentiator, but a second durable advantage over Metre2 / BuildByCalc / BuildersCount has not been proved.
+- Before build approval, the next free gate must: (1) obtain at least one additional independent/repeat US SERP capture and record date/device; (2) verify exact BIA bond correction factors and establish a second meaningful advantage that the strongest competitors do not already provide; (3) prepare a tested feature comparison and small calculation prototype against known BIA examples.
+- If these gates fail, retain HOLD and do not create a URL. No claim of easy top-10 or top-5 likelihood is justified.
+- No paid SEO credits/APIs, trials or services used. No unverified volume/KD/CPC or ranking probability represented as first-party fact. No source code, tool page, category, catalog, sitemap, internal links, staging, production, DNS, merge or deployment changed.
+
+### Public sources checked
+- KWS Trends US Brick Calculator report / US Google Web snapshot (2026-11-10): https://www.kwstrends.com/keywords/us/brick-calculator
+- BrickCalculator.co live direct fetch (currently Namecheap parked page): https://brickcalculator.co/
+- General Shale directory: https://generalshale.com/brick-calculators/
+- General Shale linked calculator spreadsheet: https://generalshale.com/wp-content/uploads/2020/08/Brick-Wall-Cost-Calculator.xls.zip
+- LimeWorks: https://www.limeworks.us/resources/brick-calculator/
+- Patron Group: https://www.patrongroup.org/tools/calc/civil-works/brick-work
+- Consumer Builders Supply: https://www.consumersbuilderssupply.com/index.php/brick-calculator/
+- AWBS UK: https://www.awbsltd.com/brick-and-block-calculator
+- MKB Udyog India: https://www.mkbudyog.com/brick-calculator-india
+- Hedberg Home: https://www.hedberghome.com/resources/masonry-product-calculators/
+- BuildByCalc: https://buildbycalc.com/brick-calculator/
+- BuildersCount: https://builderscount.com/mortar-calculator/
+- Metre2: https://www.metre2.co.uk/brickblockcalculator.html
+- CalcBuilt: https://www.calcbuilt.com/brick-calculator/
+- NumberBench: https://numberbench.com/brick-calculator
+- HomeEquityMath: https://homeequitymath.com/brick-calculator
+- Calk-USA: https://www.calk-usa.com/calculator/brick/
+- Brick Industry Association Technical Note 10: https://www.gobrick.com/media/file/10-dimensioning-and-estimating-brick-masonry.pdf
+- Fire-pit calculators: https://swiftoolsapp.com/fire-pit-brick-calculator/ ; https://buildvalu.com/calculators/concrete-masonry/fire-pit-brick-calculator/ ; https://brickcalculator.info/brick-fire-pit-calculator/ ; https://backyardtoasty.com/fire-pit-brick-calculator/
+- Brick weight calculator: https://calculator.academy/brick-weight-calculator/
+- Brick wall cost sources: https://buildrefs.com/cost-estimators/concrete-masonry/brick-wall-cost-calculator/ ; https://homeequitymath.com/brick-wall-cost-calculator ; https://www.remodelingexpense.com/costs/cost-of-brick-walls/ ; https://www.gobrick.com/resources/square-foot-pricing
+
+
+## 2026-11-18 — Global English-language keyword hunt (not US-only)
+
+### Scope and evidence
+
+- User explicitly clarified that ZemTools targets a global audience and future keyword hunts must not be US-only.
+- Research scope for this round: English-language search tasks with measurable international demand, using global country distributions and non-US market examples from the UK, Australia, South Africa, Philippines, Nigeria and other countries. The website's current sitemap and Stage 1 keyword inventory were checked to avoid duplicate tools, recently optimized pages and previously rejected subjects.
+- Fresh connected GSC export: property sc-domain:zemtools.com; Search type Web; 2026-10-18 through 2026-11-15 (latest returned data). It returned **687 query/page rows across 47 countries**, with **360 rows outside the United States**. Largest non-US country row totals: UK 129, Australia 69, Canada 22, Netherlands 16, New Zealand 10, India 10, Germany 9, France 6. These are query rows, not users, visits or unique queries.
+- No returned global GSC query row contained tile, grout, cement, plaster, screed, unit converter, working days, business days or roof pitch. This is not proof of zero worldwide demand; it means the property has not yet surfaced those terms in this short export.
+- All external search-volume and difficulty values below are third-party KWS Trends estimates, not Google-confirmed monthly counts or ranking guarantees. The country report URL is often a US Google Web snapshot with a country-distribution module showing estimated worldwide totals. Keep the distinction clear: worldwide demand totals do not turn a US-only organic ranking snapshot into a global SERP.
+- No paid credits, keyword APIs, subscriptions or trials used. No code, URLs, tool catalogue, sitemap, internal links, staging or production changed.
+
+### Main global demand screen
+
+| Query | Estimated worldwide monthly searches | Distribution / competition note | Outcome |
+|---|---:|---|---|
+| Tile calculator | 26,000 | 84 countries; US 42%, Philippines 12%, UK 10%, Australia 5.4%, South Africa 3.8%, Pakistan 3.1%, Canada 2.5%, Nigeria 2.5%, plus 74 other countries. The US report shows KD 5, but this is US keyword difficulty, not a global score. | PRIORITY INVESTIGATION, then HOLD after expanded worldwide competitor review. |
+| Working days calculator | 42,000 | 92 countries; US 31%, UK 14%, India 9.5%, Australia 5%, Canada 4.3%, Philippines 3.3%, NZ 2.6%, Germany 2.3%, Singapore 1.9%, plus 82 other countries. | Do not add a duplicate URL: overlaps the existing Time / Business Hours cluster and prior Stage 1 intent mapping. Global public-holiday data and several established country-aware competitors already serve the job. |
+| Cement calculator | 14,000 | 67 countries; US 47%, India 21%, Nigeria 7.1%, Canada 6.3%, UK 4.2%, Philippines 2.8%, Australia 1.9%, South Africa 1.9%. US report KD 40. | Reject as a standalone candidate for now: the US organic snapshot is led by Calculator.net and major cement/concrete manufacturers, and a global version requires clear mix, bag-size and local standards boundaries. |
+| Grout calculator | 6,100 | 53 countries; US 59%, UK 12%, Australia 6.6%, Canada 6.6%, India 2.8%, plus 43 other countries. | Reject as a standalone page: search intent is heavily brand/product-specific (Mapei, Laticrete, TEC, Bostik, etc.) and manufacturers already supply coverage estimators. Consider grout as a materials feature only if another distinct tool passes. |
+| Roof pitch calculator | 30,000 | 84 countries; US 60%, Canada 9.7%, Australia 7.7%, UK 7.7%, India 2.4%, NZ 1.9%, Philippines 1.9%, Ireland 1.6%, plus 74 other countries. Intent in the report is 100% informational. | Reject for now: page-one results include OmniCalculator, MyCarpentry, RoofSnap, SubcontractorHub, TimberBuild and Calculator.net; roof design / structural limits raise the trust bar. |
+| Unit converter | 480,000 | 121 countries; US 42%, India 15%, Philippines 6.9%, Malaysia 4.6%, Mexico 3.8%, Vietnam 2.5%, Egypt 2.0%, Canada 1.7%, Türkiye 1.7%, UK 1.7%, plus 111 other countries. | Reject as a new standalone tool on present evidence: very large demand but highly established converter domains and broad intent; no defensible weak page or focused wedge established. |
+| Time calculator | 1,200,000 | 121 countries; US 51%, India 18%, Philippines 5.6%, UK 4.6%, Canada 3.1%, Australia 2.5%, plus 111 other countries. | Existing ZemTools tool; high third-party US KD 77 and no-new-URL / observation rules apply. |
+
+### Tile Calculator — expanded global competitor review
+
+#### Demand and initial SERP signal
+- KWS Trends' Tile Calculator report (updated 2026-10-30) estimates **26,000 worldwide searches/month across 84 countries**, with only 42% in the US. This makes it materially more international than US-centric queries such as paver or roofing calculator.
+- The same report's US organic snapshot lists Frank Key at #1, House of Petra / Petra Palumbo at #2, Sonata Tiles at #3, a mobile app at #4, Amazing Floors Canada at #5, an iOS app at #6, YouTube at #7, Awajis at #8, VizualizeAI at #9 and Awajis again at #10. The order is specifically a US snapshot checked 2026-10-30; it is not a global/country-by-country rank report.
+- Potential weak-result evidence in that snapshot:
+  - House of Petra's indexed Tile Calculator page currently exposes the title but no calculator fields/results in the fetched live content; it functions largely as a tile retailer/product page. Treat as a weak or stale search-result match, not proof of a deliberately broken calculator.
+  - Sonata Tiles' fetched calculator URL exposed only a minimal page body with no readable calculator controls or output. This is an incomplete-fetch signal; do not claim the live JavaScript calculator is broken without browser execution.
+  - Amazing Floors' page is a basic room length/width and tile size calculator with waste allowance and a project cost estimator including substrate prep, waterproofing and electric heating. It is not weak overall, but its tile-count section is more basic.
+  - Awajis' calculator accepts tile dimensions, area dimensions or area, grout gap, box size and optional unit price. It explicitly calculates coverage with grout gap. This is a relevant working competitor, though primarily a simple quantity estimator.
+  - VizualizeAI exposes multiple areas, room presets, fixture exclusions, common tile presets, layout pattern selector, boxes and box pricing. This is already a capable tool; a generic tile-count page would not beat it on basic scope.
+- Google AI Overview in the report names OmniCalculator and Calculator.net as tile-estimation resources. These are established direct alternatives and must be included in any comparison.
+
+#### International market examples checked
+- South Africa:
+  - Build It calculator is a very simple surface-dimensions / 10% waste estimator.
+  - Construction South Africa explicitly says its tool uses tile face area, does not account for grout-joint spacing, does not calculate cutting layout, and excludes adhesive/grout.
+  - 99Tools SA is a basic tile / box / waste quantity tool.
+  - Mzansi Tools describes a browser-only simple tile/box calculator, with the public crawler showing a JavaScript-dependent empty state; do not call it broken from that fetch alone.
+  - Strong local competitors also exist: CalcSA estimates tiles, adhesive and grout; BouWise handles floor/wall/shower/backsplash, adhesive, grout and a copy/link/material list; Italtile supports multiple areas, several room shapes, floors and walls; CTM supports multiple rooms and wall measurements.
+- Nigeria:
+  - OdotTools calculates tile cartons, quantity, a cement laying bed and optional local price; NigeriaBuildingCost covers tile quantity, adhesive/grout and editable local rates. Both are credible local alternatives.
+- Philippines:
+  - Home Solutions Depot supports length × width or total area, multiple measurement units, tile presets, waste and a grout estimate.
+  - Floor Center offers tile quantity, 10% allowance, tile adhesive and grout estimates using its stated coverage assumptions.
+- UK / other markets:
+  - Frank Key is the UK supplier result in the US report's page-one snapshot.
+  - Petra Palumbo is an international tile retailer that ships worldwide, but its fetched page did not expose a working calculator interface.
+  - Worldwide availability of tools does not itself prove that any specific page ranks in every local Google SERP. No repeatable Google rank position was obtained for the South African, Nigerian or Philippine examples during this pass.
+
+#### Advanced competitors defeat the obvious differentiation
+- Simple “tiles + box count + waste” is already served by numerous local and global tools.
+- Adding grout-gap calculation alone is not unique: Awajis and other tools include it.
+- Adding adhesive and grout coverage alone is not unique: CalcSA, BouWise and Floor Center cover those materials.
+- Adding multiple room/wall areas, fixtures/openings, patterns and costs is not a sufficient claim on its own: VizualizeAI, CTM and Italtile already offer major parts of that workflow.
+- Most importantly, detailed tile-layout/cut-list/true offcut planning is now served by strong specialist tools:
+  - Layometry: 3D connected wall/floor surfaces, niches/openings/columns, uneven walls, patterns, cut list and CSV/JSON export.
+  - Herron: actual room geometry, pattern library, per-piece cut dimensions, sliver warnings, offcut reuse, material/pack costing.
+  - Tilerio: L/T/U-shaped rooms, grid orientation, patterns, grout and offcut reuse.
+  - LayingPlanner: layout optimisation, material estimate, room shapes and PDF/share.
+  - TileLayoutPlanner.com: multi-wall layouts, obstacle cut calculations, corner strategy and cut list.
+  - TilePlan Pro: multi-pattern layout, dimensions, cut lists and export.
+  - Anyone Can Lay A Floor: exact piece dimensions, edge cuts and layout-centering workflow.
+- This means the most plausible product advantage (a visual cut-aware layout and offcut optimizer) is itself a well-served specialist niche, not an unoccupied gap.
+
+#### Tile Calculator decision
+- The weak-result trigger is present in one US snapshot: at least one listed page (#2 House of Petra) currently has no visible functioning calculator in the fetched content, and another (#3 Sonata Tiles) cannot be verified from the returned page content. However, the current US snapshot is only one capture and the same query family has capable worldwide/regional competitors.
+- **Decision: HOLD / DO NOT BUILD.** Do not create a simple Tile Calculator page from the global volume and US KD score alone. No two durable ZemTools differentiators over Awajis, VizualizeAI, regional material calculators and specialist layout planners have been proven. Reopen only if a material, user-tested workflow gap remains after comparing those tools, and repeat local SERP checks confirm weak direct pages in more than one target country.
+
+### Other global topics screened
+
+- **Cement calculator:** 14,000 worldwide monthly searches from 67 countries, but US page-one snapshot is headed by Calculator.net, Quikrete, Smyrna Ready Mix, Concrete Network and Sakrete; lower results include Source4Me UK, CTS Cement and ConcreteCalculatorMax. It would require strict distinction between ready-mix concrete volume and cement/sand/aggregate mix proportions plus locale-specific bag weights and product yields. No clear two-feature advantage found; reject as a new general cement/concrete page.
+- **Cement block calculator:** KWS related-query estimate shows 4,000/month for the US related keyword, but global volume was not verified. Competitors already offer US/UK/Australian presets, opening deductions, wall courses, mortar/cement/sand, core fill, costs and regional bag sizes (ConcreteBlockCal, ConcreteCalculator.uk, FigureSure, Tekscape, GlobalCalc). No meaningful opening; reject.
+- **Grout calculator:** 6,100/month worldwide, but the reported results are product-led and dominated by Mapei, Laticrete, Merkrete, Bostik, SGM, TEC and Weber. No neutral calculator gap proven; reject standalone URL.
+- **Working days calculator:** 42,000/month worldwide. The task overlaps the existing Time / Business Hours tools and previous Stage 1 keyword mapping, so no duplicate URL. Public competitors OpenWorkdays (246 countries/territories), Day Off Atlas (243+ countries), Calendar Universe (10 countries) and BusinessDaysCalc already handle holidays and country-aware dates. Reopen only as a measured feature opportunity in an existing page after checking the current supported workflow, not as a synonym URL.
+- **Roof pitch calculator:** 30,000/month worldwide; KWS top organic snapshot includes OmniCalculator, MyCarpentry, RoofSnap, SubcontractorHub, TimberBuild and Calculator.net. Structural/roofing accuracy and informational intent make it a poor speculative duplicate.
+- **Unit converter:** 480,000/month worldwide, but broad query and major incumbents; no focused competitive wedge.
+- **Time calculator:** 1.2 million/month worldwide but existing ZemTools page, third-party US KD 77 and strong competition. No new URL.
+- **Business days / time, working hours and related date queries:** protect the existing Business Hours / Time pages; no cannibalising variants.
+
+### Global hunt conclusion
+
+- The worldwide search data corrects the earlier US-only perspective and shows that ZemTools already receives query impressions from a broad set of countries.
+- This global sweep surfaced attractive volumes, but most topics either overlap existing tools or have stronger regional/specialist competitors than the headline difficulty number suggests.
+- **ZERO QUALIFIED NEW-TOOL CANDIDATES IN THIS GLOBAL PASS.** Tile Calculator is the main hold for future reconsideration, not a build approval. Cement/block, grout, roof pitch and unit conversion were rejected; working days remains within existing Time/Business Hours scope.
+- Continue global English-language discovery and always state the country coverage of any SERP snapshot. Do not present a US ranking list as a worldwide ranking list. If a keyword is important in only one country, mark it country-specific rather than calling it global.
+- No paid tools/credits/API usage. No estimated worldwide volume has been passed off as verified first-party search volume. No code, page, catalogue, sitemap, internal links, staging, production, PR merge or deployment changed.
+
+### Public sources checked
+
+- KWS Trends Tile Calculator (US report with worldwide distribution): https://www.kwstrends.com/keywords/us/tile-calculator
+- House of Petra tile calculator: https://houseofpetra.com/pages/tile-calculator
+- Sonata Tiles calculator: https://sonatatile.com/Calculator/
+- Frank Key tile calculator: https://www.frank-key.co.uk/calculators/tile-calculator
+- Amazing Floors tile estimator: https://amazingfloors.ca/tile-contractor-online-estimate
+- Awajis tile calculator: https://calc.awajis.com/home/tile-calculator/
+- VizualizeAI tile calculator: https://www.vizualizeai.com/tile-calculator
+- Build It South Africa: https://www.buildit.co.za/Calculators/tile
+- Construction South Africa: https://www.constructionsouthafrica.co.za/tile-calculator/
+- 99Tools SA: https://99tools.co.za/construction/tile-calculator/
+- Mzansi Tools: https://mzansitools.co.za/tile-estimator
+- CalcSA: https://calcsa.co.za/tiles/
+- BouWise: https://bouwise.co.za/za/calc/tile/
+- Italtile: https://www.italtile.co.za/tile-calculator
+- CTM South Africa: https://www.ctm.co.za/help/quotes-orders/tile-calculator-page-category.html
+- OdotTools Nigeria: https://odotservices.com.ng/tools/tile-calculator
+- NigeriaBuildingCost: https://nigeriabuildingcost.ng/wall-tile-calculator
+- Home Solutions Depot Philippines: https://www.homesolutions.com.ph/tile-calculator
+- Floor Center Philippines: https://www.floorcenter.com/
+- Layometry: https://layometry.com/en/planner
+- Herron: https://herron.app/
+- Tilerio: https://tilerio.com/
+- LayingPlanner: https://layingplanner.com/en
+- TileLayoutPlanner: https://tilelayoutplanner.com/
+- TilePlan Pro: https://tileplan.cc/
+- Anyone Can Lay A Floor: https://anyonecanlayafloor.com/tools/tile-layout-planner
+- KWS Trends Cement Calculator (US report with worldwide distribution): https://www.kwstrends.com/keywords/us/cement-calculator
+- KWS Trends Grout Calculator (US report with worldwide distribution): https://www.kwstrends.com/keywords/us/grout-calculator
+- KWS Trends Roof Pitch Calculator (US report with worldwide distribution): https://www.kwstrends.com/keywords/us/roof-pitch-calculator
+- KWS Trends Unit Converter (US report with worldwide distribution): https://www.kwstrends.com/keywords/us/unit-converter
+- KWS Trends Working Days Calculator (UK report with worldwide distribution): https://www.kwstrends.com/keywords/uk/working-days-calculator
+- OpenWorkdays: https://openworkdays.com/
+- Calendar Universe: https://calendaruniverse.com/tools/working-days-calculator/
+- Day Off Atlas: https://dayoffatlas.com/
+- BusinessDaysCalc: https://businessdayscalc.com/en
+- Concrete Block Calculator: https://concreteblockcal.com/
+- ConcreteCalculator.uk: https://concretecalculator.uk/block-calculator/
+- FigureSure: https://figuresure.com/concrete-block-calculator/
+- Tekscape: https://tekscape.io/tools/construction/concrete-block-calculator
+- GlobalCalc: https://globalcalc.net/c/us/concrete-block-calculator/
+
+
+## 2026-11-18 — Global hunt round 2: aquarium, pool, subtitle, print and specialist utility workflows
+
+### Scope, data and controls
+
+- Continued the global English-language hunt after the user confirmed ZemTools is a worldwide site, not US-only.
+- Re-read the prior global-hunt decisions and the live sitemap to avoid duplicating the prior brick/tile/cement/grout/roof-pitch/unit-converter/working-days/UPS/etc. candidates.
+- Fresh Search Console export for `sc-domain:zemtools.com`, Web, 2026-10-18 to 2026-11-15: **687 query/page rows from 47 countries**. There were **zero surfaced query rows** containing aquarium, fish tank, pool salt, subtitle, SRT, bleed, book spine, coffee ratio, spoke length, paper GSM or FPS. This is no first-party signal in the available export, not proof that worldwide demand is zero.
+- No paid keyword tools, SEO credits or trials were used. Public market estimates are explicitly marked third-party, and no SERP snapshot is represented as a verified global ranking. Country-specific SERP snapshots are labelled by country and capture date.
+- No website/code/catalog/sitemap/production changes were made; this entry is documentation-only on PR #111.
+
+### Highest new global-market investigation lead — Aquarium Volume Calculator
+
+#### Demand estimate and geography
+- KWS Trends US report updated 2026-11-13 estimates **11,000 average monthly searches worldwide across 74 countries** for `aquarium volume calculator`. US share 29%, UK 15%, India 11%, Australia 8.7%, Canada 8.7%, Philippines 8.7%, Malaysia 1.7%, UAE 1.1%, Bangladesh 1.1%, South Africa 0.8%, and 64 other countries 14%.
+- A separate UK report updated 2026-11-15 gives **9,100 worldwide searches/month**, with a similar mix (US 29%, UK 15%, India 10%, Australia 8.6%, Canada 8.6%, Philippines 8.6%). Because the two report captures disagree on the global total, use a directional range of **about 9,100–11,000/month**, not a falsely precise single number.
+- KWS estimates SEO difficulty 18/100 for the US and UK reports. This is a third-party metric, not Google's score or ranking probability. US Keyword Planner volume is 4,400/month and UK Keyword Planner 1,600/month; these country-specific Ads figures differ from global search totals and are not organic-competition measures.
+- Related query examples include US report estimates of `volume of aquarium calculator` 3,600/mo, `calculate aquarium volume` 2,400/mo, `aquarium volume calculator gallons` 480/mo and UK `aquarium volume calculator litres` 150/mo. These are directional report estimates, not GSC counts.
+
+#### Two country-specific page-one snapshots
+
+**United States — KWS Trends capture 2026-11-13:**
+1. Google Play aquarium calculator app
+2. CalculatorSoup tank calculator
+3. AqAdvisor
+4. Advanced Aquarium Concepts
+5. Child Liberation Foundation profile page whose body is an unrelated SEO-style aquarium-volume article with outbound keyword-stuffed links
+6. Google Play aquarium calculator app
+7. FishTankMath
+8. Diesyst reef calculator
+9. Cavrei profile page with aquarium-volume SEO content
+10. TankVolume-Calculator.com aquarium page
+
+**United Kingdom — KWS Trends capture 2026-11-15:**
+1. AquaCadabra
+2. Swell UK
+3. OmniCalculator
+4. Charterhouse Aquatics
+5. Bulk Reef Supply
+6. GetAquariumTracker
+7. Hamza's Reef
+8. FinSwap water-volume calculator
+9. AllPondSolutions
+10. AquaticCommunity volume converter
+
+- The US snapshot includes at least two obvious poor search-result matches: Child Liberation Foundation's page is an unrelated nonprofit profile populated with SEO copy and unrelated keyword links; Cavrei is likewise a profile/SEO-content URL, not a dedicated calculator. These are weak/mismatched results, but do not mean the legitimate nonprofit or profile domain itself is a weak business.
+- FishTankMath is shown at reported US #7 with a third-party domain score of 7. Direct fetch failed, so no claim about its actual runtime functionality is made.
+- TankVolume-Calculator.com is shown at #10 with a third-party domain score of 9. Directly inspected page offers a basic rectangular aquarium form with length, width, height and optional water fill depth; reports total and filled volume in US gallons, litres, cubic feet, cubic metres and UK gallons. It recommends a generic 10–15% substrate/hardscape deduction in text but the visible main form has no separate measured substrate or decoration inputs, and it has no direct glass-thickness input despite describing glass thickness in its FAQ. This is a genuine feature-depth / method-transparency gap; it is not a broken calculator. The site links separate pages for several other tank and vessel shapes.
+- UK #6 GetAquariumTracker (domain score 11), #7 Hamza's Reef, #8 FinSwap (score 9) and #10 AquaticCommunity provide lower-authority/older looking results, but the fetch did not establish that all are technically broken. Hamza's Reef timed out and FinSwap/AquaticCommunity returned no readable page lines; do not claim they are broken from failed extraction alone.
+
+#### Strong direct competitors outside / within the page-one snapshots
+- OmniCalculator is a high-strength direct result in the UK snapshot.
+- CalculatorSoup and AqAdvisor appear in the US snapshot.
+- AquariumVolume.com offers 20 tank shapes, internal dimensions, fill height, brand/size references, a displacement calculator and a separate sump-volume calculator, and supports multiple languages.
+- FishComfort advertises 54+ aquarium tools including volume for six tank shapes, tank weight, glass thickness, substrate, stocking, water chemistry, dosing, filter turnover, lighting, pumps and other reef/freshwater workflows.
+- Fishhear calculates rectangular/cylinder/bowl volume in litres, UK/US gallons, adjusts for glass thickness, estimates a 90% fill/net water volume and provides a stocking guideline and CSV/print/copy.
+- HabitatCalc offers 14 aquarium/terrarium tools, including true water volume after glass, fill level, substrate and decor displacement, weight, substrate, heater/lighting/filter tools and a shared habitat project.
+- AquaRithmetic and Aquarium Compass add net volume, units, weight, substrate, heater/filter and other husbandry tools; GillCalc also offers several fishkeeping calculators.
+- These new specialist tools significantly narrow the gap suggested by the old US/UK SERP snapshots. A simple multi-shape calculator, metric/imperial units, substrate deduction, weight or sump total is not a unique differentiator.
+
+#### Potential ZemTools advantages to test — not yet proven
+1. A truly measured net-volume estimator that separately calculates internal water dimensions after glass thickness, actual waterline height, measured substrate depth/shape (including sloped beds) and entered hardscape/equipment displacement, rather than applying a generic fixed 10–15% deduction.
+2. A multi-compartment system-volume builder for display tank + one or more sumps/refugia/canister chambers, with each compartment's geometry/fill state and displacement visible in one auditable result.
+- Both ideas must be tested against AquariumVolume.com, HabitatCalc, FishComfort, Fishhear and the stronger SERP results. AquariumVolume.com already has 20 shapes and a separate sump calculator; HabitatCalc already handles displacement and shared projects. Neither proposed idea currently counts as a proven durable advantage over all strong competitors.
+- Because aquarium calculations can be used to dose aquatic treatments, any future dosing-related feature should only apply a user-entered manufacturer's label rate to a clearly stated net-water volume. It must not prescribe treatment or imply species/medication safety.
+
+#### Decision
+- The weak-page investigation trigger is present in both country snapshots: the US list includes mismatched profile/SEO pages at reported #5 and #9, as well as lower-strength direct listings; the UK list includes low-strength/older-looking results around #6–8. These are single dated third-party rank snapshots, not repeatable independent Google observations.
+- **Decision: HOLD / NOT BUILD-READY.** The demand is genuinely international and strong enough to keep in the investigation queue, but direct competition has rapidly become deep and specialist; a simple calculator would duplicate existing tools. Two durable ZemTools advantages are not yet established. Do not create a page or catalogue entry yet.
+
+### Other fresh global/category screens
+
+#### Pool Salt Calculator — reject as a global-first target
+- KWS Trends US report updated 2026-11-10 estimates 12,000 searches/month worldwide across 23 countries; **83% comes from the US**, with Australia 6.0%, Canada 4.9%, New Zealand 1.1%, and only small shares elsewhere. This is substantially more US-dependent than the aquarium query.
+- US organic snapshot top ten: Pentair (manufacturer), OmniCalculator, Swim University, The Pool Nerd, XtremePowerUSA, Hayward (manufacturer), InyoPools, PoolChemicalCalculator, YouTube, Zion Pool Service.
+- The reported #10 Zion Pool Service page has a low third-party domain score (9), and #8 PoolChemicalCalculator score 22, but this does not establish that their formulas are weak. Manufacturer and specialist competitors occupy the higher positions.
+- Related terms include salt calculator for pool (2,700/mo), salt water pool calculator (2,200/mo), calculating salt for pool (1,800/mo), swimming pool salt calculator (1,000/mo) in the US report. The Google Ads Competition Index 1/100 is advertiser competition, not organic SEO difficulty.
+- Decision: REJECT for current global hunt because demand is 83% US-centric and the SERP includes Pentair/Hayward/Omni/strong pool specialists. Do not prioritize it as a global site opportunity.
+
+#### Subtitle timing / SRT shift / FPS conversion — reject clone
+- Fresh results show many dedicated tools with overlapping functionality: VisoraApp supports SRT/VTT and two-point synchronization for gradual frame-rate drift; ReelCaption supports SRT/VTT/SBV, global shift, partial shift, drift correction and encoding cleanup; ToolCMB supports range-limited shifts, several output formats/encodings and batch files; Subtitleiy supports many formats, partial sync and subtitle cleaning; additional tools include FaxiClip, SubtitleRocket, Sycamore, Toolus, Piezee and CaptionKit.
+- A generic SRT time shifter or subtitle-delay calculator is therefore not a defensible new page. No reliable worldwide monthly search estimate was verified for this round.
+- Decision: REJECT / NO BUILD. Reopen only for a distinct, underserved subtitle workflow with evidence beyond a single long-tail phrase.
+
+#### Print bleed / book spine / publishing calculator — no separate tool now
+- BookPrintTools already exposes 14 browser tools spanning spine width, cover dimensions/template, print bleed, trim size, DPI/pixels, margins/gutter, manuscript page/word count, print costs, book weight and royalty.
+- OpenWorkstand has a privacy-focused Print Bleed / Trim / Safe Margin calculator covering standard paper sizes, custom sizes, mm/inches, pixels at selected DPI, a diagram and offline capability.
+- A generic standalone print-bleed calculator or KDP spine calculator would duplicate multi-feature publishing tools and printer/publisher-specific workflows. Exact worldwide demand was not independently verified in the available free sources.
+- Decision: HOLD / NO BUILD; research only if a specific printer-standard conversion or file-preflight gap becomes visible.
+
+#### Coffee Ratio Calculator — reject clone
+- A historical keyword list (not a current global measurement) listed `coffee ratio calculator` at 590 searches/month and KD 57.31; this figure is old and must not be treated as current volume.
+- Fresh competitor pages include TextArray, Radiatus Tools, Brewio (12 brewing methods), Siip Coffee, Coffee Made Clear, CoffeeHQ and TheCoffeeRatio, with custom ratios, brewing methods, recipe scaling, bloom/pour schedules and yield calculations.
+- Decision: REJECT / NO BUILD; small uncertain demand and established specialist tools.
+
+#### Bike Spoke Length Calculator — reject speculative tool
+- Fresh pages include TNAADO Tools (left/right spokes, ERD, hub flange and 0–4 cross geometry with independent vector tests), Electrobike Zone (Bafang/e-bike hub presets and left/right lengths), Icebike (measurement guide and safety caveats), b2KIT (3D lacing view/offline), and other dedicated calculators.
+- Incorrect spoke length can affect wheel safety, and the public search pass did not verify worldwide monthly search demand or an under-served task.
+- Decision: REJECT / NO BUILD at this time; no top-10 page-one opening proved.
+
+### Global round 2 final outcome
+- **Zero build-approved new tools.** Aquarium Volume Calculator is the only fresh globally distributed, material-demand lead retained for further investigation (directional worldwide estimate 9.1k–11k/month across 74 countries; US share 29%). It is a HOLD, not a build approval.
+- Pool Salt is too US-centric for the global strategy. SRT shift, print bleed/book-spine and coffee ratio clusters already have multiple capable specialist tools. Bike spoke length has no validated demand and safety/accuracy constraints.
+- Continue the global discovery policy: evaluate actual markets across countries, keep the US and UK ranking snapshots distinct, and do not infer worldwide rankings from a single-country report.
+- No paid services/credits/APIs, paid trials, or keyword subscriptions used. No search volume, KD, CPC, traffic or ranking probability invented beyond clearly labelled dated third-party estimates.
+- No tool code, category, page, internal link, catalogue, sitemap, staging or production change. The research notes are recorded on PR #111 only.
+
+### Public sources checked
+- KWS Trends Aquarium Volume US report (updated 2026-11-13): https://www.kwstrends.com/keywords/us/aquarium-volume-calculator
+- KWS Trends Aquarium Volume UK report (updated 2026-11-15): https://www.kwstrends.com/zh/keywords/uk/aquarium-volume-calculator
+- AquariumVolume.com (20 tank shapes and separate displacement/sump calculators): https://www.aquariumvolume.com/
+- FishComfort 54+ aquarium calculators: https://fishcomfort.com/
+- HabitatCalc (aquarium/terrarium calculators): https://habitatcalc.com/
+- Fishhear net-volume tool: https://fishhear.com/
+- AquaRithmetic: https://aquarithmetic.com/
+- Aquarium Compass: https://aquariumcompass.com/tools
+- GillCalc: https://gillcalc.com/
+- AquariumCalcs: https://aquariumcalcs.com/tank-setup/tank-volume-calculator/
+- TankVolume-Calculator.com reported US #10 page: https://tankvolume-calculator.com/aquarium-volume-calculator/
+- Child Liberation profile page reported US #5 (SEO/content mismatch): https://childliberation.org/profile/aquarium-volume-calculator-gallons8767/
+- FishTankMath reported US #7: https://fishtankmath.com/calculators/aquarium-volume
+- Hamza's Reef reported UK #7: https://www.hamzasreef.com/Contents/Calculators/TankVolume.php
+- FinSwap reported UK #8: https://finswap.co.uk/tools/water-volume-calculator
+- AquaticCommunity reported UK #10: https://aquaticcommunity.com/converter/volume-calculator.php
+- Pool Salt Calculator US report: https://www.kwstrends.com/keywords/us/pool-salt-calculator
+- Pentair salt calculator: https://www.pentair.com/en-us/pool-spa/education-support/homeowner-support/calculators/salinity-calculator.html
+- Omni pool salt calculator: https://www.omnicalculator.com/everyday-life/pool-salt
+- Swim University: https://www.swimuniversity.com/pool-salt-calculator/
+- The Pool Nerd: https://thepoolnerd.com/pool-salt-calculator
+- PoolChemicalCalculator: https://poolchemicalcalculator.com/salt
+- Zion Pool Service: https://zionpoolservice.com/pool-salt-calculator
+- SRT/subtitle tools: https://tools.visoraapp.com/srt-shift/ ; https://reelcaption.cc/tools/subtitle-time-shift ; https://www.azrscorp.com/quickfix/subtitle-srt-vtt-editor/ ; https://toolcmb.com/srt-editor/ ; https://subtitleiy.com/ ; https://formatter.org/srt-time-shifter ; https://caption-kit.com/en/
+- BookPrintTools: https://bookprinttools.com/
+- OpenWorkstand print bleed: https://www.openworkstand.com/print-bleed-calculator
+- Coffee ratio examples: https://textarray.com/coffee-ratio-calculator ; https://online-tools.radiatus.com/tools/coffee-ratio-calculator ; https://brewio.app/tools/ ; https://www.siip.coffee/tools ; https://coffeemadeclear.com/tools/coffee-ratio-calculator ; https://coffeehq.app/tools/coffee-to-water-ratio-calculator
+- Bike spoke tools: https://tools.tnaado.ca/calculators/sports/bike-spoke-length-calculator/ ; https://electrobikezone.com/en/pages/calculateur-rayons ; https://www.icebike.org/bike-spoke-length-calculator/ ; https://b2kit.com/tools/bike-spoke-length-calculator/
+
+
+---
+
+## 2026-11-18 — GSC-led Fence and Gravel competitor-gap audit
+
+### Scope and anti-repetition guardrail
+- This was a **single focused competitor-gap audit**, not a new generic optimization round. The main-branch source pages and browser tests were inspected: `fence-calculator/index.html`, `gravel-calculator/index.html`, `tests/fence-calculator.browser.mjs`, and `tests/gravel-calculator.browser.mjs`. The existing `FENCE-CALCULATOR-AUDIT.md` (dated 2026-11-11) and the historical report of roughly 10–12 prior Fence/Gravel optimization rounds were also reviewed.
+- Existing project rules remain: do not reopen Fence/Gravel for generic title, description, FAQ, content, internal-link or layout recommendations. Reconsider only when new evidence proves a specific material feature gap, a reproducible defect, sustained new query demand, or a material SERP change.
+- Research used the connected first-party GSC property and public search/competitor pages only. No paid SEO credits, subscriptions, APIs, trials, repository page edits, or production changes were used.
+
+### First-party Search Console evidence
+Property: `sc-domain:zemtools.com`; search type Web; final data window **2026-08-14 to 2026-11-14**. GSC query/page/country rows are sparse and anonymized queries may be absent. The query-level samples below all show zero clicks; do not treat them as total page impressions or exact traffic.
+
+**Fence Calculator — visible query/country observations**
+| Query | Country | Impressions | Average position | Clicks |
+|---|---|---:|---:|---:|
+| fence material calculator | UK | 15 | 7.2 | 0 |
+| wood fence material calculator | US | 8 | 5.5 | 0 |
+| fence material and post calculator | US | 6 | 7.8 | 0 |
+| how to calculate fence panels | US | 3 | 5.0 | 0 |
+| post hole depth calculator | US | 2 | 7.0 | 0 |
+| wood fence material calculator | Canada | 2 | 3.0 | 0 |
+| wood fence material calculator | UK | 1 | 1.0 | 0 |
+
+**Gravel Calculator — visible query/country observations**
+| Query | Country | Impressions | Average position | Clicks |
+|---|---|---:|---:|---:|
+| gravel calculator tons | US | 20 | 10.5 | 0 |
+| gravel calculator in tons | US | 11 | 9.8 | 0 |
+| gravel base calculator | US | 10 | 5.3 | 0 |
+| coverage calculator for gravel | US | 2 | 10.5 | 0 |
+| gravel calculator tons | Australia | 1 | 11.0 | 0 |
+| gravel tons to cubic yards | US | 1 | 14.0 | 0 |
+
+- These results show topical relevance in multiple countries, but samples are too small to call them stable page-one rankings or meaningful demand. Average position is an aggregated metric, not a live rank check.
+- A brand query surfaced on the Gravel page from Pakistan; it is not part of the non-brand opportunity assessment and is excluded from the interpretation.
+
+### Public demand estimates and country mix
+All metrics below are **third-party estimates**, not Google-confirmed organic traffic or ranking probabilities. KD is the provider's metric, not a Google score. Country rows should not be mistaken for a global ranking.
+
+**Fence calculator — KWS Trends US report updated 2026-11-12**
+- Estimated **11,000 worldwide searches/month across 40 countries**; the US contributes about 9,000 (82%), UK 800 (7.3%), Canada 530 (4.8%) and Australia 360 (3.3%).
+- US local estimate: 9,000 average monthly searches; reported SEO difficulty 32/100 (moderate). Google Ads Keyword Planner showed 9,900 US searches and advertiser Competition Index 24/100. Advertiser competition is not organic SEO difficulty.
+- Related US terms: fence post depth calculator 2,900 (KD 3); picket fence calculator 2,300 (KD 30); fence cost calculator 2,000 (KD 21); fence post concrete calculator 1,400 (KD 9); fence stain calculator 1,100 (KD 9).
+- The same report's US organic snapshot contains LS-USA, a Lowe's PDF, Everbilt, Ironcraft Fences, Garden Fence Panels UK, Illinois Fencing, FenceMaster Houston, Northwest Cedar Products, a Reddit discussion and DIYCalcTools. Several results are local businesses, suppliers or reference material, not weak direct calculator pages merely because a third-party domain metric is low.
+
+**Gravel calculator — KWS Trends US report updated 2026-11-06**
+- Estimated **63,000 worldwide searches/month across 68 countries**; US about 50,000 (79%), Canada 5,400 (8.6%), UK 4,400 (7.0%), Australia 890 (1.4%), India 400 (0.6%) and other markets the balance.
+- US local estimate: 50,000 average monthly searches; reported SEO difficulty 23/100. Google Ads Keyword Planner showed 60,500 US searches and advertiser Competition Index 1/100. That advertiser index is not organic SEO competition.
+- Related US terms include pea gravel calculator 5,400 (KD 8), gravel driveway calculator 2,400 (KD 20), gravel calculator tons 1,100 (KD 24), gravel tonnage calculator 880 (KD 9), gravel calculator in tons 790 (KD 23), and gravel base calculator 210 (KD not supplied in this report).
+- The same report's US organic snapshot is led by Calculator.net (#1), OmniCalculator (#2), Gravelshop (#3), InchCalculator (#4), Fick Supply (#5), followed by a Google Play app, BuildVisionAI, Decorative Aggregates, VizGPT and Mulzer. The top two and #4 are strong general calculator sites; other results include suppliers and niche tools. Low domain scores among some of the lower results do not themselves prove a weak calculator.
+
+### Current ZemTools page capability versus the gaps
+**Fence Calculator — already implemented**
+- Supports multiple individual straight runs, shared-corner deduction, imperial/metric conversion, privacy/picket/panel modes, post spacing, rail courses and stock length, gate count and width, material waste, post-hole dimensions, square/round post displacement, gravel base, concrete bag yield, optional unit prices, visible formulas and planning caveats.
+- Existing audit and browser suite already cover multi-run arithmetic, shared corners, gate validation, panel/picket counts, unit round-trips, post fit, concrete, reset, clipboard and responsive overflow.
+- Material gaps observed against fresh competitors: exact gate positions are not collected (the model distributes gate width proportionally); gate frame/hardware and fastener takeoff are not included; chain-link/metal fence models are outside scope; local frost-depth/post-depth recommendations and installed labour costs are not calculated.
+- Direct competitors already cover these gaps in various combinations: GableMath (side-by-side runs, gate positions, live layout, shopping list, concrete and fasteners); ToolsQue (straight/L/U/enclosed layouts, multiple fence types, gates, frost-depth input and costs); FenceAndDeckCalculator (materials, screws, concrete, DIY/installed cost and cited methodology); and specialist pages for exact post-depth and fence-post concrete workflows. These are material differences, but no two durable ZemTools advantages over the current competitor set were verified.
+
+**Gravel Calculator — already implemented**
+- Supports imperial/metric measurements, multiple project areas split into rectangles/circles/triangles, pea gravel/crushed stone/river rock/paver base/crusher-run/custom density presets, supplier density, ordering allowance, supplier minimum load, bag sizes and optional bulk/bag prices plus delivery, weight/volume conversions and worked formulas.
+- It already addresses the current GSC phrases `gravel calculator tons`, `gravel calculator in tons` and `gravel base calculator`; do not create synonym pages for these.
+- A potential depth distinction is visible: the current single ordering allowance is explicitly not a universal compaction factor. Fresh specialists increasingly separate finished compacted volume from loose volume to order, and may also model bedding sand, joint sand, bag counts, bulk-order increments, lifts, or paver layers.
+- This does not currently form an open gap: AggregateCalc advertises a 28-calculator materials suite; RightSums publishes material densities and multiple purchase units; ProjectMeasured distinguishes loose and compacted depth; TheDIYCalculator and HomeEquityMath show paver-base compaction/loose-order workflows; PaverCalc and several other specialists calculate paver base plus bedding/joint materials. Generic gravel or base calculators are therefore heavily served.
+
+### Adjacent higher-intent keyword screens
+- **Fence post depth calculator — 2,900 US searches/month, reported KD 3:** an apparent low-KD opportunity, but the exact task depends on frost-line geography, fence height, post class, soil and local requirements. FrostLineDepth already advertises ZIP-based frost-line comparison, embedment depth, post length, hole width, concrete and gravel. This is not a safe generic rule to bolt onto the global tool without authoritative location data; no new URL approved.
+- **Fence post concrete calculator — 1,400 US searches/month, reported KD 9:** existing Fence already estimates post-hole concrete using hole/post dimensions, gravel base and bag yield. Dedicated alternatives now group line/corner/end/gate posts and include gravel, soil cap, bag-specific yield, waste and per-post results. No unique feature gap and high duplication risk.
+- **Picket fence calculator — 2,300 US searches/month, reported KD 30:** current Fence supports open picket width/gap, per-run materials and gates; direct fence material competitors cover similar workflows. No separate URL.
+- **Fence cost calculator — 2,000 US searches/month, reported KD 21:** current page accepts user-entered unit prices for posts, rails, boards/panels and concrete, but several specialists also add fasteners, labour and installed price. Local product/labour prices are variable and the direct results are well served; no build approval.
+- **Fence stain calculator — 1,100 US searches/month, reported KD 9:** separate staining intent, but current SERP research found many dedicated pages calculating one/both faces, fence style, coats, product-label coverage, rough/smooth wood, cost and rails/posts. Existing Paint Calculator also creates overlap/cannibalization risk. No separate page or code change.
+- **Paver base calculator — 2,100 US searches/month, reported KD 15 in the paver keyword cluster:** related to Gravel's existing paver-base material preset, but direct pages already calculate base gravel, bedding/joint sand, compaction, loose volume, tons, bags and project costs. A separate synonym page would overlap; no build approval.
+- **MOT Type 1 / UK sub-base:** localised UK workflow has direct pages from BuildersCount, BrickCalculator.co.uk, Plankley and others covering packed depth, tonnes, bulk bags, waste/compaction and local prices. No reliable worldwide demand estimate was established in this audit; hold rather than label it a global opportunity.
+- Other adjacent queries do not become build candidates solely because a third-party KD is low. Require country demand, actual page-one gaps and two defensible user-facing advantages.
+
+### Decision
+- **Fence: NO NEW PAGE; NO GENERIC RE-OPTIMIZATION.** Search demand is real but heavily US-concentrated; the current page has small multi-country GSC relevance and already covers its core intent. Specialist competitors close the apparent feature gaps.
+- **Gravel: NO NEW PAGE; NO GENERIC RE-OPTIMIZATION.** It has a larger global estimated demand pool but 79% is US; the main page-one sites are strong, and specialist calculators now cover most obvious feature ideas. GSC samples are small and have no clicks, so no claim of traction or CTR failure is made.
+- **No new tool passes the current pass-only bar in this audit.** Keep both pages in their existing protected/observation state. Reopen only with sustained fresh non-Pakistan GSC evidence, a verified SERP change or a clearly defensible feature gap not already served by multiple specialists.
+- No source code, tool page, metadata, internal link, sitemap, catalogue, staging, branch deployment, DNS or production asset was changed. This is a documentation-only research record on PR #111.
+
+### Public sources checked
+- Fence demand / related keywords / US SERP snapshot (KWS Trends, updated 2026-11-12): https://www.kwstrends.com/keywords/us/fence-calculator
+- Gravel demand / related keywords / US SERP snapshot (KWS Trends, updated 2026-11-06): https://www.kwstrends.com/keywords/us/gravel-calculator
+- Paver calculator US SERP snapshot: https://www.kwstrends.com/keywords/us/paver-calculator
+- Fence competitor examples: https://gablemath.com/fence/fence-calculator ; https://toolsque.com/tools/fence-calculator/ ; https://www.fenceanddeckcalculator.com/fence-calculators/ ; https://www.frostlinedepth.com/fence-post-depth-calculator/
+- Fence-stain competitors: https://www.picketkit.com/tools/fence-stain-calculator ; https://www.homegardenlot.com/fence-stain-calculator/ ; https://construclytic.com/calculators/fencing/fence-stain
+- Fence-post concrete competitors: https://www.myfencecalculator.com/fence-post-concrete-calculator ; https://buildmateriallist.com/fence-post-concrete-calculator ; https://cutoncecalc.com/concrete/fence-post-concrete-calculator/
+- Gravel competitors: https://aggregatecalc.com/ ; https://rightsums.com/tools/gravel-calculator ; https://projectmeasured.com/gravel-calculator/ ; https://www.calculatorever.com/gravel-calculator ; https://www.calcivia.com/gravel-calculator/
+- Paver-base specialists: https://www.thediycalculator.com/paver-base-calculator/ ; https://homeequitymath.com/paver-base-calculator ; https://pavercalc.app/paver-base-calculator/ ; https://brickcalculator.info/paver-base-calculator/
+- UK Type 1 examples: https://builderscount.com/uk/type-1-calculator/ ; https://www.brickcalculator.co.uk/calculators/sub-base-calculator/ ; https://plankley.co.uk/calculators/sub-base/
+
+
+---
+
+## 2026-11-18 — Fresh Math, Energy and Developer opportunity hunt
+
+### Scope and safeguards
+- Inspected the current main-branch sitemap and the historical keyword-screening log before selecting topics. Previously reviewed work such as board-foot/lumber tools, solar battery/UPS topics, broad construction calculators, and existing Wire Size / Conduit Fill pages was not reopened as a build candidate.
+- Focus for this pass: new Math & Science, Energy & Electrical and Digital & Developer tasks. The user's global English-language requirement was retained. Worldwide demand totals are separated from country-specific SERP captures; US data is never called a global rank.
+- GSC reads used the connected property `sc-domain:zemtools.com`, Web search, final data **2026-08-14 to 2026-11-14**, with Pakistan excluded from the query-country checks. No paid SEO credits, subscriptions, API trials or code changes were used.
+
+### First-party GSC cross-check
+- No relevant non-Pakistan query-country rows were returned for: `pythagorean`, `resistor`, `hydraulic`, `motor current`, `gpa`, `json to typescript`, `css clamp`, or `grouped data`.
+- The query filter for `log` returned one unrelated, spam-looking hostname string (`significantfigurescalcula28233.uzblog.net`), not a logarithm calculator search.
+- The `solar` filter returned one row: `solar panel cable size calculator`, New Zealand, 3 impressions, 0 clicks, average position 93.7. This is a weak existing Wire Size query, not evidence of solar-system/string-sizing demand.
+- Absence in this GSC export does not prove absence of market demand. These rows are only first-party signals available to ZemTools in this final window.
+
+### Math & Science screens
+
+#### Pythagorean Theorem Calculator — HOLD / no new URL
+- KWS Trends US report updated 2026-11-16 estimates **about 78,000 worldwide searches/month across 108 countries**; the US share is about 58%, India 21%, Canada 5% and the Philippines 3.3%. The US report's third-party SEO difficulty is 34/100. KWS volume and KD are estimates, not Google traffic or ranking guarantees.
+- The US-only top-10 snapshot (2026-11-16) is led by Calculator.net, OmniCalculator and CalculatorSoup; it also includes Pearson, Cuemath and other established educational resources. CelloExpressions appears at reported #6 with a simple side-solving form. The fetched page is brief and less explanatory than the leading tools, but it does provide a working basic solve intent; it was **not** proven broken or materially misleading. CalcTool/Coddy extraction failures were not treated as proof of a broken page.
+- CalculatorSoup and OmniCalculator directly provide missing-side solving, units / precision options, formulas, worked steps and additional geometry outputs. A generic visual triangle, units, steps or area/perimeter alone would not be a durable advantage over the strong leaders.
+- Decision: **HOLD / DO NOT BUILD.** One partial lower-page-one result triggered inspection, as required by the user's weak-result rule, but the page still satisfies the core missing-side task and two durable ZemTools advantages were not established.
+
+#### Log Calculator — reject new page
+- KWS Trends US report updated 2026-11-16 estimates **about 35,000 worldwide searches/month across 119 countries**; US share about 43%, India 16%, Canada 4.6%, and UK/Australia about 3.1% each. US SEO difficulty is estimated at 58/100.
+- The US top-10 snapshot is led by Calculator.net, RapidTables, Symbolab and Mathway. AJ Designer appears at #6 and provides solve-for-log, antilog and unknown-base modes; direct inspection confirms it can solve any one of the three variables and explains change of base. CameraMath appears twice at #9/#10 in the report; duplicate rows are not two separate weak competitors.
+- Fresh additional tools now offer exact rational answers, step-by-step derivations, antilog, unknown-base solving, logarithm laws, graphs and worked examples. The task is technically simple but commercially well served.
+- Decision: **REJECT / NO BUILD.** Moderate third-party KD does not override strong exact-intent competitors or the absence of a distinct workflow gap.
+
+#### Slope Calculator — reject for global-first priority
+- KWS Trends estimate: about 520,000 worldwide searches/month, but approximately 87% is US; US reported KD is 63/100. The query is highly US-concentrated and difficult for a new small tool site. Existing Math & Science coverage also includes broader algebra/geometry tools.
+- Decision: **REJECT for this global-first batch**; reconsider only if a clear non-US segment or a distinct underserved task is found.
+
+#### Resistor Color Code Calculator — reject clone
+- KWS Trends US report updated 2026-10-30 estimates **about 18,000 worldwide searches/month**; India accounts for about 27% and the US 18%. US local average is estimated at 3,200/month, with third-party KD 48/100.
+- Current direct tools from Jameco, RedBison, Stax, FigureSure, ResistorCode, SMTInsider, Gera Tools, CalcEngines, ElectroCalculators, Calcnio, NumberBench and openWorkstand already cover combinations of 3/4/5/6 bands, reverse value-to-colour conversion, tolerance ranges, temperature coefficient, E-series preferred values, SMD codes, visual resistor previews and browser-local processing.
+- Decision: **REJECT / NO BUILD.** The core workflow is well served and the newer specialist competitors have already closed the obvious feature gaps.
+
+### Energy & Electrical screens
+
+#### Solar Panel Calculator — reject general clone
+- KWS Trends US report updated 2026-11-02 estimates **about 21,000 worldwide searches/month across 116 countries**; US share about 43%, India 13%, Australia and the UK about 6.7% each, and the Philippines about 5.2%. The US report estimates KD 50/100.
+- The US-only SERP snapshot includes NREL PVWatts, SunWatts, OmniCalculator, Google Project Sunroof, Lowe's, EnergySage, an Illinois solar association, Energy Saving Trust and YouTube. The Reddit result is a weak format match for a calculator intent, but multiple established direct tools remain in the same SERP.
+- Current competitors beyond that snapshot include SolarSystemCalc (panel/system sizing, batteries, inverter and tilt), OffGridCalcs (large off-grid system-builder catalogue), and localized tools such as RedBison's Pakistan calculator. A general panel-count / daily-output / battery / inverter tool would be a direct clone.
+- Decision: **REJECT / NO BUILD** for a general Solar Panel Calculator. Volume is meaningful but not enough to overcome direct competitors and the maintenance burden of weather, irradiance, component and locale assumptions.
+
+#### Solar Panel Tilt / Angle Calculator — no build
+- Related US-only KWS estimates in the Solar Panel report include `solar panel tilt angle calculator` about 1,100/month (KD 6), `solar panel angle calculator` about 1,100/month (KD 13), and `solar panel tilt calculator` about 650/month (KD 4). These are US estimates; no reliable global volume for the tilt-specific phrases was verified.
+- Current direct tools include OpenWorkstand (annual/seasonal/monthly tilt and browser export), DQYDJ (large city/latitude data), solarposition.org (coordinate/time solar position), Maplity and several specialist solar-angle products. Hemisphere, monthly, seasonal and location-specific modes are already covered.
+- Decision: **HOLD / NO BUILD.** The low third-party KD figures are not enough; the exact query's worldwide demand and two durable feature advantages remain unproven.
+
+#### PV String Sizing Calculator — no build; technical watchlist only
+- No reliable free worldwide monthly-search estimate or confirmed fixed Google top-10 ranking was obtained for the exact PV-string-sizing query family.
+- Fresh direct tools include PV Performance Analytics' datasheet-reader / cold-and-hot-case string sizer, EpiSensor's voltage-and-current checks, Florida Solar Design Group's large CEC module/inverter library, SurgePV and VoltageLab with code-oriented checks, StringCalculator, CircuitMix, Countfolk, Paritian and a UK-specific PV Code tool.
+- Paritian's visible form is partial: it accepts cold Voc coefficient and inverter maximum voltage / minimum MPPT voltage, but does not visibly collect the full hot-case temperature, separate Vmp coefficient or MPPT current constraints. This is a possible feature limitation, **not** proof of a broken calculator and not proof it ranks in Google's top 10. Several other competitors already do the fuller multi-limit workflow.
+- Decision: **NO BUILD.** Need exact demand and a verified page-one weakness before considering a technically safety-sensitive solar string tool.
+
+#### Hydraulic Cylinder Force and Motor Full-Load Current — no build
+- Fresh searches surfaced many free hydraulic cylinder force tools from Clogik, Kod5, TNAADO, CalcToolsKit, Zerdly, ISOHydraulic, Toolipedia, Taha Engineering, trysys, NumberBench, ToolsRail and FixFaults. Several already calculate push/pull force, flow speed, efficiency, unit conversion and formulas.
+- Motor full-load current tools surfaced from A2Z Tools and Online Tool Store, supporting single/three-phase inputs, kW/HP, voltage, efficiency and power factor. No reliable free worldwide demand estimate or verified page-one weakness was established for either task in this pass.
+- Decision: **HOLD / NO BUILD** for both: strong existing tool coverage and insufficient demand evidence.
+
+### Digital & Developer screens
+- **JSON to TypeScript converter:** BrowserUtils, JSONWorks and Schemato already offer browser-local conversion; Schemato advertises a broad 149-converter catalogue spanning JSON/JSON Schema/OpenAPI/GraphQL/SQL and multiple target languages. No reliable worldwide monthly volume was verified, and a generic converter would be a direct clone. **REJECT / NO BUILD.**
+- **CSS clamp calculator:** current results from KDF Tech and Minitool already calculate responsive `clamp()` values; no global demand evidence or two durable differentiators found. **HOLD / NO BUILD.**
+- **Robots.txt checker / generator:** Veritas, CrawlKit and TechnicalSEO-style products already cover syntax, crawler-specific rules, tester and generation. No exact global volume or weak page-one result confirmed. **REJECT / NO BUILD.**
+- **LLMs.txt generator:** current evidence describes `llms.txt` as an unadopted proposal, not a confirmed requirement of major search/answer engines. A 10,000-domain crawl dated 2026-10-23 reported a small minority serving a real file and near-zero use in the crawler logs; another crawl similarly found low adoption. This does not establish durable search demand or user value. **REJECT / NO BUILD.**
+- **Grouped-data / frequency-distribution calculator:** recent direct tools cover class intervals, frequency tables, mean/median/mode, variance, standard deviation, quartiles and histograms. No reliable worldwide search estimate was verified; the market is already populated by specialist calculators. **HOLD / NO BUILD.**
+
+### Overall decision and next gate
+- **Zero new tools approved in this category pass.** Pythagorean is the closest math lead because a simpler direct page appears in a country-specific page-one snapshot, but the leading competitors are strong and the lower result still solves the basic task. Solar Panel Calculator has real worldwide demand, but the US snapshot and specialist system-builder ecosystem do not leave two durable advantages. The remaining screens either have dense current competition, safety / standards burdens, or no verified demand.
+- Do not create a URL or catalogue entry from a KD score, an isolated query, a low-authority domain, a crawler fetch failure or a third-party volume estimate alone.
+- Keep the one-weak-page rule: a genuinely weak, directly competing top-10 result triggers investigation; it does not automatically pass build approval. In this pass, partial or low-authority results were checked against their actual page function and the rest of the SERP rather than treated as proof of an opening.
+- No source code, calculator page, page metadata, category, sitemap, catalogue, internal link, staging, production asset, DNS or repository deployment changed. This is documentation-only research on PR #111.
+
+### Public research sources checked
+- Pythagorean Calculator KWS report and US top-ten snapshot: https://www.kwstrends.com/keywords/us/pythagorean-theorem-calculator
+- CalculatorSoup Pythagorean tool: https://www.calculatorsoup.com/calculators/geometry-plane/pythagorean-theorem-calculator.php
+- OmniCalculator Pythagorean tool: https://www.omnicalculator.com/math/pythagorean-theorem
+- CelloExpressions Pythagorean tool: https://www.celloexpressions.com/tools/pythagorean-theorem-calculator/
+- Log Calculator KWS report and US top-ten snapshot: https://www.kwstrends.com/keywords/us/log-calculator
+- AJ Designer logarithm calculator: https://www.ajdesigner.com/logarithm/
+- GoCalculator log tool: https://www.gocalculator.com/math/log-calculator
+- Ulkaa logarithm calculator: https://tool.ulkaa.com/mathematics/logarithm-calculator
+- KWS slope calculator report: https://www.kwstrends.com/keywords/us/slope-calculator
+- Resistor Color Code KWS report: https://www.kwstrends.com/keywords/us/resistor-color-code-calculator
+- Resistor tools: https://www.jameco.com/Jameco/conversion-calculators/resistor-color-code-calculator.html ; https://www.redbison.dev/resistor-color-code-calculator ; https://stax.tools/resistor-color-code ; https://figuresure.com/resistor-calculator/ ; https://resistorcode.app/ ; https://www.smtinsider.com/resistor-color-calculator ; https://geratools.com/resistor-color-code-calculator ; https://calcengines.com/electronics/component-codes/resistor-color-code-calculator/ ; https://www.electrocalculators.com/resistor-color-code ; https://www.calcnio.com/resistor-calculator ; https://numberbench.com/resistor-calculator ; https://www.openworkstand.com/resistor-color-code
+- Solar Panel Calculator KWS report / US top ten: https://www.kwstrends.com/keywords/us/solar-panel-calculator
+- Solar system tools: https://solarsystemcalc.com/ ; https://offgridcalcs.com/ ; https://redbison.dev/solar-calculator
+- Solar tilt-angle competitors: https://www.openworkstand.com/solar-panel-angle ; https://dqdj.com/solar/angle/ ; https://solarposition.org/ ; https://maplity.com/solar-tools/
+- PV string sizing examples: https://www.pvpa.energy/calculations/string-sizer/ ; https://episensor.com/knowledge-base/tools/solar-pv-string-sizing ; https://floridasolardesigngroup.com/mppt-calculator ; https://www.surgepv.com/tools/string-sizing-calculator ; https://voltagelab.com/nec/pv-string-sizing-calculator/ ; https://stringcalculator.com/ ; https://tools.circuitmix.com/solar-string-sizing-calculator/ ; https://www.paritian.com/en/tools/pv-string-sizing-calculator/ ; https://www.batterystorageprep.co.uk/calculators/pv-string-sizing/
+- Hydraulic force competitors: https://tools.clogik.com/hydraulic-cylinder-force-calculator ; https://www.kod5.com/k-hydraulic-force-calculator.html ; https://tools.tnaado.ca/calculators/science/hydraulic-cylinder-force-calculator/ ; https://calctoolskit.com/hydraulic-cylinder-calculator ; https://www.zerdly.com/tools/hydraulic-cylinder-force-calculator/ ; https://isohydraulic.com/hydraulic-cylinder-force-calculator/ ; https://toolipedia.app/hydraulic-cylinder-calculator ; https://www.tahaengineeringtools.com/calculators/hydraulic-cylinder-force-calculator/
+- Motor full-load current examples: https://a2z.tools/motor-full-load-current-calculator ; https://onlinetoolstore.io/tools/motor-full-load-current-calculator
+- JSON to TypeScript examples: https://browserutils.com/ ; https://jsonworks.io/ ; https://schemato.com/
+- CSS clamp examples: https://kdf-tech.com/tools/clamp-calculator/ ; https://miniwebtool.com/clamp-calculator/
+- Robots.txt tools: https://veritas.tools/robots-txt-checker ; https://crawlkit.com/tools/robots-txt-generator
+- LLMs.txt adoption evidence: https://chumphrey.com/blog/llms-txt-adoption-crawl-2026/ ; https://host0.com/blog/llms-txt-crawl-data
+- Grouped-data calculators: https://www.citationeasy.com/grouped-data-calculator/ ; https://mathcalculate.com/statistics/grouped-data-calculator/ ; https://tools.tnaado.ca/calculators/statistics/grouped-data-calculator/ ; https://freetoolcabin.com/mean-median-mode-calculator-grouped-data/ ; https://sofritools.com/statistics/grouped-data-calculator ; https://histogrammaker.com/grouped-data-calculator/ ; https://meanmedianmodetool.com/calculators/grouped-data-mean-median-mode/ ; https://vrcacademy.com/calculators/grouped-data-mean-median-mode-calculator/
+
+
+---
+
+## 2026-11-18 — User-approved softer opportunity filter and Raised Bed Soil Calculator candidate
+
+### Strategy change — fewer false rejections, same safety standard
+- The user explicitly asked to soften the keyword filter as much as possible so ZemTools can identify at least one credible chance of entering Google's top 10. The previous requirement for two separate differentiators and a high-volume keyword was too restrictive.
+- New opportunity rule: **one credible demand signal + one inspectable page-one weakness / underserved user task + one meaningful ZemTools advantage** is enough to keep a candidate as a build opportunity. Modest long-tail volume is acceptable. A page-one weakness in positions 4–10 is a legitimate route to investigate for an initial lower-top-10 entry; it is not an automatic ranking prediction.
+- The following remain hard, non-negotiable gates: the tool must genuinely work, calculate correctly, explain assumptions and units, help the user beyond a search-engine landing page, avoid duplicate/synonym doorway pages, avoid misleading claims, protect privacy, remain technically indexable and mobile-usable, and stay within Google Search spam policies. Do not mass-produce near-identical calculators or pages.
+- Global strategy: inspect all-country GSC query/page/country data with Pakistan excluded; analyse specific country SERPs separately; mark worldwide volume estimates separately from country-level result snapshots. No US-only result list may be called a global SERP.
+- Ranking objective is realistic entry into positions 6–10 first, not an unsupported promise of top 1–5. Use a controlled feature-branch preview for every accepted candidate; never edit production directly.
+
+### Candidate selected for a controlled build opportunity — Raised Bed Soil Calculator
+**Target cluster**
+- Primary: `raised bed soil calculator`.
+- Close variants to map to the same page when the actual intent is the same: `calculate soil for raised bed`, `raised garden bed soil calculator`, `soil calculator for raised beds`, `raised bed soil mix`, `garden bed soil calculator`.
+- Do not create separate pages for each variant. They belong on one complete, useful raised-bed planning tool.
+
+**Demand evidence (third-party estimates, not Google traffic)**
+- KWS Trends report updated 2026-10-31 estimates **about 4,400 worldwide searches/month across 11 countries** for `raised bed soil calculator`; about **3,500/month in the US (80%)**, Canada 310 (7.0%), UK 260 (5.9%) and Australia 74 (1.7%). The report gives a US SEO difficulty estimate of 32/100. These are third-party estimates, not Google's metrics or ranking probabilities.
+- A separate KWS Trends `soil calculator` report updated 2026-11-13 estimates 27,000 worldwide monthly searches for the broader soil-calculator term (US 74%), with US related-keyword estimates including `raised bed soil calculator` 4,000, `calculate soil for raised bed` 3,200, `raised garden bed soil calculator` 2,400 and `soil calculator for raised beds` 2,400. Do not add these related terms together; they may overlap and use grouped estimates.
+- The earlier topsoil report estimates 16,000 worldwide monthly searches, but a generic Topsoil Calculator would overlap the existing Gravel Calculator volume/density task and faces a growing set of detailed soil calculators. **Do not choose a generic Topsoil page.** The narrower raised-bed blend/planning intent is the stronger opportunity.
+
+**US-only page-one snapshot — KWS Trends capture 2026-10-31**
+1. Gardeners.com / Gardener's Supply — a working raised-bed/planter soil calculator with shape, length, width, depth, soil volume and fertilizer quantity.
+2. Almanac — established soil calculator / gardening publisher.
+3. Lowe's — soil and mulch calculator.
+4. Eartheasy — soil calculator.
+5. SoilCalculator.com — direct calculator result.
+6. Square Foot Gardening Foundation — working soil calculator for Mel's Mix.
+7. VegoGarden — article / guide result rather than a clearly dedicated interactive calculator.
+8. Grow Abundant Gardens — result titled “Raised Bed Soil Calculator”; direct page inspection shows explanatory text saying a calculator should determine ingredient quantities, but the retrieved public page exposes no visible input controls or result UI. The site navigation separately points users to log in to OrganiCalc. Treat this as a **provisional access / missing-public-tool weakness**, not proof that every runtime widget is broken.
+9. Hawthorne Garden Center — garden-centre soil calculator.
+10. YouTube — video result, not an interactive calculator.
+- This is one dated third-party US ranking snapshot, not a repeat-verified live Google rank tracker or a global SERP. The weak-result trigger is present, but the exact current position and stability of Grow Abundant's listing need rechecking before release.
+- The strong competitors mean this is not an easy keyword. The opportunity is a plausible route into the lower half of page one, not a top-three shortcut.
+
+**Direct page inspection and feature gap**
+- Gardener's Supply's public calculator accepts one raised bed/pot/planter, shape, length, width and depth; it outputs total soil volume and a fertilizer amount. Its own page advises users with more than one bed to calculate each bed, and presents a 60/30/10 topsoil/compost/soilless mix as a separate general recipe/example rather than a user-editable ingredient breakdown within the calculator.
+- Square Foot Gardening's calculator accepts length, width and depth and returns total cubic feet; its page then links the result to Mel's Mix ingredient charts. It is useful, but tied to its named method/formula rather than a general multi-bed, user-defined mix worksheet.
+- Grow Abundant's page claims a calculator for ingredient quantities, but the current public page extraction shows no form or result controls. This is a user-facing weakness worth testing, while preserving uncertainty about any client-side widget not exposed to the reader.
+- ZemTools currently has Gravel and Mulch calculators but no raised-bed-specific page. Gravel covers generic loose material volume/weight/order estimates; it does not plan several raised beds as separate projects and calculate a custom blend's individual ingredient amounts.
+- A build can add one strong, exact-intent advantage: **a multi-bed, user-defined soil-mix planner**. For each bed, enter internal dimensions/shape, fill depth and number of matching beds; compose a mix from user-entered ingredient names and percentage ratios; validate that ratios total 100%; calculate each ingredient's volume, user-labelled bag count, bulk quantity and optional cost; show per-bed and combined shopping summaries in US and metric units.
+- Optional layer handling can let users subtract already-filled depth or enter distinct user-defined fill layers, but the tool must not choose a horticultural recipe, nutrient rate, pH treatment or plant-specific growing advice. Use user-supplied recipes and clearly attributed examples only. Bag capacities and prices must be user-editable and must use labelled product volume, not guessed weight conversions.
+- This yields two concrete edges over the inspected top-of-page results: (1) several differently sized beds in one plan, and (2) adjustable mix percentages with each ingredient's actual volume / bag / cost breakdown. A second advantage is helpful, but only one is now required by the revised filter.
+
+### Decision
+- **STATUS: BUILD CANDIDATE — CONTINUE TO AN ISOLATED PREVIEW.** This is the first candidate in this relaxed global hunt that combines modest but credible demand, a provisional page-one weakness, fit with the existing Home & Construction category, and a meaningfully different user task from the Gravel Calculator.
+- Do not claim guaranteed Google top-10 entry. The opportunity is a lower-page-one attempt backed by one weak/partial US result and a better-defined multi-bed mix workflow. Competition remains strong; the preview must demonstrate that the tool is genuinely better for this subtask before any release.
+- Do not create a generic Topsoil Calculator page, separate pages for keyword variants, or a page that merely rewrites the competitor's copy. Keep the scope to one genuinely functional raised-bed workflow.
+- GSC final window 2026-08-14 to 2026-11-14 (Pakistan excluded) returned no visible query/country rows containing `raised bed` or `soil`. This is not proof that demand is zero; it means ZemTools has no surfaced first-party signal for this candidate in that period.
+- No code, page, catalogue, sitemap, internal links, staging or production assets were changed in this research checkpoint. Next action is to create the calculator on a separate feature branch, add its browser regression coverage and update the site catalog/category/sitemap only in that branch. Keep preview isolated and production deployment skipped pending user review.
+
+### Google policy references used for the relaxed filter
+- Helpful, reliable, people-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Spam policies (including scaled content abuse, doorway abuse and misleading functionality): https://developers.google.com/search/docs/essentials/spam-policies
+- The filter is softened only for opportunity selection; there is no relaxation of Google policy, calculation correctness, trust, privacy or user-value requirements.
+
+### Public market and competitor sources
+- KWS Trends Raised Bed Soil Calculator (US report with worldwide distribution, updated 2026-10-31): https://www.kwstrends.com/keywords/us/raised-bed-soil-calculator
+- KWS Trends Soil Calculator (US report with worldwide distribution, updated 2026-11-13): https://www.kwstrends.com/keywords/us/soil-calculator
+- KWS Trends Topsoil Calculator (US report with worldwide distribution, updated 2026-11-10): https://www.kwstrends.com/keywords/us/topsoil-calculator
+- Gardener's Supply soil calculator and its published example mix: https://www.gardeners.com/blogs/vegetable-gardening-articles/soil-calculator
+- Square Foot Gardening Soil Calculator: https://squarefootgardening.org/sfg-soil-calculator/
+- Grow Abundant Raised Bed Soil Calculator: https://growabundant.com/raised-bed-soil-calculator/
+- Other recent soil / raised-bed competitor examples: https://wolveyes.pk/calculators/topsoil-calculator/ ; https://gardenquant.com/topsoil-calculator/ ; https://tools.kkjtech.com/topsoil-calculator.html
+
+### Google Search policy and content-quality references
+- Helpful, reliable, people-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Spam policies (including scaled content abuse, doorway abuse and misleading functionality): https://developers.google.com/search/docs/essentials/spam-policies
+
+
+---
+
+## 2026-11-18 — Raised Bed Soil Calculator implementation handoff
+
+- Implemented the candidate on isolated feature branch `feat/raised-bed-soil-mix-calculator` and opened draft PR #112: https://github.com/saqibali49005-ship-it/utility-platform/pull/112.
+- New canonical preview page: `/raised-bed-soil-calculator/`. It is registered in the central tool catalog, Home & Construction category, homepage discovery cards, All Tools static directory and CollectionPage ItemList schema, sitemap, tool-engine manifest and CI workflows.
+- Functionality: multiple rectangular/circular beds, matching-bed counts, Imperial/Metric dimensions, existing usable-fill subtraction, user-defined ingredient names and percentages, 100% ratio validation, ingredient-volume breakdown, labelled package-volume and whole-bag estimate, optional user-entered bag cost, project summary, copy and print.
+- Trust and safety: the 60/30/10 recipe appears as a clearly labelled editable example with attribution to Gardener's Supply, not as a universal growing recommendation. The tool does not prescribe fertilizer, pH, crop suitability or treatment. Package volume and price remain user-provided; no product weight, density, live price or coverage is invented. Formula and limitations are explained on-page.
+- Automated unit tests cover imperial/metric calculations, rectangular/circular geometry, multiple beds, existing-fill deduction, mix total validation, bag rounding, and invalid inputs. Browser regression tests cover metadata, navigation/discovery, results, unsafe text rendering and mobile overflow.
+- Initial browser run found two **test expectation** errors only: the example bed is named “Backyard bed”, not “Bed 1”, and a 6-ft diameter / 12-inch deep circle rounds to 800.6 L, not 800.8 L. Both test expectations were corrected on the feature branch. Do not describe the corrected latest run as passing until its final workflow conclusion confirms success.
+- At the 2026-11-18 22:47 UTC checkpoint, the latest PR #112 commit is `9fc3e290077f4ec459607aeb75aadb7334addb14`; a fresh Foundation Check and Cloudflare isolated preview workflow were triggered. Production deploy job is skipped by PR workflow conditions; the PR remains draft, open and unmerged. Latest preview/CI final result remains pending at this checkpoint.
+- Preview branch/workers domain is isolated from `zemtools.com`; use only the PR #112 preview URL for review. Do not merge or deploy until the user explicitly approves after inspecting the final preview and all tests pass.
+- This implementation modifies no main-branch production assets. Existing tool count is 23 on the feature branch only; dependent Mulch and Spreader browser assertions were updated to expect 23 so existing test contracts stay in sync.
+
+
+### Final preview and CI verification — 2026-11-18
+- Latest implementation commit: `9fc3e290077f4ec459607aeb75aadb7334addb14`.
+- **Foundation Check:** completed successfully. Repository foundation validation, public catalog/engine contract, all engine unit tests, sitewide navigation/responsive/search/analytics/SEO checks, and all existing tool browser regression tests completed with no failing steps.
+- **Raised Bed Soil Calculator browser suite:** **11 passed, 0 failed**. Covered page metadata and schema, default example arithmetic, multi-bed aggregation, existing-fill subtraction, 100% ratio validation, metric conversion, circle geometry, bag/pricing validation, HTML-safe ingredient rendering, homepage/category/directory/catalog/sitemap discovery, and mobile overflow.
+- **Dedicated Cloudflare PR Preview workflow:** completed successfully. Raised Bed page response check passed; Duplicate Line Remover, Time Calculator, Spreader Calibration, Mulch, and Raised Bed Playwright checks all passed. The preview URL is `https://pr-112-utility-platform.saqibali49005.workers.dev`.
+- Production deploy job: **SKIPPED**. Preview cleanup job: **SKIPPED** while the PR remains open, so the isolated preview stays available for review. No deployment to `zemtools.com`.
+- Cloudflare Pages branch preview also reported successful deployment for commit `9fc3e29`: `https://feat-raised-bed-soil-mix-cal.zemtools-review.pages.dev`.
+- PR #112 remains open, draft, mergeable and unmerged. It must remain unmerged until the user reviews the preview and explicitly approves.
+- Final decision: candidate implementation is functionally and technically ready for user preview review, **not approved for production release**. After user review, any requested refinements must be made on the feature branch and re-tested before merge/deploy.
+
+
+---
+
+## 2026-11-18 — Mandatory two-stage keyword approval and tool quality gates
+
+### Rule A — Opportunity brief must come before any page/code creation
+- The user clarified that selecting a keyword and building a page are **two separate decisions**. The assistant must never move directly from keyword selection into creating a page, engine, tool catalog entry, category card, sitemap URL, or internal links.
+- After a candidate is selected, first prepare a **short, plain-language opportunity brief** and wait for the user's explicit approval before implementation.
+- Required brief fields:
+  1. **Why this keyword?** In simple words, explain the specific user problem and why this topic was chosen over other screened ideas.
+  2. **Future opportunity:** credible demand signals, worldwide estimate separated from country-level estimates, countries/markets, and sensible related query cluster.
+  3. **Top-10 chance:** state a realistic chance band (low / medium / promising), target entry range (first aim positions 6–10), the exact competitor/result weakness, date and country of the SERP snapshot, and why ZemTools could serve the task better. Never state a guaranteed ranking.
+  4. **Risk:** competition, SERP uncertainty, overlap/cannibalization with existing tools, accuracy/maintenance needs, Google policy and user-trust concerns.
+  5. **Recommendation:** build / hold / reject, with a one- or two-sentence reason.
+- Use simple, short wording, not a long SEO report. Clearly label third-party search estimates as estimates and live/country SERPs as dated snapshots. Distinguish first-party GSC observations from third-party keyword metrics.
+- **Hard stop:** no source code, page, catalog entry, category link, homepage card, sitemap entry, new URL or internal links for a new candidate until the user explicitly approves that candidate's opportunity brief. If the user says no, stop and do not implement. Approval of research is not approval to build.
+- The Raised Bed Soil Calculator in PR #112 is the current, already-started exception because it was created before this explicit clarification. It remains a draft preview for the user's review; do not treat that historical sequence as precedent for future candidates.
+
+### Rule B — Mandatory full QA before user review / release
+Every newly approved calculator/page must pass a complete page and tool audit on an isolated preview before it is presented as ready for review. A green CI run alone is not a substitute for these checks.
+
+**1. Calculator functionality and calculation accuracy**
+- Test ordinary, minimum, maximum, decimal, empty, invalid and boundary inputs; zero, negative, fractional-count and unit-conversion cases where relevant.
+- Independently verify formulas and example outputs using a separate calculation/oracle, not only the same engine used by the UI.
+- Verify every supported mode, shape, unit, optional input, reset, add/remove, copy, download/print and validation state.
+- Ensure no fabricated defaults, density, product weight, yield, bag size, prices, safety instructions or universal recommendations. Clearly label editable examples and user-supplied assumptions.
+- Escape user-entered content safely; do not allow entered names, labels or currency strings to become executable HTML.
+- If a calculation touches health, money, construction safety, electrical sizing, chemicals or other safety-sensitive decisions, use stronger authoritative validation and limit claims accordingly.
+
+**2. Page SEO and indexability**
+- Check a unique, descriptive title, meta description, H1 and logical heading structure; canonical URL; intended index/follow directive; crawlable HTML content; structured data that matches visible content; Open Graph/Twitter metadata; favicon; correct status code; and no unintended noindex, duplicate canonical, redirect or orphan-page issue.
+- Match the real search intent naturally. No keyword stuffing, hidden text, cloned/synonym doorway pages, fake functionality or invented expertise/authorship.
+- Confirm visible content explains the calculation, assumptions, units, limitations and relevant source material. Do not add content solely to meet a word-count target.
+
+**3. Visual design and user experience**
+- Inspect desktop and mobile layouts at narrow and common viewport widths (including ~320/360/390 px and tablet/desktop).
+- Check visual hierarchy, form grouping, spacing, text readability, contrast, field labels, error messaging, result clarity, buttons, keyboard/focus states, header, footer, search, menu and cross-page consistency.
+- Test the complete user task from first input through understandable results, correction of errors, reset and useful next step.
+- Avoid horizontal overflow, clipped content, unstable layout, intrusive ads or confusing defaults.
+
+**4. Speed and accessibility**
+- Run free Lighthouse lab audits on both mobile and desktop previews. Initial minimum gates: **mobile Performance ≥80; desktop Performance ≥90; Accessibility ≥95; Best Practices ≥95; SEO ≥95** on both profiles.
+- Review LCP, CLS, Total Blocking Time, FCP and other reported diagnostics; improve heavy assets, render-blocking resources, excessive JavaScript, layout shifts and interaction delays where identified.
+- Lighthouse lab data does not equal real-user Core Web Vitals. After deployment and when eligible field data exists, inspect GSC/CrUX field metrics separately, especially LCP, INP and CLS. Do not claim field INP from a lab test.
+- Use free/local CI and browser tools. Do not purchase Lighthouse services, PageSpeed credits, paid SEO credits or subscriptions for these checks.
+
+**5. Internal linking and site integration**
+- Every accepted page must have a clear inbound discovery path from its category and suitable homepage/All Tools directory surfaces, and at least one contextual inbound link from an existing, genuinely related page when appropriate.
+- Add relevant, useful outbound links to closely related ZemTools pages and credible primary sources where helpful. Do not add arbitrary cross-links or exact-match anchors unnaturally.
+- Verify the central catalog, category card, homepage discovery/fallback, All Tools directory and schema item counts, sitemap, breadcrumbs, search, and all link destinations. No orphan pages or dead internal links.
+
+**6. Technical, privacy and release verification**
+- Run the site's foundation/catalog validators and all affected existing browser regression tests plus the new page's unit/browser tests.
+- Check no JavaScript errors, failed assets, broken routes, wrong HTTP status, duplicate IDs, unlabeled inputs or console errors. Verify mobile layout and actual preview response.
+- Prefer local/browser-only processing; state clearly when data stays on-device. Do not send user-entered measurements or prices to a server unless the product explicitly needs it and the user is told.
+- Fix all failures on the feature branch and rerun the relevant tests. Do not describe a pending or failed test as passed.
+- Only after the opportunity brief was approved, the preview QA is green and the user has inspected/approved the implementation may a merge/release be considered. **Never merge or deploy to production without explicit user approval.**
+
+### Current Raised Bed preview — follow-up QA work
+- Added contextual inbound links from Mulch Calculator and Gravel Calculator to Raised Bed Soil Calculator; the new tool already links back to those relevant tools. Added browser assertions for these navigation paths.
+- Added free mobile and desktop Lighthouse audits to the isolated Cloudflare preview workflow. The CI gate checks mobile Performance ≥80, desktop Performance ≥90, and Accessibility / Best Practices / SEO ≥95 on both profiles. These checks were added after the earlier 11/11 browser run and must be rerun on the latest commit before calling the page fully QA-ready.
+- The earlier 11/11 dedicated browser suite and full Foundation Check pass apply to commit `9fc3e290077f4ec459607aeb75aadb7334addb14` only. Do not reuse those as final verification for subsequent internal-link and Lighthouse workflow changes.
+- PR #112 remains isolated, draft and unmerged; production deploy remains forbidden until the user reviews and explicitly approves.
+
+
+### Mandatory short opportunity-brief format (copy for every future candidate)
+
+**Keyword:** [primary phrase + close-intent cluster]
+
+**Why this one?** [One or two simple sentences: the real user problem and the evidence that makes this keyword worth choosing.]
+
+**What could it do for ZemTools?** [Demand estimate, main countries and future related-task potential; label estimates and GSC facts separately.]
+
+**Top-10 chance:** [Low / Medium / Promising] — [specific dated country SERP weakness, realistic first target such as positions 6–10, and why ZemTools can serve it better. State uncertainty; never promise a rank.]
+
+**Risks:** [Strong competitors, weak/uncertain data, overlap with existing tools, technical/accuracy/policy/maintenance risk.]
+
+**My recommendation:** [Build / Hold / Reject] + one plain-language reason.
+
+**Status:** Awaiting user approval — no page or code has been created.
+
+- Keep the brief short enough to read quickly. Deep evidence stays in the research log, but every decision-critical claim must be backed by that evidence.
+- The only valid transition from the brief to implementation is the user's explicit approval of that selected opportunity. Silence, “go” to continue researching, or approval of the research process is not approval to build the page.
+
+
+---
+
+## 2026-11-18 — Raised Bed Soil Calculator final preview QA checkpoint
+
+### What changed after the previous handover
+- Continued only the outstanding QA work on PR #112; no new calculator/page was selected or created.
+- Latest PR #112 feature commit: `ddcc98c8b7ccd93361968eb49a321bf069d7b5bb` on `feat/raised-bed-soil-mix-calculator`.
+- Added the page's shared header stylesheet in the document head to prevent the header from shifting after first paint.
+- Fixed the two Lighthouse accessibility findings within the Raised Bed page scope: the visible brand tagline now uses a text colour with sufficient contrast, and the rebuilt brand link no longer overrides its visible accessible name with a conflicting `aria-label`.
+- The earlier Lighthouse report treated the isolated `*.workers.dev` preview as non-crawlable. The preview-only Lighthouse command now skips only the `is-crawlable` audit; this does not change the page's HTML robots directive or canonical. The Raised Bed browser test still asserts `robots=index,follow` and the intended canonical URL. A staging-only crawlability result is not evidence of production indexing.
+
+### Latest verified CI and preview evidence
+- Foundation Check run **44197914777** / run #**1216**: **success**.
+  - Foundation validator confirmed **23 catalogue tools** against their URLs and page structure; engine manifest covers all 23.
+  - Sitewide navigation regression: **96/96 passed**.
+  - Raised Bed calculator browser suite: **14 passed, 0 failed**.
+  - Other affected existing suites also passed: Time 14/14, Spreader Calibration 11/11, Mulch 12/12; remaining Foundation regression steps completed with no failures.
+- Cloudflare preview workflow run **44197914795** / run #**441**: **success**.
+  - Wrangler config validation and preview route checks passed.
+  - Preview browser suites: Raised Bed **14/14**, Time **14/14**, Spreader Calibration **11/11**, Mulch **12/12**; no failures.
+  - Preview Lighthouse threshold step: **success**.
+  - Mobile Lighthouse: Performance **100**, Accessibility **100**, Best Practices **100**, SEO **100**; LCP **1.0 s**, CLS **0**, TBT **40 ms**, FCP **1.0 s**.
+  - Desktop Lighthouse: Performance **100**, Accessibility **100**, Best Practices **100**, SEO **100**; LCP **0.3 s**, CLS **0**, TBT **0 ms**, FCP **0.3 s**.
+  - Field INP was not measured by these Lighthouse lab runs; do not claim a field Core Web Vitals result.
+- Current isolated preview: https://pr-112-utility-platform.saqibali49005.workers.dev
+- **Production deploy job: SKIPPED.** No production deployment or main-branch site change occurred.
+
+### Current release boundary / next step
+- PR #112 remains **open, draft, unmerged and mergeable**. It is now **preview QA passed — awaiting user review**, not production-approved.
+- The preview can now be reviewed for its visual design, calculator workflow, displayed results and content. Any requested refinements must stay on the feature branch and be re-tested.
+- Do not mark the tool as live, increase the production tool count, merge, or deploy until the user explicitly approves the final PR after review.
+- No paid SEO credits, crawlers, subscriptions or services were used.
+
+
+---
+
+## 2026-11-18 — Raised Bed Soil Calculator production release completed
+
+### User approval and merge
+- The user explicitly instructed: **"Live kr do"** after reviewing the passed preview QA.
+- PR #112 was marked ready and squash-merged into `main`.
+- Merge commit: `026357958d4d59759fe571694efb33ac1b05a29a` — `Add Raised Bed Soil Mix Calculator`.
+- PR #112 is **closed and merged**. Its code, catalogue entry, Home & Construction card, All Tools listing/schema, homepage discovery, sitemap entry and Mulch/Gravel contextual links are now part of `main`.
+
+### Production deployment evidence
+- Cloudflare Pages project: `zemtools-live`; production branch: `main`; connected custom domains include `zemtools.com`.
+- Latest Pages production deployment: `308220f3-d55c-4afa-a823-1bae2adc7353`.
+- Pages deployment was triggered by `github:push` on branch `main`, commit `026357958d4d59759fe571694efb33ac1b05a29a`.
+- Pages build stage: **success**. Pages deploy stage: **success**. Production deployment completed at **2026-11-17 23:26:21 UTC**.
+- The Cloudflare Pages project reports `zemtools.com` as an active custom domain and the new deployment as the latest `production` deployment. Apex DNS CNAME points to `zemtools-live.pages.dev`.
+- GitHub Actions Cloudflare Production Deploy run **44199279980** / #**443**: **success**. The production Worker static-asset deployment completed.
+- Live Redirect Smoke Test run **44199279884** / #**180**: **success**. It verified apex HTTP-to-HTTPS redirect, WWW-to-apex redirect, a legacy clean-URL redirect, an existing canonical calculator page (HTTP 200), `robots.txt` (HTTP 200) and `sitemap.xml` (HTTP 200).
+- Post-merge Foundation Check run **44199279880** / #**1218**: **success**. All **48 steps** completed; no failed regression step.
+
+- Important scope note: the existing smoke-test script did not independently request the newly added Raised Bed URL. The Pages production deployment record proves that the main-branch commit containing the page was built and deployed and that `zemtools.com` is attached to that project; do not misstate the generic smoke test as a direct Raised Bed endpoint response.
+- Firecrawl's connected credits were unavailable during the optional independent page fetch; no paid credits or services were purchased or used.
+
+### Final QA retained from the pre-release checkpoint
+- Foundation Check run **44197914777** / #**1216**: **success**; 23-tool catalogue/engine manifest validation passed and sitewide navigation regression was **96/96**.
+- PR #112 isolated preview run **44197914795** / #**441**: **success**; Raised Bed **14/14**, Time **14/14**, Spreader Calibration **11/11**, Mulch **12/12** browser tests.
+- Mobile Lighthouse: all four categories **100/100**; LCP 1.0 s, CLS 0, TBT 40 ms, FCP 1.0 s.
+- Desktop Lighthouse: all four categories **100/100**; LCP 0.3 s, CLS 0, TBT 0 ms, FCP 0.3 s.
+- Lighthouse lab tests do not provide field INP or real-user Core Web Vitals results.
+
+### Current production/release state
+- **Raised Bed Soil Calculator: LIVE in the production Pages release for `zemtools.com`.**
+- Production tool catalogue is now 23 tools. Do not treat the page as a preview-only task.
+- No manual DNS change was made as part of this release.
+- Next useful check after deployment: verify the exact production URL returns HTTP 200 and its delivered HTML contains the intended title, canonical, `index,follow` and working calculator, then observe indexing in Search Console separately. Do not request repeated indexing or infer indexing from deployment success.
+- Future calculator opportunities remain subject to the mandatory short opportunity brief and explicit user approval before any implementation.
+
+## 2026-11-18 — Scheduled free hunt: ventilation, hot-water, pump and mechanical workflows
+
+### Research scope and evidence
+- Re-read the current main-branch `sitemap.xml` and `tools-data.js` (23 live calculator/tool entries, including Raised Bed Soil Calculator), the current project log and the outstanding research/approval rules. Kept PR #111 as the documentation-only research branch; PR #112 is already merged and the Raised Bed tool is now live, so it is no longer a candidate.
+- Connected GSC property: `sc-domain:zemtools.com`; Web; country exactly `usa`; final 3-month window **2026-08-14 to 2026-11-14**. The returned query/page export contains **218 visible rows, 858 summed visible impressions and 0 clicks**. This is the returned query/page sample, not a claim about every impression on the property; privacy filtering can suppress queries.
+- Additional US-only, 16-month final query/page checks (**2025-07-17 to 2026-11-14**) returned zero rows for each of these query substrings: `attic`, `heater`, `dryer`, `pool`, `belt`, `vent`, and `pump`. Absence from ZemTools GSC is not proof of no market demand.
+- All discovery used free public search and first-party GSC. No paid keyword/SERP metrics, API credits, subscriptions or trials were used.
+
+### Distinct workflow screens
+
+| Query / workflow | Direct result evidence and page-level concerns | Decision |
+|---|---|---|
+| Attic ventilation calculator | Current result pool includes GAF's product calculator, Reuven Engineering Tools, HomeEquityMath, RemodelCalculators, Pikkit, ByteTools and Calcoid. GAF is a manufacturer tool with product-specific vent counts; Reuven includes design and existing-vent check modes; HomeEquityMath explains the IRC exception and vent placement; RemodelCalculators includes climate-zone and vapor-retarder checks. Calcoid's short summary is simplified, but its FAQ does explain the 40–50% upper-area and climate-zone vapor-retarder conditions. No proven material page defect after reading the full page; no two unique ZemTools advantages. | Reject for now: strong, standards-aware direct competition and code/condensation risk. |
+| Whole-house fan sizing | GEGCalculators offers a simple square-foot/story input and broad lookup table, but its content itself directs users to a dedicated tool for precise sizing. Stronger tools from LONGWELL, Reuven and FastCalc calculate house volume/ACH, attic NFA and screened window opening, with explicit assumptions and sources. | Reject: one simplified page is not a verified top-10 weakness; strong specialist alternatives cover the workflow. |
+| Range-hood CFM calculator | Results include Roomiva, InfyCalculator, BTU Size, LONGWELL, HVACSCalculator and Calcoid. Roomiva uses broad elbow-equivalent-length and airflow-derate assumptions; other tools compare gas BTU/hood width, duct route, delivered airflow and make-up-air triggers. These rules are jurisdiction/product dependent and need primary-code/manufacturer validation. | Reject: crowded and safety/code-sensitive; no verified top-10 weak page or two durable advantages. |
+| Dryer-vent equivalent length | HomeEquityMath and FastCalc expose IRC M1502 fitting tables, the 35-ft baseline, and manufacturer-instruction exceptions; manufacturer instructions can supersede the generic table. | Reject: accurate direct tools already explain the core route; code-specific upkeep and no verified gap. |
+| Water-heater recovery time / First-Hour Rating (FHR) | Direct pages include WaterClue, USCalc, InfyCalculator, OwnerSpec, WaterHeaterCalc, WaterHeaterCalcs and DIY Smart Home Hub. CalcSewa uses a fixed 70% usable-storage convention in an FHR formula while also claiming conformity to DOE test procedure; a 70% planning convention is not itself a measured DOE FHR. WaterHeaterCalc and WaterHeaterCalcs explicitly distinguish estimated arithmetic from the DOE-measured EnergyGuide label rating; USCalc covers gas/electric/heat-pump examples and first-hour demand. | Reject: a provisional non-US page-method concern does not prove a US top-10 weakness; established US-specific calculators and authoritative EnergyGuide ratings already address the task. |
+| Water-softener sizing / capacity | WaterCalculator.us covers salt dose, resin volume, hardness, iron/manganese compensation, reserve and NSF/ANSI 44 context; Rispri Labs also offers resin/salt sizing and source notes. | Reject: specialist direct coverage and resin/product-specific accuracy burden; no meaningful gap. |
+| Pool pump turnover/runtime | HomeDIYMath, PoolCareDesk and PoolToolbox cover pool volume, measured GPM, runtime/turnover and distinguish residential planning from code/sanitation. | Reject: direct tools already cover the task; do not turn turnover arithmetic into an unsafe sanitation guarantee. |
+| Belt speed calculator | ElectroMechCalc explains the circumference × RPM conversion and no-slip assumption. No material functionality or calculation weakness was established in the returned results. | Reject: commodity calculation, no clear gap. |
+| Pump head / total dynamic head | PipingX uses a simplified Hazen–Williams calculation and fixed fitting equivalent-length assumption for water-like preliminary estimates; DEFU and EddyPump offer direct TDH forms; SizingKit offers a substantially deeper Darcy–Weisbach / Crane-fitting workflow and pump/system-curve comparison. | Reject: specialist competition is strong and engineering accuracy/maintenance burden is high. |
+| Radiant-floor PEX tubing layout | Toolwick provides a basic room/spacing/loop-length layout; Reuven uses the Uponor CDAM method with multi-room, leader, loop-balance and manifold-port handling; BuildMeter and TryBuildCalc cover additional planning calculations. | Reject: existing specialist coverage defeats a basic takeoff; hydronic design must not be implied by a simple layout estimator. |
+
+### Revalidation of the parked Brick Calculator lead
+- The older **2026-11-10** KWS snapshot and the then-parked BrickCalculator.co page remain historical evidence only; they do not establish a current stable Google US rank.
+- Fresh public search now surfaces additional direct pages including Calcivia (updated Nov 2026), FreeBrickCalculator, USCalc, Tap & Trowel, AllConcreteCalculator, ConstructlyTools, CalcBuilt/other established tools, and BrickCalc. This is materially richer direct competition than the older snapshot alone suggested.
+- Importantly, the previously proposed bond-pattern differentiation is no longer clearly open: USCalc exposes running/English/Flemish patterns and pattern-specific waste, and FreeBrickCalculator claims four laying patterns with adjustments. This does not prove their correction factors are technically correct, but it removes the assumption that bond-pattern selection itself is unique.
+- The older #2 parked-page observation, Patron Group arithmetic typo, and UK/India localized results are not enough to carry Brick Calculator forward as the current priority without a new stable US SERP capture and a feature-level comparison against the newly surfaced tools.
+- **Decision: downgrade Brick Calculator from active priority investigation to HOLD. No implementation brief and no build.** Only reopen if a fresh, repeatable US page-one capture confirms a material weakness still present and at least two distinct advantages survive direct comparison with the newer results.
+
+### Weak-page rule outcome and final decision
+- This pass did not establish a new result that can be responsibly called a **verified weak page inside Google's current US top 10**. Search results expose useful competitor pages and content, but the available free interface does not give stable, independently repeatable Google US rank positions for the full first page. Do not invent rank numbers or treat search-engine discovery order as Google's position.
+- Some pages are simpler or have broad assumptions, but they are not automatically weak for their intended task; where a full page supplies important caveats, do not label the page defective based on a short snippet.
+- **ZERO QUALIFIED NEW-TOOL CANDIDATES.** No new opportunity passed all required gates: credible demand evidence, verified US page-one weakness, distinct task, two concrete ZemTools advantages, feasible independently verifiable accuracy/maintenance, acceptable safety risk and a plausible competitive route.
+- No new tool page, opportunity brief, code, category, catalogue entry, sitemap URL, internal link, staging/preview, production asset, DNS, merge or deployment was created or changed. The Raised Bed Soil Calculator remains live from its already-approved release; this research did not reopen it.
+- Continue the free pass-only hunt. Do not notify on provisional leads; keep them documented until the required evidence is available.
+
+### Public sources checked
+- GAF attic ventilation calculator: https://www.gaf.com/en-us/resources/ventilation-calculator
+- Reuven attic ventilation: https://reuven.tools/tools/attic-ventilation/
+- HomeEquityMath attic ventilation: https://homeequitymath.com/attic-ventilation-calculator
+- RemodelCalculators attic ventilation: https://remodelcalculators.com/attic-ventilation-calculator
+- Calcoid attic ventilation: https://www.calcoid.com/attic-ventilation-calculator/
+- LONGWELL whole-house / attic fan: https://www.longwellfans.com/resources/whole-house-attic-fan-calculator/
+- Reuven whole-house fan: https://reuven.tools/tools/whole-house-fan/
+- FastCalc whole-house fan: https://fastcalc.us/home/whole-house-fan-sizing/
+- Range hood tools: https://infycalculator.com/calculator/range-hood-cfm-calculator ; https://btusize.com/calculators/range-hood-cfm/ ; https://www.longwellfans.com/resources/kitchen-hood-cfm-calculator/ ; https://hvacscalculator.com/airflow/kitchen-range-hood-cfm/ ; https://roomivahome.com/range-hood-cfm/
+- Dryer vent tools: https://homeequitymath.com/dryer-vent-length-calculator ; https://fastcalc.us/home/dryer-vent-length/
+- Water-heater recovery/FHR: https://waterclue.com/water-heater/water-heater-recovery-time-calculator ; https://uscalculators.com/energy/water-heater-recovery-time-calculator/ ; https://infycalculator.com/calculator/water-heater-recovery-time-calculator ; https://waterheatercalc.com/reference/first-hour-rating-chart/ ; https://www.diysmarthomehub.com/water-heater-fhr-calculator/ ; https://waterheatercalcs.com/sizing/first-hour-rating-calculator/
+- DOE test procedure: https://www.govinfo.gov/content/pkg/CFR-2013-title10-vol3/pdf/CFR-2013-title10-vol3-part430-subpartB-appF.pdf
+- Water-softener tools: https://watercalculator.us/calculators/treatment/water-softener-capacity-calculator ; https://www.risprilabs.com/tools/water-softener-sizing-calculator
+- Pool pump tools: https://homediymath.com/pool/pump-turnover/ ; https://poolcaredesk.com/how-long-to-run-pool-pump ; https://pooltoolbox.com/calculators/pump-run-time
+- Pump-head tools: https://www.pipingx.com/tools/pump-head-calculator ; https://sizingkit.com/pump-head-calculator ; https://www.defucc.com/pump-head-calculator/ ; https://eddypump.com/calculators-tools/tdh-calculator/
+- Radiant floor tools: https://toolwick.com/pex-radiant-floor-heating-layout-calculator/ ; https://reuven.tools/tools/radiant-floor-tubing/ ; https://buildmeter.net/radiant-floor-heating-calculator/
+- Fresh Brick calculator result set: https://www.calcivia.com/brick-calculator/ ; https://freebrickcalculator.com/ ; https://uscalculators.com/concrete/brick-wall-calculator/ ; https://tapandtrowel.com/calculators/brick-calculator/ ; https://allconcretecalculator.com/calculators/materials/brick-calculator ; https://constructlytools.com/material-calculators/brick-calculator/
+
+
+## 2026-11-18 — Additional free US keyword hunt: landscaping, deck, pond and foundation sub-tasks
+
+### Scope and guardrails
+- Re-read the current project log, current main-branch sitemap, the existing tool-catalogue snapshot in the log, and the same-day research entry above before searching. Existing Fence, Gravel, Mulch, Raised Bed, Spreader Calibration, Wire Size, Conduit Fill, Time, and text tools remain protected from generic re-optimization or synonym-page expansion.
+- Target market: United States, English. GSC reporting excludes Pakistan. Connected GSC window: **2026-08-14 to 2026-11-14**, Web, country exactly **USA**.
+- Free GSC returned **218 visible query/page pairs** in the US window. This is a visible row sample, not reconciled sitewide impressions; do not sum it as total property impressions. Existing suggested queries (time calculator, workday calculator, raceway fill calculator, wire amp calculator) map to current pages/tasks and do not justify new URLs.
+- OpenSEO showed only **1 remaining credit**. No credit-consuming keyword metrics or paid SERP/API requests were made; no paid services, trials, subscriptions or upgrades were used. Public search and the connected GSC read were the only evidence sources used.
+
+### New leads reviewed
+
+| Candidate | Evidence and competitive review | Decision |
+|---|---|---|
+| Grass seed calculator | Public KWS Trends US report dated 2026-11-17 estimates roughly 4,400 average monthly searches, SEO difficulty 0/100 and Google Ads competition 4/100, with marked seasonality. These are third-party estimates, not measured search counts or guaranteed organic difficulty. Its reported top ten includes Eartheasy, Lowe's, United Seeds, CityMowing, InchCalculator, Boston Seeds, OmniCalculator, GrassPeople, CalcShed and McCoy's. Eartheasy supports multiple shapes, new lawn/overseeding, species, custom rates, bag size and price; CityMowing and CalcShed also offer functional species/rate and bag calculations. A label-based or multi-zone feature alone is not a defensible gap against this set. | **HOLD — not approved.** Demand looks interesting, but the top ten is not weak enough on current evidence and two durable ZemTools advantages were not established. Do not build or create a URL. |
+| Deck baluster / spindle spacing calculator | KWS Trends US report indicates about 1,600 monthly searches, KD 21 and CPC $7.47 (third-party estimates). Current results already include Decks.com, DeckMath, HandymanToolKits, BasedFrame, StatGarden, NumberBench, MoneyDeck, CutOnce, DeckHelm, RedBison and Mister Baluster. Several give exact gaps, centre marks and even multi-section layouts; some add code explanations and cut lists. | **REJECT for now.** Real demand signal, but a highly populated specialist SERP with no verified material weakness or two durable differentiators. |
+| Retaining wall block calculator | Fresh results surfaced direct interactive tools from DIYdigits, 2x4 Math, BasedFrame, CountBySpec, TrustTheCalcs, Normal Tools, Craft Quantities, TakeoffYard, SwiftTools and i24app. Several calculate buried courses, block/cap counts, base and drainage aggregate, waste, price and geogrid/corner options; some include explicit engineering/code cautions. | **REJECT.** Direct competition is already broad and feature-rich; structural/design caveats increase maintenance risk. |
+| Landscape edging calculator | Fresh results include HomeEquityMath, MoneyDeck, Hammer Calculator, Craft Quantities, Measure to Order, MyGuy Tools, SwiftTools and others. They already calculate separate runs, product lengths/rolls, overlaps, connectors, stake spacing, curves and price. | **REJECT.** The user problem is real but the direct SERP is already well-served; no meaningful unserved workflow was proven. |
+| Pond liner calculator | Results include PondLinersOnline, Viaflex, Normal Tools, BuildMetricLab, PondLinerCalc, Material Calculate, MyHouseLogic, TallyBrix and other direct tools. Existing tools cover liner dimensions, overlap, underlay, area, shape/volume, standard stock sizes and cost. | **REJECT.** Crowded exact-intent SERP; no stable weak page or two defensible advantages. |
+| Lawn fertilizer calculator | Direct tools include Purdue's authoritative turfgrass fertilizer calculator plus LawnStarter, LawnDominator, MoneyDeck, HomeGardenLot, Free Tool Arena, and others. They already calculate nutrient-to-product amounts from N-P-K labels, lawn area, target rate, bags and price; Purdue also compares multiple products. Fertilizer rates, soil-test needs, product labels and state rules make careless recommendations environmentally risky. | **REJECT.** Authoritative and specialist competition is strong; not worth duplicating a quantity-only tool or prescribing rates. |
+| Shed foundation calculator | Current results include Build Blueprint, NR Tech Studio, BuildCalculatorsHQ, USCalc, QuantiYard, DIYBuyList and others, with gravel, slab, piers, blocks, skids, material costs and foundation layouts. Soil, frost, loads, drainage and code requirements materially affect design. | **REJECT.** Strong competing coverage plus structural/code complexity. |
+| Dry well sizing calculator | Current results include the NDS Flo-Well product calculator, stormwater-conservation district spreadsheets, BuildMetricLab, WrenCalculator, VibeCalc, Smart Roofing Calculator and specialist drainage calculator directories. Credible sizing needs local rainfall, runoff coefficients, verified soil infiltration/percolation, groundwater/setbacks, overflow and local stormwater rules. | **REJECT.** This is not safe as a generic universal sizing promise; product-specific and professional/municipal tools already exist. |
+
+### Decision
+- **ZERO qualified new-tool candidates from this pass.** Grass Seed Calculator is the only lead worth retaining for future observation, but **HOLD is not approval** and the current evidence does not justify a feature brief or build.
+- “Low KD” from a third-party report does not establish a weak Google page-one competitor. Search volume, KD, CPC and positions above are explicitly third-party estimates/report outputs, not free first-party GSC measurements. No ranking probabilities are asserted.
+- Do not repackage rejected tasks as near-synonym URLs. Reopen only if new first-party demand, a repeatable US page-one capture showing a real weakness, or two durable user-serving advantages appear.
+- No calculator page, feature code, page content, new URL, tool-catalogue entry, category link, homepage card, sitemap URL, internal link, preview, merge, production deployment or DNS change was created or changed in this research pass.
+- This entry is documentation-only on the existing draft docs PR branch. The PR remains open/draft; do not merge it without the user's separate approval.
+
+### Public sources checked
+- Grass Seed US estimates and reported top-ten set (KWS Trends, report updated 2026-11-17): https://www.kwstrends.com/keywords/us/grass-seed-calculator
+- Eartheasy grass-seed tool: https://eartheasy.com/grow-grass-seed-calculator/
+- CityMowing grass-seed tool: https://citymowing.com/grass-seed-calculator/
+- CalcShed lawn-seed tool: https://calcshed.com/lawn-seed-calculator/
+- Deck calculator keyword estimates (KWS Trends): https://www.kwstrends.com/keywords/us/deck-calculator
+- Decks.com baluster calculator: https://www.decks.com/calculators/baluster-spacing-calculator/
+- DeckMath baluster calculator: https://deckmath.com/calculators/baluster-spacing-calculator
+- 2x4 Math retaining-wall calculator: https://2x4math.com/retaining-wall-calculator/
+- BasedFrame retaining-wall calculator: https://www.basedframe.com/free-tools/retaining-wall-calculator
+- CountBySpec retaining-wall calculator: https://countbyspec.com/calculators/retaining-wall/
+- HomeEquityMath landscape edging calculator: https://homeequitymath.com/landscape-edging-calculator
+- Craft Quantities lawn edging calculator: https://craftquantities.com/calculators/materials-quantities/lawn-edging-calculator/
+- TallyBrix pond-liner calculator: https://tallybrix.com/pond-liner-calculator/
+- Purdue Turfgrass Fertilizer Calculator: https://turf.purdue.edu/fertilizer-calculator/
+- Build Blueprint shed-foundation calculator: https://buildblueprint.com/diy-shed-calculators/shed-foundation-calculator/
+- NDS Flo-Well dry-well calculator resource: https://www.ndspro.com/us/en/resources/calculators/flo-well-calculator
+- Virginia PWSWCD VCAP stormwater calculator resources: https://www.pwswcd.org/vcap
+
+
+## 2026-11-18 — Follow-on free hunt: seed workflows, aquarium substrate and RV propane
+
+### Scope
+- Continued the approved research-only hunt after the earlier US gardening/construction pass. Existing sitemap/tool catalogue and protected calculator intents were respected; no paid metrics or credit-consuming endpoint was used.
+- Search was qualitative public US-oriented discovery. No stable Google US top-10 position capture, reliable first-party demand data for these new terms, or exact search-volume/KD/CPC evidence was obtained in this pass. Do not infer ranking positions from search discovery order.
+
+### Leads checked and decisions
+
+| Candidate | What current direct results already provide | Decision |
+|---|---|---|
+| Aquarium substrate calculator | Aquendium, UtilsWorld, Handeware, MyAquariumCalculator, FishCompat, NumUtility, AquariumToolbox, Tropical Fish & Aquariums, Aquarithmetic and TankBloom all have direct tools. Several include sloped beds, multiple substrates, material density, bag size and purchase quantities. | **REJECT.** Direct specialist competition is already numerous and well-featured; no defensible top-10 weakness. |
+| Compost volume calculator | Compost Check, BulkMaterialCalculator, OnCalculator, BuildQuivo and CalcurHome offer area/depth, bags, bulk units, allowances and in some cases cost or purchasing comparisons. This overlaps existing ZemTools Mulch and Raised Bed material-estimation workflows. | **REJECT.** Crowded and close to existing pages; high cannibalization risk. |
+| Seed starting date calculator | PencilMath, USFrostDates, Seed & Season, Teamz Lab, Plantedwell, MoneyDeck, HomeEquityMath and others already offer frost-date/crop sowing schedules, some with crop libraries, tray counts, repeat sowings and calendars. | **REJECT.** Direct competition is strong; no distinct gap. |
+| Seed tray / greenhouse seedling planner | Toolmoz offers tray/cell/seed count planning; CalcBee has commercial greenhouse trays, survival, bench space, bench-weeks and costs; other seed tray planners also appear. | **REJECT.** A more complete tool would be possible, but the current direct result set already includes a strong feature-rich competitor. |
+| Seed germination rate calculator | Garden Field Book, MoneyDeck, CalcBee, MiniWebtool, GreenBioLife, NR Tech Studio and BioExplorer provide basic germination rates or richer sample/time-series/viability metrics. | **REJECT.** Not an open, weak SERP on present evidence. |
+| Succession planting planner | Seeds for Generations, BloomOS, Urban Farmer, SimpleMoney, Calendula's Garden, Seedledge, SproutScale, Garden Field Book, Enbilex, PlotPlan and Seasonwise cover repeat sowing schedules; some add frost windows, crop presets, bed occupancy or harvest timelines. | **REJECT.** Crowded specialist results and no verified weak page. |
+| RV propane usage calculator | RV Dump Finder, Freedom Road Living, The Camping Nerd, CampingCalc, RV Help Center, MotorhomeChef and others cover tank size, appliance BTU and runtime; several add trip cost, season or appliance duty cycle. | **REJECT.** Multiple direct tools already cover the task; assumptions about actual burner runtime and appliance specs need careful qualification. |
+| Trailer payload calculator | BigLoads, TowCheck, CalWise, Tow Capacity Lab, RightSizeTools, TNAADO and TowingMath already cover GVWR, empty weight, cargo, water, propane, options and related ratings. | **REJECT.** Safety-critical and strongly served by specialist sites. |
+
+### Decision and next action
+- **ZERO qualified candidates.** No new tool opportunity passed demand evidence, a verified US page-one weakness, a distinct task, two durable ZemTools advantages, and manageable accuracy/maintenance risk.
+- No page, code, URL, catalogue entry, category/homepage link, sitemap entry, preview, PR feature change, merge, deployment or DNS change was created.
+- Continue the research-only filter. Do not treat a new niche or an apparent low-volume phrase as a build instruction. A future candidate must first have a concise opportunity brief and explicit user approval.
+
+### Public pages checked
+- Aquarium substrate tools: https://aquendium.com/calculators/substrate/ ; https://utilsworld.com/aquariumsubstrate/ ; https://handeware.com/apps/pets/aquarium-substrate-calculator/ ; https://myaquariumcalculator.com/calculators/tank-size/aquarium-substrate-calculator ; https://aquariumtoolbox.com/calculators/substrate
+- Compost: https://www.compostcheck.com/tools/compost-volume-calculator ; https://bulkmaterialcalculator.com/compost-calculator ; https://oncalculator.tech/tools/construction/compost-calculator ; https://buildquivo.com/tools/compost-calculator/ ; https://calcurhome.com/calculators/compost-calculator
+- Seed starting: https://pencilmath.com/seed-starting-calculator/ ; https://usfrostdates.com/planner/ ; https://www.seedstartingcalculator.app/ ; https://tool.teamzlab.com/garden/seed-starting-calculator/ ; https://homeequitymath.com/seed-starting-calculator
+- Seed trays and germination: https://toolmoz.com/tools/seed-trays/ ; https://calcbee.com/calculators/agriculture/seeds/greenhouse-seedling/ ; https://gardenfieldbook.com/seed-germination-rate-calculator/ ; https://moneydeck.io/tools/germination-rate-calculator ; https://nrtechstudio.com/tools/seed-germination-rate-calculator/
+- Succession planting: https://seedsforgenerations.com/succession-planting-calculator-tool/ ; https://bloomos.app/calculators/succession-planting ; https://www.ufseeds.com/pages/vegetable-succession-planting-calculator-for-vegetables ; https://calendulasgarden.com/succession-planting-schedule-calculator/ ; https://gardenfieldbook.com/succession-planting-planner/
+- RV propane: https://rvdumpfinder.com/propane-calculator ; https://freedomroadliving.com/tools/rv-propane-usage-calculator/ ; https://thecampingnerd.com/tools/propane-calculator/ ; https://campingcalc.com/propane/propane-usage-calculator/
+- Trailer payload: https://www.bigloads.com/tools/trailer-payload-calculator ; https://www.towcheck.ca/calculators/trailer-payload ; https://calwise.tools/calculators/trailer-payload-calculator/ ; https://www.towcapacitylab.com/calculators/trailer-payload-calculator
+
+
+## 2026-11-18 — Follow-on free hunt: contractor micro-workflows
+
+### Scope
+- Expanded beyond generic small-business calculators into janitorial bidding, winter deicing/salt estimation and roofing edge-material takeoffs.
+- Public search discovery only; no paid metrics, no credit-consuming keyword/SERP endpoint. No reliable first-party demand metrics or independently verified Google US page-one ranking positions were obtained for these phrases.
+
+### Leads checked and decisions
+
+| Candidate | What current results already provide | Decision |
+|---|---|---|
+| Commercial cleaning / janitorial bid calculator | ClearFM provides a downloadable Excel bid workbook and detailed guide; MyCleanBid, ProveBid, GetBidClean, SealTheBid, Veltex AI, WorkloadWise, MopMath, Cleaning Proposal, Janitorial Blueprint and Pillar offer direct browser calculators. Feature coverage includes cleanable area, facility type, production rates, restroom fixtures, labor burden, visit frequency, overhead, margin, add-ons and bid/proposal outputs. | **REJECT.** Numerous recent direct competitors, including free browser tools with richer scope inputs. No repeatable weak US page-one result or two durable ZemTools advantages established. |
+| Parking lot salt / deicing calculator | SurfaceMeasure offers area, pavement-temperature rates, season stockpile, bag/ton conversion and price; Fieldwynn has salt and brine calculators with surface, temperature, event count, package and export options; ConcreteCalculate offers salt coverage. University/agency resources publish interactive or reference application-rate guidance. | **REJECT.** Existing direct tools plus temperature/material-specific environmental and safety assumptions make a generic clone both difficult to differentiate and risky to maintain. Official guidance stresses calibrated equipment and conditions-specific rates. |
+| Drip edge / ridge cap / starter strip calculator | RoofGenius directly calculates separate eaves, rakes, hips, ridges, piece overlap and bundle coverage. Other roofing takeoff tools also include starter, drip edge, ridge cap and underlayment quantities. | **REJECT.** Exact task already served by a direct calculator; no material gap found. |
+
+### Decision
+- **ZERO qualified candidates from this pass.** The commercial-cleaning lead initially looked like a niche contractor workflow, but the current search results show it is already a crowded micro-category.
+- No new page/tool, code, URL, catalogue entry, category link, homepage card, sitemap URL, internal link, preview, merge, production deployment or DNS change was created or changed.
+- Continue research-only. Do not create from a low-competition assumption; require actual demand evidence, a repeatable page-one weakness, two clear user-serving advantages and acceptable accuracy/maintenance risk before presenting a candidate for approval.
+
+### Public sources checked
+- Commercial cleaning bid tools: https://clearfm.io/commercial-cleaning-bid-calculator/ ; https://directory.mycleanbid.com/commercial-cleaning-calculator ; https://provebid.com/calculator ; https://getbidclean.com/calculator ; https://sealthebid.com/tools/cleaning-bid-calculator ; https://www.veltexai.com/tools/cleaning-bid-calculator ; https://workloadwise.com/tools/commercial-cleaning-bid-calculator ; https://mopmath.com/tools/cleaning-bid-calculator
+- Deicing and salt: https://surfacemeasure.io/parking-lot-salt-calculator ; https://fieldwynn.com/tools/field-service/deicing-salt-calculator ; https://fieldwynn.com/tools/field-service/salt-brine-application-rate-calculator ; https://concretecalculate.com/material-calculators/salt-coverage-calculator/ ; https://mnltap.umn.edu/guides/smartwintersalt/contractors/rates/howmuch ; https://www.uvm.edu/seagrant/deicing-product-application-rate-calculator/
+- Roofing edge materials: https://roofgenius.com/calculators/drip-edge-ridge-cap-calculator/ ; https://www.contruva.com/tools/roofing-calculator.html ; https://measurethenbuild.com/exterior/roofing-calculator/ ; https://materialscope.com/roofing-calculator/
+
+
+## 2026-11-18 — Follow-on free hunt: industrial maintenance, bakery production and freight workflows
+
+### Scope
+- Tested narrower industrial maintenance, small-bakery production/costing and warehouse/freight calculations.
+- Used public search discovery only. No paid metrics, credit-consuming endpoints, or first-party GSC demand/position evidence for these new terms.
+
+### Leads checked and decisions
+
+| Candidate | What current results already provide | Decision |
+|---|---|---|
+| Conveyor belt length / speed / capacity | Jealco publishes conveyor belt speed/capacity, gearbox and shaft tools; BisonConvey offers CEMA/DIN/ISO-based belt length, tension, speed and capacity tools; Texas Belting has a detailed replacement-belt length tool with extra rollers, take-up and splice allowance. | **REJECT.** Specialist industrial distributors already provide credible, detailed tools; formula and equipment assumptions require engineering care. |
+| Belt & pulley drive calculator | Galco's calculator solves driven speed, pulley size, belt length, center distance, wrap angle and belt speed, with US/metric units and a scaled diagram. ValiCalc lists an extensive belt/pulley module. | **REJECT.** Direct feature-rich competition; a basic clone has no durable advantage. |
+| Bakery recipe costing / batch scaling | BakeryFlow covers ingredients, labor and overhead; Jackdough provides ingredient normalization, batch yield, waste and margin; BakeryMath includes baker's percentage, recipe cost, scaling and menu pricing; Batch Scale has 128 public maker tools across production and costing workflows. | **REJECT.** Several purpose-built tools already cover the exact workflow; no verifiable weak page-one gap or differentiated subtask established. |
+| Pallet / carton / container loading | Morsa, Loadwise, Palletly, CargoFormula, FreightNerd, ShipMathLab, CargoKit, Warelium, PalletDeck and others offer pallet patterns, mixed cartons, 3D truck/container loading, DIM weight, CBM, carrier rules and exports. | **REJECT.** Very crowded, rapidly expanding exact-intent category; advanced tools already exceed a realistic narrow ZemTools clone. |
+
+### Decision
+- **ZERO qualified candidates from this pass.** No defensible opportunity met demand evidence, verified Google US page-one weakness, distinct task, two durable advantages and manageable accuracy/maintenance risk.
+- Do not infer keyword volume or top-10 potential from search result counts or tool existence.
+- No page, code, URL, catalogue entry, category/homepage link, sitemap entry, preview, merge, deployment or DNS change was created or modified.
+- Continue research-only; any candidate must be presented with a plain-language opportunity brief and receive explicit approval before implementation.
+
+### Public sources checked
+- Industrial conveyor: https://www.jealco.com/calculators ; https://bisonconvey.com/en/tools/ ; https://texasbelting.com/pages/conveyor-belt-length-calculator
+- Belt/pulley: https://www.galco.com/engineering-calculators/belt-pulley-calculator ; https://www.valicalc.com/
+- Bakery: https://www.inventory.bakeryflow.app/ ; https://www.jackdough.com/toolsdough-yield-calculator/ ; https://bakerymath.com/ ; https://batchscale.com/help/article/general/public_maker_tools.md
+- Freight and warehouse: https://morsa.ai/tools ; https://loadwiseplan.com/ ; https://palletly.org/ ; https://cargoformula.com/about/ ; https://freightnerd.com/tools ; https://www.shipmathlab.com/ ; https://www.cargokit.net/ ; https://www.warelium.com/ ; https://palletdeck.com/
+
+
+## 2026-11-18 — PASS-only reporting preference and latest US GSC validation
+
+### User reporting preference
+- User asked to see **PASS results only**, not long lists of rejected ideas.
+- Future user-facing keyword reports should present only candidates that meet the opportunity gate. Internal research may still reject weak ideas, but do not burden the user with rejection catalogues unless asked.
+
+### Positive first-party signal (existing page, not a new-tool approval)
+- Connected Google Search Console, US country filter, Web search, query + page dimensions.
+- Latest complete 28-day window available: **2026-10-18 to 2026-11-14** (GSC lag excludes the newest days).
+- conductor sizing calculator → existing /wire-size-calculator/ page: **3 impressions, 0 clicks, average position 8.7**.
+- This is a genuine page-one visibility signal for a specific intent. It validates that Google has already tested the existing page in the US top ten for this query, but the tiny sample does not establish stable ranking, search volume, or traffic potential.
+- Anti-repetition register: the Wire Size Calculator received a content/guidance update on 2026-11-14. **Do not make another edit now**; allow the recent update to be observed. This is a PASS signal for monitoring, not approval for a new page or another optimization round.
+- Other fresh query samples on recently edited tools (for example, time/business-hours and wire) remain observation-only under the existing register.
+
+### Decision
+- One validated positive signal is worth surfacing: **Conductor sizing calculator — PASS for existing-page visibility / OBSERVE; no code or page edit authorised**.
+- No new tool or URL is approved from this data alone. New-build opportunities still require evidence of demand, a verifiable US SERP gap, two durable differentiators, and manageable accuracy/maintenance risk.
+- No production file, page, code, sitemap, navigation, preview, deployment, or DNS setting was changed. This is a documentation-only note on the existing draft PR branch.
+
+
+## 2026-11-18 — Follow-on free hunt: print production, agriculture, AV and facility micro-tools
+
+### Scope
+- Screened specific print-production workflows (label roll geometry, screen-print ink estimation, embroidery thread/hoop fit), planter/drill calibration, AV rack cooling, electric-fence planning and pavement marking takeoffs.
+- Public search discovery only. No paid metrics, credits or keyword subscriptions. No new first-party GSC evidence of demand for these candidate phrases was available.
+
+### Internal screening outcomes (retain for anti-repeat)
+| Candidate | Finding | Internal decision |
+|---|---|---|
+| Label roll diameter / label capacity | Exact dedicated tools from LabelOps Lab, LabelPrintTools, Packaging Webtech360, ToolHuts, Netray, Countfolk, Sunavin, plus industry manufacturer calculators from Avery Dennison and Lauterbach Group. | REJECT — exact-purpose competition already extensive. |
+| Planter / seed drill calibration | Direct calculators from University of Arkansas Extension, King's AgriSeeds, Great Plains Ag and multiple newer specialist tools (NR Tech Studio, Agricalc, The Yield Grid, Field & Farm Calc). | REJECT — credible direct and authoritative coverage; accuracy depends on machine method and field conditions. |
+| AV rack heat load / cooling airflow | BrowserTools, DIY Smart Home Hub and AV/IT integrator platforms such as Avitly offer direct rack heat/cooling/airflow tools. | REJECT — direct competition and engineering assumptions; no independent gap/demand evidence. |
+| Electric fence energizer sizing / voltage | Multiple dedicated calculators and manufacturer tools (InfyCalculator, The Yield Grid, Powerflex, Progressive Farming, Complete Calculators, etc.). | REJECT — direct competition and electrical/livestock safety implications. |
+| Parking lot / line striping paint | Craft Quantities, MUTCDSearch, SheetFor, Pave.Tools, EstiCube, SurfaceMeasure, Roadly and others provide material or cost takeoffs. | REJECT — crowded exact-intent tools; compliance/material specs increase upkeep. |
+| Screen-printing ink usage / mesh count | Artysan, BentoUtils, Screenprintcalc and Deco Tech offer direct tools ranging from simple estimation to mesh/thread/deposit models. | REJECT — direct specialist competitors already cover the workflow. |
+| Embroidery thread usage / hoop fit | Stitch Tuner, Embroidery Commissions, Stitch Toolbox, Embrizo, ThreadShifter, Hobby Corner and NR Tech Studio provide direct calculators and machine/hoop references. | REJECT — growing specialist coverage; machine compatibility data needs ongoing accuracy maintenance. |
+
+### Decision
+- **No new PASS candidate from this pass.** A result being niche or having a few search listings is not enough without credible demand evidence, repeatable weak Google US results and two distinct user-serving advantages.
+- No tool/page, code, URL, tool-catalogue record, category/homepage link, sitemap entry, preview, merge, deployment or DNS setting was created or changed.
+- User reporting preference: show only PASS opportunities in user-facing reports. Keep rejected screening details in this internal project log to prevent duplicate research.
+
+### Public sources checked
+- Label roll: https://labelops.tools/label-roll-diameter-calculator/ ; https://www.countdownconverter.com/label-roll-calculator/ ; https://www.labelprinttools.com/label-roll/labels-per-roll-calculator/ ; https://www.labelprinttools.com/label-roll/roll-diameter-calculator/ ; https://packaging.webtech360.com/tools/label-roll-capacity-calculator/ ; https://toolhuts.com/packaging/label-roll-calculator ; https://netray.co/tools/label-roll-length-and-outer-diameter-calculator ; https://label.averydennison.com/na/en/home/customer-tools-na/roll-calculators.html ; https://www.lauterbachgroup.com/label-roll-calculator/
+- Planter/drill: https://nrtechstudio.com/tools/planter-calibration-calculator/ ; https://forageadvisor.uada.edu/Drill-Calibration-Calculator.html ; https://agricalc.online/tools/seed-drill-calibration.html ; https://theyieldgrid.com/seed-drill-calibration-calculator/ ; https://fieldandfarmcalc.com/drill-calibration ; https://www.greatplainsag.com/drill-calibration-calculator
+- AV and electric fence: https://browsertools.ai/calc/rack-cooling-calculator/ ; https://www.diysmarthomehub.com/rack-cooling-airflow-calculator/ ; https://avitly.com/free-tools ; https://infycalculator.com/calculator/electric-fence-energizer-joules-calculator ; https://theyieldgrid.com/electric-fence-calculator/ ; https://powerflexfence.com/pages/electric-fence-charger-sizing-guide
+- Marking and print: https://craftquantities.com/calculators/auto-utility/line-striping-paint-calculator/ ; https://mutcdsearch.com/tools/hub/striping/ ; https://surfacemeasure.io/parking-lot-line-painting ; https://iroraartisan.com/craft-calculators/ink-coverage ; https://bentoutils.com/apps/screen-print-ink-calculator/ ; https://screenprintcalc.com/ink/ ; https://www.decotechgroup.com/resources/screen-printing-ink-calculator
+- Embroidery: https://stitchtuner.com/tools/thread-usage-calculator/ ; https://stitchtoolbox.com/tools/stitch-count-price-calculator ; https://www.embrizo.com/tools/embroidery-density-calculator ; https://www.threadshifter.com/hoop-size-calculator ; https://hobby-corner.com/tools/embroidery-design-hoop-fit-calculator/ ; https://nrtechstudio.com/tools/embroidery-hoop-size-calculator/
+
+
+## 2026-11-18 — Follow-on free hunt: specialty manufacturing, print-prepress and AV/audio tools
+
+### Scope
+- Screened powder-coating coverage, hose reel capacity, compressed-air receiver/leak tasks, welding gas consumption, print bleed/book spine/timecode/audio-video bitrate, and a small set of specialist production tools.
+- Public web discovery only. No paid metrics or credit-consuming endpoints.
+
+### Internal screening outcomes
+| Candidate | Finding | Internal decision |
+|---|---|---|
+| Air compressor / receiver fill-time | Exact tools found at Calculator Academy, BuildMeter, PneumaForge, ToolNoza, The Tool Mill, NR Tech Studio, AirCompressorCalculator, IMX and MAXScanner. Multiple pages model FAD, pressure basis, temperature, demand/efficiency or inverse calculations. | REJECT — direct and increasingly feature-rich competition; industrial assumptions need careful handling. |
+| Hose reel / drum capacity | Copely has a manufacturer calculator; Tool Croze's recent tool adds reel presets, packing factor, layer calculations, coupling clearance, target length and hose-type guidance. | REJECT — the strongest exact competitor already has the likely differentiators; no demand volume evidence. |
+| Compressed-air leak cost | Kaeser, EngiTech, ToolNoza, Compressed Air Simulator, Airstahl, BIZOMAT and LeanSuite have direct calculators, with varying hole/flow, pressure, power, hours and cost models. | REJECT — established manufacturer and specialist tools, no clear unserved task. |
+| Powder-coating coverage/usage | DAMEI, GarageCalcs, ToolFoundry, Coatech, MIT Powder Coatings and Prismatic provide direct tools. Coverage/transfer efficiency/reclaim/film thickness already well served, with some strong batch-cost and multi-part features. | REJECT — demand not demonstrated by first-party data and no meaningful gap against direct competitors. |
+| Welding shielding-gas use/cylinder life | GemsMakers, WeldFabWorld, FormulaFactory, Tool Croze, Netray, Machinist Central and Utilities Bunker provide direct calculators covering flow, arc-on time, pre/post-flow, purge, cylinder capacity and cost. | REJECT — direct feature-rich coverage already exists. |
+| Print bleed / trim / safe area | OpenWorkstand, MoneyDeck, ReadyForPrint, Solvory, Polotno, OneTask, Prepressa, CityPrint and others provide full bleed, trim, safe-area and pixel calculations. | REJECT — crowded simple arithmetic intent. |
+| Book spine width | Nueel, Trimbe, BookSpineWidth, Tellurin, OpenWorkstand, PrintLayoutToolkit, Kolt Printing, Fablemora and others provide printer-specific paper/binding options and cover spread outputs. | REJECT — many direct pages and printer-specific correctness burden. |
+| Video bitrate / timecode / audio file size / BPM-ms | Multiple dedicated tools found across Minitool, Playcut, ProMedia, Timecode Pro, UtilsWorld, Paritian, Kristools, BPmtoms and TappingBPM. | REJECT — exact and adjacent intents already have dedicated tools; no clear competitive opening. |
+
+### Decision
+- **No additional PASS candidate from this round.** Do not misrepresent SERP discovery as search demand, or an isolated ranking tool as a weak competitor. The only PASS/OBSERVE signal remains the previously logged existing-page query, “conductor sizing calculator” (3 US impressions, average position 8.7); it is not permission for a new URL or another edit.
+- No tool/page, code, URL, tool catalogue, category/homepage link, sitemap entry, preview, merge, deployment, production file or DNS setting was created or changed.
+- Continue applying the user's PASS-only reporting preference. Detailed rejected leads remain internal in this log to reduce duplicate work and must not be shown in routine user-facing reports.
+
+
+## 2026-11-18 — Global-first keyword research scope correction
+
+### User direction
+- User explicitly corrected the previous US-only focus: research must be **worldwide/global**, not US-dependent.
+- Scan all countries and relevant languages; include UK, Canada, Australia, Europe, South Asia, Southeast Asia, Middle East, Africa and Latin America. Do not exclude Pakistan or any other country from global opportunity discovery.
+- US is one market among many. A candidate may pass based on a credible regional opportunity even when global aggregate demand is modest.
+- User-facing reporting must show **PASS candidates only**; keep routine rejected screening notes in the internal log.
+- Continue using free-only research and approval-first implementation process.
+
+### First global Search Console baseline
+- Connected property: `sc-domain:zemtools.com`; Google Web Search; date window **2026-08-14 to 2026-11-14**.
+- All-country query + page report returned 381 visible query/page rows; there was no country filter.
+- Query examples across worldwide searches:
+  - `fence material calculator`: 16 impressions, average position 6.8 globally.
+  - `wood fence material calculator`: 11 impressions, average position 4.6 globally.
+  - `significant figures calculator`: 9 impressions, average position 8.0 globally.
+  - `remove duplicate lines online`: 12 impressions, average position 9.6 globally.
+  - `time calculator`: 61 impressions, average position 35.2 globally.
+- Country dimension showed distribution beyond the US: examples included UK (15 impressions for `fence material calculator`, avg position 7.2), Canada; Philippines, Bahrain, Egypt, Spain, Malta and Saudi Arabia for significant-figure variants; India, Italy and Vietnam for duplicate-line variants; Brazil, Netherlands, Poland, Iraq, Turkey, Indonesia and Japan for time-related variants; Hungary and Colombia for wire-related variants.
+- These are early first-party visibility signals on **existing pages**, not proof of stable rankings, large search volumes, or approval to create near-duplicate pages. Continue protecting recent-work/observation register.
+
+### Automation scope update
+- Existing **Daily ZemTools Keyword Hunt** automation was updated in place; task ID remains `6aad9e66cfbc8191bc803549dddcb6f6`.
+- Existing schedule retained (custom 5-hour cadence; Asia/Karachi timezone).
+- New prompt requires worldwide GSC first, country/language breakdowns, regional opportunities, and awareness of non-Google search engines in markets where relevant. It also explicitly says not to exclude Pakistan or any geography from global research.
+- Free-only research, PASS-only user-facing reports, no-build/no-production-change and explicit approval gates remain intact.
+
+### Decision
+- Global scope is now the governing rule for future research. No new tool candidate is approved by this baseline alone; existing-page visibility is observation-only.
+- No website code, live URL, tool catalogue, sitemap, category/navigation, deployment or DNS was changed. This is a documentation-only note on the existing draft PR branch.
+
+
+## 2026-11-18 — Global-first follow-on hunt: packaging, textile production and construction workflows
+
+### Scope
+- Screened stretch-wrap usage, pallet film/cost, pipe insulation, chargeable freight weight, textile yarn/fabric production, fabric GSM and garment consumption, tile adhesive coverage, plastering, pressure-tank sizing, and gutter/irrigation tasks.
+- Public web search and all-country Search Console only. No paid keyword/SERP metrics or subscriptions.
+
+### Positive global first-party visibility signals (existing URLs only)
+- Search Console property: `sc-domain:zemtools.com`; date window **2026-08-14 to 2026-11-14**; Google Web; all countries.
+- `fence material calculator` → existing `/fence-calculator/`: **16 impressions, avg position 6.8** globally. Country split: UK 15 impressions at 7.2; Canada 1 at 1.
+- `wood fence material calculator` → same existing fence page: **11 impressions, avg position 4.6** globally. Country split: US 8 at 5.5; Canada 2 at 3; UK 1 at 1.
+- `fence lumber calculator` → same page: Canada 1 impression at position 3.
+- `duplicate line remover online` → existing `/duplicate-line-remover/`: **12 impressions, avg position 9.6** globally; observed markets include Bangladesh, India, Italy, USA and Vietnam.
+- `significant figures calculator` → existing `/calculator.html`: **9 impressions, avg position 8.0** globally, with observed impressions across Bahrain, Egypt, Spain, Malta, Philippines, Saudi Arabia and USA.
+- These are useful international visibility signals, but query counts are small and do not prove stable rankings, scaled volume or clicks. They are not approvals for duplicate localized URLs or another edit to recently changed pages.
+- Existing fence and duplicate-line tool work is protected by the anti-repetition/observation register; continue monitoring rather than re-optimizing immediately.
+
+### New-tool screening (internal outcomes)
+- **Stretch wrap usage / film-per-pallet:** direct calculators already cover geometry, overlap, prestretch, roll length, film mass and sometimes cost/calibration (ToolFoundry, The Boxes Canada, Supply Tie, MAXScanner, Countfolk, Nalyquo and MFG Calcs). No defensible gap.
+- **Yarn count / textile production:** multiple direct yarn converters and fabric consumption/GSM calculators found (TextileNotes, GlobalCalcs, TextileSuite, Scientific Converters, Sohoz Tools, Forecut, Tekstil Rehberi, Weaverine, Calculator Academy, EngicalcHub, ScanERP and others). No defensible gap.
+- **Tile adhesive, plastering and pressure tank:** manufacturer and specialist calculators already serve these tasks, often with detailed product/specification or engineering inputs. No defensible gap and/or avoidable technical risk.
+- **Freight chargeable/DIM weight:** existing international and carrier comparison calculators already cover metric/imperial units and multiple carrier divisor presets. No defensible gap.
+- **No new candidate passed** the demand, inspectable weak-page, two-differentiator, distinctness and technical-risk gates in this pass.
+
+### Decision
+- User's global-first instruction is retained; the previously US-focused schedule now instructs worldwide GSC first, all-country research, country/language splits, and relevant non-Google market awareness.
+- Keep user-facing output PASS-only. Existing-page global signals may be shown as **PASS / OBSERVE** but must not be described as new-tool approvals.
+- No page, code, URL, catalogue entry, sitemap, navigation link, preview, merge, production deployment or DNS setting was changed. Documentation-only update on existing draft PR branch.
+
+
+## 2026-11-18 — Global follow-on hunt: agriculture, industrial fabrication, Unicode, locale CSV and regional land units
+
+### Scope
+- Rescreened global farming/irrigation workflows (sprayer calibration, spreader calibration, silage clamp/face, grain moisture shrink, irrigation catch-can uniformity and first-flush rainwater diverter sizing); industrial fabrication (press brake tonnage, sheet-metal bend allowance, heat exchanger LMTD); developer/text (invisible Unicode, homoglyphs, Excel formula separators, CSV locale/delimiter conversion); and regional land units (Nepal Ropani-Aana-Paisa-Daam / Bigha-Kattha-Dhur, Bangladesh Decimal-Katha-Bigha).
+- Research was global discovery, not US-only. Search result discovery is not treated as a verified fixed-country SERP rank or direct search-volume metric.
+
+### Screening outcomes (internal)
+- Sprayer/spreader calibration: many exact-purpose free tools already provide metric/imperial, measured nozzle/tray flow, speed, spacing/swath, target rate and tank/field calculations; some cite extension sources. No defensible gap.
+- Irrigation catch-can uniformity: multiple dedicated tools calculate precipitation rate, CU, DU and run-time adjustment, including irrigation-design and extension sources. No defensible gap.
+- First-flush diverter sizing: more than one exact calculator exists across global markets; public rainwater-harvesting guidance from several countries gives formulae and region-specific depth/rate rules. Existing tools already convert volume to pipe length. No defensible gap without a verified weak result and credible demand signal.
+- Grain moisture shrink: several direct tools now include water-only shrink, elevator/commercial factors, crop presets, bushel/metric units and tables. No defensible gap.
+- Silage clamp/pile: exact competitors provide geometry, density, dry matter, feed-out days/removal rate and regional crop presets; university/extension spreadsheets and guidance also exist. No defensible gap.
+- Press-brake, bend allowance and LMTD: multiple industrial tools provide the core equations, units, worked examples and safety/engineering caveats. No defensible gap.
+- Invisible Unicode / homoglyph detection: many direct pages already cover zero-width, bidi, unusual whitespace, confusable mapping, mixed scripts and Unicode security; some implement current standards and local privacy. No defensible gap.
+- Excel formula separator and CSV delimiter/decimal-locale conversion: direct pages now cover quote-safe formula argument conversion, locale separators, auto-detected CSV delimiters, quoting, BOM and line endings. Regional pain is real, but current direct coverage is sufficient; no meaningful weakness established.
+- Nepal/Bangladesh land area conversion: several direct local tools already support Ropani-Aana-Paisa-Daam, Bigha-Kattha-Dhur, Decimal/Katha/Bigha and metric/imperial outputs with local references; some also accept length × width. Official/local-unit variations and transaction accuracy mean a generic clone would be risky and not differentiated.
+- **No new-tool candidate passed all gates in this round.** No fabricated volume/KD/CPC or claimed fixed Google position.
+
+### Positive existing-page signal carried forward (not a new build)
+- Existing global visibility remains as previously logged: Fence Material Calculator / Wood Fence Material Calculator in UK, Canada and USA; Duplicate Line Remover in Bangladesh, India, Italy, USA and Vietnam; Significant Figures Calculator in multiple countries. These are observation signals only and do not authorize new pages or another recent-page optimization.
+
+### Public sources checked
+- Sprayer: https://nextritech.com/calculators/agriculture/sprayer-calibration-calculator/ ; https://agromachhub.com/sprayer-calibration-calculator/ ; https://tools.tnaado.ca/calculators/crop-farming/sprayer-calibration-gpa-calculator/ ; https://kristools.com/calculator/sprayer-calibration-calculator
+- Irrigation/first flush: https://irrigationcalculators.com/calculators/sprinklers/distribution-uniformity-calculator ; https://www.risprilabs.com/tools/first-flush-diverter-calculator ; https://watersystemsbench.com/tools/first-flush-diverter-sizing-calculator/ ; https://www.studiomatrx.org/utilities/first-flush-calculator
+- Silage: https://www.toolfoundry.app/agriculture/silage-clamp-volume-calculator ; https://toolcroze.com/silage-clamp-calculator/ ; https://calculatorlib.com/silage-pile-volume-calculator ; https://farmergrows.com/silage-density-calculator/
+- Fabrication: https://ruthensystems.com/tools/press-brake-tonnage-calculator ; https://www.noramark.com/resources/press-brake-tonnage-calculator/ ; https://engitech.in/heat-exchanger-lmtd-calculator/
+- Unicode/security: https://www.unicodenow.com/invisible-character-remover/ ; https://zeroserver.tools/zero-width-char-detector/ ; https://tools.scholartool.net/invisible-character-tool/ ; https://tools.tnaado.ca/dev/unicode-confusable-detector/ ; https://utf8.ai/
+- Excel/CSV locale: https://www.exceltutorial.net/formula-separator-converter/ ; https://www.nelstack.com/data-tools/csv-delimiter-converter ; https://csvundo.com/convert-csv-tsv ; https://toea.com/number-format-converter
+- Regional land conversion: https://www.engineeringnepal.com.np/p/jagga-napi.html ; https://neplaws.com/tools/land/land-unit-converter/ ; https://app.gharnaksa.com/tools/land-area-converter ; https://gonona.bd/calculators/land/ ; https://www.getbangla.com/en/land-calculator/
+
+
+## 2026-11-18 — Global opportunity PASS: Tea Outturn Calculator
+
+### Decision
+- **PASS for preview-planning consideration only** — not build approval, not a ranking guarantee.
+- Candidate is distinct from the current sitemap/tool catalogue: no tea, tea-factory, green-leaf or made-tea calculator exists in the current `main` sitemap.
+- This candidate is advanced under the revised competition-tolerant model: a real industry workflow, credible regional need, a sparse standalone-calculator SERP, distinct user value, simple independently verifiable formulas, and low safety risk. Exact search volume / KD was not obtained; do not invent it.
+
+### Primary keyword and supporting cluster
+- Primary: `tea outturn calculator`
+- Supporting: `made tea outturn calculator`, `green leaf to made tea calculator`, `tea conversion ratio calculator`, `made tea yield calculator`, `net outturn calculator`, `green leaf conversion calculator`.
+- Candidate markets: **Kenya, India (including Tripura and Assam), Sri Lanka**, with other tea-producing countries added only where regional reference data can be sourced. Global English query cluster; local-language expansion is a later research step, not assumed demand.
+
+### Demand / user-problem evidence
+- Kenya Tea Board's green-leaf quality guideline says conversion outturn varies with weather and reports a **20–24%** range across wet/dry seasons. Its tea cultivation manual gives **22.5% / 4.5 kg green leaf per 1 kg made tea** as an average reference, not a universal rate.
+- Tea Board of India's price-sharing study reports **20.47% outturn in Tripura**, requiring over 4.5 kg green leaf for 1 kg made tea, and identifies outturn as a crucial component of the price-sharing formula.
+- Sri Lanka Tea Board's annual report says factories use a **4.65:1** green-leaf-to-made-tea conversion ratio for deriving quantities.
+- KTDA's public FAQ explains that about **4.3 kg green leaf** is converted into 1 kg made tea and that the conversion varies with weather; the comparison matters because farmers are paid for green leaf while auction prices are for made tea.
+- These government/industry sources validate a real recurring operational and pricing task across three markets. They do **not** establish monthly search volume.
+
+### Competitor / SERP review
+- Searches for the exact and supporting keyword cluster did not surface a clear, standalone, free, one-screen tea outturn calculator. Fixed Google/local rank positions were not verifiable, so no specific page is claimed to be a confirmed weak top-10 ranking.
+- **Green Lanka Factory App** (https://greenlankatea.com/) is a factory-management dashboard. It collects daily production/stock/firewood records and calculates net outturn (made tea ÷ green leaf) and gross outturn (fired tea ÷ green leaf). It is much broader than an instant public calculator.
+- **FactoraERP Tea Factory** (https://iot.factoraerp.com/industries/manufacturing/tea) embeds outturn in a proposed factory shift/energy-management workflow; its own page says the pilot is proposed and reports no measured savings.
+- **Sri Lanka Green Leaf Price Calculator** (https://techdestinationsrilanka.lk/source/ceylon-tea/green-leaf-price-calculator/) uses an outturn factor within a local leaf-price formula; it is a price-sharing calculator, not a standalone actual/reverse outturn calculator.
+- The evidence indicates an underserved simple calculator intent, not an absence of all related software or industry calculations.
+
+### Two-plus defensible ZemTools advantages
+1. **Standalone dual-direction calculator:** enter actual green leaf and made tea weights to calculate the measured outturn and leaf-to-made-tea ratio; or enter a target made-tea output and the user's own target outturn to calculate the green leaf required.
+2. **Separate net and gross outputs:** optionally include fired tea and refuse so the tool reports gross outturn (fired tea / green leaf) separately from net outturn (made tea / green leaf), avoiding confusion between different factory measures.
+3. **Source-aware regional reference panel:** display sourced Kenya, India and Sri Lanka examples as contextual, editable references. Never force one global default: outturn varies by factory, location, season and leaf moisture.
+4. **Quick, private, low-friction experience:** no factory account, ERP setup or data upload required for a one-off calculation; copy/print results and optionally compare a small set of batches.
+
+### Formula / technical boundaries
+- Net outturn (%) = made tea weight ÷ green leaf weight × 100.
+- Gross outturn (%) = fired tea weight ÷ green leaf weight × 100.
+- Green leaf required = target made tea weight ÷ (user-entered net outturn ÷ 100).
+- Green-leaf-to-made-tea ratio = green leaf weight ÷ made tea weight.
+- Inputs must be positive and units consistent; prevent division by zero and reject made/fired weights that exceed input green leaf.
+- Do not recommend factory performance or impose universal benchmarks. All regional reference values must display source, market, context/date and an editable/user-data disclaimer. Do not calculate a farmer payment, tea auction price, tax or regulatory settlement in this first version.
+
+### GSC and demand confidence
+- Connected all-country GSC query+page+country filters for `tea` and `outturn`, covering **2025-07-18 to 2026-11-15**, returned **zero rows** for the existing ZemTools property. This is expected for an unbuilt topic and is not proof of zero market demand.
+- No reliable public monthly search-volume, KD or CPC estimate was obtained. Treat volume as **unknown / likely niche**; do not fabricate metrics.
+- Ranking opportunity is **promising but unverified**: query discovery shows related software and pricing pages rather than a clear standalone calculator, but fixed Google rank positions cannot be asserted.
+
+### Suggested implementation scope after approval
+- New route: `/tea-outturn-calculator/`.
+- Suggested existing category: Math & Science (no new category proposed).
+- First version: actual-outturn mode, target-output reverse mode, net/gross distinction, metric units, transparent formulas and the three sourced regional context cards. Optional CSV comparison can be a second phase only if QA scope remains controlled.
+- Build only after the user explicitly approves this specific candidate. Then create a detailed formula/UX brief, branch + preview, regression tests and review. No production work before review/approval.
+
+### Status
+- **PASS — candidate may proceed to detailed build brief when the user approves.**
+- No page, code, URL, sitemap, category link, tool card, preview, merge, deployment or DNS was created/changed in this research round. Documentation-only update on the existing draft PR branch.
+
+### Public sources checked
+- Kenya Tea Board, green leaf quality / 20–24% seasonal outturn: https://www.teaboard.or.ke/images/downloads/Greenleaf-Quality-Requirements-for-the-Kenya-Industry.pdf
+- Kenya Tea Board, cultivation manual / 22.5% average outturn: https://teaboard.or.ke/images/downloads/manuals-handbooks/tea-cultivation-manual-for-good-agricultural-practices.pdf
+- Tea Board of India, price-sharing formula study / Tripura 20.47%: https://www.indiatea.org/uploads/circular/1712577416.pdf
+- Sri Lanka Tea Board, Annual Report 2022 / 4.65:1 conversion: https://srilankateaboard.lk/wp-content/uploads/2024/01/Annual-Report-2022.pdf
+- KTDA, green leaf to made tea conversion and payment context: https://ktdateas.com/faqs/
+- Competitor / adjacent tools: https://greenlankatea.com/ ; https://iot.factoraerp.com/industries/manufacturing/tea ; https://techdestinationsrilanka.lk/source/ceylon-tea/green-leaf-price-calculator/
+
+
+## 2026-11-18 — Tea Outturn keyword volume feasibility check
+
+### Request
+- User asked for a rough idea of search volume for the proposed Tea Outturn Calculator before deciding on a build.
+
+### Findings
+- Public web searches for exact and close variants (`tea outturn calculator`, `made tea outturn calculator`, `green leaf to made tea calculator`, `tea processing outturn calculator`) did **not** return a credible, attributable monthly search-volume figure from a free public source.
+- All-country ZemTools GSC query filters for `tea` and `outturn` across 2025-07-18 to 2026-11-15 returned zero rows; this only says ZemTools has no recorded visibility for an unbuilt topic, not that the global market has zero demand.
+- The exact calculator phrase appears to be highly specialized and has no obvious standalone calculator SERP. This supports a **low-volume / niche-intent hypothesis**, not a numeric measured volume.
+- Industry scale confirms the underlying sector is substantial, but it must not be confused with search volume: WITS/World Bank Comtrade data shows Kenya exported 652,798,000 kg of tea in 2025, including 235,137,000 kg to Pakistan, 56,395,700 kg to the UK and 90,701,400 kg to Egypt. Commodity Origins' 2024 trade summary lists Kenya, China, India and Sri Lanka among the largest global tea exporters. These figures support an addressable professional audience, not monthly keyword searches.
+- Related terminology and user problem are documented by official and technical sources: Kenya Tea Board manual (average 22.5% outturn / 4.5 kg green leaf per kg made tea), Tea Research Institute of Sri Lanka technical paper on net outturn variability, and TeaHQ explanation of green leaf vs made tea measurement. These validate the task, not keyword volume.
+
+### Planning estimate (explicitly unverified)
+- Exact head phrase `tea outturn calculator`: likely **0–10 searches/month globally** as a working hypothesis.
+- Close calculator-intent cluster (`made tea outturn calculator`, `green leaf to made tea calculator`, `tea conversion ratio calculator`, `made tea yield calculator`): likely **10–50 searches/month globally** as a working hypothesis.
+- Confidence: **low**. These ranges are not supplied by Google Keyword Planner, Search Console, or a measured SEO database. They are not to be presented as factual volume or used as a sole build justification.
+- Practical implication: likely a very small specialist keyword opportunity; potential value would come from highly qualified factory/producer users, low competition for a narrow calculator intent, and adjacent long-tail discovery—not traffic scale. If the user's minimum target requires hundreds/thousands of monthly searches, this is not yet a suitable candidate.
+
+### Decision
+- Keep Tea Outturn as **PASS for product/task distinctness and niche intent; volume evidence = weak / unverified**. Do not promote it as a proven traffic opportunity.
+- Recommend no build decision until user accepts the niche/low-volume profile or further free demand validation is obtained from local tea-industry discussions, query autocomplete and any free keyword planner access.
+- No code, URL, sitemap, category, tool card, preview or production change was made.
+
+### Public sources
+- WITS / World Bank Comtrade, Kenya tea exports 2025: https://wits.worldbank.org/trade/comtrade/en/country/KEN/year/2025/tradeflow/Exports/partner/ALL/product/0902
+- Commodity Origins, global tea exporter distribution 2024: https://commodityorigins.com/commodities/tea/
+- Kenya Tea Board manual: https://teaboard.or.ke/images/downloads/manuals-handbooks/tea-cultivation-manual-for-good-agricultural-practices.pdf
+- Sri Lanka Tea Research Institute technical paper: https://dl.nsf.gov.lk/server/api/core/bitstreams/c8413e7e-337e-408d-839e-6ce5c0073cf0/content
+- TeaHQ green leaf vs made tea explainer: https://teahq.app/guides/green-leaf-and-made-tea
+
+
+## 2026-11-18 — User-approved Tea Outturn SEO experiment (build + preview)
+
+### Decision and learning objective
+- User explicitly approved building Tea Outturn despite the very small, unverified demand estimate, because the page can serve as a controlled test of ZemTools' technical implementation, functionality, internal discovery and ability to earn Google visibility for a specialist query.
+- This is a **single-page experiment**, not a claim that ranking for one low-volume phrase proves every part of the site's SEO or that future pages will rank automatically.
+- Keep the experiment global. The user did not restrict the target market to the US.
+
+### Implementation
+- Feature branch: \`experiment/tea-outturn-calculator-2026-11-18\`.
+- Draft PR: https://github.com/saqibali49005-ship-it/utility-platform/pull/113
+- New route: \`/tea-outturn-calculator/\`.
+- Existing category: Math & Science.
+- Added the tool to the central catalogue (therefore homepage / All Tools search and cards), Math & Science card and ItemList, sitemap, engine manifest and Foundation / browser test coverage.
+- Calculator has two modes:
+  1. Actual batch: green leaf weight + made tea weight, optional fired tea weight -> net outturn, optional gross outturn and green-leaf-to-made-tea ratio.
+  2. Production planning: target made tea + user-entered expected outturn -> required green leaf.
+- Supports kg, metric tonnes and lb; performs browser-side calculations without sending entered weights to a server.
+- Explicitly excludes farmer payments, statutory price sharing, taxes, quality grades and regulatory settlement.
+- No universal default is imposed. Page explains that outturn varies by season, leaf and factory practice, and asks users to use their own batch figures or expected rate.
+- Formula unit tests cover calculation, ratio, unit conversion, invalid/impossible weights, planning boundaries and optional fired-tea behavior.
+- Browser tests cover metadata/schema, visible FAQ alignment, outputs, errors, reset, catalogue/category/sitemap discovery, shared search, responsive widths and uncaught page errors.
+
+### QA / release state
+- The first Foundation runs caught a category FAQ assertion mismatch (test expectation / collapsed accordion text); the assertion was corrected to read the visible FAQ answer directly. Earlier engine unit checks and the catalogue/engine-manifest foundation checks passed.
+- A later preview run verified the Tea Outturn route returned successfully in the isolated Cloudflare Worker preview. Final full Foundation + preview browser + Tea-specific Lighthouse mobile/desktop checks are still pending on the latest branch revision; do not mark them passed until their workflow results are green.
+- The draft PR is unmerged. The production deploy job is configured to run only for an approved main-branch push or an explicitly confirmed production workflow dispatch; PR deploy job is skipped.
+- **No production page, main branch, live sitemap, DNS or live catalogue has been changed.** The route is only in the experiment branch/preview.
+- Production merge and release remain subject to a separate explicit user approval after preview, regression and Lighthouse review.
+
+### Experiment measurement plan after eventual release
+- Record the publish date and baseline all-country GSC data.
+- Review at 2, 4 and 8 weeks: indexing state, impressions, queries, average position, clicks, CTR, target-country mix and the page's own tool-use events where analytics is available.
+- Separate page-level technical/SEO signals from the business outcome (qualified visits and successful calculations). Very low search volume means the result may be informative about implementation quality but not statistically conclusive about overall site SEO.
+- Do not claim a ranking guarantee or use the rough 0–10 / 10–50 monthly ranges as measured search volumes.
+
+
+## 2026-11-18 — Tea Outturn preview verification follow-up
+
+- Continue the user-approved build-and-preview experiment recorded above. Scope remains one standalone calculator page, isolated preview validation and user review only. **No production merge or deployment is approved.**
+- Implementation PR: [#113 — Tea Outturn Calculator](https://github.com/saqibali49005-ship-it/utility-platform/pull/113). Feature branch: `experiment/tea-outturn-calculator-2026-11-18`.
+- The earlier CI failures were traced to stale fixed tool-directory counts in existing browser tests, not to the Tea Outturn formulas. The Spreader, Mulch, Raised Bed and Tea directory checks now compare schema `numberOfItems` with the actual item list and assert required URLs by membership rather than fixed positions/counts. The obsolete “23 tools” test-output label was also removed.
+- Removed the unrelated Significant Figures recommendation and its unused related-tools stylesheet from the Tea page. The page is linked through the All Tools directory, Math & Science category, homepage search and sitemap.
+- Renamed the planning action to **“Calculate green leaf required”** so the existing shared GA4 `tool_calculate` click-attempt signal recognises both the actual-batch and planning modes. This is an attempt signal, not proof of a successful calculation.
+- GA4 success-event dependency: [PR #106 — GA4 successful tool-action events](https://github.com/saqibali49005-ship-it/utility-platform/pull/106) remains open and unmerged. Do not report `tool_action_success` as live for Tea Outturn until that change is merged, deployed and verified. No user-entered weights, text or calculation values should be sent to analytics.
+- Verified preview/CI revision `f94cba5e06f71ca7d0c67331c08d1bd41e78dd4f`: Foundation Check #1250 passed; Cloudflare Preview #476 passed; Tea Outturn browser regression **10 passed, 0 failed**. The same preview run passed route response checks and the Spreader, Mulch and Raised Bed browser suites.
+- Tea Outturn Lighthouse results at that revision:
+  - Mobile: Performance 99, Accessibility 96, Best Practices 100, SEO 100; LCP 1.1 s, CLS 0, TBT 130 ms.
+  - Desktop: Performance 100, Accessibility 96, Best Practices 100, SEO 100; LCP 0.3 s, CLS 0, TBT 0 ms.
+  - Thresholds passed (mobile performance >=80; desktop performance >=90; other categories >=95).
+- Current review preview: [Cloudflare Pages preview](https://22a7bf08.zemtools-review.pages.dev/tea-outturn-calculator/) and [isolated Workers preview](https://pr-113-utility-platform.saqibali49005.workers.dev/tea-outturn-calculator/).
+- Latest branch head at the time of this note is `dc2d1bcf7872feb3e642d4000da6bb4e0b3675e4`; the only change after the verified `f94cba5` revision is a wording-only test-label cleanup. Foundation Check #1251 and Cloudflare Preview #477 are still running for that exact head; do not mark this final revision complete until both finish successfully.
+- **Release gate:** PR #113 remains draft/open and unmerged; the workflow’s production deploy job was skipped. Review the preview first, then obtain separate explicit approval before any merge or production deployment. Keep the Tea Outturn search-volume figures labelled as unverified estimates, not measured demand.
+
+
+## 2026-11-18 — Final Tea Outturn revision verification
+
+- Final feature-branch head: `dc2d1bcf7872feb3e642d4000da6bb4e0b3675e4`.
+- [Foundation Check #1251](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44209956681): **success**. The full validation job completed with no failed steps.
+- [Cloudflare Preview #477](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44209956607): **success**. Configuration validation, isolated preview build, all five route checks, browser regressions, Lighthouse gates and preview URL publication completed successfully. The production `deploy` job was skipped.
+- Final Tea Outturn browser regression: **10 passed, 0 failed**. Spreader Calibration: 11 passed; Mulch Calculator: 12 passed; Raised Bed Soil Calculator: 14 passed.
+- Final Tea Outturn Lighthouse results at `dc2d1bc`:
+  - Mobile: Performance 100, Accessibility 100, Best Practices 100, SEO 100; LCP 1.0 s, CLS 0, TBT 30 ms, FCP 1.0 s.
+  - Desktop: Performance 100, Accessibility 96, Best Practices 100, SEO 100; LCP 0.3 s, CLS 0, TBT 0 ms, FCP 0.3 s.
+  - All configured thresholds passed.
+- Final review preview: [Tea Outturn Calculator — Cloudflare Pages](https://1b6a7557.zemtools-review.pages.dev/tea-outturn-calculator/) (branch preview: [experiment branch](https://experiment-tea-outturn-calcu.zemtools-review.pages.dev/tea-outturn-calculator/)); isolated Worker preview: [PR #113 staging](https://pr-113-utility-platform.saqibali49005.workers.dev/tea-outturn-calculator/).
+- PR [#113](https://github.com/saqibali49005-ship-it/utility-platform/pull/113) remains **open/draft/unmerged**. The experiment is fully validated in preview, not released. Do not merge or deploy until the user reviews this preview and gives separate explicit release approval.
+- Analytics interpretation remains unchanged: `tool_calculate` is a click-attempt signal. Successful-result `tool_action_success` tracking is still dependent on PR [#106](https://github.com/saqibali49005-ship-it/utility-platform/pull/106), which remains open/unmerged.
+
+## 2026-11-18 — Tea Outturn formula/source audit follow-up
+
+- Independently checked the implemented gross/net outturn definitions against the Tea Research Institute of Sri Lanka paper, *Nett Out-turn of Made Tea to Green Leaf* (S.L.J. Tea Sci. 68(1), 48–56, 2003).
+- The paper defines gross outturn as fired tea weight ÷ green leaf weight × 100, and net outturn as graded tea weight ÷ green leaf weight × 100. The Tea Outturn engine and UI use these definitions.
+- The paper also records meaningful seasonal / leaf-moisture variation in realised net outturn; this supports keeping the planning mode user-entered and avoiding one universal preset.
+- Added the primary research paper to the Tea Outturn page's source list in feature-branch commit `9c8046eb7ea5103f665ac055888a139631509678` (PR #113). This is a citation/documentation change only; calculator logic and inputs were not changed.
+- Revalidation for commit `9c8046e` is queued in Cloudflare workflow run #480 at the time of this note. Do not mark that revision passed until its Foundation/preview checks finish successfully.
+- PR #113 remains draft/open/unmerged. No production branch, deployment, live sitemap, DNS or production setting has been changed. Preserve the explicit user-approval gate before merge or production deployment.
+
+## 2026-11-18 — Tea Outturn source-audit revision: final CI and preview verification
+
+- Feature branch revision: `9c8046eb7ea5103f665ac055888a139631509678` (TRI source link only; calculation code unchanged).
+- Foundation Check #1254, run [44212587296](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44212587296): **success, 50/50 steps, zero failed steps**.
+- Cloudflare Preview #480, run [44212587365](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44212587365): **success on retry attempt 2**. First attempt failed before app tests because Cloudflare API returned authentication error 10001; retry successfully created the isolated preview. This was an infrastructure/auth transient, not a code/test failure.
+- All five preview route smoke checks passed: Duplicate Line Remover, Spreader Calibration, Mulch, Raised Bed Soil and Tea Outturn.
+- Tea Outturn browser regression: **10 passed, 0 failed**. Existing preview suites also passed: Time Calculator 14/14, Spreader 11/11, Mulch 12/12 and Raised Bed Soil 14/14.
+- Tea Outturn Lighthouse on commit `9c8046e`:
+  - Mobile: Performance 100, Accessibility 96, Best Practices 100, SEO 100; LCP 0.9 s, CLS 0, TBT 30 ms, FCP 0.9 s.
+  - Desktop: Performance 100, Accessibility 96, Best Practices 100, SEO 100; LCP 0.3 s, CLS 0, TBT 0 ms, FCP 0.3 s.
+  - All configured thresholds passed (mobile Performance >=80; desktop Performance >=90; all other categories >=95).
+- Final isolated preview: https://pr-113-utility-platform.saqibali49005.workers.dev/tea-outturn-calculator/
+- The preview workflow's production `deploy` job was **skipped**. PR #113 remains open/draft/unmerged. No production branch, live page, sitemap, DNS or production setting was changed. User review and separate explicit approval remain required before merge or deployment.
+- Analytics dependency remains: PR #106 is still open/unmerged. Do not report `tool_action_success` as live until a separately approved release is deployed and verified.
+
+## 2026-11-18 — Tea Outturn responsive alignment and Report a problem placement fix
+
+- User reported mobile/desktop alignment issues and that the footer appeared before the `Report a problem` control.
+- Feature branch: `experiment/tea-outturn-calculator-2026-11-18`; PR #113 remains draft/open/unmerged.
+- Updated `master-ui.js`: for tool pages without a `.layout` wrapper, insert the Report a problem control immediately before the main footer rather than appending it after the footer. The control wrapper is width-constrained to 1120px and centered so its right edge follows the tool content edge.
+- Updated `tea-outturn-calculator/index.html`: responsive main content now uses an 1180px outer container with 1120px desktop content width, 20px tablet gutters, and 16px mobile gutters. The footer's inner content area is adjusted to align with the calculator panels at desktop/tablet widths; on mobile it uses the same 16px gutters as the page content.
+- Updated `tests/tea-outturn-calculator.browser.mjs`: at 390px, 768px and 1365px, assert no horizontal overflow; assert Report a problem appears after the content and before the footer; assert its left/right edges match the first calculator panel; assert the footer does not overlap it; assert footer inner content edges match the panel.
+- Latest feature revision with the complete fix and regression assertions: `3246b98d0f96ad1f63bbf260d9a7c8ecb9450d4a`.
+- Validation for that exact revision is in progress: Foundation Check #1259 (run [44214384062](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44214384062)) and Cloudflare Preview #485 (run [44214384323](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44214384323)). Do not mark the layout fix fully verified until the Tea browser regression and full preview/Foundation runs complete successfully.
+- No production merge, deployment, DNS or production configuration change was made. Keep the separate explicit user-approval release gate for PR #113.
+
+## 2026-11-18 — Tea Outturn alignment fix: final verification
+
+- Final feature branch head: `c3bf34c3e67d15b069edcbd697bba3bd5ec6ee90`.
+- Tea Outturn browser regression on the final revision: **10 passed, 0 failed**. The responsive alignment test explicitly asserts at 390px mobile, 768px tablet and 1365px desktop that:
+  - no horizontal overflow occurs;
+  - the Report a problem control is in the DOM before the footer;
+  - the control's left/right edges align with the calculator panel;
+  - footer begins after the control and does not overlap it;
+  - footer inner content edges align with the calculator panel.
+- Foundation Check #1261, run [44214889317](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44214889317): **success, 50/50 steps, zero failed steps**.
+- Cloudflare Preview #487, run [44214888508](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44214888508): **success, 26/26 steps**. All five route checks, browser regressions and Lighthouse gates completed successfully. Production `deploy` job was skipped.
+- Final Tea Outturn Lighthouse:
+  - Mobile: Performance 100, Accessibility 96, Best Practices 100, SEO 100; LCP 1.0 s, CLS 0, TBT 30 ms, FCP 1.0 s.
+  - Desktop: Performance 100, Accessibility 96, Best Practices 100, SEO 100; LCP 0.3 s, CLS 0, TBT 0 ms, FCP 0.3 s.
+  - All configured thresholds passed.
+- An immediately preceding Lighthouse run had a transient desktop Best Practices score of 77. The diagnostic rerun on the final revision returned 100/100 for both mobile and desktop Best Practices; no reproducible failing audit remained. The diagnostic output addition in `.github/workflows/cloudflare-production-deploy.yml` remains useful if a future run drops below threshold.
+- Final isolated preview URL: https://pr-113-utility-platform.saqibali49005.workers.dev/tea-outturn-calculator/
+- PR #113 remains **open/draft/unmerged**. No production deploy, merge, DNS or production setting change was made. User review and separate explicit approval are still required before release.
+
+## 2026-11-18 — Tea Outturn Calculator approved production release
+
+- User explicitly approved the production release in chat after reviewing the verified preview.
+- PR #113 was marked ready and squash-merged into `main`: [PR #113](https://github.com/saqibali49005-ship-it/utility-platform/pull/113).
+- Merge commit / current `main` HEAD at release verification: `fcf3fe07272d01bb1f216ebac9f57d8c9d9a3642`.
+- Cloudflare Worker production deployment: run [44215965007](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44215965007) — **success**. Uploaded 1 asset, reused 74 already-uploaded assets, and deployed `utility-platform` Worker version `00f3bcfe-761d-4253-9eec-37e229736e3a`.
+- Cloudflare Pages `zemtools-live` production build/deploy: run [44215964848](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44215964848) — **success**. Preview deployment for the main commit: https://a6bb02b1.zemtools-live.pages.dev .
+- Live smoke-test run [44215965158](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44215965158) — **success**: apex HTTP to HTTPS, www to apex, legacy .html to clean URL with query preservation, canonical page HTTP 200, robots.txt HTTP 200, sitemap.xml HTTP 200.
+- Cloudflare Workers Builds and all three Pages projects (`zemtools-live`, `zemtools-pages-test`, `zemtools-review`) report success for merge commit `fcf3fe0`.
+- The production URL is https://zemtools.com/tea-outturn-calculator/ . The connected browsing/network tools could not directly fetch this hostname in this session, so the live route's exact HTTP body was not independently retrieved from this chat; deployment and existing live-site smoke tests are successful.
+- Post-merge Foundation Check #1263 (run [44215965036](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44215965036)) is still running at the time of this log update. PR #113 preview/Foundation pre-merge checks were green (Preview 26/26; Foundation 50/50). Check #1263 again before declaring all post-merge checks complete.
+- No DNS or production configuration was changed. This release used the existing deployment pipeline.
+
+## 2026-11-18 — Global-first follow-on keyword hunt: packaging, hydroponics, aquaculture and flooring
+
+### Scope and controls
+- Re-read the current project log and live `main` sitemap before selecting topics. Protected existing tool intents and previous rejected themes were not reopened as build candidates.
+- New discovery angles included corrugated-box compression strength, spray-foam board-foot estimation, hydroponic stock-solution dilution/injector sizing, aquaculture feed conversion, carpet roll/seam planning, draft-line balancing and related specialist workflows.
+- Public search discovery only. No paid metrics, subscriptions, trials, paid crawlers or credit-consuming keyword/SERP research were used. Exact global monthly volume, KD and CPC remain **unknown**; SERP discovery order is not treated as a Google rank.
+- No build, new URL, catalogue entry, category link, sitemap edit, preview, code change, merge, production deployment or DNS change was made.
+
+### Candidate screens and decisions
+| Candidate | Current direct-result evidence | Decision |
+|---|---|---|
+| Corrugated box compression strength / McKee BCT | Direct calculators surfaced from ToolFoundry, Indus Metrics, Teal Packaging, Package Calculator, Westpak, IVX Packaging, Packrift, Netray, PackMachHub and others. They already cover ECT/caliper/box geometry, safety factors, humidity/time derating, working stack load and sometimes reverse solving. ABB's corrugated-board guide and published research explain the McKee model and its limitations. | **REJECT.** The exact tool intent is now served by multiple current, feature-rich calculators; additionally, real packaging validation depends on actual board and laboratory testing. |
+| Spray-foam board-foot / yield estimator | Spray Foam Engineers exposes surface areas, openings, depth, foam type, manufacturer yield and waste; Spray Foam Guides offers grouped surfaces and transparent geometric board-foot math. | **REJECT.** Direct specialist coverage exists; product-specific yields and installation conditions limit the case for a generic duplicate. |
+| Hydroponic nutrient dilution / injector ratio | Hydroponicity's live dilution tool solves all four variables in C1V1=C2V2 and explains injector ratio conventions, including the 1:R versus 1:(R+1) issue and solubility cautions. | **REJECT.** The clearest user-problem/differentiation angle is already handled by a direct specialist tool; no demand or page-one weakness evidence established. |
+| Aquaculture feed conversion ratio | ToolFoundry's FCR tool includes start/end biomass, mortality, feed, price and target conversion; ConductScience offers FCR/growth modes, while FishMatch publishes a reviewed methodology with mortality and cost calculations. | **REJECT.** Current specialist coverage already addresses the obvious extra workflows; species performance and farm targets require careful domain sourcing. |
+| Carpet roll / seam layout planner | Results include FlooringsCalculator's side-by-side roll direction, seam/light and offcut plan; HomeEquityMath's roll-width/strip/pad estimator; CarpetCalc; UsefulVerse; NR Tech Studio; and other recent direct tools. | **REJECT.** Exact intent is already served by multiple focused calculators; no durable ZemTools advantage or verified weak page-one result found. |
+| Draft beer line balancing | Current tools include brewing.tools, Kegerators.com, Brewers Math, Countfolk and Krausi; several cite the Brewers Association manual and compare line resistance, pressure, rise and hardware. | **REJECT.** Exact intent is well served by current specialist tools; not promoted as a ZemTools opportunity. |
+| Greenhouse shade cloth percentage | GreenhouseSetup and Mulberry Greenhouses already provide crop/season/light or greenhouse-size guidance; newer area-only shade-cloth estimators also exist. | **REJECT.** Multiple direct results exist and prescriptive crop/light recommendations need careful local horticultural evidence. |
+
+### Decision
+- **ZERO new-tool PASS candidates from this round.** None met the combined standard of distinct user intent, credible demand evidence, a repeatable weak direct competitor in the target market, two durable user-serving advantages, manageable accuracy risk, and clear fit with ZemTools.
+- Do not promote a niche phrase simply because public search shows few results. No search volume, KD, CPC, top-10 rank, or probability of ranking is claimed for the screened topics.
+- Continue global-first, free-only research and PASS-only user-facing reporting. Keep the screened topics in this log to prevent accidental repetition.
+- The existing documentation-only PR branch remains the only place for this log update; no feature branch or production state changed.
+
+### Public results / references checked
+- ABB corrugated-board guide, McKee equation: https://library.e.abb.com/public/44c38f0b37a64b1aa53c5e73e894b6f4/9AKK108472A8059_en_B_ABB%20L%26W%20Corrugated%20Board%20Guide_%20Properties%20%26%20testing%20instruments.pdf
+- ToolFoundry BCT: https://www.toolfoundry.app/engineering/box-compression-strength-calculator
+- Indus Metrics BCT: https://indusmetrics.com/en/box-compression-strength-mckee-calculator
+- Teal Packaging BCT: https://tealpackaging.com/stats/corrugated-box-compression-calculator/
+- Package Calculator BCT: https://packagecalculator.com/tools/box-compression-strength-calculator
+- Spray Foam Engineers: https://sprayfoamengineers.com/pages/spray-foam-calculator
+- Spray Foam Guides board-foot calculator: https://sprayfoamguides.com/tools/board-foot-calculator/
+- Hydroponicity dilution/injector calculator: https://hydroponicity.com/calculators/dilution
+- ToolFoundry aquaculture FCR: https://www.toolfoundry.app/agriculture/aquaculture-feed-conversion-calculator
+- ConductScience FCR: https://conductscience.com/tools/feed-conversion-ratio-calculator
+- FishMatch methodology: https://fishmatchgroup.com/calculators/methodology
+- FlooringsCalculator carpet seam planner: https://flooringscalculator.com/carpet/carpet-seam-planner/
+- HomeEquityMath carpet calculator: https://homeequitymath.com/carpet-calculator
+- CarpetCalc: https://carpetcalc.app/carpet-roll-calculator/
+- NR Tech Studio carpet calculator: https://nrtechstudio.com/tools/carpet-calculator/
+- Brewers.tools keg line balancing: https://brewing.tools/keg-line-balancing-calculator
+- GreenhouseSetup shade cloth calculator: https://greenhousesetup.com/calculators/shade-cloth-calculator/
+- Mulberry Greenhouses shade cloth calculator: https://mulberrygreenhouses.com/pages/greenhouse-shade-cloth-calculator
+
+## 2026-11-18 — Global follow-on keyword hunt: water treatment, cooling systems, drainage, machining and concrete layout
+
+### Scope and controls
+- Re-read the current main-branch sitemap and tool catalogue, plus the recent global-first research log. The candidate set was checked for overlap with existing ZemTools tools and previous screenings before judging search results.
+- New research angles: water-filter cartridge replacement life, cooling-tower cycles/blowdown/water balance, gutter slope and downspout layout, countersink depth/geometry, and concrete control-joint spacing/layout.
+- First-party GSC cross-check used `sc-domain:zemtools.com`, Web, **2026-08-15 to 2026-11-15**, excluding Pakistan. It returned 530 visible query/page/country rows. Most rows map to current tool intents; a single impression for `countersink calculator` at position 79 and `countersink angle calculator` at position 91 is not enough to establish demand or a build opportunity. The separate `stave calculator` appearance was one impression at position 61 on the tools directory, not evidence for a new calculator page.
+- Public search discovery was free. No paid keyword metrics, credits, paid crawlers, subscriptions or trials were used. Exact monthly search volumes, KD and CPC for the new topics remain unknown. Search result inclusion is not treated as proof of a fixed Google top-10 ranking.
+- No code, page, URL, catalog entry, category/homepage link, sitemap, preview, merge, production deployment or DNS setting was changed.
+
+### Candidate screening and decisions
+| Candidate | Current direct-result evidence | Decision |
+|---|---|---|
+| Water filter cartridge life / replacement calculator | Current exact tools include OwnerSpec (rated gallons vs maker month cap, multiple named product capacities and sources), ToolFoundry, Kami Calculator (used capacity, remaining gallons and days), and Calcup (household use, capacity, calendar limit, current age and annual replacement cost). | **REJECT.** Exact-intent direct tools already cover replacement timing and the obvious usage/remaining-life extensions. Product-specific certified capacity data would add ongoing maintenance without a proven SERP gap. |
+| Cooling tower cycles of concentration / blowdown / makeup water | Direct tools now include Calculator Academy, Complete Water Solutions, DeepConverters, PlantAxiom, MAXScanner, SubcontractorHub, Spans Envirotech, Reuven, PlantCalcKit and Karnot. Coverage includes conductivity/TDS-based COC, evaporation, drift, blowdown, makeup, tower performance, annual water/sewer costs and target-cycle savings. | **REJECT.** The market is already served by specialist engineering calculators with broader water-balance and chemistry workflows. Accuracy depends on site water chemistry, tower design and treatment limits. |
+| Gutter slope / downspout layout | Search results include dedicated Gutter Slope Calculator, CalcSlope, isCalculator, Avorqin, Calcumatix, RoofingsCalculator, GutterCalc, Gutter-Calculator and Everyday Toolbox. Some include reverse checks, multiple downspout layouts, hanger marks, metric/imperial conversion and run-off planning. | **REJECT.** Multiple exact-intent calculators already exist, and current competitors cover the likely differentiators. A standalone duplicate would not meet the pass bar. |
+| Countersink depth / diameter / angle | Exact calculators surfaced from OnlyCalculators, MFGWorkbench, MachineCalcs, WebMachinist.Net, CNC Kalkulator, Bytetricks, Metrik MFG, Calculator Academy, Mathulate, Mathify, YunFanLabs, Olympus Machining and NR Tech Studio. Several already solve multiple variables, support metric/imperial, common 82°/90°/100°/120° standards, pilot-hole dimensions and truncated tool tips. GSC contains only one low-ranking `countersink calculator` impression and one `countersink angle calculator` impression in the reviewed period. | **REJECT.** Fresh exact-match competition is dense and the observed GSC evidence is negligible; no reproducible weak page-one result or defensible differentiated workflow remains. |
+| Concrete control-joint spacing / saw-cut layout | Direct tools surfaced from Calculator Academy, VibeCalc, ConcreteSwift, Craft Quantities, AllConcreteCalculator, GeniesMag, Countfolk, The Tool Mill, MudHub, ConcreteCalculate, Zerdly and others. Several already include slab dimensions, panel layout, saw-cut lengths/depth, timing, sealant and cost. | **REJECT.** The exact task is currently crowded with detailed free tools. Joint spacing is project/specification dependent, increasing the risk of implying a design recommendation. |
+
+### Decision
+- **ZERO new-tool PASS candidates from this round.** None met the combined gates for distinct user intent, credible demand, repeatable weak direct competitor in a defined market, two durable ZemTools advantages, manageable correctness/maintenance risk and clear business fit.
+- Do not reuse these topics as near-synonym pages or revisit them without material new evidence. A GSC impression from a query not matched to a dedicated URL is a discovery clue only, not permission to create a new page.
+- Continue global-first, free-only keyword research and PASS-only user-facing reporting. If a future round produces no PASS, report that plainly rather than recommending a HOLD item as a build.
+- This is a documentation-only update on the existing docs branch. PR #111 remains open/draft/unmerged; this log entry does not change production code or authorize a merge.
+
+### Public results checked
+- OwnerSpec water-filter life calculator: https://ownerspec.com/water/calculators/water-filter-cartridge-life-calculator/
+- ToolFoundry water-filter life: https://www.toolfoundry.app/plumbing/water-filter-cartridge-life-calculator
+- Kami Calculator water-filter life: https://kamicalculator.com/calculator/water-filter-life-calculator/
+- Calcup water-filter replacement: https://calcup.ru/en/everyday/water-filter
+- Cooling tower cycles: https://calculator.academy/cooling-tower-cycles-of-concentration-calculator/
+- Complete Water Solutions cooling-tower blowdown: https://complete-water.com/cooling-tower-blowdown-calculator
+- DeepConverters cooling-tower water balance: https://www.deepconverters.com/page/cooling-tower-evaporation-blowdown-makeup-water-calculator
+- PlantAxiom cooling tower: https://plantaxiom.com/tools/cooling-tower/
+- PlantCalcKit process tools: https://www.plantcalckit.com/tools/
+- Gutter slope: https://www.gutterslopecalculator.com/ ; https://calcslope.com/en/gutter-slope-calculator/ ; https://iscalculator.com/en/calculator/gutter-slope-calculator ; https://avorqin.com/tools/gutter-slope-calculator/ ; https://calcumatix.com/construction/gutter-slope-calculator/ ; https://roofingscalculator.com/gutters/gutter-slope/ ; https://gutter-calculator.com/gutter-slope-calculator ; https://guttercalc.app/gutter-slope-calculator/
+- Countersink: https://www.onlycalculators.com/other/countersink-depth-calculator/ ; https://mfgworkbench.com/countersink-calculator/ ; https://machinecalcs.com/countersink-depth-calculator ; https://webmachinist.net/countersinkscalculators.html ; https://app.cnckalkulator.de/en/tools/countersink ; https://bytetricks.com/en/calculators/countersink-depth ; https://www.calculator.academy/countersink-diameter-calculator/ ; https://www.olympusmachining.com/tools/chamfer-countersink-depth-calculator ; https://nrtechstudio.com/tools/countersink-depth/
+- Concrete control joints: https://calculator.academy/concrete-control-joint-spacing-calculator/ ; https://vibecalc.app/concrete-control-joint-calculator/ ; https://concreteswift.com/concrete-control-joint-calculator/ ; https://craftquantities.com/calculators/materials-quantities/concrete-control-joint-spacing-calculator/ ; https://allconcretecalculator.com/calculators/advanced/concrete-expansion-joint-spacing-calculator ; https://countfolk.com/concrete-control-joint-layout-calculator/ ; https://mudhubapp.com/joint-layout-calculator ; https://concretecalculate.com/concrete-calculators/concrete-joint-calculator/
+
+## 2026-11-18 — Global follow-on hunt: woodworking, crafts, photography, marine and industrial energy
+
+### Scope and controls
+- Re-read the live `main` sitemap/tool catalog and the prior global research log before selecting fresh angles. Existing tool intents and previous screened topics were excluded.
+- New discovery areas screened: woodworking shop math and layouts; quilting/sewing yardage and pattern calculations; photography optics/exposure; boating and marine trip/propeller/anchoring calculations; compressed-air leak energy cost; rainwater harvesting yield and tank sizing.
+- Public web discovery only; no paid keyword tools, credits, subscriptions, trials or paid crawlers. Exact monthly search volume, KD and CPC remain unknown. Search snippets establish competitor presence/features, not Google ranking or demand.
+- No page, URL, catalog item, category link, sitemap edit, code, preview, merge, production deploy or DNS change was made.
+
+### Candidate screening and decisions
+| Candidate | Direct-result evidence | Decision |
+|---|---|---|
+| Woodworking cut list / sheet nesting / board-foot planning | CutMath, The Builder Calc, WoodworkCalculator, UC2, WoodshopMath, KerfCalc, EasyWoodCalc, WoodCalcPro and others already provide cut optimization, printable diagrams, species/reference data, board feet, stairs, decks, plywood nesting and layout plans. | **REJECT.** Exact intent is already densely served by feature-rich specialist suites; no specific narrow query with a verified weak top-10 result was established. |
+| Quilting / sewing fabric yardage and layout | QuiltCalcs, QuiltMath, SewingTip, SewCalcs, openWorkstand, CraftMathCalc, TheFabricMath, Bobbin & Form, Quilter's Paradise and others cover backing, binding, yardage, seams, shrinkage, pattern matching, quilt block layouts and embroidery. | **REJECT.** Strong dedicated niche sites and broad tool coverage; no durable gap shown. |
+| Photography depth-of-field / hyperfocal / exposure / flash | CameraDecision, ShutterMath, StingPhotography, Photosizing, Viewpoint and others offer camera/sensor-aware DoF, hyperfocal, ND, exposure, flash, astrophotography and print calculators. | **REJECT.** Established specialist tools with camera/lens datasets and deeper features; no specific weak SERP opportunity verified. |
+| Boat propeller slip / pitch / anchor rode / fuel range | openWorkstand, ActuNautisme, NR Tech Studio, Boat Ramps, USCalculators, Countfolk, BoatCalcs, Starlight Tools, Yacht Yard and 60-tool Boat Calculators Australia cover propeller slip, pitch, speed, anchor scope, fuel, range, capacity and passage planning. | **REJECT.** Exact marine intents are already covered by multiple direct calculators, some with reverse solvers and multi-variable analysis. Safety-sensitive anchor/wave advice adds accuracy risk. |
+| Compressed-air leak cost / energy loss | Direct tools surfaced from EngiTech, Toolnoza, BIZOMAT, AIRSTAHL, Onyx M3, Invisible Systems, PlantAxiom, Compressed Air Simulator, Air Compressor IQ, PneumaForge, Air Loss & Leak Calculator and Engineering Desk Tools. They model orifice/choked flow or measured FAD, compressor specific power, annual hours, tariffs, multiple leaks and sometimes repair payback. | **REJECT.** Many exact direct competitors now cover the obvious differentiators; energy estimates depend on measured flow, compressor controls and assumptions. |
+| Rainwater harvesting / roof yield / tank sizing | Direct tools include openWorkstand, A2Z Tools, Unda (CIRIA/BS method), BasedFrame, Fingtaj, AICalculo, WeAreWaterProject, OfoTools, WaterTankCalculator, AquaCalc, NRRTanks and RainfallCollectionCalculator with monthly water balance and historical rainfall features. | **REJECT.** Search results show a crowded exact-match tool set, including source-backed and month-by-month storage simulations. No distinct user need or weak page-one competitor identified. |
+
+### Decision
+- **ZERO new-tool PASS candidates from this round.** The shortlisted areas failed the combined standard of credible demand evidence, distinct intent, repeatable weak direct competition, two durable ZemTools advantages, manageable accuracy/maintenance risk and fit.
+- Do not treat a low number of indexed results or a broad category as proof of opportunity. Do not re-run these exact themes without materially new evidence.
+- Continue global-first, free-only research. Report PASS candidates only when they genuinely clear the gates; zero is an acceptable result.
+- This entry updates only the existing documentation branch. PR #111 remains open/draft/unmerged; this is not approval to merge or alter production.
+
+### Public results checked
+- Woodworking: https://cutmath.com/ ; https://thebuildercalc.com/ ; https://woodworkcalculator.com/ ; https://www.uc2.ca/tools ; https://www.woodshopmath.com/tools ; https://getkerfcalc.com/ ; https://easywoodcalc.com/ ; https://woodcalcpro.com/
+- Quilting/sewing: https://quiltcalcs.com/ ; https://quiltmath.net/ ; https://www.sewingtip.com/tools/ ; https://sewcalcs.com/ ; https://www.openworkstand.com/quilt-fabric-calculator ; https://craftmathcalc.com/ ; https://www.thefabricmath.com/ ; https://www.bobbinform.com/tools
+- Photography: https://www.cameradecision.com/tools ; https://shuttermath.com/ ; https://stingphotography.com/tools/ ; https://www.photosizing.com/ ; https://getviewpoint.app/calculators/
+- Marine: https://www.openworkstand.com/propeller-slip-calculator ; https://www.actunautisme.com/en/tools/ ; https://nrtechstudio.com/tools/prop-slip/ ; https://boat-ramps.com/tools/prop-calculator/ ; https://www.boatcalcs.com/ ; https://starlighttools.org/marine-tools ; https://countfolk.com/boat-propeller-slip-pitch-calculator/
+- Compressed air: https://engitech.in/compressed-air-leak-cost-calculator/ ; https://toolnoza.com/tools/compressed-air-leak-cost-calculator ; https://bizomat.ai/tools/air-leak-cost/ ; https://airstahl.com/en/tools/compressed-air-leak-cost/ ; https://onyxm3.com/en/calculateur/fuites-dair/ ; https://plantaxiom.com/tools/air-leak-cost/ ; https://www.compressedairsimulator.com/tools/leak-cost-calculator ; https://aircompressoriq.com/calculators/compressed-air-leak-cost-calculator/
+- Rainwater: https://www.openworkstand.com/rainwater-harvesting-calculator ; https://a2z.tools/rainwater-harvesting-calculator ; https://www.unda.co.uk/drainage-calculators/rainwater-harvesting-calculator/ ; https://www.basedframe.com/free-tools/rainwater-harvesting-calculator ; https://www.wearewaterproject.com/tools/rainwater-harvesting-calculator/ ; https://ofotools.com/tools/rainwater-harvesting-calculator ; https://watertankcalculator.com/calculators/rainwater/ ; https://rainfallcollectioncalculator.com/
+
+## 2026-11-18 — Wide exploratory hunt across unrelated workflows and all four categories
+
+### User direction
+- User explicitly asked to widen ideation beyond the site's current query set and beyond Home & Construction, and to allow unexpected/random opportunities across all four current categories: Math & Science, Digital & Developer, Home & Construction, and Energy & Electrical.
+- This round deliberately explored non-obvious hobbies, small trade tasks, laboratory workflows, household diagnostics, music/photography, and professional calculations rather than only common construction-estimator keywords.
+- The live catalogue and previous keyword log were checked first. Existing tool topics and previously screened opportunities were not reopened without new evidence.
+
+### Exploratory areas screened
+| Category lens | Fresh workflows explored | Current evidence / decision |
+|---|---|---|
+| Math & Science | Room acoustics/RT60 and room modes; Beer–Lambert concentration/absorbance; CFU/mL and serial dilution; PCR master-mix preparation; cell seeding/dilution; pottery clay shrinkage and glaze batch scaling; candle fragrance-load math | **REJECT / NO PASS.** Search discovery found current, dedicated calculators and richer workflows: standards/product databases for acoustics; calibration/curve and chemistry workflows for Beer–Lambert; multi-replicate, dilution and export features for CFU; well-developed PCR and cell-seeding calculators; existing clay shrinkage and candle fragrance calculators. |
+| Digital & Developer | Analog-film bellows extension/exposure compensation; film reciprocity and exposure-value support; guitar-string tension and alternate tuning; photography depth-of-field / hyperfocal / exposure workflows | **REJECT / NO PASS.** Some are genuine niche tasks, but current sites/apps already cover the exact workflows, often with stock/camera/instrument datasets and linked calculations. A standalone copy would not have two durable advantages. |
+| Home & Construction | Wood movement from moisture content; drawer-slide clearances; shelf-pin spacing; wallpaper repeat and roll planning; barrel/drum stave geometry; laser kerf compensation and joint fit | **REJECT / NO PASS.** Numerous woodworking, furniture, print/wallpaper and craft calculators already provide species tables, layout diagrams, reverse solving and cut/fit workflows. For stave geometry specifically, the GSC clue below is too small and current direct competitors exist. |
+| Energy & Electrical | Conduit bend geometry; NEC box-fill; lighting/lux and utilization-factor calculations; power-factor correction/capacitor banks; heat-pump/HVAC psychrometrics and hydronics; window condensation/dew point; pressure-tank drawdown | **REJECT / NO PASS.** Exact-purpose calculators and mobile apps already provide the core workflows, often including code-specific tables, bender offsets/take-up, equipment datasets, climate data or engineering checks. Several require standards/safety assumptions and ongoing updates. |
+
+### First-party GSC clue check
+- Property: `sc-domain:zemtools.com`; Web; window **2026-08-15 to 2026-11-15**; Pakistan excluded.
+- Query substring `stave` returned only:
+  - `drum stave calculator` → `/tools/`, USA, 1 impression, average position 74.
+  - `stave calculator` → `/tools/`, USA, 1 impression, average position 61.
+- Query substring checks for `box fill`, `condensation`, `lux`, `drawer` and `bellows` returned zero rows in this window.
+- These rows are discovery clues only. Two one-impression rows do not establish meaningful demand, and absence from GSC does not prove there is no market demand.
+
+### Why the interesting-looking leads still did not pass
+- **Bellows extension / film exposure:** real specialist user task, but current photo tools combine extension, magnification, effective aperture/exposure and film reciprocity; some maintain film-stock data. No repeatable weak direct result was established.
+- **Barrel / drum stave geometry:** the two GSC rows create a small clue, but public results already include dedicated tapered-stave and coopered-vessel geometry calculators. The sample is too small and SERP gap is unproven.
+- **Conduit bending / box fill:** relevant to an existing Energy & Electrical audience, but current calculators and apps cover bends, saddles, offsets, take-up and code-specific fill. Another generic tool would be a crowded clone and could imply code compliance.
+- **Room acoustics / RT60:** a real Math & Science opportunity class, but current tools already contain standards, product absorption databases, multi-band analysis and treatment comparison.
+- **CFU / PCR / cell seeding:** valuable laboratory micro-workflows, but current calculators already cover replicate handling, dilution planning, plate formats, mastermix overage and exports. Accuracy and lab-protocol assumptions make a generic clone inappropriate.
+
+### Decision
+- **ZERO new-tool PASS candidates from this wide exploratory round.** The scan was intentionally broader than existing tool/query themes and included all four categories, but no idea cleared the combined requirements: credible demand evidence, distinct task intent, a repeatable weak direct competitor in a defined market, two durable user-serving advantages, and manageable correctness/maintenance risk.
+- Do not invent volume/KD/CPC, assert a weak top-10 competitor from search discovery order, or convert a tiny GSC impression into a build case. A HOLD/rejected idea is not a recommendation to build.
+- The conclusion is not that all opportunities are exhausted. It means the specific workflows checked in this round are already served or lack enough evidence to justify development. Future exploration should continue from fresh user problems and wider disciplines, not merely synonyms of current tools.
+- No feature code, page, URL, catalogue entry, category link, sitemap entry, preview, branch deployment, merge, production asset, DNS setting or production deployment was changed. This is a documentation-only update on the existing docs PR branch. PR #111 remains open/draft/unmerged.
+
+### Representative public results checked
+- Acoustics / RT60: https://acousticindex.org/ ; https://acouso.com/playground/ ; https://www.omnicalculator.com/physics/reverberation-time
+- Beer–Lambert / microbiology: https://www.calculator.academy/beer-lambert-law-calculator/ ; https://www.calculator.academy/cfu-ml-calculator/ ; https://mbaffour.com/cfu-calculator/ ; https://www.phage.org/calculators/serial-dilution-calculator
+- PCR / cell seeding: https://www.pearson.com/channels/biology/calculators/pcr-master-mix-calculator ; https://www.labtools.us/pcr-master-mix-calculator ; https://www.benchmath.com/pcr-master-mix-calculator ; https://mbaffour.com/cell-seeding-calculator
+- Film / bellows: https://zonelightmeter.com/ ; https://www.countfolk.com/bellows-extension-calculator ; https://onlinecalculatortools.com/bellows-extension-exposure-calculator
+- Guitar string tension: https://www.daddario.com/string-tension-pro/ ; https://stringtensioncalculator.com/ ; https://tension.stringjoy.com/
+- Wood / furniture: https://www.woodbin.com/calcs/wood-shrinkage/ ; https://www.woodcalcpro.com/ ; https://toolhuts.com/woodworking/drawer-slide-clearance-calculator ; https://www.woodshopmath.com/tools
+- Stave geometry: https://nrtechstudio.com/tools/stave-calculator/ ; https://uniontownlabs.org/stavecalculator/ ; https://countfolk.com/coopered-stave-calculator
+- Electrical: https://www.electricalom.com/conduit-bending-calculator/ ; https://www.electrical101.com/box-fill-calculator.html ; https://www.ledlightcalc.com/ ; https://www.electricaltechnology.org/2020/10/power-factor-correction-calculator.html
+- HVAC / condensation / tank: https://www.hvacrtools.com/ ; https://www.omnicalculator.com/physics/dew-point ; https://www.tankandbarrel.com/well-pressure-tank-sizing-calculator
+
