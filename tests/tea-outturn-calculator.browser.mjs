@@ -168,6 +168,9 @@ try {
         const reportRect = report?.getBoundingClientRect();
         const panelRect = panel?.getBoundingClientRect();
         const footerRect = footer?.getBoundingClientRect();
+        const footerInner = footer?.querySelector('.footer-inner');
+        const footerInnerRect = footerInner?.getBoundingClientRect();
+        const footerInnerStyle = footerInner ? getComputedStyle(footerInner) : null;
         return {
           client: document.documentElement.clientWidth,
           scroll: document.documentElement.scrollWidth,
@@ -179,6 +182,8 @@ try {
           footerTop: footerRect?.top,
           footerLeft: footerRect?.left,
           footerRight: footerRect?.right,
+          footerContentLeft: footerInnerRect ? footerInnerRect.left + parseFloat(footerInnerStyle.paddingLeft) : null,
+          footerContentRight: footerInnerRect ? footerInnerRect.right - parseFloat(footerInnerStyle.paddingRight) : null,
           reportBeforeFooter: Boolean(report && footer && (report.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING))
         };
       });
@@ -188,6 +193,8 @@ try {
       assert.ok(Math.abs(state.reportRight - state.panelRight) <= 1, width + 'px Report a problem right alignment mismatch: ' + JSON.stringify(state));
       assert.ok(state.footerTop >= state.reportBottom, width + 'px footer overlaps Report a problem: ' + JSON.stringify(state));
       assert.ok(state.footerLeft >= -1 && state.footerRight <= state.client + 1, width + 'px footer exceeds viewport: ' + JSON.stringify(state));
+      assert.ok(Math.abs(state.footerContentLeft - state.panelLeft) <= 1, width + 'px footer content left alignment mismatch: ' + JSON.stringify(state));
+      assert.ok(Math.abs(state.footerContentRight - state.panelRight) <= 1, width + 'px footer content right alignment mismatch: ' + JSON.stringify(state));
       assert.equal(await page.locator('#toolHeaderSearch').count(), 1);
       assert.equal(await page.locator('#toolHeaderMenu').count(), 1);
     }
