@@ -83,6 +83,10 @@ jobs:
         run: curl --fail --show-error --silent "$PREVIEW_URL/raised-bed-soil-calculator/" > /dev/null
         env:
           PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Verify Tea Outturn Calculator Preview responds
+        run: curl --fail --show-error --silent "$PREVIEW_URL/tea-outturn-calculator/" > /dev/null
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
 
       - name: Install Playwright browser
         run: |
@@ -107,6 +111,10 @@ jobs:
           BASE_URL: ${{ steps.preview.outputs.preview_url }}
       - name: Run Raised Bed Soil Calculator browser regression tests against the isolated Preview
         run: node tests/raised-bed-soil-calculator.browser.mjs
+        env:
+          BASE_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Run Tea Outturn Calculator browser regression tests against the isolated Preview
+        run: node tests/tea-outturn-calculator.browser.mjs
         env:
           BASE_URL: ${{ steps.preview.outputs.preview_url }}
 
@@ -170,6 +178,49 @@ jobs:
           }
           if (failed) {
             console.error('Raised Bed page did not meet the preview Lighthouse quality thresholds.');
+            process.exitCode = 1;
+          }
+          NODE
+      - name: Run mobile Lighthouse audit for Tea Outturn Calculator
+        run: |
+          export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          npx lighthouse "$PREVIEW_URL/tea-outturn-calculator/" --only-categories=performance,accessibility,best-practices,seo --skip-audits=is-crawlable --output=json --output-path=/tmp/tea-outturn-mobile-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Run desktop Lighthouse audit for Tea Outturn Calculator
+        run: |
+          export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          npx lighthouse "$PREVIEW_URL/tea-outturn-calculator/" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --skip-audits=is-crawlable --output=json --output-path=/tmp/tea-outturn-desktop-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Enforce Tea Outturn Lighthouse quality thresholds and report metrics
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const profiles = [
+            {name:'Mobile', path:'/tmp/tea-outturn-mobile-lighthouse.json', minimums:{performance:0.80, accessibility:0.95, 'best-practices':0.95, seo:0.95}},
+            {name:'Desktop', path:'/tmp/tea-outturn-desktop-lighthouse.json', minimums:{performance:0.90, accessibility:0.95, 'best-practices':0.95, seo:0.95}}
+          ];
+          let failed = false;
+          for (const profile of profiles) {
+            const report = JSON.parse(fs.readFileSync(profile.path, 'utf8'));
+            const categories = report.categories;
+            const audits = report.audits;
+            const score = key => Math.round((categories[key]?.score ?? 0) * 100);
+            const metric = key => audits[key]?.displayValue ?? 'not reported';
+            const rows = Object.keys(profile.minimums).map(key => {
+              const actual = score(key);
+              const minimum = Math.round(profile.minimums[key] * 100);
+              const pass = actual >= minimum;
+              if (!pass) failed = true;
+              return {category:key, score:actual, minimum, pass};
+            });
+            console.log(profile.name + ' Lighthouse: ' + rows.map(r => r.category + ' ' + r.score + '/100 (min ' + r.minimum + ')').join(' | '));
+            console.log(profile.name + ' lab metrics: LCP=' + metric('largest-contentful-paint') + ', CLS=' + metric('cumulative-layout-shift') + ', TBT=' + metric('total-blocking-time') + ', FCP=' + metric('first-contentful-paint'));
+            if (failed) console.log(profile.name + ' profile currently has one or more below-threshold scores.');
+          }
+          if (failed) {
+            console.error('Tea Outturn page did not meet the preview Lighthouse quality thresholds.');
             process.exitCode = 1;
           }
           NODE
