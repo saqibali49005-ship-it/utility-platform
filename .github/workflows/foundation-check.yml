@@ -55,6 +55,8 @@ jobs:
         run: node tests/time-calculator.browser.mjs
       - name: Run Math & Science category browser regression tests
         run: node tests/math-science-category.browser.mjs
+      - name: Run Home & Construction search-intent routing regression tests
+        run: node tests/home-construction-search-intent.browser.mjs
       - name: Run sitewide responsive and Home navigation browser audit
         run: node tests/sitewide-responsive.browser.mjs
       - name: Run homepage search suggestions browser regression tests
