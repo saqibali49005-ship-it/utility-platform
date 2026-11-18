@@ -27,6 +27,9 @@ try {
     assert.equal(await page.title(), 'Math & Science Calculators | Time Math | ZemTools');
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://zemtools.com/math-science/');
     assert.match(await page.locator('meta[name="description"]').getAttribute('content'), /time differences.*clock-time addition and subtraction.*significant figures/i);
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    assert.equal(await page.locator('meta[property="og:description"]').getAttribute('content'), description);
+    assert.equal(await page.locator('meta[name="twitter:description"]').getAttribute('content'), description);
     assert.equal(await page.locator('main.wrap h1').innerText(), 'Math & Science Tools');
   });
 
