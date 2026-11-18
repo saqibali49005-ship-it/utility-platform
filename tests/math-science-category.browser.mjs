@@ -24,9 +24,9 @@ async function fresh(viewport = { width: 1365, height: 900 }) {
 try {
   await fresh();
   await check('Category page loads with canonical URL and search-focused metadata', async () => {
-    assert.equal(await page.title(), 'Math & Science Calculators | Time Math | ZemTools');
+    assert.equal(await page.title(), 'Math & Science Tools | ZemTools');
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://zemtools.com/math-science/');
-    assert.match(await page.locator('meta[name="description"]').getAttribute('content'), /time differences.*clock-time addition and subtraction.*significant figures/i);
+    assert.match(await page.locator('meta[name="description"]').getAttribute('content'), /\/numerical precision\.\*everyday calculations\.\*work scheduling\.\*production-yield/i/i);
     const description = await page.locator('meta[name="description"]').getAttribute('content');
     assert.equal(await page.locator('meta[property="og:description"]').getAttribute('content'), description);
     assert.equal(await page.locator('meta[name="twitter:description"]').getAttribute('content'), description);
@@ -41,46 +41,29 @@ try {
       return new URL(href, 'https://zemtools.com/math-science/').pathname;
     }));
     assert.deepEqual(targets, ['/calculator/', '/time-calculator/', '/business-hours-calculator/', '/tea-outturn-calculator/']);
-    assert.match(await cards.nth(1).innerText(), /time math.*time difference.*add and subtract/i);
+    assert.match(await cards.nth(1).innerText(), /clock-time arithmetic and duration planning/i);
   });
 
-  await check('Category guidance distinguishes clock-time math, business hours and significant figures', async () => {
-    const guide = await page.locator('#time-math-title').locator('..').innerText();
-    assert.match(guide, /7 hours 45 minutes/);
-    assert.match(guide, /customized weekly schedule|configured weekly schedule|configured schedule/i);
-    assert.match(guide, /least precise decimal place/);
-    assert.match(guide, /fewest significant figures/);
-    assert.equal(await page.locator('.category-faq details').count(), 5);
-    const teaFaq = page.locator('.category-faq details').last();
-    assert.match(await teaFaq.locator('summary').innerText(), /tea outturn/i);
-    assert.match((await teaFaq.locator('p').textContent()) || '', /made tea.*green leaf/i);
+  await check('Category overview stays broad and leaves detailed tool guidance to the individual pages', async () => {
+    const guide = await page.locator('.category-guide').innerText();
+    assert.match(guide, /focused tools.*numerical precision.*work scheduling.*production-yield planning/i);
+    assert.doesNotMatch(guide, /Time Calculator|Business Hours Calculator|Significant Figures Calculator|time difference/i);
+    assert.equal(await page.locator('.category-faq').count(), 0);
+    assert.equal(await page.locator('#time-math-title').count(), 0);
   });
 
-  await check('Guide links remain normal readable text instead of collapsing into narrow tool cards', async () => {
+  await check('Broad category overview remains readable without mobile horizontal overflow', async () => {
     for (const width of [390, 689, 768]) {
       await fresh({ width, height: 900 });
-      const guide = await page.locator('.category-guide > p').evaluate(el => ({
-        display: getComputedStyle(el).display,
-        fontSize: getComputedStyle(el).fontSize,
-        links: [...el.querySelectorAll(':scope > a')].map(a => ({
-          text: a.textContent.trim(),
-          display: getComputedStyle(a).display,
-          width: Math.round(a.getBoundingClientRect().width)
-        }))
-      }));
-      assert.equal(guide.display, 'block', `guide paragraph must remain a paragraph at ${width}px: ${JSON.stringify(guide)}`);
-      assert.ok(guide.links.every(link => link.display === 'inline'),
-        `guide links must remain inline at ${width}px: ${JSON.stringify(guide.links)}`);
-      const columns = await page.locator('.category-guide-grid').evaluate(el =>
-        getComputedStyle(el).gridTemplateColumns.trim().split(/\\s+/).length
-      );
-      assert.equal(columns, 1, `guide content should stack into one column at ${width}px`);
+      const guide = page.locator('.category-guide > p');
+      assert.equal(await guide.evaluate(el => getComputedStyle(el).display), 'block');
+      assert.equal(await guide.locator('a').count(), 0);
       const dimensions = await page.evaluate(() => ({
         client: document.documentElement.clientWidth,
         scroll: document.documentElement.scrollWidth
       }));
       assert.ok(dimensions.scroll <= dimensions.client + 1,
-        `guide causes horizontal overflow at ${width}px: ${JSON.stringify(dimensions)}`);
+        `category overview causes horizontal overflow at ${width}px: ${JSON.stringify(dimensions)}`);
     }
   });
 
@@ -88,6 +71,8 @@ try {
     const json = await page.locator('script[type="application/ld+json"]').first().textContent();
     const data = JSON.parse(json);
     assert.equal(data['@type'], 'CollectionPage');
+    assert.equal(data.name, 'Math & Science Tools | ZemTools');
+    assert.match(data.description, /numerical precision.*everyday calculations.*work scheduling.*production-yield/i);
     const urls = data.mainEntity.itemListElement.map(item => item.url);
     assert.deepEqual(urls, [
       'https://zemtools.com/calculator/',
