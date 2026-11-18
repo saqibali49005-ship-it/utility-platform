@@ -128,7 +128,7 @@ try {
     assert.equal(directory.status(), 200);
     const directoryHtml = await directory.text();
     assert.ok(directoryHtml.includes('/tea-outturn-calculator/'));
-    const directorySchemas = [...directoryHtml.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g)];
+    const directorySchemas = [...directoryHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
     const directorySchema = directorySchemas.map(match => JSON.parse(match[1])).find(item => item['@type'] === 'CollectionPage');
     assert.equal(directorySchema.mainEntity.numberOfItems, 24);
     assert.ok(directorySchema.mainEntity.itemListElement.some(item => item.url === 'https://zemtools.com/tea-outturn-calculator/'));
