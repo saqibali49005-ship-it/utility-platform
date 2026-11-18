@@ -11,7 +11,7 @@ const routes = [
   '/fence-calculator/', '/find-replace/', '/gravel-calculator/', '/paint-calculator/',
   '/paver-edge-restraint-calculator/', '/pilot-hole-calculator/', '/remove-line-breaks/',
   '/sod-staple-calculator/', '/sod-staple-spacing-guide/', '/text-cleaner/', '/time-calculator/',
-  '/uuid-generator-calculator/', '/wire-size-calculator/', '/word-counter/', '/404.html'
+  '/tea-outturn-calculator/', '/uuid-generator-calculator/', '/wire-size-calculator/', '/word-counter/', '/404.html'
 ];
 const viewports = [
   { name: 'mobile', width: 390, height: 844 },

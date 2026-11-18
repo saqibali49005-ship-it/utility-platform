@@ -243,7 +243,7 @@ function initUnifiedFooter(){
 function initReport(){
  if(!document.body.classList.contains('tool-page')||document.getElementById('reportProblemBtn'))return;
  if(!document.getElementById('reportProblemStyle')){
-  const st=document.createElement('style');st.id='reportProblemStyle';st.textContent='.report-problem-wrap{display:flex;justify-content:flex-end;align-items:center;width:100%;margin:18px 0 24px}.report-problem-btn{position:static;display:inline-flex;align-items:center;justify-content:center;min-height:40px;border:1px solid #c7d7ea;border-radius:999px;background:#fff;color:#0b2f66;padding:10px 14px;box-shadow:0 8px 24px rgba(15,23,42,.10);font:800 13px/1.1 system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer;transition:background .14s ease,border-color .14s ease}.report-problem-btn:hover,.report-problem-btn:focus{background:#f5f9ff;border-color:#8eb5df;outline:none}.report-problem-btn:focus-visible{box-shadow:0 0 0 3px rgba(39,120,234,.2),0 8px 24px rgba(15,23,42,.10)}@media(max-width:650px){.report-problem-wrap{margin:14px 0 20px}.report-problem-btn{padding:9px 12px;font-size:12px}}';document.head.appendChild(st);
+  const st=document.createElement('style');st.id='reportProblemStyle';st.textContent='.report-problem-wrap{display:flex;justify-content:flex-end;align-items:center;width:100%;max-width:1120px;box-sizing:border-box;margin:18px auto 24px;padding:0}.report-problem-btn{position:static;display:inline-flex;align-items:center;justify-content:center;min-height:40px;border:1px solid #c7d7ea;border-radius:999px;background:#fff;color:#0b2f66;padding:10px 14px;box-shadow:0 8px 24px rgba(15,23,42,.10);font:800 13px/1.1 system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer;transition:background .14s ease,border-color .14s ease}.report-problem-btn:hover,.report-problem-btn:focus{background:#f5f9ff;border-color:#8eb5df;outline:none}.report-problem-btn:focus-visible{box-shadow:0 0 0 3px rgba(39,120,234,.2),0 8px 24px rgba(15,23,42,.10)}@media(max-width:650px){.report-problem-wrap{margin:14px auto 20px}.report-problem-btn{padding:9px 12px;font-size:12px}}';document.head.appendChild(st);
  }
  const btn=document.createElement('button');btn.id='reportProblemBtn';btn.className='report-problem-btn';btn.type='button';btn.setAttribute('aria-label','Report a problem with this tool');btn.textContent='⚑ Report a problem';
  btn.addEventListener('click',()=>{
@@ -267,7 +267,11 @@ function initReport(){
  const main=document.querySelector('main');
  const toolLayout=main?.querySelector('.layout');
  if(toolLayout)toolLayout.insertAdjacentElement('afterend',reportWrap);
- else if(main)main.appendChild(reportWrap);
+ else if(main){
+  const footer=main.querySelector(':scope > footer');
+  if(footer)main.insertBefore(reportWrap,footer);
+  else main.appendChild(reportWrap);
+ }
  else document.body.appendChild(reportWrap);
 }
 function initAll(){initUnifiedHeader();initSearch();initSearchTracking();initUnifiedFooter();initReport();initToolCalculateTracking();initToolValidationTracking();}
