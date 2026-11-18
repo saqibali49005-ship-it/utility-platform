@@ -2059,3 +2059,42 @@ The only defensible build direction to test is a **project-level product and cos
 - The button still links directly to `/deck-joist-blocking-calculator/`. No calculator content, category guide copy, titles, metadata, canonicals, schema, navigation, or production files beyond this single category card were changed.
 - Updated the dedicated desktop/mobile Playwright regression test to assert the exact “Open calculator” label and the same direct destination.
 - **Status:** Staging branch updated; latest CI and Cloudflare preview rebuild pending. No production merge/deployment and no Google indexing request.
+
+
+## 2026-11-19 — Sitewide tool-keyword landing-page audit and Math & Science intent cleanup
+
+### Audit scope and source
+- Reviewed **398 final Google Search Console query × page rows** for **2026-08-15 through 2026-11-15** using the connected `sc-domain:zemtools.com` property.
+- Compared search queries landing on the homepage, All Tools URLs, all four category URLs, and relevant individual tool URLs against the current 24-tool sitemap/catalog.
+- Performed read-only URL Inspection for the Math & Science category, Time Calculator, Pilot Hole Size Calculator, Conduit Fill Calculator, legacy All Tools URL, legacy Energy & Electrical URL, and legacy calculator aliases.
+- Query rows are sampled/search-reported data, not an exhaustive list of every Google search. Low-impression terms can be omitted; absence of a row is not proof of no ranking or no search demand.
+
+### Findings
+- **Math & Science — confirmed category/tool intent overlap:** the category URL received `time difference calculator time math` (3 impressions, average position 9.3), `time math` (6 impressions, position 46.8), `calculations with time` (2 impressions, position 44.5), plus smaller broad calculation terms. The category had a highly specific `Time Math` title, time-focused description, a long guide repeating Time Calculator / Business Hours Calculator / Significant Figures Calculator use cases, and FAQs answering individual-tool tasks.
+- **Homepage:** non-branded query rows were `countersink angle calculator` (1 impression), `edgetape calculator` (2), and `pullbox calculator` (1). These do not correspond to an exact tool in the current 24-tool catalog; no homepage edit or attempt to redirect these queries to an unrelated tool was made.
+- **All Tools:** `countersink calculator` appeared once on the legacy `/tools.html` URL; `stave calculator` and `drum stave calculator` appeared once each on `/tools/`. The latter queries do not correspond to a current ZemTools tool. The `/tools.html` GSC inspection is stale (last crawl 2026-09-19) and still records the obsolete URL as Google canonical, while the repository already has a 301 rule to `/tools/`. No duplicate page or risky title changes were introduced.
+- **Energy & Electrical:** `electrical conduit fill calculator` had one impression on legacy `/energy-electrical.html`. GSC still showed an older 404 crawl (2026-10-11); the current `_redirects` file already maps it to `/energy-electrical/`. The dedicated `/conduit-fill-calculator/` page is indexed with its own correct canonical.
+- **Digital & Developer:** only branded query rows appeared for the category in this report; no evidence-supported category routing change was made.
+- **Home & Construction:** no category query row surfaced in this query/page report. The separate Deck Joist SERP observation remains a user-observed signal, but GSC did not return the exact `deck joist blocking calculator` query row. The earlier dedicated staging experiment remains the appropriate targeted response; no claim of a confirmed Google ranking replacement is made.
+- **Legacy individual-tool aliases:** `/calculator.html` and `/wire-size-calculator.html` are now classified by GSC as “Page with redirect” with the correct slash URL as Google-selected and declared canonical. `/paint-calculator.html` is still a stale indexed record from a 2026-09-19 crawl; the current 301 rule is already in `_redirects`. These are legacy URL refresh signals, not proof that a category page has replaced an individual tool.
+- URL Inspection confirmed both `/math-science/` and `/time-calculator/` are indexed and each has its correct self-canonical. The individual Time Calculator was crawled 2026-11-18T17:27:24Z; the category was crawled 2026-11-12T12:50:27Z.
+
+### Staging changes in this PR
+- **Math & Science category:** changed SEO title/OG/Twitter/CollectionPage name to `Math & Science Tools | ZemTools` and description to a broad directory description.
+- Replaced the elapsed-time / time-math intro with a general category introduction.
+- Shortened the Time Calculator and Business Hours card descriptions so they act as directory summaries, not detailed answers to their individual tasks. Kept all four calculator cards, headings, links, CollectionPage ItemList URLs and direct navigation intact.
+- Removed the category guide and FAQ block that duplicated time arithmetic, business-hours and significant-figures guidance already owned by the individual calculator pages; replaced it with one broad category overview.
+- Updated `tests/math-science-category.browser.mjs` to verify broad metadata/overview, preserved tool cards and canonical, CollectionPage URLs, mobile search/menu behavior and no horizontal overflow.
+- The earlier Deck Joist category paragraph cleanup and the user's requested “Open calculator” card label remain in this same unmerged staging PR; the dedicated routing regression test asserts the exact label and direct tool URL.
+
+### Deliberate non-changes
+- Did not edit the homepage or All Tools page based on unrelated/missing-catalog queries with very low impressions.
+- Did not modify Digital & Developer or Energy & Electrical category copy without a clear current-category query overlap signal.
+- Did not change individual calculator title/H1/canonical/schema or tool logic.
+- Did not alter redirect rules that are already present; the remaining old GSC records need a later crawl/read-only inspection.
+- No indexing request was submitted. No production merge or deployment has occurred.
+
+### Next verification
+- Run Foundation Check including updated Math & Science browser regression test.
+- Rebuild and inspect the current Cloudflare PR preview on desktop/mobile; verify all four Math & Science links still lead to their matching tools and that the tool pages remain unchanged.
+- After user review and explicit approval, merge/deploy only through the established production workflow. Later compare fresh GSC query × page data after Google has re-crawled the category; only then determine whether the wrong-URL impressions moved to the individual tool page.
