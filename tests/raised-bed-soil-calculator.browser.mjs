@@ -144,8 +144,9 @@ try {
     const schemaStart = directoryHtml.indexOf('<script type="application/ld+json">');
     const schemaEnd = directoryHtml.indexOf('</script>', schemaStart);
     const schema = JSON.parse(directoryHtml.slice(schemaStart + '<script type="application/ld+json">'.length, schemaEnd));
-    assert.equal(schema.mainEntity.numberOfItems, 23);
-    assert.ok(schema.mainEntity.itemListElement.some(item => item.url === 'https://zemtools.com/raised-bed-soil-calculator/'));
+    const directoryItems = schema.mainEntity.itemListElement;
+    assert.equal(schema.mainEntity.numberOfItems, directoryItems.length);
+    assert.ok(directoryItems.some(item => item.url === 'https://zemtools.com/raised-bed-soil-calculator/'));
 
     const sitemap = await page.request.get(`${baseUrl}/sitemap.xml`);
     assert.equal(sitemap.status(), 200);
