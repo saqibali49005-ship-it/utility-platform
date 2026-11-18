@@ -48,7 +48,7 @@ try {
     assert.equal(await page.locator('a[href*="agrilifeextension.tamu.edu"][href$="spreadercalibration.pdf"]').count(), 1);
   });
 
-  await check('category and all-tools discovery pages link this tool and directory schema matches 23 tools', async () => {
+  await check('category and all-tools discovery pages link this tool and directory schema count matches its items', async () => {
     const categoryResponse = await page.request.get(baseUrl + '/home-construction/');
     const categoryHtml = await categoryResponse.text();
     assert.equal(categoryResponse.status(), 200);
