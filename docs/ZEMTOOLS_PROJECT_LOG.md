@@ -2011,3 +2011,9 @@ The only defensible build direction to test is a **project-level product and cos
 - The strongest immediate next action is one manual Google Search Console URL Inspection live test followed by one Request indexing action, if the live test succeeds. The user must perform this action in the Search Console UI because the connected integration only reads URL Inspection state. Direct inspection URL: https://search.google.com/search-console/inspect?resource_id=sc-domain:zemtools.com&id=tADUup-vqp3u9UCTqja86Q&utm_medium=link&utm_source=api.
 - After Google records a crawl later than 2026-11-18 15:07:34 UTC, verify the indexed title/snippet where observable, then wait for a fuller post-change GSC window and compare the same query/page/country/device dimensions.
 - Only consider a new staging experiment if the actual displayed snippet shows a clear mismatch or later GSC queries/behavior demonstrate an unserved intent. No paid SEO credits, paid APIs, or paid services were used; no website or production code was changed.
+
+### User action confirmation — Google recrawl request submitted
+- User confirms they manually submitted the Google Search Console Request Indexing action for `https://zemtools.com/time-calculator/` after the live test workflow.
+- This is a request only, not confirmation that Google has crawled or indexed the updated metadata. Do not submit repeated requests.
+- Next verification: run read-only URL Inspection later and confirm `lastCrawlTime` is later than the 2026-11-18 metadata deployment, then inspect the displayed title/snippet where observable. Continue to compare a fuller, Pakistan-excluded GSC query/page/device window before deciding on any page changes.
+- No website, production code, metadata, or deployment change was made as part of this request action.
