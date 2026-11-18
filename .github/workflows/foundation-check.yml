@@ -29,6 +29,8 @@ jobs:
         run: node tests/mulch-calculator-engine.test.mjs
       - name: Run raised bed soil engine unit checks
         run: node tests/raised-bed-soil-engine.test.mjs
+      - name: Run tea outturn engine unit checks
+        run: node tests/tea-outturn-engine.test.mjs
       - name: Validate homepage site-name SEO signals
         run: node scripts/validate-site-name.mjs
       - name: Install Playwright
@@ -85,6 +87,8 @@ jobs:
         run: node tests/mulch-calculator.browser.mjs
       - name: Run raised bed soil calculator browser regression tests
         run: node tests/raised-bed-soil-calculator.browser.mjs
+      - name: Run tea outturn calculator browser regression tests
+        run: node tests/tea-outturn-calculator.browser.mjs
       - name: Run paint calculator browser regression tests
         run: node tests/paint-calculator.browser.mjs
       - name: Run business-hours calculator browser regression tests
