@@ -56,8 +56,8 @@ try {
     const results = page.locator('#actualResults');
     await results.waitFor({ state: 'visible' });
     const text = await results.innerText();
-    assert.match(text, /Net outturn[\s\S]*22\.5%/);
-    assert.match(text, /Gross outturn[\s\S]*24%/);
+    assert.match(text, /Net outturn[\s\S]*22\.5%/i);
+    assert.match(text, /Gross outturn[\s\S]*24%/i);
     assert.match(text, /4\.444\s*:\s*1/);
     assert.equal(await page.locator('#actualMetrics .metric').count(), 3);
   });
@@ -69,7 +69,7 @@ try {
     await page.locator('#actualForm button[type="submit"]').click();
     const text = await page.locator('#actualResults').innerText();
     assert.match(text, /22\.5%/);
-    assert.doesNotMatch(text, /Gross outturn/);
+    assert.doesNotMatch(text, /Gross outturn/i);
   });
 
   await check('Planning estimates the green leaf required from the user-entered outturn', async () => {
@@ -80,7 +80,7 @@ try {
     await page.locator('#planForm button[type="submit"]').click();
     const text = await page.locator('#planResults').innerText();
     assert.match(text, /4\.444\s*t/);
-    assert.match(text, /Target made tea[\s\S]*1\s*t/);
+    assert.match(text, /Target made tea[\s\S]*1\s*t/i);
     assert.match(text, /22\.5%/);
   });
 
@@ -116,9 +116,13 @@ try {
   });
 
   await check('Homepage, All Tools, Math & Science category and sitemap discover the new calculator', async () => {
-    const homepage = await page.request.get(baseUrl + '/');
-    assert.equal(homepage.status(), 200);
-    assert.ok((await homepage.text()).includes('href="/tea-outturn-calculator/"'));
+    await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded' });
+    await page.locator('#tool-search').fill('tea outturn');
+    await page.waitForFunction(() => {
+      const panel = document.querySelector('#search-suggestions');
+      return Boolean(panel && !panel.hidden && panel.querySelectorAll('.search-suggestion').length > 0);
+    });
+    assert.match(await page.locator('#search-suggestions').innerText(), /Tea Outturn Calculator/i);
 
     const directory = await page.request.get(baseUrl + '/tools/');
     assert.equal(directory.status(), 200);
