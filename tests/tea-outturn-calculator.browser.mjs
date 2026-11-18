@@ -126,7 +126,12 @@ try {
 
     const directory = await page.request.get(baseUrl + '/tools/');
     assert.equal(directory.status(), 200);
-    assert.ok((await directory.text()).includes('/tea-outturn-calculator/'));
+    const directoryHtml = await directory.text();
+    assert.ok(directoryHtml.includes('/tea-outturn-calculator/'));
+    const directorySchemas = [...directoryHtml.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g)];
+    const directorySchema = directorySchemas.map(match => JSON.parse(match[1])).find(item => item['@type'] === 'CollectionPage');
+    assert.equal(directorySchema.mainEntity.numberOfItems, 24);
+    assert.ok(directorySchema.mainEntity.itemListElement.some(item => item.url === 'https://zemtools.com/tea-outturn-calculator/'));
 
     const category = await page.request.get(baseUrl + '/math-science/');
     assert.equal(category.status(), 200);
