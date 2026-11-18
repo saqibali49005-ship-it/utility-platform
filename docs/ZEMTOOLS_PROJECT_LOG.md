@@ -3702,3 +3702,18 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - Current review preview: [Cloudflare Pages preview](https://22a7bf08.zemtools-review.pages.dev/tea-outturn-calculator/) and [isolated Workers preview](https://pr-113-utility-platform.saqibali49005.workers.dev/tea-outturn-calculator/).
 - Latest branch head at the time of this note is `dc2d1bcf7872feb3e642d4000da6bb4e0b3675e4`; the only change after the verified `f94cba5` revision is a wording-only test-label cleanup. Foundation Check #1251 and Cloudflare Preview #477 are still running for that exact head; do not mark this final revision complete until both finish successfully.
 - **Release gate:** PR #113 remains draft/open and unmerged; the workflow’s production deploy job was skipped. Review the preview first, then obtain separate explicit approval before any merge or production deployment. Keep the Tea Outturn search-volume figures labelled as unverified estimates, not measured demand.
+
+
+## 2026-11-18 — Final Tea Outturn revision verification
+
+- Final feature-branch head: `dc2d1bcf7872feb3e642d4000da6bb4e0b3675e4`.
+- [Foundation Check #1251](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44209956681): **success**. The full validation job completed with no failed steps.
+- [Cloudflare Preview #477](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44209956607): **success**. Configuration validation, isolated preview build, all five route checks, browser regressions, Lighthouse gates and preview URL publication completed successfully. The production `deploy` job was skipped.
+- Final Tea Outturn browser regression: **10 passed, 0 failed**. Spreader Calibration: 11 passed; Mulch Calculator: 12 passed; Raised Bed Soil Calculator: 14 passed.
+- Final Tea Outturn Lighthouse results at `dc2d1bc`:
+  - Mobile: Performance 100, Accessibility 100, Best Practices 100, SEO 100; LCP 1.0 s, CLS 0, TBT 30 ms, FCP 1.0 s.
+  - Desktop: Performance 100, Accessibility 96, Best Practices 100, SEO 100; LCP 0.3 s, CLS 0, TBT 0 ms, FCP 0.3 s.
+  - All configured thresholds passed.
+- Final review preview: [Tea Outturn Calculator — Cloudflare Pages](https://1b6a7557.zemtools-review.pages.dev/tea-outturn-calculator/) (branch preview: [experiment branch](https://experiment-tea-outturn-calcu.zemtools-review.pages.dev/tea-outturn-calculator/)); isolated Worker preview: [PR #113 staging](https://pr-113-utility-platform.saqibali49005.workers.dev/tea-outturn-calculator/).
+- PR [#113](https://github.com/saqibali49005-ship-it/utility-platform/pull/113) remains **open/draft/unmerged**. The experiment is fully validated in preview, not released. Do not merge or deploy until the user reviews this preview and gives separate explicit release approval.
+- Analytics interpretation remains unchanged: `tool_calculate` is a click-attempt signal. Successful-result `tool_action_success` tracking is still dependent on PR [#106](https://github.com/saqibali49005-ship-it/utility-platform/pull/106), which remains open/unmerged.
