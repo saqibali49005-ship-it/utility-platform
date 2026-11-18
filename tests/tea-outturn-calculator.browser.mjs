@@ -32,6 +32,9 @@ try {
     const description = await page.locator('meta[name="description"]').getAttribute('content');
     assert.ok(description.length >= 100 && description.length <= 180);
     assert.equal(await page.locator('meta[property="og:description"]').getAttribute('content'), description);
+    assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), await page.title());
+    assert.equal(await page.locator('meta[name="twitter:title"]').getAttribute('content'), await page.title());
+    assert.equal(await page.locator('meta[name="twitter:description"]').getAttribute('content'), description);
     const json = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes => nodes.map(node => JSON.parse(node.textContent)));
     assert.ok(json.some(item => item['@type'] === 'WebApplication'));
     assert.ok(json.some(item => item['@type'] === 'BreadcrumbList'));
