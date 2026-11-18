@@ -2038,7 +2038,7 @@ The only defensible build direction to test is a **project-level product and cos
 ### Staging implementation
 - **Branch:** `seo/deck-joist-search-intent-routing-2026-11-19`
 - Changed only the Home & Construction category's explanatory copy: removed the detailed Deck Joist Blocking description from the broader category overview.
-- Preserved the category card, visible tool heading, and direct “Open calculator” link to `/deck-joist-blocking-calculator/`.
+- Preserved the category card and visible tool heading, and changed its generic “Open calculator” action to the descriptive “Open Deck Joist Blocking Calculator” anchor pointing directly to `/deck-joist-blocking-calculator/`.
 - Did not change the dedicated calculator page, its title/meta/H1/canonical/schema/content, category title/description/canonical/schema, sitemap, redirects, navigation, or production.
 - Added a dedicated Playwright regression test for desktop/mobile category purpose, preserved direct tool link, and individual page self-canonical.
 - Added the new regression test to the Foundation Check workflow.
