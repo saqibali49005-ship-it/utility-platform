@@ -2017,3 +2017,36 @@ The only defensible build direction to test is a **project-level product and cos
 - This is a request only, not confirmation that Google has crawled or indexed the updated metadata. Do not submit repeated requests.
 - Next verification: run read-only URL Inspection later and confirm `lastCrawlTime` is later than the 2026-11-18 metadata deployment, then inspect the displayed title/snippet where observable. Continue to compare a fuller, Pakistan-excluded GSC query/page/device window before deciding on any page changes.
 - No website, production code, metadata, or deployment change was made as part of this request action.
+
+
+## 2026-11-19 — Deck Joist Blocking search-intent routing experiment
+
+### User goal
+- User observed a ZemTools result while researching `deck joist blocking calculator` and questioned why the broad Home & Construction category page could be surfaced instead of the dedicated calculator.
+- Goal: clarify search intent so the category page acts as a broad directory while the dedicated Deck Joist Blocking Calculator remains the intended landing page for the specific calculator task.
+
+### Evidence reviewed
+- Google Search Console URL Inspection (read-only):
+  - `https://zemtools.com/deck-joist-blocking-calculator/`: indexed; declared and Google-selected canonical both point to the individual calculator URL; mobile fetch successful; last crawl recorded as **2026-09-22T03:10:59Z**.
+  - `https://zemtools.com/home-construction/`: indexed; declared and Google-selected canonical both point to the category URL; mobile fetch successful; last crawl recorded as **2026-11-10T20:43:27Z**.
+- Individual tool page already has a dedicated title, H1, self-canonical, WebApplication structured data, worked example, usage instructions, formula notes, FAQs, and a category breadcrumb. Its existing title and content have been edited in prior commits; no repeat edit to the individual page is included in this experiment.
+- Category page's general “Choose a calculator for the project stage” explanatory paragraph repeated a specific sentence describing the Deck Joist Blocking Calculator in detail, in addition to the separate calculator card below. A current search result surfaced this explanatory sentence for the specific calculator query.
+- The category page already retains a dedicated Deck Joist Blocking Calculator card with a direct link to the individual URL. The All Tools page also links directly to the calculator.
+- Recent live search discovery showed the category page as a returned result for the query, but this does not establish its stable rank or prove that it is always the selected result. Search result ordering and snippets are query/location/device dependent.
+- GSC page-level data for 2026-08-15 to 2026-11-15: **148 impressions, 3 clicks, average position 7.1** for the individual calculator URL. These are page-level aggregates, not proof that the exact head term ranked at position 7.1. The query-filtered page report did not return query rows, so the precise query-to-URL mapping remains unknown.
+
+### Staging implementation
+- **Branch:** `seo/deck-joist-search-intent-routing-2026-11-19`
+- Changed only the Home & Construction category's explanatory copy: removed the detailed Deck Joist Blocking description from the broader category overview.
+- Preserved the category card, visible tool heading, and direct “Open calculator” link to `/deck-joist-blocking-calculator/`.
+- Did not change the dedicated calculator page, its title/meta/H1/canonical/schema/content, category title/description/canonical/schema, sitemap, redirects, navigation, or production.
+- Added a dedicated Playwright regression test for desktop/mobile category purpose, preserved direct tool link, and individual page self-canonical.
+- Added the new regression test to the Foundation Check workflow.
+- Updated this canonical log with the evidence and experiment scope.
+
+### Verification and current status
+- **Status:** In Progress — staging implementation prepared; CI and preview verification pending.
+- No production merge or deployment has occurred.
+- No Google indexing request was submitted.
+- Expected outcome is a clearer intent distinction, not a guaranteed ranking change. Google may still choose the category URL for some searches because the category necessarily lists the tool.
+- Next actions: inspect the PR diff, wait for Foundation Check and preview deployment, manually verify the category and individual tool on desktop/mobile, then show the user the preview. Production requires explicit user approval.
