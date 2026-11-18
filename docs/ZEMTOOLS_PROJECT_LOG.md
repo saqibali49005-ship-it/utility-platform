@@ -3648,3 +3648,39 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - Kenya Tea Board manual: https://teaboard.or.ke/images/downloads/manuals-handbooks/tea-cultivation-manual-for-good-agricultural-practices.pdf
 - Sri Lanka Tea Research Institute technical paper: https://dl.nsf.gov.lk/server/api/core/bitstreams/c8413e7e-337e-408d-839e-6ce5c0073cf0/content
 - TeaHQ green leaf vs made tea explainer: https://teahq.app/guides/green-leaf-and-made-tea
+
+
+## 2026-11-18 — User-approved Tea Outturn SEO experiment (build + preview)
+
+### Decision and learning objective
+- User explicitly approved building Tea Outturn despite the very small, unverified demand estimate, because the page can serve as a controlled test of ZemTools' technical implementation, functionality, internal discovery and ability to earn Google visibility for a specialist query.
+- This is a **single-page experiment**, not a claim that ranking for one low-volume phrase proves every part of the site's SEO or that future pages will rank automatically.
+- Keep the experiment global. The user did not restrict the target market to the US.
+
+### Implementation
+- Feature branch: \`experiment/tea-outturn-calculator-2026-11-18\`.
+- Draft PR: https://github.com/saqibali49005-ship-it/utility-platform/pull/113
+- New route: \`/tea-outturn-calculator/\`.
+- Existing category: Math & Science.
+- Added the tool to the central catalogue (therefore homepage / All Tools search and cards), Math & Science card and ItemList, sitemap, engine manifest and Foundation / browser test coverage.
+- Calculator has two modes:
+  1. Actual batch: green leaf weight + made tea weight, optional fired tea weight -> net outturn, optional gross outturn and green-leaf-to-made-tea ratio.
+  2. Production planning: target made tea + user-entered expected outturn -> required green leaf.
+- Supports kg, metric tonnes and lb; performs browser-side calculations without sending entered weights to a server.
+- Explicitly excludes farmer payments, statutory price sharing, taxes, quality grades and regulatory settlement.
+- No universal default is imposed. Page explains that outturn varies by season, leaf and factory practice, and asks users to use their own batch figures or expected rate.
+- Formula unit tests cover calculation, ratio, unit conversion, invalid/impossible weights, planning boundaries and optional fired-tea behavior.
+- Browser tests cover metadata/schema, visible FAQ alignment, outputs, errors, reset, catalogue/category/sitemap discovery, shared search, responsive widths and uncaught page errors.
+
+### QA / release state
+- The first Foundation runs caught a category FAQ assertion mismatch (test expectation / collapsed accordion text); the assertion was corrected to read the visible FAQ answer directly. Earlier engine unit checks and the catalogue/engine-manifest foundation checks passed.
+- A later preview run verified the Tea Outturn route returned successfully in the isolated Cloudflare Worker preview. Final full Foundation + preview browser + Tea-specific Lighthouse mobile/desktop checks are still pending on the latest branch revision; do not mark them passed until their workflow results are green.
+- The draft PR is unmerged. The production deploy job is configured to run only for an approved main-branch push or an explicitly confirmed production workflow dispatch; PR deploy job is skipped.
+- **No production page, main branch, live sitemap, DNS or live catalogue has been changed.** The route is only in the experiment branch/preview.
+- Production merge and release remain subject to a separate explicit user approval after preview, regression and Lighthouse review.
+
+### Experiment measurement plan after eventual release
+- Record the publish date and baseline all-country GSC data.
+- Review at 2, 4 and 8 weeks: indexing state, impressions, queries, average position, clicks, CTR, target-country mix and the page's own tool-use events where analytics is available.
+- Separate page-level technical/SEO signals from the business outcome (qualified visits and successful calculations). Very low search volume means the result may be informative about implementation quality but not statistically conclusive about overall site SEO.
+- Do not claim a ranking guarantee or use the rough 0–10 / 10–50 monthly ranges as measured search volumes.
