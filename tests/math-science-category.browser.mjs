@@ -32,12 +32,12 @@ try {
 
   await check('All three category cards link to their matching calculators', async () => {
     const cards = page.locator('main.wrap > .grid > .card');
-    assert.equal(await cards.count(), 3);
+    assert.equal(await cards.count(), 4);
     const targets = await cards.evaluateAll(nodes => nodes.map(node => {
       const href = node.querySelector('a.button').getAttribute('href');
       return new URL(href, 'https://zemtools.com/math-science/').pathname;
     }));
-    assert.deepEqual(targets, ['/calculator/', '/time-calculator/', '/business-hours-calculator/']);
+    assert.deepEqual(targets, ['/calculator/', '/time-calculator/', '/business-hours-calculator/', '/tea-outturn-calculator/']);
     assert.match(await cards.nth(1).innerText(), /time math.*time difference.*add and subtract/i);
   });
 
@@ -47,7 +47,8 @@ try {
     assert.match(guide, /customized weekly schedule|configured weekly schedule|configured schedule/i);
     assert.match(guide, /least precise decimal place/);
     assert.match(guide, /fewest significant figures/);
-    assert.equal(await page.locator('.category-faq details').count(), 4);
+    assert.equal(await page.locator('.category-faq details').count(), 5);
+    assert.match(await page.locator('.category-faq').innerText(), /tea outturn.*green leaf.*made tea/i);
   });
 
   await check('Guide links remain normal readable text instead of collapsing into narrow tool cards', async () => {
@@ -86,7 +87,8 @@ try {
     assert.deepEqual(urls, [
       'https://zemtools.com/calculator/',
       'https://zemtools.com/time-calculator/',
-      'https://zemtools.com/business-hours-calculator/'
+      'https://zemtools.com/business-hours-calculator/',
+      'https://zemtools.com/tea-outturn-calculator/'
     ]);
   });
 
