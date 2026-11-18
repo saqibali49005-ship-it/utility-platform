@@ -61,7 +61,7 @@ for (const entry of manifest.tools) {
 for (const tool of catalog) {
   assert.ok(manifestSlugs.has(tool.slug), `Catalog tool missing from engine manifest: ${tool.slug}`);
 }
-assert.equal(modulePaths.size, 5, "Expected five completed reusable calculation modules");
+assert.equal(modulePaths.size, 6, "Expected six completed reusable calculation modules");
 
 console.log(`PASS: engine manifest covers all ${catalog.length} catalog tools.`);
 console.log(`PASS: ${modulePaths.size} shared calculation modules exist; remaining tools are explicitly marked page-adapter.`);
