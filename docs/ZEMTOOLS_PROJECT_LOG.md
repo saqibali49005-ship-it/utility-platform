@@ -2098,3 +2098,67 @@ The only defensible build direction to test is a **project-level product and cos
 - Run Foundation Check including updated Math & Science browser regression test.
 - Rebuild and inspect the current Cloudflare PR preview on desktop/mobile; verify all four Math & Science links still lead to their matching tools and that the tool pages remain unchanged.
 - After user review and explicit approval, merge/deploy only through the established production workflow. Later compare fresh GSC query × page data after Google has re-crawled the category; only then determine whether the wrong-URL impressions moved to the individual tool page.
+
+
+## 2026-11-19 — Deck Joist Blocking keyword benchmark reconstruction
+
+- User requested a fresh keyword-selection-style deep analysis of `deck joist blocking calculator` as a reference specimen for future tool opportunities.
+- Added research-only benchmark: `docs/research/DECK_JOIST_BLOCKING_KEYWORD_BENCHMARK_2026-11-19.md`.
+- Verified original page creation commit: `104df8f8fbf0c4fc87af953b2292d7ca062baace`, 2026-09-19 07:32:40 UTC. Original page title/H1 targeted Deck Joist Blocking Calculator. No original September keyword-volume/KD/CPC/SERP selection export was found; historical selection metrics remain unknown.
+- Search Console page-level aggregate for 2026-08-15–2026-11-15: 148 impressions, 3 clicks, CTR 2.03%, average position 7.1. The date/page report returned 49 impression-bearing dates from 2026-09-23 to 2026-11-15; 47/49 daily page-average positions were 10 or better. These are all-country, all-query page aggregates, not exact-keyword or US-only metrics. Pakistan was not excluded in this extraction.
+- The reviewed query × page report did not surface a query row for the exact keyword/canonical page. Exact query demand and country share remain unknown.
+- User-observed US SERP: approximately desktop #2 and mobile #3 in an earlier check, then both #7–8 roughly one hour later; recorded as user observation, not an independent rank-tracker verification.
+- Qualitative competitors surfaced: DeckMath, VibeCalc, Handyman's Toolbox, SizeTheJob, and Free Lumber Calculator. Several already cover the blocking count/cut-length/material task; competition is not absent. No DA/DR/backlink or full top-10 comparison was purchased.
+- Recent forum discussions confirm recurring user questions about whether blocking is needed, row count/placement, and dimensions; this is qualitative evidence only, not search volume.
+- Code accuracy note: DeckMath's broad “span > 8 ft” requirement attributed to IRC R502.7.1 appears over-simplified/mismatched to the cited provision. Reviewed IRC R507.6.2 deck-joist lateral restraint language and AWC's d/b-ratio guidance; local adoption and design remain controlling. Do not make structural/code-compliance claims from this keyword research.
+- OpenSEO balance observed: 1 credit. No paid keyword metrics, KD, CPC, SERP-depth, competitor-domain or backlink credits were spent. Exact US volume/KD/CPC and reproducible top-10 rankings remain unverified.
+- **Decision:** retain this keyword as a rankability-focused benchmark specimen, not a proven high-volume/low-competition opportunity. Future matched keyword must be evaluated across volume/trend, KD, Ads competition/CPC, intent, SERP page/domain quality, user evidence, build feasibility, and category separation.
+- **Lock:** no edit to the Deck Joist page; no site code, content, metadata, links, sitemap, production or new-tool changes. Documentation/research only.
+- **Review branch:** `research/deck-joist-benchmark-2026-11-19`. Do not merge/deploy without normal user review.
+
+
+## 2026-11-19 — Final narrow-intent keyword strategy adopted
+
+### User decision
+- User approved the Deck Joist Blocking Calculator as the reference specimen for future keyword selection and confirmed that the current strategy applies to all future tool research until results justify a jointly agreed change.
+- Consider **all four existing categories equally**: Math & Science, Digital & Developer, Energy & Electrical, Home & Construction. Do not default to Home & Construction or constrain discovery to existing tool keyword patterns.
+- Future opportunities should be narrow, task-specific tool/calculator/generator queries with clear user intent. Competitors are allowed; we need a demonstrable SERP weakness or user-serving improvement, not an empty SERP.
+- The first matched experiment should be in a category different from Home & Construction to test transferability. Later research remains category-neutral.
+
+### Mandatory comparison against Deck Joist benchmark
+Compare future candidates on US search volume and trends, KD, CPC, Google Ads competition, intent, SERP composition/top-10 page quality, competitor/domain strength, real user problems, tool feasibility, safety/correctness and catalog distinctness.
+- Once Deck Joist's baseline US metrics are available from a free source, aim for approximate monthly volume within ±30%, KD within ±5 points from the same provider/method, and a comparable Google Ads competition tier. CPC is contextual and remains separate from organic KD.
+- Compare intent and SERP composition qualitatively; identical volume/KD does not imply equal rankability.
+- **Do not invent the missing Deck Joist baseline.** Its exact historic US volume/KD/CPC/Ads competition were not found in the original September 2026 selection record/current free data. Until reconstructed, no candidate may be claimed as a verified numeric match.
+
+### Competitor rule
+- Do not reject a candidate merely because direct competitors exist.
+- Require a concrete user-serving gap: mismatched intent, missing functionality/input/output, inaccurate or opaque assumptions, weak usability, stale/broken results, or a weaker/partial solution in a meaningful part of the top 10.
+- Do not use low domain authority or a small brand name alone as proof of a weak result.
+- Reject when current top-10 specialists already solve the task comprehensively and ZemTools has no credible differentiation.
+
+### Workflow and approval
+- Research a first-pass shortlist of 5–10 candidates across all categories.
+- Screen the candidates and present only the strongest 3–5 (or fewer / none) for joint discussion.
+- Explain each candidate in simple language: user task, why the phrase is narrow, demand evidence, competition/gap, intent, feasibility and unknowns.
+- Both user and assistant must agree before selecting a keyword for implementation.
+- Only after approval may one tool be built in an isolated branch/preview, tested and shown to the user. Production still requires explicit user approval.
+- Review actual results and change the strategy only after a results-based, joint decision.
+
+### Free-only policy remains binding
+- The 2026-11-17 zero-paid policy remains in force. No paid SEO credits, DataForSEO/OpenSEO keyword/SERP/backlink calls, paid crawlers, trials, subscriptions or upgrades.
+- Use free connected GSC/GA4, GitHub inventory/history, public web/SERP sources, public user discussions and free keyword reports.
+- US/English is the primary keyword research market. Continue excluding Pakistan from GSC/GA4 reporting.
+- State third-party public metrics as estimates with their provider, country, date and scope. Do not mix KD scales across providers.
+- Missing exact volume/KD/CPC/competition/backlink metrics remain **not verified / unavailable on free sources**. Never infer them from page impressions, rank snapshots or isolated forum questions.
+
+### First opportunity screen
+- Added `docs/research/ZEMTOOLS_NARROW_KEYWORD_STRATEGY_AND_SCREEN_2026-11-19.md` with the first cross-category shortlist: SQL IN Clause Generator, Vinegar Dilution Calculator, Battery Runtime Calculator, PV String Voltage Calculator, and LED Strip Voltage Drop Calculator.
+- Preliminary outcome: **no new tool selected or approved**. Vinegar Dilution is the only one with a public US related-keyword estimate surfaced (320 searches/month, KD 3 for the phrase in the parent dilution report's related-keyword table); this is not proven comparable to Deck Joist and has direct competitors/safety caveats. SQL IN Clause has strong narrow tool intent but no verified demand metric and multiple direct competitors. Remaining candidates are on hold for competition, scope, overlap, or correctness reasons.
+- Next research priority: reconstruct the Deck Joist US demand/KD/Ads baseline from a free source that can also score candidate phrases comparably. If unavailable, keep the metric gap explicit and do not force a candidate choice.
+
+### Lock and status
+- Deck Joist Blocking page remains locked for observation only.
+- No page/tool code, content, metadata, design, formula, link, category, sitemap, staging or production change is authorized by this strategy decision.
+- **Strategy status: FINAL FOR CURRENT PHASE.** Revisit only after evidence/results and mutual agreement.
+- Research report and benchmark documentation are in documentation-only PR #116; no merge/deployment is implied by this entry.
