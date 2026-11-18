@@ -1953,3 +1953,130 @@ The only defensible build direction to test is a **project-level product and cos
 - GA4 web-stream default URI is `https://www.zemtools.com`, while repository CNAME/canonical URLs use `zemtools.com` without www. Record as a non-blocking configuration discrepancy to verify; no setting or redirect changed. This does not itself prove broken tracking.
 - Measurement-health checks configuration only. It does not establish that current genuine production sessions are being captured, and it does not apply the project's Pakistan exclusion / production-host reporting guardrail. Continue to use production hostname + Pakistan exclusion for audience reporting.
 - No GA4 setting, event, custom definition, source, code or production configuration changed. This is an observation for a future separately approved task if real evidence shows a problem.
+
+## 2026-11-17 — Social channel setup and Windsor.ai free-trial handover
+
+### Purpose and channel strategy
+- Social distribution is a supporting acquisition channel for ZemTools, not a replacement for organic search.
+- Current priority order:
+  1. **Facebook** — primary publishing/community channel.
+  2. **Instagram** — supporting visual channel, using adapted versions of suitable Facebook content.
+  3. **Pinterest** — evergreen tool/problem-solving pins.
+  4. **Reddit** — selective, genuinely helpful participation; no spam or repetitive promotional posts.
+  5. **TikTok** — postponed for now.
+  6. **YouTube** — excluded in accordance with the user's stated preference.
+- Keep the audience/measurement objective aligned with the existing project rule: prioritize the intended non-Pakistan audience and exclude Pakistan from GA4/GSC reporting. Do not assume platform-level audience geography has been configured unless verified separately.
+- The ZemTools Facebook Page setup was previously reported as completed (Software Company category, website and page details). The publication status of the drafted introductory post is **not independently verified**; do not count it as published without checking the Page.
+
+### Windsor.ai — live connector verification on 2026-11-17
+- Re-checked the connected Windsor.ai sources using the live connector listing. The following accounts were returned:
+  - **Facebook Organic** — Page/account: ZemTools (account ID 1534483919742917). Available publishing actions returned: create_post, create_photo_post, and upload_photo.
+  - **Google Analytics 4** — account: Zemtools Website (property ID 563701545).
+  - **Google Search Console** — property: sc-domain:zemtools.com.
+- Instagram, Pinterest Organic and Reddit were **not present in the connected-account response** at this check. Authorization links had been prepared/shared earlier, but a prepared link is not proof of a completed connection.
+- This connector check confirms the connected accounts and the listed Facebook write actions only. It does not establish that every Page permission, inbox, comment, Instagram feature or platform capability is available.
+- No social post was created or published through Windsor.ai during this session. Before any future Windsor publishing action, show the complete final caption/text and the exact image/media to be used, then wait for the user's explicit approval. Never claim a post is live until the platform/tool confirms it.
+
+### Windsor.ai trial and free-only operating decision
+- User reported on **2026-11-17** that the Windsor.ai trial screen shows **25 days remaining**. This is a user-reported dashboard value; the connector API did not expose the trial start date or exact expiration timestamp. Do not convert the countdown into a guaranteed calendar expiry date without checking the account's Subscription Management screen.
+- The official Windsor.ai free-plan documentation reviewed on 2026-11-17 states that the first 30 days provide expanded capacity (10 data sources, 15 accounts and 5 destination tasks), after which the account steps down to **Forever Free**. Forever Free allows 1 data source, 1 account and 5 destination tasks; extra sources/accounts are paused rather than deleted. The free plan does not automatically turn into a paid subscription or charge the user.
+- Official references:
+  - https://windsor.ai/documentation/how-to-start-for-free/
+  - https://windsor.ai/pricing/
+  - https://windsor.ai/answers
+- The user explicitly chose to use the free trial only and **not purchase or upgrade**. When the extra capacity ends, the user's stated fallback is to publish manually on the social platforms rather than pay for a plan.
+- At the end of the trial, decide which single source/account (if any) should remain active on Forever Free. Do **not** disconnect, delete or switch any of the connected sources now; the choice has not been made. Preserve the distinction between social publishing needs (Facebook Organic) and ZemTools measurement needs (GA4/GSC).
+- Exact expiry/reminder date remains **unverified** until the Subscription Management page is checked. The user's 25-day remaining figure should be rechecked before scheduling or acting on a date.
+
+### Current status and anti-repetition guardrails
+- **Completed — Verified:** live Windsor connector snapshot confirms Facebook Organic / ZemTools, GA4 / Zemtools Website and GSC / sc-domain:zemtools.com; Facebook publishing action IDs are available.
+- **Decision recorded:** use free capacity only; do not upgrade or incur charges; switch to manual posting after the trial if necessary.
+- **Not verified / pending:** Instagram, Pinterest Organic and Reddit account connections; whether the Facebook introductory post was actually published; exact Windsor.ai trial expiry date; which single source/account should remain active on Forever Free.
+- **Not done:** no post was published in this session; no social account was removed; no Windsor plan/source setting was changed; no website code, analytics configuration, SEO setting, sitemap or production deployment was changed.
+- **Next action:** before the trial's extra capacity ends, check the exact Subscription Management date with the user, then make a deliberate source-retention decision. Meanwhile, prepare platform-appropriate content drafts and assets; require explicit user approval before publishing. If Windsor capacity is unavailable after downgrade, provide ready-to-post content for the user to publish manually.
+- This social/Windsor work is separate from the already merged PR #98 keyword-to-page audit. Do not repeat the 22-tool audit, index inspection or GA4 measurement-health check as part of routine social publishing work.
+
+### Handover / exact next action
+1. Continue from the verified connected Windsor accounts above; do not reconnect Facebook, GA4 or GSC unnecessarily.
+
+## 2026-11-17 — Pinterest board setup and first organic Pin published (user-reported)
+
+### Completed by the user
+- User created the five planned public Pinterest Business boards:
+  1. **Free Online Calculators**
+  2. **Home & Construction Calculators**
+  3. **Electrical & Engineering Tools**
+  4. **Writing & Productivity Tools**
+  5. **Time & Date Calculators**
+- User added the description to Board 1, later located the other created boards and added their descriptions. The user confirmed this setup was completed in chat.
+- A first Pin was prepared for **Free Online Calculators** using an original AI-generated vertical promotional graphic for ZemTools.
+- Pin metadata prepared:
+  - Title: **Free Online Calculators for Everyday Use**
+  - Description: “Need a quick calculation? Explore free online calculators for math, time, measurements and everyday tasks. Simple, practical and easy-to-use tools at ZemTools.”
+  - Alt text: “A collection of free online calculators for everyday math, time and measurement tasks at ZemTools.”
+  - Destination: https://zemtools.com/calculator/
+  - Board: **Free Online Calculators**
+  - Pinterest “Mark as AI-Modified” was enabled; “This Pin includes an AI-generated person” remained unchecked because no AI-generated person was depicted.
+- User explicitly reported pressing **Publish**. Record the Pin as **Published — user-reported; not independently verified through Pinterest analytics/profile readback yet**. Do not claim independent platform verification or infer impressions/clicks.
+- No Pins have yet been confirmed on the other four boards.
+
+### Workflow / anti-repetition
+- First Pinterest native-site publishing workflow was completed with step-by-step user guidance. User published manually; no Windsor or third-party Pinterest publishing automation was used.
+- Keep the existing rule: Pinterest publishing remains native/manual because the connected Windsor Pinterest integration has no write actions and Pinterest policy prohibits unapproved automation.
+- Do not recreate this first Pin. First verify that the published Pin is visible on the board/profile before preparing another.
+- The generated artwork is a promotional concept, not a literal screenshot of the live website. Do not describe the displayed laptop UI as an exact verified product screenshot.
+- The destination /calculator/ is present in the verified main-branch sitemap checked on 2026-11-17.
+
+### Next action
+1. Ask the user to open **Free Online Calculators** and confirm the Pin appears (or review Pinterest profile/Pin read data if the connected read-only integration exposes the new Pin).
+2. Once confirmed, prepare one distinct Pin for **Home & Construction Calculators**, using a relevant verified live URL and a fresh original 2:3 creative. Do not reuse the same graphic/copy with only a changed title.
+3. Add the remaining boards' Pins gradually, ensuring each Pin solves the board's topic and links to an exact current sitemap URL. No duplicate Pins, keyword stuffing or misleading claims.
+4. Keep Facebook/Pinterest cadence and all free-only / no-paid-spend rules unchanged.
+
+### Scope
+- User-created Pinterest boards and the first Pin only.
+- No website source code, sitemap, SEO metadata, analytics configuration, GitHub production code, deployment or live website content was changed by this social task.
+- This is a documentation-only update on the existing PR #104 branch; do not merge PR #104 without explicit user approval.
+
+## 2026-11-17 — Three-month growth reality check (fresh GSC / GA4 evidence)
+
+### Scope and date limits
+- User asked whether the site is making meaningful progress after nearly three months. Reviewed current connected Google Search Console and GA4 through the free Windsor.ai connection.
+- GSC property: `sc-domain:zemtools.com`; Search type: Web; country filter excludes Pakistan; requested report window **2026-10-18 to 2026-11-14** (28 days; latest available complete dates in this pull).
+- GA4 property: `563701545` (`Zemtools Website`); hostname filter exactly `zemtools.com`; country filter excludes Pakistan; requested **2026-10-18 to 2026-11-16**, but the connector returned only **2026-11-11 to 2026-11-15** (5 days).
+- Windsor.ai current trial/free data access rejected dates older than the last 30 days. Do not claim a fresh 90-day re-analysis from this connector; historical baselines below come from prior verified project-log entries.
+
+### Search Console — current 28-day evidence
+- Date-and-country dimension pull returned **1,266 impressions and 4 clicks** (CTR approximately **0.32%**), with impression-weighted average position approximately **45.45**.
+- United States alone: **659 impressions, 3 clicks** (CTR approximately **0.46%**), impression-weighted average position approximately **43.59**. This confirms some US search visibility, but the average ranking depth is weak.
+- Matched 14-day comparison in the date/country pull:
+  - **2026-10-18 to 2026-10-31:** 111 impressions, 2 clicks, weighted average position approximately 12.21.
+  - **2026-11-01 to 2026-11-14:** 1,155 impressions, 2 clicks, weighted average position approximately 48.64.
+- Interpretation: impressions expanded sharply in the second half, but clicks did not increase and the weighted average position became much weaker. This is more consistent with Google testing/showing the site for a broader set of lower-ranking queries than with established organic growth. Do not present the impression spike as a ranking breakthrough.
+- Query-dimension pull returned 779 impressions; page-dimension pull returned 783 impressions, each with 0 clicks, while the date/country aggregate returned 1,266 impressions and 4 clicks. The dimension totals do not reconcile; do not add them together or claim the available query/page rows allocate all clicks. Treat query/page breakdowns as incomplete and retain the date/country aggregate as the headline visibility view.
+- Leading query examples from the returned query rows: `time calculator` (59 impressions, avg position ~36.3); `wire size calculator` (33, ~55.5); `wire calculator` (24, ~67.3); `cable size calculator` (19, ~66.1); `cable sizing calculator` (18, ~75.6). Most volume is not yet near page one.
+- A small set of query rows showed average positions 1–10, but each had only 1–2 impressions (examples included `time calculator b`, `workday calculator`, and `wire gauge calculator 12v`). These are discovery hints, not stable rankings or proof of repeatable demand.
+- In the page-dimension results, `wire-size-calculator` showed 503 impressions (avg position ~73.8) and `time-calculator` 179 (avg position ~41.5). These values are page-dimension sample rows and are not a substitute for the date/country aggregate because the reporting dimensions do not reconcile.
+
+### GA4 — measurement caution
+- Five-day returned period (2026-11-11 to 2026-11-15): **130 sessions / 130 active users; 4 engaged sessions** (approximately 3.1% engagement rate).
+- Session source/medium returned 127 `(direct) / (none)`, 1 `google / organic`, 1 `chatgpt.com / ai-assistant`, and 1 staging-host referral. Attribution is therefore not yet reliable enough to evaluate organic acquisition confidently.
+- GA4 event report showed **62 `tool_calculate` events from 19 active users**, plus 3 `tool_generate` events from 1 active user. However the registered custom dimensions `tool_name`, `tool_path` and `action_type` returned `(not set)` in these event rows. Event instrumentation is incomplete for identifying which tools/actions are being used.
+- Country mix in this five-day GA4 report was led by Singapore (51 sessions), Japan (42), South Korea (12), while the United States showed 6 sessions. This is not evidence of a strong US audience yet.
+- Because the returned window is short, most sessions are labelled Direct, engagement is very low, and custom event parameters are missing, **do not describe the 130 sessions or 62 calculation events as verified genuine customer growth**. They may include automated, test or other low-quality activity; the cause is not established.
+
+### Existing technical baseline
+- The 2026-11-17 free GSC URL Inspection of the 22 tool URLs returned **22/22 PASS / indexed**, robots allowed, fetch successful and Google-selected canonical matching the declared canonical. This supports that indexing/canonical basics are not the main current blocker. It does not prove ranking, traffic or mobile usability approval.
+
+### Overall verdict
+- **Status: Early visibility / discovery; meaningful organic traction not yet demonstrated.**
+- Positive signal: Google is surfacing pages for a wider set of searches and there are 659 US impressions / 3 US clicks in the current 28-day date-country view. The 22/22 tool URL inspection is also a sound technical baseline.
+- Negative / unresolved signal: only 4 non-Pakistan clicks in the 28-day date-country view; most leading query examples rank well beyond page one; the largest impression expansion came with a worse average position; GA4 source attribution and tool-event dimensions are incomplete.
+- Nearly three months is not sufficient by itself to declare failure, but age alone is not evidence of success. Google says search improvements can take from days to several months and recommends waiting a few weeks to assess impact; outcomes are not guaranteed. Official guidance: https://developers.google.com/search/docs/appearance/core-updates and https://developers.google.com/search/docs/fundamentals/seo-starter-guide.
+
+### Decision / anti-repetition / next action
+- **Do not launch another round of generic SEO edits or add tools simply to increase page count.** Keep recently changed pages in their agreed observation freeze (including Time Calculator, Wire Size, Conduit Fill, Business Hours, Duplicate Line Remover and other recently worked pages). Fence/Gravel remain protected from generic repetition.
+- Next justified work is a narrowly scoped measurement diagnosis: determine why GA4 `tool_name`, `tool_path` and `action_type` are `(not set)` for `tool_calculate`; verify which production events represent real successful interactions; and improve attribution only after inspecting current code/GA4 config. Any code change must follow the existing branch/PR/preview process and no production change without approval.
+- Continue GSC monitoring using matched complete 28-day comparisons, country filter excluding Pakistan. Evaluate query/page movement and clicks rather than celebrating raw impressions alone. Do not overreact to one- or two-impression position rows.
+- This was a read-only analytics review plus a documentation entry. No website source code, SEO metadata, analytics configuration, sitemap, ads configuration, deployment or production setting was changed.
+- Documentation-only update on the existing PR #104 branch. Do not merge PR #104 without explicit user approval.
