@@ -51,7 +51,9 @@ try {
     assert.match(guide, /least precise decimal place/);
     assert.match(guide, /fewest significant figures/);
     assert.equal(await page.locator('.category-faq details').count(), 5);
-    assert.match(await page.locator('.category-faq').innerText(), /tea outturn.*made tea.*green leaf/i);
+    const teaFaq = page.locator('.category-faq details').last();
+    assert.match(await teaFaq.locator('summary').innerText(), /tea outturn/i);
+    assert.match(await teaFaq.locator('p').innerText(), /made tea.*green leaf/i);
   });
 
   await check('Guide links remain normal readable text instead of collapsing into narrow tool cards', async () => {
