@@ -156,15 +156,38 @@ try {
     assert.match(await page.locator('#toolHeaderSearchResults').innerText(), /Tea Outturn Calculator/);
   });
 
-  await check('Mobile, tablet and desktop layouts retain the shared header and avoid horizontal overflow', async () => {
+  await check('Mobile, tablet and desktop layouts align content, place Report a problem above the footer and avoid overflow', async () => {
+    await page.waitForSelector('.report-problem-wrap #reportProblemBtn');
     for (const width of [390, 768, 1365]) {
       await page.setViewportSize({ width, height: 900 });
       await fresh();
-      const dimensions = await page.evaluate(() => ({
-        client: document.documentElement.clientWidth,
-        scroll: document.documentElement.scrollWidth
-      }));
-      assert.ok(dimensions.scroll <= dimensions.client + 1, width + 'px horizontal overflow: ' + JSON.stringify(dimensions));
+      const state = await page.evaluate(() => {
+        const report = document.querySelector('.report-problem-wrap');
+        const panel = document.querySelector('.tea-page > .panel');
+        const footer = document.querySelector('.tea-page > footer');
+        const reportRect = report?.getBoundingClientRect();
+        const panelRect = panel?.getBoundingClientRect();
+        const footerRect = footer?.getBoundingClientRect();
+        return {
+          client: document.documentElement.clientWidth,
+          scroll: document.documentElement.scrollWidth,
+          reportLeft: reportRect?.left,
+          reportRight: reportRect?.right,
+          reportBottom: reportRect?.bottom,
+          panelLeft: panelRect?.left,
+          panelRight: panelRect?.right,
+          footerTop: footerRect?.top,
+          footerLeft: footerRect?.left,
+          footerRight: footerRect?.right,
+          reportBeforeFooter: Boolean(report && footer && (report.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING))
+        };
+      });
+      assert.ok(state.scroll <= state.client + 1, width + 'px horizontal overflow: ' + JSON.stringify(state));
+      assert.ok(state.reportBeforeFooter, width + 'px Report a problem must appear before the footer');
+      assert.ok(Math.abs(state.reportLeft - state.panelLeft) <= 1, width + 'px Report a problem left alignment mismatch: ' + JSON.stringify(state));
+      assert.ok(Math.abs(state.reportRight - state.panelRight) <= 1, width + 'px Report a problem right alignment mismatch: ' + JSON.stringify(state));
+      assert.ok(state.footerTop >= state.reportBottom, width + 'px footer overlaps Report a problem: ' + JSON.stringify(state));
+      assert.ok(state.footerLeft >= -1 && state.footerRight <= state.client + 1, width + 'px footer exceeds viewport: ' + JSON.stringify(state));
       assert.equal(await page.locator('#toolHeaderSearch').count(), 1);
       assert.equal(await page.locator('#toolHeaderMenu').count(), 1);
     }
