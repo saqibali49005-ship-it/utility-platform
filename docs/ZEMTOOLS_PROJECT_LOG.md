@@ -1983,3 +1983,31 @@ The only defensible build direction to test is a **project-level product and cos
 - This is an **observation hold**, not a claim that CTR has improved. No new website, repository, sitemap, DNS, analytics or production changes are authorized by this decision.
 - No paid SEO credits or paid SERP/API calls used.
 
+## 2026-11-18 — Time Calculator CTR investigation follow-up (read-only)
+
+### Google index freshness — key finding
+- Read-only URL Inspection for `https://zemtools.com/time-calculator/` returned **PASS / Submitted and indexed**, robots allowed, indexing allowed, page fetch successful, and Google-selected canonical equal to the declared canonical.
+- Google reports `lastCrawlTime=2026-11-09T15:16:06Z`, crawled as MOBILE. This is **before** the PR #114 metadata deployment on 2026-11-18 at 15:07:34 UTC. Therefore the latest indexed version known to URL Inspection predates the new title and meta description; their appearance in Google results has not yet been verified.
+- Mobile usability verdict remains `VERDICT_UNSPECIFIED`; do not claim mobile usability approval. Breadcrumb enhancement reports PASS but contains an unnamed item; no ranking benefit is claimed.
+- A fresh index inspection is not a live test and does not submit a Google recrawl request. OpenSEO's connected Search Console tools are read-only for URL inspection; the assistant cannot click Google's Request indexing control through this connection.
+- Google documentation says a URL recrawl can take days to weeks, a request is not guaranteed, and repeatedly submitting the same URL does not make it crawl faster. A single manual Request indexing action is reasonable after the live test succeeds; do not repeat it. Official guidance: https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl and https://support.google.com/webmasters/answer/12482179.
+
+### Fresh GSC CTR/device slice
+- Property `sc-domain:zemtools.com`; Web search; query `time calculator`; page `https://zemtools.com/time-calculator/`; dates 2026-11-17 to 2026-11-18 (Pacific Time); country excluded Pakistan.
+- US-only: 250 impressions, 0 clicks, average position 4.6. Device split: desktop 183 impressions / 0 clicks / average position about 4.1; mobile 67 impressions / 0 clicks / average position about 6.0.
+- These latest observations are very short and recent; 18 November data is incomplete. They are a diagnostic signal, not a stable CTR verdict or proof that each user saw the result.
+- Earlier fully processed GSC window 2026-08-15 to 2026-11-15 showed the exact query/page at 80 impressions, 1 click, 1.25% CTR, average position 35.4. Do not mix this long window with the Nov 17–18 visibility spike; they represent different ranking periods.
+
+### Free competitor review — findings and limitations
+- Free public US keyword/SERP snapshot updated 2026-11-07 listed Calculator.net, CalculatorSoup, CalculateHours, Timeanddate and OmniCalculator among the leading results. This is a third-party snapshot, not a verified personalized US Google desktop/mobile screenshot and predates the Nov 17–18 GSC spike: https://www.kwstrends.com/keywords/us/time-calculator.
+- Official Calculator.net page offers add/subtract time from a date and expression-based time arithmetic: https://www.calculator.net/time-calculator.html.
+- CalculatorSoup's Hours Calculator provides an explicit break-deduction input; its Work Hours Calculator adds weekly work-hour totals and break inputs: https://www.calculatorsoup.com/calculators/time/hours.php and https://www.calculatorsoup.com/calculators/time/work-hours-calculator.php.
+- CalculateHours provides time addition, time-between-hours, and time-between-dates interfaces: https://www.calculatehours.com/Time_Calculator.html.
+- ZemTools already supports time duration, add/subtract clock time, and multiple duration totals. Unpaid breaks can already be entered as negative rows in Add / Subtract Durations; the page also explains this. Therefore a standalone break feature would overlap existing functionality and has not been justified by GSC query demand.
+- The Time Calculator page source currently has an additional "Related tools" section and a separate "Related Tools" card, both pointing only to Business Hours Calculator. This is a possible presentation duplication, but it is not a demonstrated cause of the CTR problem and is not changed in this task.
+
+### Decision
+- **Keep OBSERVATION HOLD. No title, meta description, H1, visible copy, internal link, schema, favicon, feature, tool logic, or production change.**
+- The strongest immediate next action is one manual Google Search Console URL Inspection live test followed by one Request indexing action, if the live test succeeds. The user must perform this action in the Search Console UI because the connected integration only reads URL Inspection state. Direct inspection URL: https://search.google.com/search-console/inspect?resource_id=sc-domain:zemtools.com&id=tADUup-vqp3u9UCTqja86Q&utm_medium=link&utm_source=api.
+- After Google records a crawl later than 2026-11-18 15:07:34 UTC, verify the indexed title/snippet where observable, then wait for a fuller post-change GSC window and compare the same query/page/country/device dimensions.
+- Only consider a new staging experiment if the actual displayed snippet shows a clear mismatch or later GSC queries/behavior demonstrate an unserved intent. No paid SEO credits, paid APIs, or paid services were used; no website or production code was changed.
