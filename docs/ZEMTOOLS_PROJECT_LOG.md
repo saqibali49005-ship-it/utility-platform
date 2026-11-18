@@ -2038,9 +2038,9 @@ The only defensible build direction to test is a **project-level product and cos
 ### Staging implementation
 - **Branch:** `seo/deck-joist-search-intent-routing-2026-11-19`
 - Changed only the Home & Construction category's explanatory copy: removed the detailed Deck Joist Blocking description from the broader category overview.
-- Preserved the category card, visible tool heading, and existing generic “Open Tool” action label. The link still points directly to `/deck-joist-blocking-calculator/`; no sitewide button-label changes are needed.
+- Preserved the category card, visible tool heading, and direct link to `/deck-joist-blocking-calculator/`. The button label was initially left as “Open Tool”; a user clarification later requested matching the sibling Home & Construction cards’ “Open calculator” label (see the follow-up entry below).
 - Did not change the dedicated calculator page, its title/meta/H1/canonical/schema/content, category title/description/canonical/schema, sitemap, redirects, navigation, or production.
-- Added a dedicated Playwright regression test for desktop/mobile category purpose, preserved direct calculator link with the standard “Open Tool” label, and individual page self-canonical.
+- Added a dedicated Playwright regression test for desktop/mobile category purpose, preserved direct calculator link with the category-consistent “Open calculator” label, and individual page self-canonical.
 - Added the new regression test to the Foundation Check workflow.
 - Updated this canonical log with the evidence and experiment scope.
 
@@ -2050,3 +2050,12 @@ The only defensible build direction to test is a **project-level product and cos
 - No Google indexing request was submitted.
 - Expected outcome is a clearer intent distinction, not a guaranteed ranking change. Google may still choose the category URL for some searches because the category necessarily lists the tool.
 - Next actions: inspect the PR diff, wait for Foundation Check and preview deployment, manually verify the category and individual tool on desktop/mobile, then show the user the preview. Production requires explicit user approval.
+
+
+## 2026-11-19 — Deck Joist category button label consistency correction
+
+- User clarified that calculator cards within the Home & Construction category use the “Open calculator” action label, unlike the generic “Open Tool” label used on Home and All Tools.
+- Updated only the Deck Joist Blocking Calculator card button on the Home & Construction category page from “Open Tool” to “Open calculator”, matching its neighboring calculator cards.
+- The button still links directly to `/deck-joist-blocking-calculator/`. No calculator content, category guide copy, titles, metadata, canonicals, schema, navigation, or production files beyond this single category card were changed.
+- Updated the dedicated desktop/mobile Playwright regression test to assert the exact “Open calculator” label and the same direct destination.
+- **Status:** Staging branch updated; latest CI and Cloudflare preview rebuild pending. No production merge/deployment and no Google indexing request.
