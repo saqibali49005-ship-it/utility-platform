@@ -2162,3 +2162,35 @@ Compare future candidates on US search volume and trends, KD, CPC, Google Ads co
 - No page/tool code, content, metadata, design, formula, link, category, sitemap, staging or production change is authorized by this strategy decision.
 - **Strategy status: FINAL FOR CURRENT PHASE.** Revisit only after evidence/results and mutual agreement.
 - Research report and benchmark documentation are in documentation-only PR #116; no merge/deployment is implied by this entry.
+
+
+## 2026-11-19 — Free Deck Joist metric reconstruction and matched-candidate follow-up
+
+### Closest public benchmark data found
+- KWS Trends US `deck calculator` report (updated 2026-11-14) lists related phrases:
+  - `deck joist span calculator`: 10 estimated monthly searches, KD 16.
+  - `decking joist spacing calculator`: 10 estimated monthly searches, KD 16.
+- These are adjacent long-tail deck-joist queries, **not** the exact `deck joist blocking calculator` phrase. They may only be treated as a provisional neighbor proxy.
+- The same broad parent `deck calculator` has 8,900 estimated monthly US searches, KD 38, CPC $2.39 and Google Ads competition index 37/100 medium. Do not substitute these broad parent metrics for the narrow blocking query.
+- Exact Deck Joist phrase volume/KD/CPC/Ads competition remains unavailable in free public records and the original September 2026 selection record.
+
+### GSC reconciliation
+- Page-level canonical URL aggregate, 2026-08-15–2026-11-15: 148 impressions, 3 clicks, 2.03% CTR, average position 7.1.
+- Date/page report returned 49 impression-bearing dates from 2026-09-23–2026-11-15; 47/49 page-level daily averages were position 10 or better.
+- This extraction is all-query/all-country (Pakistan not excluded). It is not exact-query volume or US-only ranking. The Pakistan-excluded query × page report did not surface the exact primary query row. Do not infer volume from impressions or average position.
+- User-observed US desktop/mobile ranking remains an observation, not independent rank-tracker history.
+
+### Candidate recheck
+- **Java Regex Generator (Digital & Developer):** KWS Trends parent `regex generator` report lists `java regex generator` as a related phrase at 10 estimated US searches/month, but no KD or CPC. Parent `regex generator` is 2,400 searches/month, KD 28, CPC $4.05 and must not be copied to the Java-specific phrase. Broad regex SERP contains established/specialist pages, and a Java-specific tool exists at Wand.Tools; exact Java-query US SERP still needs direct verification. Conditional research lead only; not approved.
+- **SQL IN Clause Generator:** no free exact US volume/KD found. Many direct tools already have local processing, quote escaping, deduplication, chunking, dialect, parameterized output and null/empty handling. No defensible gap established; hold/reject as matched candidate.
+- **Vinegar Dilution Calculator:** public KWS related-keyword estimate 320 US searches/month, KD 3, no CPC shown. This is roughly 32× the 10-search neighbor proxy, not a numeric match. Direct competitors already provide dedicated calculators and chemical safety guidance. Reject as matched candidate under the current narrow-volume strategy.
+- **Battery Runtime Calculator:** no exact public US volume/KD found; direct tools exist and accuracy requires chemistry/rate/cutoff/temperature/load assumptions. Hold.
+- **PV String Voltage Calculator:** no exact public US volume/KD found; multiple specialist calculators exist and structural/electrical safety boundaries are significant. Hold.
+- **LED Strip Voltage Drop Calculator:** no exact public US volume/KD found; DENO already provides a detailed multi-topology model, and the task partly overlaps the existing Wire Size & Voltage Drop Calculator. Hold/reject.
+
+### Decision
+- **No new candidate passes all gates and no new tool is approved.** This is a valid outcome; do not lower the standard to force a selection.
+- Java Regex Generator is the next conditional lead to investigate because its public related-keyword volume (10/month) matches the only nearby measurable Deck Joist proxy and the user intent is tool-specific. It still lacks KD and an exact-query SERP gap.
+- Continue cross-category research. The exact Deck Joist volume and KD must remain marked unknown until a free source supplies the exact phrase. No paid metrics or paid SERP calls were used.
+- Full report: `docs/research/DECK_JOIST_FREE_METRIC_RECONSTRUCTION_AND_MATCHED_SCREEN_2026-11-19.md`.
+- **Lock:** no Deck Joist page edits, no new code/page/content/metadata/internal links/category/sitemap/production changes. Research only.
