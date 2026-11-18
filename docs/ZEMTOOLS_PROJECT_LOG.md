@@ -3752,3 +3752,22 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - Latest feature revision with the complete fix and regression assertions: `3246b98d0f96ad1f63bbf260d9a7c8ecb9450d4a`.
 - Validation for that exact revision is in progress: Foundation Check #1259 (run [44214384062](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44214384062)) and Cloudflare Preview #485 (run [44214384323](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44214384323)). Do not mark the layout fix fully verified until the Tea browser regression and full preview/Foundation runs complete successfully.
 - No production merge, deployment, DNS or production configuration change was made. Keep the separate explicit user-approval release gate for PR #113.
+
+## 2026-11-18 — Tea Outturn alignment fix: final verification
+
+- Final feature branch head: `c3bf34c3e67d15b069edcbd697bba3bd5ec6ee90`.
+- Tea Outturn browser regression on the final revision: **10 passed, 0 failed**. The responsive alignment test explicitly asserts at 390px mobile, 768px tablet and 1365px desktop that:
+  - no horizontal overflow occurs;
+  - the Report a problem control is in the DOM before the footer;
+  - the control's left/right edges align with the calculator panel;
+  - footer begins after the control and does not overlap it;
+  - footer inner content edges align with the calculator panel.
+- Foundation Check #1261, run [44214889317](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44214889317): **success, 50/50 steps, zero failed steps**.
+- Cloudflare Preview #487, run [44214888508](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44214888508): **success, 26/26 steps**. All five route checks, browser regressions and Lighthouse gates completed successfully. Production `deploy` job was skipped.
+- Final Tea Outturn Lighthouse:
+  - Mobile: Performance 100, Accessibility 96, Best Practices 100, SEO 100; LCP 1.0 s, CLS 0, TBT 30 ms, FCP 1.0 s.
+  - Desktop: Performance 100, Accessibility 96, Best Practices 100, SEO 100; LCP 0.3 s, CLS 0, TBT 0 ms, FCP 0.3 s.
+  - All configured thresholds passed.
+- An immediately preceding Lighthouse run had a transient desktop Best Practices score of 77. The diagnostic rerun on the final revision returned 100/100 for both mobile and desktop Best Practices; no reproducible failing audit remained. The diagnostic output addition in `.github/workflows/cloudflare-production-deploy.yml` remains useful if a future run drops below threshold.
+- Final isolated preview URL: https://pr-113-utility-platform.saqibali49005.workers.dev/tea-outturn-calculator/
+- PR #113 remains **open/draft/unmerged**. No production deploy, merge, DNS or production setting change was made. User review and separate explicit approval are still required before release.
