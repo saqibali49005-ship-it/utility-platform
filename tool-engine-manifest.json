@@ -5,6 +5,13 @@
   "note": "Public descriptive inventory only; not an access-control mechanism. Extracted modules share execute(request) and contractVersion 1. No API, authentication, billing, or premium authorization is enabled.",
   "tools": [
     {
+      "slug": "tea-outturn",
+      "implementation": "shared-module",
+      "modulePath": "/tea-outturn-engine.js",
+      "browserGlobal": "ZemToolsTeaOutturnEngine",
+      "contractVersion": 1
+    },
+    {
       "slug": "aspect-ratio",
       "implementation": "shared-module",
       "modulePath": "/aspect-ratio-engine.js",
