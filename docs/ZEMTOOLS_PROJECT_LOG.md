@@ -242,7 +242,7 @@ If there is no new evidence, say **No action needed now** for that task and proc
 | Fence Calculator | Previously surfaced as a promising GSC page. User reports many repeated optimization rounds (roughly 10–12 recommendations/attempts). Full per-change technical history not reconstructed in this log yet. | **Do not generic re-optimize.** Review existing commit/PR history only when a specific task/new signal requires it. Reopen only with new evidence. |
 | Gravel Calculator | Previously surfaced as a promising GSC page. User reports many repeated optimization rounds (roughly 10–12 recommendations/attempts). Full per-change technical history not reconstructed in this log yet. | **Do not generic re-optimize.** Review existing commit/PR history only when a specific task/new signal requires it. Reopen only with new evidence. |
 | Duplicate Line Remover | Previously identified as a possible improvement candidate. | No repeat recommendation without checking Git history, current page and fresh evidence. |
-| Time Calculator | Previously identified as a possible improvement candidate. | No repeat recommendation without checking Git history, current page and fresh evidence. |
+| Time Calculator | CTR snippet metadata experiment completed and deployed via PR #114 / main commit `8eb0a9165123b3be21e819ed2f41d65cf5f56d8b` on 2026-11-18. Foundation Check, Cloudflare Production Deploy and Live Redirect Smoke Test succeeded. Fresh non-Pakistan GSC now shows the main query around position 5 on Nov 17–18 but CTR remains low; recent dates are incomplete. | **OBSERVATION HOLD — no further title, description, content, tool or code changes.** Wait for more complete post-change query and CTR data. Reopen only after a meaningful observation window or a specific regression/user request. Do not repeat the snippet experiment. |
 | Remove Line Breaks | Historical high impression count but weak average position in the old snapshot. | Reassess only with fresh non-Pakistan GSC evidence and a specific improvement hypothesis. |
 | Competitor gap analysis — Fence/Gravel | Previously recommended as a strategic research task. Completion is not verified in this log. | If still useful when work resumes, perform once, document findings, and use the findings to decide whether any change is justified. Do not keep repeating the recommendation without doing/recording it. |
 | PWA / full offline conversion | Explicitly postponed due to insufficient demonstrated user/business value. | Do not reopen without repeat-usage or user-demand evidence. |
@@ -1955,14 +1955,31 @@ The only defensible build direction to test is a **project-level product and cos
 - No GA4 setting, event, custom definition, source, code or production configuration changed. This is an observation for a future separately approved task if real evidence shows a problem.
 
 
-## 2026-11-18 — Time Calculator CTR snippet test (PR / preview only)
+## 2026-11-18 — Time Calculator CTR snippet experiment: deployed; observation hold
 
-- User approved a focused search-snippet experiment after reviewing the Time Calculator CTR audit. No production or main-branch changes were made.
-- Google Search Console fresh data snapshot for 2026-11-17 to 2026-11-18 (Pacific reporting dates; may be incomplete): exact query **“time calculator”** on the Time Calculator URL had 394 impressions, 1 click, 0.25% CTR and average position 5.1. United States: 220 impressions, average position 4.7, 0 clicks. Desktop: 264 impressions, average position 4.6, 0 clicks; mobile: 130 impressions, average position 6.1, 1 click.
-- Public competitor page review found clearer feature-led snippets on Toggl (time duration, date range, break deduction, decimal output), OnlineClock.app (multi-mode and work-shift options), and MiniWebtool (free/no-sign-up and overnight handling). Their ranking positions were not verified from this comparison.
-- Proposed title in this branch: **Time Calculator – Time Difference, Add & Subtract | ZemTools**.
-- Proposed description in this branch: **Find the time between two clock times, add or subtract time, or total multiple durations. Get h:mm:ss and decimal-hour results. Free, no sign-up.**
-- Metadata only: synchronized the HTML title, Open Graph title, meta description and Open Graph description. No tool functionality, visible page content, canonical, robots, structured data behavior, links, sitemap or analytics settings changed.
-- This is a CTR hypothesis, not a guaranteed CTR/ranking improvement. Google may generate a different title link/snippet based on the query and page content; measure after any eventual approval and recrawl.
-- Branch: `seo-time-calculator-ctr-test-2026-11-18`. Keep the existing Time Calculator browser regression test and Cloudflare isolated PR preview green. **Do not merge or deploy to production until the user inspects the preview and explicitly approves.**
-- No paid SEO credits or paid SERP/API services used.
+### What was changed and release verification
+- The prior entry incorrectly described this change as branch/preview-only. **Correction:** PR #114 was merged into `main` on 2026-11-18 at 15:07:34 UTC; merge commit: `8eb0a9165123b3be21e819ed2f41d65cf5f56d8b`.
+- Changed files: `time-calculator/index.html` and this project log. The page change is metadata only: HTML title, meta description, Open Graph title and Open Graph description. No calculator logic, visible page content, canonical, robots, structured data, links, sitemap or analytics settings were changed.
+- The new title is **Time Calculator – Time Difference, Add & Subtract | ZemTools**.
+- The new description is **Find the time between two clock times, add or subtract time, or total multiple durations. Get h:mm:ss and decimal-hour results. Free, no sign-up.**
+- Verified GitHub checks on the merged main commit: Foundation Check succeeded (including Time Calculator engine and browser regression tests); Cloudflare Production Deploy succeeded; Live Redirect Smoke Test succeeded; Pages build/deployment succeeded. The production deploy job completed successfully and the live redirect/canonical/robots/sitemap smoke test passed.
+- PR: https://github.com/saqibali49005-ship-it/utility-platform/pull/114
+- Main commit: https://github.com/saqibali49005-ship-it/utility-platform/commit/8eb0a9165123b3be21e819ed2f41d65cf5f56d8b
+- User confirms the Time Calculator changes have already been made and explicitly directs that no further changes be made for now.
+
+### Updated Google Search Console observation
+- Property: `sc-domain:zemtools.com`; Search type: Web; reporting dates are Pacific Time; **Pakistan excluded** with country filter `country != pak`. Source is connected GSC, read-only; no paid credits or paid tools used.
+- 2026-11-01 to 2026-11-18: Time Calculator page: **739 impressions, 1 click, 0.14% CTR, average position 17.9**. Exact query **“time calculator”** on that page: **540 impressions, 1 click, 0.19% CTR, average position 10.1**. These full-window averages include the earlier lower-ranking days and should not be read as the latest daily position.
+- 2026-11-17: Time Calculator page recorded **399 impressions, 1 click, 0.25% CTR, average position 5.6**.
+- 2026-11-18: Time Calculator page recorded **84 impressions, 0 clicks, 0% CTR, average position 5.0**. This newest date may be incomplete and is not a final daily result.
+- Across 2026-11-17 to 2026-11-18, the exact query “time calculator” on this page recorded **452 impressions, 1 click, 0.22% CTR, average position 5.0** (Pakistan excluded). Query variants also appeared, including clock/time calculation phrasing; low-volume rows are individually sparse and are not a reason to create new pages or change the current page.
+- US-only page data for 2026-11-17 to 2026-11-18 recorded 272 impressions and 0 clicks; the latest observation is too short/incomplete to use as a reliable CTR verdict.
+- The earlier assistant summary that reported all-country totals is not the project's reporting baseline. Use only Pakistan-excluded figures above for this project.
+
+### Decision — wait; no further optimization
+- **NO CHANGE to Time Calculator now.** The metadata experiment is already merged and production deployment workflow verification succeeded. Do not repeat the title/description test, rewrite content, add sections, change internal links, or edit functionality during this observation period.
+- Wait for Google to process the new metadata and for a fuller post-change query/CTR window to accumulate. New queries and clicks/CTR should be monitored separately from average position; do not treat a one-day position jump as proof of sustained ranking.
+- Reassess only when a meaningful, more complete post-change data window is available, or if a reproducible regression appears, or the user explicitly asks to revisit. At the next review, compare the same query/page/country/device dimensions and keep Pakistan excluded.
+- This is an **observation hold**, not a claim that CTR has improved. No new website, repository, sitemap, DNS, analytics or production changes are authorized by this decision.
+- No paid SEO credits or paid SERP/API calls used.
+
