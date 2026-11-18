@@ -2198,7 +2198,7 @@ Compare future candidates on US search volume and trends, KD, CPC, Google Ads co
 
 ## 2026-11-19 — Expanded cross-category matched-keyword screen
 
-- Continued free-only research across Digital & Developer, Energy & Electrical, Math & Science and a Home & Construction cross-check.
+- Continued free-only research: fresh child-term checks in Digital & Developer and Energy & Electrical; prior Math & Science screen carried forward; Home & Construction cross-check kept separate from first-experiment eligibility.
 - Screened Java Regex Generator (10 US searches/month; KD unavailable), AI Regex Generator (24/month, KD18), ClickHouse SQL Formatter (20/month, KD10), and Six-Band Resistor Color Code Calculator (14/month; KD unavailable). Metrics are KWS Trends US related-keyword estimates, not exact Deck Joist benchmark metrics. Parent phrase metrics were kept separate.
 - Java Regex Generator remains the closest conditional lead because its child volume matches the provisional 10-search neighbor proxy; it has no verified KD and no demonstrated SERP gap. AI Regex and ClickHouse formatting have direct capable competitors; ClickHouse also fails the provisional numeric band. Six-band resistor coding is already covered by DigiKey and several dedicated tools.
 - Home & Construction cross-check surfaced contractor markup calculator (71/month, KD11), HVAC service markup calculator (110/month, KD4) and labor markup calculator (33/month, KD0). These are not eligible for the first experiment outside Home & Construction and the live SERP has multiple direct contractor-markup tools.
