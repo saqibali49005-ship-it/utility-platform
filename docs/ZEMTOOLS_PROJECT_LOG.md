@@ -2205,3 +2205,13 @@ Compare future candidates on US search volume and trends, KD, CPC, Google Ads co
 - **Decision: no new candidate passes; no tool selected or approved.** Do not lower the bar. Continue cross-category research, with exact child metrics and a genuine user-serving top-10 gap required.
 - Full report: `docs/research/ZEMTOOLS_CROSS_CATEGORY_MATCHED_SCREEN_2026-11-19.md`.
 - Deck Joist remains locked for observation only. Research only; no page/code/site/sitemap changes, and no paid tools or credits were used.
+
+
+## 2026-11-19 — Cross-category keyword screen, round 2
+
+- Checked the current main sitemap to avoid duplicate tools. The existing Math & Science, Digital & Developer, Energy & Electrical and Home & Construction tool inventory is recorded in the round-2 report.
+- Fresh screen: Chmod Calculator (1,600 US searches/month, KD25) has ten direct organic calculator results and is far outside the provisional Deck Joist volume band. Solar Panel Tilt Angle Calculator (1,100/month, KD6) has multiple direct tools and meaningful model-accuracy concerns. Pool Chemical long-tail variant (10/month; KD unavailable) has direct pool-specialist calculators and chemical-dosing responsibility. Tile Estimator (69/month, KD19) and Roof Pitch child phrases (90–210/month, KD12–18) are Home & Construction and ineligible for the first outside-category test. `.htaccess regex generator` is 17/month with no KD and multiple direct generators. De Broglie, Beer–Lambert, Equilibrium Constant and Capacitor tools have direct competitors and exact demand/KD remains unverified.
+- Rechecked Java Regex results: Wand.Tools and multi-language generators already return Java regex/code features; no clear Java-specific SERP gap has been proven.
+- **Decision: no new candidate passes. No tool selected or approved.** Java Regex remains a conditional lead only; no coding authorization.
+- Full report: `docs/research/ZEMTOOLS_CROSS_CATEGORY_SCREEN_ROUND2_2026-11-19.md`.
+- Research only. Deck Joist remains locked; no page/code/site/sitemap change and no paid services were used.
