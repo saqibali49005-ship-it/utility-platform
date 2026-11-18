@@ -3726,3 +3726,18 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - Added the primary research paper to the Tea Outturn page's source list in feature-branch commit `9c8046eb7ea5103f665ac055888a139631509678` (PR #113). This is a citation/documentation change only; calculator logic and inputs were not changed.
 - Revalidation for commit `9c8046e` is queued in Cloudflare workflow run #480 at the time of this note. Do not mark that revision passed until its Foundation/preview checks finish successfully.
 - PR #113 remains draft/open/unmerged. No production branch, deployment, live sitemap, DNS or production setting has been changed. Preserve the explicit user-approval gate before merge or production deployment.
+
+## 2026-11-18 — Tea Outturn source-audit revision: final CI and preview verification
+
+- Feature branch revision: `9c8046eb7ea5103f665ac055888a139631509678` (TRI source link only; calculation code unchanged).
+- Foundation Check #1254, run [44212587296](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44212587296): **success, 50/50 steps, zero failed steps**.
+- Cloudflare Preview #480, run [44212587365](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44212587365): **success on retry attempt 2**. First attempt failed before app tests because Cloudflare API returned authentication error 10001; retry successfully created the isolated preview. This was an infrastructure/auth transient, not a code/test failure.
+- All five preview route smoke checks passed: Duplicate Line Remover, Spreader Calibration, Mulch, Raised Bed Soil and Tea Outturn.
+- Tea Outturn browser regression: **10 passed, 0 failed**. Existing preview suites also passed: Time Calculator 14/14, Spreader 11/11, Mulch 12/12 and Raised Bed Soil 14/14.
+- Tea Outturn Lighthouse on commit `9c8046e`:
+  - Mobile: Performance 100, Accessibility 96, Best Practices 100, SEO 100; LCP 0.9 s, CLS 0, TBT 30 ms, FCP 0.9 s.
+  - Desktop: Performance 100, Accessibility 96, Best Practices 100, SEO 100; LCP 0.3 s, CLS 0, TBT 0 ms, FCP 0.3 s.
+  - All configured thresholds passed (mobile Performance >=80; desktop Performance >=90; all other categories >=95).
+- Final isolated preview: https://pr-113-utility-platform.saqibali49005.workers.dev/tea-outturn-calculator/
+- The preview workflow's production `deploy` job was **skipped**. PR #113 remains open/draft/unmerged. No production branch, live page, sitemap, DNS or production setting was changed. User review and separate explicit approval remain required before merge or deployment.
+- Analytics dependency remains: PR #106 is still open/unmerged. Do not report `tool_action_success` as live until a separately approved release is deployed and verified.
