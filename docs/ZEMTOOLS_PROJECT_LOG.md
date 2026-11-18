@@ -3717,3 +3717,12 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - Final review preview: [Tea Outturn Calculator — Cloudflare Pages](https://1b6a7557.zemtools-review.pages.dev/tea-outturn-calculator/) (branch preview: [experiment branch](https://experiment-tea-outturn-calcu.zemtools-review.pages.dev/tea-outturn-calculator/)); isolated Worker preview: [PR #113 staging](https://pr-113-utility-platform.saqibali49005.workers.dev/tea-outturn-calculator/).
 - PR [#113](https://github.com/saqibali49005-ship-it/utility-platform/pull/113) remains **open/draft/unmerged**. The experiment is fully validated in preview, not released. Do not merge or deploy until the user reviews this preview and gives separate explicit release approval.
 - Analytics interpretation remains unchanged: `tool_calculate` is a click-attempt signal. Successful-result `tool_action_success` tracking is still dependent on PR [#106](https://github.com/saqibali49005-ship-it/utility-platform/pull/106), which remains open/unmerged.
+
+## 2026-11-18 — Tea Outturn formula/source audit follow-up
+
+- Independently checked the implemented gross/net outturn definitions against the Tea Research Institute of Sri Lanka paper, *Nett Out-turn of Made Tea to Green Leaf* (S.L.J. Tea Sci. 68(1), 48–56, 2003).
+- The paper defines gross outturn as fired tea weight ÷ green leaf weight × 100, and net outturn as graded tea weight ÷ green leaf weight × 100. The Tea Outturn engine and UI use these definitions.
+- The paper also records meaningful seasonal / leaf-moisture variation in realised net outturn; this supports keeping the planning mode user-entered and avoiding one universal preset.
+- Added the primary research paper to the Tea Outturn page's source list in feature-branch commit `9c8046eb7ea5103f665ac055888a139631509678` (PR #113). This is a citation/documentation change only; calculator logic and inputs were not changed.
+- Revalidation for commit `9c8046e` is queued in Cloudflare workflow run #480 at the time of this note. Do not mark that revision passed until its Foundation/preview checks finish successfully.
+- PR #113 remains draft/open/unmerged. No production branch, deployment, live sitemap, DNS or production setting has been changed. Preserve the explicit user-approval gate before merge or production deployment.
