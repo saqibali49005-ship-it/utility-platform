@@ -30,7 +30,7 @@ try {
     assert.equal(await page.locator('main.wrap h1').innerText(), 'Math & Science Tools');
   });
 
-  await check('All three category cards link to their matching calculators', async () => {
+  await check('All four category cards link to their matching calculators', async () => {
     const cards = page.locator('main.wrap > .grid > .card');
     assert.equal(await cards.count(), 4);
     const targets = await cards.evaluateAll(nodes => nodes.map(node => {
@@ -48,7 +48,7 @@ try {
     assert.match(guide, /least precise decimal place/);
     assert.match(guide, /fewest significant figures/);
     assert.equal(await page.locator('.category-faq details').count(), 5);
-    assert.match(await page.locator('.category-faq').innerText(), /tea outturn.*green leaf.*made tea/i);
+    assert.match(await page.locator('.category-faq').innerText(), /tea outturn.*made tea.*green leaf/i);
   });
 
   await check('Guide links remain normal readable text instead of collapsing into narrow tool cards', async () => {
@@ -79,7 +79,7 @@ try {
     }
   });
 
-  await check('CollectionPage structured data lists the three calculator URLs', async () => {
+  await check('CollectionPage structured data lists all four calculator URLs', async () => {
     const json = await page.locator('script[type="application/ld+json"]').first().textContent();
     const data = JSON.parse(json);
     assert.equal(data['@type'], 'CollectionPage');
