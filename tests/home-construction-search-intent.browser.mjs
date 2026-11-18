@@ -33,7 +33,7 @@ try {
         has: page.getByRole('heading', { name: 'Deck Joist Blocking Calculator', exact: true })
       });
       assert.equal(await card.count(), 1);
-      const link = card.getByRole('link', { name: 'Open calculator', exact: true });
+      const link = card.getByRole('link', { name: 'Open Deck Joist Blocking Calculator', exact: true });
       assert.equal(await link.count(), 1);
       const target = await link.evaluate(node => new URL(node.href, document.baseURI).pathname);
       assert.equal(target, '/deck-joist-blocking-calculator/');
