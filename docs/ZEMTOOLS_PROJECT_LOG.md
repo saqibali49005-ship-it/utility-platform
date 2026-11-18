@@ -3553,3 +3553,67 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - Unicode/security: https://www.unicodenow.com/invisible-character-remover/ ; https://zeroserver.tools/zero-width-char-detector/ ; https://tools.scholartool.net/invisible-character-tool/ ; https://tools.tnaado.ca/dev/unicode-confusable-detector/ ; https://utf8.ai/
 - Excel/CSV locale: https://www.exceltutorial.net/formula-separator-converter/ ; https://www.nelstack.com/data-tools/csv-delimiter-converter ; https://csvundo.com/convert-csv-tsv ; https://toea.com/number-format-converter
 - Regional land conversion: https://www.engineeringnepal.com.np/p/jagga-napi.html ; https://neplaws.com/tools/land/land-unit-converter/ ; https://app.gharnaksa.com/tools/land-area-converter ; https://gonona.bd/calculators/land/ ; https://www.getbangla.com/en/land-calculator/
+
+
+## 2026-11-18 — Global opportunity PASS: Tea Outturn Calculator
+
+### Decision
+- **PASS for preview-planning consideration only** — not build approval, not a ranking guarantee.
+- Candidate is distinct from the current sitemap/tool catalogue: no tea, tea-factory, green-leaf or made-tea calculator exists in the current `main` sitemap.
+- This candidate is advanced under the revised competition-tolerant model: a real industry workflow, credible regional need, a sparse standalone-calculator SERP, distinct user value, simple independently verifiable formulas, and low safety risk. Exact search volume / KD was not obtained; do not invent it.
+
+### Primary keyword and supporting cluster
+- Primary: `tea outturn calculator`
+- Supporting: `made tea outturn calculator`, `green leaf to made tea calculator`, `tea conversion ratio calculator`, `made tea yield calculator`, `net outturn calculator`, `green leaf conversion calculator`.
+- Candidate markets: **Kenya, India (including Tripura and Assam), Sri Lanka**, with other tea-producing countries added only where regional reference data can be sourced. Global English query cluster; local-language expansion is a later research step, not assumed demand.
+
+### Demand / user-problem evidence
+- Kenya Tea Board's green-leaf quality guideline says conversion outturn varies with weather and reports a **20–24%** range across wet/dry seasons. Its tea cultivation manual gives **22.5% / 4.5 kg green leaf per 1 kg made tea** as an average reference, not a universal rate.
+- Tea Board of India's price-sharing study reports **20.47% outturn in Tripura**, requiring over 4.5 kg green leaf for 1 kg made tea, and identifies outturn as a crucial component of the price-sharing formula.
+- Sri Lanka Tea Board's annual report says factories use a **4.65:1** green-leaf-to-made-tea conversion ratio for deriving quantities.
+- KTDA's public FAQ explains that about **4.3 kg green leaf** is converted into 1 kg made tea and that the conversion varies with weather; the comparison matters because farmers are paid for green leaf while auction prices are for made tea.
+- These government/industry sources validate a real recurring operational and pricing task across three markets. They do **not** establish monthly search volume.
+
+### Competitor / SERP review
+- Searches for the exact and supporting keyword cluster did not surface a clear, standalone, free, one-screen tea outturn calculator. Fixed Google/local rank positions were not verifiable, so no specific page is claimed to be a confirmed weak top-10 ranking.
+- **Green Lanka Factory App** (https://greenlankatea.com/) is a factory-management dashboard. It collects daily production/stock/firewood records and calculates net outturn (made tea ÷ green leaf) and gross outturn (fired tea ÷ green leaf). It is much broader than an instant public calculator.
+- **FactoraERP Tea Factory** (https://iot.factoraerp.com/industries/manufacturing/tea) embeds outturn in a proposed factory shift/energy-management workflow; its own page says the pilot is proposed and reports no measured savings.
+- **Sri Lanka Green Leaf Price Calculator** (https://techdestinationsrilanka.lk/source/ceylon-tea/green-leaf-price-calculator/) uses an outturn factor within a local leaf-price formula; it is a price-sharing calculator, not a standalone actual/reverse outturn calculator.
+- The evidence indicates an underserved simple calculator intent, not an absence of all related software or industry calculations.
+
+### Two-plus defensible ZemTools advantages
+1. **Standalone dual-direction calculator:** enter actual green leaf and made tea weights to calculate the measured outturn and leaf-to-made-tea ratio; or enter a target made-tea output and the user's own target outturn to calculate the green leaf required.
+2. **Separate net and gross outputs:** optionally include fired tea and refuse so the tool reports gross outturn (fired tea / green leaf) separately from net outturn (made tea / green leaf), avoiding confusion between different factory measures.
+3. **Source-aware regional reference panel:** display sourced Kenya, India and Sri Lanka examples as contextual, editable references. Never force one global default: outturn varies by factory, location, season and leaf moisture.
+4. **Quick, private, low-friction experience:** no factory account, ERP setup or data upload required for a one-off calculation; copy/print results and optionally compare a small set of batches.
+
+### Formula / technical boundaries
+- Net outturn (%) = made tea weight ÷ green leaf weight × 100.
+- Gross outturn (%) = fired tea weight ÷ green leaf weight × 100.
+- Green leaf required = target made tea weight ÷ (user-entered net outturn ÷ 100).
+- Green-leaf-to-made-tea ratio = green leaf weight ÷ made tea weight.
+- Inputs must be positive and units consistent; prevent division by zero and reject made/fired weights that exceed input green leaf.
+- Do not recommend factory performance or impose universal benchmarks. All regional reference values must display source, market, context/date and an editable/user-data disclaimer. Do not calculate a farmer payment, tea auction price, tax or regulatory settlement in this first version.
+
+### GSC and demand confidence
+- Connected all-country GSC query+page+country filters for `tea` and `outturn`, covering **2025-07-18 to 2026-11-15**, returned **zero rows** for the existing ZemTools property. This is expected for an unbuilt topic and is not proof of zero market demand.
+- No reliable public monthly search-volume, KD or CPC estimate was obtained. Treat volume as **unknown / likely niche**; do not fabricate metrics.
+- Ranking opportunity is **promising but unverified**: query discovery shows related software and pricing pages rather than a clear standalone calculator, but fixed Google rank positions cannot be asserted.
+
+### Suggested implementation scope after approval
+- New route: `/tea-outturn-calculator/`.
+- Suggested existing category: Math & Science (no new category proposed).
+- First version: actual-outturn mode, target-output reverse mode, net/gross distinction, metric units, transparent formulas and the three sourced regional context cards. Optional CSV comparison can be a second phase only if QA scope remains controlled.
+- Build only after the user explicitly approves this specific candidate. Then create a detailed formula/UX brief, branch + preview, regression tests and review. No production work before review/approval.
+
+### Status
+- **PASS — candidate may proceed to detailed build brief when the user approves.**
+- No page, code, URL, sitemap, category link, tool card, preview, merge, deployment or DNS was created/changed in this research round. Documentation-only update on the existing draft PR branch.
+
+### Public sources checked
+- Kenya Tea Board, green leaf quality / 20–24% seasonal outturn: https://www.teaboard.or.ke/images/downloads/Greenleaf-Quality-Requirements-for-the-Kenya-Industry.pdf
+- Kenya Tea Board, cultivation manual / 22.5% average outturn: https://teaboard.or.ke/images/downloads/manuals-handbooks/tea-cultivation-manual-for-good-agricultural-practices.pdf
+- Tea Board of India, price-sharing formula study / Tripura 20.47%: https://www.indiatea.org/uploads/circular/1712577416.pdf
+- Sri Lanka Tea Board, Annual Report 2022 / 4.65:1 conversion: https://srilankateaboard.lk/wp-content/uploads/2024/01/Annual-Report-2022.pdf
+- KTDA, green leaf to made tea conversion and payment context: https://ktdateas.com/faqs/
+- Competitor / adjacent tools: https://greenlankatea.com/ ; https://iot.factoraerp.com/industries/manufacturing/tea ; https://techdestinationsrilanka.lk/source/ceylon-tea/green-leaf-price-calculator/
