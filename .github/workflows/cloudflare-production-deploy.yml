@@ -217,6 +217,15 @@ jobs:
             });
             console.log(profile.name + ' Lighthouse: ' + rows.map(r => r.category + ' ' + r.score + '/100 (min ' + r.minimum + ')').join(' | '));
             console.log(profile.name + ' lab metrics: LCP=' + metric('largest-contentful-paint') + ', CLS=' + metric('cumulative-layout-shift') + ', TBT=' + metric('total-blocking-time') + ', FCP=' + metric('first-contentful-paint'));
+            for (const [categoryKey, minimumScore] of Object.entries(profile.minimums)) {
+              if (score(categoryKey) >= Math.round(minimumScore * 100)) continue;
+              const refs = categories[categoryKey]?.auditRefs ?? [];
+              const issues = refs
+                .map(ref => ({id:ref.id, audit:audits[ref.id]}))
+                .filter(item => item.audit && item.audit.score !== null && item.audit.score < 1)
+                .map(item => item.id + ' (' + Math.round(item.audit.score * 100) + '/100): ' + item.audit.title + (item.audit.displayValue ? ' — ' + item.audit.displayValue : ''));
+              console.log(profile.name + ' ' + categoryKey + ' audit findings: ' + (issues.length ? issues.join(' | ') : 'No individual failed audit was returned by Lighthouse.'));
+            }
             if (failed) console.log(profile.name + ' profile currently has one or more below-threshold scores.');
           }
           if (failed) {
