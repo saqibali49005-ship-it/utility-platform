@@ -3900,3 +3900,50 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - Compressed air: https://engitech.in/compressed-air-leak-cost-calculator/ ; https://toolnoza.com/tools/compressed-air-leak-cost-calculator ; https://bizomat.ai/tools/air-leak-cost/ ; https://airstahl.com/en/tools/compressed-air-leak-cost/ ; https://onyxm3.com/en/calculateur/fuites-dair/ ; https://plantaxiom.com/tools/air-leak-cost/ ; https://www.compressedairsimulator.com/tools/leak-cost-calculator ; https://aircompressoriq.com/calculators/compressed-air-leak-cost-calculator/
 - Rainwater: https://www.openworkstand.com/rainwater-harvesting-calculator ; https://a2z.tools/rainwater-harvesting-calculator ; https://www.unda.co.uk/drainage-calculators/rainwater-harvesting-calculator/ ; https://www.basedframe.com/free-tools/rainwater-harvesting-calculator ; https://www.wearewaterproject.com/tools/rainwater-harvesting-calculator/ ; https://ofotools.com/tools/rainwater-harvesting-calculator ; https://watertankcalculator.com/calculators/rainwater/ ; https://rainfallcollectioncalculator.com/
 
+## 2026-11-18 — Wide exploratory hunt across unrelated workflows and all four categories
+
+### User direction
+- User explicitly asked to widen ideation beyond the site's current query set and beyond Home & Construction, and to allow unexpected/random opportunities across all four current categories: Math & Science, Digital & Developer, Home & Construction, and Energy & Electrical.
+- This round deliberately explored non-obvious hobbies, small trade tasks, laboratory workflows, household diagnostics, music/photography, and professional calculations rather than only common construction-estimator keywords.
+- The live catalogue and previous keyword log were checked first. Existing tool topics and previously screened opportunities were not reopened without new evidence.
+
+### Exploratory areas screened
+| Category lens | Fresh workflows explored | Current evidence / decision |
+|---|---|---|
+| Math & Science | Room acoustics/RT60 and room modes; Beer–Lambert concentration/absorbance; CFU/mL and serial dilution; PCR master-mix preparation; cell seeding/dilution; pottery clay shrinkage and glaze batch scaling; candle fragrance-load math | **REJECT / NO PASS.** Search discovery found current, dedicated calculators and richer workflows: standards/product databases for acoustics; calibration/curve and chemistry workflows for Beer–Lambert; multi-replicate, dilution and export features for CFU; well-developed PCR and cell-seeding calculators; existing clay shrinkage and candle fragrance calculators. |
+| Digital & Developer | Analog-film bellows extension/exposure compensation; film reciprocity and exposure-value support; guitar-string tension and alternate tuning; photography depth-of-field / hyperfocal / exposure workflows | **REJECT / NO PASS.** Some are genuine niche tasks, but current sites/apps already cover the exact workflows, often with stock/camera/instrument datasets and linked calculations. A standalone copy would not have two durable advantages. |
+| Home & Construction | Wood movement from moisture content; drawer-slide clearances; shelf-pin spacing; wallpaper repeat and roll planning; barrel/drum stave geometry; laser kerf compensation and joint fit | **REJECT / NO PASS.** Numerous woodworking, furniture, print/wallpaper and craft calculators already provide species tables, layout diagrams, reverse solving and cut/fit workflows. For stave geometry specifically, the GSC clue below is too small and current direct competitors exist. |
+| Energy & Electrical | Conduit bend geometry; NEC box-fill; lighting/lux and utilization-factor calculations; power-factor correction/capacitor banks; heat-pump/HVAC psychrometrics and hydronics; window condensation/dew point; pressure-tank drawdown | **REJECT / NO PASS.** Exact-purpose calculators and mobile apps already provide the core workflows, often including code-specific tables, bender offsets/take-up, equipment datasets, climate data or engineering checks. Several require standards/safety assumptions and ongoing updates. |
+
+### First-party GSC clue check
+- Property: `sc-domain:zemtools.com`; Web; window **2026-08-15 to 2026-11-15**; Pakistan excluded.
+- Query substring `stave` returned only:
+  - `drum stave calculator` → `/tools/`, USA, 1 impression, average position 74.
+  - `stave calculator` → `/tools/`, USA, 1 impression, average position 61.
+- Query substring checks for `box fill`, `condensation`, `lux`, `drawer` and `bellows` returned zero rows in this window.
+- These rows are discovery clues only. Two one-impression rows do not establish meaningful demand, and absence from GSC does not prove there is no market demand.
+
+### Why the interesting-looking leads still did not pass
+- **Bellows extension / film exposure:** real specialist user task, but current photo tools combine extension, magnification, effective aperture/exposure and film reciprocity; some maintain film-stock data. No repeatable weak direct result was established.
+- **Barrel / drum stave geometry:** the two GSC rows create a small clue, but public results already include dedicated tapered-stave and coopered-vessel geometry calculators. The sample is too small and SERP gap is unproven.
+- **Conduit bending / box fill:** relevant to an existing Energy & Electrical audience, but current calculators and apps cover bends, saddles, offsets, take-up and code-specific fill. Another generic tool would be a crowded clone and could imply code compliance.
+- **Room acoustics / RT60:** a real Math & Science opportunity class, but current tools already contain standards, product absorption databases, multi-band analysis and treatment comparison.
+- **CFU / PCR / cell seeding:** valuable laboratory micro-workflows, but current calculators already cover replicate handling, dilution planning, plate formats, mastermix overage and exports. Accuracy and lab-protocol assumptions make a generic clone inappropriate.
+
+### Decision
+- **ZERO new-tool PASS candidates from this wide exploratory round.** The scan was intentionally broader than existing tool/query themes and included all four categories, but no idea cleared the combined requirements: credible demand evidence, distinct task intent, a repeatable weak direct competitor in a defined market, two durable user-serving advantages, and manageable correctness/maintenance risk.
+- Do not invent volume/KD/CPC, assert a weak top-10 competitor from search discovery order, or convert a tiny GSC impression into a build case. A HOLD/rejected idea is not a recommendation to build.
+- The conclusion is not that all opportunities are exhausted. It means the specific workflows checked in this round are already served or lack enough evidence to justify development. Future exploration should continue from fresh user problems and wider disciplines, not merely synonyms of current tools.
+- No feature code, page, URL, catalogue entry, category link, sitemap entry, preview, branch deployment, merge, production asset, DNS setting or production deployment was changed. This is a documentation-only update on the existing docs PR branch. PR #111 remains open/draft/unmerged.
+
+### Representative public results checked
+- Acoustics / RT60: https://acousticindex.org/ ; https://acouso.com/playground/ ; https://www.omnicalculator.com/physics/reverberation-time
+- Beer–Lambert / microbiology: https://www.calculator.academy/beer-lambert-law-calculator/ ; https://www.calculator.academy/cfu-ml-calculator/ ; https://mbaffour.com/cfu-calculator/ ; https://www.phage.org/calculators/serial-dilution-calculator
+- PCR / cell seeding: https://www.pearson.com/channels/biology/calculators/pcr-master-mix-calculator ; https://www.labtools.us/pcr-master-mix-calculator ; https://www.benchmath.com/pcr-master-mix-calculator ; https://mbaffour.com/cell-seeding-calculator
+- Film / bellows: https://zonelightmeter.com/ ; https://www.countfolk.com/bellows-extension-calculator ; https://onlinecalculatortools.com/bellows-extension-exposure-calculator
+- Guitar string tension: https://www.daddario.com/string-tension-pro/ ; https://stringtensioncalculator.com/ ; https://tension.stringjoy.com/
+- Wood / furniture: https://www.woodbin.com/calcs/wood-shrinkage/ ; https://www.woodcalcpro.com/ ; https://toolhuts.com/woodworking/drawer-slide-clearance-calculator ; https://www.woodshopmath.com/tools
+- Stave geometry: https://nrtechstudio.com/tools/stave-calculator/ ; https://uniontownlabs.org/stavecalculator/ ; https://countfolk.com/coopered-stave-calculator
+- Electrical: https://www.electricalom.com/conduit-bending-calculator/ ; https://www.electrical101.com/box-fill-calculator.html ; https://www.ledlightcalc.com/ ; https://www.electricaltechnology.org/2020/10/power-factor-correction-calculator.html
+- HVAC / condensation / tank: https://www.hvacrtools.com/ ; https://www.omnicalculator.com/physics/dew-point ; https://www.tankandbarrel.com/well-pressure-tank-sizing-calculator
+
