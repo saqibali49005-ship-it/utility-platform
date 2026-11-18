@@ -38,7 +38,12 @@ try {
     const json = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes => nodes.map(node => JSON.parse(node.textContent)));
     assert.ok(json.some(item => item['@type'] === 'WebApplication'));
     assert.ok(json.some(item => item['@type'] === 'BreadcrumbList'));
-    assert.ok(json.some(item => item['@type'] === 'FAQPage'));
+    const faqSchema = json.find(item => item['@type'] === 'FAQPage');
+    assert.ok(faqSchema);
+    const visibleQuestions = await page.locator('.faq summary').allTextContents();
+    for (const question of faqSchema.mainEntity) {
+      assert.ok(visibleQuestions.includes(question.name), 'FAQ structured data question must be visible: ' + question.name);
+    }
     assert.equal(await page.locator('label:not([for])').count(), 0);
   });
 
