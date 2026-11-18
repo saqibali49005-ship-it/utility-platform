@@ -3784,3 +3784,49 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - The production URL is https://zemtools.com/tea-outturn-calculator/ . The connected browsing/network tools could not directly fetch this hostname in this session, so the live route's exact HTTP body was not independently retrieved from this chat; deployment and existing live-site smoke tests are successful.
 - Post-merge Foundation Check #1263 (run [44215965036](https://github.com/saqibali49005-ship-it/utility-platform/actions/runs/44215965036)) is still running at the time of this log update. PR #113 preview/Foundation pre-merge checks were green (Preview 26/26; Foundation 50/50). Check #1263 again before declaring all post-merge checks complete.
 - No DNS or production configuration was changed. This release used the existing deployment pipeline.
+
+## 2026-11-18 — Global-first follow-on keyword hunt: packaging, hydroponics, aquaculture and flooring
+
+### Scope and controls
+- Re-read the current project log and live `main` sitemap before selecting topics. Protected existing tool intents and previous rejected themes were not reopened as build candidates.
+- New discovery angles included corrugated-box compression strength, spray-foam board-foot estimation, hydroponic stock-solution dilution/injector sizing, aquaculture feed conversion, carpet roll/seam planning, draft-line balancing and related specialist workflows.
+- Public search discovery only. No paid metrics, subscriptions, trials, paid crawlers or credit-consuming keyword/SERP research were used. Exact global monthly volume, KD and CPC remain **unknown**; SERP discovery order is not treated as a Google rank.
+- No build, new URL, catalogue entry, category link, sitemap edit, preview, code change, merge, production deployment or DNS change was made.
+
+### Candidate screens and decisions
+| Candidate | Current direct-result evidence | Decision |
+|---|---|---|
+| Corrugated box compression strength / McKee BCT | Direct calculators surfaced from ToolFoundry, Indus Metrics, Teal Packaging, Package Calculator, Westpak, IVX Packaging, Packrift, Netray, PackMachHub and others. They already cover ECT/caliper/box geometry, safety factors, humidity/time derating, working stack load and sometimes reverse solving. ABB's corrugated-board guide and published research explain the McKee model and its limitations. | **REJECT.** The exact tool intent is now served by multiple current, feature-rich calculators; additionally, real packaging validation depends on actual board and laboratory testing. |
+| Spray-foam board-foot / yield estimator | Spray Foam Engineers exposes surface areas, openings, depth, foam type, manufacturer yield and waste; Spray Foam Guides offers grouped surfaces and transparent geometric board-foot math. | **REJECT.** Direct specialist coverage exists; product-specific yields and installation conditions limit the case for a generic duplicate. |
+| Hydroponic nutrient dilution / injector ratio | Hydroponicity's live dilution tool solves all four variables in C1V1=C2V2 and explains injector ratio conventions, including the 1:R versus 1:(R+1) issue and solubility cautions. | **REJECT.** The clearest user-problem/differentiation angle is already handled by a direct specialist tool; no demand or page-one weakness evidence established. |
+| Aquaculture feed conversion ratio | ToolFoundry's FCR tool includes start/end biomass, mortality, feed, price and target conversion; ConductScience offers FCR/growth modes, while FishMatch publishes a reviewed methodology with mortality and cost calculations. | **REJECT.** Current specialist coverage already addresses the obvious extra workflows; species performance and farm targets require careful domain sourcing. |
+| Carpet roll / seam layout planner | Results include FlooringsCalculator's side-by-side roll direction, seam/light and offcut plan; HomeEquityMath's roll-width/strip/pad estimator; CarpetCalc; UsefulVerse; NR Tech Studio; and other recent direct tools. | **REJECT.** Exact intent is already served by multiple focused calculators; no durable ZemTools advantage or verified weak page-one result found. |
+| Draft beer line balancing | Current tools include brewing.tools, Kegerators.com, Brewers Math, Countfolk and Krausi; several cite the Brewers Association manual and compare line resistance, pressure, rise and hardware. | **REJECT.** Exact intent is well served by current specialist tools; not promoted as a ZemTools opportunity. |
+| Greenhouse shade cloth percentage | GreenhouseSetup and Mulberry Greenhouses already provide crop/season/light or greenhouse-size guidance; newer area-only shade-cloth estimators also exist. | **REJECT.** Multiple direct results exist and prescriptive crop/light recommendations need careful local horticultural evidence. |
+
+### Decision
+- **ZERO new-tool PASS candidates from this round.** None met the combined standard of distinct user intent, credible demand evidence, a repeatable weak direct competitor in the target market, two durable user-serving advantages, manageable accuracy risk, and clear fit with ZemTools.
+- Do not promote a niche phrase simply because public search shows few results. No search volume, KD, CPC, top-10 rank, or probability of ranking is claimed for the screened topics.
+- Continue global-first, free-only research and PASS-only user-facing reporting. Keep the screened topics in this log to prevent accidental repetition.
+- The existing documentation-only PR branch remains the only place for this log update; no feature branch or production state changed.
+
+### Public results / references checked
+- ABB corrugated-board guide, McKee equation: https://library.e.abb.com/public/44c38f0b37a64b1aa53c5e73e894b6f4/9AKK108472A8059_en_B_ABB%20L%26W%20Corrugated%20Board%20Guide_%20Properties%20%26%20testing%20instruments.pdf
+- ToolFoundry BCT: https://www.toolfoundry.app/engineering/box-compression-strength-calculator
+- Indus Metrics BCT: https://indusmetrics.com/en/box-compression-strength-mckee-calculator
+- Teal Packaging BCT: https://tealpackaging.com/stats/corrugated-box-compression-calculator/
+- Package Calculator BCT: https://packagecalculator.com/tools/box-compression-strength-calculator
+- Spray Foam Engineers: https://sprayfoamengineers.com/pages/spray-foam-calculator
+- Spray Foam Guides board-foot calculator: https://sprayfoamguides.com/tools/board-foot-calculator/
+- Hydroponicity dilution/injector calculator: https://hydroponicity.com/calculators/dilution
+- ToolFoundry aquaculture FCR: https://www.toolfoundry.app/agriculture/aquaculture-feed-conversion-calculator
+- ConductScience FCR: https://conductscience.com/tools/feed-conversion-ratio-calculator
+- FishMatch methodology: https://fishmatchgroup.com/calculators/methodology
+- FlooringsCalculator carpet seam planner: https://flooringscalculator.com/carpet/carpet-seam-planner/
+- HomeEquityMath carpet calculator: https://homeequitymath.com/carpet-calculator
+- CarpetCalc: https://carpetcalc.app/carpet-roll-calculator/
+- NR Tech Studio carpet calculator: https://nrtechstudio.com/tools/carpet-calculator/
+- Brewers.tools keg line balancing: https://brewing.tools/keg-line-balancing-calculator
+- GreenhouseSetup shade cloth calculator: https://greenhousesetup.com/calculators/shade-cloth-calculator/
+- Mulberry Greenhouses shade cloth calculator: https://mulberrygreenhouses.com/pages/greenhouse-shade-cloth-calculator
+
