@@ -3684,3 +3684,21 @@ Every newly approved calculator/page must pass a complete page and tool audit on
 - Review at 2, 4 and 8 weeks: indexing state, impressions, queries, average position, clicks, CTR, target-country mix and the page's own tool-use events where analytics is available.
 - Separate page-level technical/SEO signals from the business outcome (qualified visits and successful calculations). Very low search volume means the result may be informative about implementation quality but not statistically conclusive about overall site SEO.
 - Do not claim a ranking guarantee or use the rough 0–10 / 10–50 monthly ranges as measured search volumes.
+
+
+## 2026-11-18 — Tea Outturn preview verification follow-up
+
+- Continue the user-approved build-and-preview experiment recorded above. Scope remains one standalone calculator page, isolated preview validation and user review only. **No production merge or deployment is approved.**
+- Implementation PR: [#113 — Tea Outturn Calculator](https://github.com/saqibali49005-ship-it/utility-platform/pull/113). Feature branch: `experiment/tea-outturn-calculator-2026-11-18`.
+- The earlier CI failures were traced to stale fixed tool-directory counts in existing browser tests, not to the Tea Outturn formulas. The Spreader, Mulch, Raised Bed and Tea directory checks now compare schema `numberOfItems` with the actual item list and assert required URLs by membership rather than fixed positions/counts. The obsolete “23 tools” test-output label was also removed.
+- Removed the unrelated Significant Figures recommendation and its unused related-tools stylesheet from the Tea page. The page is linked through the All Tools directory, Math & Science category, homepage search and sitemap.
+- Renamed the planning action to **“Calculate green leaf required”** so the existing shared GA4 `tool_calculate` click-attempt signal recognises both the actual-batch and planning modes. This is an attempt signal, not proof of a successful calculation.
+- GA4 success-event dependency: [PR #106 — GA4 successful tool-action events](https://github.com/saqibali49005-ship-it/utility-platform/pull/106) remains open and unmerged. Do not report `tool_action_success` as live for Tea Outturn until that change is merged, deployed and verified. No user-entered weights, text or calculation values should be sent to analytics.
+- Verified preview/CI revision `f94cba5e06f71ca7d0c67331c08d1bd41e78dd4f`: Foundation Check #1250 passed; Cloudflare Preview #476 passed; Tea Outturn browser regression **10 passed, 0 failed**. The same preview run passed route response checks and the Spreader, Mulch and Raised Bed browser suites.
+- Tea Outturn Lighthouse results at that revision:
+  - Mobile: Performance 99, Accessibility 96, Best Practices 100, SEO 100; LCP 1.1 s, CLS 0, TBT 130 ms.
+  - Desktop: Performance 100, Accessibility 96, Best Practices 100, SEO 100; LCP 0.3 s, CLS 0, TBT 0 ms.
+  - Thresholds passed (mobile performance >=80; desktop performance >=90; other categories >=95).
+- Current review preview: [Cloudflare Pages preview](https://22a7bf08.zemtools-review.pages.dev/tea-outturn-calculator/) and [isolated Workers preview](https://pr-113-utility-platform.saqibali49005.workers.dev/tea-outturn-calculator/).
+- Latest branch head at the time of this note is `dc2d1bcf7872feb3e642d4000da6bb4e0b3675e4`; the only change after the verified `f94cba5` revision is a wording-only test-label cleanup. Foundation Check #1251 and Cloudflare Preview #477 are still running for that exact head; do not mark this final revision complete until both finish successfully.
+- **Release gate:** PR #113 remains draft/open and unmerged; the workflow’s production deploy job was skipped. Review the preview first, then obtain separate explicit approval before any merge or production deployment. Keep the Tea Outturn search-volume figures labelled as unverified estimates, not measured demand.
