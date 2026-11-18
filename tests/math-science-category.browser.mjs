@@ -26,7 +26,7 @@ try {
   await check('Category page loads with canonical URL and search-focused metadata', async () => {
     assert.equal(await page.title(), 'Math & Science Tools | ZemTools');
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://zemtools.com/math-science/');
-    assert.match(await page.locator('meta[name="description"]').getAttribute('content'), /\/numerical precision\.\*everyday calculations\.\*work scheduling\.\*production-yield/i/i);
+    assert.match(await page.locator('meta[name="description"]').getAttribute('content'), /numerical precision.*everyday calculations.*work scheduling.*production-yield/i);
     const description = await page.locator('meta[name="description"]').getAttribute('content');
     assert.equal(await page.locator('meta[property="og:description"]').getAttribute('content'), description);
     assert.equal(await page.locator('meta[name="twitter:description"]').getAttribute('content'), description);
