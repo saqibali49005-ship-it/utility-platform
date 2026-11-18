@@ -1953,3 +1953,51 @@ The only defensible build direction to test is a **project-level product and cos
 - GA4 web-stream default URI is `https://www.zemtools.com`, while repository CNAME/canonical URLs use `zemtools.com` without www. Record as a non-blocking configuration discrepancy to verify; no setting or redirect changed. This does not itself prove broken tracking.
 - Measurement-health checks configuration only. It does not establish that current genuine production sessions are being captured, and it does not apply the project's Pakistan exclusion / production-host reporting guardrail. Continue to use production hostname + Pakistan exclusion for audience reporting.
 - No GA4 setting, event, custom definition, source, code or production configuration changed. This is an observation for a future separately approved task if real evidence shows a problem.
+
+## 2026-11-17 — Seobility homepage review and fresh Search Console checkpoint
+
+### Scope and source
+- Reviewed the user-provided Seobility screenshots for the canonical homepage `https://zemtools.com/`.
+- Rechecked the current `main/index.html` source and first-party Google Search Console performance using the connected ZemTools project.
+- GSC window: **2026-10-17 through 2026-11-14**, Search type **Web**, data state **final**, Search Console property `sc-domain:zemtools.com`, with **Pakistan excluded**. Dates use the Search Console reporting timezone (Pacific Time).
+- All checks were read-only. No paid keyword/SERP credits or paid services were used.
+
+### Seobility snapshot — homepage only
+- Overall on-page score: **76%**.
+- Reported sections: Meta data **100%**, Page structure **100%**, Server configuration **100%**, Others **100%**, Page quality **48%**, Link structure **66%**, External factors **3%**.
+- HTTP status **200**; page status **Follow / Index**; reported response time **0.17 seconds**; HTML document approximately **17.6 KB**.
+- The checked title is `ZemTools | Practical Online Tools & Calculators`; the meta description is `Free practical online calculators and utility tools for math, construction, electrical, developer, and everyday tasks.`. The report passes the metadata length/duplicate-title checks. The H1 is `Useful answers for everyday problems.`; H1 and heading structure checks pass.
+- Page-quality warnings include a reported **414-word** count versus Seobility's generic “about 800 words” suggestion, plus title/H1 wording not repeated in the body. The report also says there are no duplicate paragraphs or placeholder text and gives an average sentence length of 17.3 words.
+- Link-related warnings include repeated anchor text, no external links on the homepage, and one backlink from one referring domain / one IP address in Seobility's own index. The report also flags no Apple touch icon and few social-sharing options.
+- The reported backlink count is Seobility's third-party observation, **not a verified complete Google backlink count**. The scan is one URL only and does not establish a whole-site technical or ranking score.
+
+### First-party GSC result
+- The Pakistan-excluded daily aggregate for the selected window summed to **1,274 impressions and 4 clicks** (approximately **0.31% aggregate CTR**). This is the site-level Search Console daily aggregation for the selected filter; it is not a reconciled analytics audience/session count.
+- Page-level rows included:
+  - Wire Size Calculator: **503 impressions**, average position **73.8**.
+  - Time Calculator: **179 impressions**, average position **41.5**.
+  - Significant Figures Calculator: **51 impressions**, average position **53.8**.
+  - Conduit Fill Calculator: **30 impressions**, average position **75.3**.
+  - Homepage: **1 impression**, average position **1**, for the branded query `zemtools`, with **0 clicks**.
+- For the homepage specifically, the query/page report contained only the one branded impression. No meaningful non-brand homepage opportunity was established by this window.
+- A Search Console striking-distance check for query/page rows with average position **5–20** and at least **5 impressions** returned **zero rows**. Some isolated one-to-four-impression variants appeared at better positions, but they are not stable ranking or CTR opportunities.
+- The strongest visibility remains on previously optimized/observation-locked tool pages. This additional data does not justify reopening Wire Size, Time, Significant Figures, Conduit Fill, Fence, Gravel, or any other protected page for another generic optimization pass.
+
+### Interpretation and decision
+- **Do not expand the homepage to 800 words** to satisfy the Seobility heuristic. Google's people-first content guidance explicitly says not to write to a preferred word count; the length alone is not a ranking target.
+- **Do not add external links, social buttons, repeated keyword anchors, or other homepage elements solely to raise the third-party score.** Google's link guidance says there is no magical ideal number of links; link out when it helps readers, and use natural contextual anchor text.
+- Keep the existing homepage title and meta description. The title is descriptive and passes the report's metadata checks; the homepage's GSC sample is only one branded impression, too little to justify a speculative copy rewrite.
+- No page source, H1, metadata, navigation, internal links, external links, Apple icon, social controls, sitemap, catalog, GA4 setting, or production configuration was changed.
+- **Decision: no homepage content or link change now.** The 76% Seobility score is a diagnostic from one third-party page checker, not a Google ranking score. No 800-word expansion or artificial backlink campaign is approved.
+- Keep the user-requested zero-paid rule and the observation/no-repetition locks. Continue to wait for a fuller non-Pakistan GSC window; reopen a page only on sustained query evidence, a confirmed defect, or a material search-intent/competitor change. Any future authority work must earn genuine relevant mentions/links and avoid paid links, link exchanges, automated schemes or spam.
+
+### Google guidance consulted
+- People-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content — explicitly cautions against writing to a preferred word count.
+- SEO Starter Guide: https://developers.google.com/search/docs/fundamentals/seo-starter-guide — page length alone has no magical ranking target.
+- Link best practices: https://developers.google.com/search/docs/crawling-indexing/links-crawlable — no ideal link count; use natural anchor text and link externally when it makes sense to readers.
+- Spam policies: https://developers.google.com/search/docs/essentials/spam-policies — bought/automated/excessive link schemes are link spam.
+
+### Repository handover state
+- PR #100 is merged; its final index-inspection record is being corrected by the separate documentation-only PR #101.
+- PR #101 remains **open and unmerged**. Its current Foundation Check and Cloudflare preview workflow jobs succeeded; the production deploy job was skipped. No merge or production deployment was performed or authorized by this checkpoint.
+- This checkpoint itself changes only this project-log entry on a separate documentation branch/PR.
