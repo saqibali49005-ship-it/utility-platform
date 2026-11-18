@@ -2098,3 +2098,20 @@ The only defensible build direction to test is a **project-level product and cos
 - Run Foundation Check including updated Math & Science browser regression test.
 - Rebuild and inspect the current Cloudflare PR preview on desktop/mobile; verify all four Math & Science links still lead to their matching tools and that the tool pages remain unchanged.
 - After user review and explicit approval, merge/deploy only through the established production workflow. Later compare fresh GSC query × page data after Google has re-crawled the category; only then determine whether the wrong-URL impressions moved to the individual tool page.
+
+
+## 2026-11-19 — Deck Joist Blocking keyword benchmark reconstruction
+
+- User requested a fresh keyword-selection-style deep analysis of `deck joist blocking calculator` as a reference specimen for future tool opportunities.
+- Added research-only benchmark: `docs/research/DECK_JOIST_BLOCKING_KEYWORD_BENCHMARK_2026-11-19.md`.
+- Verified original page creation commit: `104df8f8fbf0c4fc87af953b2292d7ca062baace`, 2026-09-19 07:32:40 UTC. Original page title/H1 targeted Deck Joist Blocking Calculator. No original September keyword-volume/KD/CPC/SERP selection export was found; historical selection metrics remain unknown.
+- Search Console page-level aggregate for 2026-08-15–2026-11-15: 148 impressions, 3 clicks, CTR 2.03%, average position 7.1. The date/page report returned 49 impression-bearing dates from 2026-09-23 to 2026-11-15; 47/49 daily page-average positions were 10 or better. These are all-country, all-query page aggregates, not exact-keyword or US-only metrics. Pakistan was not excluded in this extraction.
+- The reviewed query × page report did not surface a query row for the exact keyword/canonical page. Exact query demand and country share remain unknown.
+- User-observed US SERP: approximately desktop #2 and mobile #3 in an earlier check, then both #7–8 roughly one hour later; recorded as user observation, not an independent rank-tracker verification.
+- Qualitative competitors surfaced: DeckMath, VibeCalc, Handyman's Toolbox, SizeTheJob, and Free Lumber Calculator. Several already cover the blocking count/cut-length/material task; competition is not absent. No DA/DR/backlink or full top-10 comparison was purchased.
+- Recent forum discussions confirm recurring user questions about whether blocking is needed, row count/placement, and dimensions; this is qualitative evidence only, not search volume.
+- Code accuracy note: DeckMath's broad “span > 8 ft” requirement attributed to IRC R502.7.1 appears over-simplified/mismatched to the cited provision. Reviewed IRC R507.6.2 deck-joist lateral restraint language and AWC's d/b-ratio guidance; local adoption and design remain controlling. Do not make structural/code-compliance claims from this keyword research.
+- OpenSEO balance observed: 1 credit. No paid keyword metrics, KD, CPC, SERP-depth, competitor-domain or backlink credits were spent. Exact US volume/KD/CPC and reproducible top-10 rankings remain unverified.
+- **Decision:** retain this keyword as a rankability-focused benchmark specimen, not a proven high-volume/low-competition opportunity. Future matched keyword must be evaluated across volume/trend, KD, Ads competition/CPC, intent, SERP page/domain quality, user evidence, build feasibility, and category separation.
+- **Lock:** no edit to the Deck Joist page; no site code, content, metadata, links, sitemap, production or new-tool changes. Documentation/research only.
+- **Review branch:** `research/deck-joist-benchmark-2026-11-19`. Do not merge/deploy without normal user review.
