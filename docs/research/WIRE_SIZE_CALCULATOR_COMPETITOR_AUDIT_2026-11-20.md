@@ -612,3 +612,57 @@ A further pass used the free web reader on the supplied live-page URLs where rea
 Paige's motor-load guidance, busybusy’s separate ampacity warning, Southwire's explicit combined drop/ampacity sizing, Calculator.net's three impedance modes and Encore's two-step workflow are materially different behaviors. The implementation spec must preserve these distinctions rather than treat all tools as equivalent because their titles contain “wire size calculator”.
 
 The direct reader does not support typing into or submitting interactive forms. Nothing in this addendum is represented as a live Calculate-button test or as verified US Google ranking evidence.
+
+## Addendum — Independent cross-check with expanded free-source benchmarks (20 November 2026)
+
+### 1. Confirmed published 120 V / 20 A / 100 ft example across several sources
+
+Several currently indexed competitor pages independently publish the same core example: 120 V single-phase, 20 A, 100 ft one-way, 12 AWG copper. AmpSizer and KVCalc state that 12 AWG has approximately 7.9 V loss / 6.58% drop, leaves approximately 112.1 V at the load and needs 8 AWG to satisfy a 3% voltage-drop target. ToolsACE publishes the same case, computes 14,333 circular mils minimum, then selects 8 AWG (16,510 circular mils) at about 3.12 V / 2.6% drop. Sources:
+- https://ampsizer.com/
+- https://kvcalc.com/tools/voltage-drop-calculator/
+- https://www.toolsace.io/wire-size-calculator
+
+The public calculator pages show these as their own worked examples or current prefilled sample states. This is not a custom value entry performed during this audit.
+
+### 2. Reproduction on the current ZemTools source model
+
+For 120 V, 20 A, 100 ft one-way, copper, single phase, 3%:
+- Fixed source copper resistivity: 0.01724 ohm·mm²/m.
+- 100 ft = 30.48 m; round-trip path factor = 2.
+- Calculated minimum metric area: 5.8386 mm².
+- Next available metric conductor: 6 mm².
+- Calculated drop: 3.5032 V = 2.9193%.
+- Existing approximate AWG mapping labels 6 mm² as 8 AWG because 8 AWG (8.37 mm²) is the first AWG area in its lookup list that is larger than 6 mm².
+
+The 75°C copper resistance values shown by public NEC Table 8 reproduction pages yield:
+- 12 AWG (1.975 ohm/kft): 7.90 V / 6.58%.
+- 10 AWG (1.243 ohm/kft): 4.972 V / 4.14%.
+- 8 AWG (0.781 ohm/kft): 3.124 V / 2.60%.
+Sources for the displayed table values: https://jobvolt.app/tables/circular-mils/ and https://zing2.app/tables/nec-ch9-table-8-properties
+
+**Interpretation:** The broad competitor conclusion that 8 AWG meets the 3% drop target is consistent across the published examples. ZemTools' 6 mm² result meets its own fixed 20°C metric model's 3% threshold, but 6 mm² is not the same standard conductor area as 8 AWG (8.37 mm²). The page labels the AWG display as approximate, yet U.S. users can still read the metric output and AWG cross-reference as interchangeable. Recommended remedy for a future U.S. mode: calculate directly over standard AWG/KCMIL areas and resistance values and show the actual selected standard; keep the existing metric mode separate.
+
+### 3. Continuous-load / ampacity example from Nextritech (published state, not custom submission)
+
+Nextritech's public page says its US path chooses the smallest AWG size that satisfies both selected NEC ampacity and voltage-drop limits. Its visible worked example is a 40 A single-phase, 240 V, 100 ft copper run marked continuous, with 75°C rating and 3% target:
+- Design current shown: 50 A (40 A × 125%).
+- Standard breaker shown: 50 A.
+- Smallest size for current: 8 AWG at the selected 75°C basis.
+- Smallest size for drop: 8 AWG.
+- Final size: 8 AWG.
+- Reported drop: 6.11 V / 2.55%.
+- Published assumptions: about 30°C ambient, no more than three current-carrying conductors; other ambient/bundling conditions need correction.
+
+Applying the current ZemTools voltage-drop-only source to the same 240 V, 40 A, 100 ft, copper, single-phase, 3% values gives 5.8386 mm² minimum, 6 mm² selected and 7.0063 V / 2.9193% under its fixed 20°C metric model. It has no continuous-load factor, ampacity check or breaker output. This is an input-consistent formula reproduction, not a live Nextritech submission, and the standard/conductor-temperature bases differ. Source: https://nextritech.com/calculators/electrical/cable-size-calculator/
+
+### 4. Additional public voltage-drop sample from KVCalc
+
+KVCalc publishes a 12 V DC, 10 A, 20 ft one-way, 10 AWG copper example at 0.50 V / 4.14%, with 8 AWG the smallest size within 3%. It explicitly says its resistance basis is 75°C K=12.9 for copper, no reactance, and no temperature correction. This is a separate worked example useful for low-voltage DC benchmarking, not a custom form submission. Source: https://kvcalc.com/tools/voltage-drop-calculator/
+
+### 5. Fresh U.S. Google ranking remains unverified
+
+A new general web-search pass surfaced current specialist results for Wirewright, Nextritech, KVCalc, ToolsACE, SizeBench, KEMI, Calculator Castle, and additional table references. It did **not** return an authorized Google US page-one capture. The direct Google URL remains inaccessible through the web reader. The web-search engine's own ranking cannot be relabeled as Google rankings. No precise top-three/top-ten Google order is claimed.
+
+### 6. Gate and implementation boundary
+
+**Competitor gate: BLOCKED / NOT PASSED.** The additional sources materially strengthen published-example and formula cross-check coverage, but live user-entered calculator submissions remain unperformed and the exact Google US organic top-ten remains unverified. No code, page content/metadata, sitemap, main-branch, merge or production change was made.
