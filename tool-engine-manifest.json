@@ -117,6 +117,13 @@
     {
       "slug": "raised-bed-soil",
       "implementation": "page-adapter"
+    },
+    {
+      "slug": "sourdough-calculator",
+      "implementation": "shared-module",
+      "modulePath": "/sourdough-calculator-engine.js",
+      "browserGlobal": "ZemToolsSourdoughEngine",
+      "contractVersion": 1
     }
   ]
 }
