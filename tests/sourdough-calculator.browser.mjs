@@ -238,10 +238,11 @@ try {
     assert.equal(sitemap.status(), 200);
     assert.ok((await sitemap.text()).includes('https://zemtools.com/sourdough-calculator/'));
 
-    const root = await page.request.get(baseUrl + '/');
-    assert.equal(root.status(), 200);
-    const rootHtml = await root.text();
-    assert.ok(rootHtml.includes('sourdough-calculator/'));
+    await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded' });
+    await page.locator('#latest-grid a[href="/sourdough-calculator/"]').waitFor();
+    await page.locator('#tool-search').fill('sourdough');
+    await page.waitForFunction(() => document.querySelectorAll('#search-suggestions .search-suggestion').length > 0);
+    assert.match(await page.locator('#search-suggestions').innerText(), /Sourdough Calculator/i);
   });
 
   await check('Shared header search finds the sourdough calculator', async () => {
