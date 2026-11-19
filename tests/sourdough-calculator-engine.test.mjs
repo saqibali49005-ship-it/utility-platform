@@ -106,7 +106,20 @@ const feed = engine.calculateFeed({ targetMass: 250, seedRatio: 1, flourRatio: 2
 assert.equal(feed.seed, 50);
 assert.equal(feed.flour, 100);
 assert.equal(feed.water, 100);
+assert.equal(feed.seedFlour, 25);
+assert.equal(feed.seedWater, 25);
+assert.equal(feed.totalFlour, 125);
+assert.equal(feed.totalWater, 125);
 assert.equal(feed.resultingHydrationPct, 100);
+
+const feed150Seed = engine.calculateFeed({
+  targetMass: 250, seedRatio: 1, flourRatio: 2, waterRatio: 2, seedHydrationPct: 150
+});
+assert.equal(feed150Seed.seedFlour, 20);
+assert.equal(feed150Seed.seedWater, 30);
+assert.equal(feed150Seed.totalFlour, 120);
+assert.equal(feed150Seed.totalWater, 130);
+assert.ok(Math.abs(feed150Seed.resultingHydrationPct - (130 / 120 * 100)) < 1e-9);
 
 // Scale an ingredient list either by multiplier or target total dough weight.
 const scaled = engine.scaleRecipe({
