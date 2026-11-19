@@ -356,3 +356,81 @@ A safe product can outperform on clarity, metric/DC usability and explanation wi
 ### E. Gate remains open
 
 Outstanding before coding: same-input live calculator submissions against the currently verified keyword-group top competitors; confirm live US SERP ordering in a normal browser with location/personalization context recorded; resolve scope and data/licensing feasibility; present a written implementation specification for user approval. If a required page cannot be interacted with, record it as unavailable and do not infer its output.
+
+
+## Addendum — Extended specialist benchmark and source-level defect review (20 November 2026)
+
+### 1. Additional specialist competitors (beyond the user's six keyword-group URLs)
+
+These are specialist references, not assertions that they hold a verified live Google US position for the supplied keywords:
+
+- **WireSizes.com:** Its calculators page describes separate wire-size, ampacity, circuit-breaker, and voltage-drop calculators, with sources and a methodology page. The methodology result says its published code values are from NEC 2023 unless a section says otherwise, and its page was updated November 17, 2026. This is a useful transparency and modular-product benchmark. Sources: https://wiresizes.com/calculators and https://wiresizes.com/methodology
+- **NovaCalculator:** The wire-size tool describes sizing by the larger of NEC 310.16 ampacity and voltage-drop requirements and gives worked examples for both residential single-phase and commercial three-phase. Its separate voltage-drop page discusses NEC Chapter 9 Table 8 resistance and the difference between DC resistance and AC reactance. Sources: https://www.novacalculator.com/construction-engineering/electrical-engineering/wire-size-calculator/ and https://www.novacalculator.com/voltagedropcalculator/
+- **AmpWireSize:** Its methodology describes independently checking ampacity and voltage drop, selecting the larger requirement, and showing which one governs. This is a good result-explanation benchmark; the methodology page itself says the tools are educational and not a substitute for licensed/local review. Source: https://ampwiresize.com/methodology/
+- **Galco engineering calculator:** The search-indexed page describes NEC 2023 Table 310.16 selection with continuous-load treatment, insulation and terminal temperatures, ambient-temperature correction, conductor-count adjustment and breaker/fuse output. Source: https://rdgateway.galco.com/engineering-calculators/wire-size-calculator
+- **WireGauge.app:** Its search-indexed page says it checked voltage-drop resistance against Chapter 9 Table 8 reproductions and checked 2026 ampacity/small-conductor information against NFPA draft reports. Treat these provenance claims as the publisher's statements until independently checked against the primary code and the relevant jurisdiction. Source: https://wiregauge.app/voltage-drop-calculator
+
+These additions show there is meaningful competition on calculation traceability and the “which constraint governs?” explanation—not just on the number of inputs.
+
+### 2. Critical jurisdiction and data-rights constraints
+
+- NFPA currently labels **NFPA 70 (NEC), 2026 edition** as its current edition: https://www.nfpa.org/en/Codes-and-Standards/Document-information-pages/70
+- That does **not** mean every U.S. city/state applies the 2026 edition. The ESFI adoption map effective June 2026 shows multiple editions in use (including 2023, 2020, 2017 and local-only adoption), with amendments and jurisdiction-specific differences: https://www.esfi.org/wp-content/uploads/2019/08/NEC-Adoption-06-2026.pdf
+- NFPA's copyright page states that its standards' content is typically protected, and that reproducing NFPA tables, figures or text requires permission: https://www.nfpa.org/en/forms/Copyright-Request
+- Consequently, a U.S. NEC-aware tool cannot responsibly be planned as one unqualified “2026 NEC compliant” result for all users. It needs an explicitly selected/known edition and local-adoption caveat; the data source, permitted use/reproduction, edition updates, local amendments and technical review must be resolved before building or marketing a code-based engine. This is a feasibility dependency, not legal advice.
+
+### 3. Direct source audit of the current ZemTools page
+
+Inspected on `main`: `wire-size-calculator/index.html`, blob `ceaf17b7a4898d3a9edde66a8ba2dbb5312ba05e`. The same file SHA is present on the audit branch.
+
+**Current source-derived behavior:**
+- Metric conductor list: 1–240 mm². The output calculation uses that metric list as its actual selected-size basis.
+- Approximate AWG lookup only includes 20 AWG through 4/0 AWG. For metric areas above 107.2 mm² it returns the same `4/0+` label; there is no separate AWG/KCMIL sizing ladder.
+- The selected metric area is used in the drop and loss calculations, while the AWG label is a separate approximate cross-reference. For example, 10 mm² is labelled approximately 6 AWG because 6 AWG is the next included listed area (13.3 mm²); it is not a calculation performed using the 6 AWG resistance/area.
+- Copper and aluminium resistivity are fixed constants (`0.01724` and `0.0282` Ω·mm²/m). No selectable conductor operating temperature, cable construction or resistance table is present.
+- Voltage-drop model uses resistance only; balanced three-phase uses √3 for drop and 3 × I²RL for loss; DC/single-phase use the outgoing-return path factor 2.
+- It explicitly discloses that it does not calculate ampacity, temperature correction, AC reactance, motor start/locked-rotor current, short-circuit withstand, protective-device ratings or installation-specific correction factors. That disclosure is a strength and should be retained unless the engine is actually extended.
+
+**Candidate input-validation defect identified from source (not yet browser-regression-confirmed):**
+- The current function parses PF as `Math.min(1, Math.max(0.1, Number(pf) || 1))`. If a user clears the PF field, `Number("")` becomes 0 and the `|| 1` fallback silently assumes PF=1 instead of showing a validation error. Values outside 0.1–1 are also silently clamped.
+- Reproducible source-level scenario: 5,000 W, 230 V, one-phase, 75 m, copper, 3% target. With PF 0.8, current is 27.17 A and the current algorithm selects 16 mm². If PF is blank and silently interpreted as 1.0, current becomes 21.74 A and it selects 10 mm². This example is calculated from the current source formula; no live browser submission was made.
+- The UI also presents both `I know Watts` and `Power + PF` choices, but both routes use the same watts/PF calculation path. In DC mode, the `Power + PF` option can reveal a PF field even though the DC current formula ignores PF. This is a UI/validation inconsistency worth testing and clarifying.
+
+**AWG display and product scope gap:**
+- The metric result is a useful primary output, but the displayed “approximate AWG” is a next-larger cross-reference, not a genuine independent U.S. standard wire-size calculation.
+- All metric sizes 120, 150, 185 and 240 mm² collapse to `4/0+` in the AWG label. For users expecting commercial/industrial U.S. AWG and KCMIL selections this gives little useful size distinction.
+- A better U.S. mode should calculate directly over a validated AWG/KCMIL conductor list and resistance data, not derive one label from a metric result. Metric mode should remain its own direct list.
+
+### 4. Independent calculation examples (ZemTools formula only; not competitor button results)
+
+The following are calculated from the current ZemTools source constants, standard metric list, and stated phase factors. They are **not** third-party calculator outputs.
+
+| Case | Inputs | ZemTools source-derived output |
+|---|---|---|
+| WS-01 | 120 V, single-phase, 20 A, 50 ft, copper, 3% | 2.9193 mm² minimum; selects 4 mm²; approximately 10 AWG label; 2.6274 V / 2.1895% drop |
+| WS-02 | 240 V, single-phase, 50 A, 150 ft, copper, 3% | 10.9474 mm² minimum; selects 16 mm²; approximately 4 AWG label; 4.9263 V / 2.0526% drop |
+| WS-03 | 480 V, three-phase, 67 A, 250 ft, copper, 3% | 10.5868 mm² minimum; selects 16 mm²; approximately 4 AWG label; 9.5281 V / 1.9850% drop |
+| WS-04 | 48 V DC, 62.5 A, 2 m, copper, 2% | 4.4896 mm² minimum; selects 6 mm²; approximately 8 AWG label; 0.7183 V / 1.4965% drop |
+
+A published NovaCalculator example uses 240 V, 40 A, 120 ft, 3% and reports 6 AWG with 4.71 V / 1.96% using its stated 75°C NEC resistance value. ZemTools' source-derived calculation for the same circuit yields 10 mm² (approximately next-larger 6 AWG label) and 5.0446 V / 2.1019%. **This is not proof of a formula defect or a direct parity failure:** its output is based on 10 mm² metric area and fixed resistivity, whereas Nova reports an AWG conductor using a 75°C resistance table. A fair comparison must align the actual conductor size and resistance-temperature basis.
+
+### 5. Existing regression coverage and missing cases
+
+The current browser suite has ten checks: page/canonical load; default DC result; feet/metre equivalence; copper/aluminium response; single-phase preset; three-phase power-loss equation; three-phase watts/PF conversion; oversized conductor warning; zero/negative length rejection; and basic 390 px overflow/button visibility.
+
+Important untested cases include:
+- Cleared/invalid PF values and difference between the two watts input modes.
+- AC watts mode for single-phase and three-phase, including power factors below 1.
+- AWG boundary and 4/0+ / missing-KCMIL display.
+- Very high/low voltage, tiny and large distances, precision/rounding boundaries.
+- Balanced three-phase assumption disclosure and unbalanced loads.
+- Resistance at a defined temperature, AC reactance and conductor parallel sets (currently unsupported).
+- Actual mobile operation of the inputs, mode controls, result updates and keyboard/accessibility behavior—not only overflow and button visibility.
+
+### 6. Updated feasibility view
+
+**Within a bounded and transparent scope:** a high-quality voltage-drop tool with exact separate metric and AWG/KCMIL standard ladders, clear conductor temperature/resistance assumptions, better validation, traceable calculations and strong test coverage is technically feasible.
+
+**For a broader U.S. wire-sizing tool:** a combined ampacity + voltage-drop + breaker/ground conductor recommendation is also feasible in principle, but it is a distinct, higher-risk engineering product. It requires a legally usable code-data basis, edition/jurisdiction selection, table provenance, edge-case rules, qualified electrical review and substantially broader regression coverage. Do not advertise as NEC-compliant until those dependencies are settled.
+
+**No interactive competitor submissions were completed.** No same-input output parity is claimed. No code, metadata, content, sitemap, main branch, merge or production change was made by this research.
