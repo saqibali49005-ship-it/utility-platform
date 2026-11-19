@@ -154,11 +154,12 @@
 
     const extraMass = extras.rows.reduce((sum, item) => sum + item.grams, 0);
     const extraWater = extras.rows.reduce((sum, item) => sum + item.waterGrams, 0);
+    const extraDryMass = extraMass - extraWater;
     const h = hydration.value / 100;
     const saltRatio = saltPercent.value / 100;
     const totalFlour = basis === 'flour'
       ? target.grams
-      : (target.grams - extraMass) / (1 + h + saltRatio);
+      : (target.grams - extraDryMass) / (1 + h + saltRatio);
 
     if (!Number.isFinite(totalFlour) || totalFlour <= 0) {
       return failure('TARGET_TOO_SMALL', 'Target dough weight must be greater than the optional ingredients you added.');
@@ -195,7 +196,7 @@
       return failure('EXTRA_WATER_EXCEEDS_TARGET', 'The optional ingredients already contribute more water than the target hydration allows. Increase target hydration or reduce their amounts/water content.');
     }
 
-    const doughMass = totalFlour + totalWater + saltMass + extraMass;
+    const doughMass = totalFlour + totalWater + saltMass + extraDryMass;
     const perLoafFactor = 1 / loafCount.value;
     const scaleOutput = value => roundSafe(value * perLoafFactor);
     const flourRows = flourOutputs.map(row => ({
@@ -229,6 +230,7 @@
         saltGrams: saltMass,
         extrasGrams: extraMass,
         extrasWaterGrams: extraWater,
+        extrasDryMassGrams: extraDryMass,
         doughMassGrams: doughMass,
         hydrationPercent: hydration.value,
         starterPercent: starterPercent.value,
