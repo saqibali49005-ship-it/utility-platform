@@ -243,8 +243,12 @@ try {
     assert.equal(await page.locator('#buildForm').isVisible(), false);
     assert.equal(await page.locator('#printResult').isVisible(), false);
     await page.emulateMedia({ media: 'screen' });
+    await page.locator('#buildUnit').selectOption('oz');
     await page.locator('#resetBuild').click();
     assert.equal(await page.locator('#resultArea').isVisible(), false);
+    assert.equal(await page.locator('#buildUnit').inputValue(), 'g');
+    await page.locator('#buildUnit').selectOption('kg');
+    assert.ok(Math.abs(Number(await page.locator('#buildTarget').inputValue()) - 0.5) < 1e-9);
     for (const width of [390, 768, 1365]) {
       await page.setViewportSize({ width, height: 900 });
       await fresh();
