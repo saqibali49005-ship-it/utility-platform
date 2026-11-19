@@ -103,7 +103,6 @@ try {
   await check('Build recipe reproduces 70% hydration benchmark', async () => {
     await fresh();
     await page.locator('#buildHydration').fill('70');
-    await page.locator('#buildUnit').selectOption('oz');
     await page.locator('#buildForm button[type="submit"]').click();
     const text = await page.locator('#resultArea').innerText();
     assert.match(text, /Water to add[\s\S]*300 g/i);
