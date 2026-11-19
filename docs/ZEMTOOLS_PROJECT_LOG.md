@@ -2227,3 +2227,16 @@ Compare future candidates on US search volume and trends, KD, CPC, Google Ads co
 - **Decision: no candidate passes; no tool selected or approved.** Keep searching outside Home & Construction. Do not treat Ads Competition as organic KD, and do not copy parent metrics to child phrases.
 - Full report: `docs/research/ZEMTOOLS_CROSS_CATEGORY_SCREEN_ROUND3_2026-11-19.md`.
 - Research only. Deck Joist remains locked; no page/code/site/sitemap change and no paid services or credits were used.
+
+
+## 2026-11-19 — Cross-category keyword screen, round 4
+
+- Screened new Math & Science and Digital & Developer terms using free KWS Trends US related-keyword rows and live SERP checks.
+- Sigma function calculator: 74 estimated US searches/month, KD12, informational; intent is ambiguous between summation notation and broader Sigma use, while MathIsFun, SigmaNotationCalculator and other direct sum tools already exist.
+- Six Sigma calculator: 230/month, KD12, commercial. Direct calculators from Numiqo, Tooldeon, Lean Stack, FreeToolCabin, GetZenQuery and broader quality toolkits already cover DPMO, yield, sigma conversion and shift handling. Volume is 23× the provisional Deck Joist neighbour proxy.
+- C# regex child phrases (C# regex pattern/source generator, etc.): 14/month each, KD not displayed. Regex101 supports .NET/C# and Conveerter offers C# export; no distinct C# gap was proven.
+- Thin Lens Equation Calculator: exact US volume/KD unverified; Pearson, TNAADO, WPCalc, StatGarden, AbraCalc, TheCalcTools, CalculatorHub and others already provide dedicated calculators.
+- Molarity/Dilution cross-check: molarity dilution calculator 940/month KD33; solution dilution calculator 1,300/month KD19; many full-featured competitors already cover molarity, serial dilution, concentration conversion and solution preparation.
+- **Decision: no candidate passes; no tool selected or approved.** Exact Deck Joist volume/KD remains unknown; nearby 10-search/KD16 phrases remain proxies only.
+- Full report: docs/research/ZEMTOOLS_CROSS_CATEGORY_SCREEN_ROUND4_2026-11-19.md.
+- Deck Joist remains locked. Research only; no website code/page/sitemap changes and no paid services used.
