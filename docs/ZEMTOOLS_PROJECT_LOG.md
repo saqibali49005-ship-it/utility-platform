@@ -2254,3 +2254,14 @@ Compare future candidates on US search volume and trends, KD, CPC, Google Ads co
 - Per-domain organic keyword exports, backlink counts and traffic are not freely verified. Competitor keyword mapping is based on KWS related queries and observed page titles/headings/features; no invented per-domain keyword rankings.
 - Full audit and proposed specification: `docs/research/SOURDOUGH_CALCULATOR_TOP10_COMPETITOR_AUDIT_2026-11-19.md`.
 - **No code/page/sitemap change made. No implementation or deployment authorized by this audit alone. Await user review of Phase 1 scope and formula acceptance tests.**
+
+
+## 2026-11-19 — PR #118 review and verification handover
+
+- Reviewed PR #118 (research/cross-category-screen-2026-11-19) against the six-file diff. All six changed paths are Markdown research/project-log documents; no website source, tool logic, page content, metadata, navigation, sitemap, redirect, or production configuration was changed.
+- Confirmed the four cross-category research rounds do not approve a new tool. Java Regex remains a conditional research lead only; no candidate passed the current matched-keyword gates.
+- Confirmed the Sourdough Calculator top-10 audit records the requested competitor review and a technically feasible Phase 1 concept, but the product specification and formula acceptance tests still require the user's review/approval before implementation.
+- Verification at PR head 5baba3b5013b9a92d475c63cc7977914c80bf51c: Foundation Check succeeded, including the repository's browser regression suite; isolated preview browser regression tests passed. Cloudflare preview was successfully deployed at https://pr-118-utility-platform.saqibali49005.workers.dev.
+- Preview quality gate remains failed for an unrelated existing page check: Raised Bed Soil Calculator mobile Lighthouse = Performance 100, Accessibility 100, Best Practices 100, SEO 100; desktop = Performance 100, Accessibility 100, SEO 100, Best Practices 92 (required 95). The desktop Best Practices report cites browser console errors and DevTools Issues. Since PR #118 changes documentation only, no unrelated site code was changed to mask this result.
+- No production deployment occurred; production deploy job was skipped for the PR workflow. No merge has been performed.
+- Current status: documentation research is complete and PR is ready for user review; merge remains pending explicit user approval under the production-safety rule. Next product step is review of the Sourdough Phase 1 specification/formulas, not coding by assumption.
