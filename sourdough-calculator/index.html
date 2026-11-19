@@ -71,6 +71,7 @@
 .sourdough-page .subsection-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
 .sourdough-page .subsection h3{margin:0;color:#254869;font-size:16px}
 .sourdough-page .row-list{display:grid;gap:9px}
+.sourdough-page .starter-flour-picker{max-width:440px;margin:10px 0 14px}
 .sourdough-page .input-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(110px,.8fr) minmax(105px,.75fr) 42px;gap:9px;align-items:end;padding:11px;border:1px solid #e2e9f1;border-radius:12px;background:#fbfdff}
 .sourdough-page .input-row.flour-row{grid-template-columns:minmax(0,1.5fr) minmax(120px,.8fr) 42px}
 .sourdough-page .input-row .field{gap:5px}
@@ -173,7 +174,8 @@
 </div>
 <div class="subsection">
 <div class="subsection-head"><h3>Flour blend</h3><button class="small-btn" id="addBuildFlour" type="button">+ Add flour</button></div>
-<p class="field-note">Flour shares must total 100%. Starter flour is deducted from the first listed flour type. Reorder rows if your starter uses a different flour.</p>
+<p class="field-note">Flour shares must total 100%. Choose which flour type supplies the flour in your starter; that amount is deducted from the selected row.</p>
+<div class="field starter-flour-picker"><label for="buildStarterFlour">Flour used in your starter</label><select id="buildStarterFlour" aria-describedby="buildStarterFlourNote"></select><p class="field-note" id="buildStarterFlourNote">Select the flour used to feed this starter.</p></div>
 <div class="row-list" id="buildFlourRows"></div>
 </div>
 <div class="subsection">
@@ -365,11 +367,16 @@
     remove.addEventListener('click', function () {
       row.remove();
       updateFlourLabels(container, mode);
+      if (mode === 'build') refreshStarterFlourOptions();
       updateRowButtons(container, 6);
     });
     row.appendChild(remove);
     container.appendChild(row);
     updateFlourLabels(container, mode);
+    if (mode === 'build') {
+      name.input.addEventListener('input', refreshStarterFlourOptions);
+      refreshStarterFlourOptions();
+    }
     updateRowButtons(container, 6);
   }
   function updateFlourLabels(container, mode) {
@@ -378,6 +385,21 @@
       const label = row.querySelectorAll('label')[1];
       if (label) label.textContent = mode === 'build' ? 'Share (%)' : 'Flour added (' + unit + ')';
     });
+  }
+  function refreshStarterFlourOptions() {
+    const select = document.getElementById('buildStarterFlour');
+    const container = document.getElementById('buildFlourRows');
+    if (!select || !container) return;
+    const previous = select.value;
+    const rows = Array.from(container.querySelectorAll('.flour-row'));
+    select.replaceChildren();
+    rows.forEach((row, index) => {
+      const option = document.createElement('option');
+      option.value = String(index);
+      option.textContent = row.querySelector('[data-flour-name]').value.trim() || ('Flour ' + (index + 1));
+      select.appendChild(option);
+    });
+    if (rows.length) select.value = rows.some((row, index) => String(index) === previous) ? previous : '0';
   }
   function addExtraRow(container, mode, values) {
     if (container.querySelectorAll('.extra-row').length >= 8) return;
@@ -498,7 +520,8 @@
           starterPercent: document.getElementById('buildStarterPercent').value,
           starterHydrationPercent: document.getElementById('buildStarterHydration').value,
           saltPercent: document.getElementById('buildSalt').value,
-          loafCount: document.getElementById('buildLoaves').value
+          loafCount: document.getElementById('buildLoaves').value,
+          starterFlourIndex: document.getElementById('buildStarterFlour').value
         },
         flours: getFlours(document.getElementById('buildFlourRows'), 'build'),
         extras: getExtras(document.getElementById('buildExtraRows'))
@@ -559,7 +582,7 @@
     return lines.join('\n');
   }
   function renderBuild(data, state) {
-    beginResult('Your sourdough recipe', 'Starter flour is counted against the first listed flour type. All percentages use total flour, including flour in the starter.', makeCopyText(data, 'build'), state);
+    beginResult('Your sourdough recipe', 'Starter flour is deducted from ' + data.starterFlourSource + '. All percentages use total flour, including flour in the starter.', makeCopyText(data, 'build'), state);
     addMetric('Total dough weight', formatNumber(data.doughMassGrams, data.unit));
     addMetric('True hydration', formatPercent(data.hydrationPercent));
     addMetric('Total flour', formatNumber(data.totalFlourGrams, data.unit));
@@ -642,7 +665,7 @@
       loafCount: fields.loafCount,
       flours: state.flours,
       extras: state.extras,
-      starterFlourIndex: 0
+      starterFlourIndex: fields.starterFlourIndex
     });
     if (!result.ok) { resultArea.hidden = true; showError('build', result.error.message); return; }
     renderBuild(result.data, state);
@@ -700,6 +723,8 @@
       previousBuildUnit = document.getElementById('buildUnit').value;
       document.getElementById('buildFlourRows').replaceChildren();
       (state.flours || []).forEach(row => addFlourRow(document.getElementById('buildFlourRows'), 'build', row));
+      refreshStarterFlourOptions();
+      if (state.fields.starterFlourIndex !== undefined) document.getElementById('buildStarterFlour').value = String(state.fields.starterFlourIndex);
       document.getElementById('buildExtraRows').replaceChildren();
       (state.extras || []).forEach(row => addExtraRow(document.getElementById('buildExtraRows'), 'build', row));
     } else if (state.mode === 'check') {
@@ -829,7 +854,7 @@
   document.getElementById('feedingForm').addEventListener('submit', event => { event.preventDefault(); calculateFeedingFromForm(); });
   document.getElementById('resetBuild').addEventListener('click', () => {
     document.getElementById('buildForm').reset(); previousBuildUnit = document.getElementById('buildUnit').value; buildFlours.replaceChildren(); buildExtras.replaceChildren();
-    addFlourRow(buildFlours, 'build', { name: 'Bread flour', share: 100 }); clearError('build'); resultArea.hidden = true;
+    addFlourRow(buildFlours, 'build', { name: 'Bread flour', share: 100 }); document.getElementById('buildStarterFlour').value = '0'; clearError('build'); resultArea.hidden = true;
     document.getElementById('buildBasis').dispatchEvent(new Event('change'));
   });
   document.getElementById('resetCheck').addEventListener('click', () => {
