@@ -128,7 +128,7 @@ try {
     await rows.nth(0).locator('[data-flour-value]').fill('70');
     await rows.nth(1).locator('[data-flour-name]').fill('Rye');
     await rows.nth(1).locator('[data-flour-value]').fill('30');
-    await page.locator('#buildStarterFlour').selectOption('1');
+    await page.locator('#buildStarterFlour').selectOption({ label: 'Rye' });
     await page.locator('#buildForm button[type="submit"]').click();
     const text = await page.locator('#resultArea').innerText();
     assert.match(text, /Rye[\s\S]*100 g/i);
@@ -146,12 +146,42 @@ try {
     await rows.nth(1).locator('[data-flour-value]').fill('0');
     await rows.nth(2).locator('[data-flour-name]').fill('Whole wheat');
     await rows.nth(2).locator('[data-flour-value]').fill('30');
-    await page.locator('#buildStarterFlour').selectOption('2');
+    await page.locator('#buildStarterFlour').selectOption({ label: 'Whole wheat' });
     await page.locator('#buildForm button[type="submit"]').click();
     const text = await page.locator('#resultArea').innerText();
     assert.match(text, /Whole wheat[\\s\\S]*100 g/i);
     assert.match(text, /Bread flour[\\s\\S]*350 g/i);
     assert.match(text, /Starter flour is deducted from Whole wheat/i);
+  });
+
+  await check('Starter flour selection stays with the chosen flour when a previous blend row is removed', async () => {
+    await fresh();
+    await page.locator('#addBuildFlour').click();
+    await page.locator('#addBuildFlour').click();
+    const rows = page.locator('#buildFlourRows .flour-row');
+    await rows.nth(0).locator('[data-flour-value]').fill('70');
+    await rows.nth(1).locator('[data-flour-name]').fill('Rye');
+    await rows.nth(1).locator('[data-flour-value]').fill('10');
+    await rows.nth(2).locator('[data-flour-name]').fill('Whole wheat');
+    await rows.nth(2).locator('[data-flour-value]').fill('20');
+    await page.locator('#buildStarterFlour').selectOption({ label: 'Whole wheat' });
+    await rows.nth(1).locator('.remove-row').click();
+    await page.locator('#buildForm button[type="submit"]').click();
+    const text = await page.locator('#resultArea').innerText();
+    assert.match(text, /Whole wheat[\s\S]*50 g/i);
+    assert.match(text, /Starter flour is deducted from Whole wheat/i);
+  });
+
+  await check('A new calculation removes the previous target-scaled result table', async () => {
+    await fresh();
+    await page.locator('#tab-check').click();
+    await page.locator('#checkTargetDough').fill('1770');
+    await page.locator('#checkForm button[type="submit"]').click();
+    assert.equal(await page.locator('.scale-result-table').count(), 1);
+    await page.locator('#checkTargetDough').fill('');
+    await page.locator('#checkForm button[type="submit"]').click();
+    assert.equal(await page.locator('.scale-result-table').count(), 0);
+    assert.doesNotMatch(await page.locator('#resultArea').innerText(), /Scaled recipe to/i);
   });
 
   await check('Optional ingredient moisture is included in true hydration and reduces added water', async () => {
