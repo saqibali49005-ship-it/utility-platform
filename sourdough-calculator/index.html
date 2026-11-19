@@ -766,16 +766,59 @@
   document.getElementById('addCheckFlour').addEventListener('click', () => addFlourRow(checkFlours, 'check'));
   document.getElementById('addBuildExtra').addEventListener('click', () => addExtraRow(buildExtras, 'build'));
   document.getElementById('addCheckExtra').addEventListener('click', () => addExtraRow(checkExtras, 'check'));
-  document.getElementById('buildUnit').addEventListener('change', () => updateFlourLabels(buildFlours, 'build'));
-  document.getElementById('checkUnit').addEventListener('change', () => updateFlourLabels(checkFlours, 'check'));
+  const UNIT_TO_GRAMS = Object.freeze({ g: 1, kg: 1000, oz: 28.349523125, lb: 453.59237 });
+  function convertWeightInput(input, fromUnit, toUnit) {
+    if (!input || String(input.value).trim() === '' || fromUnit === toUnit) return;
+    const current = Number(input.value);
+    if (!Number.isFinite(current)) return;
+    const converted = current * UNIT_TO_GRAMS[fromUnit] / UNIT_TO_GRAMS[toUnit];
+    input.value = String(Number(converted.toPrecision(12)));
+  }
+  function convertRowWeights(container, selector, fromUnit, toUnit) {
+    container.querySelectorAll(selector).forEach(input => convertWeightInput(input, fromUnit, toUnit));
+  }
+  function clearAfterUnitChange(mode) {
+    clearError(mode);
+    resultArea.hidden = true;
+    shareStatus.textContent = 'Weights were converted to the selected unit. Recalculate to refresh the results.';
+  }
+
+  let previousBuildUnit = document.getElementById('buildUnit').value;
+  let previousCheckUnit = document.getElementById('checkUnit').value;
+  let previousFeedingUnit = document.getElementById('feedingUnit').value;
+
+  document.getElementById('buildUnit').addEventListener('change', event => {
+    const nextUnit = event.target.value;
+    convertWeightInput(document.getElementById('buildTarget'), previousBuildUnit, nextUnit);
+    convertRowWeights(buildExtras, '[data-extra-amount]', previousBuildUnit, nextUnit);
+    previousBuildUnit = nextUnit;
+    updateFlourLabels(buildFlours, 'build');
+    const isDough = document.getElementById('buildBasis').value === 'dough';
+    document.getElementById('buildTargetLabel').textContent = (isDough ? 'Target total dough weight (' : 'Total flour target (') + nextUnit + ')';
+    clearAfterUnitChange('build');
+  });
+  document.getElementById('checkUnit').addEventListener('change', event => {
+    const nextUnit = event.target.value;
+    ['#checkWater', '#checkStarter', '#checkSalt', '#checkTargetDough'].forEach(selector => {
+      convertWeightInput(document.querySelector(selector), previousCheckUnit, nextUnit);
+    });
+    convertRowWeights(checkFlours, '[data-flour-value]', previousCheckUnit, nextUnit);
+    convertRowWeights(checkExtras, '[data-extra-amount]', previousCheckUnit, nextUnit);
+    previousCheckUnit = nextUnit;
+    updateFlourLabels(checkFlours, 'check');
+    clearAfterUnitChange('check');
+  });
+  document.getElementById('feedingUnit').addEventListener('change', event => {
+    const nextUnit = event.target.value;
+    convertWeightInput(document.getElementById('feedingTarget'), previousFeedingUnit, nextUnit);
+    previousFeedingUnit = nextUnit;
+    clearAfterUnitChange('feeding');
+  });
   document.getElementById('buildBasis').addEventListener('change', event => {
     const isDough = event.target.value === 'dough';
     document.getElementById('buildTargetLabel').textContent = isDough ? 'Target total dough weight (' + document.getElementById('buildUnit').value + ')' : 'Total flour target (' + document.getElementById('buildUnit').value + ')';
-    document.getElementById('buildTarget').value = isDough ? '885' : '500';
-  });
-  document.getElementById('buildUnit').addEventListener('change', () => {
-    const isDough = document.getElementById('buildBasis').value === 'dough';
-    document.getElementById('buildTargetLabel').textContent = (isDough ? 'Target total dough weight (' : 'Total flour target (') + document.getElementById('buildUnit').value + ')';
+    document.getElementById('buildTarget').value = isDough ? (document.getElementById('buildUnit').value === 'g' ? '885' : '31.2') : (document.getElementById('buildUnit').value === 'g' ? '500' : '17.64');
+    clearAfterUnitChange('build');
   });
 
   document.getElementById('buildForm').addEventListener('submit', event => { event.preventDefault(); calculateBuildFromForm(); });
