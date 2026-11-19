@@ -51,6 +51,7 @@
   <style>
     .sourdough-page .unit-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:0 0 14px;color:var(--muted);font-size:14px}
     .sourdough-page .unit-bar select,.sourdough-page .field select{min-height:44px;border:1px solid #c6d7e8;border-radius:11px;background:#fff;color:var(--text);padding:8px 11px;font:inherit}
+    .sourdough-page .preset-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}.sourdough-page .preset-row button{min-height:38px;padding:7px 12px;font-size:13px}
     .sourdough-page .sourdough-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 20px}
     .sourdough-page .sourdough-modes button{min-height:48px;padding:9px;border:1px solid #cbdced;border-radius:12px;background:#fff;color:#36506d;font-weight:850;cursor:pointer}
     .sourdough-page .sourdough-modes button[aria-selected="true"]{background:linear-gradient(135deg,#1767e7,#19a9e8);border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(23,104,231,.16)}
@@ -109,7 +110,7 @@
     }
     @media print{
       body.sourdough-page{background:#fff}
-      .sourdough-page header,.sourdough-page footer,.sourdough-page .skip-link,.sourdough-page .sourdough-modes,.sourdough-page .form-actions,.sourdough-page .unit-bar,.sourdough-page .scale-panel,.sourdough-page .support-grid,.sourdough-page .faq-card,.sourdough-page .hide-print{display:none!important}
+      .sourdough-page header,.sourdough-page footer,.sourdough-page .skip-link,.sourdough-page .sourdough-modes,.sourdough-page .preset-row,.sourdough-page .form-actions,.sourdough-page .unit-bar,.sourdough-page .scale-panel,.sourdough-page .support-grid,.sourdough-page .faq-card,.sourdough-page .hide-print{display:none!important}
       .sourdough-page main{max-width:100%;padding:0}
       .sourdough-page .result-card{display:block!important;box-shadow:none;border:1px solid #bbb}
       .sourdough-page .card{box-shadow:none;break-inside:avoid}
@@ -146,9 +147,10 @@
 
     <section id="panel-build" role="tabpanel" aria-labelledby="mode-build">
       <h2>Build a sourdough recipe</h2>
-      <p class="hint">Choose total flour as your starting point, or enter the finished dough weight you want. Starter flour is included in the total-flour target.</p>
+      <p class="hint">Start from the flour you add, total flour including the starter, or your target finished dough weight.</p>
+      <div class="preset-row" aria-label="Quick recipe presets"><button class="secondary" type="button" data-preset="everyday">Everyday · 70%</button><button class="secondary" type="button" data-preset="country">Country loaf · 75%</button><button class="secondary" type="button" data-preset="open">Higher hydration · 82%</button></div>
       <div class="form-grid">
-        <div class="field"><label for="build-basis">Build recipe from</label><select id="build-basis"><option value="total-flour">Total flour weight</option><option value="total-dough">Target total dough weight</option></select></div>
+        <div class="field"><label for="build-basis">Build recipe from</label><select id="build-basis"><option value="total-flour">Total flour (incl. starter)</option><option value="added-flour">Flour I add</option><option value="total-dough">Target total dough weight</option></select></div>
         <div class="field"><label for="build-target">Target weight (<span class="unit-label">g</span>)</label><input class="weight-input" id="build-target" type="number" min="0.01" step="any" value="500"><div class="hint" id="build-target-hint">Total flour, including flour inside the starter.</div></div>
         <div class="field"><label for="build-hydration">True hydration (%)</label><input id="build-hydration" type="number" min="0" max="300" step="0.1" value="75"><div class="hint">Total water ÷ total flour, including the starter.</div></div>
         <div class="field"><label for="build-starter-pct">Starter (% of total flour)</label><input id="build-starter-pct" type="number" min="0" max="100" step="0.1" value="20"><div class="hint">Starter mass divided by total flour weight.</div></div>
@@ -223,7 +225,7 @@
         <div class="status" id="scale-status" aria-live="polite"></div>
       </div>
       <div class="form-actions hide-print">
-        <button class="secondary" id="copy-recipe" type="button">Copy recipe</button>
+        <button class="secondary" id="copy-recipe" type="button">Copy recipe</button><button class="secondary" id="download-csv" type="button">Download CSV</button>
         <button class="secondary" id="share-recipe" type="button">Create share link</button>
         <button class="secondary" id="print-recipe" type="button">Print recipe</button>
       </div>
@@ -406,7 +408,7 @@
  function resetCheck(){$('check-water').value='325';$('check-starter').value='100';$('check-starter-hydration').value='100';$('check-salt').value='10';$('check-flours').innerHTML='<div class="ingredient-row check-flour-row"><div class="row-name"><label>Flour name</label><input class="check-flour-name" type="text" value="Bread flour" maxlength="48" aria-label="Flour name"></div><div><label>Weight (<span class="unit-label">'+state.unit+'</span>)</label><input class="check-flour-weight weight-input" type="number" min="0" step="any" value="'+fmt(450)+'" aria-label="Flour weight"></div><button class="secondary remove-row" type="button" disabled>Remove</button></div>';$('check-liquids').innerHTML='';hideResult();}
  function resetFeed(){$('feed-target').value=fmt(200);$('feed-seed').value='1';$('feed-flour').value='2';$('feed-water').value='2';hideResult();}
  function resetCurrent(){if(state.mode==='build')resetBuild();else if(state.mode==='check')resetCheck();else resetFeed();error.textContent='';}
- function updateBuildBasis(){const target=$('build-basis').value;$('build-target-hint').textContent=target==='total-dough'?'Finished dough weight, including salt and the non-water portion of optional additions.':'Total flour, including flour inside the starter.';}
+ function updateBuildBasis(){const target=$('build-basis').value;$('build-target-hint').textContent=target==='total-dough'?'Finished dough weight, including salt and the non-water portion of optional additions.':(target==='added-flour'?'Flour weight you add outside the starter. Starter flour is calculated on top.':'Total flour, including flour inside the starter.');}
  function updateUnitLabels(){document.querySelectorAll('.unit-label').forEach(el=>el.textContent=state.unit);$('build-target').previousElementSibling.innerHTML='Target weight ('+state.unit+')';}
  function changeUnit(next){
   if(next===state.unit)return;
@@ -431,12 +433,13 @@
   const url=new URL(location.href);url.searchParams.set('recipe',JSON.stringify(payload));
   if(url.href.length>7000)throw new Error('This recipe is too detailed for a share link. Copy or print it instead.');
   history.replaceState(null,'',url.pathname+url.search);
-  actionStatus.textContent='Share link created. Copy the page address from your browser.';
+  copyText(url.href).then(()=>{actionStatus.textContent='Share link copied to clipboard.';}).catch(()=>{actionStatus.textContent='Share link created. Copy the page address from your browser.';});
  }
  function showShared(){
   const raw=new URL(location.href).searchParams.get('recipe');if(!raw)return;
   try{
    const data=JSON.parse(raw);if(!data||!Array.isArray(data.ingredients)||data.ingredients.length>100)return;
+   if(unitNames[data.unit]){state.unit=data.unit;unitSelect.value=data.unit;updateUnitLabels();}
    const box=$('shared-recipe');box.textContent='Shared recipe link: '+String(data.title||'Sourdough recipe')+' — '+String(data.ingredients.length)+' ingredients. Calculate a new recipe below to replace these shared details.';
    box.classList.add('visible');
    const sharedText=formatRecipe(data.ingredients,data.totalDough||0);
@@ -454,6 +457,21 @@
   $('scale-status').textContent='Scaled total: '+fmt(scaled.targetDoughMass)+' '+state.unit+' ('+scaled.multiplier.toFixed(3)+'×). '+scaled.ingredients.map(x=>x.name+': '+fmt(x.mass)+' '+state.unit).join(' · ');
  }
  function updateScaleMode(){$('scale-value-label').textContent=$('scale-mode').value==='target'?'Target dough weight ('+state.unit+')':'Multiplier (×)';$('scale-value').value=$('scale-mode').value==='target'?fmt(state.lastRecipe?.totalDough||885):'2';}
+ function downloadCsv(){
+  if(!state.lastRecipe)throw new Error('Calculate a recipe before downloading a CSV.');
+  const rows=[['Ingredient','Weight','Unit'],...state.lastRecipe.ingredients.map(x=>[x.name,fmt(x.mass),state.unit]),['Total dough',fmt(state.lastRecipe.totalDough),state.unit]];
+  const csv=rows.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(',')).join('\\r\\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);const link=document.createElement('a');
+  link.href=url;link.download='sourdough-recipe.csv';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+  actionStatus.textContent='CSV file prepared.';
+ }
+ function applyPreset(name){
+  const presets={everyday:70,country:75,open:82};if(!presets[name])return;
+  setMode('build');$('build-hydration').value=String(presets[name]);
+  $('build-basis').value='total-flour';$('build-starter-pct').value='20';$('build-starter-hydration').value='100';$('build-salt').value='2';
+  $('build-target').value=String(engine.fromGrams(500,state.unit));updateBuildBasis();hideResult();clearStatuses();
+ }
  function clearStatuses(){error.textContent='';actionStatus.textContent='';$('scale-status').textContent='';}
 
  $('mode-build').addEventListener('click',()=>setMode('build'));
@@ -474,6 +492,8 @@
  $('reset-current').addEventListener('click',()=>{resetCurrent();clearStatuses();});
  unitSelect.addEventListener('change',()=>changeUnit(unitSelect.value));
  $('scale-mode').addEventListener('change',updateScaleMode);
+ document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>applyPreset(button.dataset.preset)));
+ $('download-csv').addEventListener('click',()=>run(downloadCsv));
  $('scale-recipe').addEventListener('click',()=>run(scale));
  $('copy-recipe').addEventListener('click',()=>{try{if(!state.lastRecipe)throw new Error('Calculate a recipe first.');copyText(formatRecipe(state.lastRecipe.ingredients,state.lastRecipe.totalDough)).then(()=>{actionStatus.textContent='Recipe copied to clipboard.';}).catch(()=>{actionStatus.textContent='Select the recipe text after printing, or allow clipboard access in your browser.';});}catch(e){setStatus(e.message,true);}});
  $('share-recipe').addEventListener('click',()=>run(share));
