@@ -149,8 +149,8 @@ try {
     await page.locator('#buildStarterFlour').selectOption({ label: 'Whole wheat' });
     await page.locator('#buildForm button[type="submit"]').click();
     const text = await page.locator('#resultArea').innerText();
-    assert.match(text, /Whole wheat[\\s\\S]*100 g/i);
-    assert.match(text, /Bread flour[\\s\\S]*350 g/i);
+    assert.match(text, /Whole wheat[\s\S]*100 g/i);
+    assert.match(text, /Bread flour[\s\S]*350 g/i);
     assert.match(text, /Starter flour is deducted from Whole wheat/i);
   });
 
