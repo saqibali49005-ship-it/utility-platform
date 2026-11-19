@@ -2,6 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+const baseUrl = (process.env.BASE_URL || 'http://127.0.0.1:4173').replace(/\\/+$/, '');
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
 const failures = [];
 let passed = 0;
@@ -13,7 +14,7 @@ async function check(name, fn) {
 }
 async function fresh(viewport = { width: 1365, height: 900 }) {
   await page.setViewportSize(viewport);
-  await page.goto('http://127.0.0.1:4173/sourdough-calculator/', { waitUntil: 'domcontentloaded' });
+  await page.goto(baseUrl + '/sourdough-calculator/', { waitUntil: 'domcontentloaded' });
   await page.locator('#calculate-build').waitFor();
   await page.waitForFunction(() => {
     const header = document.querySelector('header.site-header');
@@ -204,13 +205,13 @@ try {
     assert.equal(payload.title, 'Your sourdough recipe');
     assert.equal(payload.ingredients.length, 4);
     assert.equal(payload.unit, 'g');
-    await page.goto('http://127.0.0.1:4173/sourdough-calculator/?recipe=' + encodeURIComponent(JSON.stringify(payload)), { waitUntil: 'domcontentloaded' });
+    await page.goto(baseUrl + '/sourdough-calculator/?recipe=' + encodeURIComponent(JSON.stringify(payload)), { waitUntil: 'domcontentloaded' });
     await page.locator('#result-card.visible').waitFor();
     assert.match(await page.locator('#result-lines').innerText(), /Bread flour[\s\S]*450 g/);
   });
 
   await check('Dedicated calculator and category stay distinct, with the category acting as a directory', async () => {
-    await page.goto('http://127.0.0.1:4173/math-science/', { waitUntil: 'domcontentloaded' });
+    await page.goto(baseUrl + '/math-science/', { waitUntil: 'domcontentloaded' });
     assert.equal(await page.title(), 'Math & Science Tools | ZemTools');
     assert.match(await page.locator('main.wrap h1').innerText(), /Math & Science Tools/);
     assert.equal(await page.locator('a[href="/sourdough-calculator/"]').count(), 1);
@@ -218,7 +219,7 @@ try {
   });
 
   await check('Homepage search for the exact primary query opens the dedicated calculator URL', async () => {
-    await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
+    await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded' });
     await page.locator('#tool-search').fill('sourdough calculator');
     await page.locator('#home-search .search-go').click();
     await page.waitForURL('**/sourdough-calculator/');
