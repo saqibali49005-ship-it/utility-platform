@@ -52,7 +52,7 @@ try {
     assert.ok(Math.abs(target * 28.349523125 - 500) < 1e-5);
     await page.locator('#buildForm button[type="submit"]').click();
     const buildText = await page.locator('#resultArea').innerText();
-    const totalMatch = buildText.match(/Total dough weight\\s+([\\d.,]+)\\s+oz/i);
+    const totalMatch = buildText.match(/Total dough weight\s+([\d.,]+)\s+oz/i);
     assert.ok(totalMatch, 'Expected total dough output in ounces');
     assert.ok(Math.abs(Number(totalMatch[1].replace(/,/g, '')) * 28.349523125 - 885) < 0.05);
 
@@ -61,7 +61,7 @@ try {
     const water = Number(await page.locator('#checkWater').inputValue());
     assert.ok(Math.abs(water * 28.349523125 - 325) < 1e-5);
     await page.locator('#checkForm button[type="submit"]').click();
-    assert.match(await page.locator('#resultArea').innerText(), /True hydration[\\s\\S]*75%/i);
+    assert.match(await page.locator('#resultArea').innerText(), /True hydration[\s\S]*75%/i);
 
     await page.locator('#tab-feeding').click();
     await page.locator('#feedingUnit').selectOption('oz');
@@ -124,8 +124,8 @@ try {
     await page.locator('#buildStarterFlour').selectOption('1');
     await page.locator('#buildForm button[type="submit"]').click();
     const text = await page.locator('#resultArea').innerText();
-    assert.match(text, /Rye[\\s\\S]*100 g/i);
-    assert.match(text, /Bread flour[\\s\\S]*350 g/i);
+    assert.match(text, /Rye[\s\S]*100 g/i);
+    assert.match(text, /Bread flour[\s\S]*350 g/i);
     assert.match(text, /Starter flour is deducted from Rye/i);
   });
 
@@ -154,8 +154,8 @@ try {
     await row.locator('[data-extra-water]').fill('87');
     await page.locator('#buildForm button[type="submit"]').click();
     const text = await page.locator('#resultArea').innerText();
-    assert.match(text, /Total dough weight[\\s\\S]*985 g/i);
-    assert.match(text, /Milk[\\s\\S]*100 g/i);
+    assert.match(text, /Total dough weight[\s\S]*985 g/i);
+    assert.match(text, /Milk[\s\S]*100 g/i);
   });
 
   await check('Dough-weight target basis solves the same base recipe correctly', async () => {
