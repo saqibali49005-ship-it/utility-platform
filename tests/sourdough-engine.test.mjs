@@ -77,6 +77,24 @@ const baseBuild = {
 {
   const result = engine.execute({
     ...baseBuild,
+    flours: [
+      { name: 'Bread flour', share: 70 },
+      { name: 'Rye', share: 0 },
+      { name: 'Whole wheat', share: 30 }
+    ],
+    starterFlourIndex: 2
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.data.flourRows.length, 3);
+  close(result.data.flourRows[0].addGrams, 350, 'bread flour with zero-share row before starter flour');
+  close(result.data.flourRows[1].addGrams, 0, 'zero-share rye row is preserved');
+  close(result.data.flourRows[2].addGrams, 100, 'starter flour is deducted from selected whole wheat row');
+  assert.equal(result.data.starterFlourSource, 'Whole wheat');
+}
+
+{
+  const result = engine.execute({
+    ...baseBuild,
     extras: [{ name: 'Milk', amount: 100, waterPercent: 87 }]
   });
   assert.equal(result.ok, true);
