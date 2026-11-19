@@ -84,6 +84,7 @@ try {
   await check('Build recipe reproduces 70% hydration benchmark', async () => {
     await fresh();
     await page.locator('#buildHydration').fill('70');
+    await page.locator('#buildUnit').selectOption('oz');
     await page.locator('#buildForm button[type="submit"]').click();
     const text = await page.locator('#resultArea').innerText();
     assert.match(text, /Water to add[\s\S]*300 g/i);
@@ -223,7 +224,13 @@ try {
     await page.locator('#buildForm').waitFor();
     await page.waitForFunction(() => document.querySelector('#resultArea') && !document.querySelector('#resultArea').hidden);
     assert.equal(await page.locator('#buildHydration').inputValue(), '70');
-    assert.match(await page.locator('#resultArea').innerText(), /Water to add[\s\S]*300 g/i);
+    assert.equal(await page.locator('#buildUnit').inputValue(), 'oz');
+    await page.locator('#buildUnit').selectOption('kg');
+    assert.ok(Math.abs(Number(await page.locator('#buildTarget').inputValue()) - 0.5) < 1e-9);
+    await page.locator('#buildForm button[type="submit"]').click();
+    const restoredText = await page.locator('#resultArea').innerText();
+    assert.match(restoredText, /True hydration[\s\S]*70%/i);
+    assert.match(restoredText, /Water to add[\s\S]*0\.3 kg/i);
   });
 
   await check('Copy recipe, mode reset, mobile and tablet layout work without horizontal overflow', async () => {
