@@ -2390,3 +2390,66 @@ This section supersedes the earlier in-progress notes above. It records the fina
 - **Phase 1 implementation and isolated-preview validation are complete.**
 - This is not production approval. No production merge or deployment has occurred.
 - Next release step is user review of the exact isolated preview and explicit approval. Until then leave PR #118 open and leave `main` and `zemtools.com` untouched.
+
+
+## 2026-11-20 — Sourdough production release and post-crawl handover
+
+This entry supersedes the older PR #118 release-boundary note above. That historical note correctly described the pre-merge preview state, but GitHub and Cloudflare now verify that the release subsequently completed.
+
+### Production release — verified
+- PR #118 was closed as **MERGED** on 2026-11-19 at 02:42:38 UTC.
+- Resulting `main` commit: `e047c3b27971647f64131d5bb3f8fdc670fab576` — “Add Sourdough Calculator Phase 1”.
+- Cloudflare Pages project: `zemtools-live`; production branch: `main`; custom domain: `zemtools.com`.
+- Production deployment: `88126481-422a-4b5b-a824-f38aeb2d42cc`, created 2026-11-19 02:42:39 UTC and triggered by the push of the exact merge commit above. Queued, initialize, clone, build and deploy stages all report **success**.
+- The deployed main source contains `/sourdough-calculator/`, its calculation engine, catalog/category registration, sitemap entry and regression tests.
+
+### Google Search Console — URL inspection verified
+- ZemTools project is connected to the `sc-domain:zemtools.com` property with site-owner permission.
+- URL inspected: `https://zemtools.com/sourdough-calculator/`.
+- Inspection verdict: **PASS — Submitted and indexed**.
+- Last crawl: `2026-11-19T02:53:24Z`; page fetch successful; robots allowed; indexing allowed; crawl type MOBILE.
+- Google-selected canonical and declared user canonical both equal `https://zemtools.com/sourdough-calculator/`.
+- Breadcrumb rich-results verdict: **PASS**. The API labels its returned breadcrumb item “Unnamed item”; the same generic label is also returned for the already-indexed Tea Outturn Calculator and Time Calculator while their breadcrumb verdicts are PASS. This is not unique evidence of a Sourdough schema defect; do not change schema on this basis.
+- Mobile usability verdict was `VERDICT_UNSPECIFIED`; do not describe that field as a pass.
+- The URL being indexed is verified. Ranking, query impressions and CTR are not yet established by this URL inspection.
+
+### Parallel PR #119 — do not merge as-is
+- PR #119 (`Build Sourdough Recipe & Hydration Workbench`) remains OPEN on `feature/sourdough-workbench-phase1`, head `466e23ab0f6b6f9217623f53a4b046ce0bb01855`.
+- It was created from the pre-merge base `124714e2a44a54a3db87713cdcc340dd7cfe3a4e` before PR #118 was merged. It is a separate, larger alternative implementation of the same Sourdough Calculator Phase 1 work, not a required follow-on to the released implementation.
+- Its latest Foundation Check and Cloudflare Production Deploy workflow runs both failed at the Sourdough browser regression step. The engine unit-check step passed, but the browser suite reported **13 passed / 9 failed**. Failures include missing/empty result output for benchmark and moisture scenarios, unit conversion not matching the test expectation, and share/copy interaction timeouts. The preview deployment comment alone does not override these failed gates.
+- PR #119 is not merged and is not the production source. Do not merge it, replace the shipped implementation, cherry-pick it, or spend time fixing its duplicate version unless the user identifies a specific new requirement that the production tool does not satisfy. Leave it unmerged pending disposition; no close action has been taken.
+
+### Current decision and next step
+- **Sourdough Calculator Phase 1 is shipped and Google-indexed. No further implementation or generic optimization is justified now.**
+- Keep the approved title and description frozen for the initial observation period.
+- After sufficient complete Search Console data becomes available, review the Sourdough query × page report with the country focus set to **United States** and Pakistan excluded under the standing analytics rule. Check that tool-intent queries are attributed to `/sourdough-calculator/`; treat early/low-volume rows cautiously. Do not infer rankings or CTR from the URL inspection result.
+- Until that observation is available, no code, metadata, category, sitemap, PWA or unrelated page changes are authorized by this handover.
+- This session made no production/source-code change; this entry is a documentation-only handover awaiting review through its own branch/PR.
+
+
+## 2026-11-20 — Current non-Pakistan ranking and optimization-coverage check
+
+### Search Console snapshot
+- Connected property: `sc-domain:zemtools.com`; Web Search; Pakistan excluded.
+- Latest complete report window retrieved: **2026-10-23 through 2026-11-17** (GSC reporting lag means this is not a complete November 20 live-rank snapshot).
+- Query × page report: **309 rows, 1,479 impressions, 5 clicks**. These totals include branded searches, low-volume rows and multiple pages; they are not five qualified non-branded tool clicks.
+- Most sitewide top-10 rows are branded `zemtools` searches on homepage/directory/about/category/other pages. Do not present brand queries as non-branded tool wins.
+- The meaningful non-branded head-term signal is `time calculator` → `/time-calculator/`: **462 impressions, 2 clicks, 0.43% CTR, average position 10.9** over the report window. Daily breakdown: **2026-11-17 alone = 372 impressions, 1 click, average position 5.1**. This is a strong one-day ranking signal, not proof of a sustained top-five position. The 28-day average includes earlier lower-ranking days.
+- Other apparent top-10 non-branded query/page rows mostly have 1–5 impressions (e.g. `time in calculator`: 5 impressions at 9.6; `time formula` on Math & Science: 3 at 7.7; `add time to date`: 2 at 1.0; `test time calculator`: 2 at 10). Treat them as weak/noisy signals, not validated traffic opportunities.
+- `wire size calculator` main query: 33 impressions, average position 55.5; full Wire Size page: 519 impressions, average position 73.5. One 12V wire-gauge variant appeared once at position 7; this is not a meaningful head-term ranking.
+- Gravel and Fence did not show meaningful non-branded tool-query rows in this latest 28-day query × page report. Gravel's visible rows were predominantly branded `zemtools` plus one unrelated `omni gravel calculator` row. Their earlier near-top signals are historical, not current sustained ranks.
+- Conduit Fill's `wire fill chart for conduit` row was one impression at position 8; the main `electrical conduit size calculator` row was 14 impressions at position 92.3. Do not label the page top-ranked.
+- The latest GSC date in this complete pull is November 17. The Time Calculator metadata experiment merged on November 18; **there is no complete post-change GSC window yet** to assess its CTR effect.
+
+### What prior work actually covers
+- Time Calculator: multi-duration/functional work in PR #89 and a deployed November 18 metadata-only title/description/social snippet experiment in PR #114. The user explicitly requested observation hold. The new report's November 17 spike predates PR #114's metadata change. Do not repeat the snippet/content/functionality round during the hold.
+- Fence Calculator: user reports repeated rounds; historic fence-material query rows were around positions 4–8 but disappeared from the latest meaningful query/page set. Protected from generic re-optimization. Reopen only for a specific new query/SERP/technical regression or requested targeted review.
+- Gravel Calculator: multiple formula/reference, snippet and conversion-guidance changes are recorded; user reports repeated rounds. Protected; no generic repeat optimization.
+- Wire Size Calculator: electrical reference/guidance and specific worked examples were updated Nov 13–14. Current head-term averages remain weak; do not claim full optimization or change without a page-specific diagnosed gap.
+- Conduit Fill Calculator: calculation QA and electrical guidance/reference work are recorded. One-position/one-impression rows are too weak for a further change.
+- Other page/keyword variants in positions 1–10 with one or two impressions are not proof of meaningful ranking or demand.
+
+### Coverage conclusion and action
+- **Do not claim every keyword or page is fully optimized.** “Fully optimized” is not a binary Search Console status. Prior work covers the decision-worthy clusters found in earlier audits, but the evidence cannot prove every query variant has been individually optimized or that every possible opportunity has been addressed.
+- Equally, do not restart a generic optimization cycle. Respect the observation freezes already recorded. The next evidence-led priority is to measure whether the Time Calculator `time calculator` head term sustains the November 17 improvement and whether the November 18 snippet experiment changes CTR, using the same query × page × country dimensions after sufficient complete data becomes available.
+- No website code, page metadata, content, navigation, sitemap or production change was made by this audit. Pakistan remains excluded.
