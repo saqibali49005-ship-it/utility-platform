@@ -21,8 +21,11 @@ async function fresh(route = '/sourdough-calculator/') {
     return Boolean(header && header.dataset.zemUnified === '1' &&
       header.querySelector('#toolHeaderSearch') && header.querySelector('#toolHeaderMenu'));
   });
+  await page.locator('#tab-build').click();
   await page.locator('#resetBuild').click();
+  await page.locator('#tab-check').click();
   await page.locator('#resetCheck').click();
+  await page.locator('#tab-feeding').click();
   await page.locator('#resetFeeding').click();
   await page.locator('#tab-build').click();
 }
