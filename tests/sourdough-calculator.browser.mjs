@@ -58,7 +58,7 @@ try {
     assert.match(stats, /885 g/);
     assert.match(stats, /500 g/);
     assert.match(stats, /375 g/);
-    assert.match(lines, /Flour to add[\s\S]*450 g/);
+    assert.match(lines, /Bread flour to add[\s\S]*450 g/);
     assert.match(lines, /Water to add[\s\S]*325 g/);
     assert.match(lines, /Starter flour[\s\S]*50 g/);
     assert.match(lines, /Starter water[\s\S]*50 g/);
@@ -162,7 +162,7 @@ try {
     await page.locator('#calculate-feed').click();
     const lines = await page.locator('#result-lines').innerText();
     assert.match(lines, /Existing starter \/ seed[\s\S]*40 g/);
-    assert.match(lines, /Flour to add[\s\S]*80 g/);
+    assert.match(lines, /Fresh flour to add[\s\S]*80 g/);
     assert.match(lines, /Fresh water to add[\s\S]*80 g/);
     assert.match(lines, /Flour in seed[\s\S]*20 g/);
     assert.match(lines, /Water in seed[\s\S]*20 g/);
@@ -178,7 +178,7 @@ try {
     await page.locator('#scale-value').fill('2');
     await page.locator('#scale-recipe').click();
     const message = await page.locator('#scale-status').innerText();
-    assert.match(message, /1770 g/);
+    assert.match(message, /1,770 g/);
     assert.match(message, /Flour to add: 900 g/);
     assert.match(message, /Water to add: 650 g/);
   });
@@ -220,7 +220,7 @@ try {
     await page.goto(baseUrl + '/math-science/', { waitUntil: 'domcontentloaded' });
     assert.equal(await page.title(), 'Math & Science Tools | ZemTools');
     assert.match(await page.locator('main.wrap h1').innerText(), /Math & Science Tools/);
-    assert.equal(await page.locator('a[href="/sourdough-calculator/"]').count(), 1);
+    assert.equal(await page.locator('main.wrap .grid a[href="/sourdough-calculator/"]').count(), 1);
     assert.doesNotMatch(await page.locator('.category-guide').innerText(), /sourdough hydration|starter feeding|Sourdough Calculator/i);
   });
 
