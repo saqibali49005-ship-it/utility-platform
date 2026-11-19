@@ -79,6 +79,16 @@ const targetDough = engine.calculateBuild({
 assert.ok(Math.abs(targetDough.totalFlour - 500) < 1e-9);
 assert.ok(Math.abs(targetDough.totalDough - 885) < 1e-9);
 
+const fromAddedFlour = engine.calculateBuild({
+  basis: 'added-flour', targetAmount: 450, hydrationPct: 75,
+  starterPct: 20, starterHydrationPct: 100, saltPct: 2,
+  flours: [{ name: 'Bread flour', sharePct: 100 }], liquids: []
+});
+assert.ok(Math.abs(fromAddedFlour.totalFlour - 500) < 1e-9);
+assert.ok(Math.abs(fromAddedFlour.starter.mass - 100) < 1e-9);
+assert.ok(Math.abs(fromAddedFlour.flourToAdd - 450) < 1e-9);
+assert.ok(Math.abs(fromAddedFlour.waterToAdd - 325) < 1e-9);
+
 const checked = engine.calculateCheck({
   flours: [{ name: 'Bread flour', mass: 450, sharePct: 100 }],
   water: 325, starterMass: 100, starterHydrationPct: 100, saltMass: 10, liquids: []
