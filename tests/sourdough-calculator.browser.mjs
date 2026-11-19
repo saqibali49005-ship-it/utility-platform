@@ -161,9 +161,9 @@ try {
     const rows = page.locator('#buildFlourRows .flour-row');
     await rows.nth(0).locator('[data-flour-value]').fill('70');
     await rows.nth(1).locator('[data-flour-name]').fill('Rye');
-    await rows.nth(1).locator('[data-flour-value]').fill('10');
+    await rows.nth(1).locator('[data-flour-value]').fill('0');
     await rows.nth(2).locator('[data-flour-name]').fill('Whole wheat');
-    await rows.nth(2).locator('[data-flour-value]').fill('20');
+    await rows.nth(2).locator('[data-flour-value]').fill('30');
     await page.locator('#buildStarterFlour').selectOption({ label: 'Whole wheat' });
     await rows.nth(1).locator('.remove-row').click();
     await page.locator('#buildForm button[type="submit"]').click();
