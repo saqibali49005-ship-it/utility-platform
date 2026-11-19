@@ -62,6 +62,44 @@ try {
     assert.equal(breadcrumb.itemListElement[2].item, 'https://zemtools.com/sourdough-calculator/');
   });
 
+  await check('Hero title, icon and description sit inside the matching bordered intro card on desktop and mobile', async () => {
+    for (const viewport of [{ width: 1365, height: 900 }, { width: 390, height: 844 }]) {
+      await fresh(viewport);
+      const layout = await page.evaluate(() => {
+        const shell = document.querySelector('.hero-shell');
+        const crumb = shell?.querySelector('.crumbs');
+        const hero = shell?.querySelector('.hero');
+        if (!hero) return null;
+        const css = getComputedStyle(hero);
+        return {
+          breadcrumbInsideShell: Boolean(crumb && shell.contains(crumb)),
+          heroInsideShell: Boolean(shell.contains(hero)),
+          display: css.display,
+          borderTopWidth: css.borderTopWidth,
+          borderTopStyle: css.borderTopStyle,
+          borderRadius: css.borderTopLeftRadius,
+          padding: css.padding,
+          backgroundImage: css.backgroundImage,
+          hasIcon: Boolean(hero.querySelector('.tool-icon')),
+          hasHeading: Boolean(hero.querySelector('h1')),
+          hasDescription: Boolean(hero.querySelector('p'))
+        };
+      });
+      assert.ok(layout, 'Hero intro card should exist');
+      assert.equal(layout.breadcrumbInsideShell, true);
+      assert.equal(layout.heroInsideShell, true);
+      assert.equal(layout.display, 'flex');
+      assert.equal(layout.borderTopWidth, '1px');
+      assert.equal(layout.borderTopStyle, 'solid');
+      assert.equal(layout.borderRadius, '18px');
+      assert.equal(layout.padding, viewport.width < 500 ? '17px' : '24px');
+      assert.ok(layout.backgroundImage.includes('linear-gradient'));
+      assert.equal(layout.hasIcon, true);
+      assert.equal(layout.hasHeading, true);
+      assert.equal(layout.hasDescription, true);
+    }
+  });
+
   await check('Default build returns hand-checked 500 g flour, 75% hydration, 20% starter and 2% salt', async () => {
     await fresh();
     await page.locator('#calculate-build').click();
