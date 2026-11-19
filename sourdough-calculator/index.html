@@ -412,7 +412,7 @@
  function updateUnitLabels(){document.querySelectorAll('.unit-label').forEach(el=>el.textContent=state.unit);$('build-target').previousElementSibling.innerHTML='Target weight ('+state.unit+')';}
  function changeUnit(next){
   if(next===state.unit)return;
-  const old=state.unit;document.querySelectorAll('.weight-input').forEach(input=>{
+  const old=state.unit;document.querySelectorAll('.weight-input:not(#build-target)').forEach(input=>{
    if(input.value==='')return;
    const gramsValue=engine.toGrams(input.value,old);
    input.value=engine.fromGrams(gramsValue,next).toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
