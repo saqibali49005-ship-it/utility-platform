@@ -2405,3 +2405,47 @@ This section supersedes the earlier in-progress notes above. It records the fina
 - **Phase 1 implementation and isolated-preview validation are complete.**
 - This is not production approval. No production merge or deployment has occurred.
 - Next release step is user review of the exact isolated preview and explicit approval. Until then leave PR #118 open and leave `main` and `zemtools.com` untouched.
+
+
+## 2026-11-20 — Repository privacy hardening and security audit
+
+### User decision and completed changes
+- User explicitly decided that the ZemTools source repository should not be publicly visible; the public website must remain accessible at its domain while source files remain private.
+- Repository `saqibali49005-ship-it/utility-platform` was changed from Public to **Private** by the user.
+- Verified through GitHub repository metadata after the change: `visibility = private`.
+- Cloudflare Workers & Pages GitHub App repository access was changed by the user to **Only select repositories**, with `utility-platform` selected. This is consistent with the connected installation's selected-repository scope; do not assume other Cloudflare access has been removed.
+- ChatGPT/OpenAI GitHub App access was also changed by the user to **Only select repositories**. The connected installation metadata reports `repository_selection = selected`, and its repository listing returns only `saqibali49005-ship-it/utility-platform`.
+- Cloudflare Pages project `zemtools-live` remains configured with GitHub source `saqibali49005-ship-it/utility-platform`, production branch `main`, production deployments enabled, preview deployments enabled, and custom domain `zemtools.com` active.
+- User manually checked the live site and reported it was working normally after the privacy change. This is a user-reported live check, not a new post-change production deployment verification.
+- No website source, DNS, production deployment, PR merge, or other production change was made during this privacy workflow.
+
+### Read-only security audit findings
+- GitHub repository visibility was re-verified as Private.
+- GitHub connected installation reports selected repository access; the selected repository list contains only `utility-platform`.
+- Cloudflare account member endpoint returned one accepted member with the Super Administrator role. This is an account-level membership snapshot, not a full inventory of every possible external authorization path.
+- Cloudflare account-owned API token list returned zero entries. User-level API token inventory could not be retrieved because the connected OAuth scope does not cover that endpoint; do not infer that no user-level tokens exist.
+- Cloudflare account-wide `enforce_twofactor` setting returned `false`. This indicates account-wide enforcement is not enabled; it does not prove whether the owner's individual login already has 2FA.
+- GitHub `main` branch metadata reports `protected = false`. The detailed branch-protection endpoint was not accessible to the connected integration, so no deeper ruleset/branch rule claims are made. The private repository's current plan also returned a GitHub API limitation for repository rulesets; do not claim branch protection is available on the current plan.
+- Current main-branch file tree contained 149 files and no obvious secret-like filenames. Common credential-path history searches (.env variants, credentials.json, secrets.json, id_rsa, service-account.json, cloudflare.env) returned no commits. This is a limited filename/path check, **not** a complete historical secret scan or proof that no secret was ever exposed.
+- The repository's Cloudflare production workflow references `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` through GitHub Actions Secrets rather than embedding token values in the workflow text. No secret values were retrieved or printed.
+- No collaborator list, complete fork inventory, full Git history secret scan, Cloudflare user-level token inventory, or personal-login 2FA state was verified in this audit. Keep these as open checks, not assumed clean.
+
+### Security recommendations / next steps
+1. User should inspect GitHub repository access at `https://github.com/saqibali49005-ship-it/utility-platform/settings/access` and confirm no unknown collaborator/team has access.
+2. User should enable and verify personal GitHub 2FA at `https://github.com/settings/security`.
+3. User should enable and verify Cloudflare login 2FA at `https://dash.cloudflare.com/profile/authentication`.
+4. Review Cloudflare user-level API tokens manually in the Cloudflare profile dashboard; rotate/revoke only after identifying their purpose and dependencies.
+5. Add a suitable `.gitignore` covering environment files and local secrets in a future reviewed change; do not make this a direct production edit.
+6. Consider a full secret-scanning/history review and branch protection/plan options before claiming the repository is fully hardened.
+7. Do not delete old public forks or rotate credentials blindly. First establish what exists and whether any credential was actually exposed; rotate exposed secrets promptly if found.
+
+### PR #121 — current status and handover
+- PR #121: `Add password-protected competitor gate and stop-work rule`.
+- URL: `https://github.com/saqibali49005-ship-it/utility-platform/pull/121`.
+- At this checkpoint PR #121 is **OPEN, not merged**, and GitHub reports it mergeable.
+- Head branch: `docs/competitor-gate-override-lock-2026-11-20`; base: `main`.
+- It changes this canonical project log only (one Markdown file; 18 additions, 3 deletions at the reviewed checkpoint). The diff extends the live top-10 competitor gate to existing-tool functionality changes and adds the mandatory password-protected STOP-WORK / no-silent-bypass rule.
+- The confidential override value is deliberately excluded from GitHub, PR text, and this log. It remains in the separate private Library reference. Never reproduce it in public project material.
+- Cloudflare reported a successful PR preview deployment for the PR head. This is a preview only; it is not production approval.
+- User returned to PR #121 after the privacy/security workflow. Next action: review PR #121's exact diff and preview against the user's intent, then explain the implications and ask for explicit merge approval. Do not merge without approval.
+- No merge, production deployment, or main-branch change is authorized by this entry.
