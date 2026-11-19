@@ -48,6 +48,7 @@
   }
   </script>
   <link rel="stylesheet" href="/master-tool-design.css?v=20261114-shell-clean">
+  <link rel="stylesheet" href="/master-header.css?v=20261115-tap-highlight-1">
   <script defer src="/tools-data.js"></script>
   <script defer src="/sourdough-calculator-engine.js"></script>
   <script defer src="/master-ui.js?v=20261114-shell-final"></script>
@@ -126,11 +127,39 @@
 <a class="skip-link" href="#main-content">Skip to calculator</a>
 <header class="site-header zem-header">
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="ZemTools home"><span class="brand-mark">Z</span><span class="brand-copy"><strong>ZemTools</strong><small>Practical online tools</small></span></a>
-    <nav class="top-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/tools/">All Tools</a><a href="/math-science/">Math &amp; Science</a><a href="/digital-developer/">Digital &amp; Developer</a><a href="/home-construction/">Home &amp; Construction</a><a href="/energy-electrical/">Energy &amp; Electrical</a></nav>
-    <div class="header-actions"><button class="icon-btn" id="toolHeaderSearch" type="button" aria-label="Search tools">Search</button><button class="icon-btn menu-btn" id="toolHeaderMenu" type="button" aria-label="Open menu">Menu</button></div>
-    <div class="search-panel" id="toolHeaderSearchPanel"><form id="toolHeaderSearchForm" role="search"><input id="toolHeaderSearchInput" type="search" aria-label="Search tools" placeholder="Search tools"><button type="submit">Search</button></form><div id="toolHeaderSearchResults"></div></div>
-    <nav class="mobile-nav" id="toolHeaderMenuPanel" aria-label="Mobile navigation"><a href="/">Home</a><a href="/tools/">All Tools</a><a href="/math-science/">Math &amp; Science</a><a href="/digital-developer/">Digital &amp; Developer</a><a href="/home-construction/">Home &amp; Construction</a><a href="/energy-electrical/">Energy &amp; Electrical</a></nav>
+    <a class="brand" href="/" aria-label="ZemTools home"><span class="brand-mark" aria-hidden="true">Z</span><span class="brand-copy"><strong>ZemTools</strong><small>Practical online tools</small></span></a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="/">Home</a><a href="/tools/">All Tools</a>
+      <button class="nav-categories-toggle" id="zemCategoriesToggle" type="button" aria-expanded="false" aria-controls="zemCategoriesPanel">Categories <span aria-hidden="true">⌄</span></button>
+    </nav>
+    <div class="header-actions" aria-label="Header actions">
+      <button class="icon-btn" id="toolHeaderSearch" type="button" aria-label="Search tools" aria-expanded="false" aria-controls="toolHeaderSearchPanel" title="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"></circle><path d="M15.4 15.4L20 20"></path></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="toolHeaderMenu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="toolHeaderMenuPanel" title="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+    <div class="search-panel" id="toolHeaderSearchPanel">
+      <form id="toolHeaderSearchForm" role="search"><label class="sr-only" for="toolHeaderSearchInput">Search tools</label><input id="toolHeaderSearchInput" type="search" placeholder="Search calculators and tools…" autocomplete="off" aria-label="Search tools"><button type="submit">Search</button></form>
+      <div id="toolHeaderSearchResults" class="zem-search-results" aria-live="polite"></div>
+    </div>
+    <section class="zem-categories-panel" id="zemCategoriesPanel" aria-label="Browse tool categories">
+      <div class="zem-panel-heading"><div><strong>Explore categories</strong><span>Find the right tool for the job</span></div><a href="/tools/">Browse all tools →</a></div>
+      <div class="zem-category-grid">
+        <a href="/math-science/"><span class="zem-category-icon" aria-hidden="true">∑</span><span class="zem-category-copy"><strong>Math &amp; Science</strong><small>5 tools</small></span><span class="zem-category-arrow" aria-hidden="true">→</span></a>
+        <a href="/home-construction/"><span class="zem-category-icon" aria-hidden="true">⌂</span><span class="zem-category-copy"><strong>Home &amp; Construction</strong><small>10 tools</small></span><span class="zem-category-arrow" aria-hidden="true">→</span></a>
+        <a href="/energy-electrical/"><span class="zem-category-icon" aria-hidden="true">ϟ</span><span class="zem-category-copy"><strong>Energy &amp; Electrical</strong><small>2 tools</small></span><span class="zem-category-arrow" aria-hidden="true">→</span></a>
+        <a href="/digital-developer/"><span class="zem-category-icon" aria-hidden="true">&lt;&gt;</span><span class="zem-category-copy"><strong>Digital &amp; Developer</strong><small>8 tools</small></span><span class="zem-category-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <nav class="mobile-nav" id="toolHeaderMenuPanel" aria-label="Mobile navigation">
+      <a href="/">Home</a><a href="/tools/">All Tools</a><div class="mobile-nav-label">Categories</div>
+      <a href="/math-science/">Math &amp; Science <span>5</span></a>
+      <a href="/home-construction/">Home &amp; Construction <span>10</span></a>
+      <a href="/energy-electrical/">Energy &amp; Electrical <span>2</span></a>
+      <a href="/digital-developer/">Digital &amp; Developer <span>8</span></a>
+    </nav>
   </div>
 </header>
 <main id="main-content">
