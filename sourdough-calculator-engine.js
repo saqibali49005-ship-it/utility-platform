@@ -167,13 +167,21 @@
     const seedRatio = numeric(x.seedRatio, 'Seed ratio', { min: 0.0001, max: 10000 });
     const flourRatio = numeric(x.flourRatio, 'Flour ratio', { min: 0.0001, max: 10000 });
     const waterRatio = numeric(x.waterRatio, 'Water ratio', { min: 0.0001, max: 10000 });
+    const seedHydrationPct = numeric(x.seedHydrationPct === undefined ? 100 : x.seedHydrationPct, 'Seed starter hydration', { min: 0, max: 500 });
     const totalRatio = seedRatio + flourRatio + waterRatio;
     const seed = targetMass * seedRatio / totalRatio;
     const flour = targetMass * flourRatio / totalRatio;
     const water = targetMass * waterRatio / totalRatio;
+    const seedParts = splitStarter(seed, seedHydrationPct);
+    const totalFlour = flour + seedParts.flour;
+    const totalWater = water + seedParts.water;
     return {
-      targetMass, seed, flour, water,
-      resultingHydrationPct: flour ? water / flour * 100 : null,
+      targetMass, seed, flour, water, seedHydrationPct,
+      seedFlour: seedParts.flour,
+      seedWater: seedParts.water,
+      totalFlour,
+      totalWater,
+      resultingHydrationPct: totalFlour ? totalWater / totalFlour * 100 : null,
       ratio: [seedRatio, flourRatio, waterRatio]
     };
   }
