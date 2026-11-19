@@ -129,6 +129,24 @@ try {
     assert.match(text, /Starter flour is deducted from Rye/i);
   });
 
+  await check('Starter flour selection remains aligned when a zero-share flour row is present', async () => {
+    await fresh();
+    await page.locator('#addBuildFlour').click();
+    await page.locator('#addBuildFlour').click();
+    const rows = page.locator('#buildFlourRows .flour-row');
+    await rows.nth(0).locator('[data-flour-value]').fill('70');
+    await rows.nth(1).locator('[data-flour-name]').fill('Rye');
+    await rows.nth(1).locator('[data-flour-value]').fill('0');
+    await rows.nth(2).locator('[data-flour-name]').fill('Whole wheat');
+    await rows.nth(2).locator('[data-flour-value]').fill('30');
+    await page.locator('#buildStarterFlour').selectOption('2');
+    await page.locator('#buildForm button[type="submit"]').click();
+    const text = await page.locator('#resultArea').innerText();
+    assert.match(text, /Whole wheat[\\s\\S]*100 g/i);
+    assert.match(text, /Bread flour[\\s\\S]*350 g/i);
+    assert.match(text, /Starter flour is deducted from Whole wheat/i);
+  });
+
   await check('Optional ingredient moisture is included in true hydration and reduces added water', async () => {
     await fresh();
     await page.locator('#addBuildExtra').click();
