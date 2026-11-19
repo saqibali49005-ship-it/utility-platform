@@ -419,3 +419,39 @@ Additional competitors checked:
 - https://sourdoughdatabase.com/tools/
 
 Important source integrity note: SourdoughCalc's comparative leaderboard/scorecard pages are self-published by the SourdoughCalc team. They are useful for discovering feature claims, but not neutral independent rankings. No claims from their scorecards were accepted as established fact without separate validation.
+
+
+## 11. Live competitor recheck and Phase 1 implementation decision — 2026-11-19
+
+A fresh live-web recheck was completed before implementation. The sample surfaced several useful direct and adjacent competitors:
+
+| Competitor | Observed product strengths | Implementation lesson |
+|---|---|---|
+| MeasureChef | Build/check-style workflows, true hydration, starter percentages, loaf planning and guided kitchen/feeding workflow | Keep the main task clear; separate planning estimates from exact recipe maths |
+| FreeToolCabin | Multiple starting bases (added flour, total flour, finished dough), multi-loaf planning, starter/levain, custom liquids, presets and CSV export | Support more than one sensible way to start a recipe; disclose assumptions for custom liquids |
+| SourdoughBench | Existing-recipe check and dough planning with starter-aware totals; distinguishes starter mass from prefermented flour | Label percentage denominators explicitly and do not conflate starter mass with prefermented flour |
+| BakeVoy | Advanced target dough-weight flow, flour blend support and worked explanations | Test flour blending and target-dough solving, not only a basic hydration form |
+| Mellow Tools | Starter feed ratios, levain workflow and hydration-related tools | Keep feed-ratio calculations easy to discover, but don't pretend a ratio predicts fermentation readiness |
+
+This is a feature/workflow comparison of the current pages reviewed, not a claim that the list is a definitive global ranking or that every competitor offers every listed feature in every mode. Relevant public pages checked:
+- https://measurechef.com/sourdough-calculator/
+- https://freetoolcabin.com/tools/sourdough-calculator/
+- https://sourdoughbench.com/
+- https://bakvoy.com/ (BakeVoy sourdough calculator)
+- https://mellowtools.com/tools/sourdough-starter-calculator/
+- Additional discovery: https://doughgram.com/ and https://calcbrew.com/
+
+### Phase 1 design response
+The isolated implementation now includes:
+- Build from total flour, flour added (outside starter), or target dough weight.
+- Existing recipe check with starter-aware true hydration and separate starter-mass and prefermented-flour percentages.
+- Multiple flour blend shares, validated to total 100%.
+- Optional liquid additions with an explicitly supplied water fraction (only the declared water fraction contributes to hydration; the remainder contributes to dough mass).
+- Starter feeding ratio calculator; ingredient weights are exact ratio shares, not a fermentation-time prediction.
+- g/kg/oz/lb weight display with internal gram calculations, scaling by multiplier or target dough mass, presets, copy, CSV, share-link and print.
+- Public formula explanations, hand-checkable examples, validation messages and an explicit note that fermentation timing is not predicted.
+
+No competitor was copied. The value proposition is formula transparency, accurate starter-aware accounting, flexible starting bases, custom-liquid assumptions and a clean mobile workflow. This is a product-quality target, not a promise of being objectively best in every dimension or ranking above competitors.
+
+### Updated authorization/status
+The earlier decision gate above described the status before the user authorized work. On 2026-11-19 the user explicitly authorized starting Phase 1 implementation. Work is now in progress only on `feature/sourdough-calculator-phase1-2026-11-19`. This is not production authorization. The live site has not been merged to, deployed from, or modified by this feature branch. CI, isolated preview and manual desktop/mobile review remain outstanding.
