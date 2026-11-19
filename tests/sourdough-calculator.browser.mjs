@@ -109,6 +109,28 @@ try {
     assert.match(lines, /Water from added liquids[\s\S]*87 g/);
   });
 
+  await check('Flour-I-add basis calculates the matching total flour and starter automatically', async () => {
+    await fresh();
+    await page.locator('#build-basis').selectOption('added-flour');
+    await page.locator('#build-target').fill('450');
+    await page.locator('#calculate-build').click();
+    const stats = await page.locator('#result-stats').innerText();
+    const lines = await page.locator('#result-lines').innerText();
+    assert.match(stats, /500 g/);
+    assert.match(lines, /Starter total[\s\S]*100 g/);
+    assert.match(lines, /Water to add[\s\S]*325 g/);
+  });
+
+  await check('Quick recipe presets update the target hydration without changing formula definitions', async () => {
+    await fresh();
+    await page.locator('[data-preset="country"]').click();
+    assert.equal(await page.locator('#build-hydration').inputValue(), '75');
+    assert.equal(await page.locator('#build-starter-pct').inputValue(), '20');
+    await page.locator('[data-preset="open"]').click();
+    assert.equal(await page.locator('#build-hydration').inputValue(), '82');
+    assert.equal(await page.locator('#panel-build').isVisible(), true);
+  });
+
   await check('Target-dough mode calculates the flour amount from a chosen finished weight', async () => {
     await fresh();
     await page.locator('#build-basis').selectOption('total-dough');
@@ -164,6 +186,15 @@ try {
     assert.match(await page.locator('#result-stats').innerText(), /0.5 kg/);
   });
 
+  await check('CSV export generates a recipe ingredient file', async () => {
+    await fresh();
+    await page.locator('#calculate-build').click();
+    const downloadPromise = page.waitForEvent('download');
+    await page.locator('#download-csv').click();
+    const download = await downloadPromise;
+    assert.equal(download.suggestedFilename(), 'sourdough-recipe.csv');
+  });
+
   await check('Recipe sharing serializes recipe details into a recoverable share URL', async () => {
     await fresh();
     await page.locator('#calculate-build').click();
@@ -189,7 +220,7 @@ try {
   await check('Homepage search for the exact primary query opens the dedicated calculator URL', async () => {
     await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
     await page.locator('#tool-search').fill('sourdough calculator');
-    await page.locator('#home-search button[type="submit"]').click();
+    await page.locator('#home-search .search-go').click();
     await page.waitForURL('**/sourdough-calculator/');
     assert.equal(new URL(page.url()).pathname, '/sourdough-calculator/');
   });
