@@ -182,6 +182,7 @@ try {
     await fresh();
     await page.locator('#weight-unit').selectOption('kg');
     assert.equal(await page.locator('#build-target').inputValue(), '0.5');
+    assert.equal(await page.locator('#check-water').inputValue(), '0.325');
     await page.locator('#calculate-build').click();
     assert.match(await page.locator('#result-stats').innerText(), /0.89 kg|0.885 kg/);
     assert.match(await page.locator('#result-stats').innerText(), /0.5 kg/);
