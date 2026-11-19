@@ -241,3 +241,63 @@ Treat this as a material product rebuild, not a small SEO edit. Subject to code-
 - **No implementation, source edit, content/metadata edit, sitemap change, main-branch write, merge or production deployment was made.**
 - **Competitor gate remains BLOCKED; no coding authorized.**
 - Next step: finish the same-input live competitor tests, decide the intended product scope, and present the final feasibility choice for explicit user approval.
+
+
+## Addendum — User-supplied Google US competitor URLs (20 November 2026)
+
+The user supplied URL lists grouped under the primary query `wire size calculator` and secondary query `electrical wire size calculator`, plus three additional references. These are treated as user-provided search-result URLs, not independently verified rank positions: no SERP screenshot, browser location state, or personalization context was supplied.
+
+### Supplied URL groups
+
+**Additional references (not assigned to a query group):**
+- Paige Electric: https://paigeconnected.com/calculators/wiresize-calculator
+- Nassau National Cable: https://nassaunationalcable.com/pages/wire-size-calculator
+- Southwire Re³: https://www.southwire.com/calculator-vdrop
+
+**Primary query — `wire size calculator`:**
+- Paige Electric: https://paigeconnected.com/calculators/wiresize-calculator
+- WireSizeCalculator.net: https://wiresizecalculator.net/
+- busybusy: https://busybusy.com/calculators/construction-calculators/wire-size/
+
+**Secondary query — `electrical wire size calculator`:**
+- Southwire Re³: https://www.southwire.com/calculator-vdrop
+- Calculator.net: https://www.calculator.net/voltage-drop-calculator.html
+- Encore Wire: https://www.encorewire.com/products/tools-and-resources/calculators/wire-size-and-voltage-drop-calculator.html
+
+There are **seven unique URLs** after de-duplicating Paige and Southwire. The additional Nassau page is retained as a useful comparable simple voltage-drop sizing tool.
+
+### Page-level feature inspection
+
+| Page | Published form and method/features | Important scope or limitation visible in page content |
+|---|---|---|
+| Paige Electric | Source voltage (120/240/480), single/three phase, amps, one-way feet, allowable drop; separate copper and aluminium wire-size results. It publishes circular-mil formulas, conductor resistivity values at 127°F/53°C, and motor-load guidance (125% treatment for a single motor). | Positioned for pumps, golf courses, landscaping and agriculture. Its output is wire size rather than a complete conductor/ampacity/breaker recommendation. NEC and local code checks remain required. |
+| Nassau National Cable | Source voltage (120/240/480), single/three phase, amps, one-way feet, and 3%/5% or volts-based allowable drop; copper and aluminium wire-size results. Publishes single- and three-phase circular-mil formulas. | Similar simple voltage-drop-oriented sizing pattern to Paige. The site separately links to wire ampacity, voltage-drop and conduit-fill calculators; those separate tools must not be represented as functionality of this one page. |
+| WireSizeCalculator.net | The supplied domain links to a calculator suite: quick ampacity sizing by amps/insulation/conductor/installation; advanced wire sizing with voltage, phase, insulation, conductor, installation, ambient temperature, conductor count, drop limit and distance; separate ampacity, voltage-drop, circuit-distance, motor-wire and ground-wire tools. | The advanced ampacity material references an older NEC table basis (including a 2014-edition reference on its advanced ampacity page). Confirm the exact applicable dataset/edition before relying on it for current code-based sizing. Its tool suite is a broader topical cluster, not one single all-in-one calculator. |
+| busybusy | Imperial/metric units; voltage, amps, phase, 60/75/90°C insulation, copper/aluminium, raceway/cable/buried/open-air installation, 1–5% drop and one-way distance. Outputs wire size and voltage at maximum drop. | Its own explanatory note recommends verifying ampacity after voltage-drop calculation. Do not assume the visible voltage-drop result is a complete NEC ampacity/breaker decision. |
+| Southwire Re³ | Residential and commercial 60/75/90°C modes; AC/DC, power factor, feet/metres, phase, copper/aluminium, installation, conductor size and parallel sets. Supports three operations: minimum conductor size, maximum circuit distance, and voltage drop. It states that conductor sizing is limited by voltage drop and NEC ampacity. | Designed for AWG and KCMIL sizes (not a metric-mm² selector). Residential mode is more restrictive; commercial modes are stated for electrical professionals. |
+| Calculator.net | Voltage-drop calculation with NEC resistance/reactance data, estimated resistance based on wire size, or user-entered resistance/impedance; controls include wire material/size, conduit material, power factor, voltage, phase, conductor count, one-way length and current. Outputs voltage drop, percentage and load-end voltage. | This is a voltage-drop calculator for a selected conductor, not a full wire-size/ampacity/breaker selector. It explicitly explains that AC impedance includes reactance. |
+| Encore Wire | Two-step workflow. Step 1 conductor sizing: conductor, current-carrying conductor count, construction, continuous/non-continuous load, ambient temperature, termination temperature, OCPD continuous-load setting and raceway condition; outputs conductor size and fuse/breaker size. Step 2: voltage, phase, one-way distance, load current and conductor size; outputs drop volts and percent. | The page says its ampacity basis is NEC 2017/2020 tables, does not account for 240.4(D) small-conductor rules for OCPD sizing where applicable, and excludes parallel raceway/cable installations. |
+
+### Comparison with the current ZemTools implementation
+
+The current ZemTools page remains a voltage-drop-led size estimator. It already has a meaningful diagnostic output set (selected metric cross-section/approximate AWG, drop in volts and percent, load voltage, estimated loss, status and adjacent-size comparison), plus DC/single-phase/three-phase options, watts-or-amps input, power factor for AC watts, feet/metres, and copper/aluminium.
+
+The newly supplied pages make the product-scope gap clearer:
+1. ZemTools currently does not calculate a code-table ampacity size, breaker/OCPD size, temperature correction, conductor-count adjustment or installation-method correction.
+2. It uses a simplified resistive voltage-drop calculation; it does not model AC reactance/impedance as Calculator.net describes, nor does it support parallel conductor sets like Southwire.
+3. Its metric sizing and DC/watts-oriented flow are useful differentiators, but the approximate AWG mapping is not a substitute for a complete US AWG/KCMIL selection range.
+4. Southwire and Encore demonstrate the expectation users may have for a combined voltage-drop plus ampacity workflow. busybusy and Paige/Nassau show that simpler voltage-drop sizing tools also exist, with explicit caveats.
+5. WireSizeCalculator.net demonstrates that a broad wire-sizing search-intent strategy can be served by a well-linked cluster of specialized calculators, not necessarily by one oversized all-in-one calculator.
+
+This comparison does **not** establish that the current ZemTools formula is mathematically wrong. It strengthens the conclusion that the main product decision is whether to keep a clearly labelled voltage-drop estimator or build a validated US code-based ampacity + voltage-drop workflow.
+
+### Interaction and ranking verification status
+
+- The pages' published inputs, described outputs, formulas and limitations were inspected through accessible page content and search-indexed page extracts.
+- **No same-input interactive submissions/results have been verified across the supplied competitors.** The available browser interaction service had previously returned an insufficient-credit error; no retry was made. Read-only page inspection is not a substitute for clicking Calculate and recording actual outputs.
+- The user-supplied ordering is preserved as supplied. Exact Google US rank positions were not independently verified because a dated SERP screenshot/context was not supplied.
+- The new list provides a better keyword-specific test set for the next interactive pass: Paige, WireSizeCalculator.net and busybusy for the primary-query group; Southwire, Calculator.net and Encore for the secondary-query group. Nassau remains an additional comparator.
+
+### Updated gate decision
+
+**Competitor gate remains BLOCKED / NOT PASSED.** The seven unique pages have now received a documented feature/method/limitation inspection, but identical-input practical testing and exact SERP-position verification remain outstanding. No implementation is authorized by this addendum.
