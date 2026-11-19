@@ -542,3 +542,56 @@ No same-input output parity conclusion is claimed. The Paige calculations docume
 **Competitor gate: BLOCKED / NOT PASSED.** The source and feature analysis is substantially expanded, but the mandatory exact Google US SERP verification and live same-input submissions cannot be completed with the connected tool balances and browser availability in this session. A different funded/authorized live Google SERP and browser-interaction route is required to close those exact gates. No build approval is implied.
 
 No calculator code, SEO/page metadata, sitemap, main branch or production deployment was changed. This addendum updates research documentation only.
+
+## Addendum — Free-path numerical benchmark from public examples and disclosed tables (20 November 2026)
+
+This pass used only publicly accessible web search/page reading and independent arithmetic from disclosed source formulas and published resistance values. No paid SERP/browser credits were used. The following are **not** competitor form submissions.
+
+### 1. Shared U.S. single-phase example
+
+**Circuit:** 120 V, single-phase, 20 A, 100 ft one-way, copper, target 3%.
+
+**Public competitor evidence:**
+- AmpSizer publishes a worked example for 12 AWG copper carrying 20 A over 100 ft on 120 V: about 6.6% drop (7.9 V), leaving 112.1 V; the page says 8 AWG is the smallest size satisfying both its ampacity and voltage-drop checks. Source: https://ampsizer.com/
+- RoughInCalc's accessible search-indexed sample reports 12 AWG at 7.92 V / 6.60%, 112.1 V at load, a 25 A value in the 75°C ampacity column, and 8 AWG as the smallest copper size within 3%. Its disclosed table shows 12 AWG resistance 1.98 Ω/kft, 10 AWG 1.243 Ω/kft and 8 AWG 0.781 Ω/kft. Source: https://roughincalc.com/voltage-drop-calculator
+- JobVolt's public NEC Chapter 9 Table 8 reference reproduces 75°C stranded conductor resistances including 12 AWG 1.975 Ω/kft, 10 AWG 1.243 Ω/kft and 8 AWG 0.781 Ω/kft. Source: https://jobvolt.app/tables/circular-mils/
+
+**Independent calculation using the disclosed 75°C resistance table:**
+- 12 AWG: 2 × 20 A × 100 ft × 1.975 Ω/kft / 1000 = 7.90 V, or 6.58% of 120 V (rounding explains the 7.92 V/6.60% published value at 1.98 Ω/kft).
+- 10 AWG: 4.972 V, or 4.143%.
+- 8 AWG: 3.124 V, or 2.603%.
+- Thus 8 AWG is the first size in this published resistance sequence that is within a 3% target.
+
+**Current ZemTools source-model calculation for that same voltage/current/length/target:**
+- Minimum area: 5.8386 mm².
+- Next listed metric size: 6 mm².
+- Calculated drop using its fixed 20°C copper resistivity: 3.5032 V, or 2.9193%.
+- The page's approximate label maps 6 mm² upward to 8 AWG. An actual 8 AWG conductor has a nominal area of 8.37 mm²; it is not identical to 6 mm².
+
+**What this establishes / does not establish:** ZemTools' 6 mm² value meets its own published 20°C metric resistance model. The U.S. comparator data use 75°C NEC Table 8 stranded-conductor resistance, and AWG is a different standard size ladder. This is not evidence of a basic formula error. It demonstrates why a U.S. AWG/KCMIL mode should calculate directly from the selected AWG/KCMIL conductor resistance table, rather than presenting an approximate label derived from the metric ladder.
+
+### 2. Shared low-voltage DC example
+
+WireGauge publishes this worked example: 15 A through 20 ft of 10 AWG copper loses about 0.74 V; at 12 V that is 6.20%. It says 6 AWG reaches 2.46% within a 3% target, while 8 AWG remains at 3.89%. Its page says the resistance basis is NEC Chapter 9 Table 8 stranded copper at 75°C. Source: https://wiregauge.app/voltage-drop-calculator
+
+Applying the current ZemTools source formula to **15 A, 12 V DC, 20 ft one-way, copper, 3% target**:
+- Minimum calculated metric area: 8.7579 mm².
+- Next metric list entry: 10 mm².
+- Calculated drop: 0.3153 V, or 2.6274%.
+- The approximate label maps that 10 mm² metric value to 6 AWG, whose actual nominal cross-section is 13.3 mm².
+
+Again, these results use different temperature/resistance bases and conductor-size ladders. They are not a direct accuracy contest. They reinforce the same product requirement: keep the metric standard and AWG/KCMIL standard as separate direct sizing paths and name the resistance-temperature assumption.
+
+### 3. Free-tool coverage and non-retry boundary
+
+The free web reader successfully provided source content for Paige, busybusy, Calculator.net and Encore Wire, and search-indexed output/methodology for Southwire, RoughInCalc, WireGauge, AmpSizer, EleCalculator, ElectricalToolbox and other specialists. The following limits remain:
+- The web reader does not execute user-entered values or submit calculator forms.
+- Google's direct U.S. search URL remains inaccessible to the reader; general web search is discovery evidence, not a verified Google US top-three/top-ten list.
+- OpenSEO's one-credit balance is below the estimated five-credit cost for one live SERP query. No paid balance was replenished or used.
+- Firecrawl previously reported a negative credit balance and expressly instructed not to retry the exhausted browser call with altered parameters. No further paid/credit call was made.
+
+### 4. Gate decision
+
+**Competitor gate remains BLOCKED / NOT PASSED.** This free-path numerical benchmark improves the evidence base and helps specify the missing U.S. conductor ladder, but it does not satisfy the exact live Google SERP and live competitor form-submission requirements. These gates must not be marked complete by substituting search snippets or formula reproductions.
+
+No implementation, content/metadata, sitemap, main-branch or production change was made.
