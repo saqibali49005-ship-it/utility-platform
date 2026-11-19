@@ -5,6 +5,13 @@
   "note": "Public descriptive inventory only; not an access-control mechanism. Extracted modules share execute(request) and contractVersion 1. No API, authentication, billing, or premium authorization is enabled.",
   "tools": [
     {
+      "slug": "sourdough",
+      "implementation": "shared-module",
+      "modulePath": "/sourdough-engine.js",
+      "browserGlobal": "ZemToolsSourdoughEngine",
+      "contractVersion": 1
+    },
+    {
       "slug": "tea-outturn",
       "implementation": "shared-module",
       "modulePath": "/tea-outturn-engine.js",
