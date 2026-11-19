@@ -697,6 +697,7 @@
       const values = {};
       Object.keys(map).forEach(key => { if (state.fields[key] !== undefined) values[map[key]] = state.fields[key]; });
       setValues(values);
+      previousBuildUnit = document.getElementById('buildUnit').value;
       document.getElementById('buildFlourRows').replaceChildren();
       (state.flours || []).forEach(row => addFlourRow(document.getElementById('buildFlourRows'), 'build', row));
       document.getElementById('buildExtraRows').replaceChildren();
@@ -709,6 +710,7 @@
       const values = {};
       Object.keys(map).forEach(key => { if (state.fields[key] !== undefined) values[map[key]] = state.fields[key]; });
       setValues(values);
+      previousCheckUnit = document.getElementById('checkUnit').value;
       document.getElementById('checkFlourRows').replaceChildren();
       (state.flours || []).forEach(row => addFlourRow(document.getElementById('checkFlourRows'), 'check', row));
       document.getElementById('checkExtraRows').replaceChildren();
@@ -718,6 +720,7 @@
       const values = {};
       Object.keys(map).forEach(key => { if (state.fields[key] !== undefined) values[map[key]] = state.fields[key]; });
       setValues(values);
+      previousFeedingUnit = document.getElementById('feedingUnit').value;
     }
     setMode(state.mode);
     return true;
