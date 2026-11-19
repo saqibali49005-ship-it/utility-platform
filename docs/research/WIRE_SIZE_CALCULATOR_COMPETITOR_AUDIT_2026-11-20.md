@@ -439,3 +439,57 @@ Important untested cases include:
 ### 7. Additional SERP verification attempt
 
 A fresh Google-organic SERP retrieval was attempted for all three target queries (`wire size calculator`, `electrical wire size calculator`, `wire size calculator voltage drop`) using the connected US/English SEO project context. All three query retrievals returned `INSUFFICIENT_CREDITS`. Therefore this additional attempt did not validate current result positions. The user-provided URLs remain the competitor audit set; they are not relabelled as independently verified current Google ranks. Direct page reading and broad web-index searches provide content evidence, not a substitute for a fresh location-contextualized Google SERP.
+
+
+## Addendum — Fresh competitor cross-check and practical-test blockers (20 November 2026)
+
+### 1. New specialist references found in the current web-index pass
+
+These sources broaden the feature benchmark, but **they are not presented as verified Google US organic positions**:
+
+- **WireGauge.app — wire size and voltage-drop pages.** The current indexed pages describe a U.S.-oriented AWG workflow, a wire-size result balancing NEC ampacity, the 240.4(D) small-conductor limits, continuous load and voltage drop, plus a separate voltage-drop calculator. Their publisher says conductor resistance is checked against NEC Chapter 9 Table 8 and ampacity values against 2026 NEC draft-report material. These are publisher-reported methodology statements, not independent code verification. Sources: https://wiregauge.app/wire-size-calculator and https://wiregauge.app/voltage-drop-calculator
+- **EleCalculator — Wire Size Calculator.** The accessible page describes a sequence of load basis → standard breaker review → ampacity basis → ambient correction → voltage-drop check. It exposes continuous/non-continuous load, 60°C/75°C ampacity basis, copper/aluminium and run length. It says continuous loads use a 125% basis and identifies exclusions such as more than three current-carrying conductors, raceway fill, free-air tables and detailed motor rules. Source: https://elecalculator.com/calculator/wire/wire-size/
+- **SiteReckoner — Wire Size Calculator.** Its current indexed example shows a 40 A, 240 V, 120 ft, 3% scenario with 6 AWG selected by voltage drop, 4.72 V / 1.97% estimated drop and a stated 65 A 75°C ampacity. Its methodology says it uses a 75°C NEC Table 310.16 basis and explicitly excludes breaker, grounding conductor and neutral sizing. This is a published indexed example, not a live form submission. Source: https://sitereckoner.com/wire-size-calculator
+- **Wirewright App.** The current indexed product page describes separate wire-size, voltage-drop, conduit-fill and Ohm's-law tools; its wire-size workflow claims to combine ampacity, 240.4(D), continuous load and voltage drop, with NEC/CEC and imperial/metric settings. Treat the page as the publisher's product description. Source: https://www.wirewrightapp.com/app
+- **Southwire calculator directory.** Its accessible directory separately lists the Re³ Voltage Drop Calculator and Re³ Building Wire Selector, and describes the latter as selecting a minimum conductor and cable type for a particular installation under NEC wiring methods. This is important context: Southwire's broader product is a calculator family, not only one voltage-drop form. Source: https://www.southwire.com/calculators
+
+### 2. Formula-based same-input reproduction against Paige (not live form outputs)
+
+Paige's published page gives a circular-mil equation using a copper resistance constant of 11.2 at 127°F, a factor of 2 for single phase and an additional 0.866 factor for three-phase. Using those published constants, the same three inputs were independently reproduced and rounded upward to the first common AWG size shown in the public AWG table. In parallel, the current ZemTools source formula and its metric size list were evaluated.
+
+| Shared input | ZemTools source calculation | Paige published-formula reproduction |
+|---|---|---|
+| 120 V, single-phase, 20 A, 50 ft, copper, 3% | 2.9193 mm² minimum → 4 mm² metric size → approximate next-larger AWG label 10 | 6,222 circular mils / 3.1528 mm² minimum → next common AWG size 12 (3.31 mm²) |
+| 240 V, single-phase, 50 A, 150 ft, copper, 3% | 10.9474 mm² minimum → 16 mm² metric size → approximate next-larger AWG label 4 | 23,333 circular mils / 11.8232 mm² minimum → next common AWG size 6 (13.3 mm²) |
+| 480 V, three-phase, 67 A, 250 ft, copper, 3% | 10.5868 mm² minimum → 16 mm² metric size → approximate next-larger AWG label 4 | 22,564 circular mils / 11.4334 mm² minimum → next common AWG size 6 (13.3 mm²) |
+
+**Interpretation limit:** These are hand-reproduced results from Paige's published equation and the current ZemTools source, not output values submitted to Paige's live calculator. Paige's published constant is tied to its stated 127°F basis, while ZemTools uses a fixed 0.01724 Ω·mm²/m copper constant. The two models therefore do not share the same resistance-temperature basis. The discrete metric list also has larger gaps than the standard AWG list. These comparisons identify an important U.S.-size-ladder and assumption-transparency issue; they do **not** establish a formula defect or prove which calculator is more accurate.
+
+A second published example is useful for checking assumptions: SiteReckoner's indexed 40 A, 240 V, 120 ft, 3% example reports 6 AWG and 4.72 V / 1.97%; the ZemTools source formula for those same electrical inputs selects 10 mm², shows an approximate 6 AWG cross-reference and calculates about 5.0446 V / 2.1019%. This is not a live site-to-site parity result. The nominal AWG and metric areas are not identical, and the competitor's stated 75°C data basis differs from ZemTools' fixed-resistivity calculation. A fair numerical test must compare the same actual conductor and temperature/resistance basis.
+
+### 3. Why the U.S. AWG/KCMIL output needs its own calculation path
+
+The current ZemTools page computes its selected conductor on the metric ladder, then shows an approximate next-larger AWG reference. It does not calculate directly from an AWG/KCMIL resistance table. For a U.S.-first tool, keep metric and U.S. sizing as separate direct selection ladders. Show the actual selected standard size, resistance assumption and next-size comparison; do not describe a cross-reference as an exact equivalent.
+
+### 4. Updated product recommendation (proposal only; not approved for implementation)
+
+The current competitor evidence supports a two-path product architecture rather than quietly expanding the current formula:
+
+1. **Transparent Voltage Drop mode:** direct AWG/KCMIL and metric conductor ladders; AC/DC and single/three-phase; copper/aluminium; one-way run length; defined conductor resistance/temperature basis; optional AC impedance where the data basis is validated; output minimum-by-drop, actual drop and volts at load.
+2. **Code-assisted U.S. conductor-sizing mode (separate, higher-risk scope):** calculate ampacity and voltage-drop requirements independently, include only validated load-duty, insulation/terminal temperature, ambient, conductor-count, installation and applicable small-conductor/OCPD rules, then identify which constraint governs and choose the larger valid size. Add code-edition/jurisdiction selection only after data rights, source tables and local adoption handling are resolved.
+
+Do not promise motor, service/feeder, parallel-conductor, free-air, grounding, neutral, conduit-fill or permit-ready sizing until each branch has a validated method and test evidence. NFPA licensing/data rights and independent electrical review remain prerequisites for code-table implementation and marketing.
+
+### 5. Current verification status and hard blockers
+
+- Direct open of the Google US query URL was not accessible through the available web reader.
+- The connected OpenSEO project currently reports **1 credit remaining**. Its live SERP retrieval costs about 5 credits per keyword at the default depth. A fresh Google SERP call for even one target query is therefore not currently available within the balance. No rank tracker exists for this project.
+- The connected Firecrawl team balance currently reports **−11 credits**. The live browser-interaction service used for form submission is therefore unavailable in this session.
+- A container-side direct network probe also failed DNS resolution, so it cannot act as an alternate live browser.
+- The accessible web reader can inspect page content and public indexed snippets, but it does not submit calculator forms. Some opened page snapshots are explicitly marked as crawled months ago.
+
+**Gate verdict remains BLOCKED / NOT PASSED.** The exact current U.S. Google top-three/top-ten organic result order is not independently re-verified, and same-input live Calculate submissions have still not been completed on the primary competitor forms. The new formula reproductions above are useful supporting research only; they do not satisfy the mandatory live-browser comparison gate. No code or production work may start on this evidence alone.
+
+### 6. No implementation activity
+
+This addendum changes documentation only. No calculator code, page content, metadata, sitemap, production/main branch, merge or deployment was changed. Build decision and implementation approval remain pending the completed live SERP/competitor gate and the user's approval of the final written scope.
