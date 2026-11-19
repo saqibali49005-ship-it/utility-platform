@@ -455,3 +455,21 @@ No competitor was copied. The value proposition is formula transparency, accurat
 
 ### Updated authorization/status
 The earlier decision gate above described the status before the user authorized work. On 2026-11-19 the user explicitly authorized starting Phase 1 implementation. Work is now in progress only on `feature/sourdough-calculator-phase1-2026-11-19`. This is not production authorization. The live site has not been merged to, deployed from, or modified by this feature branch. CI, isolated preview and manual desktop/mobile review remain outstanding.
+
+
+## 12. Final implementation and preview QA — 2026-11-19
+
+The Phase 1 implementation described above is complete in PR #118 and its latest isolated preview passed all automated checks. See `docs/ZEMTOOLS_PROJECT_LOG.md` for the detailed handover.
+
+- Validated PR commit: `b0442962dd1d746dd3f8b7624a6d2e8cdeb50c83`.
+- Isolated preview page: https://8739239a-utility-platform.saqibali49005.workers.dev/sourdough-calculator/
+- Foundation Check: 53/53 steps passed.
+- Preview workflow: 31/31 steps completed without failures.
+- Sourdough browser suite: 19 passed, 0 failed.
+- Lighthouse mobile: Performance 100, Accessibility 97, Best Practices 100, SEO 100; CLS 0.
+- Lighthouse desktop: Performance 100, Accessibility 97, Best Practices 100, SEO 100; CLS 0.
+- The initial performance failure was traced to late header reconstruction causing CLS. The page now renders the shared header structure before first paint and uses ordered deferred scripts; a mobile CLS regression budget of 0.1 is enforced.
+- The dedicated URL remains the primary query owner; the Math & Science category remains a concise directory card only.
+- **Status: Phase 1 implementation and isolated-preview validation complete. PR #118 remains open for user review. No production merge/deploy is authorized or performed.**
+
+The earlier “in progress / preview outstanding” status paragraph above is historical and is superseded by this verified result.
