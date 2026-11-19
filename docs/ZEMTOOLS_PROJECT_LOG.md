@@ -92,6 +92,44 @@ Duplicate Line Remover, Time Calculator, and Remove Line Breaks were previously 
 ### PWA / offline decision
 Full PWA/offline conversion is **POSTPONED**. It is technically possible but not currently justified for a search-led utility site unless real user demand or analytics support it. Revisit only if non-Pakistan GA4 shows meaningful repeat usage, several tools per session, returning users, or credible user requests. A lightweight favorites/bookmark feature may be reconsidered later if usage evidence supports it. Do not implement PWA/offline just because it was discussed previously.
 
+## 4A. New-tool keyword ownership, SERP snippet and competitor-quality gate — MANDATORY
+
+This gate applies to every new tool and every material rebuild, regardless of category.
+
+### A. One query intent, one canonical owner page
+1. Before coding, write a keyword-to-URL map: one primary query/intent cluster, one intended canonical tool URL, closely related secondary queries, and the reason the intent belongs to that tool.
+2. The dedicated tool page must be the clear owner of the task: its URL, title, H1, introduction, relevant headings, instructions, worked examples, structured data and canonical must consistently describe the same specific tool and solve the searched task.
+3. Do not let a homepage, category/directory page, All Tools page, Terms, Privacy, About page, or another calculator become a substitute answer for the tool's primary query.
+4. Category pages are directories, not competing detailed answers. Keep their title/H1/meta and overview broad. A category card may link to the new tool with a concise, factual summary, but do not copy the tool's full keyword-targeted introduction, formula guide, FAQs or long-form answer onto the category page.
+5. The homepage and All Tools page may link to the tool for discovery. Keep their page-level metadata and main copy generic; do not turn a directory card into a duplicate tool landing page. Use descriptive internal anchors that point directly to the canonical tool URL.
+6. Check the entire current catalog before adding keywords. Remove or avoid duplicate ownership in titles, descriptions, H1s, FAQs and category guides. Do not create near-duplicate pages for close keyword variants.
+7. Technical checks are mandatory: one clean slash URL, correct self-canonical, index/follow, one sitemap entry, no conflicting .html or legacy alias, working internal links, breadcrumb pointing to the intended category and direct tool page, no accidental noindex/redirect, and valid page-specific structured data.
+8. Before preview approval, run a query-ownership regression: inspect the new page, homepage, All Tools and the selected category page. Confirm the dedicated page carries the detailed intent/content and all directories only act as concise navigation. Test the internal search result routes to the exact tool URL.
+9. After Google has crawled the page, inspect URL Inspection and non-Pakistan GSC query × page data (country focus: United States; exclude Pakistan under the standing analytics rule). Check which URL receives the tool's impressions. If a category, homepage or unrelated URL appears in place of the dedicated page, investigate page-level intent overlap, metadata, canonicals, internal links and index state before editing. A single report row or one SERP observation is a signal to investigate, not proof of a permanent ranking pattern.
+10. Google chooses results itself; these controls reduce avoidable ambiguity but cannot guarantee which URL Google will show or a specific ranking.
+
+### B. SERP title and description — decide carefully before launch
+1. Review the live target-query SERP and direct competitor snippets on desktop and mobile before finalizing the SEO title and meta description.
+2. Write one unique title and one compelling, specific, truthful description that make the tool's purpose and practical benefit obvious. Prioritize the user's task and differentiator; avoid clickbait, unsupported superlatives, keyword stuffing and repetitive wording.
+3. Align title, description, H1, Open Graph and Twitter metadata. The snippet must accurately describe the actual Phase 1 features—never advertise controls or results that do not exist.
+4. Check length/display fit and readability, then freeze the chosen launch snippet for an observation period. Do not casually change it after launch. Reopen only when sufficiently complete GSC evidence shows a meaningful CTR/intent problem or the user requests a review; record what changed and why.
+5. Google may rewrite title links or snippets using page content and query context. A careful snippet can improve clarity and click appeal, but CTR and Google's displayed wording cannot be guaranteed.
+
+### C. Top-10 competitor and best-in-class product gate
+1. Recheck the current target-query SERP, not just an old saved list. Distinguish organic pages from apps, videos, directories and community discussions. Include capable direct competitors outside the displayed top ten if relevant.
+2. Inspect all available top-ten competitors and the strongest specialist tools. Record page/product type, intended query, inputs, formulas and assumptions, outputs, modes, edge cases, explanations, sharing/export, mobile usability, speed/friction, accessibility and privacy where visible.
+3. Build a feature-gap matrix and use repeatable common test inputs wherever comparison is possible. Mark features as observed, not observed, unverified or not applicable. Do not invent competitor keyword ranks, traffic, backlinks or weaknesses.
+4. Do not treat a small brand, low authority score or one weak search result as proof that the opportunity is easy. A defensible opportunity needs a real user-serving gap or a materially better workflow.
+5. Aim to make ZemTools one of the most useful directly comparable solutions for the user's exact task: equal or better formula correctness, simpler flow, clearer assumptions, more helpful outputs, strong mobile operation and fewer failure states. Do not claim that one page beats a native app or an entire suite in every dimension.
+6. Do not add features just to inflate a comparison table. Keep the core task easy; move advanced features to clearly labelled optional/secondary sections or postpone them.
+7. Any estimate (fermentation time, material behavior, predicted outcome, etc.) must disclose its assumptions and uncertainty. Do not present an estimate as an exact calculation.
+
+### D. Acceptance tests for every new tool
+- Formula/logic tests include independently hand-checked examples, boundary values, invalid inputs, unusual but valid inputs, rounding and units.
+- Browser tests cover the real user workflows, all controls, results, reset/copy/share, keyboard/accessibility basics, mobile and desktop layouts, no horizontal overflow, and no console errors introduced by the tool.
+- SEO regression tests cover title, description, social metadata, H1, canonical, robots, structured data, sitemap, direct internal links, selected category placement and query-owner separation.
+- Run repository-wide regression checks and inspect the isolated preview before asking for approval. Production remains untouched until explicit approval.
+
 ## 5. Suggested 90-day roadmap — experiment, not automatic task list
 
 This roadmap captures our strategic direction. It is **not** permission to repeat work already done. Before each phase, inspect the ledger and existing implementation evidence, then skip any verified completed item.
@@ -2265,3 +2303,24 @@ Compare future candidates on US search volume and trends, KD, CPC, Google Ads co
 - Preview quality gate remains failed for an unrelated existing page check: Raised Bed Soil Calculator mobile Lighthouse = Performance 100, Accessibility 100, Best Practices 100, SEO 100; desktop = Performance 100, Accessibility 100, SEO 100, Best Practices 92 (required 95). The desktop Best Practices report cites browser console errors and DevTools Issues. Since PR #118 changes documentation only, no unrelated site code was changed to mask this result.
 - No production deployment occurred; production deploy job was skipped for the PR workflow. No merge has been performed.
 - Current status: documentation research is complete and PR is ready for user review; merge remains pending explicit user approval under the production-safety rule. Next product step is review of the Sourdough Phase 1 specification/formulas, not coding by assumption.
+
+
+## 2026-11-19 — New-tool SEO ownership and CTR rules adopted; Sourdough build authorized
+
+### User's permanent instructions
+- User specifically identified a prior search-intent/routing problem: for the Deck Joist Blocking Calculator query, their observed result showed the Home & Construction category page rather than the dedicated calculator page. This is recorded as a user-observed issue; it is not being represented as an independently verified live Google finding.
+- For every future tool, the dedicated calculator page must be the intended owner of its exact tool query. Category pages, homepage, Terms/Privacy, All Tools or unrelated pages must not duplicate its detailed search intent or become avoidable substitute landing pages.
+- Every new tool must have a keyword-to-canonical-URL map and a pre-launch plus post-crawl query-owner check. Category cards are concise links only; category overviews remain broad.
+- The launch SERP title and meta description must be developed after competitor snippet review, written to be attractive and truthful, aligned across social metadata, then held stable during an observation period. Changes require meaningful CTR/search-intent evidence; no promise is made that Google will always display the authored snippet or that CTR/ranking is guaranteed.
+- Top-ten analysis must cover current direct organic competitors plus strong relevant competitors outside the top ten. Compare real feature depth, calculations, assumptions, usability, edge cases, mobile UX and outputs. Target a best-in-class user solution, not superficial feature count or an impossible ranking guarantee.
+
+### Sourdough Calculator execution decision
+- User has instructed the assistant to begin building the Sourdough Calculator based on the Phase 1 specification in `docs/research/SOURDOUGH_CALCULATOR_TOP10_COMPETITOR_AUDIT_2026-11-19.md`.
+- Intended canonical page: `/sourdough-calculator/`; intended category: Math & Science (the site's present four-category structure has no dedicated Cooking/Baking category, and this single tool does not justify a new thin category yet).
+- Planned query owner: primary `sourdough calculator`; related tool-intent cluster includes sourdough recipe calculator, sourdough hydration calculator, true hydration, starter calculator/ratio/feeding calculator and baker's percentage. Keep the category's existing broad directory description; do not copy detailed sourdough instructions or FAQs into the category page.
+- Proposed launch title for testing against the current SERP: `Sourdough Calculator: Recipe, Hydration & Starter | ZemTools`.
+- Proposed launch description for SERP preview/review: `Build or check sourdough recipes in grams. Calculate true hydration, starter flour and water, salt, loaf scaling and feeding ratios. Copy or print your recipe, free.`
+- These are draft snippets until implementation and desktop/mobile preview review; then freeze for initial observation. Google may rewrite them.
+- Scope remains Phase 1: recipe build, existing-recipe check, starter-aware true hydration, scaling, multiple flour support, custom ingredients with explicit water contribution, starter feeding ratios, clear totals, metric/imperial weight conversion, copy/print/share. DDT, fermentation-time prediction, timers and PWA remain Phase 2 or later; do not imply they are part of Phase 1.
+- Formula contract must be explicit about percentage denominators: total flour includes flour in the starter; true hydration uses total water divided by total flour; starter flour/water must be decomposed using the entered starter hydration. Label starter percentage basis visibly to avoid ambiguity.
+- **Status: IN PROGRESS — isolated development only.** No implementation, test, preview or production status is to be marked complete until independently verified. No production merge or deployment without subsequent explicit approval.
