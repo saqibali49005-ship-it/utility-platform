@@ -94,7 +94,7 @@ Full PWA/offline conversion is **POSTPONED**. It is technically possible but not
 
 ## 4A. New-tool keyword ownership, SERP snippet and competitor-quality gate — MANDATORY
 
-This gate applies to every new tool and every material rebuild, regardless of category.
+This gate applies to every new tool and to every existing-tool change that adds, removes, changes, replaces, or materially repairs calculator/tool functionality, regardless of category. Minor copy-only or metadata-only edits may use the narrower relevant review, but must not be used to sidestep a known functionality gap.
 
 ### A. One query intent, one canonical owner page
 1. Before coding, write a keyword-to-URL map: one primary query/intent cluster, one intended canonical tool URL, closely related secondary queries, and the reason the intent belongs to that tool.
@@ -115,8 +115,8 @@ This gate applies to every new tool and every material rebuild, regardless of ca
 4. Check length/display fit and readability, then freeze the chosen launch snippet for an observation period. Do not casually change it after launch. Reopen only when sufficiently complete GSC evidence shows a meaningful CTR/intent problem or the user requests a review; record what changed and why.
 5. Google may rewrite title links or snippets using page content and query context. A careful snippet can improve clarity and click appeal, but CTR and Google's displayed wording cannot be guaranteed.
 
-### C. Top-10 competitor and best-in-class product gate
-1. Recheck the current target-query SERP, not just an old saved list. Distinguish organic pages from apps, videos, directories and community discussions. Include capable direct competitors outside the displayed top ten if relevant.
+### C. Top-10 competitor and best-in-class product gate — NEW TOOLS AND EXISTING-TOOL FUNCTIONALITY CHANGES
+1. Recheck the current target-query SERP live for the target market (United States unless the user approves another market); never substitute GSC average position, stale screenshots, or old saved rankings for a live SERP check. Identify the actual organic results and distinguish them from apps, videos, directories, ads and community discussions. Fully open and practically test, at minimum, the current organic positions 1, 2 and 3. Inspect the rest of the top 10 and stronger specialist competitors where accessible. If the live SERP or competitor tools cannot be accessed, mark the gate BLOCKED; do not pretend the research is complete.
 2. Inspect all available top-ten competitors and the strongest specialist tools. Record page/product type, intended query, inputs, formulas and assumptions, outputs, modes, edge cases, explanations, sharing/export, mobile usability, speed/friction, accessibility and privacy where visible.
 3. Build a feature-gap matrix and use repeatable common test inputs wherever comparison is possible. Mark features as observed, not observed, unverified or not applicable. Do not invent competitor keyword ranks, traffic, backlinks or weaknesses.
 4. Do not treat a small brand, low authority score or one weak search result as proof that the opportunity is easy. A defensible opportunity needs a real user-serving gap or a materially better workflow.
@@ -129,6 +129,21 @@ This gate applies to every new tool and every material rebuild, regardless of ca
 - Browser tests cover the real user workflows, all controls, results, reset/copy/share, keyboard/accessibility basics, mobile and desktop layouts, no horizontal overflow, and no console errors introduced by the tool.
 - SEO regression tests cover title, description, social metadata, H1, canonical, robots, structured data, sitemap, direct internal links, selected category placement and query-owner separation.
 - Run repository-wide regression checks and inspect the isolated preview before asking for approval. Production remains untouched until explicit approval.
+
+### E. Password-protected STOP-WORK gate — MANDATORY, NO SILENT BYPASS
+
+This rule protects the competitor-analysis and feasibility gate in Sections 4A(C) and 4C. It applies to every new tool and every material functionality improvement, rebuild, or repair to an existing tool.
+
+1. **Default rule: STOP before coding.** Do not start implementation, create a page, change calculator logic, or materially extend an existing tool until the live competitor review and written feasibility report are complete and the user has approved the proposed scope.
+2. **No implied bypass.** Words such as "go", "approved", "continue", "do it", or general permission to build do not waive competitor analysis. The assistant must not silently skip the gate because of time pressure, tool limitations, prior discussion, or an assumption that the feature is simple.
+3. **When the requested path would skip the gate:** stop and explicitly ask the user for the confidential ZemTools override code. Do not reveal, repeat, hint at, or print the expected code in chat, GitHub, PRs, issues, logs, reports, source code, or public project files.
+4. **Validation source:** the confidential override code is stored separately in the user's private ChatGPT Library at `/ZemTools Private/ZEMTOOLS_PRIVATE_OVERRIDE_CODE.txt`. It is deliberately not written into this public GitHub repository. Before honoring a bypass, retrieve that private record and compare the exact code supplied by the user. The user must provide it in the current conversation in response to the request. Do not accept a guessed, partial, paraphrased, or merely remembered value.
+5. **Failure behavior:** if the code is absent, incorrect, or the private reference cannot be accessed and verified, the gate remains LOCKED. Explain the blocker and continue only with competitor research, feasibility work, or other non-coding tasks that do not violate the gate.
+6. **Scope of a valid override:** a correct code authorizes skipping only the competitor-analysis/feasibility gate for the specific tool and task the user explicitly identifies. It does not authorize production changes, merging, deployment, skipping formula/logic tests, browser QA, preview review, security checks, or any other separate approval requirement. Obtain explicit approval for those steps as already required by this master plan.
+7. **Confidentiality:** never expose the code or store it in this public repository. If the private reference is unavailable in a future session, do not infer the value from an old conversation or bypass the gate; ask the user to restore/re-enter the code through the private process.
+8. **Existing tools are included.** If an existing tool has a functionality gap and a proposed fix would skip current competitor testing and feasibility review, the same STOP-WORK and code-validation process applies. No exception is made merely because the page already exists.
+
+**Enforcement test before every tool task:** Ask internally: "Have I completed and documented a current live-SERP review of the leading competitors' actual tools, verified the feature/formula gaps, and obtained the user's approval?" If no, coding remains blocked unless a valid, task-specific override is requested by the user and verified under this section.
 
 ## 5. Suggested 90-day roadmap — experiment, not automatic task list
 
