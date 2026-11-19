@@ -45,6 +45,9 @@ try {
     assert.equal(meta.twitterDescription, meta.description);
     const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes => nodes.map(n => JSON.parse(n.textContent)));
     assert.ok(schemas.some(x => x['@type'] === 'WebApplication' && x.url === 'https://zemtools.com/sourdough-calculator/'));
+    const deferredScripts = await page.locator('script[defer][src]').evaluateAll(nodes => nodes.map(n => new URL(n.src).pathname));
+    assert.deepEqual(deferredScripts, ['/tools-data.js', '/sourdough-calculator-engine.js', '/master-ui.js', '/sourdough-calculator.js']);
+    assert.equal(await page.locator('script:not([src]):not([type])').count(), 0, 'Calculator application JavaScript should not be inline or parser-blocking');
     const breadcrumb = schemas.find(x => x['@type'] === 'BreadcrumbList');
     assert.equal(breadcrumb.itemListElement[2].item, 'https://zemtools.com/sourdough-calculator/');
   });
