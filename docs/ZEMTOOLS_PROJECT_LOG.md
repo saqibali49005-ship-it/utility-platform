@@ -2442,9 +2442,9 @@ This section supersedes the earlier in-progress notes above. It records the fina
 ### PR #121 — current status and handover
 - PR #121: `Add password-protected competitor gate and stop-work rule`.
 - URL: `https://github.com/saqibali49005-ship-it/utility-platform/pull/121`.
-- At this checkpoint PR #121 is **OPEN, not merged**, and GitHub reports it mergeable.
+- At this checkpoint PR #121 is **OPEN, not merged**, and GitHub's latest PR metadata check reports it mergeable.
 - Head branch: `docs/competitor-gate-override-lock-2026-11-20`; base: `main`.
-- It changes this canonical project log only (one Markdown file; 18 additions, 3 deletions at the reviewed checkpoint). The diff extends the live top-10 competitor gate to existing-tool functionality changes and adds the mandatory password-protected STOP-WORK / no-silent-bypass rule.
+- It changes this canonical project log only (one Markdown file; after this privacy-audit update the PR diff reports 62 additions and 3 deletions). The diff extends the live top-10 competitor gate to existing-tool functionality changes and adds the mandatory password-protected STOP-WORK / no-silent-bypass rule.
 - The confidential override value is deliberately excluded from GitHub, PR text, and this log. It remains in the separate private Library reference. Never reproduce it in public project material.
 - Cloudflare reported a successful PR preview deployment for the PR head. This is a preview only; it is not production approval.
 - User returned to PR #121 after the privacy/security workflow. Next action: review PR #121's exact diff and preview against the user's intent, then explain the implications and ask for explicit merge approval. Do not merge without approval.
