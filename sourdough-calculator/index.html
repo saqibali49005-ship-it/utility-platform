@@ -118,7 +118,15 @@
 </head>
 <body class="tool-page sourdough-page">
 <a class="skip-link" href="#main-content">Skip to calculator</a>
-<header class="site-header zem-header"></header>
+<header class="site-header zem-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="ZemTools home"><span class="brand-mark">Z</span><span class="brand-copy"><strong>ZemTools</strong><small>Practical online tools</small></span></a>
+    <nav class="top-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/tools/">All Tools</a><a href="/math-science/">Math &amp; Science</a><a href="/digital-developer/">Digital &amp; Developer</a><a href="/home-construction/">Home &amp; Construction</a><a href="/energy-electrical/">Energy &amp; Electrical</a></nav>
+    <div class="header-actions"><button class="icon-btn" id="toolHeaderSearch" type="button" aria-label="Search tools">Search</button><button class="icon-btn menu-btn" id="toolHeaderMenu" type="button" aria-label="Open menu">Menu</button></div>
+    <div class="search-panel" id="toolHeaderSearchPanel"><form id="toolHeaderSearchForm" role="search"><input id="toolHeaderSearchInput" type="search" aria-label="Search tools" placeholder="Search tools"><button type="submit">Search</button></form><div id="toolHeaderSearchResults"></div></div>
+    <nav class="mobile-nav" id="toolHeaderMenuPanel" aria-label="Mobile navigation"><a href="/">Home</a><a href="/tools/">All Tools</a><a href="/math-science/">Math &amp; Science</a><a href="/digital-developer/">Digital &amp; Developer</a><a href="/home-construction/">Home &amp; Construction</a><a href="/energy-electrical/">Energy &amp; Electrical</a></nav>
+  </div>
+</header>
 <main id="main-content">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="crumb-sep">›</span><a href="/math-science/">Math &amp; Science</a><span class="crumb-sep">›</span><span>Sourdough Calculator</span></nav>
   <section class="hero hero-shell">
