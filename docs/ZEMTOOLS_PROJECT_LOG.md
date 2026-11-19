@@ -2444,8 +2444,48 @@ This section supersedes the earlier in-progress notes above. It records the fina
 - URL: `https://github.com/saqibali49005-ship-it/utility-platform/pull/121`.
 - At this checkpoint PR #121 is **OPEN, not merged**, and GitHub's latest PR metadata check reports it mergeable.
 - Head branch: `docs/competitor-gate-override-lock-2026-11-20`; base: `main`.
-- It changes this canonical project log only (one Markdown file; after this privacy-audit update the PR diff reports 62 additions and 3 deletions). The diff extends the live top-10 competitor gate to existing-tool functionality changes and adds the mandatory password-protected STOP-WORK / no-silent-bypass rule.
+- The PR contains documentation-only changes. In the 2026-11-20 audit update, a second Markdown file was added at `docs/research/WIRE_SIZE_CALCULATOR_COMPETITOR_AUDIT_2026-11-20.md`; consult current GitHub PR metadata for up-to-date file/stat totals. The diff extends the live top-10 competitor gate to existing-tool functionality changes and adds the mandatory password-protected STOP-WORK / no-silent-bypass rule.
 - The confidential override value is deliberately excluded from GitHub, PR text, and this log. It remains in the separate private Library reference. Never reproduce it in public project material.
 - Cloudflare reported a successful PR preview deployment for the PR head. This is a preview only; it is not production approval.
 - User returned to PR #121 after the privacy/security workflow. Next action: review PR #121's exact diff and preview against the user's intent, then explain the implications and ask for explicit merge approval. Do not merge without approval.
 - No merge, production deployment, or main-branch change is authorized by this entry.
+
+
+## 2026-11-20 — Wire Size Calculator US competitor and product-gap audit
+
+### Scope and sources
+- User authorized an audit of the existing Wire Size Calculator, not an implementation.
+- Canonical page reviewed: `/wire-size-calculator/`; source: `wire-size-calculator/index.html`; current browser suite: `tests/wire-size-calculator.browser.mjs`.
+- Reviewed a US-targeted search-result sample for `wire size calculator` and a second sample for `electrical wire size calculator voltage drop ampacity`. These samples are for competitor discovery, not a definitive location-personalized Google ranking report.
+- Opened and inspected live competitor calculator pages and their visible controls/method descriptions: Paige Connected, Southwire Re³, Explorist.life, Omni Calculator, AmpSizer, EleCalculator, Wire & Watts, Encore Wire, VoltageDropSolver and WireGaugeCalc.
+- US GSC window: **2026-10-21 through 2026-11-19**, United States filter; supplementary country aggregate excludes Pakistan. The connected trial could not retrieve more than the last 30 days. Wire Size page: 260 US impressions, 0 clicks, 0% CTR, average position 70.3. The 80 returned US query rows for this page contained no clicks; query-level examples and details are preserved in the report. These low-volume data do not prove a formula defect.
+- GA4's returned custom tool dimensions `tool_name`, `tool_path` and `action_type` were `(not set)` for standard events. No reliable Wire Size completion/click rate was available from this pull.
+
+### Verified product findings
+- Current ZemTools page is a simplified resistive voltage-drop sizing calculator. It supports DC/single/three-phase, amp or watts input, voltage, one-way length, copper/aluminium and a voltage-drop target; it returns metric cross-section, approximate AWG, drop, load voltage and loss.
+- Source uses fixed copper/aluminium resistivity values, a metric conductor list capped at 240 mm², and an AWG display map capped at 4/0. It uses a simplified resistance-based voltage-drop formula and does not model AC reactance.
+- The page already discloses that voltage-drop sizing alone is not final cable selection and lists further checks (ampacity, insulation temperature, installation method, protection, short-circuit withstand and applicable electrical code).
+- The source has no NEC ampacity lookup, continuous-load adjustment, ambient/conductor-count derating, cable construction selection, terminal-temperature basis, breaker/OCPD check or motor/service-specific method.
+- Existing browser tests contain 10 named checks, including length conversion, Cu/Al, 3-phase current/power loss, oversized limits, negative/zero length and mobile overflow. They do not independently validate U.S. NEC branch-circuit acceptance examples, temperature/reactance cases or KCMIL sizing.
+- No proven arithmetic bug was identified from this source review. This is a product-scope/search-intent gap, not a confirmed calculation failure.
+
+### Competitor findings
+- Several broad US electrician-focused tools separately check ampacity and voltage drop and recommend a size satisfying both (e.g. Southwire Re³, Wire & Watts, AmpSizer, EleCalculator and Encore).
+- Specialist competitors target narrower use cases: Paige for pump/landscape/agriculture; Explorist.life for RV/marine/solar DC.
+- Competitors also have declared exclusions and different data editions. Do not copy their feature claims without validating formulas, source tables, edition, licensing and exclusions.
+- NFPA's official listing currently identifies **NFPA 70 / NEC 2026 as the current edition**. Local adoption/amendments can differ. A future NEC-based ZemTools product must have verified/licensed data, explicit edition and jurisdiction caveats; 2023/older competitor datasets must not silently be treated as 2026.
+- Four source-derived ZemTools formula scenarios were calculated and recorded in the research report. These are source-code calculations, not live competitor browser tests.
+
+### Main product decision
+- High-priority review is warranted because the generic US `Wire Size Calculator` positioning is broader than the current voltage-drop-only calculation.
+- Two possible directions were documented, neither approved:
+  1. Narrow and clarify the product as a Voltage Drop Wire Size Calculator; or
+  2. Consider a broader U.S. ampacity + voltage-drop sizing workflow only after the 2026 NEC data/licensing and expert validation path is established.
+- No implementation choice has been made. No code/SEO/page/sitemap change is authorized by this audit.
+
+### Mandatory outstanding gate / release boundary
+- The top three US-targeted sample pages (Paige, Southwire, Explorist.life) were opened and their published controls/methods inspected.
+- Same-input interactive browser submissions against the top three were **not completed**: Firecrawl browser-interaction call failed because the connected service had insufficient credits. No competitor output comparison is claimed. The top-10 gate is therefore **BLOCKED / NOT PASSED**; ordinary `Go` does not authorize coding.
+- Next step: finish the live same-input competitor tests when browser interaction is available; re-confirm the live US SERP in a normal browser; choose product scope; then provide a written feasibility/specification for user approval.
+- Full evidence and feature matrix: `docs/research/WIRE_SIZE_CALCULATOR_COMPETITOR_AUDIT_2026-11-20.md`.
+- No main-branch change, no merge, no preview build, no production deployment and no code change occurred for this audit.
