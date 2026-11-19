@@ -33,12 +33,12 @@
   function normaliseRows(rows, kind) {
     if (!Array.isArray(rows)) throw new Error('Ingredient rows must be a list.');
     return rows.map((row, index) => {
-      const name = String(row && row.name || (kind === 'flour' ? 'Flour ' : 'Liquid ') + (index + 1)).trim().slice(0, 48);
-      const mass = numeric(row && row.mass, name + ' weight', { min: 0, max: 100000000 });
+      const name = String(row && row.name || (kind.indexOf('flour') === 0 ? 'Flour ' : 'Liquid ') + (index + 1)).trim().slice(0, 48);
       if (kind === 'flour-share') {
         const sharePct = numeric(row && row.sharePct, name + ' flour share', { min: 0, max: 100 });
         return { name: name || 'Flour ' + (index + 1), sharePct };
       }
+      const mass = numeric(row && row.mass, name + ' weight', { min: 0, max: 100000000 });
       if (kind === 'flour') {
         const sharePct = numeric(row && row.sharePct === undefined ? 100 : row.sharePct, name + ' flour share', { min: 0, max: 100 });
         return { name: name || 'Flour ' + (index + 1), mass, sharePct };
