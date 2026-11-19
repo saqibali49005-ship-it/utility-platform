@@ -204,6 +204,7 @@
         <div class="field"><label for="feed-seed">Seed ratio</label><input id="feed-seed" type="number" min="0.0001" step="any" value="1"></div>
         <div class="field"><label for="feed-flour">Flour ratio</label><input id="feed-flour" type="number" min="0.0001" step="any" value="2"></div>
         <div class="field"><label for="feed-water">Water ratio</label><input id="feed-water" type="number" min="0.0001" step="any" value="2"></div>
+        <div class="field"><label for="feed-seed-hydration">Seed starter hydration (%)</label><input id="feed-seed-hydration" type="number" min="0" max="500" step="any" value="100"><div class="hint">Used to include the seed’s own flour and water in final hydration.</div></div>
       </div>
       <div class="form-actions"><button class="primary" id="calculate-feed" type="button">Calculate feeding</button><button class="secondary" id="reset-feed" type="button">Reset</button></div>
       <p class="hint">A feeding ratio alone cannot reliably predict when a starter will peak. Temperature, flour, inoculation and starter activity all matter.</p>
@@ -385,10 +386,19 @@
   hideResult();error.textContent='';
   const data=engine.calculateFeed({
    targetMass:grams('feed-target'),seedRatio:number('feed-seed'),
-   flourRatio:number('feed-flour'),waterRatio:number('feed-water')
+   flourRatio:number('feed-flour'),waterRatio:number('feed-water'),
+   seedHydrationPct:number('feed-seed-hydration')
   });state.last=data;
   const stats=[['Target starter',fmt(data.targetMass)+' '+state.unit],['Resulting hydration',pct(data.resultingHydrationPct)],['Feed ratio',data.ratio.join(' : ')]];
-  const lines=[['Existing starter / seed',fmt(data.seed)+' '+state.unit],['Flour to add',fmt(data.flour)+' '+state.unit],['Water to add',fmt(data.water)+' '+state.unit]];
+  const lines=[
+   ['Existing starter / seed',fmt(data.seed)+' '+state.unit],
+   ['Flour in seed',fmt(data.seedFlour)+' '+state.unit],
+   ['Water in seed',fmt(data.seedWater)+' '+state.unit],
+   ['Fresh flour to add',fmt(data.flour)+' '+state.unit],
+   ['Fresh water to add',fmt(data.water)+' '+state.unit],
+   ['Total flour after feeding',fmt(data.totalFlour)+' '+state.unit],
+   ['Total water after feeding',fmt(data.totalWater)+' '+state.unit]
+  ];
   const ingredients=[{name:'Starter seed',mass:data.seed},{name:'Flour',mass:data.flour},{name:'Water',mass:data.water}];
   renderResult('Starter feeding amounts',stats,lines,'This is a weight ratio calculation only. It does not predict peak time, fermentation speed or starter readiness.',ingredients,data.targetMass);
   scalePanel.hidden=true;
@@ -406,7 +416,7 @@
  }
  function resetBuild(){ $('build-basis').value='total-flour';$('build-target').value='500';$('build-hydration').value='75';$('build-starter-pct').value='20';$('build-starter-hydration').value='100';$('build-salt').value='2';$('build-flours').innerHTML=flourRow('build').replace('Whole wheat','Bread flour').replace('value="0" aria-label="Flour share','value="100" aria-label="Flour share');$('build-liquids').innerHTML='';refreshRemoveButtons($('build-flours'));$('build-target-hint').textContent='Total flour, including flour inside the starter.';hideResult();}
  function resetCheck(){$('check-water').value='325';$('check-starter').value='100';$('check-starter-hydration').value='100';$('check-salt').value='10';$('check-flours').innerHTML='<div class="ingredient-row check-flour-row"><div class="row-name"><label>Flour name</label><input class="check-flour-name" type="text" value="Bread flour" maxlength="48" aria-label="Flour name"></div><div><label>Weight (<span class="unit-label">'+state.unit+'</span>)</label><input class="check-flour-weight weight-input" type="number" min="0" step="any" value="'+fmt(450)+'" aria-label="Flour weight"></div><button class="secondary remove-row" type="button" disabled>Remove</button></div>';$('check-liquids').innerHTML='';hideResult();}
- function resetFeed(){$('feed-target').value=fmt(200);$('feed-seed').value='1';$('feed-flour').value='2';$('feed-water').value='2';hideResult();}
+ function resetFeed(){$('feed-target').value=fmt(200);$('feed-seed').value='1';$('feed-flour').value='2';$('feed-water').value='2';$('feed-seed-hydration').value='100';hideResult();}
  function resetCurrent(){if(state.mode==='build')resetBuild();else if(state.mode==='check')resetCheck();else resetFeed();error.textContent='';}
  function updateBuildBasis(){const target=$('build-basis').value;$('build-target-hint').textContent=target==='total-dough'?'Finished dough weight, including salt and the non-water portion of optional additions.':(target==='added-flour'?'Flour weight you add outside the starter. Starter flour is calculated on top.':'Total flour, including flour inside the starter.');}
  function updateUnitLabels(){document.querySelectorAll('.unit-label').forEach(el=>el.textContent=state.unit);$('build-target').previousElementSibling.innerHTML='Target weight ('+state.unit+')';}
