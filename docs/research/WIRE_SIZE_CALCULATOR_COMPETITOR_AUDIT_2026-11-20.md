@@ -1,0 +1,243 @@
+# Wire Size Calculator — US Competitor & Product-Gap Audit
+
+**Audit date:** 2026-11-20  
+**Project:** ZT-CORE-2026 / ZemTools  
+**Canonical page:** https://zemtools.com/wire-size-calculator/  
+**Scope:** Read-only review of the current tool, US search-result sample, direct competitors, specialist tools, available US GSC signals, source-level formula, and regression coverage.  
+**Release status:** Research only. No code, content, metadata, sitemap, branch-main, or production changes made.
+
+## 1. Executive conclusion
+
+The current ZemTools Wire Size Calculator is not proven to contain a basic voltage-drop formula defect. It is a focused resistance-based voltage-drop sizing calculator. The main weakness is **product-scope/search-intent mismatch**: its generic page title and broad positioning target US searches such as “wire size calculator”, “electrical wire size calculator”, and “cable size calculator”, while the calculator does not perform the ampacity, conductor-temperature, installation-method, breaker/overcurrent, or related checks expected from many of the strongest US wire-sizing tools.
+
+A user can enter voltage, current or power, one-way length, copper/aluminium, phase and a voltage-drop limit. The calculator calculates the conductor cross-section required to keep voltage drop within that limit, rounds upward to a listed metric size, then displays an approximate AWG label. It does not select a conductor by NEC ampacity or check the breaker/overcurrent limit. The existing page does disclose that voltage-drop sizing is only one part of cable selection; therefore this audit does not label the current output an electrical-code-compliant design.
+
+**Preliminary verdict:** High-priority product review required. The calculator is narrower than the broad US query it currently appears to own. This is a scope and differentiation gap, not proof that its current arithmetic is broken.
+
+**Competitor-gate status: BLOCKED / NOT PASSED.** The live pages were opened and their calculator controls, published methods and stated limitations were inspected. The mandatory same-input interactive submissions for the top-three search sample could not be completed because the connected Firecrawl browser-interaction service returned an insufficient-credits error. No competitor output comparison is claimed. No implementation may begin on the basis of this report alone.
+
+## 2. ZemTools page and source audit
+
+### Current page
+
+- URL: https://zemtools.com/wire-size-calculator/
+- Page title: `Wire Size Calculator | Voltage Drop, AC, DC & Solar`
+- H1: `Wire Size & Voltage Drop Calculator`
+- Current description: `Calculate wire size and voltage drop for AC, DC, solar and inverter circuits using load, distance, cable material and target drop.`
+- Primary inputs observed in the source:
+  - DC, single-phase or three-phase circuit
+  - Load in amps, or watts
+  - System voltage
+  - Power factor when using watts for AC
+  - One-way cable length, metres or feet
+  - Copper or aluminium
+  - Maximum voltage-drop target: 1%, 2%, 3%, 5% or 10%
+- Outputs observed:
+  - Recommended metric cross-section
+  - Approximate AWG label
+  - Voltage drop (% and volts)
+  - Voltage at the load
+  - Estimated power loss
+  - Calculated current
+  - PASS / warning status
+  - Short “why this size?” explanation and a small adjacent-size comparison
+
+### Source-level calculation
+
+The current page's source contains:
+- Copper resistivity: 0.01724 Ω·mm²/m
+- Aluminium resistivity: 0.0282 Ω·mm²/m
+- Metric size list: 1 through 240 mm²
+- AWG display map: 20 AWG through 4/0 AWG
+- One-way length converted to metres
+- Path factor: 2 for DC/single-phase and √3 for three-phase
+- Calculated minimum area:
+
+`A_min = ρ × L × pathFactor × I / (V × dropLimit)`
+
+The page chooses the next listed metric size at or above the calculated area, then calculates drop using that selected area. The watts input converts watts to current (DC: W/V; single phase: W/(V×PF); three phase: W/(√3×V×PF)). The voltage-drop calculation itself is a simplified resistance-based calculation; it does not model AC cable reactance. Its resistivity constants are fixed rather than adjusted using the selected conductor operating temperature.
+
+### Material scope / limitations
+
+The existing page correctly warns that voltage-drop sizing alone does not establish a suitable final cable. The source and visible page text identify ampacity, insulation temperature, installation method, protection, short-circuit withstand and applicable electrical code as further checks. The source does not implement an NEC ampacity table, continuous-load adjustment, conductor-count/ambient derating, cable construction selection, terminal-temperature cap, breaker/OCPD check, or motor/service-specific sizing.
+
+The metric size list ends at 240 mm². The AWG map ends at 4/0; there is no KCMIL range. The UI's AWG label is explicitly approximate, while metric cross-section is the actual selected size.
+
+### Existing automated coverage
+
+`tests/wire-size-calculator.browser.mjs` contains ten browser checks:
+1. Page loads with correct title and canonical URL.
+2. Default DC calculation chooses a size that meets its voltage-drop target.
+3. Feet/metres conversion preserves the voltage-drop result.
+4. Copper/aluminium selection affects sizing.
+5. Single-phase preset applies its circuit and voltage.
+6. Three-phase power-loss formula.
+7. Three-phase watts mode converts power to current using √3, voltage and power factor.
+8. Oversized requirements are not falsely shown as a passing listed size.
+9. Zero and negative cable length are rejected.
+10. Mobile page has no horizontal overflow and the Calculate button remains visible.
+
+The main-branch Foundation Check workflow includes this browser suite and its latest recorded main run completed successfully on 2026-11-19. This is evidence that the repository's existing automated checks passed at that revision; it is not a new live production test in this audit.
+
+**Coverage gaps found in the test file:** no independently verified U.S. 120 V branch-circuit example; no test for conductor operating-temperature adjustment; no AC reactance/power-factor voltage-drop test; no KCMIL or >4/0 conductor range; no ampacity/breaker checks (these do not exist in the current feature); and the mobile check verifies overflow/button visibility, not full mobile usability or task completion.
+
+## 3. US search and GSC evidence
+
+### Search-result sample
+
+Two current US-targeted search-result samples were reviewed on 2026-11-20:
+- Query: `wire size calculator`
+- Query: `electrical wire size calculator voltage drop ampacity`
+
+The first sample returned these relevant organic calculator/page types:
+1. Paige Connected — general wire-size calculator, but its own description and methodology narrow the use case to pump applications in golf courses, landscaping and agriculture.
+2. Southwire Re³ Voltage Drop Calculator — wire sizing based on voltage drop and current-carrying capacity.
+3. Explorist.life — DC wire sizing for RV/solar/battery/marine-style use cases under ABYC.
+4. Omni Calculator — DC/AC single-phase and AC three-phase resistance-based wire sizing, material and temperature inputs.
+5. Batteries in a Flash — DC cable sizing.
+6. Nassau National Cable — cable supplier calculator/content.
+7. FarOutRide — 12/24/36/48 V RV/solar wire sizing.
+8. wiresizecalculator.net — calculator and ampacity-chart directory.
+9. YouTube video result (not a direct calculator competitor).
+10. Encore Wire — two-step conductor ampacity and voltage-drop calculator.
+
+The second search sample also surfaced Southwire and Encore, alongside Calculator.net, Paige, Explorist, Batteries in a Flash, wiresizecalculator.net and an NEC-oriented wire-sizing calculator.
+
+**Important SERP qualification:** These were US-targeted search-engine result samples, not a verified, location-personalized Google Search Console rank report or a recorded signed-in Google SERP capture. The ordering is useful for competitor discovery, not a guarantee of the exact ranking every US user sees. Results also vary by query intent: generic electrician wiring, residential branch circuits, pump/motor installations and RV/solar DC are not interchangeable search tasks.
+
+### US GSC data
+
+- Property: `sc-domain:zemtools.com`
+- Date range: **2026-10-21 through 2026-11-19**
+- Primary filter: **United States**
+- Supplementary country comparison: all countries except Pakistan
+- Available window was limited to the connected analytics trial's last 30 days; the attempted 90-day request was blocked by the provider's trial history restriction.
+
+For the US:
+- Wire Size page: **260 impressions, 0 clicks, 0% CTR, average position 70.3**.
+- The separate US query-by-page pull returned 80 query rows for this URL, with no clicks in the returned rows.
+- Examples:
+  - `cable size calculator`: 17 impressions, average position 66.4
+  - `wire size calculator`: 10 impressions, average position 32.2
+  - `cable sizing calculator`: 9 impressions, average position 71.0
+  - `dc cable size calculator`: 9 impressions, average position 90.6
+  - `electrical cable size calculator`: 9 impressions, average position 69.6
+  - `electrical wire size calculator`: 7 impressions, average position 50.4
+  - `air compressor wire size calculator`: 4 impressions, average position 16.0
+  - `conductor sizing calculator`: 3 impressions, average position 8.7
+
+For all countries excluding Pakistan, the page received 516 impressions, 0 clicks, 0% CTR and average position 73.9 in the same reporting window.
+
+These low-volume data points are a prioritization signal, not proof that the calculation is wrong or a statistically reliable diagnosis of why Google ranks the page where it does. The query mix also includes broad cable, high-voltage, earthing and DC phrases that may not match the calculator's limited resistance-based scope.
+
+### GA4 limitations
+
+In the same 30-day US-focused review, the returned custom tool dimensions (`tool_name`, `tool_path`, `action_type`) were `(not set)` for standard events. The Wire Size page did not appear in the small list of returned top US page rows. This does not prove that it had zero interactions. A reliable tool-completion or Calculate-click figure was not available, so usage quality cannot be inferred from this data.
+
+## 4. Competitor feature matrix
+
+This matrix reflects controls, published methods, outputs and limitations visible on the inspected live pages. It is **not** a scorecard of tested numerical accuracy; same-input interactive result testing remains blocked.
+
+| Competitor | Observed task / inputs | Outputs / strengths | Stated gaps / fit |
+|---|---|---|---|
+| Paige Connected | Voltage, single/three phase, amps, one-way feet, allowed drop; copper and aluminium | Separate wire-size result for copper and aluminium; pump/motor-specific notes and worked current example | Specialist pump/landscape/agriculture focus; methodology is primarily resistance/voltage-drop sizing, not a full general branch-circuit workflow |
+| Southwire Re³ | Residential/commercial 60/75/90°C modes, power factor, AC/DC, length unit, phase, material, installation, drop, current, conductor size, parallel sets, three calculation modes | Minimum conductor size, maximum circuit distance or voltage drop; considers voltage drop and current-carrying capacity; dedicated building-wire selector also exists | AWG/KCMIL oriented; the site describes different modes and professional/homeowner use cases |
+| Explorist.life | DC current, voltage, length, engine-compartment condition, allowable drop; ABYC basis | Wire size, start/end voltage, volts dropped, minimum/recommended fuse, wire capacity and max fuse | A focused marine/RV/solar DC tool, not a general NEC AC branch-circuit calculator |
+| Omni Calculator | DC/AC single-phase or AC three-phase, voltage, drop, copper/aluminium, current, one-way length, conductor temperature | Cross-section, diameter and AWG; formula explanation; temperature correction for resistivity | Resistance-based sizing; does not claim to do a complete NEC ampacity/breaker selection |
+| AmpSizer | Current, voltage, phase, length, copper/aluminium, insulation and termination temperature, ambient, current-carrying conductor count, voltage-drop target, continuous-load toggle | Separate minimum size by ampacity and by voltage drop; combined recommendation; required ampacity, breaker, ground conductor, governing constraint and code/table references | Its inspected page uses and labels 2023 NEC tables; it states that motor/AC-specific circuits, parallel sets, certain installation methods, reactance/PF on large feeders and local amendments are outside its model |
+| EleCalculator | Load current/type, phase, voltage, one-way distance, drop limit, material, 60/75°C basis, ambient temperature | Load basis → breaker review → ampacity → ambient correction → voltage-drop check; recommends size meeting the modeled limits | It explicitly excludes conductor-count adjustment, cable tray fill, free-air ampacity and detailed motor rules |
+| Wire & Watts | Amps, one-way length, continuous-load toggle, NM-B/UF-B/THHN cable type, material, voltage, phase, drop limit | Shows design current, breaker, smallest size by ampacity and upsizing by voltage drop; cites NEC tables and explains method | Excludes more than three current-carrying conductors, high ambient correction and motor/service-specific sizing |
+| Encore Wire | Conductor material, conductor count, construction, continuous/non-continuous load, ambient, termination temperature, OCPD condition, short nipple condition; then voltage/phase/run/load/size | Two-step ampacity and voltage-drop process; output conductor and fuse/breaker in step one, drop in volts and percent in step two | Page cites 2017/2020 NEC table bases and explicitly lists exclusions including 240.4(D) OCPD sizing and parallel installations |
+| VoltageDropSolver | DC/single/three-phase, voltage/current, conductor size system, material, termination temperature, parallel conductors per phase, one-way/roundtrip length, drop limit and power factor | Separate ampacity and voltage-drop answers; combined recommendation, full size table and working steps | Ampacity is base table value before corrections/adjustments; explicitly not a final code-compliance determination |
+
+### What the comparison means
+
+- It is not enough to add a decorative chart or more FAQs. The central difference is whether the calculator returns a size from **voltage drop alone** or checks more than one independent constraint.
+- The strongest broad US products make the distinction visible: ampacity and voltage drop are separate checks and the recommended size is the larger one, subject to the tool's declared scope.
+- Some competitors are themselves deliberately incomplete. AmpSizer (2023 edition), VoltageDropSolver and WireGaugeCalc each disclose important exclusions. Copying their feature lists without verifying their assumptions would not make ZemTools code-compliant.
+- Specialized DC tools such as Explorist.life should only be compared against a clearly separated DC/solar workflow. They are not direct feature equivalents for all U.S. AC wiring intents.
+
+## 5. Formula-level hand calculations from the current ZemTools source
+
+These values were calculated from the current source formula and its current conductor-size list. They are **not** outputs from a live browser interaction or third-party competitor submission.
+
+| Test input | Current source result | What it verifies |
+|---|---|---|
+| 120 V, single phase, 20 A, 50 ft one-way, copper, 3% drop | Minimum 2.92 mm²; selects 4 mm²; page's approximate AWG label maps upward to 10 AWG; 2.627 V lost / 2.19%; 117.373 V at load; 52.55 W estimated loss | Tests a common U.S. branch-circuit-like drop scenario only; does not verify 20 A ampacity, breaker compatibility or a permitted wiring method |
+| 240 V, single phase, 50 A, 150 ft one-way, copper, 3% | Minimum 10.95 mm²; selects 16 mm²; approximate 4 AWG label; 4.926 V / 2.05%; 235.074 V at load | Long-run voltage-drop calculation |
+| 48 V DC, 3000 W (62.5 A), 2 m one-way, copper, 2% | Minimum 4.49 mm²; selects 6 mm²; approximate 8 AWG label; 0.718 V / 1.50%; 47.282 V at load; 44.90 W loss | Battery/inverter-style DC example |
+| 400 V, three phase, 25 A, 40 m one-way, copper, 3% | Minimum 2.49 mm²; selects 2.5 mm²; approximate 12 AWG label; 11.944 V / 2.99%; 388.056 V at load; 517.20 W loss | Checks the current source's three-phase path factor and loss formula |
+
+### Numerical caution
+
+- The source uses fixed resistivity constants and does not expose a conductor operating-temperature input. The displayed result may differ from a hot-conductor/installation-specific estimate.
+- The three-phase calculation uses a simplified resistance model and does not account for conductor reactance. The current page discloses this simplification.
+- The AWG output is an approximate upward display mapping from selected metric area; the metric size is the quantity actually selected by the engine. A US-first calculator would normally select from a standard AWG/KCMIL table directly rather than selecting metric first and then deriving a display label.
+- The current maximum selected metric size is 240 mm² and the AWG label table ends at 4/0. It cannot represent the wider KCMIL range visible in specialist U.S. calculators.
+
+## 6. Code-data dependency and safety boundary
+
+The NFPA's official page currently lists **NFPA 70 / NEC 2026 as the current edition**. The code edition adopted and amended by a local jurisdiction may differ, so a calculation should not silently claim general U.S. compliance. The official NFPA listing also shows the 2026 edition is active and has proposed/issued amendments; change control matters. See:
+- https://www.nfpa.org/en/Codes-and-Standards/Document-information-pages/70
+- https://www.nfpa.org/product/nfpa-70-standard/p0070code
+
+Several inspected competitor pages explicitly refer to 2023 NEC or even older 2017/2020 table bases. Those are competitor disclosures, not a claim that their results are necessarily wrong for every jurisdiction. A future ZemTools ampacity implementation would need a verified source for its data, an explicitly stated edition, applicable corrections/amendments, traceable test fixtures and jurisdiction caveats. NFPA code text is copyrighted; do not assume that copying table contents into a commercial site is unrestricted.
+
+This is safety-sensitive engineering. Do not describe a voltage-drop-only result, or a simplified ampacity estimate, as a permit-ready design or guaranteed NEC-compliant conductor selection. Motor circuits, services/feeders, parallels, free-air/direct-burial installations and special applications need their own correctly scoped methods or explicit exclusions.
+
+## 7. Product-gap findings and priority
+
+| Priority | Finding | Evidence | Significance |
+|---|---|---|---|
+| P0 — product positioning | Generic Wire Size Calculator intent currently points to a voltage-drop-only calculation | Page title/description and source controls compared with Southwire, Wire & Watts, AmpSizer and EleCalculator | User may reasonably expect ampacity and voltage drop together; the current page cannot satisfy that complete task |
+| P1 — U.S. sizing model | Metric-first result with only approximate AWG label and no KCMIL range | Source size list and AWG map; U.S. competitor input/output conventions | Weaker fit for a U.S.-first wire-size query |
+| P1 — assumptions | Fixed resistivity rather than explicit conductor operating temperature | Source constants and competitor temperature inputs | Temperature-sensitive results can differ; this needs independent validation before any claim of accuracy |
+| P1 — AC scope | No reactance term; no detailed cable installation/temperature model | Source formula and page's own limitations; specialist outputs | Large AC feeder cases may need more detailed treatment |
+| P2 — result explanation | Only adjacent sizes are compared; no separate ampacity-vs-drop result or governing constraint | Current result markup vs AmpSizer/Southwire/VoltageDropSolver | Competitors make the reason for final size easier to audit |
+| P2 — test coverage | Current test file lacks U.S. branch-circuit acceptance examples, high-range KCMIL and temperature/reactance cases | Ten existing browser tests | Current passing CI does not validate absent features or all intended US scenarios |
+| P2 — measurement | Tool-specific GA4 dimensions returned `(not set)`; no reliable interaction/completion breakdown | Connected GA4 30-day query | Cannot assess whether visits use/complete this tool or where users abandon |
+
+**Not found:** this audit did not identify a proven arithmetic bug in the existing source formula. No claim is made that the current result meets every real-world installation requirement.
+
+## 8. Recommendation — decision required before coding
+
+Two honest product paths are available:
+
+### Option A — narrow and clarify the existing tool
+
+Position it explicitly as a **Voltage Drop Wire Size Calculator**. Keep it focused on DC/single/three-phase voltage drop, but make the fixed resistivity, simplified AC model, metric-first sizing and exclusions prominent. Use a more exact title and description, and target a narrower intent such as voltage-drop wire sizing. This is lower-scope but intentionally gives up the broadest “wire size calculator” promise.
+
+### Option B — build a broader U.S. wire-sizing workflow
+
+Treat this as a material product rebuild, not a small SEO edit. Subject to code-data licensing and engineering validation, a scoped Phase 1 could:
+1. Select directly from a standard U.S. AWG/KCMIL conductor table and distinguish copper/aluminium.
+2. Capture load type and continuous-load treatment.
+3. Capture conductor insulation/construction and termination temperature basis.
+4. Apply only the ampacity corrections actually modeled, with clearly visible ambient and current-carrying conductor-count assumptions.
+5. Check applicable small-conductor and overcurrent/breaker constraints where valid for the chosen circuit type.
+6. Separately calculate voltage drop and choose the smallest listed conductor satisfying both modeled constraints.
+7. Show which constraint governs, the table/source/edition, the assumptions, and excluded cases.
+8. Preserve a separate DC/solar path where its assumptions differ from NEC AC wiring.
+9. Explicitly defer complex motor, parallel, service, free-air, direct-burial and other specialty cases until their methods and tests are validated.
+
+**Recommended direction:** Option B only if a trustworthy, properly licensed 2026 NEC data basis and expert validation path can be established. Otherwise Option A is safer and more truthful. This report does not select or authorize either build path.
+
+## 9. Mandatory outstanding gate items
+
+1. Run identical test inputs in a live browser against the actual top-three current US competitors (Paige, Southwire and Explorist for the reviewed `wire size calculator` sample) and the ZemTools page. Record exact output, selected conductor and explanations. The current attempt was blocked by the Firecrawl interaction credit limit; no interactive result comparison is claimed.
+2. Recheck the exact live US SERP in a normal browser with location/context recorded, distinguish direct organic calculator results from content, videos and directories, and confirm the top-three list before treating the sample ordering as final.
+3. Decide which search intent ZemTools intends to serve: broad US NEC conductor sizing, DC/solar cable sizing, or voltage-drop-only sizing.
+4. If considering Option B, verify 2026 NEC source/licensing, jurisdiction-adoption caveats, data provenance and a qualified technical review.
+5. Produce a written feasibility/specification and obtain the user's explicit approval before coding.
+6. If approved, create an isolated branch, build independent reference calculations and boundary tests, run browser regression on desktop/mobile, and deploy only to preview. Production remains untouched until separate approval.
+
+## 10. Audit outcome / release boundary
+
+- Existing page source and the ten current browser regression checks were inspected.
+- US GSC/GA4 availability and limitations were recorded.
+- Current US search-result samples and direct competitor pages were inspected.
+- Four source-derived ZemTools formula scenarios were calculated.
+- Top-three interactive same-input tests were **not completed** because Firecrawl browser-interaction credits were unavailable.
+- **No implementation, source edit, content/metadata edit, sitemap change, main-branch write, merge or production deployment was made.**
+- **Competitor gate remains BLOCKED; no coding authorized.**
+- Next step: finish the same-input live competitor tests, decide the intended product scope, and present the final feasibility choice for explicit user approval.
