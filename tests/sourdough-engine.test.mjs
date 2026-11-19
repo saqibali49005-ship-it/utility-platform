@@ -82,7 +82,8 @@ const baseBuild = {
   assert.equal(result.ok, true);
   close(result.data.extrasWaterGrams, 87, 'milk water contribution');
   close(result.data.waterToAddGrams, 238, 'water reduced by starter and milk moisture');
-  close(result.data.doughMassGrams, 985, 'dough mass with milk');
+  close(result.data.extrasDryMassGrams, 13, 'milk dry matter');
+  close(result.data.doughMassGrams, 898, 'dough mass with milk moisture counted once');
 }
 
 {
@@ -93,8 +94,9 @@ const baseBuild = {
     extras: [{ name: 'Milk', amount: 100, waterPercent: 87 }]
   });
   assert.equal(result.ok, true);
-  close(result.data.totalFlourGrams, 500, 'dough basis with liquid inclusion');
-  close(result.data.waterToAddGrams, 238, 'dough basis water with liquid inclusion');
+  close(result.data.totalFlourGrams, 972 / 1.77, 'dough basis solves flour after optional ingredient dry mass');
+  close(result.data.extrasDryMassGrams, 13, 'dough basis milk dry matter');
+  close(result.data.doughMassGrams, 985, 'dough basis preserves exact requested weight');
 }
 
 {
