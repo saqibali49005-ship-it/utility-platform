@@ -114,8 +114,14 @@
 @media(max-width:700px){.sourdough-page{padding-left:16px;padding-right:16px}.sourdough-page .form-grid{grid-template-columns:1fr}.sourdough-page .input-row,.sourdough-page .input-row.flour-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sourdough-page .input-row .field:first-child{grid-column:1/-1}.sourdough-page .remove-row{width:100%;grid-column:1/-1}.sourdough-page .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sourdough-page .subsection-head{align-items:flex-start;flex-direction:column}.sourdough-page .actions{flex-direction:column}.sourdough-page .actions .btn{width:100%}.sourdough-page .hero{align-items:flex-start;padding:17px;gap:12px}.sourdough-page .tool-icon{font-size:30px}}
 @media(max-width:480px){.sourdough-page .mode-tabs{grid-template-columns:1fr;gap:7px}.sourdough-page .mode-tab{min-height:43px}.sourdough-page .panel{padding:15px}.sourdough-page .metrics{grid-template-columns:1fr}}
 @media print{
- body{background:#fff!important}.site-header,.sourdough-page .hero-shell,.sourdough-page .calculator-panel,.sourdough-page .content-section,.sourdough-page>footer,.report-problem-wrap{display:none!important}
- .sourdough-page{max-width:none;padding:0}.sourdough-page .result-area{display:block!important;border:0;background:#fff;padding:0}.sourdough-page .result-area[hidden]{display:none!important}.sourdough-page .result-table-wrap{overflow:visible}
+ body{background:#fff!important}
+ .site-header,.sourdough-page .hero-shell,.sourdough-page .content-section,.sourdough-page>footer,.report-problem-wrap{display:none!important}
+ .sourdough-page{max-width:none;padding:0}
+ .sourdough-page .calculator-panel{display:block!important;margin:0;padding:0;border:0;box-shadow:none;background:#fff}
+ .sourdough-page .calculator-panel>h2,.sourdough-page .calculator-panel>.panel-intro,.sourdough-page .mode-tabs,.sourdough-page .mode-panel,.sourdough-page .result-area .actions{display:none!important}
+ .sourdough-page .result-area{display:block!important;border:0;background:#fff;padding:0}
+ .sourdough-page .result-area[hidden]{display:none!important}
+ .sourdough-page .result-table-wrap{overflow:visible}
 }
 </style>
 <script src="/sourdough-engine.js"></script>
