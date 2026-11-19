@@ -274,6 +274,21 @@ jobs:
               return {category:key, score:actual, minimum, pass};
             });
             console.log(profile.name + ' Sourdough Lighthouse: ' + rows.map(r => r.category + ' ' + r.score + '/100 (min ' + r.minimum + ')').join(' | '));
+            const auditIds = ['first-contentful-paint','largest-contentful-paint','speed-index','total-blocking-time','cumulative-layout-shift','server-response-time','render-blocking-resources','unused-javascript','bootup-time','mainthread-work-breakdown'];
+            console.log(profile.name + ' Sourdough Lighthouse diagnostics:');
+            for (const id of auditIds) {
+              const audit = report.audits[id];
+              if (audit && (audit.displayValue || audit.scoreDisplayMode === 'numeric')) {
+                console.log('  ' + id + ': ' + (audit.displayValue || audit.numericValue || 'n/a'));
+              }
+            }
+            const opportunities = Object.values(report.audits)
+              .filter(a => a.details && a.details.type === 'opportunity' && typeof a.details.overallSavingsMs === 'number' && a.details.overallSavingsMs > 100)
+              .sort((a,b) => b.details.overallSavingsMs - a.details.overallSavingsMs)
+              .slice(0,4);
+            for (const opportunity of opportunities) {
+              console.log('  opportunity: ' + opportunity.id + ' — ' + (opportunity.displayValue || '') + ' (potential savings ' + Math.round(opportunity.details.overallSavingsMs) + ' ms)');
+            }
           }
           if (failed) {
             console.error('Sourdough Calculator did not meet its preview Lighthouse quality thresholds.');
