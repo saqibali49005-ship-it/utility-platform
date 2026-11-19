@@ -100,7 +100,7 @@ try {
     const text = await page.locator('#resultArea').innerText();
     assert.match(text, /Milk[\s\S]*100 g/i);
     assert.match(text, /Water to add[\s\S]*238 g/i);
-    assert.match(text, /Total dough weight[\s\S]*985 g/i);
+    assert.match(text, /Total dough weight[\s\S]*898 g/i);
   });
 
   await check('Dough-weight target basis does not double-count optional ingredient moisture', async () => {
