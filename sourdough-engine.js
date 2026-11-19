@@ -79,7 +79,7 @@
       if (mode === 'share') {
         const share = readNumber(row.share, name + ' flour share', { min: 0, max: 100 });
         if (!share.ok) return share;
-        if (share.value > 0) output.push({ name, share: share.value });
+        output.push({ name, share: share.value });
       } else {
         const amount = readMass(row.amount, unit, name + ' flour', { optional: true, allowZero: true });
         if (!amount.ok) return amount;
