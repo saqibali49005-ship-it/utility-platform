@@ -179,7 +179,7 @@ try {
     await page.locator('#scale-recipe').click();
     const message = await page.locator('#scale-status').innerText();
     assert.match(message, /1,770 g/);
-    assert.match(message, /Flour to add: 900 g/);
+    assert.match(message, /Bread flour: 900 g/);
     assert.match(message, /Water to add: 650 g/);
   });
 
