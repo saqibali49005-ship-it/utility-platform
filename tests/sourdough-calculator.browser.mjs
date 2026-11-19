@@ -163,8 +163,13 @@ try {
     const lines = await page.locator('#result-lines').innerText();
     assert.match(lines, /Existing starter \/ seed[\s\S]*40 g/);
     assert.match(lines, /Flour to add[\s\S]*80 g/);
-    assert.match(lines, /Water to add[\s\S]*80 g/);
+    assert.match(lines, /Fresh water to add[\s\S]*80 g/);
+    assert.match(lines, /Flour in seed[\s\S]*20 g/);
+    assert.match(lines, /Water in seed[\s\S]*20 g/);
     assert.match(await page.locator('#result-stats').innerText(), /100%/);
+    await page.locator('#feed-seed-hydration').fill('150');
+    await page.locator('#calculate-feed').click();
+    assert.match(await page.locator('#result-stats').innerText(), /108\.33%/);
   });
 
   await check('Scaling multiplies every ingredient and the finished dough target', async () => {
