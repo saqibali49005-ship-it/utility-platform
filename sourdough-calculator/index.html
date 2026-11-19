@@ -825,16 +825,16 @@
   document.getElementById('checkForm').addEventListener('submit', event => { event.preventDefault(); calculateCheckFromForm(); });
   document.getElementById('feedingForm').addEventListener('submit', event => { event.preventDefault(); calculateFeedingFromForm(); });
   document.getElementById('resetBuild').addEventListener('click', () => {
-    document.getElementById('buildForm').reset(); buildFlours.replaceChildren(); buildExtras.replaceChildren();
+    document.getElementById('buildForm').reset(); previousBuildUnit = document.getElementById('buildUnit').value; buildFlours.replaceChildren(); buildExtras.replaceChildren();
     addFlourRow(buildFlours, 'build', { name: 'Bread flour', share: 100 }); clearError('build'); resultArea.hidden = true;
     document.getElementById('buildBasis').dispatchEvent(new Event('change'));
   });
   document.getElementById('resetCheck').addEventListener('click', () => {
-    document.getElementById('checkForm').reset(); checkFlours.replaceChildren(); checkExtras.replaceChildren();
+    document.getElementById('checkForm').reset(); previousCheckUnit = document.getElementById('checkUnit').value; checkFlours.replaceChildren(); checkExtras.replaceChildren();
     addFlourRow(checkFlours, 'check', { name: 'Bread flour', amount: 450 }); clearError('check'); resultArea.hidden = true;
   });
   document.getElementById('resetFeeding').addEventListener('click', () => {
-    document.getElementById('feedingForm').reset(); clearError('feeding'); resultArea.hidden = true;
+    document.getElementById('feedingForm').reset(); previousFeedingUnit = document.getElementById('feedingUnit').value; clearError('feeding'); resultArea.hidden = true;
   });
   document.getElementById('copyResult').addEventListener('click', async () => {
     try { await copyText(lastCopyText); shareStatus.textContent = 'Recipe copied to clipboard.'; }
