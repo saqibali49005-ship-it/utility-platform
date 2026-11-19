@@ -168,7 +168,7 @@ try {
     await rows.nth(1).locator('.remove-row').click();
     await page.locator('#buildForm button[type="submit"]').click();
     const text = await page.locator('#resultArea').innerText();
-    assert.match(text, /Whole wheat \\(add\\)[\s\S]*100 g/i);
+    assert.match(text, /Whole wheat \(add\)[\s\S]*100 g/i);
     assert.match(text, /Starter flour is deducted from Whole wheat/i);
   });
 
