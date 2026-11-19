@@ -45,6 +45,30 @@ try {
     assert.equal(await page.locator('label:not([for])').count(), 0);
   });
 
+  await check('Changing input units converts existing recipe weights instead of changing their physical amounts', async () => {
+    await fresh();
+    await page.locator('#buildUnit').selectOption('oz');
+    const target = Number(await page.locator('#buildTarget').inputValue());
+    assert.ok(Math.abs(target * 28.349523125 - 500) < 1e-5);
+    await page.locator('#buildForm button[type="submit"]').click();
+    const buildText = await page.locator('#resultArea').innerText();
+    const totalMatch = buildText.match(/Total dough weight\\s+([\\d.,]+)\\s+oz/i);
+    assert.ok(totalMatch, 'Expected total dough output in ounces');
+    assert.ok(Math.abs(Number(totalMatch[1].replace(/,/g, '')) * 28.349523125 - 885) < 0.05);
+
+    await page.locator('#tab-check').click();
+    await page.locator('#checkUnit').selectOption('oz');
+    const water = Number(await page.locator('#checkWater').inputValue());
+    assert.ok(Math.abs(water * 28.349523125 - 325) < 1e-5);
+    await page.locator('#checkForm button[type="submit"]').click();
+    assert.match(await page.locator('#resultArea').innerText(), /True hydration[\\s\\S]*75%/i);
+
+    await page.locator('#tab-feeding').click();
+    await page.locator('#feedingUnit').selectOption('oz');
+    const starterTarget = Number(await page.locator('#feedingTarget').inputValue());
+    assert.ok(Math.abs(starterTarget * 28.349523125 - 200) < 1e-5);
+  });
+
   await check('Build recipe reproduces the 500g / 75% / 100g starter / 2% salt benchmark exactly', async () => {
     await fresh();
     await page.locator('#buildForm button[type="submit"]').click();
