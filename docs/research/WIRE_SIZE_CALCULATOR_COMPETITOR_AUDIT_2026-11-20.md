@@ -434,3 +434,8 @@ Important untested cases include:
 **For a broader U.S. wire-sizing tool:** a combined ampacity + voltage-drop + breaker/ground conductor recommendation is also feasible in principle, but it is a distinct, higher-risk engineering product. It requires a legally usable code-data basis, edition/jurisdiction selection, table provenance, edge-case rules, qualified electrical review and substantially broader regression coverage. Do not advertise as NEC-compliant until those dependencies are settled.
 
 **No interactive competitor submissions were completed.** No same-input output parity is claimed. No code, metadata, content, sitemap, main branch, merge or production change was made by this research.
+
+
+### 7. Additional SERP verification attempt
+
+A fresh Google-organic SERP retrieval was attempted for all three target queries (`wire size calculator`, `electrical wire size calculator`, `wire size calculator voltage drop`) using the connected US/English SEO project context. All three query retrievals returned `INSUFFICIENT_CREDITS`. Therefore this additional attempt did not validate current result positions. The user-provided URLs remain the competitor audit set; they are not relabelled as independently verified current Google ranks. Direct page reading and broad web-index searches provide content evidence, not a substitute for a fresh location-contextualized Google SERP.
