@@ -387,6 +387,13 @@
       if (label) label.textContent = mode === 'build' ? 'Share (%)' : 'Flour added (' + unit + ')';
     });
   }
+  function updateExtraLabels(container, mode) {
+    const unit = document.getElementById(mode === 'build' ? 'buildUnit' : 'checkUnit').value;
+    container.querySelectorAll('.extra-row').forEach(row => {
+      const label = row.querySelectorAll('label')[1];
+      if (label) label.textContent = 'Amount (' + unit + ')';
+    });
+  }
   function refreshStarterFlourOptions() {
     const select = document.getElementById('buildStarterFlour');
     const container = document.getElementById('buildFlourRows');
@@ -826,6 +833,7 @@
     convertRowWeights(buildExtras, '[data-extra-amount]', previousBuildUnit, nextUnit);
     previousBuildUnit = nextUnit;
     updateFlourLabels(buildFlours, 'build');
+    updateExtraLabels(buildExtras, 'build');
     const isDough = document.getElementById('buildBasis').value === 'dough';
     document.getElementById('buildTargetLabel').textContent = (isDough ? 'Target total dough weight (' : 'Total flour target (') + nextUnit + ')';
     clearAfterUnitChange('build');
@@ -839,6 +847,7 @@
     convertRowWeights(checkExtras, '[data-extra-amount]', previousCheckUnit, nextUnit);
     previousCheckUnit = nextUnit;
     updateFlourLabels(checkFlours, 'check');
+    updateExtraLabels(checkExtras, 'check');
     clearAfterUnitChange('check');
   });
   document.getElementById('feedingUnit').addEventListener('change', event => {
