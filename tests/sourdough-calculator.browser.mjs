@@ -239,7 +239,7 @@ try {
     assert.ok((await sitemap.text()).includes('https://zemtools.com/sourdough-calculator/'));
 
     await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded' });
-    await page.locator('#latest-grid a[href="/sourdough-calculator/"]').waitFor();
+    await page.locator('#latest-grid a[href$="sourdough-calculator/"]').waitFor();
     await page.locator('#tool-search').fill('sourdough');
     await page.waitForFunction(() => document.querySelectorAll('#search-suggestions .search-suggestion').length > 0);
     assert.match(await page.locator('#search-suggestions').innerText(), /Sourdough Calculator/i);
