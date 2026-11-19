@@ -4,6 +4,16 @@ import assert from 'node:assert/strict';
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const baseUrl = (process.env.BASE_URL || 'http://127.0.0.1:4173').replace(/\/+$/, '');
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+await page.addInitScript(() => {
+  window.__zemLayoutShift = 0;
+  try {
+    new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) {
+        if (!entry.hadRecentInput) window.__zemLayoutShift += entry.value;
+      }
+    }).observe({ type: 'layout-shift', buffered: true });
+  } catch (_) {}
+});
 const failures = [];
 let passed = 0;
 page.on('pageerror', error => failures.push({ name: 'uncaught page error', error: error.message }));
@@ -233,6 +243,13 @@ try {
     await page.locator('#home-search .search-go').click();
     await page.waitForURL('**/sourdough-calculator/');
     assert.equal(new URL(page.url()).pathname, '/sourdough-calculator/');
+  });
+
+  await check('Mobile initial layout remains stable after the shared header initializes', async () => {
+    await fresh({ width: 390, height: 844 });
+    await page.waitForTimeout(1200);
+    const cls = await page.evaluate(() => window.__zemLayoutShift || 0);
+    assert.ok(cls <= 0.1, 'Mobile cumulative layout shift should be <= 0.1, observed ' + cls.toFixed(3));
   });
 
   await check('Mobile calculator remains within viewport and controls remain usable', async () => {
