@@ -12,7 +12,7 @@ async function check(name, fn) {
 }
 
 try {
-  for (const route of ['/calculator/', '/math-science/', '/pilot-hole-calculator/', '/tea-outturn-calculator/']) {
+  for (const route of ['/calculator/', '/math-science/', '/pilot-hole-calculator/', '/tea-outturn-calculator/', '/sourdough-calculator/']) {
     await page.goto('http://127.0.0.1:4173' + route, { waitUntil: 'domcontentloaded' });
     await check(route + ' header, breadcrumb, footer and related links are root-relative', async () => {
       const selectors = 'header.site-header a[href], nav.crumbs a[href], footer a[href], .related-tools a[href]';
@@ -35,7 +35,8 @@ try {
     { route: '/gravel-calculator/', expected: /Gravel Calculator/i },
     { route: '/deck-joist-blocking-calculator/', expected: /Deck Joist Blocking Calculator/i },
     { route: '/sod-staple-calculator/', expected: /Sod Staple Calculator/i },
-    { route: '/tea-outturn-calculator/', expected: /Tea Outturn Calculator/i }
+    { route: '/tea-outturn-calculator/', expected: /Tea Outturn Calculator/i },
+    { route: '/sourdough-calculator/', expected: /Sourdough Calculator/i }
   ];
 
   for (const item of seoPages) {

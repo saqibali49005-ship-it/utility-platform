@@ -33,21 +33,22 @@ try {
     assert.equal(await page.locator('main.wrap h1').innerText(), 'Math & Science Tools');
   });
 
-  await check('All four category cards link to their matching calculators', async () => {
+  await check('All five category cards link to their matching calculators', async () => {
     const cards = page.locator('main.wrap > .grid > .card');
-    assert.equal(await cards.count(), 4);
+    assert.equal(await cards.count(), 5);
     const targets = await cards.evaluateAll(nodes => nodes.map(node => {
       const href = node.querySelector('a.button').getAttribute('href');
       return new URL(href, 'https://zemtools.com/math-science/').pathname;
     }));
-    assert.deepEqual(targets, ['/calculator/', '/time-calculator/', '/business-hours-calculator/', '/tea-outturn-calculator/']);
+    assert.deepEqual(targets, ['/calculator/', '/time-calculator/', '/business-hours-calculator/', '/tea-outturn-calculator/', '/sourdough-calculator/']);
     assert.match(await cards.nth(1).innerText(), /clock-time arithmetic and duration planning/i);
+    assert.match(await cards.nth(4).innerText(), /true hydration.*starter-aware ingredient totals/i);
   });
 
   await check('Category overview stays broad and leaves detailed tool guidance to the individual pages', async () => {
     const guide = await page.locator('.category-guide').innerText();
     assert.match(guide, /focused tools.*numerical precision.*work scheduling.*production-yield planning/i);
-    assert.doesNotMatch(guide, /Time Calculator|Business Hours Calculator|Significant Figures Calculator|time difference/i);
+    assert.doesNotMatch(guide, /Time Calculator|Business Hours Calculator|Significant Figures Calculator|Sourdough Calculator|sourdough hydration|starter feeding|time difference/i);
     assert.equal(await page.locator('.category-faq').count(), 0);
     assert.equal(await page.locator('#time-math-title').count(), 0);
   });
@@ -67,7 +68,7 @@ try {
     }
   });
 
-  await check('CollectionPage structured data lists all four calculator URLs', async () => {
+  await check('CollectionPage structured data lists all five calculator URLs', async () => {
     const json = await page.locator('script[type="application/ld+json"]').first().textContent();
     const data = JSON.parse(json);
     assert.equal(data['@type'], 'CollectionPage');
@@ -78,7 +79,8 @@ try {
       'https://zemtools.com/calculator/',
       'https://zemtools.com/time-calculator/',
       'https://zemtools.com/business-hours-calculator/',
-      'https://zemtools.com/tea-outturn-calculator/'
+      'https://zemtools.com/tea-outturn-calculator/',
+      'https://zemtools.com/sourdough-calculator/'
     ]);
   });
 

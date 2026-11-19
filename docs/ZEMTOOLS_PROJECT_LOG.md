@@ -92,6 +92,44 @@ Duplicate Line Remover, Time Calculator, and Remove Line Breaks were previously 
 ### PWA / offline decision
 Full PWA/offline conversion is **POSTPONED**. It is technically possible but not currently justified for a search-led utility site unless real user demand or analytics support it. Revisit only if non-Pakistan GA4 shows meaningful repeat usage, several tools per session, returning users, or credible user requests. A lightweight favorites/bookmark feature may be reconsidered later if usage evidence supports it. Do not implement PWA/offline just because it was discussed previously.
 
+## 4A. New-tool keyword ownership, SERP snippet and competitor-quality gate — MANDATORY
+
+This gate applies to every new tool and every material rebuild, regardless of category.
+
+### A. One query intent, one canonical owner page
+1. Before coding, write a keyword-to-URL map: one primary query/intent cluster, one intended canonical tool URL, closely related secondary queries, and the reason the intent belongs to that tool.
+2. The dedicated tool page must be the clear owner of the task: its URL, title, H1, introduction, relevant headings, instructions, worked examples, structured data and canonical must consistently describe the same specific tool and solve the searched task.
+3. Do not let a homepage, category/directory page, All Tools page, Terms, Privacy, About page, or another calculator become a substitute answer for the tool's primary query.
+4. Category pages are directories, not competing detailed answers. Keep their title/H1/meta and overview broad. A category card may link to the new tool with a concise, factual summary, but do not copy the tool's full keyword-targeted introduction, formula guide, FAQs or long-form answer onto the category page.
+5. The homepage and All Tools page may link to the tool for discovery. Keep their page-level metadata and main copy generic; do not turn a directory card into a duplicate tool landing page. Use descriptive internal anchors that point directly to the canonical tool URL.
+6. Check the entire current catalog before adding keywords. Remove or avoid duplicate ownership in titles, descriptions, H1s, FAQs and category guides. Do not create near-duplicate pages for close keyword variants.
+7. Technical checks are mandatory: one clean slash URL, correct self-canonical, index/follow, one sitemap entry, no conflicting .html or legacy alias, working internal links, breadcrumb pointing to the intended category and direct tool page, no accidental noindex/redirect, and valid page-specific structured data.
+8. Before preview approval, run a query-ownership regression: inspect the new page, homepage, All Tools and the selected category page. Confirm the dedicated page carries the detailed intent/content and all directories only act as concise navigation. Test the internal search result routes to the exact tool URL.
+9. After Google has crawled the page, inspect URL Inspection and non-Pakistan GSC query × page data (country focus: United States; exclude Pakistan under the standing analytics rule). Check which URL receives the tool's impressions. If a category, homepage or unrelated URL appears in place of the dedicated page, investigate page-level intent overlap, metadata, canonicals, internal links and index state before editing. A single report row or one SERP observation is a signal to investigate, not proof of a permanent ranking pattern.
+10. Google chooses results itself; these controls reduce avoidable ambiguity but cannot guarantee which URL Google will show or a specific ranking.
+
+### B. SERP title and description — decide carefully before launch
+1. Review the live target-query SERP and direct competitor snippets on desktop and mobile before finalizing the SEO title and meta description.
+2. Write one unique title and one compelling, specific, truthful description that make the tool's purpose and practical benefit obvious. Prioritize the user's task and differentiator; avoid clickbait, unsupported superlatives, keyword stuffing and repetitive wording.
+3. Align title, description, H1, Open Graph and Twitter metadata. The snippet must accurately describe the actual Phase 1 features—never advertise controls or results that do not exist.
+4. Check length/display fit and readability, then freeze the chosen launch snippet for an observation period. Do not casually change it after launch. Reopen only when sufficiently complete GSC evidence shows a meaningful CTR/intent problem or the user requests a review; record what changed and why.
+5. Google may rewrite title links or snippets using page content and query context. A careful snippet can improve clarity and click appeal, but CTR and Google's displayed wording cannot be guaranteed.
+
+### C. Top-10 competitor and best-in-class product gate
+1. Recheck the current target-query SERP, not just an old saved list. Distinguish organic pages from apps, videos, directories and community discussions. Include capable direct competitors outside the displayed top ten if relevant.
+2. Inspect all available top-ten competitors and the strongest specialist tools. Record page/product type, intended query, inputs, formulas and assumptions, outputs, modes, edge cases, explanations, sharing/export, mobile usability, speed/friction, accessibility and privacy where visible.
+3. Build a feature-gap matrix and use repeatable common test inputs wherever comparison is possible. Mark features as observed, not observed, unverified or not applicable. Do not invent competitor keyword ranks, traffic, backlinks or weaknesses.
+4. Do not treat a small brand, low authority score or one weak search result as proof that the opportunity is easy. A defensible opportunity needs a real user-serving gap or a materially better workflow.
+5. Aim to make ZemTools one of the most useful directly comparable solutions for the user's exact task: equal or better formula correctness, simpler flow, clearer assumptions, more helpful outputs, strong mobile operation and fewer failure states. Do not claim that one page beats a native app or an entire suite in every dimension.
+6. Do not add features just to inflate a comparison table. Keep the core task easy; move advanced features to clearly labelled optional/secondary sections or postpone them.
+7. Any estimate (fermentation time, material behavior, predicted outcome, etc.) must disclose its assumptions and uncertainty. Do not present an estimate as an exact calculation.
+
+### D. Acceptance tests for every new tool
+- Formula/logic tests include independently hand-checked examples, boundary values, invalid inputs, unusual but valid inputs, rounding and units.
+- Browser tests cover the real user workflows, all controls, results, reset/copy/share, keyboard/accessibility basics, mobile and desktop layouts, no horizontal overflow, and no console errors introduced by the tool.
+- SEO regression tests cover title, description, social metadata, H1, canonical, robots, structured data, sitemap, direct internal links, selected category placement and query-owner separation.
+- Run repository-wide regression checks and inspect the isolated preview before asking for approval. Production remains untouched until explicit approval.
+
 ## 5. Suggested 90-day roadmap — experiment, not automatic task list
 
 This roadmap captures our strategic direction. It is **not** permission to repeat work already done. Before each phase, inspect the ledger and existing implementation evidence, then skip any verified completed item.
@@ -2194,3 +2232,161 @@ Compare future candidates on US search volume and trends, KD, CPC, Google Ads co
 - Continue cross-category research. The exact Deck Joist volume and KD must remain marked unknown until a free source supplies the exact phrase. No paid metrics or paid SERP calls were used.
 - Full report: `docs/research/DECK_JOIST_FREE_METRIC_RECONSTRUCTION_AND_MATCHED_SCREEN_2026-11-19.md`.
 - **Lock:** no Deck Joist page edits, no new code/page/content/metadata/internal links/category/sitemap/production changes. Research only.
+
+
+## 2026-11-19 — Expanded cross-category matched-keyword screen
+
+- Continued free-only research: fresh child-term checks in Digital & Developer and Energy & Electrical; prior Math & Science screen carried forward; Home & Construction cross-check kept separate from first-experiment eligibility.
+- Screened Java Regex Generator (10 US searches/month; KD unavailable), AI Regex Generator (24/month, KD18), ClickHouse SQL Formatter (20/month, KD10), and Six-Band Resistor Color Code Calculator (14/month; KD unavailable). Metrics are KWS Trends US related-keyword estimates, not exact Deck Joist benchmark metrics. Parent phrase metrics were kept separate.
+- Java Regex Generator remains the closest conditional lead because its child volume matches the provisional 10-search neighbor proxy; it has no verified KD and no demonstrated SERP gap. AI Regex and ClickHouse formatting have direct capable competitors; ClickHouse also fails the provisional numeric band. Six-band resistor coding is already covered by DigiKey and several dedicated tools.
+- Home & Construction cross-check surfaced contractor markup calculator (71/month, KD11), HVAC service markup calculator (110/month, KD4) and labor markup calculator (33/month, KD0). These are not eligible for the first experiment outside Home & Construction and the live SERP has multiple direct contractor-markup tools.
+- **Decision: no new candidate passes; no tool selected or approved.** Do not lower the bar. Continue cross-category research, with exact child metrics and a genuine user-serving top-10 gap required.
+- Full report: `docs/research/ZEMTOOLS_CROSS_CATEGORY_MATCHED_SCREEN_2026-11-19.md`.
+- Deck Joist remains locked for observation only. Research only; no page/code/site/sitemap changes, and no paid tools or credits were used.
+
+
+## 2026-11-19 — Cross-category keyword screen, round 2
+
+- Checked the current main sitemap to avoid duplicate tools. The existing Math & Science, Digital & Developer, Energy & Electrical and Home & Construction tool inventory is recorded in the round-2 report.
+- Fresh screen: Chmod Calculator (1,600 US searches/month, KD25) has ten direct organic calculator results and is far outside the provisional Deck Joist volume band. Solar Panel Tilt Angle Calculator (1,100/month, KD6) has multiple direct tools and meaningful model-accuracy concerns. Pool Chemical long-tail variant (10/month; KD unavailable) has direct pool-specialist calculators and chemical-dosing responsibility. Tile Estimator (69/month, KD19) and Roof Pitch child phrases (90–210/month, KD12–18) are Home & Construction and ineligible for the first outside-category test. `.htaccess regex generator` is 17/month with no KD and multiple direct generators. De Broglie, Beer–Lambert, Equilibrium Constant and Capacitor tools have direct competitors and exact demand/KD remains unverified.
+- Rechecked Java Regex results: Wand.Tools and multi-language generators already return Java regex/code features; no clear Java-specific SERP gap has been proven.
+- **Decision: no new candidate passes. No tool selected or approved.** Java Regex remains a conditional lead only; no coding authorization.
+- Full report: `docs/research/ZEMTOOLS_CROSS_CATEGORY_SCREEN_ROUND2_2026-11-19.md`.
+- Research only. Deck Joist remains locked; no page/code/site/sitemap change and no paid services were used.
+
+
+## 2026-11-19 — Cross-category keyword screen, round 3
+
+- Continued free-only research and checked exact task SERPs. Chemical Equation Balancer with Phases has a 10/month US child estimate, but child KD is not displayed and new direct tools already preserve (s), (l), (g) and (aq) state symbols while supporting advanced ionic/redox workflows. No distinct gap was proven.
+- Psychrometric Calculator shows 1,400/month and KD28 in KWS Trends US; its top 10 includes specialist HVAC/psychrometric tools and it is far outside the provisional 10-search proxy.
+- CSS Grid Generator has 3,200/month and KD49; its child variants include 10–20/month but no KD, and existing visual builders already provide responsive layouts, grid areas, breakpoints and Tailwind export.
+- Scientific Notation Calculator has 16,000/month and KD30 with established calculator publishers and major tools in the US top 10.
+- Pool Salt Calculator has 9,900/month and KD20, but is a Home & Construction cross-check with pool-specialist calculators already ranking.
+- **Decision: no candidate passes; no tool selected or approved.** Keep searching outside Home & Construction. Do not treat Ads Competition as organic KD, and do not copy parent metrics to child phrases.
+- Full report: `docs/research/ZEMTOOLS_CROSS_CATEGORY_SCREEN_ROUND3_2026-11-19.md`.
+- Research only. Deck Joist remains locked; no page/code/site/sitemap change and no paid services or credits were used.
+
+
+## 2026-11-19 — Cross-category keyword screen, round 4
+
+- Screened new Math & Science and Digital & Developer terms using free KWS Trends US related-keyword rows and live SERP checks.
+- Sigma function calculator: 74 estimated US searches/month, KD12, informational; intent is ambiguous between summation notation and broader Sigma use, while MathIsFun, SigmaNotationCalculator and other direct sum tools already exist.
+- Six Sigma calculator: 230/month, KD12, commercial. Direct calculators from Numiqo, Tooldeon, Lean Stack, FreeToolCabin, GetZenQuery and broader quality toolkits already cover DPMO, yield, sigma conversion and shift handling. Volume is 23× the provisional Deck Joist neighbour proxy.
+- C# regex child phrases (C# regex pattern/source generator, etc.): 14/month each, KD not displayed. Regex101 supports .NET/C# and Conveerter offers C# export; no distinct C# gap was proven.
+- Thin Lens Equation Calculator: exact US volume/KD unverified; Pearson, TNAADO, WPCalc, StatGarden, AbraCalc, TheCalcTools, CalculatorHub and others already provide dedicated calculators.
+- Molarity/Dilution cross-check: molarity dilution calculator 940/month KD33; solution dilution calculator 1,300/month KD19; many full-featured competitors already cover molarity, serial dilution, concentration conversion and solution preparation.
+- **Decision: no candidate passes; no tool selected or approved.** Exact Deck Joist volume/KD remains unknown; nearby 10-search/KD16 phrases remain proxies only.
+- Full report: docs/research/ZEMTOOLS_CROSS_CATEGORY_SCREEN_ROUND4_2026-11-19.md.
+- Deck Joist remains locked. Research only; no website code/page/sitemap changes and no paid services used.
+
+
+## 2026-11-19 — Sourdough Calculator top-10 competitor audit
+
+- User accepted Sourdough Calculator as the serious keyword opportunity and requested a detailed analysis of the current KWS US top-10 results, competitor keywords, calculator functionality and honest buildability assessment.
+- Audited the KWS snapshot dated 2026-11-14 and the visible pages/features of all ten result types. The top ten is heterogeneous: direct web calculators, a YouTube result, an Android app, a multi-tool directory and a Reddit discussion. SourdoughRatio's calculator URL returned 404 during this audit and is marked stale/unavailable.
+- Main query cluster includes: sourdough calculator (2,000/mo, KD1), hydration calculator (1,600, KD0), starter calculator (1,100, KD9), starter feeding ratio calculator (790, KD24), sourdough ratio calculator (430, KD9), plus bread/recipe/feeding variants. These are estimates and must not be summed due to overlap.
+- Strong direct competitors beyond the reported top ten include SourdoughCalc.app, Sauryo, BakersMath, SourdoughForge and SourdoughDatabase. Their visible features include true hydration, multi-flour/custom ingredients, target dough/loaf scaling, starter conversion, DDT/ice calculation, timers and broader baking tools. SourdoughCalc's comparison scorecards are self-published and not treated as independent proof.
+- **Buildability assessment:** A single focused ZemTools web calculator can match or improve the core recipe/hydration/feeding workflows of the direct calculator pages if implemented with accurate starter decomposition, Build Recipe + Check Recipe modes, scaling, custom ratios, transparent outputs and rigorous mobile UX. It cannot honestly be described as superior to the full BreadMath native app or Dough Dough's ~20-tool suite in every dimension; video and Reddit are content/community result types, not calculator-feature competitors.
+- Proposed Phase 1 spec includes recipe builder, existing-recipe checker, true hydration, starter feeding ratio calculator, scaling by loaf/target weight, optional multi-flour/custom liquid additions, copy/print/share and unit handling. DDT, fermentation schedule/timers and PWA features are Phase 2, subject to further validation.
+- Required formulas/tests include starter flour = starter mass / (1 + starter hydration), starter water = remainder, true hydration = total water / total flour, and two worked examples from Dough My God: 500g total flour, 75% hydration, 100g starter at 100%, 2% salt => 450g flour to add, 325g water to add, 10g salt, 885g total dough; and 70% hydration => 450g flour, 300g water, 10g salt, 860g dough.
+- Per-domain organic keyword exports, backlink counts and traffic are not freely verified. Competitor keyword mapping is based on KWS related queries and observed page titles/headings/features; no invented per-domain keyword rankings.
+- Full audit and proposed specification: `docs/research/SOURDOUGH_CALCULATOR_TOP10_COMPETITOR_AUDIT_2026-11-19.md`.
+- **No code/page/sitemap change made. No implementation or deployment authorized by this audit alone. Await user review of Phase 1 scope and formula acceptance tests.**
+
+
+## 2026-11-19 — PR #118 review and verification handover
+
+- Reviewed PR #118 (research/cross-category-screen-2026-11-19) against the six-file diff. All six changed paths are Markdown research/project-log documents; no website source, tool logic, page content, metadata, navigation, sitemap, redirect, or production configuration was changed.
+- Confirmed the four cross-category research rounds do not approve a new tool. Java Regex remains a conditional research lead only; no candidate passed the current matched-keyword gates.
+- Confirmed the Sourdough Calculator top-10 audit records the requested competitor review and a technically feasible Phase 1 concept, but the product specification and formula acceptance tests still require the user's review/approval before implementation.
+- Verification at PR head 5baba3b5013b9a92d475c63cc7977914c80bf51c: Foundation Check succeeded, including the repository's browser regression suite; isolated preview browser regression tests passed. Cloudflare preview was successfully deployed at https://pr-118-utility-platform.saqibali49005.workers.dev.
+- Preview quality gate remains failed for an unrelated existing page check: Raised Bed Soil Calculator mobile Lighthouse = Performance 100, Accessibility 100, Best Practices 100, SEO 100; desktop = Performance 100, Accessibility 100, SEO 100, Best Practices 92 (required 95). The desktop Best Practices report cites browser console errors and DevTools Issues. Since PR #118 changes documentation only, no unrelated site code was changed to mask this result.
+- No production deployment occurred; production deploy job was skipped for the PR workflow. No merge has been performed.
+- Current status: documentation research is complete and PR is ready for user review; merge remains pending explicit user approval under the production-safety rule. Next product step is review of the Sourdough Phase 1 specification/formulas, not coding by assumption.
+
+
+## 2026-11-19 — New-tool SEO ownership and CTR rules adopted; Sourdough build authorized
+
+### User's permanent instructions
+- User specifically identified a prior search-intent/routing problem: for the Deck Joist Blocking Calculator query, their observed result showed the Home & Construction category page rather than the dedicated calculator page. This is recorded as a user-observed issue; it is not being represented as an independently verified live Google finding.
+- For every future tool, the dedicated calculator page must be the intended owner of its exact tool query. Category pages, homepage, Terms/Privacy, All Tools or unrelated pages must not duplicate its detailed search intent or become avoidable substitute landing pages.
+- Every new tool must have a keyword-to-canonical-URL map and a pre-launch plus post-crawl query-owner check. Category cards are concise links only; category overviews remain broad.
+- The launch SERP title and meta description must be developed after competitor snippet review, written to be attractive and truthful, aligned across social metadata, then held stable during an observation period. Changes require meaningful CTR/search-intent evidence; no promise is made that Google will always display the authored snippet or that CTR/ranking is guaranteed.
+- Top-ten analysis must cover current direct organic competitors plus strong relevant competitors outside the top ten. Compare real feature depth, calculations, assumptions, usability, edge cases, mobile UX and outputs. Target a best-in-class user solution, not superficial feature count or an impossible ranking guarantee.
+
+### Sourdough Calculator execution decision
+- User has instructed the assistant to begin building the Sourdough Calculator based on the Phase 1 specification in `docs/research/SOURDOUGH_CALCULATOR_TOP10_COMPETITOR_AUDIT_2026-11-19.md`.
+- Intended canonical page: `/sourdough-calculator/`; intended category: Math & Science (the site's present four-category structure has no dedicated Cooking/Baking category, and this single tool does not justify a new thin category yet).
+- Planned query owner: primary `sourdough calculator`; related tool-intent cluster includes sourdough recipe calculator, sourdough hydration calculator, true hydration, starter calculator/ratio/feeding calculator and baker's percentage. Keep the category's existing broad directory description; do not copy detailed sourdough instructions or FAQs into the category page.
+- Proposed launch title for testing against the current SERP: `Sourdough Calculator: Recipe, Hydration & Starter | ZemTools`.
+- Proposed launch description for SERP preview/review: `Build or check sourdough recipes in grams. Calculate true hydration, starter flour and water, salt, loaf scaling and feeding ratios. Copy or print your recipe, free.`
+- These are draft snippets until implementation and desktop/mobile preview review; then freeze for initial observation. Google may rewrite them.
+- Scope remains Phase 1: recipe build, existing-recipe check, starter-aware true hydration, scaling, multiple flour support, custom ingredients with explicit water contribution, starter feeding ratios, clear totals, metric/imperial weight conversion, copy/print/share. DDT, fermentation-time prediction, timers and PWA remain Phase 2 or later; do not imply they are part of Phase 1.
+- Formula contract must be explicit about percentage denominators: total flour includes flour in the starter; true hydration uses total water divided by total flour; starter flour/water must be decomposed using the entered starter hydration. Label starter percentage basis visibly to avoid ambiguity.
+- **Status: IN PROGRESS — isolated development only.** No implementation, test, preview or production status is to be marked complete until independently verified. No production merge or deployment without subsequent explicit approval.
+
+
+## 2026-11-19 — Sourdough Phase 1 implementation progress (isolated)
+
+- User explicitly authorized starting the Sourdough Calculator Phase 1 after adding permanent rules for exact tool-page keyword ownership, launch SERP title/description, and best-in-class competitor comparison.
+- Updated competitor audit with a live recheck and feature-gap review for MeasureChef, FreeToolCabin, SourdoughBench, BakeVoy and Mellow Tools. The implementation response is recorded in the audit addendum; no absolute ranking/quality promise is made.
+- Initial isolated feature branch: `feature/sourdough-calculator-phase1-2026-11-19`. The implementation was subsequently carried in PR #118 review branch `research/cross-category-screen-2026-11-19`; latest fully validated commit: `b0442962dd1d746dd3f8b7624a6d2e8cdeb50c83`.
+- Implemented dedicated `/sourdough-calculator/` page, shared browser calculation engine, central catalog/manifest registration, Math & Science directory card, sitemap entry, and formula/browser regression tests; CI workflow includes both new tests.
+- Primary keyword owner: dedicated `/sourdough-calculator/` page. Related query cluster is held in the central tool catalog. Category page remains a broad directory with one concise card only; its title/description/overview are unchanged. Homepage and tool search use the same registry and are designed to route the exact tool query to the direct page.
+- Initial launch title candidate (now frozen for the first observation period): `Sourdough Calculator: Recipe, Hydration & Starter | ZemTools`.
+- Initial launch meta description (now frozen for the first observation period): `Build or check sourdough recipes in grams. Calculate true hydration, starter flour and water, salt, loaf scaling and feeding ratios. Copy or print your recipe, free.`
+- Title/description are aligned across meta, Open Graph and Twitter. They were reviewed on the isolated preview and are the launch candidates to hold stable during initial observation. Google can rewrite snippets; CTR/rank is not guaranteed.
+- Core math was first checked locally with 55 assertions; the final engine/unit suite was expanded and passed GitHub Actions on the latest PR commit. Independently rechecked default 500g/75%/100g starter/2% salt recipe -> 450g flour, 325g added water, 10g salt and 885g dough; 70% example; 150% starter; 87% water milk; all three build bases; recipe check; 1:2:2 starter feed.
+- An initial Build-mode flour-row validation defect was found during source-level execution and fixed in the engine. The fix was reloaded and verified before this progress note.
+- Browser suite covers metadata/schema, formula flows, search routing, category separation, mobile overflow, layout stability, share/copy/CSV/print and units. The final deployed-preview run passed 19/19 checks.
+- **Historical status at this checkpoint:** implementation was in progress. See the final verified status below. No production merge or deployment has occurred.
+
+
+## 2026-11-19 — Sourdough Calculator Phase 1 preview validation COMPLETE
+
+This section supersedes the earlier in-progress notes above. It records the final validated state of PR #118; it does not authorize a production release.
+
+### Final source and review state
+- Repository: `saqibali49005-ship-it/utility-platform`
+- PR: #118 — `Research + Phase 1 build: Sourdough Calculator keyword and competitor audit`
+- Review branch: `research/cross-category-screen-2026-11-19`
+- Validated commit: `b0442962dd1d746dd3f8b7624a6d2e8cdeb50c83`
+- PR status: OPEN and mergeable. The source is not merged to `main`.
+- Latest exact isolated preview URL: `https://8739239a-utility-platform.saqibali49005.workers.dev/sourdough-calculator/`
+- Latest preview page returned HTTP 200 and served the expected Sourdough Calculator title. It is a staging URL, not the canonical production page.
+
+### Final automated verification
+- Foundation Check: **53/53 steps passed**.
+- Cloudflare preview workflow: **31/31 steps completed, no failures**.
+- Sourdough browser regression suite against the deployed preview: **19 passed, 0 failed**. It covers canonical/title/meta/schema, deferred script order, the three build bases, starter-aware true hydration, custom-liquid water contribution, flour blends, recipe check, feeding ratio including seed hydration, scaling, units, preset selection, CSV export, share URL recovery, direct homepage search routing, category-page separation, mobile overflow and cumulative layout shift budget.
+- Formula/unit tests are included in the successful Foundation run. Key hand-checked example remains: total flour 500 g, true hydration 75%, starter 100 g at 100%, salt 2% -> 450 g flour to add, 325 g water to add, 10 g salt, 885 g total dough.
+- Mobile CLS browser guard: **<= 0.1**, passed. Latest Lighthouse lab report measured CLS **0** on both mobile and desktop.
+
+### Final Lighthouse results on the latest Sourdough preview
+| Category | Mobile | Desktop | Gate |
+|---|---:|---:|---|
+| Performance | 100/100 | 100/100 | Pass |
+| Accessibility | 97/100 | 97/100 | Pass |
+| Best Practices | 100/100 | 100/100 | Pass |
+| SEO | 100/100 | 100/100 | Pass |
+| Cumulative Layout Shift | 0 | 0 | Pass |
+
+### Performance root cause and fix
+- The first preview scored 75 mobile / 84 desktop performance, while FCP/LCP and TBT were already fast. Diagnostics showed very high CLS (0.857 mobile, 0.319 desktop).
+- The cause was late shared-header reconstruction after first paint. The tool page now serves the final shared-header structure in initial HTML, loads the same shared header stylesheet before first paint, and retains the unified shared header behaviour. The mobile browser suite now measures layout shifts and enforces CLS <= 0.1.
+- The ~20.5 KB calculator application script was extracted from inline HTML to a cacheable external `sourdough-calculator.js`; page scripts now load in a defined ordered `defer` sequence: `tools-data.js`, calculation engine, shared UI, calculator UI. HTML source shrank from ~47.2 KB to ~26.7 KB.
+- After those changes, the latest preview reports CLS 0 and Lighthouse performance 100/100 on both profiles. Do not relax the performance thresholds to conceal a regression.
+
+### SEO query ownership and snippet decision
+- Dedicated owner URL: `/sourdough-calculator/`; category: Math & Science.
+- The category is a directory with one concise card; its broad title, description and overview remain unchanged. It does not duplicate the tool's detailed recipe/hydration content.
+- The browser regression confirms the exact homepage internal search query routes to the dedicated calculator URL; the category page is checked separately as a directory. Canonical, robots, page metadata, social metadata, schema, sitemap and search catalog registration are present.
+- Initial launch title: `Sourdough Calculator: Recipe, Hydration & Starter | ZemTools`.
+- Initial launch description: `Build or check sourdough recipes in grams. Calculate true hydration, starter flour and water, salt, loaf scaling and feeding ratios. Copy or print your recipe, free.`
+- Hold these snippets stable for the initial observation period. Only revisit on meaningful Google Search Console query × page / CTR evidence or explicit user request. Google may rewrite snippets, and ranking/CTR are not guaranteed.
+- The pre-launch tests prove correct site routing and technical metadata; they do **not** prove Google's eventual live SERP choice. After Google crawls the production URL, inspect the intended query's page owner in GSC. If another URL wins impressions, investigate page intent overlap/canonical/internal links rather than reflexively changing the title.
+
+### Release boundary
+- **Phase 1 implementation and isolated-preview validation are complete.**
+- This is not production approval. No production merge or deployment has occurred.
+- Next release step is user review of the exact isolated preview and explicit approval. Until then leave PR #118 open and leave `main` and `zemtools.com` untouched.
