@@ -114,6 +114,21 @@ try {
     assert.match(text, /Total dough weight[\s\S]*885 g/i);
   });
 
+  await check('Starter flour can be deducted from a selected flour blend component', async () => {
+    await fresh();
+    await page.locator('#addBuildFlour').click();
+    const rows = page.locator('#buildFlourRows .flour-row');
+    await rows.nth(0).locator('[data-flour-value]').fill('70');
+    await rows.nth(1).locator('[data-flour-name]').fill('Rye');
+    await rows.nth(1).locator('[data-flour-value]').fill('30');
+    await page.locator('#buildStarterFlour').selectOption('1');
+    await page.locator('#buildForm button[type="submit"]').click();
+    const text = await page.locator('#resultArea').innerText();
+    assert.match(text, /Rye[\\s\\S]*100 g/i);
+    assert.match(text, /Bread flour[\\s\\S]*350 g/i);
+    assert.match(text, /Starter flour is deducted from Rye/i);
+  });
+
   await check('Optional ingredient moisture is included in true hydration and reduces added water', async () => {
     await fresh();
     await page.locator('#addBuildExtra').click();
