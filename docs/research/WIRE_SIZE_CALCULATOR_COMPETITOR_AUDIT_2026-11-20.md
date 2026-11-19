@@ -493,3 +493,52 @@ Do not promise motor, service/feeder, parallel-conductor, free-air, grounding, n
 ### 6. No implementation activity
 
 This addendum changes documentation only. No calculator code, page content, metadata, sitemap, production/main branch, merge or deployment was changed. Build decision and implementation approval remain pending the completed live SERP/competitor gate and the user's approval of the final written scope.
+
+
+## Addendum — 20 November 2026: Fresh U.S. competitor-discovery and page-level recheck
+
+This additional pass used current web-search discovery and accessible public calculator pages. It is a **feature and methodology review**, not a signed-in, location-personalized Google SERP ranking report and not a series of live Calculate-button submissions.
+
+### 1. Fresh U.S.-oriented specialist discoveries
+
+- **WireSizes.com:** Its calculator-directory page describes a suite of 30+ NEC-referenced tools. The Wire Size Calculator description says it uses current, voltage, distance and installation method, with NEC 2023 voltage-drop, temperature-derating and conduit-fill checks. Separate calculators are listed for voltage drop, ampacity, circuit breaker, grounding conductor, service entrance, resistance, low-voltage DC and related calculations. The site's own notice says values are based on NEC 2023 and must be verified by licensed professionals. Source: https://wiresizes.com/calculators
+- **ElectricalToolbox:** Its page identifies NEC 2020 as its default code basis and lists separate AC/DC and solar voltage-drop calculators, ampacity, wire sizing, conduit fill, breaker, motor, service and grounding tools. The Wire Size Calculator description says it checks Table 310.16 ampacity, derating and standard overcurrent-device sizes. It also lists AWG/kcmil and several specialty DC/solar/marine calculators. Source: https://electricaltoolbox.com/
+- **VoltDrop.app:** Its U.S.-edition page offers distinct Voltage Drop, Wire Size and Max Distance modes, with DC, AC single-phase and AC three-phase choices; Cu/Al; AWG; one-way distance; and 3%/5%/custom limits. It separately links an Ampacity Check, so do not assume that every voltage-drop result automatically incorporates that separate ampacity tool. Source: https://voltdrop.app/wire-size-calculator/
+- **Southwire Re³:** Current search discovery confirms that the official Voltage Drop Calculator says it limits selected conductor size by voltage drop and NEC ampacity, and is designed for AWG/KCMIL. Its described modes include residential and commercial 60°C/75°C/90°C, AC/DC, phase, copper/aluminium, installation, parallel sets, minimum conductor size, maximum circuit distance and voltage drop. The official calculator directory separately lists the Re³ Building Wire Selector, which selects conductor and cable type for a specified installation condition under NEC wiring methods. Sources: https://www.southwire.com/calculator-vdrop and https://www.southwire.com/calculators
+- **Calculator.net:** The accessible page distinguishes an NEC-data mode using resistance and reactance, an estimated-resistance mode based on wire size, and a custom resistance/impedance mode. It asks for conductor/material, power factor, voltage, phase, number of conductors, one-way distance and current. Its page is a voltage-drop calculator for a selected conductor, not a full ampacity-based wire-size recommendation. Source: https://www.calculator.net/voltage-drop-calculator.html
+- **Busybusy:** Its accessible page exposes imperial/metric units, voltage, amperes, phase, insulation temperature (60/75/90°C), copper/aluminium, installation method (raceway/cable/buried/open air), drop limit and one-way distance. It returns wire size and voltage at maximum drop. Its own guidance tells users to verify ampacity after performing the voltage-drop calculation, so the visible feature set should not be represented as a complete ampacity selection engine. Source: https://busybusy.com/calculators/construction-calculators/wire-size/
+- **Encore Wire:** Its accessible page separates conductor-size selection from voltage-drop testing. Step 1 asks for conductor, current-carrying conductor count, construction, continuous/non-continuous load, ambient temperature, termination temperature and OCPD conditions; Step 2 asks for voltage, phase, one-way distance, current and conductor size. The displayed disclosure references 2017/2020 NEC table bases and excludes some small-conductor OCPD and parallel installations. Source: https://www.encorewire.com/products/tools-and-resources/calculators/wire-size-and-voltage-drop-calculator.html
+- **Paige Electric:** The accessible page is explicitly for pump applications in golf courses, landscape projects and agriculture. It has 120/240/480 V, single/three-phase, amps, one-way feet, allowable drop and copper/aluminium results. It explains motor table current and the 125% motor-load treatment; its formula uses copper/aluminium K constants at 127°F (53°C). Source: https://paigeconnected.com/calculators/wiresize-calculator
+
+### 2. Newly important product distinction
+
+There are at least three distinct competitor patterns, and their claims should not be merged:
+
+1. **Voltage-drop-first tools:** choose or inspect a conductor for a stated voltage-drop target; some provide a direct AWG/KCMIL list, resistance/reactance choices or a maximum-distance mode.
+2. **Combined conductor-sizing tools:** run ampacity and voltage-drop checks separately and expose the governing constraint, subject to their stated code table, installation and correction assumptions.
+3. **Tool suites:** separate wire sizing, ampacity, breaker, grounding, conduit-fill, motor, service and specialty calculators. Southwire's Building Wire Selector is a further installation/cable-selection product, distinct from a simple voltage-drop mode.
+
+This confirms that a competitive ZemTools proposition should not imply that one calculator silently covers all electrical design tasks. Product scope, table basis and exclusions must remain visible.
+
+### 3. Search verification qualification
+
+Fresh web-search results surfaced WireSizes.com, ElectricalToolbox, Southwire, WireGauge, RoughInCalc, SpliceJobs, SiteReckoner, VoltDrop.app, Voltacalc and other specialist pages. This is useful current market discovery. However:
+- These returned results are not a Google gl=us signed-in or localized organic-results capture.
+- An explicit Google gl=us search URL could not be opened by the available web reader.
+- OpenSEO reports one credit remaining; its live Google SERP tool estimates about five credits for one keyword at default depth.
+- No OpenSEO rank tracker exists for this project.
+- Some accessible page snapshots are dated months earlier even when a search index returned a result crawled today.
+
+Therefore the exact current Google US top-three and top-ten organic order is still **not verified**. Do not infer ranking position from tool order or from the user's supplied URL order.
+
+### 4. Practical interactive testing remains blocked
+
+The feature controls and published methodology of the primary competitors were inspected where page content was accessible. The connected browser-interaction service still has a negative credit balance (−11 at the latest balance check), and its previous exhausted-credit response instructed that no retry be made with altered parameters. No live competitor Calculate form submissions have been completed in this pass. Search-result sample outputs and published examples are not live submissions.
+
+No same-input output parity conclusion is claimed. The Paige calculations documented in the prior addendum remain reproductions of its published equation, not button-generated results. The SiteReckoner example remains an indexed published example, not a live submission.
+
+### 5. Updated gate decision
+
+**Competitor gate: BLOCKED / NOT PASSED.** The source and feature analysis is substantially expanded, but the mandatory exact Google US SERP verification and live same-input submissions cannot be completed with the connected tool balances and browser availability in this session. A different funded/authorized live Google SERP and browser-interaction route is required to close those exact gates. No build approval is implied.
+
+No calculator code, SEO/page metadata, sitemap, main branch or production deployment was changed. This addendum updates research documentation only.
