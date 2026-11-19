@@ -2390,3 +2390,38 @@ This section supersedes the earlier in-progress notes above. It records the fina
 - **Phase 1 implementation and isolated-preview validation are complete.**
 - This is not production approval. No production merge or deployment has occurred.
 - Next release step is user review of the exact isolated preview and explicit approval. Until then leave PR #118 open and leave `main` and `zemtools.com` untouched.
+
+
+## 2026-11-20 — Sourdough production release and post-crawl handover
+
+This entry supersedes the older PR #118 release-boundary note above. That historical note correctly described the pre-merge preview state, but GitHub and Cloudflare now verify that the release subsequently completed.
+
+### Production release — verified
+- PR #118 was closed as **MERGED** on 2026-11-19 at 02:42:38 UTC.
+- Resulting `main` commit: `e047c3b27971647f64131d5bb3f8fdc670fab576` — “Add Sourdough Calculator Phase 1”.
+- Cloudflare Pages project: `zemtools-live`; production branch: `main`; custom domain: `zemtools.com`.
+- Production deployment: `88126481-422a-4b5b-a824-f38aeb2d42cc`, created 2026-11-19 02:42:39 UTC and triggered by the push of the exact merge commit above. Queued, initialize, clone, build and deploy stages all report **success**.
+- The deployed main source contains `/sourdough-calculator/`, its calculation engine, catalog/category registration, sitemap entry and regression tests.
+
+### Google Search Console — URL inspection verified
+- ZemTools project is connected to the `sc-domain:zemtools.com` property with site-owner permission.
+- URL inspected: `https://zemtools.com/sourdough-calculator/`.
+- Inspection verdict: **PASS — Submitted and indexed**.
+- Last crawl: `2026-11-19T02:53:24Z`; page fetch successful; robots allowed; indexing allowed; crawl type MOBILE.
+- Google-selected canonical and declared user canonical both equal `https://zemtools.com/sourdough-calculator/`.
+- Breadcrumb rich-results verdict: **PASS**. The API labels its returned breadcrumb item “Unnamed item”; the same generic label is also returned for the already-indexed Tea Outturn Calculator and Time Calculator while their breadcrumb verdicts are PASS. This is not unique evidence of a Sourdough schema defect; do not change schema on this basis.
+- Mobile usability verdict was `VERDICT_UNSPECIFIED`; do not describe that field as a pass.
+- The URL being indexed is verified. Ranking, query impressions and CTR are not yet established by this URL inspection.
+
+### Parallel PR #119 — do not merge as-is
+- PR #119 (`Build Sourdough Recipe & Hydration Workbench`) remains OPEN on `feature/sourdough-workbench-phase1`, head `466e23ab0f6b6f9217623f53a4b046ce0bb01855`.
+- It was created from the pre-merge base `124714e2a44a54a3db87713cdcc340dd7cfe3a4e` before PR #118 was merged. It is a separate, larger alternative implementation of the same Sourdough Calculator Phase 1 work, not a required follow-on to the released implementation.
+- Its latest Foundation Check and Cloudflare Production Deploy workflow runs both failed at the Sourdough browser regression step. The engine unit-check step passed, but the browser suite reported **13 passed / 9 failed**. Failures include missing/empty result output for benchmark and moisture scenarios, unit conversion not matching the test expectation, and share/copy interaction timeouts. The preview deployment comment alone does not override these failed gates.
+- PR #119 is not merged and is not the production source. Do not merge it, replace the shipped implementation, cherry-pick it, or spend time fixing its duplicate version unless the user identifies a specific new requirement that the production tool does not satisfy. Leave it unmerged pending disposition; no close action has been taken.
+
+### Current decision and next step
+- **Sourdough Calculator Phase 1 is shipped and Google-indexed. No further implementation or generic optimization is justified now.**
+- Keep the approved title and description frozen for the initial observation period.
+- After sufficient complete Search Console data becomes available, review the Sourdough query × page report with the country focus set to **United States** and Pakistan excluded under the standing analytics rule. Check that tool-intent queries are attributed to `/sourdough-calculator/`; treat early/low-volume rows cautiously. Do not infer rankings or CTR from the URL inspection result.
+- Until that observation is available, no code, metadata, category, sitemap, PWA or unrelated page changes are authorized by this handover.
+- This session made no production/source-code change; this entry is a documentation-only handover awaiting review through its own branch/PR.
