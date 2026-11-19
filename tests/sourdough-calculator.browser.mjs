@@ -21,6 +21,10 @@ async function fresh(route = '/sourdough-calculator/') {
     return Boolean(header && header.dataset.zemUnified === '1' &&
       header.querySelector('#toolHeaderSearch') && header.querySelector('#toolHeaderMenu'));
   });
+  await page.locator('#resetBuild').click();
+  await page.locator('#resetCheck').click();
+  await page.locator('#resetFeeding').click();
+  await page.locator('#tab-build').click();
 }
 
 try {
@@ -248,6 +252,7 @@ try {
       });
     });
     await page.locator('#buildHydration').fill('70');
+    await page.locator('#buildUnit').selectOption('oz');
     await page.locator('#buildForm button[type="submit"]').click();
     await page.locator('#shareResult').click();
     await page.waitForFunction(() => Boolean(window.__testCopiedText));
@@ -278,10 +283,26 @@ try {
     await page.locator('#copyResult').click();
     assert.match(await page.locator('#shareStatus').innerText(), /copied/i);
     await page.emulateMedia({ media: 'print' });
-    assert.equal(await page.locator('.calculator-panel').isVisible(), true);
-    assert.equal(await page.locator('#resultArea').isVisible(), true);
-    assert.equal(await page.locator('#buildForm').isVisible(), false);
-    assert.equal(await page.locator('#printResult').isVisible(), false);
+    const printState = await page.evaluate(() => {
+      const panel = document.querySelector('.calculator-panel');
+      const result = document.getElementById('resultArea');
+      const form = document.getElementById('buildForm');
+      const printButton = document.getElementById('printResult');
+      return {
+        panelDisplay: getComputedStyle(panel).display,
+        resultDisplay: getComputedStyle(result).display,
+        resultHidden: result.hidden,
+        resultHeight: result.getBoundingClientRect().height,
+        formDisplay: getComputedStyle(form).display,
+        printButtonDisplay: getComputedStyle(printButton).display
+      };
+    });
+    assert.equal(printState.panelDisplay, 'block', JSON.stringify(printState));
+    assert.equal(printState.resultDisplay, 'block', JSON.stringify(printState));
+    assert.equal(printState.resultHidden, false, JSON.stringify(printState));
+    assert.ok(printState.resultHeight > 0, JSON.stringify(printState));
+    assert.equal(printState.formDisplay, 'none', JSON.stringify(printState));
+    assert.equal(printState.printButtonDisplay, 'none', JSON.stringify(printState));
     await page.emulateMedia({ media: 'screen' });
     await page.locator('#buildUnit').selectOption('oz');
     await page.locator('#resetBuild').click();
