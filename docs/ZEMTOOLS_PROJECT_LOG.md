@@ -2330,13 +2330,63 @@ Compare future candidates on US search volume and trends, KD, CPC, Google Ads co
 
 - User explicitly authorized starting the Sourdough Calculator Phase 1 after adding permanent rules for exact tool-page keyword ownership, launch SERP title/description, and best-in-class competitor comparison.
 - Updated competitor audit with a live recheck and feature-gap review for MeasureChef, FreeToolCabin, SourdoughBench, BakeVoy and Mellow Tools. The implementation response is recorded in the audit addendum; no absolute ranking/quality promise is made.
-- Feature branch: `feature/sourdough-calculator-phase1-2026-11-19`; latest verified commit at this checkpoint: `5488c4c71f7b3c97c09d7d8e30bf313198631d45`.
+- Initial isolated feature branch: `feature/sourdough-calculator-phase1-2026-11-19`. The implementation was subsequently carried in PR #118 review branch `research/cross-category-screen-2026-11-19`; latest fully validated commit: `b0442962dd1d746dd3f8b7624a6d2e8cdeb50c83`.
 - Implemented dedicated `/sourdough-calculator/` page, shared browser calculation engine, central catalog/manifest registration, Math & Science directory card, sitemap entry, and formula/browser regression tests; CI workflow includes both new tests.
 - Primary keyword owner: dedicated `/sourdough-calculator/` page. Related query cluster is held in the central tool catalog. Category page remains a broad directory with one concise card only; its title/description/overview are unchanged. Homepage and tool search use the same registry and are designed to route the exact tool query to the direct page.
-- Draft launch title: `Sourdough Calculator: Recipe, Hydration & Starter | ZemTools`.
-- Draft launch description: `Build or check sourdough recipes in grams. Calculate true hydration, starter flour and water, salt, loaf scaling and feeding ratios. Copy or print your recipe, free.`
-- Title/description are aligned across meta, Open Graph and Twitter. They remain draft until isolated preview review; then hold stable during initial observation. Google can rewrite snippets; CTR/rank is not guaranteed.
-- Core math was loaded directly from the latest feature branch and independently checked with 55 assertions using a small Node-compatible harness around the new unit-test source. This is a local harness check only, not the GitHub Actions result. Independently rechecked default 500g/75%/100g starter/2% salt recipe -> 450g flour, 325g added water, 10g salt and 885g dough; 70% example; 150% starter; 87% water milk; all three build bases; recipe check; 1:2:2 starter feed.
+- Initial launch title candidate (now frozen for the first observation period): `Sourdough Calculator: Recipe, Hydration & Starter | ZemTools`.
+- Initial launch meta description (now frozen for the first observation period): `Build or check sourdough recipes in grams. Calculate true hydration, starter flour and water, salt, loaf scaling and feeding ratios. Copy or print your recipe, free.`
+- Title/description are aligned across meta, Open Graph and Twitter. They were reviewed on the isolated preview and are the launch candidates to hold stable during initial observation. Google can rewrite snippets; CTR/rank is not guaranteed.
+- Core math was first checked locally with 55 assertions; the final engine/unit suite was expanded and passed GitHub Actions on the latest PR commit. Independently rechecked default 500g/75%/100g starter/2% salt recipe -> 450g flour, 325g added water, 10g salt and 885g dough; 70% example; 150% starter; 87% water milk; all three build bases; recipe check; 1:2:2 starter feed.
 - An initial Build-mode flour-row validation defect was found during source-level execution and fixed in the engine. The fix was reloaded and verified before this progress note.
-- Browser suite added for metadata/schema, formula flows, search routing, category separation, mobile overflow, share/copy/CSV/print and units. It has not yet been run in GitHub Actions or a deployed browser preview.
-- **Status: implementation in progress; GitHub CI and isolated preview pending. No production merge or deployment has occurred.**
+- Browser suite covers metadata/schema, formula flows, search routing, category separation, mobile overflow, layout stability, share/copy/CSV/print and units. The final deployed-preview run passed 19/19 checks.
+- **Historical status at this checkpoint:** implementation was in progress. See the final verified status below. No production merge or deployment has occurred.
+
+
+## 2026-11-19 — Sourdough Calculator Phase 1 preview validation COMPLETE
+
+This section supersedes the earlier in-progress notes above. It records the final validated state of PR #118; it does not authorize a production release.
+
+### Final source and review state
+- Repository: `saqibali49005-ship-it/utility-platform`
+- PR: #118 — `Research + Phase 1 build: Sourdough Calculator keyword and competitor audit`
+- Review branch: `research/cross-category-screen-2026-11-19`
+- Validated commit: `b0442962dd1d746dd3f8b7624a6d2e8cdeb50c83`
+- PR status: OPEN and mergeable. The source is not merged to `main`.
+- Latest exact isolated preview URL: `https://8739239a-utility-platform.saqibali49005.workers.dev/sourdough-calculator/`
+- Latest preview page returned HTTP 200 and served the expected Sourdough Calculator title. It is a staging URL, not the canonical production page.
+
+### Final automated verification
+- Foundation Check: **53/53 steps passed**.
+- Cloudflare preview workflow: **31/31 steps completed, no failures**.
+- Sourdough browser regression suite against the deployed preview: **19 passed, 0 failed**. It covers canonical/title/meta/schema, deferred script order, the three build bases, starter-aware true hydration, custom-liquid water contribution, flour blends, recipe check, feeding ratio including seed hydration, scaling, units, preset selection, CSV export, share URL recovery, direct homepage search routing, category-page separation, mobile overflow and cumulative layout shift budget.
+- Formula/unit tests are included in the successful Foundation run. Key hand-checked example remains: total flour 500 g, true hydration 75%, starter 100 g at 100%, salt 2% -> 450 g flour to add, 325 g water to add, 10 g salt, 885 g total dough.
+- Mobile CLS browser guard: **<= 0.1**, passed. Latest Lighthouse lab report measured CLS **0** on both mobile and desktop.
+
+### Final Lighthouse results on the latest Sourdough preview
+| Category | Mobile | Desktop | Gate |
+|---|---:|---:|---|
+| Performance | 100/100 | 100/100 | Pass |
+| Accessibility | 97/100 | 97/100 | Pass |
+| Best Practices | 100/100 | 100/100 | Pass |
+| SEO | 100/100 | 100/100 | Pass |
+| Cumulative Layout Shift | 0 | 0 | Pass |
+
+### Performance root cause and fix
+- The first preview scored 75 mobile / 84 desktop performance, while FCP/LCP and TBT were already fast. Diagnostics showed very high CLS (0.857 mobile, 0.319 desktop).
+- The cause was late shared-header reconstruction after first paint. The tool page now serves the final shared-header structure in initial HTML, loads the same shared header stylesheet before first paint, and retains the unified shared header behaviour. The mobile browser suite now measures layout shifts and enforces CLS <= 0.1.
+- The ~20.5 KB calculator application script was extracted from inline HTML to a cacheable external `sourdough-calculator.js`; page scripts now load in a defined ordered `defer` sequence: `tools-data.js`, calculation engine, shared UI, calculator UI. HTML source shrank from ~47.2 KB to ~26.7 KB.
+- After those changes, the latest preview reports CLS 0 and Lighthouse performance 100/100 on both profiles. Do not relax the performance thresholds to conceal a regression.
+
+### SEO query ownership and snippet decision
+- Dedicated owner URL: `/sourdough-calculator/`; category: Math & Science.
+- The category is a directory with one concise card; its broad title, description and overview remain unchanged. It does not duplicate the tool's detailed recipe/hydration content.
+- The browser regression confirms the exact homepage internal search query routes to the dedicated calculator URL; the category page is checked separately as a directory. Canonical, robots, page metadata, social metadata, schema, sitemap and search catalog registration are present.
+- Initial launch title: `Sourdough Calculator: Recipe, Hydration & Starter | ZemTools`.
+- Initial launch description: `Build or check sourdough recipes in grams. Calculate true hydration, starter flour and water, salt, loaf scaling and feeding ratios. Copy or print your recipe, free.`
+- Hold these snippets stable for the initial observation period. Only revisit on meaningful Google Search Console query × page / CTR evidence or explicit user request. Google may rewrite snippets, and ranking/CTR are not guaranteed.
+- The pre-launch tests prove correct site routing and technical metadata; they do **not** prove Google's eventual live SERP choice. After Google crawls the production URL, inspect the intended query's page owner in GSC. If another URL wins impressions, investigate page intent overlap/canonical/internal links rather than reflexively changing the title.
+
+### Release boundary
+- **Phase 1 implementation and isolated-preview validation are complete.**
+- This is not production approval. No production merge or deployment has occurred.
+- Next release step is user review of the exact isolated preview and explicit approval. Until then leave PR #118 open and leave `main` and `zemtools.com` untouched.
