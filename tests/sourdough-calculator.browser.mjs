@@ -213,6 +213,12 @@ try {
     await page.locator('#buildForm button[type="submit"]').click();
     await page.locator('#copyResult').click();
     assert.match(await page.locator('#shareStatus').innerText(), /copied/i);
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('#calculator-heading').isVisible(), true);
+    assert.equal(await page.locator('#resultArea').isVisible(), true);
+    assert.equal(await page.locator('#buildForm').isVisible(), false);
+    assert.equal(await page.locator('#printResult').isVisible(), false);
+    await page.emulateMedia({ media: 'screen' });
     await page.locator('#resetBuild').click();
     assert.equal(await page.locator('#resultArea').isVisible(), false);
     for (const width of [390, 768, 1365]) {
