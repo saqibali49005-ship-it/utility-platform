@@ -301,3 +301,58 @@ This comparison does **not** establish that the current ZemTools formula is math
 ### Updated gate decision
 
 **Competitor gate remains BLOCKED / NOT PASSED.** The seven unique pages have now received a documented feature/method/limitation inspection, but identical-input practical testing and exact SERP-position verification remain outstanding. No implementation is authorized by this addendum.
+
+
+## Addendum — Evidence-based benchmark and product blueprint (20 November 2026)
+
+This addendum converts the page-level competitor review into a concrete comparison protocol and a potential product specification. It is **research/design work only**; it does not authorize code changes.
+
+### A. Direct page evidence rechecked
+
+The current accessible page text confirms:
+
+- **Paige:** exposes 120/240/480V, single/three phase, amps, one-way feet and allowable drop, with copper/aluminium size outputs. Its instructions explicitly target pump, golf-course, landscape and agriculture work, include motor-load guidance, and publish separate single-/three-phase circular-mil equations and a 127°F/53°C resistivity basis. It also warns users to apply NEC/local codes and engineering judgment.
+- **busybusy:** exposes imperial/metric, voltage, current, phase, 60/75/90°C insulation, copper/aluminium, raceway/cable/buried/open-air installation, 1–5% voltage drop and one-way distance. It outputs wire size and voltage at maximum drop. Its instructions say machinery nameplate FLA may need a 1.25 factor and its disclaimer says it is informational.
+- **Calculator.net:** distinguishes NEC data, estimated resistance and custom resistance/impedance modes; exposes material, wire size, conduit, power factor, voltage, phase, conductor count, one-way distance and current. Its explanation differentiates DC resistance from AC impedance and publishes the basic single-/three-phase voltage-drop equations.
+- **Encore:** provides a two-step flow: conductor and fuse/breaker sizing with current-carrying conductor count, construction, continuous/non-continuous load, ambient/termination temperatures and other conditions; then voltage-drop volts and percent. Its page states a 2017/2020 NEC table basis and lists exclusions (including specified small-conductor OCPD rules and parallel installations).
+- **Nassau:** remains a page-level comparator with a simpler voltage-drop sizing flow; the retrieved page content is stale-dated by the search reader, so its exact current interface should be rechecked before relying on it.
+- **Southwire and WireSizeCalculator.net:** this direct web retrieval attempt timed out. Their previously documented page-level review remains in the earlier audit, but this fresh recheck did not independently reopen their full live UI. No fresh claim about a submitted result is made.
+
+### B. Comparable test set (repeatable; not yet run against competitor Calculate buttons)
+
+Use one shared baseline wherever a competitor accepts the same inputs. Record exact inputs, units, output conductor size, voltage drop (V and %), load-end voltage and every warning.
+
+| Test ID | Shared baseline | What it can expose | Compatibility note |
+|---|---|---|---|
+| WS-01 | 120V, 1-phase, 20A, 50ft one-way, copper, 3% target | Core simple voltage-drop sizing and rounding | Paige, Nassau, busybusy and Southwire are likely comparable; Calculator.net requires selecting a wire size; Encore needs its two steps |
+| WS-02 | 240V, 1-phase, 50A, 150ft one-way, copper, 3% target | Long-run / larger-conductor behaviour | Use only where the competitor's voltage input/range permits it |
+| WS-03 | 480V, 3-phase, 67A, 250ft one-way, copper, 3% target | Three-phase factor and high-load sizing | Appropriate for Paige/Southwire/Encore/busybusy; compare only where 480V is supported |
+| WS-04 | 48V DC, 62.5A, 2m one-way, copper, 2% target | Low-voltage DC/solar sizing | Not comparable on Paige's documented fixed 120/240/480V selector; include only on tools that expose DC and the required voltage |
+| WS-05 | 30A continuous load, 90°C copper conductor, 40°C ambient, 4 current-carrying conductors, raceway | Temperature, bundling and ampacity corrections | Ampacity-capable tools only; do not force this test into a voltage-drop-only calculator |
+| WS-06 | AC 3-phase with a declared power factor and a known conductor size | Resistance-only versus impedance/reactance voltage drop | Calculator.net supports custom impedance/NEC data; compare other tools only when their assumptions are explicit |
+
+**Result status:** These are prepared test cases, not competitor results. No same-input Calculate submission has been completed in this audit. The current ZemTools formula scenario outputs recorded earlier are not to be presented as third-party comparisons.
+
+### C. What “equal or better” would technically require
+
+A serious competitive candidate should not simply add a long list of toggles. It should produce explainable, independently verified answers in clearly separated supported modes:
+
+1. **Quick voltage-drop path:** keep the current simple DC/AC workflow fast, support metric and US units, give volts and percent, load-end voltage, loss estimate, conductor material and transparent assumptions.
+2. **US code-assisted AC path:** only after obtaining a verified and appropriately licensed NEC data basis plus qualified technical review. Model ampacity-table selection, terminal-temperature limits, ambient correction, current-carrying-conductor adjustment, continuous-load treatment and applicable overcurrent-protection constraints. Clearly exclude cases that are not implemented.
+3. **Separate DC / solar path:** do not apply NEC AC assumptions blindly to DC solar/battery systems. Model conductor drop, cable temperature/rating and any relevant system-specific fuse/installation rules only where reliable data and validated methods exist.
+4. **AC impedance path:** support resistance/reactance and power factor where the chosen method requires it, or clearly disclose the simplified resistive assumption.
+5. **Explain the governing constraint:** show the voltage-drop-based candidate, ampacity-based candidate, and final selected size (the largest applicable requirement) only when every component is truly modeled. State which constraint governs and why.
+6. **Trust and usability:** expose calculation steps, source/edition, assumptions, supported use cases, exclusions, boundary warnings, input validation, accessible mobile controls and tests for every supported branch.
+
+A safe product can outperform on clarity, metric/DC usability and explanation without pretending to be a complete code-compliance engine. A broader US code-assisted tool could be more capable, but it has a much higher data, licensing, validation and liability burden.
+
+### D. Feasibility judgement (not a build approval)
+
+- A competitor-parity **voltage-drop calculator** appears technically feasible within a bounded and testable scope.
+- A product that claims broader US conductor/ampacity/breaker sizing is also technically possible in principle, but cannot be responsibly specified or marketed until data rights, code edition, jurisdictional adoption, edge cases and independent engineering review are settled.
+- The best likely product architecture is a fast simple path plus separately validated advanced paths, not one form that silently blends incompatible assumptions.
+- No success claim, ranking guarantee or calculation-accuracy claim is made by this research.
+
+### E. Gate remains open
+
+Outstanding before coding: same-input live calculator submissions against the currently verified keyword-group top competitors; confirm live US SERP ordering in a normal browser with location/personalization context recorded; resolve scope and data/licensing feasibility; present a written implementation specification for user approval. If a required page cannot be interacted with, record it as unavailable and do not infer its output.
