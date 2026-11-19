@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/tools-data.js"></script>
+<style id="zem-header-prepaint">header.site-header{visibility:hidden!important}</style>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2f66">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/master-header.css?v=20261119-sourdough-1">
+<title>Sourdough Calculator | Hydration, Recipes &amp; Starter Ratios | ZemTools</title>
+<meta name="description" content="Build sourdough recipes, calculate true hydration and baker’s percentages, check starter contributions, scale loaves, and plan starter feeding ratios.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://zemtools.com/sourdough-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZemTools">
+<meta property="og:title" content="Sourdough Calculator | Hydration, Recipes &amp; Starter Ratios | ZemTools">
+<meta property="og:description" content="Build sourdough recipes, calculate true hydration and baker’s percentages, check starter contributions, scale loaves, and plan starter feeding ratios.">
+<meta property="og:url" content="https://zemtools.com/sourdough-calculator/">
+<meta property="og:image" content="https://zemtools.com/social-preview.png">
+<meta property="og:image:alt" content="ZemTools practical online calculators">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sourdough Calculator | Hydration, Recipes &amp; Starter Ratios | ZemTools">
+<meta name="twitter:description" content="Build sourdough recipes, calculate true hydration and baker’s percentages, check starter contributions, scale loaves, and plan starter feeding ratios.">
+<meta name="twitter:image" content="https://zemtools.com/social-preview.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sourdough Calculator","url":"https://zemtools.com/sourdough-calculator/","applicationCategory":"FoodApplication","operatingSystem":"Any","isAccessibleForFree":true,"description":"A browser-based sourdough recipe, true hydration, baker's percentage, recipe scaling and starter feeding calculator."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zemtools.com/"},{"@type":"ListItem","position":2,"name":"Math & Science","item":"https://zemtools.com/math-science/"},{"@type":"ListItem","position":3,"name":"Sourdough Calculator","item":"https://zemtools.com/sourdough-calculator/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I calculate true sourdough hydration?","acceptedAnswer":{"@type":"Answer","text":"Add the water in the recipe to the water contained in the starter, then divide by the flour in the recipe plus the flour contained in the starter. Multiply by 100 to get true hydration."}},
+{"@type":"Question","name":"Does sourdough starter count toward total flour and water?","acceptedAnswer":{"@type":"Answer","text":"Yes. A starter contains both flour and water. This calculator separates the starter mass using its hydration percentage so its flour and water are included in the recipe totals."}},
+{"@type":"Question","name":"What is a baker’s percentage?","acceptedAnswer":{"@type":"Answer","text":"A baker's percentage expresses an ingredient's weight as a percentage of total flour weight. Flour is 100%, and water, starter and salt are compared with that flour basis."}},
+{"@type":"Question","name":"How do I scale a sourdough recipe for more loaves?","acceptedAnswer":{"@type":"Answer","text":"Multiply each ingredient by the same scale factor, or set a target dough weight. This calculator scales the ingredient weights while preserving their ratios."}},
+{"@type":"Question","name":"How do I calculate a starter feeding ratio?","acceptedAnswer":{"@type":"Answer","text":"Add the starter, flour and water ratio parts, then divide the target starter weight by the total parts. Multiply that part weight by each ratio number to get the required grams."}},
+{"@type":"Question","name":"Can this calculator predict when my starter will peak?","acceptedAnswer":{"@type":"Answer","text":"No. Feeding ratio alone cannot determine peak time. Starter strength, temperature, flour, hydration and other conditions affect fermentation speed."}}
+]}
+</script>
+<link rel="stylesheet" href="/master-tool-design.css?v=20261114-shell-clean">
+<style>
+.sourdough-page{max-width:1180px;margin:auto;padding:22px 30px 64px;color:#17243a}
+.sourdough-page *{box-sizing:border-box}
+.sourdough-page footer.zem-footer>.footer-inner{padding-left:0!important;padding-right:0!important}
+.sourdough-page .hero-shell{margin-bottom:18px}
+.sourdough-page .hero{display:flex;align-items:center;gap:16px;padding:24px;border:1px solid #dce6f1;border-radius:18px;background:linear-gradient(135deg,#f4f9ff,#fff)}
+.sourdough-page .tool-icon{font-size:38px;flex:0 0 auto}
+.sourdough-page h1{font-size:clamp(29px,5vw,43px);line-height:1.12;margin:0 0 8px;color:#102744}
+.sourdough-page .hero p{margin:0;color:#53677f;max-width:780px}
+.sourdough-page .crumbs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;color:#61758d;font-size:13px}
+.sourdough-page .crumbs a{color:#315b87;text-decoration:none}
+.sourdough-page .info-callout{margin-top:14px;padding:14px 16px;border:1px solid #cfe1f3;border-radius:13px;background:#f6fbff;color:#31516f;line-height:1.6}
+.sourdough-page .panel{background:#fff;border:1px solid #dbe4ee;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 6px 24px rgba(15,35,60,.045)}
+.sourdough-page .panel h2{margin:0 0 8px;font-size:21px;color:#163555}
+.sourdough-page .panel-intro,.sourdough-page .hint{color:#5d7086;font-size:14px;line-height:1.6}
+.sourdough-page .panel-intro{margin:0 0 16px}
+.sourdough-page .mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0}
+.sourdough-page .mode-tab{min-height:48px;padding:10px 12px;border:1px solid #cbd9e8;border-radius:11px;background:#fff;color:#31506e;font:inherit;font-size:14px;line-height:1.3;font-weight:800;cursor:pointer}
+.sourdough-page .mode-tab[aria-selected="true"]{background:linear-gradient(135deg,#1767e7,#19a9e8);border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(23,104,231,.18)}
+.sourdough-page .mode-tab:focus-visible,.sourdough-page button:focus-visible{outline:3px solid rgba(39,120,234,.2);outline-offset:2px}
+.sourdough-page .form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.sourdough-page .field{display:grid;gap:6px;min-width:0}
+.sourdough-page label{font-size:13px;font-weight:800;color:#344d68}
+.sourdough-page input,.sourdough-page select{width:100%;min-width:0;min-height:46px;padding:10px 11px;border:1px solid #cbd7e3;border-radius:10px;background:#fff;color:#17243a;font:inherit}
+.sourdough-page input:focus,.sourdough-page select:focus{outline:3px solid rgba(39,120,234,.15);border-color:#4788c8}
+.sourdough-page .field-note{margin:3px 0 0;color:#60748b;font-size:12px;line-height:1.5}
+.sourdough-page .subsection{margin-top:20px;padding-top:17px;border-top:1px solid #e7edf4}
+.sourdough-page .subsection-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.sourdough-page .subsection h3{margin:0;color:#254869;font-size:16px}
+.sourdough-page .row-list{display:grid;gap:9px}
+.sourdough-page .starter-flour-picker{max-width:440px;margin:10px 0 14px}
+.sourdough-page .input-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(110px,.8fr) minmax(105px,.75fr) 42px;gap:9px;align-items:end;padding:11px;border:1px solid #e2e9f1;border-radius:12px;background:#fbfdff}
+.sourdough-page .input-row.flour-row{grid-template-columns:minmax(0,1.5fr) minmax(120px,.8fr) 42px}
+.sourdough-page .input-row .field{gap:5px}
+.sourdough-page .input-row label{font-size:12px}
+.sourdough-page .input-row input{min-height:42px;font-size:14px}
+.sourdough-page .remove-row{height:42px;width:42px;border:1px solid #d8e1eb;border-radius:10px;background:#fff;color:#6a3a3a;font-size:20px;cursor:pointer}
+.sourdough-page .small-btn{min-height:38px;padding:8px 12px;border:1px solid #c6d7e8;border-radius:10px;background:#fff;color:#315675;font-size:13px;font-weight:800;cursor:pointer}
+.sourdough-page .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.sourdough-page .btn{border:1px solid #c5d5e5;border-radius:10px;padding:10px 15px;min-height:44px;background:#fff;color:#274765;font:inherit;font-weight:800;cursor:pointer}
+.sourdough-page .btn-primary{background:#1769cf;border-color:#1769cf;color:#fff}
+.sourdough-page .btn:disabled,.sourdough-page .small-btn:disabled{opacity:.48;cursor:not-allowed}
+.sourdough-page .error{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#fff1f0;border:1px solid #e7b7b2;color:#8b2720}
+.sourdough-page .error.show{display:block}
+.sourdough-page .result-area{margin-top:18px;padding:17px;border:1px solid #cfe1f3;border-radius:14px;background:#f7fbff}
+.sourdough-page .result-area[hidden]{display:none!important}
+.sourdough-page .result-area h3{margin:0 0 12px;color:#153b61;font-size:18px}
+.sourdough-page .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sourdough-page .metric{min-width:0;padding:12px;border:1px solid #dce7f2;border-radius:11px;background:#fff}
+.sourdough-page .metric span{display:block;color:#5c7088;font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.03em}
+.sourdough-page .metric strong{display:block;margin-top:5px;color:#153b61;font-size:20px;line-height:1.25;overflow-wrap:anywhere}
+.sourdough-page .result-note{margin:12px 0 0;color:#53677f;font-size:13px;line-height:1.6}
+.sourdough-page .result-table-wrap{overflow-x:auto;margin-top:14px;border:1px solid #dce7f2;border-radius:11px;background:#fff}
+.sourdough-page .result-table{width:100%;border-collapse:collapse;min-width:460px}
+.sourdough-page .result-table th,.sourdough-page .result-table td{padding:10px 12px;border-bottom:1px solid #e8eef5;text-align:left;font-size:13px}
+.sourdough-page .result-table th{color:#51677f;background:#f6f9fc;font-weight:850}
+.sourdough-page .result-table td:last-child,.sourdough-page .result-table th:last-child{text-align:right}
+.sourdough-page .result-table tr:last-child td{border-bottom:0}
+.sourdough-page .formula{padding:14px;border:1px dashed #bfd0e1;border-radius:12px;background:#f9fbfd;color:#355371;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.sourdough-page .content-section{margin-top:18px}
+.sourdough-page .content-section h2{color:#163555;font-size:21px}
+.sourdough-page .content-section p,.sourdough-page .content-section li{color:#40566e;line-height:1.7}
+.sourdough-page .content-section a{color:#1d5d9f}
+.sourdough-page .content-section ul{padding-left:21px}
+.sourdough-page .faq details{padding:12px 0;border-bottom:1px solid #e4eaf1}
+.sourdough-page .faq details:last-child{border-bottom:0}
+.sourdough-page .faq summary{font-weight:800;color:#294766;cursor:pointer}
+.sourdough-page .faq details p{margin:8px 0 0;color:#53677f;line-height:1.65}
+.sourdough-page .unit-note{display:flex;gap:9px;align-items:flex-start;margin-top:12px;padding:11px 13px;border:1px solid #e5eaf1;border-radius:11px;background:#fbfcfe;color:#5d7086;font-size:12px;line-height:1.55}
+.sourdough-page .hidden-panel[hidden]{display:none!important}
+@media(max-width:980px){.sourdough-page{padding-left:20px;padding-right:20px}.sourdough-page .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.sourdough-page{padding-left:16px;padding-right:16px}.sourdough-page .form-grid{grid-template-columns:1fr}.sourdough-page .input-row,.sourdough-page .input-row.flour-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sourdough-page .input-row .field:first-child{grid-column:1/-1}.sourdough-page .remove-row{width:100%;grid-column:1/-1}.sourdough-page .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sourdough-page .subsection-head{align-items:flex-start;flex-direction:column}.sourdough-page .actions{flex-direction:column}.sourdough-page .actions .btn{width:100%}.sourdough-page .hero{align-items:flex-start;padding:17px;gap:12px}.sourdough-page .tool-icon{font-size:30px}}
+@media(max-width:480px){.sourdough-page .mode-tabs{grid-template-columns:1fr;gap:7px}.sourdough-page .mode-tab{min-height:43px}.sourdough-page .panel{padding:15px}.sourdough-page .metrics{grid-template-columns:1fr}}
+@media print{
+ body{background:#fff!important}
+ .site-header,.sourdough-page .hero-shell,.sourdough-page .content-section,.sourdough-page>footer,.report-problem-wrap{display:none!important}
+ .sourdough-page{max-width:none;padding:0}
+ .sourdough-page .calculator-panel{display:block!important;margin:0;padding:0;border:0;box-shadow:none;background:#fff}
+ .sourdough-page .calculator-panel>h2,.sourdough-page .calculator-panel>.panel-intro,.sourdough-page .mode-tabs,.sourdough-page .mode-panel,.sourdough-page .result-area .actions{display:none!important}
+ .sourdough-page .result-area{display:block!important;border:0;background:#fff;padding:0}
+ .sourdough-page .result-area[hidden]{display:none!important}
+ .sourdough-page .result-table-wrap{overflow:visible}
+}
+</style>
+<script src="/sourdough-engine.js"></script>
+</head>
+<body class="tool-page sourdough-tool">
+<a class="skip-link" href="#main-content">Skip to calculator</a>
+<header class="site-header zem-header">
+<div class="header-inner">
+<a class="brand" href="/"><div class="brand-mark" aria-hidden="true">Z</div><div class="brand-copy"><strong>ZemTools</strong><span>Practical online tools</span></div></a>
+<nav class="top-nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/tools/">All Tools</a><a href="/math-science/" aria-current="page">Math &amp; Science</a><a href="/digital-developer/">Digital &amp; Developer</a><a href="/home-construction/">Home &amp; Construction</a><a href="/energy-electrical/">Energy &amp; Electrical</a></nav>
+<div class="header-actions" aria-label="Header tools">
+<button class="icon-btn" id="toolHeaderSearch" type="button" aria-label="Open search" aria-expanded="false" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></button>
+<button class="icon-btn menu-btn" id="toolHeaderMenu" type="button" aria-label="Open menu" aria-expanded="false" title="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+<div class="search-panel" id="toolHeaderSearchPanel"><form id="toolHeaderSearchForm" role="search"><input id="toolHeaderSearchInput" type="search" placeholder="Search tools..." autocomplete="off" aria-label="Search tools"><button type="submit">Search</button></form><div id="toolHeaderSearchResults"></div></div>
+<nav class="mobile-nav" id="toolHeaderMenuPanel" aria-label="Mobile navigation"><a href="/">Home</a><a href="/tools/">All Tools</a><a href="/math-science/">Math &amp; Science</a><a href="/digital-developer/">Digital &amp; Developer</a><a href="/home-construction/">Home &amp; Construction</a><a href="/energy-electrical/">Energy &amp; Electrical</a></nav>
+</div>
+</header>
+
+<main id="main-content" class="sourdough-page">
+<section class="hero-shell">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/math-science/">Math &amp; Science</a><span>›</span><span aria-current="page">Sourdough Calculator</span></nav>
+<div class="hero"><div class="tool-icon" aria-hidden="true">🥖</div><div><h1>Sourdough Calculator for Recipes, Hydration &amp; Starter Ratios</h1><p>Build a sourdough recipe, check true hydration, account for flour and water inside your starter, scale loaves, and calculate a custom starter feeding ratio.</p></div></div>
+<div class="info-callout"><strong>Accurate baker’s math starts with the starter:</strong> starter contains both flour and water. This calculator separates those amounts using your starter’s hydration so the true recipe totals are not understated or double-counted.</div>
+</section>
+
+<section class="panel calculator-panel" aria-labelledby="calculator-heading">
+<h2 id="calculator-heading">Sourdough recipe workbench</h2>
+<p class="panel-intro">Choose what you want to calculate. All weights are calculated internally in grams; switch the display and input unit at any time before calculating.</p>
+<div class="mode-tabs" role="tablist" aria-label="Calculator mode">
+<button class="mode-tab" type="button" role="tab" id="tab-build" aria-controls="panel-build" aria-selected="true" data-mode="build">Build a recipe</button>
+<button class="mode-tab" type="button" role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" data-mode="check">Check a recipe</button>
+<button class="mode-tab" type="button" role="tab" id="tab-feeding" aria-controls="panel-feeding" aria-selected="false" data-mode="feeding">Starter feeding</button>
+</div>
+
+<section id="panel-build" class="mode-panel" role="tabpanel" aria-labelledby="tab-build">
+<h3>Build a sourdough recipe</h3>
+<p class="panel-intro">Set your total flour or target dough weight, true hydration, starter percentage and salt. The calculator works out the flour and water still to add after accounting for the starter.</p>
+<form id="buildForm" novalidate>
+<div class="form-grid">
+<div class="field"><label for="buildUnit">Weight unit</label><select id="buildUnit"><option value="g">Grams (g)</option><option value="kg">Kilograms (kg)</option><option value="oz">Ounces (oz)</option><option value="lb">Pounds (lb)</option></select></div>
+<div class="field"><label for="buildBasis">Recipe target basis</label><select id="buildBasis"><option value="flour">Total flour weight</option><option value="dough">Total dough weight</option></select><p class="field-note">Total flour includes flour already inside the starter.</p></div>
+<div class="field"><label for="buildTarget" id="buildTargetLabel">Total flour target (g)</label><input id="buildTarget" type="number" min="0" step="any" inputmode="decimal" value="500" required></div>
+<div class="field"><label for="buildHydration">Target true hydration (%)</label><input id="buildHydration" type="number" min="0" max="250" step="any" inputmode="decimal" value="75" required><p class="field-note">Includes water contributed by starter and optional ingredients.</p></div>
+<div class="field"><label for="buildStarterPercent">Starter as % of total flour</label><input id="buildStarterPercent" type="number" min="0" max="200" step="any" inputmode="decimal" value="20" required></div>
+<div class="field"><label for="buildStarterHydration">Starter hydration (%)</label><input id="buildStarterHydration" type="number" min="1" max="1000" step="any" inputmode="decimal" value="100" required><p class="field-note">100% hydration starter contains equal flour and water by weight.</p></div>
+<div class="field"><label for="buildSalt">Salt (% of total flour)</label><input id="buildSalt" type="number" min="0" max="20" step="any" inputmode="decimal" value="2" required></div>
+<div class="field"><label for="buildLoaves">Number of loaves</label><input id="buildLoaves" type="number" min="1" max="100" step="1" inputmode="numeric" value="1" required></div>
+</div>
+<div class="subsection">
+<div class="subsection-head"><h3>Flour blend</h3><button class="small-btn" id="addBuildFlour" type="button">+ Add flour</button></div>
+<p class="field-note">Flour shares must total 100%. Choose which flour type supplies the flour in your starter; that amount is deducted from the selected row.</p>
+<div class="field starter-flour-picker"><label for="buildStarterFlour">Flour used in your starter</label><select id="buildStarterFlour" aria-describedby="buildStarterFlourNote"></select><p class="field-note" id="buildStarterFlourNote">Select the flour used to feed this starter.</p></div>
+<div class="row-list" id="buildFlourRows"></div>
+</div>
+<div class="subsection">
+<div class="subsection-head"><h3>Optional ingredients</h3><button class="small-btn" id="addBuildExtra" type="button">+ Add ingredient</button></div>
+<p class="field-note">Add-ins are optional. Enter the ingredient’s water content only when you know a suitable percentage; do not guess. Their water contributes to true hydration.</p>
+<div class="row-list" id="buildExtraRows"></div>
+</div>
+<div class="actions no-print"><button class="btn btn-primary" type="submit">Calculate recipe</button><button class="btn" id="resetBuild" type="button">Reset recipe</button></div>
+<div class="error" id="buildError" role="alert"></div>
+</form>
+</section>
+
+<section id="panel-check" class="mode-panel" role="tabpanel" aria-labelledby="tab-check" hidden>
+<h3>Check an existing sourdough recipe</h3>
+<p class="panel-intro">Enter the flour and water you add to the dough, plus the starter, salt and optional ingredients. The calculator includes the starter’s flour and water in the true totals.</p>
+<form id="checkForm" novalidate>
+<div class="form-grid">
+<div class="field"><label for="checkUnit">Weight unit</label><select id="checkUnit"><option value="g">Grams (g)</option><option value="kg">Kilograms (kg)</option><option value="oz">Ounces (oz)</option><option value="lb">Pounds (lb)</option></select></div>
+<div class="field"><label for="checkWater">Water added</label><input id="checkWater" type="number" min="0" step="any" inputmode="decimal" value="325"></div>
+<div class="field"><label for="checkStarter">Starter or levain weight</label><input id="checkStarter" type="number" min="0" step="any" inputmode="decimal" value="100"></div>
+<div class="field"><label for="checkStarterHydration">Starter hydration (%)</label><input id="checkStarterHydration" type="number" min="1" max="1000" step="any" inputmode="decimal" value="100"></div>
+<div class="field"><label for="checkSalt">Salt weight</label><input id="checkSalt" type="number" min="0" step="any" inputmode="decimal" value="10"></div>
+<div class="field"><label for="checkTargetDough">Optional target dough weight for scaling</label><input id="checkTargetDough" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1770"><p class="field-note">Leave blank to only analyse the entered recipe.</p></div>
+</div>
+<div class="subsection">
+<div class="subsection-head"><h3>Flour added to the recipe</h3><button class="small-btn" id="addCheckFlour" type="button">+ Add flour</button></div>
+<p class="field-note">Enter flour added outside the starter. The flour contained in the starter is calculated separately.</p>
+<div class="row-list" id="checkFlourRows"></div>
+</div>
+<div class="subsection">
+<div class="subsection-head"><h3>Optional ingredients</h3><button class="small-btn" id="addCheckExtra" type="button">+ Add ingredient</button></div>
+<p class="field-note">For milk, honey or other ingredients, use a water-content percentage only when you have a reliable value for that ingredient.</p>
+<div class="row-list" id="checkExtraRows"></div>
+</div>
+<div class="actions no-print"><button class="btn btn-primary" type="submit">Check recipe</button><button class="btn" id="resetCheck" type="button">Reset recipe check</button></div>
+<div class="error" id="checkError" role="alert"></div>
+</form>
+</section>
+
+<section id="panel-feeding" class="mode-panel" role="tabpanel" aria-labelledby="tab-feeding" hidden>
+<h3>Calculate a sourdough starter feeding ratio</h3>
+<p class="panel-intro">Choose the amount of starter you want after feeding and enter any seed:flour:water ratio, such as 1:1:1, 1:2:2 or 1:5:5.</p>
+<form id="feedingForm" novalidate>
+<div class="form-grid">
+<div class="field"><label for="feedingUnit">Weight unit</label><select id="feedingUnit"><option value="g">Grams (g)</option><option value="kg">Kilograms (kg)</option><option value="oz">Ounces (oz)</option><option value="lb">Pounds (lb)</option></select></div>
+<div class="field"><label for="feedingTarget">Target total starter weight</label><input id="feedingTarget" type="number" min="0" step="any" inputmode="decimal" value="200" required></div>
+<div class="field"><label for="feedingSeed">Seed starter ratio parts</label><input id="feedingSeed" type="number" min="0" step="any" inputmode="decimal" value="1" required></div>
+<div class="field"><label for="feedingFlour">Flour ratio parts</label><input id="feedingFlour" type="number" min="0" step="any" inputmode="decimal" value="2" required></div>
+<div class="field"><label for="feedingWater">Water ratio parts</label><input id="feedingWater" type="number" min="0" step="any" inputmode="decimal" value="2" required></div>
+</div>
+<div class="unit-note"><span aria-hidden="true">ⓘ</span><span>This calculator divides the final starter weight by the ratio parts. It does not predict when the starter will peak; temperature, flour, hydration and starter activity all affect fermentation time.</span></div>
+<div class="actions no-print"><button class="btn btn-primary" type="submit">Calculate feeding</button><button class="btn" id="resetFeeding" type="button">Reset feeding</button></div>
+<div class="error" id="feedingError" role="alert"></div>
+</form>
+</section>
+
+<section class="result-area" id="resultArea" aria-live="polite" aria-atomic="false" hidden>
+<h3 id="resultHeading">Your sourdough results</h3>
+<div class="metrics" id="resultMetrics"></div>
+<div class="result-table-wrap" id="resultTableWrap" hidden><table class="result-table"><thead id="resultTableHead"></thead><tbody id="resultTableBody"></tbody></table></div>
+<p class="result-note" id="resultNote"></p>
+<div class="actions no-print"><button class="btn" id="copyResult" type="button">Copy recipe</button><button class="btn" id="shareResult" type="button">Copy share link</button><button class="btn" id="printResult" type="button">Print recipe</button></div>
+<p class="result-note" id="shareStatus" role="status"></p>
+</section>
+</section>
+
+<section class="panel content-section" aria-labelledby="hydration-heading">
+<h2 id="hydration-heading">How to calculate true sourdough hydration</h2>
+<p>True sourdough hydration is the total water divided by total flour, including the flour and water inside your starter or levain. A starter is not just an extra ingredient: it contributes to both sides of the hydration calculation.</p>
+<div class="formula">Starter flour = Starter weight ÷ (1 + Starter hydration)<br>Starter water = Starter weight − Starter flour<br>True hydration (%) = Total water ÷ Total flour × 100<br>Baker’s percentage = Ingredient weight ÷ Total flour × 100</div>
+<p>For example, 100g of starter at 100% hydration contains 50g flour and 50g water. If a recipe adds 450g flour and 325g water, total flour is 500g and total water is 375g. True hydration is 75%.</p>
+</section>
+
+<section class="panel content-section" aria-labelledby="bakers-heading">
+<h2 id="bakers-heading">Baker’s percentages and recipe scaling</h2>
+<p>Baker’s percentages compare each ingredient with the total flour weight. Flour is the 100% reference. Water at 75% means 75g of total water for every 100g of total flour. Salt at 2% means 2g of salt for every 100g of total flour.</p>
+<p>When a recipe is scaled, every ingredient must use the same scale factor to preserve the recipe ratios. This calculator can scale a checked recipe to a target dough weight or show the per-loaf amounts for a chosen loaf count.</p>
+</section>
+
+<section class="panel content-section" aria-labelledby="starter-heading">
+<h2 id="starter-heading">Sourdough starter feeding ratios</h2>
+<p>A 1:2:2 feeding ratio means one part starter, two parts flour and two parts water by weight. For a 200g total feed, the total is five parts: 40g starter, 80g flour and 80g water.</p>
+<p>Feeding ratios describe ingredient weights, not a guaranteed fermentation schedule. Peak time depends on starter activity, temperature, flour type, hydration and other conditions. Use the ratio result as a weighing guide rather than a promise about readiness.</p>
+</section>
+
+<section class="panel content-section" aria-labelledby="assumptions-heading">
+<h2 id="assumptions-heading">Calculation assumptions</h2>
+<ul>
+<li>All recipe math is weight-based. Grams are used internally to avoid unit-conversion drift.</li>
+<li>Starter flour and water are separated using the hydration percentage you enter.</li>
+<li>Optional ingredients only contribute water to true hydration when you enter their water-content percentage.</li>
+<li>For a flour blend, select the flour type used in your starter. Its flour contribution is deducted from that selected blend component.</li>
+<li>Volume measures such as cups are not converted automatically because ingredient density varies. We recommend weighing ingredients.</li>
+<li>Fermentation speed, dough handling, crumb and final loaf quality cannot be predicted from hydration or ratios alone.</li>
+</ul>
+</section>
+
+<section class="panel faq content-section" aria-labelledby="faq-heading">
+<h2 id="faq-heading">Sourdough Calculator FAQs</h2>
+<details><summary>How do I calculate true sourdough hydration?</summary><p>Add the water in the recipe to the water contained in the starter, then divide by the flour in the recipe plus the flour contained in the starter. Multiply by 100 to get true hydration.</p></details>
+<details><summary>Does sourdough starter count toward total flour and water?</summary><p>Yes. A starter contains both flour and water. This calculator separates the starter mass using its hydration percentage so its flour and water are included in the recipe totals.</p></details>
+<details><summary>What is a baker’s percentage?</summary><p>A baker’s percentage expresses an ingredient’s weight as a percentage of total flour weight. Flour is 100%, and water, starter and salt are compared with that flour basis.</p></details>
+<details><summary>How do I scale a sourdough recipe for more loaves?</summary><p>Multiply each ingredient by the same scale factor, or set a target dough weight. This calculator scales the ingredient weights while preserving their ratios.</p></details>
+<details><summary>How do I calculate a starter feeding ratio?</summary><p>Add the starter, flour and water ratio parts, then divide the target starter weight by the total parts. Multiply that part weight by each ratio number to get the required grams.</p></details>
+<details><summary>Can this calculator predict when my starter will peak?</summary><p>No. Feeding ratio alone cannot determine peak time. Starter strength, temperature, flour, hydration and other conditions affect fermentation speed.</p></details>
+</section>
+
+<footer><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  const engine = window.ZemToolsSourdoughEngine;
+  if (!engine || typeof engine.execute !== 'function') return;
+
+  const page = document.querySelector('.sourdough-page');
+  const modeButtons = Array.from(page.querySelectorAll('.mode-tab'));
+  const modePanels = {
+    build: document.getElementById('panel-build'),
+    check: document.getElementById('panel-check'),
+    feeding: document.getElementById('panel-feeding')
+  };
+  const resultArea = document.getElementById('resultArea');
+  const resultMetrics = document.getElementById('resultMetrics');
+  const resultTableWrap = document.getElementById('resultTableWrap');
+  const resultTableHead = document.getElementById('resultTableHead');
+  const resultTableBody = document.getElementById('resultTableBody');
+  const resultHeading = document.getElementById('resultHeading');
+  const resultNote = document.getElementById('resultNote');
+  const shareStatus = document.getElementById('shareStatus');
+  let activeMode = 'build';
+  let lastCopyText = '';
+  let lastShareState = null;
+  let rowSequence = 0;
+
+  function formatNumber(value, unit) {
+    const converted = engine.fromGrams(value, unit);
+    return new Intl.NumberFormat(undefined, { maximumFractionDigits: unit === 'g' ? 1 : 3 }).format(converted) + ' ' + unit;
+  }
+  function formatPercent(value) {
+    return new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(value) + '%';
+  }
+  function makeField(labelText, value, type, step, min) {
+    const field = document.createElement('div');
+    field.className = 'field';
+    const label = document.createElement('label');
+    label.textContent = labelText;
+    const input = document.createElement('input');
+    input.type = type || 'text';
+    input.value = value === undefined || value === null ? '' : value;
+    if (input.type === 'number') {
+      input.step = step || 'any';
+      if (min !== undefined) input.min = String(min);
+      input.inputMode = 'decimal';
+    }
+    label.htmlFor = 'sd-field-' + (++rowSequence);
+    input.id = label.htmlFor;
+    field.append(label, input);
+    return { field, input };
+  }
+  function updateRowButtons(container, max) {
+    const rows = container.querySelectorAll('.input-row');
+    const addButton = document.querySelector('[data-add-for="' + container.id + '"]');
+    if (addButton) addButton.disabled = rows.length >= max;
+    rows.forEach(row => {
+      const remove = row.querySelector('.remove-row');
+      if (remove) remove.disabled = rows.length <= 1 && container.classList.contains('required-list');
+    });
+  }
+  function addFlourRow(container, mode, values) {
+    const current = container.querySelectorAll('.flour-row').length;
+    if (current >= 6) return;
+    const row = document.createElement('div');
+    row.className = 'input-row flour-row';
+    row.dataset.flourKey = 'flour-' + (++rowSequence);
+    const name = makeField('Flour type', values && values.name || (current === 0 ? 'Bread flour' : ''), 'text');
+    name.input.dataset.flourName = '1';
+    name.input.maxLength = 50;
+    const amount = makeField(mode === 'build' ? 'Share (%)' : 'Flour added (' + document.getElementById('checkUnit').value + ')',
+      values && (mode === 'build' ? values.share : values.amount) !== undefined ? (mode === 'build' ? values.share : values.amount) : (mode === 'build' && current === 0 ? 100 : ''),
+      'number', 'any', 0);
+    amount.input.dataset.flourValue = '1';
+    row.append(name.field, amount.field);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'remove-row';
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', 'Remove flour row');
+    remove.addEventListener('click', function () {
+      row.remove();
+      updateFlourLabels(container, mode);
+      if (mode === 'build') refreshStarterFlourOptions();
+      updateRowButtons(container, 6);
+    });
+    row.appendChild(remove);
+    container.appendChild(row);
+    updateFlourLabels(container, mode);
+    if (mode === 'build') {
+      name.input.addEventListener('input', refreshStarterFlourOptions);
+      refreshStarterFlourOptions();
+    }
+    updateRowButtons(container, 6);
+  }
+  function updateFlourLabels(container, mode) {
+    const unit = document.getElementById(mode === 'build' ? 'buildUnit' : 'checkUnit').value;
+    container.querySelectorAll('.flour-row').forEach(row => {
+      const label = row.querySelectorAll('label')[1];
+      if (label) label.textContent = mode === 'build' ? 'Share (%)' : 'Flour added (' + unit + ')';
+    });
+  }
+  function updateExtraLabels(container, mode) {
+    const unit = document.getElementById(mode === 'build' ? 'buildUnit' : 'checkUnit').value;
+    container.querySelectorAll('.extra-row').forEach(row => {
+      const label = row.querySelectorAll('label')[1];
+      if (label) label.textContent = 'Amount (' + unit + ')';
+    });
+  }
+  function refreshStarterFlourOptions() {
+    const select = document.getElementById('buildStarterFlour');
+    const container = document.getElementById('buildFlourRows');
+    if (!select || !container) return;
+    const previous = select.value;
+    const rows = Array.from(container.querySelectorAll('.flour-row'));
+    select.replaceChildren();
+    rows.forEach((row, index) => {
+      const option = document.createElement('option');
+      option.value = row.dataset.flourKey;
+      option.textContent = row.querySelector('[data-flour-name]').value.trim() || ('Flour ' + (index + 1));
+      select.appendChild(option);
+    });
+    if (rows.length) select.value = rows.some(row => row.dataset.flourKey === previous) ? previous : rows[0].dataset.flourKey;
+  }
+  function addExtraRow(container, mode, values) {
+    if (container.querySelectorAll('.extra-row').length >= 8) return;
+    const row = document.createElement('div');
+    row.className = 'input-row extra-row';
+    const name = makeField('Ingredient', values && values.name || '', 'text');
+    name.input.maxLength = 50;
+    name.input.dataset.extraName = '1';
+    const amount = makeField('Amount (' + document.getElementById(mode === 'build' ? 'buildUnit' : 'checkUnit').value + ')',
+      values && values.amount !== undefined ? values.amount : '', 'number', 'any', 0);
+    amount.input.dataset.extraAmount = '1';
+    const water = makeField('Water content (%)', values && values.waterPercent !== undefined ? values.waterPercent : 0, 'number', 'any', 0);
+    water.input.dataset.extraWater = '1';
+    row.append(name.field, amount.field, water.field);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'remove-row';
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', 'Remove optional ingredient');
+    remove.addEventListener('click', function () {
+      row.remove();
+      updateRowButtons(container, 8);
+    });
+    row.appendChild(remove);
+    container.appendChild(row);
+    updateRowButtons(container, 8);
+  }
+  function getFlours(container, mode) {
+    return Array.from(container.querySelectorAll('.flour-row')).map(row => ({
+      name: row.querySelector('[data-flour-name]').value,
+      [mode === 'build' ? 'share' : 'amount']: row.querySelector('[data-flour-value]').value
+    }));
+  }
+  function getExtras(container) {
+    return Array.from(container.querySelectorAll('.extra-row')).map(row => ({
+      name: row.querySelector('[data-extra-name]').value,
+      amount: row.querySelector('[data-extra-amount]').value,
+      waterPercent: row.querySelector('[data-extra-water]').value
+    }));
+  }
+  function setMode(mode) {
+    activeMode = mode;
+    modeButtons.forEach(button => {
+      const selected = button.dataset.mode === mode;
+      button.setAttribute('aria-selected', selected ? 'true' : 'false');
+      button.tabIndex = selected ? 0 : -1;
+    });
+    Object.keys(modePanels).forEach(key => { modePanels[key].hidden = key !== mode; });
+    resultArea.hidden = true;
+    shareStatus.textContent = '';
+  }
+  function showError(mode, message) {
+    const node = document.getElementById(mode + 'Error');
+    node.textContent = message;
+    node.classList.add('show');
+  }
+  function clearError(mode) {
+    const node = document.getElementById(mode + 'Error');
+    node.textContent = '';
+    node.classList.remove('show');
+  }
+  function addMetric(label, value) {
+    const card = document.createElement('div');
+    card.className = 'metric';
+    const caption = document.createElement('span');
+    caption.textContent = label;
+    const strong = document.createElement('strong');
+    strong.textContent = value;
+    card.append(caption, strong);
+    resultMetrics.appendChild(card);
+  }
+  function setTable(headers, rows) {
+    resultTableHead.replaceChildren();
+    resultTableBody.replaceChildren();
+    if (!rows || !rows.length) {
+      resultTableWrap.hidden = true;
+      return;
+    }
+    const tr = document.createElement('tr');
+    headers.forEach(header => {
+      const th = document.createElement('th');
+      th.textContent = header;
+      tr.appendChild(th);
+    });
+    resultTableHead.appendChild(tr);
+    rows.forEach(values => {
+      const row = document.createElement('tr');
+      values.forEach(value => {
+        const cell = document.createElement('td');
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      resultTableBody.appendChild(row);
+    });
+    resultTableWrap.hidden = false;
+  }
+  function beginResult(heading, note, copyText, shareState) {
+    resultHeading.textContent = heading;
+    resultNote.textContent = note;
+    shareStatus.textContent = '';
+    resultMetrics.replaceChildren();
+    resultArea.querySelectorAll('.scale-result-table').forEach(node => node.remove());
+    resultTableHead.replaceChildren();
+    resultTableBody.replaceChildren();
+    resultTableWrap.hidden = true;
+    lastCopyText = copyText;
+    lastShareState = shareState;
+    resultArea.hidden = false;
+  }
+  function buildShareState(mode) {
+    if (mode === 'build') {
+      return {
+        mode,
+        fields: {
+          unit: document.getElementById('buildUnit').value,
+          basis: document.getElementById('buildBasis').value,
+          targetAmount: document.getElementById('buildTarget').value,
+          hydrationPercent: document.getElementById('buildHydration').value,
+          starterPercent: document.getElementById('buildStarterPercent').value,
+          starterHydrationPercent: document.getElementById('buildStarterHydration').value,
+          saltPercent: document.getElementById('buildSalt').value,
+          loafCount: document.getElementById('buildLoaves').value,
+          starterFlourIndex: Array.from(document.querySelectorAll('#buildFlourRows .flour-row')).findIndex(row => row.dataset.flourKey === document.getElementById('buildStarterFlour').value)
+        },
+        flours: getFlours(document.getElementById('buildFlourRows'), 'build'),
+        extras: getExtras(document.getElementById('buildExtraRows'))
+      };
+    }
+    if (mode === 'check') {
+      return {
+        mode,
+        fields: {
+          unit: document.getElementById('checkUnit').value,
+          waterAdded: document.getElementById('checkWater').value,
+          starterMass: document.getElementById('checkStarter').value,
+          starterHydrationPercent: document.getElementById('checkStarterHydration').value,
+          saltMass: document.getElementById('checkSalt').value,
+          targetDoughWeight: document.getElementById('checkTargetDough').value
+        },
+        flours: getFlours(document.getElementById('checkFlourRows'), 'check'),
+        extras: getExtras(document.getElementById('checkExtraRows'))
+      };
+    }
+    return {
+      mode,
+      fields: {
+        unit: document.getElementById('feedingUnit').value,
+        targetStarter: document.getElementById('feedingTarget').value,
+        seedRatio: document.getElementById('feedingSeed').value,
+        flourRatio: document.getElementById('feedingFlour').value,
+        waterRatio: document.getElementById('feedingWater').value
+      }
+    };
+  }
+  function makeCopyText(data, mode) {
+    const unit = data.unit;
+    if (mode === 'feeding') {
+      return 'Sourdough starter feeding\nTarget starter: ' + formatNumber(data.targetStarterGrams, unit) +
+        '\nSeed: ' + formatNumber(data.seedGrams, unit) +
+        '\nFlour: ' + formatNumber(data.flourGrams, unit) +
+        '\nWater: ' + formatNumber(data.waterGrams, unit) +
+        '\nRatio: ' + data.seedRatio + ':' + data.flourRatio + ':' + data.waterRatio;
+    }
+    const lines = ['Sourdough recipe', 'Total dough: ' + formatNumber(data.doughMassGrams, unit),
+      'True hydration: ' + formatPercent(data.hydrationPercent),
+      'Total flour: ' + formatNumber(data.totalFlourGrams, unit),
+      'Total water: ' + formatNumber(data.totalWaterGrams, unit),
+      'Starter: ' + formatNumber(data.starterMassGrams, unit),
+      'Salt: ' + formatNumber(data.saltGrams, unit)];
+    if (mode === 'build') {
+      data.flourRows.forEach(row => lines.push(row.name + ' to add: ' + formatNumber(row.addGrams, unit)));
+      lines.push('Water to add: ' + formatNumber(data.waterToAddGrams, unit));
+      data.extraRows.forEach(row => lines.push(row.name + ': ' + formatNumber(row.grams, unit)));
+      lines.push('Loaves: ' + data.loafCount + ' | Per loaf: ' + formatNumber(data.perLoafDoughGrams, unit));
+    } else {
+      data.flourRows.forEach(row => lines.push(row.name + ': ' + formatNumber(row.grams, unit)));
+      lines.push('Water added: ' + formatNumber(data.waterAddedGrams, unit));
+      if (data.scale) lines.push('Scaled target dough: ' + formatNumber(data.scale.doughMassGrams, unit));
+    }
+    lines.push('Calculated with ZemTools Sourdough Calculator.');
+    return lines.join('\n');
+  }
+  function renderBuild(data, state) {
+    beginResult('Your sourdough recipe', 'Starter flour is deducted from ' + data.starterFlourSource + '. All percentages use total flour, including flour in the starter.', makeCopyText(data, 'build'), state);
+    addMetric('Total dough weight', formatNumber(data.doughMassGrams, data.unit));
+    addMetric('True hydration', formatPercent(data.hydrationPercent));
+    addMetric('Total flour', formatNumber(data.totalFlourGrams, data.unit));
+    addMetric('Total water', formatNumber(data.totalWaterGrams, data.unit));
+    addMetric('Starter', formatNumber(data.starterMassGrams, data.unit));
+    addMetric('Dough per loaf', formatNumber(data.perLoafDoughGrams, data.unit));
+    const rows = data.flourRows.map(row => [row.name + ' (add)', formatNumber(row.addGrams, data.unit), formatNumber(row.perLoafGrams, data.unit)]);
+    rows.push(['Water to add', formatNumber(data.waterToAddGrams, data.unit), formatNumber(data.waterToAddGrams / data.loafCount, data.unit)]);
+    rows.push(['Starter', formatNumber(data.starterMassGrams, data.unit), formatNumber(data.starterMassGrams / data.loafCount, data.unit)]);
+    rows.push(['Salt', formatNumber(data.saltGrams, data.unit), formatNumber(data.saltGrams / data.loafCount, data.unit)]);
+    data.extraRows.forEach(row => rows.push([row.name, formatNumber(row.grams, data.unit), formatNumber(row.perLoafGrams, data.unit)]));
+    setTable(['Ingredient', 'Batch amount', 'Per loaf'], rows);
+  }
+  function renderCheck(data, state) {
+    beginResult('Your recipe analysis', 'True hydration includes the flour and water inside the starter and any optional ingredient moisture you specified.', makeCopyText(data, 'check'), state);
+    addMetric('True hydration', formatPercent(data.hydrationPercent));
+    addMetric('Total dough weight', formatNumber(data.doughMassGrams, data.unit));
+    addMetric('Total flour', formatNumber(data.totalFlourGrams, data.unit));
+    addMetric('Total water', formatNumber(data.totalWaterGrams, data.unit));
+    addMetric('Starter percentage', formatPercent(data.starterPercent));
+    addMetric('Salt percentage', formatPercent(data.saltPercent));
+    const rows = data.flourRows.map(row => [row.name + ' (added)', formatNumber(row.grams, data.unit)]);
+    rows.push(['Starter flour contribution', formatNumber(data.starterFlourGrams, data.unit)]);
+    rows.push(['Starter water contribution', formatNumber(data.starterWaterGrams, data.unit)]);
+    rows.push(['Water added', formatNumber(data.waterAddedGrams, data.unit)]);
+    rows.push(['Salt', formatNumber(data.saltGrams, data.unit)]);
+    data.extraRows.forEach(row => rows.push([row.name, formatNumber(row.grams, data.unit)]));
+    setTable(['Recipe component', 'Amount'], rows);
+    if (data.scale) {
+      const scaleRows = data.scale.flourRows.map(row => ['Scaled ' + row.name, formatNumber(row.grams, data.unit)]);
+      scaleRows.push(['Scaled water', formatNumber(data.scale.waterAddedGrams, data.unit)]);
+      scaleRows.push(['Scaled starter', formatNumber(data.scale.starterMassGrams, data.unit)]);
+      scaleRows.push(['Scaled salt', formatNumber(data.scale.saltGrams, data.unit)]);
+      data.scale.extras.forEach(row => scaleRows.push(['Scaled ' + row.name, formatNumber(row.grams, data.unit)]));
+      const extraTable = document.createElement('div');
+      extraTable.className = 'result-table-wrap scale-result-table';
+      const table = document.createElement('table');
+      table.className = 'result-table';
+      const head = document.createElement('thead');
+      const tr = document.createElement('tr');
+      ['Scaled recipe to ' + formatNumber(data.scale.targetDoughGrams, data.unit), 'Amount'].forEach(label => {
+        const th = document.createElement('th'); th.textContent = label; tr.appendChild(th);
+      });
+      head.appendChild(tr);
+      const body = document.createElement('tbody');
+      scaleRows.forEach(values => {
+        const row = document.createElement('tr');
+        values.forEach(value => { const td = document.createElement('td'); td.textContent = value; row.appendChild(td); });
+        body.appendChild(row);
+      });
+      table.append(head, body); extraTable.appendChild(table); resultArea.insertBefore(extraTable, resultNote);
+    }
+  }
+  function renderFeeding(data, state) {
+    beginResult('Your starter feeding weights', 'The ratio is applied by weight. Peak time is not predicted by this calculation.', makeCopyText(data, 'feeding'), state);
+    addMetric('Final starter amount', formatNumber(data.targetStarterGrams, data.unit));
+    addMetric('Seed starter', formatNumber(data.seedGrams, data.unit));
+    addMetric('Flour to feed', formatNumber(data.flourGrams, data.unit));
+    addMetric('Water to feed', formatNumber(data.waterGrams, data.unit));
+    addMetric('Feeding ratio', data.seedRatio + ':' + data.flourRatio + ':' + data.waterRatio);
+    setTable(['Component', 'Weight'], [
+      ['Seed starter', formatNumber(data.seedGrams, data.unit)],
+      ['Flour', formatNumber(data.flourGrams, data.unit)],
+      ['Water', formatNumber(data.waterGrams, data.unit)]
+    ]);
+  }
+  function calculateBuildFromForm() {
+    clearError('build');
+    const state = buildShareState('build');
+    const fields = state.fields;
+    const result = engine.execute({
+      operation: 'build',
+      unit: fields.unit,
+      basis: fields.basis,
+      targetAmount: fields.targetAmount,
+      hydrationPercent: fields.hydrationPercent,
+      starterPercent: fields.starterPercent,
+      starterHydrationPercent: fields.starterHydrationPercent,
+      saltPercent: fields.saltPercent,
+      loafCount: fields.loafCount,
+      flours: state.flours,
+      extras: state.extras,
+      starterFlourIndex: Number(fields.starterFlourIndex)
+    });
+    if (!result.ok) { resultArea.hidden = true; showError('build', result.error.message); return; }
+    renderBuild(result.data, state);
+  }
+  function calculateCheckFromForm() {
+    clearError('check');
+    const state = buildShareState('check');
+    const f = state.fields;
+    const result = engine.execute({
+      operation: 'check',
+      unit: f.unit,
+      waterAdded: f.waterAdded,
+      starterMass: f.starterMass,
+      starterHydrationPercent: f.starterHydrationPercent,
+      saltMass: f.saltMass,
+      targetDoughWeight: f.targetDoughWeight,
+      flours: state.flours,
+      extras: state.extras
+    });
+    if (!result.ok) { resultArea.hidden = true; showError('check', result.error.message); return; }
+    renderCheck(result.data, state);
+  }
+  function calculateFeedingFromForm() {
+    clearError('feeding');
+    const state = buildShareState('feeding');
+    const f = state.fields;
+    const result = engine.execute({
+      operation: 'feeding',
+      unit: f.unit,
+      targetStarter: f.targetStarter,
+      seedRatio: f.seedRatio,
+      flourRatio: f.flourRatio,
+      waterRatio: f.waterRatio
+    });
+    if (!result.ok) { resultArea.hidden = true; showError('feeding', result.error.message); return; }
+    renderFeeding(result.data, state);
+  }
+  function setValues(fields) {
+    Object.keys(fields || {}).forEach(key => {
+      const node = document.getElementById(key);
+      if (node) node.value = fields[key];
+    });
+  }
+  function applyShareState(state) {
+    if (!state || !modePanels[state.mode] || !state.fields) return false;
+    if (state.mode === 'build') {
+      const map = {
+        unit: 'buildUnit', basis: 'buildBasis', targetAmount: 'buildTarget',
+        hydrationPercent: 'buildHydration', starterPercent: 'buildStarterPercent',
+        starterHydrationPercent: 'buildStarterHydration', saltPercent: 'buildSalt', loafCount: 'buildLoaves'
+      };
+      const values = {};
+      Object.keys(map).forEach(key => { if (state.fields[key] !== undefined) values[map[key]] = state.fields[key]; });
+      setValues(values);
+      previousBuildUnit = document.getElementById('buildUnit').value;
+      document.getElementById('buildFlourRows').replaceChildren();
+      (state.flours || []).forEach(row => addFlourRow(document.getElementById('buildFlourRows'), 'build', row));
+      refreshStarterFlourOptions();
+      if (state.fields.starterFlourIndex !== undefined) {
+        const selectedRow = document.querySelectorAll('#buildFlourRows .flour-row')[Number(state.fields.starterFlourIndex)];
+        if (selectedRow) document.getElementById('buildStarterFlour').value = selectedRow.dataset.flourKey;
+      }
+      document.getElementById('buildExtraRows').replaceChildren();
+      (state.extras || []).forEach(row => addExtraRow(document.getElementById('buildExtraRows'), 'build', row));
+    } else if (state.mode === 'check') {
+      const map = {
+        unit: 'checkUnit', waterAdded: 'checkWater', starterMass: 'checkStarter',
+        starterHydrationPercent: 'checkStarterHydration', saltMass: 'checkSalt', targetDoughWeight: 'checkTargetDough'
+      };
+      const values = {};
+      Object.keys(map).forEach(key => { if (state.fields[key] !== undefined) values[map[key]] = state.fields[key]; });
+      setValues(values);
+      previousCheckUnit = document.getElementById('checkUnit').value;
+      document.getElementById('checkFlourRows').replaceChildren();
+      (state.flours || []).forEach(row => addFlourRow(document.getElementById('checkFlourRows'), 'check', row));
+      document.getElementById('checkExtraRows').replaceChildren();
+      (state.extras || []).forEach(row => addExtraRow(document.getElementById('checkExtraRows'), 'check', row));
+    } else {
+      const map = { unit: 'feedingUnit', targetStarter: 'feedingTarget', seedRatio: 'feedingSeed', flourRatio: 'feedingFlour', waterRatio: 'feedingWater' };
+      const values = {};
+      Object.keys(map).forEach(key => { if (state.fields[key] !== undefined) values[map[key]] = state.fields[key]; });
+      setValues(values);
+      previousFeedingUnit = document.getElementById('feedingUnit').value;
+    }
+    setMode(state.mode);
+    return true;
+  }
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const success = document.execCommand('copy');
+    textarea.remove();
+    if (!success) throw new Error('Copy is not available in this browser.');
+    return true;
+  }
+
+  document.querySelectorAll('[data-mode]').forEach(button => {
+    button.addEventListener('click', () => setMode(button.dataset.mode));
+  });
+  modeButtons.forEach((button, index) => button.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    const next = (index + (event.key === 'ArrowRight' ? 1 : -1) + modeButtons.length) % modeButtons.length;
+    modeButtons[next].focus();
+    modeButtons[next].click();
+  }));
+
+  const buildFlours = document.getElementById('buildFlourRows');
+  const checkFlours = document.getElementById('checkFlourRows');
+  const buildExtras = document.getElementById('buildExtraRows');
+  const checkExtras = document.getElementById('checkExtraRows');
+  buildFlours.classList.add('required-list');
+  checkFlours.classList.add('required-list');
+  addFlourRow(buildFlours, 'build', { name: 'Bread flour', share: 100 });
+  addFlourRow(checkFlours, 'check', { name: 'Bread flour', amount: 450 });
+  document.getElementById('addBuildFlour').dataset.addFor = buildFlours.id;
+  document.getElementById('addCheckFlour').dataset.addFor = checkFlours.id;
+  document.getElementById('addBuildExtra').dataset.addFor = buildExtras.id;
+  document.getElementById('addCheckExtra').dataset.addFor = checkExtras.id;
+  document.getElementById('addBuildFlour').addEventListener('click', () => addFlourRow(buildFlours, 'build'));
+  document.getElementById('addCheckFlour').addEventListener('click', () => addFlourRow(checkFlours, 'check'));
+  document.getElementById('addBuildExtra').addEventListener('click', () => addExtraRow(buildExtras, 'build'));
+  document.getElementById('addCheckExtra').addEventListener('click', () => addExtraRow(checkExtras, 'check'));
+  const UNIT_TO_GRAMS = Object.freeze({ g: 1, kg: 1000, oz: 28.349523125, lb: 453.59237 });
+  function convertWeightInput(input, fromUnit, toUnit) {
+    if (!input || String(input.value).trim() === '' || fromUnit === toUnit) return;
+    const current = Number(input.value);
+    if (!Number.isFinite(current)) return;
+    const converted = current * UNIT_TO_GRAMS[fromUnit] / UNIT_TO_GRAMS[toUnit];
+    input.value = String(Number(converted.toPrecision(12)));
+  }
+  function convertRowWeights(container, selector, fromUnit, toUnit) {
+    container.querySelectorAll(selector).forEach(input => convertWeightInput(input, fromUnit, toUnit));
+  }
+  function clearAfterUnitChange(mode) {
+    clearError(mode);
+    resultArea.hidden = true;
+    shareStatus.textContent = 'Weights were converted to the selected unit. Recalculate to refresh the results.';
+  }
+
+  let previousBuildUnit = document.getElementById('buildUnit').value;
+  let previousCheckUnit = document.getElementById('checkUnit').value;
+  let previousFeedingUnit = document.getElementById('feedingUnit').value;
+
+  document.getElementById('buildUnit').addEventListener('change', event => {
+    const nextUnit = event.target.value;
+    convertWeightInput(document.getElementById('buildTarget'), previousBuildUnit, nextUnit);
+    convertRowWeights(buildExtras, '[data-extra-amount]', previousBuildUnit, nextUnit);
+    previousBuildUnit = nextUnit;
+    updateFlourLabels(buildFlours, 'build');
+    updateExtraLabels(buildExtras, 'build');
+    const isDough = document.getElementById('buildBasis').value === 'dough';
+    document.getElementById('buildTargetLabel').textContent = (isDough ? 'Target total dough weight (' : 'Total flour target (') + nextUnit + ')';
+    clearAfterUnitChange('build');
+  });
+  document.getElementById('checkUnit').addEventListener('change', event => {
+    const nextUnit = event.target.value;
+    ['#checkWater', '#checkStarter', '#checkSalt', '#checkTargetDough'].forEach(selector => {
+      convertWeightInput(document.querySelector(selector), previousCheckUnit, nextUnit);
+    });
+    convertRowWeights(checkFlours, '[data-flour-value]', previousCheckUnit, nextUnit);
+    convertRowWeights(checkExtras, '[data-extra-amount]', previousCheckUnit, nextUnit);
+    previousCheckUnit = nextUnit;
+    updateFlourLabels(checkFlours, 'check');
+    updateExtraLabels(checkExtras, 'check');
+    clearAfterUnitChange('check');
+  });
+  document.getElementById('feedingUnit').addEventListener('change', event => {
+    const nextUnit = event.target.value;
+    convertWeightInput(document.getElementById('feedingTarget'), previousFeedingUnit, nextUnit);
+    previousFeedingUnit = nextUnit;
+    clearAfterUnitChange('feeding');
+  });
+  document.getElementById('buildBasis').addEventListener('change', event => {
+    const isDough = event.target.value === 'dough';
+    document.getElementById('buildTargetLabel').textContent = isDough ? 'Target total dough weight (' + document.getElementById('buildUnit').value + ')' : 'Total flour target (' + document.getElementById('buildUnit').value + ')';
+    document.getElementById('buildTarget').value = isDough ? (document.getElementById('buildUnit').value === 'g' ? '885' : '31.2') : (document.getElementById('buildUnit').value === 'g' ? '500' : '17.64');
+    clearAfterUnitChange('build');
+  });
+
+  document.getElementById('buildForm').addEventListener('submit', event => { event.preventDefault(); calculateBuildFromForm(); });
+  document.getElementById('checkForm').addEventListener('submit', event => { event.preventDefault(); calculateCheckFromForm(); });
+  document.getElementById('feedingForm').addEventListener('submit', event => { event.preventDefault(); calculateFeedingFromForm(); });
+  document.getElementById('resetBuild').addEventListener('click', () => {
+    document.getElementById('buildForm').reset(); previousBuildUnit = document.getElementById('buildUnit').value; buildFlours.replaceChildren(); buildExtras.replaceChildren();
+    addFlourRow(buildFlours, 'build', { name: 'Bread flour', share: 100 }); document.getElementById('buildStarterFlour').value = '0'; clearError('build'); resultArea.hidden = true;
+    document.getElementById('buildBasis').dispatchEvent(new Event('change'));
+  });
+  document.getElementById('resetCheck').addEventListener('click', () => {
+    document.getElementById('checkForm').reset(); previousCheckUnit = document.getElementById('checkUnit').value; checkFlours.replaceChildren(); checkExtras.replaceChildren();
+    addFlourRow(checkFlours, 'check', { name: 'Bread flour', amount: 450 }); clearError('check'); resultArea.hidden = true;
+  });
+  document.getElementById('resetFeeding').addEventListener('click', () => {
+    document.getElementById('feedingForm').reset(); previousFeedingUnit = document.getElementById('feedingUnit').value; clearError('feeding'); resultArea.hidden = true;
+  });
+  document.getElementById('copyResult').addEventListener('click', async () => {
+    try { await copyText(lastCopyText); shareStatus.textContent = 'Recipe copied to clipboard.'; }
+    catch (error) { shareStatus.textContent = error.message; }
+  });
+  document.getElementById('shareResult').addEventListener('click', async () => {
+    try {
+      const url = new URL(window.location.href);
+      url.search = '';
+      url.searchParams.set('recipe', JSON.stringify(lastShareState));
+      if (url.href.length > 6000) throw new Error('This recipe has too many custom fields for a share link. Copy the recipe instead.');
+      await copyText(url.href);
+      shareStatus.textContent = 'Share link copied. Anyone with the link can open the recipe inputs.';
+    } catch (error) { shareStatus.textContent = error.message; }
+  });
+  document.getElementById('printResult').addEventListener('click', () => window.print());
+
+  const shared = new URLSearchParams(window.location.search).get('recipe');
+  if (shared) {
+    try {
+      const state = JSON.parse(shared);
+      if (applyShareState(state)) {
+        if (state.mode === 'build') calculateBuildFromForm();
+        else if (state.mode === 'check') calculateCheckFromForm();
+        else calculateFeedingFromForm();
+      }
+    } catch (error) {
+      shareStatus.textContent = 'The shared recipe link could not be read. You can enter the recipe manually.';
+    }
+  }
+})();
+</script>
+<script src="/master-ui.js?v=20261114-shell-final"></script>
+</body>
+</html>

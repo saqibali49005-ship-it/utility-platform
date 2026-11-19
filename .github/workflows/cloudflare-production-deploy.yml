@@ -87,6 +87,10 @@ jobs:
         run: curl --fail --show-error --silent "$PREVIEW_URL/tea-outturn-calculator/" > /dev/null
         env:
           PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Verify Sourdough Calculator Preview responds
+        run: curl --fail --show-error --silent "$PREVIEW_URL/sourdough-calculator/" > /dev/null
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
 
       - name: Install Playwright browser
         run: |
@@ -115,6 +119,10 @@ jobs:
           BASE_URL: ${{ steps.preview.outputs.preview_url }}
       - name: Run Tea Outturn Calculator browser regression tests against the isolated Preview
         run: node tests/tea-outturn-calculator.browser.mjs
+        env:
+          BASE_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Run Sourdough Calculator browser regression tests against the isolated Preview
+        run: node tests/sourdough-calculator.browser.mjs
         env:
           BASE_URL: ${{ steps.preview.outputs.preview_url }}
 
@@ -230,6 +238,54 @@ jobs:
           }
           if (failed) {
             console.error('Tea Outturn page did not meet the preview Lighthouse quality thresholds.');
+            process.exitCode = 1;
+          }
+          NODE
+      - name: Run mobile Lighthouse audit for Sourdough Calculator
+        run: |
+          export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          npx lighthouse "$PREVIEW_URL/sourdough-calculator/" --only-categories=performance,accessibility,best-practices,seo --skip-audits=is-crawlable --output=json --output-path=/tmp/sourdough-mobile-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Run desktop Lighthouse audit for Sourdough Calculator
+        run: |
+          export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          npx lighthouse "$PREVIEW_URL/sourdough-calculator/" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --skip-audits=is-crawlable --output=json --output-path=/tmp/sourdough-desktop-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Enforce Sourdough Calculator Lighthouse quality thresholds
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const profiles = [
+            {name:'Mobile', path:'/tmp/sourdough-mobile-lighthouse.json', minimums:{performance:0.80, accessibility:0.95, 'best-practices':0.95, seo:0.95}},
+            {name:'Desktop', path:'/tmp/sourdough-desktop-lighthouse.json', minimums:{performance:0.90, accessibility:0.95, 'best-practices':0.95, seo:0.95}}
+          ];
+          let failed = false;
+          for (const profile of profiles) {
+            const report = JSON.parse(fs.readFileSync(profile.path, 'utf8'));
+            const categories = report.categories;
+            const audits = report.audits;
+            const score = key => Math.round((categories[key]?.score ?? 0) * 100);
+            const metric = key => audits[key]?.displayValue ?? 'not reported';
+            for (const [key, minimumScore] of Object.entries(profile.minimums)) {
+              const actual = score(key);
+              const minimum = Math.round(minimumScore * 100);
+              const pass = actual >= minimum;
+              if (!pass) failed = true;
+              console.log(profile.name + ' ' + key + ': ' + actual + '/100 (minimum ' + minimum + ') ' + (pass ? 'PASS' : 'FAIL'));
+              if (!pass) {
+                const refs = categories[key]?.auditRefs ?? [];
+                const issues = refs.map(ref => ({id:ref.id, audit:audits[ref.id]}))
+                  .filter(item => item.audit && item.audit.score !== null && item.audit.score < 1)
+                  .map(item => item.id + ': ' + item.audit.title + (item.audit.displayValue ? ' — ' + item.audit.displayValue : ''));
+                if (issues.length) console.log(profile.name + ' ' + key + ' findings: ' + issues.join(' | '));
+              }
+            }
+            console.log(profile.name + ' lab metrics: LCP=' + metric('largest-contentful-paint') + ', CLS=' + metric('cumulative-layout-shift') + ', TBT=' + metric('total-blocking-time') + ', FCP=' + metric('first-contentful-paint'));
+          }
+          if (failed) {
+            console.error('Sourdough Calculator did not meet preview Lighthouse quality thresholds.');
             process.exitCode = 1;
           }
           NODE

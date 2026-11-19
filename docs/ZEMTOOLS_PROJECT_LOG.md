@@ -2194,3 +2194,14 @@ Compare future candidates on US search volume and trends, KD, CPC, Google Ads co
 - Continue cross-category research. The exact Deck Joist volume and KD must remain marked unknown until a free source supplies the exact phrase. No paid metrics or paid SERP calls were used.
 - Full report: `docs/research/DECK_JOIST_FREE_METRIC_RECONSTRUCTION_AND_MATCHED_SCREEN_2026-11-19.md`.
 - **Lock:** no Deck Joist page edits, no new code/page/content/metadata/internal links/category/sitemap/production changes. Research only.
+
+
+## 2026-11-19 — Sourdough Workbench Phase 1 implementation (PR #119)
+
+- User approved implementation of the Sourdough Calculator opportunity. Work is isolated on `feature/sourdough-workbench-phase1`; PR #119 is open for review.
+- New `sourdough-engine.js` provides browser/Node shared calculation functions for recipe building, existing-recipe checking and starter-feeding ratios, with gram-based internal calculations and g/kg/oz/lb input/display units.
+- New `sourdough-calculator/index.html` provides Build Recipe, Check Recipe and Starter Feeding modes, true hydration with starter-flour/water decomposition, flour blends, optional ingredient moisture, target dough/loaf scaling, copy/share/print and explanatory formula content.
+- New unit and browser regression tests cover the published 500g / 75% / 100g starter / 2% salt => 885g benchmark, 70% hydration, non-100% starter hydration, flour blends, optional moisture, dough-weight basis, scaling, feeding ratios, URL-share restoration, mobile/tablet/desktop overflow and catalog discovery.
+- Integrated into the central tool catalog, Math & Science category, All Tools collection schema, sitemap and shared-engine manifest. Existing category and SEO regression tests were updated to account for the fifth Math & Science tool and the new page.
+- CI workflows include engine/browser checks and the Cloudflare isolated PR preview smoke + mobile/desktop Lighthouse gates.
+- **Status:** PR #119 is not merged. No production deployment has been performed. Deck Joist remains locked and untouched. Any fixes identified by CI / preview will be made in this feature branch before review.

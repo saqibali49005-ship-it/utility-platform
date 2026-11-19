@@ -33,14 +33,14 @@ try {
     assert.equal(await page.locator('main.wrap h1').innerText(), 'Math & Science Tools');
   });
 
-  await check('All four category cards link to their matching calculators', async () => {
+  await check('All five category cards link to their matching calculators', async () => {
     const cards = page.locator('main.wrap > .grid > .card');
-    assert.equal(await cards.count(), 4);
+    assert.equal(await cards.count(), 5);
     const targets = await cards.evaluateAll(nodes => nodes.map(node => {
       const href = node.querySelector('a.button').getAttribute('href');
       return new URL(href, 'https://zemtools.com/math-science/').pathname;
     }));
-    assert.deepEqual(targets, ['/calculator/', '/time-calculator/', '/business-hours-calculator/', '/tea-outturn-calculator/']);
+    assert.deepEqual(targets, ['/calculator/', '/time-calculator/', '/business-hours-calculator/', '/tea-outturn-calculator/', '/sourdough-calculator/']);
     assert.match(await cards.nth(1).innerText(), /clock-time arithmetic and duration planning/i);
   });
 
@@ -67,7 +67,7 @@ try {
     }
   });
 
-  await check('CollectionPage structured data lists all four calculator URLs', async () => {
+  await check('CollectionPage structured data lists all five calculator URLs', async () => {
     const json = await page.locator('script[type="application/ld+json"]').first().textContent();
     const data = JSON.parse(json);
     assert.equal(data['@type'], 'CollectionPage');
@@ -78,7 +78,8 @@ try {
       'https://zemtools.com/calculator/',
       'https://zemtools.com/time-calculator/',
       'https://zemtools.com/business-hours-calculator/',
-      'https://zemtools.com/tea-outturn-calculator/'
+      'https://zemtools.com/tea-outturn-calculator/',
+      'https://zemtools.com/sourdough-calculator/'
     ]);
   });
 
