@@ -43,7 +43,7 @@ jobs:
   preview:
     if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out pull request
         uses: actions/checkout@v4
@@ -238,6 +238,45 @@ jobs:
           }
           if (failed) {
             console.error('Tea Outturn page did not meet the preview Lighthouse quality thresholds.');
+            process.exitCode = 1;
+          }
+          NODE
+      - name: Run mobile Lighthouse audit for Sourdough Calculator
+        run: |
+          export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          npx lighthouse "$PREVIEW_URL/sourdough-calculator/" --only-categories=performance,accessibility,best-practices,seo --skip-audits=is-crawlable --output=json --output-path=/tmp/sourdough-mobile-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Run desktop Lighthouse audit for Sourdough Calculator
+        run: |
+          export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          npx lighthouse "$PREVIEW_URL/sourdough-calculator/" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --skip-audits=is-crawlable --output=json --output-path=/tmp/sourdough-desktop-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Enforce Sourdough Calculator Lighthouse quality thresholds
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const profiles = [
+            {name:'Mobile', path:'/tmp/sourdough-mobile-lighthouse.json', minimums:{performance:0.80, accessibility:0.95, 'best-practices':0.95, seo:0.95}},
+            {name:'Desktop', path:'/tmp/sourdough-desktop-lighthouse.json', minimums:{performance:0.90, accessibility:0.95, 'best-practices':0.95, seo:0.95}}
+          ];
+          let failed = false;
+          for (const profile of profiles) {
+            const report = JSON.parse(fs.readFileSync(profile.path, 'utf8'));
+            const categories = report.categories;
+            const score = key => Math.round((categories[key]?.score ?? 0) * 100);
+            const rows = Object.keys(profile.minimums).map(key => {
+              const actual = score(key);
+              const minimum = Math.round(profile.minimums[key] * 100);
+              const pass = actual >= minimum;
+              if (!pass) failed = true;
+              return {category:key, score:actual, minimum, pass};
+            });
+            console.log(profile.name + ' Sourdough Lighthouse: ' + rows.map(r => r.category + ' ' + r.score + '/100 (min ' + r.minimum + ')').join(' | '));
+          }
+          if (failed) {
+            console.error('Sourdough Calculator did not meet its preview Lighthouse quality thresholds.');
             process.exitCode = 1;
           }
           NODE
