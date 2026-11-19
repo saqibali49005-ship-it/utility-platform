@@ -76,6 +76,18 @@ try {
     assert.ok(Math.abs(starterTarget * 28.349523125 - 200) < 1e-5);
   });
 
+  await check('Optional ingredient amount labels update when input units change', async () => {
+    await fresh();
+    await page.locator('#addBuildExtra').click();
+    const row = page.locator('#buildExtraRows .extra-row').last();
+    await row.locator('[data-extra-name]').fill('Milk');
+    await row.locator('[data-extra-amount]').fill('100');
+    await page.locator('#buildUnit').selectOption('oz');
+    const converted = Number(await row.locator('[data-extra-amount]').inputValue());
+    assert.ok(Math.abs(converted * 28.349523125 - 100) < 1e-5);
+    assert.equal(await row.locator('label').nth(1).innerText(), 'Amount (oz)');
+  });
+
   await check('Build recipe reproduces the 500g / 75% / 100g starter / 2% salt benchmark exactly', async () => {
     await fresh();
     await page.locator('#buildForm button[type="submit"]').click();
