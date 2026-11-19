@@ -595,3 +595,20 @@ The free web reader successfully provided source content for Paige, busybusy, Ca
 **Competitor gate remains BLOCKED / NOT PASSED.** This free-path numerical benchmark improves the evidence base and helps specify the missing U.S. conductor ladder, but it does not satisfy the exact live Google SERP and live competitor form-submission requirements. These gates must not be marked complete by substituting search snippets or formula reproductions.
 
 No implementation, content/metadata, sitemap, main-branch or production change was made.
+
+## Addendum — Direct free-reader inspection of supplied competitor pages (20 November 2026)
+
+A further pass used the free web reader on the supplied live-page URLs where reachable:
+
+- **Paige Electric**: The page exposes voltage presets of 120/240/480 V, single/three-phase, current, one-way feet and allowed drop, with separate copper/aluminium size outputs. It explicitly limits its own purpose to pump applications in golf courses, landscaping and agriculture. For motors it tells users to use NEC motor table current and apply a 125% basis to a single motor (with largest motor ×125% plus others for multiple motors). It publishes copper/aluminium K constants at 127°F (53°C). This is a use-case-specific voltage-drop sizing tool, not a generic full NEC conductor-selection engine. Source: https://paigeconnected.com/calculators/wiresize-calculator
+- **busybusy**: The inspected page exposes imperial/metric, source voltage, current, single/three-phase, 60/75/90°C insulation, copper/aluminium, raceway/cable/buried/open-air installation, drop limits and one-way distance; results show wire size and voltage at maximum drop. Its own note explicitly says to verify wire ampacity after performing the voltage-drop calculation. This distinction matters: richer inputs do not by themselves prove that ampacity is included in the result. Source: https://busybusy.com/calculators/construction-calculators/wire-size/
+- **Calculator.net**: The page has separate NEC data, estimated resistance and custom resistance/impedance modes; it uses wire material/size, conduit material, power factor, voltage, phase, conductor count, one-way distance and current. This is a detailed voltage-drop calculator for a selected conductor, not a combined ampacity-based wire-size selector. Source: https://www.calculator.net/voltage-drop-calculator.html
+- **Encore Wire**: The page exposes Step 1 for conductor size and OCPD/fuse/breaker, then Step 2 for voltage drop. It expressly identifies its ampacity basis as 2017/2020 NEC table values and discloses that 240.4(D) small-conductor rules and parallel installations are not included in parts of its selection logic. Source: https://www.encorewire.com/products/tools-and-resources/calculators/wire-size-and-voltage-drop-calculator.html
+- **Southwire Re³**: The page exposes Residential and Commercial 60°C/75°C/90°C modes, power factor, AC/DC current type, feet/metres, phase, copper/aluminium, installation, AWG/KCMIL conductor sizes and parallel sets. It offers three distinct operations: minimum conductor size, maximum circuit distance and voltage drop. Its explanatory text says sizing constrains the result by both voltage drop and NEC ampacity. Source: https://www.southwire.com/calculator-vdrop
+- **WireSizeCalculator.net**: A new free-reader attempt against the exact user-supplied HTTP URL timed out. Its earlier page-level audit from the previous research pass remains recorded above; this new attempt did not independently refresh its live page or controls.
+
+### Competitive interpretation
+
+Paige's motor-load guidance, busybusy’s separate ampacity warning, Southwire's explicit combined drop/ampacity sizing, Calculator.net's three impedance modes and Encore's two-step workflow are materially different behaviors. The implementation spec must preserve these distinctions rather than treat all tools as equivalent because their titles contain “wire size calculator”.
+
+The direct reader does not support typing into or submitting interactive forms. Nothing in this addendum is represented as a live Calculate-button test or as verified US Google ranking evidence.
