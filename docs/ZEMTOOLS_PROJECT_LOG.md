@@ -2215,3 +2215,15 @@ Compare future candidates on US search volume and trends, KD, CPC, Google Ads co
 - **Decision: no new candidate passes. No tool selected or approved.** Java Regex remains a conditional lead only; no coding authorization.
 - Full report: `docs/research/ZEMTOOLS_CROSS_CATEGORY_SCREEN_ROUND2_2026-11-19.md`.
 - Research only. Deck Joist remains locked; no page/code/site/sitemap change and no paid services were used.
+
+
+## 2026-11-19 — Cross-category keyword screen, round 3
+
+- Continued free-only research and checked exact task SERPs. Chemical Equation Balancer with Phases has a 10/month US child estimate, but child KD is not displayed and new direct tools already preserve (s), (l), (g) and (aq) state symbols while supporting advanced ionic/redox workflows. No distinct gap was proven.
+- Psychrometric Calculator shows 1,400/month and KD28 in KWS Trends US; its top 10 includes specialist HVAC/psychrometric tools and it is far outside the provisional 10-search proxy.
+- CSS Grid Generator has 3,200/month and KD49; its child variants include 10–20/month but no KD, and existing visual builders already provide responsive layouts, grid areas, breakpoints and Tailwind export.
+- Scientific Notation Calculator has 16,000/month and KD30 with established calculator publishers and major tools in the US top 10.
+- Pool Salt Calculator has 9,900/month and KD20, but is a Home & Construction cross-check with pool-specialist calculators already ranking.
+- **Decision: no candidate passes; no tool selected or approved.** Keep searching outside Home & Construction. Do not treat Ads Competition as organic KD, and do not copy parent metrics to child phrases.
+- Full report: `docs/research/ZEMTOOLS_CROSS_CATEGORY_SCREEN_ROUND3_2026-11-19.md`.
+- Research only. Deck Joist remains locked; no page/code/site/sitemap change and no paid services or credits were used.
