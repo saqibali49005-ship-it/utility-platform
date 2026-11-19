@@ -35,8 +35,12 @@
     return rows.map((row, index) => {
       const name = String(row && row.name || (kind === 'flour' ? 'Flour ' : 'Liquid ') + (index + 1)).trim().slice(0, 48);
       const mass = numeric(row && row.mass, name + ' weight', { min: 0, max: 100000000 });
-      if (kind === 'flour') {
+      if (kind === 'flour-share') {
         const sharePct = numeric(row && row.sharePct, name + ' flour share', { min: 0, max: 100 });
+        return { name: name || 'Flour ' + (index + 1), sharePct };
+      }
+      if (kind === 'flour') {
+        const sharePct = numeric(row && row.sharePct === undefined ? 100 : row.sharePct, name + ' flour share', { min: 0, max: 100 });
         return { name: name || 'Flour ' + (index + 1), mass, sharePct };
       }
       const waterFraction = numeric(row && row.waterFraction, name + ' water fraction', { min: 0, max: 1 });
@@ -60,7 +64,7 @@
     const starterHydrationPct = numeric(x.starterHydrationPct, 'Starter hydration', { min: 0, max: 500 });
     const starterPct = numeric(x.starterPct, 'Starter percentage', { min: 0, max: 100 });
     const saltPct = numeric(x.saltPct, 'Salt percentage', { min: 0, max: 20 });
-    const flours = normaliseRows(x.flours, 'flour');
+    const flours = normaliseRows(x.flours, 'flour-share');
     if (!flours.length || flours.every(row => row.sharePct === 0)) throw new Error('Add at least one flour and give it a share.');
     const shareTotal = sum(flours, 'sharePct');
     if (Math.abs(shareTotal - 100) > 0.001) throw new Error('Flour shares must add up to exactly 100%.');
