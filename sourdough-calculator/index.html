@@ -351,6 +351,7 @@
     if (current >= 6) return;
     const row = document.createElement('div');
     row.className = 'input-row flour-row';
+    row.dataset.flourKey = 'flour-' + (++rowSequence);
     const name = makeField('Flour type', values && values.name || (current === 0 ? 'Bread flour' : ''), 'text');
     name.input.dataset.flourName = '1';
     name.input.maxLength = 50;
@@ -395,11 +396,11 @@
     select.replaceChildren();
     rows.forEach((row, index) => {
       const option = document.createElement('option');
-      option.value = String(index);
+      option.value = row.dataset.flourKey;
       option.textContent = row.querySelector('[data-flour-name]').value.trim() || ('Flour ' + (index + 1));
       select.appendChild(option);
     });
-    if (rows.length) select.value = rows.some((row, index) => String(index) === previous) ? previous : '0';
+    if (rows.length) select.value = rows.some(row => row.dataset.flourKey === previous) ? previous : rows[0].dataset.flourKey;
   }
   function addExtraRow(container, mode, values) {
     if (container.querySelectorAll('.extra-row').length >= 8) return;
@@ -501,6 +502,7 @@
     resultNote.textContent = note;
     shareStatus.textContent = '';
     resultMetrics.replaceChildren();
+    resultArea.querySelectorAll('.scale-result-table').forEach(node => node.remove());
     resultTableHead.replaceChildren();
     resultTableBody.replaceChildren();
     resultTableWrap.hidden = true;
@@ -521,7 +523,7 @@
           starterHydrationPercent: document.getElementById('buildStarterHydration').value,
           saltPercent: document.getElementById('buildSalt').value,
           loafCount: document.getElementById('buildLoaves').value,
-          starterFlourIndex: document.getElementById('buildStarterFlour').value
+          starterFlourIndex: Array.from(document.querySelectorAll('#buildFlourRows .flour-row')).findIndex(row => row.dataset.flourKey === document.getElementById('buildStarterFlour').value)
         },
         flours: getFlours(document.getElementById('buildFlourRows'), 'build'),
         extras: getExtras(document.getElementById('buildExtraRows'))
@@ -618,7 +620,7 @@
       scaleRows.push(['Scaled salt', formatNumber(data.scale.saltGrams, data.unit)]);
       data.scale.extras.forEach(row => scaleRows.push(['Scaled ' + row.name, formatNumber(row.grams, data.unit)]));
       const extraTable = document.createElement('div');
-      extraTable.className = 'result-table-wrap';
+      extraTable.className = 'result-table-wrap scale-result-table';
       const table = document.createElement('table');
       table.className = 'result-table';
       const head = document.createElement('thead');
@@ -665,7 +667,7 @@
       loafCount: fields.loafCount,
       flours: state.flours,
       extras: state.extras,
-      starterFlourIndex: fields.starterFlourIndex
+      starterFlourIndex: Number(fields.starterFlourIndex)
     });
     if (!result.ok) { resultArea.hidden = true; showError('build', result.error.message); return; }
     renderBuild(result.data, state);
@@ -724,7 +726,10 @@
       document.getElementById('buildFlourRows').replaceChildren();
       (state.flours || []).forEach(row => addFlourRow(document.getElementById('buildFlourRows'), 'build', row));
       refreshStarterFlourOptions();
-      if (state.fields.starterFlourIndex !== undefined) document.getElementById('buildStarterFlour').value = String(state.fields.starterFlourIndex);
+      if (state.fields.starterFlourIndex !== undefined) {
+        const selectedRow = document.querySelectorAll('#buildFlourRows .flour-row')[Number(state.fields.starterFlourIndex)];
+        if (selectedRow) document.getElementById('buildStarterFlour').value = selectedRow.dataset.flourKey;
+      }
       document.getElementById('buildExtraRows').replaceChildren();
       (state.extras || []).forEach(row => addExtraRow(document.getElementById('buildExtraRows'), 'build', row));
     } else if (state.mode === 'check') {
