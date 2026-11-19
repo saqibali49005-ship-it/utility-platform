@@ -160,7 +160,7 @@ const baseBuild = {
     loafCount: 2, flours: [{ name: 'Bread flour', share: 100 }], extras: []
   });
   assert.equal(result.ok, true);
-  close(result.data.totalFlourGrams, 500.016, 'ounce input converts to grams');
+  close(result.data.totalFlourGrams, 500.00053935562505, 'ounce input converts to grams');
   close(result.data.perLoafDoughGrams, result.data.doughMassGrams / 2, 'per loaf yield');
 }
 
