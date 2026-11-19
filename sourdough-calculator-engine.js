@@ -75,6 +75,12 @@
       const targetDough = numeric(x.targetAmount, 'Target dough weight', { min: 1, max: 100000000 });
       totalFlour = (targetDough - liquidDry) / (1 + hydrationRatio + saltRatio);
       if (!(totalFlour > 0)) throw new Error('Target dough weight is too small for the selected ingredients.');
+    } else if (x.basis === 'added-flour') {
+      const addedFlourTarget = numeric(x.targetAmount, 'Added flour weight', { min: 1, max: 100000000 });
+      const starterFlourFraction = (starterPct / 100) / (1 + starterHydrationPct / 100);
+      const addedFlourFraction = 1 - starterFlourFraction;
+      if (!(addedFlourFraction > 0)) throw new Error('The selected starter amount leaves no flour to add. Reduce starter percentage or change starter hydration.');
+      totalFlour = addedFlourTarget / addedFlourFraction;
     } else {
       totalFlour = numeric(x.targetAmount, 'Total flour weight', { min: 1, max: 100000000 });
     }
@@ -93,7 +99,7 @@
     }));
 
     return {
-      basis: x.basis === 'total-dough' ? 'total-dough' : 'total-flour',
+      basis: x.basis === 'total-dough' ? 'total-dough' : (x.basis === 'added-flour' ? 'added-flour' : 'total-flour'),
       totalFlour,
       targetHydrationPct: hydrationPct,
       trueHydrationPct: hydrationPct,
