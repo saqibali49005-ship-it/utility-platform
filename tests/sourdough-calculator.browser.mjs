@@ -103,6 +103,21 @@ try {
     assert.match(text, /Total dough weight[\s\S]*985 g/i);
   });
 
+  await check('Dough-weight target basis does not double-count optional ingredient moisture', async () => {
+    await fresh();
+    await page.locator('#buildBasis').selectOption('dough');
+    await page.locator('#buildTarget').fill('985');
+    await page.locator('#addBuildExtra').click();
+    const row = page.locator('#buildExtraRows .extra-row').last();
+    await row.locator('[data-extra-name]').fill('Milk');
+    await row.locator('[data-extra-amount]').fill('100');
+    await row.locator('[data-extra-water]').fill('87');
+    await page.locator('#buildForm button[type="submit"]').click();
+    const text = await page.locator('#resultArea').innerText();
+    assert.match(text, /Total dough weight[\\s\\S]*985 g/i);
+    assert.match(text, /Milk[\\s\\S]*100 g/i);
+  });
+
   await check('Dough-weight target basis solves the same base recipe correctly', async () => {
     await fresh();
     await page.locator('#buildBasis').selectOption('dough');
