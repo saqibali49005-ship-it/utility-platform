@@ -538,7 +538,7 @@ try {
 
   await check('Per-size manufacturer R/X table finds the smallest passing listed conductor', async () => {
     await setFixture({
-      method: 'manual', manualInputMode: 'table', manualTable: '10 AWG,1.24,0.062\n8 AWG,0.7780,0.0520',
+      method: 'manual', manualInputMode: 'table', manualTable: 'Size,Resistance,Reactance\n10 AWG,1.24,0.062\n8 AWG,0.7780,0.0520',
       task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, pf: 0.9
     });
     assert.equal(await value('recommended'), '8 AWG');
@@ -584,6 +584,18 @@ try {
     await fill('manualTable', '8 AWG,not-a-number,0.052');
     await page.locator('#calculateBtn').click();
     assert.match(await value('status'), /resistance must be positive/i);
+  });
+
+  await check('Per-size manufacturer R/X table preserves a voltage-rise warning for leading PF', async () => {
+    await setFixture({
+      method: 'manual', manualInputMode: 'table', manualTable: '8 AWG,0.01,0.5',
+      task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 10, length: 100, unit: 'ft', target: 3, pf: 0.8
+    });
+    await page.locator('#manualPfDirection').selectOption('leading');
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('resultLabel'), /Voltage-rise estimate only/i);
+    assert.match(await value('status'), /voltage rise/i);
+    assert.doesNotMatch(await value('status'), /smallest listed manufacturer-table conductor/i);
   });
 
   // Independent 20-case benchmark matrix. Each fixture holds a selected
