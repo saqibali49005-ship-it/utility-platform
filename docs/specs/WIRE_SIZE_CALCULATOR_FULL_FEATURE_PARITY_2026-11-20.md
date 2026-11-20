@@ -357,3 +357,10 @@ Automated browser checks added for template download, CSV import/calculation, UT
 The manual R/X workflow now lets the user choose **Ω / 1000 ft** or **Ω / km** for both single-conductor values and per-size tables. Imported CSV/TSV and pasted rows use the selected unit, and the result assumptions report the source unit plus the normalized internal Ω / 1000 ft values. The conversion is based on 1000 ft = 304.8 m = 0.3048 km, so an Ω/km value is multiplied by 0.3048 before calculation.
 
 A regression fixture compares equivalent R/X values expressed in both unit systems and requires the same displayed voltage drop. This is a workflow improvement for metric cable datasheets; it does not validate the source manufacturer's data or change the simplified steady-load impedance model. Fresh CI for the latest commit is required before marking the feature as verified.
+
+
+### R/X unit selector visibility regression — 20 November 2026
+
+The first CI run after adding the Ω/km selector exposed a UI-state defect: the shared input-unit control had been nested inside the single-pair-only field group. Selecting table mode hid the selector, so every table-mode fixture timed out while trying to select its units. The 20-case published-equation benchmark and the existing single-pair checks still passed in that run, while 11 table/workflow checks failed at the hidden control before their calculations ran.
+
+The selector has been moved to the common manual-impedance section, above the single-pair/table conditional panels. Both modes now use the same selected unit and normalize inputs to Ω/1000 ft. Fresh Foundation and isolated-preview workflows were started on the correction commit; this note records the diagnosis/fix, not a passing rerun.
