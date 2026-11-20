@@ -138,23 +138,26 @@ The following practical workflows are now present in the isolated feature-branch
 - Copper / aluminium comparison for the common case: 8 AWG Cu and 6 AWG EC 1350 Al.
 - Mobile viewport: 390 px, 390 px document scroll width, no overflow after shared stylesheets loaded.
 
-### Regression result — do not misstate
-- Foundation Check **#1425**: dedicated **Run wire-size calculator browser regression tests** step #26 completed **SUCCESS** after the signed voltage-rise correction.
-- The sitewide responsive/navigation browser audit step #23 also completed **SUCCESS** on the same source revision.
-- The full Foundation workflow subsequently reached the separate GA4 preview-domain policy test at step #27; its final result is a separate sitewide gate and must not be conflated with the Wire Size test.
-- Two additional formula-derived Paige benchmark checks were then added to the browser suite; they are awaiting the next Foundation rerun. Do not describe those new fixtures as tested until that run reports success.
+### Regression result — latest verified checkpoint
+
+- Foundation Check **#1429** completed with overall **SUCCESS** on commit `e70350231583ef9cab43f9c9831a414b02052a93`.
+- Dedicated **Run wire-size calculator browser regression tests** step **#26** completed successfully. The checked suite contains 31 named calculator checks, including the two Paige formula-derived copper fixtures, the separate Paige aluminium observation, signed voltage-rise behavior, Copy summary and Print/PDF.
+- Sitewide responsive/navigation browser audit step **#23** completed successfully on the same page revision.
+- Cloudflare review preview build/deployment succeeded for page commit `e703502`. Production deploy job was **skipped**.
+- A follow-up test-only commit `8b09cb58b8d24029d91abd018e9ffaf06b709f1e` adds a regression for programmatic labels on 21 calculator fields, accessible action-button names and polite result announcements. At the time of this update, no CI run is yet returned for that new commit; do **not** mark this additional accessibility test green until it is executed.
+- The page source itself was not changed by the follow-up test-only commit, so the latest page preview remains the successful `e703502` deployment.
 
 ### Competitor parity boundary
 This feature work closes practical voltage-drop workflows but does not yet match Southwire's code-based ampacity selection or NEC-specific residential/commercial modes. It also does not implement Paige's NEC motor-table / 125% motor-load guidance. These are intentionally excluded pending licensed/traceable data, jurisdiction and edition handling, permission for use and qualified electrical engineering review. Voltage-drop pass/fail is not a code compliance or safety check.
 
 ### Next execution order — updated 20 November 2026
-1. **Dedicated regression:** #1425 passed the 29-check Wire Size browser suite; two further Paige-derived fixtures have now been added and require the next CI run.
-2. **Responsive review:** the #1425 sitewide responsive/navigation browser step passed, including the calculator route. The new preview deployment must still be confirmed against the updated PR head before this gate is closed.
-3. **Competitor checks:** Southwire DC, aluminium and reactance cases are recorded from live observations; Paige published-formula fixtures are now added for single-phase copper and balanced three-phase copper. The live Paige aluminium observation is kept separate from its formula-derived circular-mil threshold. Omni's published-formula/live-UI temperature discrepancy remains unresolved and must not be represented as parity.
-4. **Model audit:** the signed voltage-rise pass bug has been fixed; the UI, copied summary and regression test now distinguish a negative voltage change. Reactance geometry, equal-sharing parallel assumptions and generic material references remain explicitly approximate.
-5. **External Phase B dependency:** NEC ampacity/code-sizing is blocked by licensed/traceable tables, adopted AHJ edition scope, written data-use permission and qualified engineering review. It is not safe to fabricate this data or declare code compliance.
-6. Keep PR #122 draft for user review. No merge or production deployment without separate explicit approval.
 
+1. **New accessibility regression:** commit `8b09cb58b8d24029d91abd018e9ffaf06b709f1e` adds a single browser check for accessible field labels, action-button names and result announcements. Its CI result is pending; verify this before calling the test suite fully green at the current head.
+2. **Preview review:** the latest calculator page source is commit `e703502`, with successful Cloudflare preview build/deployment and a passing 390 px no-overflow regression. The subsequent commit changes tests only, not the page.
+3. **Competitor checks:** Southwire DC, aluminium and reactance observations are recorded. Paige's published-equation copper fixtures are now included in the passing 31-check suite; its aluminium UI/formula difference remains explicitly unresolved. Omni's published-formula/live-UI temperature discrepancy remains unresolved. Do not tune the model to a competitor's isolated output without a traceable technical basis.
+4. **Model limits:** generic material references, equivalent-radius reactance and equal-current-sharing parallel sets remain disclosed approximations. The tool is a voltage-drop planning calculator, not a cable product selector or safety certification.
+5. **External Phase B dependency:** NEC ampacity/code sizing remains blocked by licensed/traceable data, adopted AHJ edition scope, written data-use permission and qualified engineering review. Do not add those calculations before the gate is satisfied.
+6. Keep PR #122 **open/draft** for user review. No merge, main-branch change or production deployment without separate explicit approval.
 
 ### Leading/lagging power-factor handling — latest update
 
