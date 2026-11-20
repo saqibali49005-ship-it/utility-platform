@@ -261,7 +261,7 @@ function detectManualTableDelimiter(line){
     if(ch==='"'){quoted=!quoted;continue;}
     if(!quoted&&Object.prototype.hasOwnProperty.call(counts,ch))counts[ch]++;
   }
-  return ['\\t',';',','].sort(function(a,b){return counts[b]-counts[a];})[0]||',';
+  return ['\t',';',','].sort(function(a,b){return counts[b]-counts[a];})[0]||',';
 }
 function splitManualTableRow(line,delimiter){
   const columns=[];let field='',quoted=false,malformed=false;
@@ -296,7 +296,7 @@ function parseManualImpedanceTable(){
     if(!candidate){errors.push('Line '+(index+1)+': '+columns[0]+' is not a supported size in the selected standard.');return;}
     const parseValue=function(value){
       const raw=value.trim();
-      const decimalComma=(delimiter===';'||delimiter==='\\t')&&/^[+-]?\\d+,\\d+(?:[eE][+-]?\\d+)?$/.test(raw);
+      const decimalComma=(delimiter===';'||delimiter==='\t')&&/^[+-]?\d+,\d+(?:[eE][+-]?\d+)?$/.test(raw);
       return Number(decimalComma?raw.replace(',','.'):raw);
     };
     const resistance=parseValue(columns[1]),reactance=parseValue(columns[2]);
