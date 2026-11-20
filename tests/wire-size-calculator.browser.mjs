@@ -577,7 +577,7 @@ try {
       buffer:Buffer.from(csv,'utf8')
     });
     await page.waitForFunction(()=>/Loaded 2 valid conductor row/.test(document.querySelector('#manualTableImportStatus').textContent));
-    assert.equal(await page.locator('#manualTable').inputValue(),csv);
+    assert.equal(await page.locator('#manualTable').inputValue(),csv.replace(/\r\n/g,'\n'));
     await page.locator('#calculateBtn').click();
     assert.equal(await value('recommended'),'8 AWG');
     assert.match(await value('resultAssumptions'),/Manufacturer R: 0\.778/);
