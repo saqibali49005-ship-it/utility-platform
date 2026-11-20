@@ -2511,3 +2511,13 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Paige's live common single-phase case also returned **6 AWG aluminium**. A separate live Paige three-phase submission returned blank dashes, so it is not treated as a verified competitor result.
 - An Omni live DC interaction did not produce a trustworthy gauge/result reconciliation in the browser run and is not used as evidence. Omni's published page does state its field is allowable voltage drop in volts and documents DC/single-phase and three-phase formulas with temperature correction; use matched absolute-voltage inputs only after the interactive fixture can be reliably controlled.
 - **Foundation Check #1404:** dedicated **Run wire-size calculator browser regression tests** step completed successfully. The overall Foundation Check was still running other sitewide tool regression tests at the checkpoint, so its final workflow conclusion remains pending.
+
+### 2026-11-20 — Full parity workstream validation checkpoint
+
+- Latest completed Foundation Check: **#1404 — SUCCESS (53/53 steps, 0 failures)**.
+- Dedicated **Run wire-size calculator browser regression tests** step #29: **SUCCESS** on the latest code/test commit.
+- PR workflow run #636: configuration validation and isolated Cloudflare preview succeeded; `deploy` job was **skipped**, and no production deployment ran.
+- Isolated review alias: `https://feature-wire-size-calculator.zemtools-review.pages.dev/wire-size-calculator/`.
+- Final 390 px mobile browser check after stylesheets loaded: viewport 390 px, document/body scroll width 390 px, no overflowing elements; all new controls present (target unit, parallel sets, PF direction, advanced reactance, copper/aluminium comparison, selected-size and maximum-distance fields).
+- The page, browser tests, full competitor parity scope and this progress record are contained in PR #122 on the isolated feature branch. PR #122 remains open and draft; main and production are unchanged.
+- Remaining gap is deliberately code-specific: NEC ampacity/current-carrying capacity, 60/75/90°C ampacity tables, installation/ambient/grouping corrections, continuous-load and motor-table sizing, OCPD, grounding, short-circuit and terminal permissions. Do not advertise full Southwire NEC feature parity until licensed/traceable standard data, AHJ edition handling, written data-use permission and qualified electrical review are available.
