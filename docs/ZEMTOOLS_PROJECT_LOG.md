@@ -2390,3 +2390,15 @@ This section supersedes the earlier in-progress notes above. It records the fina
 - **Phase 1 implementation and isolated-preview validation are complete.**
 - This is not production approval. No production merge or deployment has occurred.
 - Next release step is user review of the exact isolated preview and explicit approval. Until then leave PR #118 open and leave `main` and `zemtools.com` untouched.
+
+
+### 2026-11-20 — Wire Size Calculator Option A implementation
+
+- User-provided task-specific authorization was verified privately. The confidential authorization value is not recorded in this repository.
+- Implementation is isolated to `feature/wire-size-calculator-option-a-2026-11-20`; no production deployment or main-branch change has occurred.
+- Updated `wire-size-calculator/index.html` with separate minimum-size and existing-conductor-check tasks; U.S. AWG/KCMIL and Metric size standards; current and real-power load modes; PF validation; copper and EC 1350 aluminium reference properties; temperature correction; solid and provisional Class B/C construction assumptions; and explicit resistance-only AC limitations.
+- Updated `tests/wire-size-calculator.browser.mjs` with engineering fixtures A–F, unit equivalence, PF boundaries, temperature/construction/material behavior, invalid-input states and mobile overflow checks.
+- Fixture calculations A–D were independently recalculated against the approved generic model and match the expected conductor selections within the specified display tolerance.
+- Browser regression tests have been authored but **have not yet been executed** in the repository's browser-test environment. Live same-input submissions to competitor calculators also remain outstanding.
+- The result is a voltage-drop planning estimate only. It does not implement ampacity, NEC compliance, overcurrent protection, derating, grounding or short-circuit checks.
+- Next gates: execute browser regression and foundation checks, inspect the isolated preview across mobile/desktop, compare live competitor outputs where accessible, then request user review. No merge or production deployment without separate explicit approval.
