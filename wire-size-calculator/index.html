@@ -540,21 +540,23 @@ function buildResultSummary(){
   ];
   return rows.join('\n');
 }
+function fallbackCopySummary(summary){
+  const area=document.createElement('textarea');
+  area.value=summary;area.setAttribute('readonly','');
+  area.style.position='fixed';area.style.opacity='0';area.style.pointerEvents='none';
+  document.body.appendChild(area);area.select();
+  const copied=document.execCommand('copy');area.remove();
+  if(!copied)throw new Error('Clipboard access is not available in this browser.');
+}
 async function copyResultSummary(){
   const status=$('resultActionStatus');
   try{
     const summary=buildResultSummary();
     if(!$('recommended').textContent||$('recommended').textContent==='—')throw new Error('Calculate a result first.');
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      await navigator.clipboard.writeText(summary);
-    }else{
-      const area=document.createElement('textarea');
-      area.value=summary;area.setAttribute('readonly','');
-      area.style.position='fixed';area.style.opacity='0';area.style.pointerEvents='none';
-      document.body.appendChild(area);area.select();
-      const copied=document.execCommand('copy');area.remove();
-      if(!copied)throw new Error('Clipboard access is not available in this browser.');
-    }
+      try{await navigator.clipboard.writeText(summary);}
+      catch(_){fallbackCopySummary(summary);}
+    }else{fallbackCopySummary(summary);}
     status.textContent='Result summary copied.';
   }catch(error){status.textContent=error.message||'Could not copy the result summary.';}
 }
