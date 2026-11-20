@@ -2580,3 +2580,17 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Manual mobile rendered preview at 390 px: full body content loaded; document and body width 390 px; no overflowing elements; copy, print, calculate, target, parallel, PF direction and reactance controls are present.
 - Manual Copy/Print rendered preview: **Result summary copied** status; copied text includes selected 8 AWG and complete calculation assumptions; Print action invokes the browser print flow; persistent `@media print` CSS is present after header initialization.
 - The earlier #1414 26-pass/2-fail state is historical and superseded by #1420/#1421 dedicated wire test successes. The source HTML truncation caused by an intermediate CSS relocation was caught before release, and the page has been restored and reverified. No production deploy or merge has occurred.
+
+### 2026-11-20 — Technical model audit and voltage-rise correction
+
+- Reviewed the model against Schneider Electric's published single-phase and balanced three-phase voltage-drop equations; the current two-wire / √3 three-phase path factors and first-order \(R\cos\varphi + X\sin\varphi\) structure are consistent with that planning-level formula.
+- Copper \(\rho_{20}=0.017241\ \Omega\cdot mm^2/m\) matches the NIST IACS reference. Aluminium \(\rho_{20}=0.028172\ \Omega\cdot mm^2/m\) corresponds to the ASTM B230/B230M-22 average 61.2% IACS 1350-H19 value. Both remain generic references; actual cable/temper/product datasheets take precedence.
+- Clarified the UI label for the aluminium reference as 61.2% IACS average and strengthened the optional reactance disclaimer: the estimate uses equivalent solid-round radius and user geometry, not strand-specific GMR or exact manufacturer cable construction/impedance.
+- **Bug found and fixed:** with leading PF and advanced reactance, the approximation can predict a negative voltage change (voltage rise). The old candidate pass check incorrectly permitted a negative value to meet a maximum-drop target. Candidate pass now requires a non-negative drop; UI metrics switch to Voltage Rise and display a warning/no sizing recommendation, and the copied summary identifies the signed voltage change.
+- Added a regression fixture using a leading-PF / large-conductor / wide-spacing case to assert that a negative voltage change is never reported as a passing drop. Added summary text assertion.
+- Corrected the hero intro to describe all three supported tasks: minimum size, selected-conductor voltage-drop check and maximum one-way distance.
+- Reordered Foundation Check so the dedicated Wire Size browser suite executes before the unrelated GA4 preview-domain test. The GA4 policy test is unchanged and remains a separate sitewide gate.
+- External formula/data references recorded in the master plan: Schneider Electric Electrical Installation Guide; NIST Circular 31; ASTM B230/B230M-22 table; Okonite 2025 Electrical Handbook.
+- Latest rerun status is pending after these corrections. PR #122 remains draft, isolated preview only; no main-branch merge or production deployment.
+
+**Remaining limits:** competitor formula parity is not proven for all inputs/cable constructions; manufacturer-specific resistance/impedance values and exact electrical design review are not available in this generic model. NEC ampacity, AHJ edition handling and code compliance remain blocked by the separately documented licensed-data and qualified-review gate.
