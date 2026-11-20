@@ -55,6 +55,29 @@ async function setFixture(options) {
 try {
   await page.goto(baseUrl + '/wire-size-calculator/', { waitUntil: 'domcontentloaded' });
 
+  await check('Unified header CSS loads before shared header initialization and reserves stable geometry', async () => {
+    const resources = await page.evaluate(() => performance.getEntriesByType('resource').map(entry => ({
+      name: entry.name, startTime: entry.startTime
+    })));
+    const headerCss = resources.find(entry => entry.name.includes('/master-header.css?v=20261115-tap-highlight-1'));
+    const sharedUi = resources.find(entry => entry.name.includes('/master-ui.js?v=20261114-shell-final'));
+    assert.ok(headerCss, 'shared header stylesheet should be requested from the document head');
+    assert.ok(sharedUi, 'shared UI script should be present');
+    assert.ok(headerCss.startTime < sharedUi.startTime, 'header CSS should start loading before master-ui.js rebuilds the header');
+    assert.ok(await page.locator('header.site-header[data-zem-unified="1"]').count() === 1, 'shared header should finish initialization');
+    assert.equal(await page.locator('header.site-header .mobile-nav').evaluate(el => getComputedStyle(el).display), 'none');
+    const desktopHeight = await page.locator('header.site-header').evaluate(el => el.getBoundingClientRect().height);
+    assert.ok(desktopHeight >= 70 && desktopHeight < 100, 'desktop header should retain its reserved layout height');
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobile = await page.locator('header.site-header').evaluate(el => ({
+      height: el.getBoundingClientRect().height,
+      mobileNav: getComputedStyle(el.querySelector('.mobile-nav')).display
+    }));
+    assert.ok(mobile.height >= 60 && mobile.height < 85, 'mobile header should retain its reserved layout height');
+    assert.equal(mobile.mobileNav, 'none', 'mobile navigation should not occupy layout until opened');
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
   await check('Page loads with canonical URL and all three calculator tasks', async () => {
     assert.match(await page.title(), /Wire Size/i);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://zemtools.com/wire-size-calculator/');
