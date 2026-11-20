@@ -125,16 +125,13 @@
 </section>
 
 <section class="card">
-<h2>Worked example: a 48 V DC battery cable run</h2>
-<p>For a simple planning example, use the calculator's default values: 48 V DC, 60 A, a 5 m one-way run, copper conductor and a 2% voltage-drop target. These are example inputs, not a recommendation for a particular installation.</p>
+<h2>Worked example: 120 V single-phase, 20 A</h2>
+<p>For the stated model assumptions—100 ft one-way, copper, 75°C, Class B/C stranded estimate, PF 1.00 and a 3% voltage-drop target—the smallest passing U.S. candidate is 8 AWG.</p>
 <ul>
-<li><strong>Allowed voltage drop:</strong> 2% of 48 V = 0.96 V.</li>
-<li><strong>Calculated minimum cross-sectional area:</strong> approximately 10.78 mm² using the calculator's fixed copper-resistance model.</li>
-<li><strong>Next size in the calculator's metric size list:</strong> 16 mm².</li>
-<li><strong>Estimated drop at 16 mm²:</strong> approximately 0.65 V, or 1.35% of 48 V.</li>
+<li><strong>10 AWG:</strong> approximately 4.96 V drop (4.13%), so it exceeds the target.</li>
+<li><strong>8 AWG:</strong> approximately 3.12 V drop (2.60%), so it meets the selected voltage-drop target.</li>
 </ul>
-<p>The example shows why the calculator rounds up to a listed metric size that meets the selected voltage-drop target under its model. It does <strong>not</strong> prove that the cable's current-carrying capacity, fuse, terminals or installation are suitable.</p>
-</section>
+<p>This is a voltage-drop-only illustration. It does not establish ampacity suitability or a final cable specification.</p></section>
 
 <section class="card">
 <h2>What this voltage-drop estimate does not model</h2>
@@ -314,6 +311,7 @@ function renderComparison(input,selected,list){
 }
 function render(input,result,list,isNoPass){
   $('recommended').textContent=result.conductor.name;
+  $('resultLabel').textContent=isNoPass?'Largest supported conductor (does not pass)':task==='check'?'Conductor being checked':'Selected conductor';
   $('recommendedSub').textContent='Nominal area: '+fmt(result.area,3)+' mm² · '+currentStandard();
   $('dropPct').textContent=fmt(result.dropPct,3)+'%';
   $('dropV').textContent=fmt(result.dropV,3)+' V';
