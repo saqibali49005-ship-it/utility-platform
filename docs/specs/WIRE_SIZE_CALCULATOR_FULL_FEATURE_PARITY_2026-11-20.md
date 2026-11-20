@@ -55,6 +55,7 @@ This does **not** claim formula parity for every cable product or an exact copy 
 - Parallel conductor sets, shown as a planning assumption and included in equivalent resistance/loss.
 - Optional advanced AC reactance estimate:
   - User supplies 50/60 Hz frequency.
+  - User selects leading or lagging power-factor direction; this sets the sign of the X × sinφ component. Lagging is the default assumption.
   - Single-phase: center-to-center spacing for the two current-carrying conductors.
   - Three-phase: AB, BC and CA center-to-center spacings; geometric mean distance is calculated.
   - Uses a documented approximate spacing/radius equation. Result is labelled an estimate, not manufacturer impedance or NEC table data.
@@ -124,7 +125,7 @@ The following practical workflows are now present in the isolated feature-branch
 - [x] Copper and EC 1350 aluminium model; side-by-side minimum-size comparison.
 - [x] Temperature correction and declared solid/reference or provisional Class B/C construction factor.
 - [x] Parallel sets with equal-sharing assumption and per-set current.
-- [x] Optional 50/60 Hz AC reactance approximation using user-provided conductor spacing / three-phase GMD.
+- [x] Optional 50/60 Hz AC reactance approximation using user-provided conductor spacing / three-phase GMD and leading/lagging PF direction.
 - [x] Nominal area and equivalent solid-round diameter outputs; drop V/%, load-end voltage, estimated I²R loss.
 - [x] Invalid input, no-supported-size-passes and mode-specific result states.
 
@@ -149,3 +150,16 @@ This feature work closes practical voltage-drop workflows but does not yet match
 4. Run additional normalized competitor fixtures: DC low voltage, 3-phase, aluminium, temperature sweep and reactance; save inputs/outputs and competitor assumptions.
 5. Conduct a safety/accuracy audit of the R/X approximation, parallel-set assumptions, AWG geometry and resistance-model provenance before calling the practical voltage-drop scope complete.
 6. Keep PR #122 draft for user review. No merge or production deployment without separate explicit approval.
+
+
+### Leading/lagging power-factor handling — latest update
+
+The optional reactance model now exposes **Lagging (inductive)** and **Leading (capacitive)** direction. For the simplified AC voltage-drop term, the X × sinφ component is added for lagging and subtracted for leading. It is only used when advanced reactance is enabled; otherwise X=0 and PF direction has no effect.
+
+Latest isolated preview check (8 AWG, 120 V, 20 A, 100 ft, PF 0.90, 60 Hz, entered spacing 0.45 in):
+- Lagging: 2.893 V / 2.411%.
+- Leading: 2.717 V / 2.264%.
+- Reactance: 0.0505 Ω/1000 ft.
+- Returning to resistance-only mode cleared the reactance output row.
+
+A regression assertion has been added for the leading/lagging directional relationship. Foundation Check run #1404 for the latest code/test work is still in progress; do not mark the expanded suite green before its wire-size test step passes.
