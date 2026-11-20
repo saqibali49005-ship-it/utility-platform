@@ -2893,3 +2893,45 @@ The Omni-profile ten-case browser assertions and bounded recovery/step-timeout c
 - Expanded the existing internal-link browser regression to check the All Tools route and verify that Energy & Electrical, All Tools and Conduit Fill links all resolve to the canonical Wire Size URL with descriptive visible link text. Suite remains 104 checks.
 - Changed files: energy-electrical/index.html, tools/index.html, tests/wire-size-calculator.browser.mjs. No calculator formula/source changes.
 - Link-text update commits: e139a86d13ae5fc0e0a3730ebb84e06dad3f387d, 84f5c51abb36919957e1e9e7bac8177ff2f6f0f5, d941f31dbfef312ff2b123bd3e57daef432670cc. New-head Foundation/preview verification required.
+
+## Permanent all-tools quality standard and bypass-code release boundary — 21 November 2026
+
+### User's permanent instruction
+
+- Apply the same maximum-practical quality effort to **every existing calculator/tool page and every future new tool page**. The Wire Size Calculator journey is the reference for depth of investigation and execution, not a one-off exception. Do not give a new or existing page a lighter review merely because it is older, smaller, or already indexed.
+- The goal is to make each product/page as genuinely competitive, useful, accurate, discoverable and polished as can be achieved with available free methods and legitimate sources. 'Top 3' is an ambition/competitive benchmark, never a guaranteed Google ranking.
+- User states that the sitewide broken-link, internal-link and backlink/off-page work previously raised in discussion had already been completed earlier. Treat that as existing project history; **do not re-suggest or repeat generic versions of those tasks**. Before reopening any such task, inspect the master log, prior PRs/commits and current evidence. If a fresh audit surfaces a possible recurrence, first distinguish a real regression from stale crawl data, crawler path-resolution behaviour or an already-fixed issue. Record only a reproducible, current gap.
+- Preserve the existing zero-paid rule: no paid SEO credits, paid keyword/SERP/backlink APIs, subscriptions, trials, upgrades or paid crawlers. Use connected free first-party data, public documentation/research, repository inspection and free CI/browser tools. Mark metrics not verifiable on free sources as unknown; never invent them.
+
+### Per-page 0–100 completion dossier (work-completion score, not a ranking score)
+
+For every existing and future tool, create or maintain a page-specific evidence record covering all applicable items below. A page is not '100% complete' merely because it is indexed, has a 100 Lighthouse SEO score, or has passed functionality tests:
+
+1. **Intent and competition:** define one primary query/intent owner and supporting cluster; inspect current organic SERP and relevant capable competitors; compare page type, user task, useful content and genuine differentiators. Record what is observed, estimated, unknown or not applicable.
+2. **On-page quality:** unique, accurate title/H1/meta; aligned social metadata; useful introduction, clear instructions, original worked examples, formula/methodology and limitations; helpful FAQs only where they answer real user questions; avoid keyword stuffing, unsupported claims, duplicate intent and thin copy.
+3. **Technical SEO:** HTTP success, index/follow, self-canonical, clean canonical URL and redirects, sitemap inclusion and truthful lastmod, robots allowance, crawlable HTML links, no conflicting aliases, no accidental noindex, valid page-specific structured data and breadcrumbs.
+4. **Internal discovery and architecture:** direct descriptive links from the genuine parent category and relevant directories; links from genuinely related workflow tools only; verify desktop/mobile navigation, breadcrumbs, footer, All Tools, homepage/category discovery as applicable; no orphan or nested-path broken destinations; maintain one canonical owner per intent and check for cannibalization.
+5. **Performance and experience:** mobile and desktop browser regression, responsive layout, accessibility, Core Web Vitals/Lighthouse diagnostics and quality thresholds; do not lower thresholds to manufacture a pass.
+6. **Trust and content quality:** accurate authorship/ownership and contact/about/policy context where applicable; traceable sources for specialist claims; clear assumptions, safety limitations and update dates; do not copy proprietary material or fabricate expertise.
+7. **Measurement and post-release verification:** relevant GA4 events where applicable; GSC URL Inspection; query × page and country/device performance with Pakistan excluded; observe after Google recrawl and compare a sufficiently complete window. Separate implementation completion from Google recognition or ranking.
+8. **Off-page / authority:** inspect genuine earned references/backlinks with free evidence if available; plan relevant, ethical outreach or genuinely useful linkable resources. Never buy links, automate spam or claim backlink authority metrics without evidence. Where acquisition depends on third parties, record outreach/actions and the remaining external dependency honestly.
+9. **Verification and release:** isolated branch/PR, audit before edits, scoped change set, regression tests, preview, desktop/mobile checks and evidence attached to the page dossier. Never merge or deploy without the owner's separate explicit approval.
+
+Report a page's completion score as the percentage of **applicable, controllable, evidence-backed acceptance criteria completed**. Keep external Google ranking, SERP volatility, third-party backlinks, unavailable licensed datasets and other outside dependencies separate; they do not become 'done' by assumption. Do not inflate the score or call the page complete while a controllable release-blocking item remains.
+
+### Mandatory bypass-code boundary — do not ask early
+
+- The user has a special bypass/verification code that is **not to be stored in this log, source code, issue, PR, commit message or any other persistent record**. This log stores only the instruction to request it at the correct milestone.
+- **Do not ask for the code now, during ordinary audits, while building or optimizing an individual page, while fixing defects, or before the global completion gate is met.** Do not ask repeatedly or casually.
+- First complete the same applicable quality dossier for every existing in-scope calculator/tool page and every new page created up to the global completion milestone. Finish all identified controllable sitewide prerequisites, verify the evidence, and reconcile prior completed work rather than repeating it.
+- Only when that full all-tools milestone is genuinely met, tell the user the evidence-backed work is complete and **ask for the bypass/verification code immediately before preparing/presenting the final consolidated preview/release review**. The code request is the user's required milestone boundary and signal that the same depth of work has been applied consistently across the tool portfolio.
+- After the global milestone, every newly introduced tool must follow the same quality dossier. At that tool's own final preview/release boundary, request the code again only if the user expects the same per-tool gate; never assume the code from a previous tool carries approval for a later release.
+- The code is **not itself production deployment permission** and does not override the existing safety rules. After the user supplies it, show the relevant final preview and still obtain explicit approval for the particular merge/deployment. No silent merge, production write or deploy.
+- Until the all-tools gate is genuinely met, label previews as working/interim review previews, not the user's final 'complete / ready to go live' preview.
+
+### Current handover
+
+- This permanent instruction was added at the user's request on 21 November 2026. Continue from this exact canonical log in future ZemTools sessions; when the user shares the master-plan/log link, read this file and its latest entries first, then continue from the recorded state without asking already-answered questions or repeating completed tasks.
+- PR #122 remains an isolated Wire Size workstream; it must not be described as global completion of every site tool. Keep its own page-level scope separate from the portfolio-wide completion gate.
+- The most recent Wire Size SEO/link/sitemap edits remain subject to the latest-head Foundation and isolated-preview verification. Do not mark those edits verified until the exact final head's checks complete.
+- No merge, main-branch update or production deployment is authorized by this instruction.
