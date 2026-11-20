@@ -458,6 +458,7 @@ try {
     await setFixture({ method: 'paige', task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, material: 'cu', temperature: 90, construction: 'stranded' });
     assert.equal(await page.locator('#temperature').isDisabled(), true);
     assert.equal(await page.locator('#construction').isDisabled(), true);
+    assert.equal(await page.locator('#pfField').isVisible(), false);
     assert.equal(await value('recommended'), '8 AWG');
     const area = await page.evaluate(() => window.WireSizeCalculator.candidates('us').find(c => c.name === '8 AWG').area);
     const expectedDrop = 2 * 11.2 * 20 * 100 / (area / 0.000506707479);
@@ -466,11 +467,17 @@ try {
     assert.match(await value('resultAssumptions'), /53°C/i);
     await setFixture({ method: 'paige', task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, material: 'al1350' });
     assert.equal(await value('recommended'), '6 AWG');
+    await setFixture({ method: 'paige', task: 'find', circuit: 'single', load: 'watts', voltage: 120, watts: 2400, pf: 0.8, length: 100, unit: 'ft', target: 3, material: 'cu' });
+    assert.equal(await page.locator('#pfField').isVisible(), true);
+    assert.equal(await value('resultCurrent'), '25 A');
+    assert.equal(await value('recommended'), '8 AWG');
+    assert.match(await value('resultAssumptions'), /used only to derive line current/i);
   });
 
   await check('Omni published copper profile reproduces its 3 AWG worked example', async () => {
     await setFixture({ method: 'omni', task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 25, length: 100, unit: 'm', target: 3, material: 'cu', temperature: 50, construction: 'stranded' });
     assert.equal(await page.locator('#material').isEnabled(), true);
+    assert.equal(await page.locator('#pfField').isVisible(), false);
     assert.equal(await page.locator('#material option[value="al1350"]').isDisabled(), true);
     assert.equal(await page.locator('#construction').isDisabled(), true);
     assert.equal(await value('recommended'), '3 AWG');
