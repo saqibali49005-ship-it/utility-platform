@@ -241,7 +241,7 @@ const finitePositive=function(v){return Number.isFinite(v)&&v>0;};
 function fmt(v,d){return Number(v).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:d===undefined?2:d});}
 function candidates(){
   const list=standards[$('sizeStandard').value]||standards.us;
-  if($('calculationMethod').value==='paige'&&$('sizeStandard').value==='us'){
+  if($('calculationMethod').value==='paige'&&task==='find'&&$('sizeStandard').value==='us'){
     const common=/^(20|18|16|14|12|10|8|6|4|3|2|1) AWG$|^(1\/0|2\/0|3\/0|4\/0) AWG$|^[0-9,]+ KCMIL$/;
     return list.filter(function(c){return common.test(c.name);});
   }
@@ -291,7 +291,7 @@ function updateCalculationMethod(){
   };
   $('calculationMethodHint').textContent=hints[method]||hints.zemtools;
   updateReactanceVisibility();
-  updateSelectedOptions();
+  if(task!=='find')updateSelectedOptions();
 }
 function setTask(v){
   task=v;setActive('[data-task]','task',v);
@@ -301,6 +301,7 @@ function setTask(v){
   $('resultTitle').textContent=v==='find'?'▥  Minimum wire size':v==='check'?'▥  Voltage drop for selected wire':'▥  Maximum cable distance';
   $('resultLabel').textContent=v==='find'?'Selected conductor':'Conductor being evaluated';
   $('comparisonTitle').textContent=v==='find'?'Candidate comparison':'Selected conductor calculation';
+  updateSelectedOptions();
   calculate();
 }
 function setCircuit(v){
