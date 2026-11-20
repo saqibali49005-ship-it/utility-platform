@@ -2612,3 +2612,14 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - The conductor selector now clarifies that copper and EC 1350 values are generic material references, not a manufacturer cable product; actual alloy/temper, construction and datasheet resistance take precedence.
 - Corrected the browser test's stale wording from “two calculator tasks” to all three supported tasks and explicitly asserts that maximum-distance mode is present.
 - Reference: https://www.southwire.com/medias/Power-Cable-Installation-Guide-Southwire.pdf
+
+
+### 2026-11-20 — PR #122 continuation checkpoint
+
+- Re-audited the existing Wire Size Calculator PR #122, browser regression suite, full-feature parity specification and separate Phase B licence gate. Work remains on the isolated feature branch; no duplicate PR.
+- Latest Paige copper single-phase/three-phase formula fixtures and the aluminium observation regression were added after Foundation Check #1425. The earlier wire-suite success therefore does not validate these later additions; a fresh run on the exact latest head is required.
+- Foundation Check now runs the dedicated Wire Size browser suite before the separate GA4 preview-domain policy test. GA4 remains enabled and unchanged; its failure must not be confused with the wire-suite result.
+- Remaining review: fresh CI on latest head; inspect dedicated wire step and unrelated sitewide gates separately; verify latest isolated preview on desktop and 390 px mobile.
+- Keep Paige aluminium and Omni UI/formula discrepancies documented; do not tune the generic model to imitate a competitor without a traceable engineering basis.
+- NEC ampacity remains blocked pending licensed/traceable standards data, written permission, exact AHJ/edition scope and qualified electrical engineering review.
+- PR #122 remains draft. No merge, main-branch update or production deployment.
