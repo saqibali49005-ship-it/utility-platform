@@ -76,3 +76,10 @@ The page now includes three voltage-drop reference profiles alongside its defaul
 - Omni profile: copper ρ20=0.0168 Ω·mm²/m and α=0.00404/°C; includes the published 120 V / 25 A / 100 m / 50°C / 3% worked example returning 3 AWG. Aluminium is unavailable in this profile because no numerical aluminium properties are published in the cited article.
 - Southwire-style manufacturer impedance: users may enter cable-specific R and X in Ω/1000 ft and calculate an existing cable's voltage drop or maximum distance with the R cosφ + X sinφ form. It does not auto-size from a single impedance pair and does not import Re³ cable data, installation tables or NEC ampacity.
 - The default IACS/EC 1350 model remains available unchanged. The published reference-profile tests are new regression checks; the latest CI status must be read from the Foundation Check for the current PR head.
+
+
+## Manufacturer R/X table workflow extension — 20 November 2026
+
+The manual impedance reference now accepts a per-conductor-size user table in addition to the original single selected-wire R/X pair. Each row supplies an exact AWG/KCMIL or metric nominal size plus per-conductor R and X (Ω/1000 ft). Browser regressions cover the smallest passing size among the supplied entries, fixed-size drop using the corresponding row, maximum-distance inverse closure, and invalid table rejection.
+
+This is a **workflow** parity improvement, not product-data parity: ZemTools does not ship Southwire/Re³ cable records, verify the user's entries, infer omitted conductor sizes or apply NEC ampacity/installation constraints. The UI labels the result as the smallest passing size in the supplied table, not the global minimum across the complete conductor standard. The R/X values must match the actual cable configuration and operating conditions.
