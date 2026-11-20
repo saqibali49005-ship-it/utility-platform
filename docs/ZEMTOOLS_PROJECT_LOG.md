@@ -2521,3 +2521,10 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Final 390 px mobile browser check after stylesheets loaded: viewport 390 px, document/body scroll width 390 px, no overflowing elements; all new controls present (target unit, parallel sets, PF direction, advanced reactance, copper/aluminium comparison, selected-size and maximum-distance fields).
 - The page, browser tests, full competitor parity scope and this progress record are contained in PR #122 on the isolated feature branch. PR #122 remains open and draft; main and production are unchanged.
 - Remaining gap is deliberately code-specific: NEC ampacity/current-carrying capacity, 60/75/90°C ampacity tables, installation/ambient/grouping corrections, continuous-load and motor-table sizing, OCPD, grounding, short-circuit and terminal permissions. Do not advertise full Southwire NEC feature parity until licensed/traceable standard data, AHJ edition handling, written data-use permission and qualified electrical review are available.
+
+### 2026-11-20 — Phase B ampacity gate saved
+
+- Created `docs/specs/WIRE_SIZE_CALCULATOR_PHASE_B_AMPACITY_LICENSE_GATE_2026-11-20.md`.
+- The document defines the licensed-data, jurisdiction/adopted-edition, input-scope, engineering-review and acceptance-test requirements before any NEC ampacity, conductor derating, motor-load, OCPD, grounding or code-compliance logic is implemented.
+- NFPA identifies NFPA 70 (NEC) 2026 as the current edition and its official copyright guidance says standards tables/figures/content require permission for reproduction. Local AHJ adoption and amendments must be resolved rather than assuming the published edition is adopted everywhere.
+- Phase B remains blocked until the required licence/permission, exact edition/AHJ scope and qualified engineering review are available. The completed voltage-drop module is not blocked by this Phase B gate.
