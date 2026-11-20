@@ -350,3 +350,10 @@ The per-size manual impedance workflow now supports direct import of manufacture
 - The table-based minimum result remains limited to the sizes actually supplied. This improves the practical workflow for using verified product-specific data but is not a bundled cable product library and does not add Southwire Re³ ampacity/installation/code parity.
 
 Automated browser checks added for template download, CSV import/calculation, UTF-8 BOM + quoted TSV import, and the file-size limit. The implementation remains on PR #122 and must pass fresh CI before this extension is marked validated.
+
+
+### Metric manufacturer impedance units — 20 November 2026
+
+The manual R/X workflow now lets the user choose **Ω / 1000 ft** or **Ω / km** for both single-conductor values and per-size tables. Imported CSV/TSV and pasted rows use the selected unit, and the result assumptions report the source unit plus the normalized internal Ω / 1000 ft values. The conversion is based on 1000 ft = 304.8 m = 0.3048 km, so an Ω/km value is multiplied by 0.3048 before calculation.
+
+A regression fixture compares equivalent R/X values expressed in both unit systems and requires the same displayed voltage drop. This is a workflow improvement for metric cable datasheets; it does not validate the source manufacturer's data or change the simplified steady-load impedance model. Fresh CI for the latest commit is required before marking the feature as verified.
