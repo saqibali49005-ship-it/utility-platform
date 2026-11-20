@@ -220,7 +220,7 @@ const standards={
     [250,300,350,400,500,600,700,750,800,900,1000,1250,1500,1750,2000].forEach(function(k){out.push({name:k+' KCMIL',area:k*0.506707479});});
     return out;
   })(),
-  metric:[1,1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240].map(function(a){return {name:a+' mm²',area:a};})
+  metric:[0.5,0.75,1,1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300,400,500,630,800,1000].map(function(a){return {name:a+' mm²',area:a};})
 };
 const materials={
   cu:{label:'Copper, annealed reference',rho20:0.017241,alpha20:0.00393},

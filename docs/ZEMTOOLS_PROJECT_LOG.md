@@ -2659,3 +2659,12 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - The branch preview URL from the successful Cloudflare deployment comment is `https://feature-wire-size-calculator-option-a-2026-11-utility-platform.saqibali49005.workers.dev/wire-size-calculator/`; it reflects the preview deployment for commit `bacaeb6`.
 - The full feature-parity spec was updated to replace the earlier pending-CI checkpoint with these verified outcomes.
 - PR #122 remains **open/draft**, with no merge, main update, or production deployment. NEC ampacity/code sizing remains blocked by licensed data, written data-use permission, AHJ edition scope and qualified electrical review.
+
+
+### 2026-11-20 — PR #122 metric conductor range expansion
+
+- Identified a coverage ceiling in the Metric mm² candidate list: it stopped at 240 mm² although commonly used IEC 60228 nominal cross-sections extend to 300, 400, 500, 630, 800 and 1000 mm²; small 0.5 and 0.75 mm² options were also absent.
+- Extended the isolated feature-branch Metric size ladder from 0.5 mm² through 1000 mm² while leaving the U.S. AWG/KCMIL list and electrical model unchanged.
+- Added a browser regression for a 48 V DC / 100 A / 100 m / Cu / 75°C / 3% case, which should select 300 mm² at about 2.97% in this disclosed voltage-drop model; the 240 mm² candidate fails that target.
+- Reference: Nexans, *Classification of conductors according to IEC 60228* (February 2021), nominal size range: https://www.nexans.be/en/dam/jcr%3A9b7c86ad-60c6-4f7f-adb1-6558590b3340/IEC60228_ENG.pdf
+- This expands candidate coverage only; it does not add IEC resistance/ampacity tables or imply compliance. The PR remains isolated and draft; no main-branch or production change.

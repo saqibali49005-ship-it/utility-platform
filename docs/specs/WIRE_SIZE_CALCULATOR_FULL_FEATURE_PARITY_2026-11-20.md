@@ -290,3 +290,11 @@ Calculated from Paige's published equations, not captured as live UI output:
 - **120 V, single-phase, 20 A, 100 ft, 3%, aluminium:** Paige's published K=17.4 equation gives 19,333 cmil. This lies between 8 AWG (~16,510 cmil) and 7 AWG (~20,818 cmil). A previously observed live Paige UI result was **6 AWG**; the formula-derived threshold and observed UI gauge do not reconcile exactly, so keep the UI output as an observation and do not silently claim exact formula parity. ZemTools' 53°C solid/reference EC1350 model selects **6 AWG**, approximately 2.438%.
 
 These controlled fixtures make the copper single-phase and three-phase published-equation comparisons reproducible, while preserving the aluminium formula/UI discrepancy as an open item. The new browser fixtures are added to the test suite; their first CI result is still pending at the time of this note. This is a model/benchmark comparison only, not an NEC ampacity decision.
+
+### Metric conductor ladder expansion — 20 November 2026
+
+The Metric mm² option now includes the small nominal sections 0.5 mm² and 0.75 mm² and extends through 1000 mm² with commonly used IEC 60228 nominal cross-sections, including 300, 400, 500, 630, 800 and 1000 mm². This closes a practical coverage gap where a large feeder could previously hit the 240 mm² list ceiling even though larger nominal conductor sections are available.
+
+A new browser fixture uses 48 V DC, 100 A, 100 m one-way, copper, 75°C, Class B/C estimate and a 3% target. The expected minimum in the current disclosed resistance model is 300 mm² (approximately 2.97% drop); 240 mm² exceeds the target. This validates candidate-list coverage and selection behavior, not ampacity or code compliance.
+
+Reference for the nominal cross-section series: Nexans, *Classification of conductors according to IEC 60228* (February 2021): https://www.nexans.be/en/dam/jcr%3A9b7c86ad-60c6-4f7f-adb1-6558590b3340/IEC60228_ENG.pdf

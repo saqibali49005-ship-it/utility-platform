@@ -150,6 +150,17 @@ try {
     assert.match(await value('recommendedSub'), /Metric mm²/);
   });
 
+  await check('Metric size ladder covers IEC nominal sizes through 1000 mm² and selects 300 mm² for a large DC feeder', async () => {
+    const metricSizes = await page.evaluate(() => window.WireSizeCalculator.candidates('metric').map(c => c.name));
+    for (const size of ['0.5 mm²', '0.75 mm²', '300 mm²', '400 mm²', '500 mm²', '630 mm²', '800 mm²', '1000 mm²']) {
+      assert.ok(metricSizes.includes(size), 'missing metric conductor size: ' + size);
+    }
+    await setFixture({ standard: 'metric', circuit: 'dc', voltage: 48, amps: 100, length: 100, unit: 'm', target: 3, temperature: 75 });
+    assert.equal(await value('recommended'), '300 mm²');
+    assert.ok(Math.abs(parseFloat((await value('dropPct')).replace('%','')) - 2.97) < 0.03);
+    assert.match(await value('status'), /smallest supported conductor/i);
+  });
+
   await check('Feet and metre inputs produce equivalent drops', async () => {
     await setFixture({ task: 'check', circuit: 'single', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3 });
     await page.locator('#selectedSize').selectOption('8 AWG');
