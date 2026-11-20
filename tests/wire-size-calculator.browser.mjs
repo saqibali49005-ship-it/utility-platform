@@ -327,6 +327,7 @@ try {
     await setFixture({ task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3 });
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.locator('#copySummaryBtn').click();
+    await page.waitForFunction(() => /summary copied/i.test(document.querySelector('#resultActionStatus')?.innerText || ''));
     assert.match(await value('resultActionStatus'), /summary copied/i);
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     assert.match(copied, /8 AWG/);
