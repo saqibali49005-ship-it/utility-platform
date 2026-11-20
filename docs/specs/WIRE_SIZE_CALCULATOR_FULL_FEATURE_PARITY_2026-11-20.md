@@ -224,3 +224,12 @@ The isolated preview now includes:
 - **Print / Save PDF:** print layout hides the input form, shared site navigation and action buttons, leaving the calculation result and its assumptions in a printable report. Users can choose Save as PDF in the browser print interface.
 
 Rendered preview interaction check confirmed copied summary contains the selected wire and assumptions, the UI reports successful copy, and the print action invokes the browser print flow. Browser regression tests were added; latest Foundation Check #1414 is in progress and must complete before declaring this addition automatically validated.
+
+
+### Copy/Print validation correction — 20 November 2026
+
+Foundation Check #1414 reported 26 pass / 2 fail on the new copy-summary and print-CSS tests. Root cause: print/action styles were placed in the temporary `zem-header-prepaint` style, which the shared header initialization removes. A first relocation also used stale string offsets and truncated the page HTML; this was detected before release and the complete page was restored from a clean feature-branch revision. The persistent styles are now moved into the main page style block with recomputed offsets.
+
+The copy action now falls back to selection-based copy if Clipboard API permission is denied. Its browser test uses a deterministic clipboard mock. Manual preview verification after recovery confirms copy success, selected 8 AWG and assumptions included in the copied text, print action invoked, permanent print styles loaded after header initialization, and mobile body content restored at 390 px with no horizontal overflow.
+
+Latest Foundation Check **#1420** is running after these corrections. The wire-size browser step is pending at the time of this note; do not mark the expanded copy/print regression green until it succeeds.
