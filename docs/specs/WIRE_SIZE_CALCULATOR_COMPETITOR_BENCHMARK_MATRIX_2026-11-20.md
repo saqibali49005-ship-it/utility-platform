@@ -36,7 +36,7 @@ Delta is `(ZemTools model − published equation reference) / published equation
 | OM-11 | Omni official copper ρ model | 1φ Cu | 230 V, 10 A, 50 m | 50°C | 4 mm² | 4.818 V | 4.709 V | +2.32% |
 | OM-12 | Omni official copper ρ model | 3φ Cu | 480 V, 20 A, 100 m | 75°C | 25 mm² | 2.905 V | 2.845 V | +2.12% |
 | OM-13 | Omni official copper ρ model | 1φ Cu | 240 V, 20 A, 80 m | 50°C | 16 mm² | 3.855 V | 3.767 V | +2.32% |
-| OM-14 | Omni published worked sizing example | 1φ Cu | 120 V, 25 A, 100 m, 3% target | 50°C | **3 AWG** | 3.529 V | 3.489 V | +1.15% |
+| OM-14 | Omni published worked sizing example, fixed-size 3 AWG check | 1φ Cu | 120 V, 25 A, 100 m, 3% target | 50°C | **3 AWG** | 3.613 V | 3.531 V | +2.32% |
 | SW-15 | Southwire manual, X=0 | DC Cu | 12 V, 15 A, 20 ft | 75°C | 6 AWG | 0.288 V | — | — |
 | SW-16 | Southwire manual, X=0 | DC Cu | 24 V, 80 A, 10 m | 75°C | 16 mm² | 2.097 V | — | — |
 | SW-17 | Southwire manual, X=0 | 1φ Cu, PF 1.00 | 120 V, 20 A, 100 ft | 75°C | 8 AWG | 3.056 V | — | — |
@@ -44,12 +44,12 @@ Delta is `(ZemTools model − published equation reference) / published equation
 | SW-19 | Southwire manual, X=0 | 3φ Cu, PF 0.90 | 400 V, 25 A, 40 m | 75°C | 12 AWG | 9.878 V | — | — |
 | SW-20 | Southwire manual, X=0 | 3φ Al, PF 0.85 | 480 V, 100 A, 150 m | 75°C | 95 mm² | 8.000 V | — | — |
 
-The Omni example uses the official article's published copper resistivity and temperature coefficient. At 50°C, the area required for 120 V / 25 A / 100 m / 3% is approximately 26.1 mm², so 3 AWG (approximately 26.67 mm²) is the next passing standard conductor in the ZemTools candidate ladder. The fixture asserts the minimum-size result as well as the independently recomputed drop.
+The Omni example uses the official article's published copper resistivity and temperature coefficient. At 50°C, its equation requires approximately 26.16 mm² for 120 V / 25 A / 100 m / 3%, so the published result is 3 AWG (approximately 26.67 mm²). Under ZemTools' current NIST/IACS reference constants, the same target requires approximately 26.77 mm²; 3 AWG narrowly fails and the minimum-size mode selects 2 AWG. The fixed-size OM-14 fixture checks both models' 3 AWG voltage-drop values, and a separate browser assertion preserves this one-size selection difference instead of pretending the tools return the same result.
 
 ## Interpretation and gap register
 
 1. Paige's published K equation references show a repeatable +4.61% copper and approximately +10.34% aluminium difference from the ZemTools 53°C material model. This is a systematic material-resistance constant difference, not a demonstrated arithmetic error in the calculator. Paige's previously observed live aluminium gauge and its published K equation do not reconcile; keep that separate UI observation open.
-2. Against Omni Calculator's actual published copper data, the ZemTools model calculates about +2.12% more drop at 75°C, +2.32% at 50°C and +2.63% at 20°C for the normalized fixed-size cases. This delta comes from the different copper reference resistivity/temperature coefficient published by Omni (0.0168 and 0.00404) versus the ZemTools NIST/IACS-based reference (0.017241 and 0.00393). The Omni article does not publish a numerical aluminium resistivity, so no aluminium formula parity claim is made.
+2. Against Omni Calculator's actual published copper data, the ZemTools model calculates about +2.12% more drop at 75°C, +2.32% at 50°C and +2.63% at 20°C for the normalized fixed-size cases. This delta comes from the different copper reference resistivity/temperature coefficient published by Omni (0.0168 and 0.00404) versus the ZemTools NIST/IACS-based reference (0.017241 and 0.00393). The Omni article does not publish a numerical aluminium resistivity, so no aluminium formula parity claim is made. Its worked example is intentionally used as an explicit sizing comparison: Omni reports 3 AWG, while the current ZemTools reference model selects 2 AWG at this borderline case.
 3. The Southwire fixtures exercise DC, single-phase and balanced three-phase path factors, PF weighting and I²R conductor-loss output against the manual's approximate equations. With X=0 and identical generic R, these are formula-structure checks, not a claim of exact Southwire Re³ UI parity. Re³ additionally constrains sizing with ampacity and installation options, which are intentionally outside the licensed-data phase.
 
 - **Can fix with published, verified sources:** decide whether ZemTools should retain its NIST/IACS reference or add an explicitly labelled Omni-style copper reference preset; test both against the 50°C worked example and additional independently sourced values.

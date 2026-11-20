@@ -435,7 +435,7 @@ try {
     {id:'OM-11', source:'Omni', circuit:'single', material:'cu', voltage:230, amps:10, length:50, unit:'m', temperature:50, standard:'metric', size:'4 mm²', pf:1},
     {id:'OM-12', source:'Omni', circuit:'three', material:'cu', voltage:480, amps:20, length:100, unit:'m', temperature:75, standard:'metric', size:'25 mm²', pf:1},
     {id:'OM-13', source:'Omni', circuit:'single', material:'cu', voltage:240, amps:20, length:80, unit:'m', temperature:50, standard:'metric', size:'16 mm²', pf:1},
-    {id:'OM-14', source:'Omni', task:'find', circuit:'single', material:'cu', voltage:120, amps:25, length:100, unit:'m', temperature:50, standard:'us', size:'3 AWG', pf:1},
+    {id:'OM-14', source:'Omni', circuit:'single', material:'cu', voltage:120, amps:25, length:100, unit:'m', temperature:50, standard:'us', size:'3 AWG', pf:1},
     {id:'SW-15', source:'Southwire', circuit:'dc', material:'cu', voltage:12, amps:15, length:20, unit:'ft', temperature:75, standard:'us', size:'6 AWG', pf:1},
     {id:'SW-16', source:'Southwire', circuit:'dc', material:'cu', voltage:24, amps:80, length:10, unit:'m', temperature:75, standard:'metric', size:'16 mm²', pf:1},
     {id:'SW-17', source:'Southwire', circuit:'single', material:'cu', voltage:120, amps:20, length:100, unit:'ft', temperature:75, standard:'us', size:'8 AWG', pf:1},
@@ -532,6 +532,21 @@ try {
       }));
     });
   }
+
+  await check('Omni published worked sizing example exposes the 3 AWG vs 2 AWG model difference', async () => {
+    await setFixture({
+      task: 'find', standard: 'us', circuit: 'single', load: 'amps',
+      voltage: 120, amps: 25, length: 100, unit: 'm',
+      material: 'cu', construction: 'solid', temperature: 50,
+      target: 3, targetUnit: 'percent', parallelSets: 1, pf: 1
+    });
+    assert.equal(await value('recommended'), '2 AWG');
+    const omniRequiredArea = 2 * 0.0168 * (1 + 0.00404 * (50 - 20)) * 100 * 25 / 3.6;
+    const zemtoolsRequiredArea = 2 * 0.017241 * (1 + 0.00393 * (50 - 20)) * 100 * 25 / 3.6;
+    assert.ok(Math.abs(omniRequiredArea - 26.16) < 0.01);
+    assert.ok(zemtoolsRequiredArea > 26.67 && zemtoolsRequiredArea < 26.9);
+    assert.match(await value('status'), /smallest supported conductor/i);
+  });
 
 } finally {
   await browser.close();
