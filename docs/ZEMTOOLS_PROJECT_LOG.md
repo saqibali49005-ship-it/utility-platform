@@ -2886,3 +2886,10 @@ The Omni-profile ten-case browser assertions and bounded recovery/step-timeout c
 - Reviewed the newly added sitemap regression source and replaced regex-based XML block parsing with bounded string-based <url> / </url> extraction plus a direct lastmod substring assertion. This avoids unnecessary regex-escape ambiguity in the JavaScript test harness; the intended check is unchanged.
 - Test correction commit: cc05cad23cf946f5c1385e5da5fb12098675ac6b. Latest PR head at this checkpoint: cc05cad23cf946f5c1385e5da5fb12098675ac6b.
 - Prior runs started before this correction are not authoritative for the final test file. Require a new Foundation Check and isolated preview on this or a later head, with the full Wire Size test suite passing.
+
+## Wire Size internal-anchor text improvement — 21 November 2026
+
+- Improved the visible anchor text for the Wire Size link on the Energy & Electrical category card and the All Tools directory from generic calls to action to 'Open Wire Size Calculator'. The Conduit Fill related link already uses the full descriptive tool name.
+- Expanded the existing internal-link browser regression to check the All Tools route and verify that Energy & Electrical, All Tools and Conduit Fill links all resolve to the canonical Wire Size URL with descriptive visible link text. Suite remains 104 checks.
+- Changed files: energy-electrical/index.html, tools/index.html, tests/wire-size-calculator.browser.mjs. No calculator formula/source changes.
+- Link-text update commits: e139a86d13ae5fc0e0a3730ebb84e06dad3f387d, 84f5c51abb36919957e1e9e7bac8177ff2f6f0f5, d941f31dbfef312ff2b123bd3e57daef432670cc. New-head Foundation/preview verification required.
