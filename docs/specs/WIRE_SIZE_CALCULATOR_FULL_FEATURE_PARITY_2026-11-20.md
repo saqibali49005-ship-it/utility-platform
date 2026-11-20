@@ -138,7 +138,7 @@ The following practical workflows are now present in the isolated feature-branch
 - Mobile viewport: 390 px, 390 px document scroll width, no overflow after shared stylesheets loaded.
 
 ### Regression result — do not misstate
-The expanded browser suite has been run by GitHub Actions, but the last completed run had 3 test failures caused by assertion/helper issues. Those were corrected in subsequent commits: PF copy assertion, resistance-only assumption wording, distance-mode setup and hidden reactance checkbox handling. A rerun for the latest feature branch is pending/in progress as of this plan update. The expanded work must not be treated as release-ready until the rerun completes with zero failures.
+The expanded browser suite was rerun by GitHub Actions on the latest feature-branch code. Foundation Check #1404's dedicated **Run wire-size calculator browser regression tests** step completed successfully. The overall Foundation Check was still running the rest of the site's regression tests at the last check. The earlier 22-pass/3-fail run was caused by test assertion/helper issues; those were corrected and the new wire-size step is green.
 
 ### Competitor parity boundary
 This feature work closes practical voltage-drop workflows but does not yet match Southwire's code-based ampacity selection or NEC-specific residential/commercial modes. It also does not implement Paige's NEC motor-table / 125% motor-load guidance. These are intentionally excluded pending licensed/traceable data, jurisdiction and edition handling, permission for use and qualified electrical engineering review. Voltage-drop pass/fail is not a code compliance or safety check.
@@ -163,3 +163,11 @@ Latest isolated preview check (8 AWG, 120 V, 20 A, 100 ft, PF 0.90, 60 Hz, enter
 - Returning to resistance-only mode cleared the reactance output row.
 
 A regression assertion has been added for the leading/lagging directional relationship. Foundation Check run #1404 for the latest code/test work is still in progress; do not mark the expanded suite green before its wire-size test step passes.
+
+### Extra live benchmark cases
+
+- Southwire DC: 12 V, 15 A, 20 ft, copper, 3% target → 6 AWG / 2.21% reported.
+- ZemTools DC under its disclosed 75°C/Class B/C resistance-only model → 6 AWG / about 2.45%.
+- Southwire aluminium AC: 120 V, 20 A, 100 ft, aluminium, 3% target → 6 AWG / 2.50%.
+- ZemTools aluminium AC in PF 1.00, X=0 mode → 6 AWG / about 2.68%.
+- Southwire's panels displayed PF 0.9 and nonzero reactance for both cases; these vendor outputs are recorded as displayed, not used as exact parity references. The observed size choices match; the percentages do not.
