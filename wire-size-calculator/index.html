@@ -346,7 +346,7 @@ function parseAmpacityTable(){
 function candidates(){
   let list=standards[$('sizeStandard').value]||standards.us;
   const ampacityText=$('ampacityTable').value.trim();
-  if(ampacityText&&task==='find'){
+  if(ampacityText){
     const ampacity=parseAmpacityTable();
     list=list.filter(function(c){return Object.prototype.hasOwnProperty.call(ampacity.rows,c.name);});
   }
