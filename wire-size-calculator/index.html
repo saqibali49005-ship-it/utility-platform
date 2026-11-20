@@ -346,7 +346,7 @@ function parseAmpacityTable(){
 function candidates(){
   let list=standards[$('sizeStandard').value]||standards.us;
   const ampacityText=$('ampacityTable').value.trim();
-  if(ampacityText){
+  if(ampacityText&&task==='find'){
     const ampacity=parseAmpacityTable();
     list=list.filter(function(c){return Object.prototype.hasOwnProperty.call(ampacity.rows,c.name);});
   }
@@ -490,6 +490,9 @@ function readInputs(){
   if(method==='manual'&&manualInputMode==='table'&&!Object.keys(manualTable.rows).length)return {error:'Enter at least one valid manufacturer R/X table row for the selected size standard.'};
   if(ampacityText&&ampacityTable.errors.length)return {error:ampacityTable.errors[0]};
   if(ampacityText&&!Object.keys(ampacityTable.rows).length)return {error:'Enter at least one valid size and final allowable ampacity row.'};
+  if(ampacityText&&task!=='find'&&!Object.prototype.hasOwnProperty.call(ampacityTable.rows,$('selectedSize').value)){
+    return {error:'The supplied ampacity table does not include the selected conductor size '+$('selectedSize').value+'. Add its final allowable ampacity or choose a size that is listed; the selected conductor has not been changed.'};
+  }
   if(ampacityText&&$('ampacitySource').value.trim().length<3)return {error:'Enter a traceable ampacity source or document reference before applying the external comparison.'};
   if(ampacityText&&!$('ampacityFinalConfirmed').checked)return {error:'Confirm that the ampacity values are final allowable A-per-conductor ratings after applicable installation and terminal corrections.'};
   if(ampacityText&&method!=='manual'&&$('ampacityMaterial').value!==$('material').value)return {error:'The external ampacity table material does not match the selected conductor material.'};
@@ -726,7 +729,13 @@ function render(input,result,list,isNoPass,maxDistanceM){
 function calculate(){
   clearOutputs();
   const input=readInputs();if(input.error){showError(input.error);return;}
-  const list=candidates();if(!list.length){showError('No usable conductor sizes are available. Check the selected size standard and manufacturer table entries.');return;}let result=null,isNoPass=false,maxDistanceM=null;
+  const list=candidates();if(!list.length){
+    showError(input.hasAmpacityTable
+      ?'No conductor size overlaps the selected reference profile and the sizes in the supplied ampacity table. Check that the table uses exact supported size names.'
+      :'No usable conductor sizes are available. Check the selected size standard and manufacturer impedance table entries.');
+    return;
+  }
+  let result=null,isNoPass=false,maxDistanceM=null;
   try{
     if(task==='distance'){
       const candidate=list.find(function(c){return c.name===$('selectedSize').value;});
