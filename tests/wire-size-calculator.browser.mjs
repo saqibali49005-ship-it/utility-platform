@@ -158,16 +158,23 @@ try {
     const sources = [
       { path: '/energy-electrical/', selector: 'article.card a.button[href="/wire-size-calculator/"]', expectedText: 'Open Wire Size Calculator' },
       { path: '/conduit-fill-calculator/', selector: 'a.related-item[href="/wire-size-calculator/"]', expectedText: 'Wire Size & Voltage Drop Calculator' },
-      { path: '/tools/', selector: 'a[href="/wire-size-calculator/"]', expectedText: 'Open Wire Size Calculator' }
+      { path: '/tools/', heading: 'Wire Size & Voltage Drop Calculator', selector: 'article.dir-card a[href]', expectedText: 'Open Wire Size Calculator' }
     ];
     for (const source of sources) {
       const sourcePage = await browser.newPage({ viewport: { width: 1365, height: 900 } });
       try {
         await sourcePage.goto(baseUrl + source.path, { waitUntil: 'domcontentloaded', timeout: 20000 });
-        const target = sourcePage.locator(source.selector);
+        let target;
+        if (source.heading) {
+          const card = sourcePage.locator('article.dir-card').filter({ has: sourcePage.getByRole('heading', { name: source.heading, exact: true }) });
+          assert.equal(await card.count(), 1, source.path + ': expected exactly one Wire Size directory card');
+          target = card.locator('a[href]');
+        } else {
+          target = sourcePage.locator(source.selector);
+        }
         assert.equal(await target.count(), 1, source.path + ': expected exactly one canonical Wire Size link');
-        const href = await target.getAttribute('href');
-        assert.equal(new URL(href, sourcePage.url()).pathname, '/wire-size-calculator/',
+        const href = await target.evaluate(anchor => anchor.href);
+        assert.equal(new URL(href).pathname, '/wire-size-calculator/',
           source.path + ': link must resolve to the canonical Wire Size URL');
         assert.ok((await target.innerText()).includes(source.expectedText),
           source.path + ': link text must clearly identify the Wire Size Calculator');

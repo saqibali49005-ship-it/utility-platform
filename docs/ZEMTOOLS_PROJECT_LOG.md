@@ -2962,3 +2962,12 @@ Report a page's completion score as the percentage of **applicable, controllable
 - The earlier preview run's Wire Size step failed, so its Lighthouse steps were skipped. No fresh current-head Lighthouse result is available yet.
 - Foundation Check #1557 on prior head da2f8bd7f7d44f514b19a1ccebff248e3833307a had completed its first 25 workflow steps successfully and was still running the Wire Size browser suite when inspected. Its result applies to that prior head only; the FAQ test correction triggers a fresh head/run.
 - Continue with current head checks. Do not mark the PR complete, request the bypass code, merge or deploy until the current page-source preview browser tests and Wire Size mobile/desktop Lighthouse gates are green. Production deployment remains skipped.
+
+
+## PR #122 — live All Tools directory CTA and resolved-link regression — 21 November 2026
+
+- Root cause for the /tools/ preview failure is now confirmed in the source: the All Tools page replaces its static fallback cards with cards rendered from window.UTILITY_TOOLS. The Wire Size registry entry existed, but the live renderer always substituted the generic "Open tool" CTA; it ignored the more descriptive CTA in the static fallback. The test also selected only a raw absolute href and resolved hrefs against the page URL rather than the document base URL.
+- Added an optional linkText field to the existing Wire Size registry record and taught the directory renderer to honor it while preserving "Open tool" as the fallback for all other entries. This changes only the Wire Size card CTA; catalog ordering, href value and tool engine data are unchanged.
+- Corrected the regression to locate the live rendered Wire Size card by its heading, then assert the resolved anchor URL (anchor.href), which correctly honors the page's existing base href. The check still requires one exact canonical destination and the intended descriptive CTA; it does not weaken link verification.
+- Extended scripts/validate-foundation.mjs to accept and validate the optional catalog CTA field. This is a backward-compatible optional field; existing registry records remain unchanged.
+- This commit requires fresh Foundation Check, isolated preview, Wire Size browser regression, and mobile/desktop Lighthouse gates before bypass-code request or release review.

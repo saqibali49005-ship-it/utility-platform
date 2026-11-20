@@ -6,8 +6,8 @@ const root = process.cwd();
 const catalog = fs.readFileSync(path.join(root, 'tools-data.js'), 'utf8');
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 
-const entries = [...catalog.matchAll(/\{slug:"([^"]+)",(?:access:"public",execution:"browser",contractVersion:1,)?title:"([^"]+)",href:"([^"]+)",category:"([^"]+)",description:"([^"]*)",addedOrder:(\d+),keywords:\[([^\]]*)\]\}/g)]
-  .map(m => ({ slug: m[1], title: m[2], href: m[3], category: m[4], order: Number(m[6]) }));
+const entries = [...catalog.matchAll(/\{slug:"([^"]+)",(?:access:"public",execution:"browser",contractVersion:1,)?title:"([^"]+)",href:"([^"]+)",category:"([^"]+)",description:"([^"]*)",addedOrder:(\d+),keywords:\[([^\]]*)\](?:,linkText:"([^"]+)")?\}/g)]
+  .map(m => ({ slug: m[1], title: m[2], href: m[3], category: m[4], order: Number(m[6]), linkText: m[8] || null }));
 
 if (!entries.length) throw new Error('No catalog entries parsed.');
 
@@ -17,6 +17,7 @@ if (!unique(entries.map(x => x.slug))) fail.push('Duplicate catalog slug');
 if (!unique(entries.map(x => x.href))) fail.push('Duplicate catalog href');
 if (!unique(entries.map(x => x.order))) fail.push('Duplicate addedOrder');
 if (entries.some(x => !Number.isInteger(x.order) || x.order < 1)) fail.push('addedOrder must be positive integers');
+if (entries.some(x => x.linkText !== null && (!x.linkText.trim() || x.linkText.length > 80))) fail.push('Optional catalog linkText must be non-empty and at most 80 characters');
 
 const requiredNav = ['/', 'tools/', 'math-science/', 'digital-developer/', 'home-construction/', 'energy-electrical/'];
 const categoryIds = [...catalog.matchAll(/\{id:"([^"]+)",title:"/g)].map(m => m[1]);
