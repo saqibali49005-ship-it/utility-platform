@@ -57,7 +57,7 @@
 <section class="hero-shell">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="crumb-sep">›</span><a href="energy-electrical/">Energy &amp; Electrical</a><span class="crumb-sep">›</span><span>Wire Size &amp; Voltage Drop Calculator</span></nav>
 <div class="hero"><div class="tool-icon" aria-hidden="true">⚡</div><div><h1>Wire Size &amp; Voltage Drop Calculator</h1><p>Find a planning-level cable size from voltage, load, distance and your voltage-drop target for DC, single-phase AC and three-phase circuits.</p></div></div>
-<div class="info-callout"><div class="info-icon">i</div><div><strong>Two practical wire-sizing tasks</strong>Find the smallest supported AWG/KCMIL or metric size that meets your voltage-drop target, or check an existing conductor. The model states its material, temperature, construction and power-factor assumptions with every result.</div></div>
+<div class="info-callout"><div class="info-icon">i</div><div><strong>Three practical wire-sizing tasks</strong>Find the smallest supported AWG/KCMIL or metric size that meets your voltage-drop target, check an existing conductor, or calculate the longest one-way run for a selected size. Every result states its material, temperature, construction and power-factor assumptions.</div></div>
 </section>
 
 <section class="layout" aria-label="Wire size calculator">
@@ -97,12 +97,12 @@
 <div class="field"><label for="target">Maximum voltage-drop target</label><div class="input-row"><input id="target" type="number" min="0.001" step="any" value="3" inputmode="decimal"><select id="targetUnit" aria-label="Voltage-drop target unit"><option value="percent" selected>percent (%)</option><option value="volts">volts (V)</option></select></div><div class="hint">Use either a percentage or an absolute voltage drop. The equivalent percentage must be between 0.1% and 10%. This is a planning target, not a universal code limit.</div></div>
 
 <div class="section-label">5. Conductor properties</div>
-<div class="field"><label for="material">Conductor material</label><select id="material"><option value="cu">Copper (annealed reference)</option><option value="al1350">Aluminium EC 1350 reference</option></select></div>
+<div class="field"><label for="material">Conductor material</label><select id="material"><option value="cu">Copper (annealed reference)</option><option value="al1350">Aluminium EC 1350 reference (61.2% IACS average)</option></select></div>
 <div class="field"><label for="construction">Conductor construction assumption</label><select id="construction"><option value="solid">Solid / reference conductor (1.00)</option><option value="stranded" selected>Class B/C stranded estimate (1.02)</option></select></div>
 <div class="field"><label for="temperature">Assumed conductor temperature (°C)</label><input id="temperature" type="number" min="20" max="90" step="any" value="75" list="temperature-presets" inputmode="decimal"><datalist id="temperature-presets"><option value="20"><option value="53"><option value="60"><option value="75"><option value="90"></datalist><div class="hint">Supported resistance-model range: 20–90°C. This is not an insulation or terminal temperature rating.</div></div>
 <div class="field"><label for="parallelSets">Parallel conductor sets</label><input id="parallelSets" type="number" min="1" max="16" step="1" value="1" inputmode="numeric"><div class="hint">Model assumes identical conductor sets share total current equally (per polarity/phase as applicable). Parallel wiring has separate installation/code requirements that this tool does not verify.</div></div>
 
-<div class="field" id="reactanceToggleField"><label class="reactance-toggle" for="useReactance"><input id="useReactance" type="checkbox"> Include approximate AC reactance (advanced)</label><div class="hint">Optional estimate using user-entered conductor geometry. Leave off when actual spacing is unknown; default AC mode uses X = 0.</div></div>
+<div class="field" id="reactanceToggleField"><label class="reactance-toggle" for="useReactance"><input id="useReactance" type="checkbox"> Include approximate AC reactance (advanced)</label><div class="hint">Optional geometry-based estimate. It uses an equivalent solid-round radius, not strand-specific GMR; cable lay, armour, sheath, proximity effects and manufacturer R/X data can differ. Leave off when geometry is unknown; default AC mode uses X = 0.</div></div>
 <div id="reactanceFields" class="hidden">
 <div class="field"><label for="frequency">AC frequency</label><select id="frequency"><option value="" selected>Choose frequency</option><option value="50">50 Hz</option><option value="60">60 Hz</option></select></div>
 <div class="field"><label for="pfDirection">Power-factor direction</label><select id="pfDirection"><option value="lagging" selected>Lagging (inductive)</option><option value="leading">Leading (capacitive)</option></select><div class="hint">Used only for the approximate reactance term. Confirm the actual load characteristic.</div></div>
@@ -131,8 +131,8 @@
 <div id="status" class="status">Enter your circuit details and calculate.</div>
 <div class="result-main"><div class="result-label" id="resultLabel">Selected conductor</div><div id="recommended" class="result-value">—</div><div id="recommendedSub" class="result-sub">Your result will appear here.</div></div>
 <div class="result-grid">
-<div class="stat"><div class="stat-icon">↕</div><strong>Voltage Drop</strong><span id="dropPct">—</span></div>
-<div class="stat"><div class="stat-icon">V</div><strong>Voltage Lost</strong><span id="dropV">—</span></div>
+<div class="stat"><div class="stat-icon">↕</div><strong id="dropPctLabel">Voltage Drop</strong><span id="dropPct">—</span></div>
+<div class="stat"><div class="stat-icon">V</div><strong id="dropVLabel">Voltage Lost</strong><span id="dropV">—</span></div>
 <div class="stat"><div class="stat-icon">⚡</div><strong>Voltage at Load</strong><span id="loadV">—</span></div>
 <div class="stat"><div class="stat-icon">♨</div><strong>Conductor I²R Loss</strong><span id="lossW">—</span></div>
 <div class="stat"><div class="stat-icon">I</div><strong>Total Load Current</strong><span id="resultCurrent">—</span></div>
@@ -364,12 +364,13 @@ function runCandidate(input,candidate,runLength){
     reactancePerMetre,reactanceOhmPer1000Ft,dropPerMetre:input.I*pathFactor*impedanceDropPerMetre/input.parallelSets,
     dropV,dropPct,loadVoltage,lossW,currentPerSet:input.I/input.parallelSets,
     totalArea:candidate.area*input.parallelSets,
-    pass:dropV<=input.targetDropV+1e-10&&loadVoltage>0,
+    pass:dropV>=-1e-9&&dropV<=input.targetDropV+1e-10&&loadVoltage>0,
     temperatureFactor,rhoAtTemp,runLength:L
   };
 }
 function clearOutputs(){
   ['recommended','recommendedSub','dropPct','dropV','loadV','lossW','resultCurrent','currentPerSet','areaPerConductor','totalArea','equivDiameter','maxDistance','reactanceValue','whyText','resultAssumptions','comparisonRows'].forEach(function(id){$(id).textContent='—';});
+  $('dropPctLabel').textContent='Voltage Drop';$('dropVLabel').textContent='Voltage Lost';
   $('maxDistanceRow').classList.add('hidden');$('reactanceRow').classList.add('hidden');
   $('materialComparison').classList.add('hidden');$('materialComparisonRows').textContent='';
 }
@@ -404,9 +405,12 @@ function renderMaterialComparison(input,list){
   $('materialComparison').classList.remove('hidden');
 }
 function render(input,result,list,isNoPass,maxDistanceM){
+  const isVoltageRise=result.dropV < -1e-9;
+  $('dropPctLabel').textContent=isVoltageRise?'Voltage Rise (%)':'Voltage Drop';
+  $('dropVLabel').textContent=isVoltageRise?'Voltage Rise (V)':'Voltage Lost';
   $('recommended').textContent=result.conductor.name;
-  $('resultLabel').textContent=isNoPass?'Largest supported conductor (does not pass)':task==='find'?'Minimum passing conductor':'Conductor being evaluated';
-  $('recommendedSub').textContent='Nominal size area: '+fmt(result.area,3)+' mm² · '+currentStandard();
+  $('resultLabel').textContent=isVoltageRise?'Voltage-rise estimate only':isNoPass?'Largest supported conductor (does not pass)':task==='find'?'Minimum passing conductor':'Conductor being evaluated';
+  $('recommendedSub').textContent=isVoltageRise?'The approximate model predicts voltage rise; this is not a minimum-size recommendation.':'Nominal size area: '+fmt(result.area,3)+' mm² · '+currentStandard();
   if(task==='distance'){
     const m=maxDistanceM,ft=m/0.3048;
     $('resultLabel').textContent='Selected conductor';
@@ -427,7 +431,11 @@ function render(input,result,list,isNoPass,maxDistanceM){
     $('reactanceValue').textContent=fmt(result.reactanceOhmPer1000Ft,4)+' Ω / 1000 ft';
     $('reactanceRow').classList.remove('hidden');
   }
-  if(task==='check'){
+  if(isVoltageRise){
+    $('status').className='status warn';
+    $('status').textContent='The approximate model predicts voltage rise, not a positive voltage drop. It cannot issue a voltage-drop pass or minimum-size recommendation for this condition.';
+    $('whyText').textContent='The leading-PF reactance estimate gives a negative voltage change (load-end voltage above source). Verify with manufacturer R/X data and an independent AC voltage-regulation analysis.';
+  }else if(task==='check'){
     $('status').className='status '+(result.pass?'ok':'warn');
     $('status').textContent=result.pass?'Selected conductor meets your voltage-drop target.':'Selected conductor does not meet your voltage-drop target.';
     $('whyText').textContent='Voltage drop is calculated for '+result.conductor.name+' only. The selected conductor has not been substituted.';
@@ -528,7 +536,7 @@ function buildResultSummary(){
     'Conductor material: '+$('material').selectedOptions[0].textContent,
     'Parallel sets: '+$('parallelSets').value,
     'Result: '+$('recommended').textContent,
-    'Voltage drop: '+$('dropV').textContent+' ('+$('dropPct').textContent+')',
+    'Voltage change (a negative value means estimated voltage rise): '+$('dropV').textContent+' ('+$('dropPct').textContent+')',
     'Load-end voltage: '+$('loadV').textContent,
     'Estimated conductor I²R loss: '+$('lossW').textContent,
     'Equivalent solid-round diameter: '+$('equivDiameter').textContent,
