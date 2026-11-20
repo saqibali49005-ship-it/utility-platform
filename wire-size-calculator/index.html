@@ -253,7 +253,7 @@ function parseManualImpedanceTable(){
   $('manualTable').value.split(/\r?\n/).forEach(function(line,index){
     const trimmed=line.trim();if(!trimmed)return;
     const columns=trimmed.split(',').map(function(v){return v.trim();});
-    if(index===0&&/^size$/i.test(columns[0]||'')&&/resistance/i.test(columns[1]||'')&&/reactance/i.test(columns[2]||''))return;
+    if(/^(size|conductor|wire)$/i.test(columns[0]||'')&&/^(resistance|r)\\b/i.test(columns[1]||'')&&/^(reactance|x)\\b/i.test(columns[2]||''))return;
     if(columns.length!==3){errors.push('Line '+(index+1)+': use conductor size, resistance, reactance.');return;}
     const candidate=list.find(function(c){return c.name===columns[0];});
     if(!candidate){errors.push('Line '+(index+1)+': '+columns[0]+' is not a supported size in the selected standard.');return;}
@@ -527,7 +527,7 @@ function render(input,result,list,isNoPass,maxDistanceM){
   $('resultLabel').textContent=isVoltageRise?'Voltage-rise estimate only':isNoPass?'Largest supported conductor (does not pass)':task==='find'?'Minimum passing conductor':'Conductor being evaluated';
   $('recommendedSub').textContent=isVoltageRise?'The approximate model predicts voltage rise; this is not a minimum-size recommendation.':'Nominal size area: '+fmt(result.area,3)+' mm² · '+currentStandard();
   const manualTableSearch=input.method==='manual'&&input.manualInputMode==='table'&&task==='find';
-  if(manualTableSearch){
+  if(manualTableSearch&&!isVoltageRise){
     $('resultLabel').textContent=isNoPass?'Largest listed conductor (does not pass)':'Smallest passing size in supplied manufacturer table';
     $('recommendedSub').textContent='Manufacturer impedance applied to this listed size; omitted sizes are not evaluated.';
   }
