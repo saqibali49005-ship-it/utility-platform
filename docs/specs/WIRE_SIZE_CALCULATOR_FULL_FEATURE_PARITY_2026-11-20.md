@@ -139,17 +139,20 @@ The following practical workflows are now present in the isolated feature-branch
 - Mobile viewport: 390 px, 390 px document scroll width, no overflow after shared stylesheets loaded.
 
 ### Regression result — do not misstate
-The expanded browser suite was rerun by GitHub Actions on the latest feature-branch code. Foundation Check #1404's dedicated **Run wire-size calculator browser regression tests** step completed successfully. The overall Foundation Check was still running the rest of the site's regression tests at the last check. The earlier 22-pass/3-fail run was caused by test assertion/helper issues; those were corrected and the new wire-size step is green.
+- Foundation Check **#1425**: dedicated **Run wire-size calculator browser regression tests** step #26 completed **SUCCESS** after the signed voltage-rise correction.
+- The sitewide responsive/navigation browser audit step #23 also completed **SUCCESS** on the same source revision.
+- The full Foundation workflow subsequently reached the separate GA4 preview-domain policy test at step #27; its final result is a separate sitewide gate and must not be conflated with the Wire Size test.
+- Two additional formula-derived Paige benchmark checks were then added to the browser suite; they are awaiting the next Foundation rerun. Do not describe those new fixtures as tested until that run reports success.
 
 ### Competitor parity boundary
 This feature work closes practical voltage-drop workflows but does not yet match Southwire's code-based ampacity selection or NEC-specific residential/commercial modes. It also does not implement Paige's NEC motor-table / 125% motor-load guidance. These are intentionally excluded pending licensed/traceable data, jurisdiction and edition handling, permission for use and qualified electrical engineering review. Voltage-drop pass/fail is not a code compliance or safety check.
 
-### Next execution order
-1. Finish the latest Foundation Check and require the dedicated wire-size browser suite to pass.
-2. Fix any remaining regressions and rerun the full test suite.
-3. Inspect the latest exact commit's isolated preview at mobile, tablet and desktop.
-4. Run additional normalized competitor fixtures: DC low voltage, 3-phase, aluminium, temperature sweep and reactance; save inputs/outputs and competitor assumptions.
-5. Conduct a safety/accuracy audit of the R/X approximation, parallel-set assumptions, AWG geometry and resistance-model provenance before calling the practical voltage-drop scope complete.
+### Next execution order — updated 20 November 2026
+1. **Dedicated regression:** #1425 passed the 29-check Wire Size browser suite; two further Paige-derived fixtures have now been added and require the next CI run.
+2. **Responsive review:** the #1425 sitewide responsive/navigation browser step passed, including the calculator route. The new preview deployment must still be confirmed against the updated PR head before this gate is closed.
+3. **Competitor checks:** Southwire DC, aluminium and reactance cases are recorded from live observations; Paige published-formula fixtures are now added for single-phase copper and balanced three-phase copper. The live Paige aluminium observation is kept separate from its formula-derived circular-mil threshold. Omni's published-formula/live-UI temperature discrepancy remains unresolved and must not be represented as parity.
+4. **Model audit:** the signed voltage-rise pass bug has been fixed; the UI, copied summary and regression test now distinguish a negative voltage change. Reactance geometry, equal-sharing parallel assumptions and generic material references remain explicitly approximate.
+5. **External Phase B dependency:** NEC ampacity/code-sizing is blocked by licensed/traceable tables, adopted AHJ edition scope, written data-use permission and qualified engineering review. It is not safe to fabricate this data or declare code compliance.
 6. Keep PR #122 draft for user review. No merge or production deployment without separate explicit approval.
 
 
@@ -268,3 +271,14 @@ Foundation Check #1422 stopped at the unrelated GA4 preview-host assertion befor
 - Okonite 2025 Electrical Handbook, conductor-reactance equation and equivalent spacing: https://www.okonite.com/media/catalog/product/files/EHB_2025.pdf?v=1744296190
 
 These references support formula structure and selected material reference values; they do not prove exact compatibility with every cable construction or every competitor's implementation. The practical module remains a voltage-drop planning estimate. NEC ampacity, code selection, derating, continuous-load/motor rules, OCPD and grounding remain blocked by the separate licence/AHJ/engineering gate.
+
+### Paige formula-normalised fixtures — 20 November 2026
+
+The official Paige Wire Size Calculator page documents its simplified circular-mil equations and fixed 127°F (53°C) resistivity constants: 11.2 for copper and 17.4 for aluminium. Its 3-phase equation applies the 0.866 multiplier. Source: https://paigeconnected.com/calculators/wiresize-calculator
+
+Calculated from Paige's published equations, not captured as live UI output:
+- **120 V, single-phase, 20 A, 100 ft, 3% (3.6 V), copper:** required area = 11.2 × 2 × 20 × 100 / 3.6 = **12,444 circular mils**. This is above 10 AWG (~10,383 cmil) and below 9 AWG (~13,093 cmil). ZemTools at 53°C, solid/reference factor 1.00 selects **9 AWG**, with a modelled 3.579 V / 2.983% drop.
+- **400 V balanced 3-phase, 25 A, 40 m, 3% (12 V), copper:** Paige's 0.866 form gives approximately **5,304 circular mils**. 14 AWG (~4,107 cmil) is below that area; 12 AWG (~6,530 cmil) is the next common standard passing candidate. ZemTools at 53°C, solid/reference factor 1.00 selects **12 AWG**, with a modelled 10.196 V / 2.549% drop.
+- **120 V, single-phase, 20 A, 100 ft, 3%, aluminium:** Paige's published K=17.4 equation gives 19,333 cmil. This lies between 8 AWG (~16,510 cmil) and 7 AWG (~20,818 cmil). A previously observed live Paige UI result was **6 AWG**; the formula-derived threshold and observed UI gauge do not reconcile exactly, so keep the UI output as an observation and do not silently claim exact formula parity. ZemTools' 53°C solid/reference EC1350 model selects **6 AWG**, approximately 2.438%.
+
+These controlled fixtures make the copper single-phase and three-phase published-equation comparisons reproducible, while preserving the aluminium formula/UI discrepancy as an open item. The new browser fixtures are added to the test suite; their first CI result is still pending at the time of this note. This is a model/benchmark comparison only, not an NEC ampacity decision.
