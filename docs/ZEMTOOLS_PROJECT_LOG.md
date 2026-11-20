@@ -2552,3 +2552,10 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - The paired temperature runs are consistent with the Omni UI mapping the continuous calculated gauge to a nearest integer AWG number rather than always rounding toward a larger conductor. This is a **working hypothesis**, not a confirmed description of Omni's internal code. The published article says it returns the next AWG size up, so the published explanation and observed UI results appear inconsistent for these fixtures.
 - ZemTools' selection rule deliberately iterates standard nominal areas and chooses the first conductor whose modelled drop meets the actual target. We will preserve that safety-oriented selection rule rather than copy an observed smaller UI gauge.
 - Follow-up validation: run additional voltages/current/distance/target combinations against Omni and compare the displayed gauge to the calculated continuous area and actual nominal AWG area; retain screenshots/output and request clarification if a reliable channel is available.
+
+### 2026-11-20 — Copyable result and print/PDF workflow
+
+- Added **Copy result summary** to the result panel. The copied text includes task, circuit, system voltage, load input, one-way length/target, material, parallel count, selected conductor, drop in V/%, load voltage, estimated I²R loss, equivalent diameter, current per set, maximum distance, status, assumptions and an explicit planning-only safety limitation.
+- Added **Print / Save PDF** action. Print CSS hides the shared site header/footer, form inputs and action buttons, and presents the result card as the printable report. The browser's print dialog can be used to save as PDF.
+- Preview interaction confirmed the copy status becomes **Result summary copied**, copied text contains the selected wire and full assumptions, and the print action invokes the browser print flow. Source HTML contains the dedicated print stylesheet.
+- Added browser regression checks for the clipboard summary content and print-result styling. Latest Foundation Check #1414 is running; the wire-size test step has not yet reported its final result.
