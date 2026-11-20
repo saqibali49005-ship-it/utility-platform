@@ -305,6 +305,17 @@ try {
     assert.match(await value('status'), /between 0.1% and 10%/i);
   });
 
+
+  await check('Minimum-size mode compares copper and aluminium side by side', async () => {
+    await setFixture({ task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', material: 'cu' });
+    assert.equal(await page.locator('#materialComparison').isVisible(), true);
+    const rows = await value('materialComparisonRows');
+    assert.match(rows, /Copper/);
+    assert.match(rows, /Aluminium EC 1350/);
+    assert.match(rows, /8 AWG/);
+    assert.match(rows, /6 AWG/);
+  });
+
 } finally {
   await browser.close();
 }
