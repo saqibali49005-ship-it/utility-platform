@@ -16,7 +16,7 @@ async function setFixture(options) {
   const o = Object.assign({
     task: 'find', standard: 'us', circuit: 'single', load: 'amps', targetUnit: 'percent',
     voltage: 120, amps: 20, watts: 1200, pf: 1, length: 100, unit: 'ft',
-    material: 'cu', construction: 'stranded', temperature: 75, target: 3, parallelSets: 1, method: 'zemtools'
+    material: 'cu', construction: 'stranded', temperature: 75, target: 3, parallelSets: 1, method: 'zemtools', manualInputMode: 'single'
   }, options || {});
   await page.locator('[data-task="' + o.task + '"]').click();
   await page.locator('#useReactance').evaluate(el => {
@@ -26,6 +26,10 @@ async function setFixture(options) {
   await page.locator('[data-circuit="' + o.circuit + '"]').click();
   await page.locator('[data-load="' + o.load + '"]').click();
   await page.locator('#sizeStandard').selectOption(o.standard);
+  if (o.method === 'manual') {
+    await page.locator('#manualInputMode').selectOption(o.manualInputMode);
+    await fill('manualTable', o.manualTable || '');
+  }
   await page.locator('#targetUnit').selectOption(o.targetUnit);
   await fill('parallelSets', o.parallelSets);
   await fill('voltage', o.voltage);
@@ -60,7 +64,8 @@ try {
       'sizeStandard', 'calculationMethod', 'selectedSize', 'voltage', 'amps', 'watts', 'pf', 'length',
       'lengthUnit', 'target', 'targetUnit', 'material', 'construction', 'temperature',
       'parallelSets', 'useReactance', 'frequency', 'pfDirection', 'singleSpacing',
-      'spacingAB', 'spacingBC', 'spacingCA'
+      'spacingAB', 'spacingBC', 'spacingCA', 'manualInputMode', 'manualResistance',
+      'manualReactance', 'manualFrequency', 'manualPfDirection', 'manualTable'
     ];
     for (const id of fieldIds) {
       assert.equal(await page.locator('#' + id).count(), 1, id + ' should exist once');
@@ -525,9 +530,59 @@ try {
     assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - 12) < 0.001);
   });
 
-  await check('Manufacturer R/X mode refuses unsupported minimum-size search', async () => {
-    await setFixture({ method: 'manual', task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, pf: 0.9 });
-    assert.match(await value('status'), /one fixed impedance pair cannot size a different cable/i);
+  await check('Manufacturer R/X mode refuses unsupported minimum-size search from one fixed pair', async () => {
+    await setFixture({ method: 'manual', manualInputMode: 'single', task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, pf: 0.9 });
+    assert.match(await value('status'), /single manufacturer R\/X pair checks one selected conductor/i);
+  });
+
+  await check('Per-size manufacturer R/X table finds the smallest passing listed conductor', async () => {
+    await setFixture({
+      method: 'manual', manualInputMode: 'table', manualTable: '10 AWG,1.24,0.062\n8 AWG,0.7780,0.0520',
+      task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, pf: 0.9
+    });
+    assert.equal(await value('recommended'), '8 AWG');
+    assert.match(await value('resultLabel'), /Smallest passing size in supplied manufacturer table/i);
+    assert.match(await value('status'), /Smallest listed manufacturer-table conductor/i);
+    const expectedDropV = 20 * 100 * 2 * (0.778 * 0.9 + 0.052 * Math.sqrt(1 - 0.9 * 0.9)) / 1000;
+    assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - expectedDropV) < 0.001);
+    assert.match(await value('resultAssumptions'), /Manufacturer R: 0\.778/);
+    assert.match(await value('whyText'), /Sizes not listed in the table are not inferred/i);
+    const options = await page.locator('#selectedSize option').allTextContents();
+    assert.ok(!options.some(option => option.startsWith('6 AWG')), 'unprovided sizes must not appear as table-backed candidates');
+  });
+
+  await check('Per-size manufacturer R/X table checks the selected row and closes maximum distance', async () => {
+    const table = '10 AWG,1.24,0.062\n8 AWG,0.7780,0.0520';
+    await setFixture({
+      method: 'manual', manualInputMode: 'table', manualTable: table,
+      task: 'check', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, pf: 0.9
+    });
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#calculateBtn').click();
+    const expectedDropV = 20 * 100 * 2 * (0.778 * 0.9 + 0.052 * Math.sqrt(1 - 0.9 * 0.9)) / 1000;
+    assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - expectedDropV) < 0.001);
+    await setFixture({
+      method: 'manual', manualInputMode: 'table', manualTable: table,
+      task: 'distance', circuit: 'single', load: 'amps', voltage: 120, amps: 20, target: 3, pf: 0.9
+    });
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#calculateBtn').click();
+    assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - 3.6) < 0.001);
+    assert.match(await value('maxDistance'), /m\s*\//);
+  });
+
+  await check('Per-size manufacturer R/X table rejects duplicate, unsupported and malformed rows', async () => {
+    await setFixture({
+      method: 'manual', manualInputMode: 'table', manualTable: '8 AWG,0.778,0.052\n8 AWG,0.77,0.05',
+      task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3
+    });
+    assert.match(await value('status'), /duplicate conductor size/i);
+    await fill('manualTable', '2.5 mm²,0.8,0.05');
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('status'), /not a supported size in the selected standard/i);
+    await fill('manualTable', '8 AWG,not-a-number,0.052');
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('status'), /resistance must be positive/i);
   });
 
   // Independent 20-case benchmark matrix. Each fixture holds a selected
