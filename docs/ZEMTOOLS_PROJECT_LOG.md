@@ -2952,3 +2952,13 @@ Report a page's completion score as the percentage of **applicable, controllable
 - Final review against the existing sitewide SEO metadata regression exposed a missing Twitter title/description on Wire Size. Added both, aligned them exactly to the new page title/meta description, and expanded the dedicated Wire Size browser check to assert Twitter and Open Graph alignment.
 - Calculator logic remains untouched. Expected Wire Size suite remains 105 checks; current revision requires a fresh full Foundation Check and isolated-preview regression/Lighthouse run. Earlier metrics are historical, not evidence for this current source revision.
 - Latest page source commit: `84103cd2a5626e6181d60cdbcf29bd1833b29a1b`; dedicated regression commit: `40ea038a15614f85560d0b68e16956b7af14c696`.
+
+
+## PR #122 — preview regression diagnosis and FAQ test correction — 21 November 2026
+
+- Isolated Cloudflare preview test run at the previous PR revision reported **103 passed / 2 failed** in the Wire Size browser suite. Calculation/profile fixtures, including the 20-case benchmark matrix and ten Omni published-profile fixtures, passed.
+- Failure 1 was in the newly added Wire Gauge FAQ test: the answer is intentionally collapsed by default, so innerText saw only the question and expand icon. Corrected the regression to click the FAQ button, wait for the answer to become visible, and assert the actual answer text. Test-harness commit: 0e7900da8f065d17539e7023e4b445be28276add. This is a test correction; FAQ product content is unchanged.
+- Failure 2 was the remote Worker preview /tools/ lookup not returning the expected Wire Size link. The repository's checked-out tools/index.html **does contain** the exact canonical /wire-size-calculator/ anchor in its Wire Size directory card. Do not weaken or remove the discovery check. Rebuild/refresh the latest isolated preview and repeat against the refreshed deployment to determine whether this was stale/mismatched preview output or a true served-page defect.
+- The earlier preview run's Wire Size step failed, so its Lighthouse steps were skipped. No fresh current-head Lighthouse result is available yet.
+- Foundation Check #1557 on prior head da2f8bd7f7d44f514b19a1ccebff248e3833307a had completed its first 25 workflow steps successfully and was still running the Wire Size browser suite when inspected. Its result applies to that prior head only; the FAQ test correction triggers a fresh head/run.
+- Continue with current head checks. Do not mark the PR complete, request the bypass code, merge or deploy until the current page-source preview browser tests and Wire Size mobile/desktop Lighthouse gates are green. Production deployment remains skipped.
