@@ -6,6 +6,7 @@ const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] }
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
 const failures = [];
 let passed = 0;
+const baseUrl = (process.env.BASE_URL || 'http://127.0.0.1:4173').replace(/\\/+$/, '');
 
 async function check(name, fn) {
   try { await fn(); passed++; console.log('PASS', name); }
@@ -51,7 +52,7 @@ async function setFixture(options) {
 }
 
 try {
-  await page.goto('http://127.0.0.1:4173/wire-size-calculator/', { waitUntil: 'domcontentloaded' });
+  await page.goto(baseUrl + '/wire-size-calculator/', { waitUntil: 'domcontentloaded' });
 
   await check('Page loads with canonical URL and all three calculator tasks', async () => {
     assert.match(await page.title(), /Wire Size/i);
