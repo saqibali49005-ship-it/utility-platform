@@ -220,6 +220,7 @@ function setTask(v){
 }
 function setCircuit(v){
   circuit=v; setActive('[data-circuit]','circuit',v);
+  $('voltage').value=v==='dc'?48:v==='three'?400:120;
   if(v==='dc'){
     $('pfField').classList.add('hidden');
   }else{
