@@ -966,3 +966,18 @@ The three Google screenshots show the following visible search-result sequences.
 - **Next research step:** obtain a US-located, reproducible SERP capture (with market context noted) and complete same-input live calculator submissions against the most relevant available competitors when a permitted free browser route is available. If a competitor cannot be submitted, record the exact access limitation and keep that cell unverified.
 
 **Status:** screenshot evidence recorded; competitor gate remains **BLOCKED / NOT PASSED**. No coding authorization is implied.
+
+
+## User decision — competitor benchmark cohort is independent of SERP location (20 November 2026)
+
+The user clarified the business objective: the purpose of the supplied Google screenshots is to identify the established, visible wire-size / voltage-drop calculator products that ZemTools must benchmark and aim to outperform. The user does **not** want uncertainty about the Google search-region setting to block product research.
+
+### Locked interpretation
+- Treat the competitor products repeatedly visible in the user's supplied SERP captures and calculator screenshots as the **primary product-benchmark cohort**, irrespective of whether the search session's region was Pakistan or the United States.
+- Core cohort: **Southwire Re³, Omni Calculator, WireSizeCalculator.net, Calculator.net, Encore Wire, Paige Connected and Busybusy**. The screenshot set also contains relevant specialist/adjacent references such as Nassau National Cable, Batteries in a Flash, Explorist.life, FarOutRide, Cerrowire, Blue Robotics, WAC Lighting and Unbound Solar.
+- Do not ask the user again whether the screenshots were made with US or Pakistan Google location as a prerequisite for competitor benchmarking.
+- Country/location qualification applies only to claims about exact Google rank/order/position in a specified market. If the capture location is not independently recorded, describe it as the user's observed Google SERP sequence, not a certified US-wide or nationwide rank.
+- Product benchmarking must continue from the existing evidence: inputs, workflows, modes, formulas and assumptions, outputs, edge cases, mobile usability, explanation quality, accessibility, privacy, speed/friction and limitations. A blank/default competitor form is an interface observation, not a live custom submission or numerical accuracy validation.
+- The user's aspiration is to build a best-in-class product. Do not promise that building feature parity alone guarantees top rankings; search visibility remains a separate outcome. But do not use that uncertainty to reduce the ambition of the product benchmark.
+
+**This decision supersedes any interpretation that an unconfirmed Google search-region setting blocks competitor discovery or product comparison.**
