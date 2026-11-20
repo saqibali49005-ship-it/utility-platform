@@ -239,7 +239,14 @@ const $=function(id){return document.getElementById(id);};
 const num=function(id){return Number($(id).value);};
 const finitePositive=function(v){return Number.isFinite(v)&&v>0;};
 function fmt(v,d){return Number(v).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:d===undefined?2:d});}
-function candidates(){return standards[$('sizeStandard').value]||standards.us;}
+function candidates(){
+  const list=standards[$('sizeStandard').value]||standards.us;
+  if($('calculationMethod').value==='paige'&&$('sizeStandard').value==='us'){
+    const common=/^(20|18|16|14|12|10|8|6|4|3|2|1) AWG$|^(1\/0|2\/0|3\/0|4\/0) AWG$|^[0-9,]+ KCMIL$/;
+    return list.filter(function(c){return common.test(c.name);});
+  }
+  return list;
+}
 function currentStandard(){return $('sizeStandard').value==='us'?'U.S. AWG / KCMIL':'Metric mm²';}
 function setActive(selector,attr,value){
   document.querySelectorAll(selector).forEach(function(b){
@@ -278,12 +285,13 @@ function updateCalculationMethod(){
   if(method!=='zemtools')$('useReactance').checked=false;
   const hints={
     zemtools:'ZemTools reference: 100% IACS copper / EC 1350 aluminium, entered conductor temperature, construction factor and optional approximate reactance.',
-    paige:'Paige published K factors: copper 11.2 and aluminium 17.4 at 127°F (53°C). The 53°C basis is fixed; the published voltage-drop equation does not add PF or cable reactance corrections.',
+    paige:'Paige published K factors: copper 11.2 and aluminium 17.4 at 127°F (53°C). The 53°C basis is fixed; a common AWG/KCMIL candidate ladder is used. The published equation does not add PF or cable reactance corrections.',
     omni:'Omni published copper reference: ρ20 = 0.0168 Ω·mm²/m and α = 0.00404/°C. Copper only. Uses 2 for DC/single-phase and √3 for balanced three-phase; its published sizing example steps up to a supported AWG size.',
     manual:'Enter manufacturer cable R/X values per 1000 ft at actual operating conditions. This is a Southwire-style impedance calculation for checking an existing conductor or maximum distance; minimum-size search is unavailable from one fixed R/X pair.'
   };
   $('calculationMethodHint').textContent=hints[method]||hints.zemtools;
   updateReactanceVisibility();
+  updateSelectedOptions();
 }
 function setTask(v){
   task=v;setActive('[data-task]','task',v);
