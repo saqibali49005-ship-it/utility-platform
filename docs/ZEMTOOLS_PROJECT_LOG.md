@@ -2727,3 +2727,12 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Fresh workflow run at the last check: Foundation Check run #44756360154 was in progress; Wire Size step #26 had not yet run. Cloudflare run #44756360556 was pending; production deploy remained skipped. The previous run #44754863653 exposed one CSV textarea line-ending assertion mismatch (the browser normalized CRLF to LF); the assertion was corrected to check browser-normalized content, without weakening calculation or data validation.
 - Remaining safety/data boundary: Southwire Re³'s integrated installation/NEC ampacity workflow is not reproduced. No proprietary cable records or copyrighted NEC tables have been copied. Phase B remains blocked pending licensed/traceable source data, adopted jurisdiction/edition scope and qualified electrical engineering review.
 - Next step: verify fresh Foundation and isolated-preview results for the latest branch head, fix any specific Wire Size regression, then provide the updated preview for user review. Keep PR draft and do not merge/deploy without explicit separate approval.
+
+
+### 2026-11-20 — R/X input-unit selector CI correction
+
+- Latest Foundation run for head `bfe42bac` completed with 62 Wire Size browser checks passing and 11 failing because Playwright could not select `#manualImpedanceUnits` in table mode: the selector was nested under the hidden single-pair panel.
+- The failing assertions timed out before reaching the table calculations; the 20 published-equation benchmark fixtures (7 Paige, 7 Omni, 6 Southwire equation-structure) and standalone single-pair checks passed in that run.
+- Fixed the UI state by moving the Ω/1000 ft vs Ω/km selector into the shared manual-impedance section, visible in both single-pair and per-size table modes. Commit: `c2633ccbea27b492426dc31a776c4b8bcf2a7e34`.
+- Fresh Foundation Check #44759724917 and Cloudflare preview workflow #44759724913 were triggered for the corrected head. Their Wire Size test and Lighthouse outcomes are pending at this handover.
+- Main/production remain untouched; PR #122 remains open/draft. The previous older-head preview workflow may still be running, but its production deploy job is skipped.
