@@ -432,10 +432,10 @@ try {
     {id:'OM-08', source:'Omni', circuit:'dc', material:'cu', voltage:48, amps:50, length:20, unit:'m', temperature:75, standard:'metric', size:'16 mm²', pf:1},
     {id:'OM-09', source:'Omni', circuit:'single', material:'cu', voltage:120, amps:16, length:100, unit:'ft', temperature:75, standard:'us', size:'8 AWG', pf:1},
     {id:'OM-10', source:'Omni', circuit:'three', material:'cu', voltage:400, amps:30, length:100, unit:'m', temperature:75, standard:'metric', size:'25 mm²', pf:1},
-    {id:'OM-11', source:'Omni', circuit:'single', material:'al1350', voltage:230, amps:25, length:100, unit:'m', temperature:75, standard:'metric', size:'25 mm²', pf:1},
-    {id:'OM-12', source:'Omni', circuit:'three', material:'al1350', voltage:480, amps:20, length:100, unit:'m', temperature:75, standard:'metric', size:'25 mm²', pf:1},
-    {id:'OM-13', source:'Omni', circuit:'single', material:'cu', voltage:230, amps:10, length:50, unit:'m', temperature:75, standard:'metric', size:'4 mm²', pf:1},
-    {id:'OM-14', source:'Omni', circuit:'dc', material:'al1350', voltage:48, amps:100, length:10, unit:'m', temperature:75, standard:'metric', size:'35 mm²', pf:1},
+    {id:'OM-11', source:'Omni', circuit:'single', material:'cu', voltage:230, amps:10, length:50, unit:'m', temperature:50, standard:'metric', size:'4 mm²', pf:1},
+    {id:'OM-12', source:'Omni', circuit:'three', material:'cu', voltage:480, amps:20, length:100, unit:'m', temperature:75, standard:'metric', size:'25 mm²', pf:1},
+    {id:'OM-13', source:'Omni', circuit:'single', material:'cu', voltage:240, amps:20, length:80, unit:'m', temperature:50, standard:'metric', size:'16 mm²', pf:1},
+    {id:'OM-14', source:'Omni', task:'find', circuit:'single', material:'cu', voltage:120, amps:25, length:100, unit:'m', temperature:50, standard:'us', size:'3 AWG', pf:1},
     {id:'SW-15', source:'Southwire', circuit:'dc', material:'cu', voltage:12, amps:15, length:20, unit:'ft', temperature:75, standard:'us', size:'6 AWG', pf:1},
     {id:'SW-16', source:'Southwire', circuit:'dc', material:'cu', voltage:24, amps:80, length:10, unit:'m', temperature:75, standard:'metric', size:'16 mm²', pf:1},
     {id:'SW-17', source:'Southwire', circuit:'single', material:'cu', voltage:120, amps:20, length:100, unit:'ft', temperature:75, standard:'us', size:'8 AWG', pf:1},
@@ -456,13 +456,17 @@ try {
   for (const f of benchmarkFixtures) {
     await check('Benchmark ' + f.id + ': ' + f.source + ' normalized voltage-drop fixture', async () => {
       await setFixture({
-        task: 'check', standard: f.standard, circuit: f.circuit, load: 'amps',
+        task: f.task || 'check', standard: f.standard, circuit: f.circuit, load: 'amps',
         voltage: f.voltage, amps: f.amps, length: f.length, unit: f.unit,
         material: f.material, construction: 'solid', temperature: f.temperature,
         target: 3, targetUnit: 'percent', parallelSets: 1, pf: f.pf
       });
-      await page.locator('#selectedSize').selectOption(f.size);
-      await page.locator('#calculateBtn').click();
+      if (f.task === 'find') {
+        assert.equal(await value('recommended'), f.size, f.id + ': minimum-size result should match the published Omni worked example');
+      } else {
+        await page.locator('#selectedSize').selectOption(f.size);
+        await page.locator('#calculateBtn').click();
+      }
 
       const appArea = await page.evaluate(({standard, name}) => {
         const item = window.WireSizeCalculator.candidates(standard).find(c => c.name === name);
@@ -509,7 +513,11 @@ try {
         const oneWayFeet = lengthM / 0.3048;
         publishedEquationDropV = k * paigePathFactor * f.amps * oneWayFeet / circularMils;
       } else if (f.source === 'Omni') {
-        const publishedRho = f.material === 'cu' ? 0.0214 : 0.0352;
+        // Omni's official article publishes a copper worked example:
+        // rho20 = 1.68e-8 ohm·m (0.0168 ohm·mm²/m), alpha = 0.00404 /°C.
+        // The article does not publish a numeric aluminium resistivity value.
+        assert.equal(f.material, 'cu', f.id + ': Omni published numerical reference is copper-only');
+        const publishedRho = 0.0168 * (1 + 0.00404 * (f.temperature - 20));
         publishedEquationDropV = pathFactor * publishedRho * f.amps * lengthM * powerFactor / appArea;
       }
       if (publishedEquationDropV !== null) {
