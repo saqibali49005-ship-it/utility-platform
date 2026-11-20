@@ -134,6 +134,66 @@ jobs:
         env:
           BASE_URL: ${{ steps.preview.outputs.preview_url }}
 
+      - name: Run mobile Lighthouse audit for Wire Size Calculator
+        run: |
+          export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          npx lighthouse "$PREVIEW_URL/wire-size-calculator/" --only-categories=performance,accessibility,best-practices,seo --skip-audits=is-crawlable --output=json --output-path=/tmp/wire-size-mobile-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Run desktop Lighthouse audit for Wire Size Calculator
+        run: |
+          export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          npx lighthouse "$PREVIEW_URL/wire-size-calculator/" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --skip-audits=is-crawlable --output=json --output-path=/tmp/wire-size-desktop-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Enforce Wire Size Lighthouse quality thresholds and report metrics
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const profiles = [
+            {name:'Mobile', path:'/tmp/wire-size-mobile-lighthouse.json', minimums:{performance:0.80, accessibility:0.95, 'best-practices':0.95, seo:0.95}},
+            {name:'Desktop', path:'/tmp/wire-size-desktop-lighthouse.json', minimums:{performance:0.90, accessibility:0.95, 'best-practices':0.95, seo:0.95}}
+          ];
+          let failed = false;
+          for (const profile of profiles) {
+            const report = JSON.parse(fs.readFileSync(profile.path, 'utf8'));
+            const categories = report.categories;
+            const audits = report.audits;
+            const score = key => Math.round((categories[key]?.score ?? 0) * 100);
+            const metric = key => audits[key]?.displayValue ?? 'not reported';
+            for (const [key, minimumScore] of Object.entries(profile.minimums)) {
+              const actual = score(key);
+              const minimum = Math.round(minimumScore * 100);
+              console.log(profile.name + ' ' + key + ': ' + actual + '/100 (minimum ' + minimum + ')');
+              if (actual < minimum) {
+                failed = true;
+                const issues = (categories[key]?.auditRefs ?? [])
+                  .map(ref => ({id:ref.id, audit:audits[ref.id]}))
+                  .filter(item => item.audit && item.audit.score !== null && item.audit.score < 1)
+                  .map(item => item.id + ': ' + item.audit.title + (item.audit.displayValue ? ' — ' + item.audit.displayValue : ''));
+                console.log(profile.name + ' ' + key + ' findings: ' + (issues.length ? issues.join(' | ') : 'No individual failed audit was returned.'));
+              }
+            }
+            console.log(profile.name + ' lab metrics: FCP=' + metric('first-contentful-paint') + ', LCP=' + metric('largest-contentful-paint') + ', CLS=' + metric('cumulative-layout-shift') + ', TBT=' + metric('total-blocking-time'));
+            for (const auditId of ['cls-culprits-insight','layout-shifts']) {
+              const items = audits[auditId]?.details?.items ?? [];
+              if (items.length) {
+                const detail = items.slice(0,8).map(item => ({
+                  selector:item.node?.selector ?? item.node?.path ?? null,
+                  snippet:item.node?.snippet ?? item.node?.nodeLabel ?? null,
+                  explanation:item.node?.explanation ?? null,
+                  cause:item.cause ?? item.failureReason ?? null,
+                  score:item.score ?? null
+                }));
+                console.log(profile.name + ' ' + auditId + ' element details: ' + JSON.stringify(detail));
+              }
+            }
+          }
+          if (failed) {
+            console.error('Wire Size Calculator did not meet the preview Lighthouse quality thresholds.');
+            process.exitCode = 1;
+          }
+          NODE
       - name: Run mobile Lighthouse audit for Raised Bed Soil Calculator
         run: |
           export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
@@ -194,66 +254,6 @@ jobs:
           }
           if (failed) {
             console.error('Raised Bed page did not meet the preview Lighthouse quality thresholds.');
-            process.exitCode = 1;
-          }
-          NODE
-      - name: Run mobile Lighthouse audit for Wire Size Calculator
-        run: |
-          export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
-          npx lighthouse "$PREVIEW_URL/wire-size-calculator/" --only-categories=performance,accessibility,best-practices,seo --skip-audits=is-crawlable --output=json --output-path=/tmp/wire-size-mobile-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
-        env:
-          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
-      - name: Run desktop Lighthouse audit for Wire Size Calculator
-        run: |
-          export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
-          npx lighthouse "$PREVIEW_URL/wire-size-calculator/" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --skip-audits=is-crawlable --output=json --output-path=/tmp/wire-size-desktop-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
-        env:
-          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
-      - name: Enforce Wire Size Lighthouse quality thresholds and report metrics
-        run: |
-          node <<'NODE'
-          const fs = require('node:fs');
-          const profiles = [
-            {name:'Mobile', path:'/tmp/wire-size-mobile-lighthouse.json', minimums:{performance:0.80, accessibility:0.95, 'best-practices':0.95, seo:0.95}},
-            {name:'Desktop', path:'/tmp/wire-size-desktop-lighthouse.json', minimums:{performance:0.90, accessibility:0.95, 'best-practices':0.95, seo:0.95}}
-          ];
-          let failed = false;
-          for (const profile of profiles) {
-            const report = JSON.parse(fs.readFileSync(profile.path, 'utf8'));
-            const categories = report.categories;
-            const audits = report.audits;
-            const score = key => Math.round((categories[key]?.score ?? 0) * 100);
-            const metric = key => audits[key]?.displayValue ?? 'not reported';
-            for (const [key, minimumScore] of Object.entries(profile.minimums)) {
-              const actual = score(key);
-              const minimum = Math.round(minimumScore * 100);
-              console.log(profile.name + ' ' + key + ': ' + actual + '/100 (minimum ' + minimum + ')');
-              if (actual < minimum) {
-                failed = true;
-                const issues = (categories[key]?.auditRefs ?? [])
-                  .map(ref => ({id:ref.id, audit:audits[ref.id]}))
-                  .filter(item => item.audit && item.audit.score !== null && item.audit.score < 1)
-                  .map(item => item.id + ': ' + item.audit.title + (item.audit.displayValue ? ' — ' + item.audit.displayValue : ''));
-                console.log(profile.name + ' ' + key + ' findings: ' + (issues.length ? issues.join(' | ') : 'No individual failed audit was returned.'));
-              }
-            }
-            console.log(profile.name + ' lab metrics: FCP=' + metric('first-contentful-paint') + ', LCP=' + metric('largest-contentful-paint') + ', CLS=' + metric('cumulative-layout-shift') + ', TBT=' + metric('total-blocking-time'));
-            for (const auditId of ['cls-culprits-insight','layout-shifts']) {
-              const items = audits[auditId]?.details?.items ?? [];
-              if (items.length) {
-                const detail = items.slice(0,8).map(item => ({
-                  selector:item.node?.selector ?? item.node?.path ?? null,
-                  snippet:item.node?.snippet ?? item.node?.nodeLabel ?? null,
-                  explanation:item.node?.explanation ?? null,
-                  cause:item.cause ?? item.failureReason ?? null,
-                  score:item.score ?? null
-                }));
-                console.log(profile.name + ' ' + auditId + ' element details: ' + JSON.stringify(detail));
-              }
-            }
-          }
-          if (failed) {
-            console.error('Wire Size Calculator did not meet the preview Lighthouse quality thresholds.');
             process.exitCode = 1;
           }
           NODE
