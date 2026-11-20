@@ -338,3 +338,15 @@ The new minimum-size task means **the smallest passing conductor among the sizes
 This materially narrows the Southwire-style data-workflow gap by allowing actual cable-specific manufacturer impedance values to drive candidate selection, without bundling or copying a proprietary product database. The data is user supplied and not verified by ZemTools. Values must represent the actual conductor size, operating temperature, installation arrangement and system frequency; no extra material/temperature/construction correction is applied. This still does **not** add product-library coverage, NEC ampacity, installation derating, OCPD or code compliance.
 
 Regression coverage added for table-driven minimum listed-size selection, fixed-size calculation using the correct row, maximum-distance inverse closure, duplicate/unsupported/malformed row rejection, and preservation of the leading-PF voltage-rise warning. CI status for the new page/test commits is pending until the fresh workflow finishes.
+
+
+### Manufacturer R/X table file import — 20 November 2026
+
+The per-size manual impedance workflow now supports direct import of manufacturer data files in addition to paste-in text:
+- CSV import and tab-separated text import are supported, including quoted header/fields and a UTF-8 BOM.
+- A blank CSV template can be downloaded with the expected `Size,Resistance,Reactance` header.
+- Import is limited to 256 KB, and the calculator continues to validate every row against the selected AWG/KCMIL or metric conductor list. Duplicate sizes, unsupported sizes, malformed quoted fields and invalid R/X values remain errors rather than being silently accepted.
+- The uploaded values are copied into the editable table; users must confirm units, conductor-size standard, operating temperature and frequency against the actual cable datasheet. The calculator does not verify the file's source or infer missing cable sizes.
+- The table-based minimum result remains limited to the sizes actually supplied. This improves the practical workflow for using verified product-specific data but is not a bundled cable product library and does not add Southwire Re³ ampacity/installation/code parity.
+
+Automated browser checks added for template download, CSV import/calculation, UTF-8 BOM + quoted TSV import, and the file-size limit. The implementation remains on PR #122 and must pass fresh CI before this extension is marked validated.
