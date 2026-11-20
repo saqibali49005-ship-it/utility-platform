@@ -181,3 +181,11 @@ A regression assertion has been added for the leading/lagging directional relati
 - Review preview: https://feature-wire-size-calculator.zemtools-review.pages.dev/wire-size-calculator/
 - PR #122 remains open/draft. No merge, main-branch update or production deployment has occurred.
 - Do not equate this with full NEC/Southwire ampacity parity. Ampacity, 60/75/90°C code tables, installation/ambient/grouping derating, continuous-load/motor-table/OCPD/grounding/short-circuit/terminal rules are still gated on licensed/traceable standards data, adoption/AHJ handling, written permission and qualified engineering review.
+
+
+## Phase B — NEC ampacity and code-sizing
+
+The detailed licence/review gate is saved separately at:
+`docs/specs/WIRE_SIZE_CALCULATOR_PHASE_B_AMPACITY_LICENSE_GATE_2026-11-20.md`.
+
+No NEC ampacity, continuous-load/motor, installation derating, OCPD or grounding logic is to be added until licensed data-use rights, an exact supported AHJ/edition scope and qualified electrical engineering review are available. This is an explicit external dependency, not an unfinished voltage-drop calculation.
