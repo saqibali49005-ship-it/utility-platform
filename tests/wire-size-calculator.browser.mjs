@@ -3,15 +3,49 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
-const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+let page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+page.setDefaultTimeout(15000);
+page.setDefaultNavigationTimeout(20000);
 const failures = [];
 let passed = 0;
 let baseUrl = process.env.BASE_URL || 'http://127.0.0.1:4173';
 while (baseUrl.endsWith('/')) baseUrl = baseUrl.slice(0, -1);
 
+async function resetTestPage() {
+  try { await page.close({ runBeforeUnload: false }); } catch {}
+  page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+  page.setDefaultTimeout(15000);
+  page.setDefaultNavigationTimeout(20000);
+  await page.goto(baseUrl + '/wire-size-calculator/', { waitUntil: 'domcontentloaded' });
+}
+
 async function check(name, fn) {
-  try { await fn(); passed++; console.log('PASS', name); }
-  catch (error) { failures.push({ name, error: error.message }); console.error('FAIL', name, error.message); }
+  let timer;
+  console.log('START', name);
+  try {
+    await Promise.race([
+      fn(),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('Test timed out after 30000 ms; browser state will be reset.')), 30000);
+      })
+    ]);
+    passed++;
+    console.log('PASS', name);
+  } catch (error) {
+    failures.push({ name, error: error.message });
+    console.error('FAIL', name, error.message);
+    if (/Test timed out after 30000 ms/.test(error.message)) {
+      try {
+        await resetTestPage();
+        console.log('RECOVERED browser page after timeout in: ' + name);
+      } catch (recoveryError) {
+        failures.push({ name: 'browser recovery after ' + name, error: recoveryError.message });
+        console.error('FAIL browser recovery after ' + name, recoveryError.message);
+      }
+    }
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 async function value(id) { return page.locator('#' + id).innerText(); }
 async function fill(id, val) { await page.locator('#' + id).fill(String(val)); }
