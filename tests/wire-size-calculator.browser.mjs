@@ -284,6 +284,22 @@ try {
     assert.ok(await page.locator('#selectedSize option[value="9 AWG"]').count() === 1);
   });
 
+  await check('Leading-PF voltage rise is not reported as a passing voltage drop', async () => {
+    await setFixture({ task: 'check', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, pf: 0.1, temperature: 75 });
+    await page.locator('#selectedSize').selectOption('4/0 AWG');
+    await page.locator('#useReactance').check();
+    await page.locator('#frequency').selectOption('60');
+    await page.locator('#pfDirection').selectOption('leading');
+    await fill('singleSpacing', 36);
+    await page.locator('#calculateBtn').click();
+    const voltageChange = parseFloat((await value('dropV')).replace(' V', ''));
+    assert.ok(voltageChange < -0.01, 'fixture should produce a negative voltage change');
+    assert.match(await value('status'), /voltage rise/i);
+    assert.doesNotMatch(await value('status'), /meets your voltage-drop target/i);
+    assert.equal(await page.locator('#dropPctLabel').innerText(), 'Voltage Rise (%)');
+    assert.equal(await page.locator('#dropVLabel').innerText(), 'Voltage Rise (V)');
+  });
+
   await check('Three-phase reactance uses all three spacings; DC hides reactance control', async () => {
     await setFixture({ task: 'check', circuit: 'three', load: 'amps', voltage: 400, amps: 25, length: 40, unit: 'm', size: '12 AWG', pf: 0.9 });
     await page.locator('#selectedSize').selectOption('12 AWG');
@@ -338,6 +354,7 @@ try {
     assert.match(copied, /8 AWG/);
     assert.match(copied, /3\.117 V/);
     assert.match(copied, /AC reactance: X = 0/);
+    assert.match(copied, /voltage change \(a negative value means estimated voltage rise\)/i);
     assert.match(copied, /voltage-drop planning estimate only/i);
   });
 
