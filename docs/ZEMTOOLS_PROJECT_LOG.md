@@ -2647,3 +2647,15 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Corrected the test to accept a visible associated label or a non-empty `aria-label` / `aria-labelledby`, while preserving text-name assertions for Clear/Calculate/Copy/Print and live result/status announcements.
 - Fix commit: `478953ed1f13827a996c8c6672e0a6bd77929bca`. Its fresh CI result has not yet been confirmed; this accessibility test remains **pending verification**.
 - No calculator page or calculation logic was changed for this fix. PR #122 remains open/draft; no merge, `main` update or production deploy is authorized.
+
+
+### 2026-11-20 — PR #122 latest CI and preview gate outcome
+
+- Latest Foundation Check **#1435** on PR head `bacaeb642dd36afc9853438be4737f523b4fac32`: the dedicated Wire Size Calculator browser regression step **#26 passed with 32 passed / 0 failed**. The new accessibility assertion passed after being corrected to recognize explicit `aria-label` / `aria-labelledby` as valid accessible names. All prior wire calculation, benchmark, mobile-overflow, copy-summary and print/PDF checks also passed.
+- Foundation Check #1435 overall ended **FAILURE only at the subsequent sitewide GA4 tool-usage tracking test step #27**. Exact failure: its informational `*.pages.dev` fixture observed one Google tag library request where the unchanged policy assertion expected zero. This is a separate sitewide preview-host analytics-policy gate, not a Wire Size browser failure. Do not weaken/disable the GA4 test or alter GA4 behavior in this Wire Size task.
+- The Foundation sitewide responsive/navigation browser audit step #23 passed on this PR head.
+- Cloudflare preview commit `bacaeb6` built and deployed successfully to the isolated preview. The Cloudflare Production Deploy workflow's production `deploy` job was **skipped**.
+- Cloudflare's separate preview quality gate later failed at the unrelated Tea Outturn Calculator mobile Lighthouse Best Practices score: **77/100 vs 95 minimum**. Tea Outturn desktop showed 100 Performance / 96 Accessibility / 100 Best Practices / 100 SEO; the mobile failure prevented later Sourdough Lighthouse steps and the final preview-share step. Raised Bed Lighthouse checks passed. Do not change Tea Outturn code or lower the Lighthouse threshold within the Wire Size scope.
+- The branch preview URL from the successful Cloudflare deployment comment is `https://feature-wire-size-calculator-option-a-2026-11-utility-platform.saqibali49005.workers.dev/wire-size-calculator/`; it reflects the preview deployment for commit `bacaeb6`.
+- The full feature-parity spec was updated to replace the earlier pending-CI checkpoint with these verified outcomes.
+- PR #122 remains **open/draft**, with no merge, main update, or production deployment. NEC ampacity/code sizing remains blocked by licensed data, written data-use permission, AHJ edition scope and qualified electrical review.
