@@ -205,3 +205,12 @@ This demonstrates that Omni's temperature input changes the selected gauge. ZemT
 Omni's published single-phase/DC formula is (A = I \rho (2L) / \Delta V). Its article gives copper (\rho_{20}=1.68\times10^{-8}\ \Omega\cdot m), with (\alpha=0.00404/^{\circ}C), and says it returns the next AWG size up. For the controlled case (I=20 A), (L=30.48 m), (\Delta V=3.6 V), (T=75^{\circ}C), direct substitution produces required area ≈ **6.95 mm²**. Standard nominal AWG areas are approximately 6.63 mm² (9 AWG) and 8.37 mm² (8 AWG), which points to 8 AWG as the next standard passing size.
 
 A rendered-browser interaction with Omni's UI showed 9 AWG at 75°C and 10 AWG at 20°C for those displayed inputs. Record 9 AWG as an observed UI output only; do not treat it as a validated engineering target until the apparent discrepancy between page formula, nominal AWG geometry and live UI output is resolved. ZemTools must not be tuned to match a competitor output without an independently defensible basis.
+
+ 
+### Omni AWG selection rule — further investigation required
+
+Using Omni's own published copper constants and equation:
+- At 75°C, 120 V / 20 A / 30.48 m / 3.6 V allowable drop, the continuous required area is approximately 6.95 mm². Standard 9 AWG is about 6.63 mm²; 8 AWG is about 8.37 mm². The live UI returned 9 AWG.
+- At 20°C, the same inputs produce about 5.69 mm² required. Standard 10 AWG is about 5.26 mm²; 9 AWG is about 6.63 mm². The live UI returned 10 AWG.
+
+The paired UI outputs look consistent with mapping continuous gauge to the nearest AWG integer rather than rounding upward to a conductor whose nominal area satisfies the calculated requirement. This is an inference from the two observed fixtures, not confirmed implementation knowledge. It also appears to conflict with the article's statement that it returns the next AWG size up. ZemTools must keep the explicit discrete-candidate rule: calculate each standard nominal size and select the first whose modelled drop actually meets the target. Do not imitate a potentially undersized nearest-gauge output. Additional fixture combinations are required before making a definitive statement about Omni's internal rounding rule.
