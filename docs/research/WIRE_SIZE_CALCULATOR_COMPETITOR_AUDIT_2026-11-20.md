@@ -801,3 +801,50 @@ Public third-party table reproductions do not all publish the same rounded 8 AWG
 - This specialist methodology reinforces that the current ZemTools resistance-only tool cannot be directly compared to a code-assisted final conductor selector without separately modeling ampacity and installation conditions.
 
 **Verification status:** This adds a published worked example and methodology-derived arithmetic. It is not an interactive live submission, and it does not complete the exact Google US SERP or top-ten gate. Competitor gate remains **BLOCKED / NOT PASSED**. No implementation or production changes.
+
+
+## Addendum — AmpSizer, Nextritech and controlled benchmark fixture design (20 November 2026)
+
+### 1. Fresh public-methodology checks
+
+**AmpSizer** publishes its methodology and current worked examples. Its stated sequence is: calculate load/design current including 125% for continuous loads; determine ampacity using NEC Table 310.16 with ambient and conductor-count correction factors; determine voltage drop from Chapter 9 Table 8 resistance; select the larger conductor requirement; derive standard overcurrent-device, small-conductor protection and equipment-grounding outputs under its declared NEC 2023 data model. It also excludes or limits motors/air-conditioning, parallel conductors, free-air/direct-burial, and large-feeder reactance/power-factor cases. It identifies NEC 2023 as its source edition and tells users to confirm local adoption and amendments.
+
+Its published 120V/20A/100ft/12AWG Cu example gives about 7.9V / 6.6% drop, 112.1V at the load, and about 45ft maximum length at 3%. This is a published example for a selected 12AWG conductor, not a custom live form submission. Sources:
+- https://ampsizer.com/methodology/
+- https://ampsizer.com/
+- https://ampsizer.app/tools/wire-size/
+
+**Nextritech** publishes a US wire-size path that selects the larger of ampacity size and voltage-drop size, applies 125% to loads running three hours or more, checks small-conductor overcurrent limits, and states its assumptions (30°C ambient, up to three current-carrying conductors). Its current indexed prefilled example is the same 40A, 240V, 100ft, Cu, continuous, 75°C, 3% case: 50A design current, 50A breaker, 8AWG, 6.11V / 2.55% drop. It explicitly says its metric output is voltage-drop-only, whereas its US output includes NEC ampacity. Source:
+- https://nextritech.com/calculators/electrical/cable-size-calculator/
+
+**EleCalculator** describes a workflow of load basis → standard breaker review → ampacity basis → ambient correction → voltage-drop check, and says its inputs include load type, phase, material, ampacity basis, ambient temperature, run length and drop target. Its currently indexed page does not provide a prefilled numerical output in the retrieved content, so no numerical result is claimed. Source:
+- https://elecalculator.com/calculator/wire/wire-size/
+
+### 2. What this adds to the common cases
+
+For Test A (120V, 20A, 100ft, Cu, single-phase, 3%), AmpSizer's public example independently confirms the selected-conductor voltage-drop side: 12AWG at about 7.9V / 6.6%, with 8AWG needed to meet a 3% target. This agrees with the 75°C resistance-table arithmetic already documented, while remaining distinct from ZemTools' fixed-20°C metric calculation.
+
+For Test B (240V, 40A, 100ft, Cu, continuous, 3%), Nextritech's current published result confirms 8AWG at 50A design current and 6.11V / 2.55% under its 75°C/30°C/≤3 CCC assumptions. This is a published prefilled result, not an audit-run custom submission. It is not automatically interchangeable with Wire & Watts' NM-B 60°C case, which requires 6AWG on ampacity grounds. The cable type/termination basis must therefore be explicit in a controlled comparison.
+
+### 3. Controlled benchmark fixtures — revised
+
+The original three test cases are retained for resistance-only comparisons, but Test B is now split into explicit installation variants so that code-assisted tools are not compared under missing assumptions.
+
+| Fixture | Circuit and load | Installation / ampacity assumptions | Purpose |
+|---|---|---|---|
+| A — US AC drop | 120V, 1-phase, 20A, 100ft one-way, Cu, 3% | Selected-conductor drop only; use same conductor and same stated resistance temperature for numerical parity | Compare voltage-drop formulas/resistance tables |
+| B1 — continuous THHN | 240V, 1-phase, 40A continuous, 100ft one-way, Cu, 3% | THHN in raceway; 75°C terminals; 30°C ambient; ≤3 CCC; standard US assumptions | Compare ampacity + drop selection; design current 50A |
+| B2 — continuous NM-B | Same 240V/40A/100ft/3% | NM-B cable; 60°C ampacity column; 30°C ambient; ≤3 CCC | Expose installation/termination effect on final conductor |
+| C — low-voltage DC | 12V DC, 15A, 20ft one-way, Cu, 3% | Resistance-only drop comparison; note conductor operating-temperature basis | Compare DC/solar-capable tools |
+
+For Fixture B1, Nextritech publishes 8AWG / 50A / 2.55% and AmpSizer's method can be evaluated on the same assumptions if its inputs are set accordingly. For Fixture B2, Wire & Watts' published 60°C NM-B table requires 6AWG for the 50A design current. A tool that does not accept cable/terminal assumptions cannot be considered to have passed the full ampacity fixture; it may still be compared on the separate voltage-drop calculation.
+
+### 4. Benchmark scoring protocol
+
+Each source/tool result must be tagged as one of: **Live custom submission** (values entered by tester and result panel captured); **Published prefilled/worked example** (result already displayed by publisher); **Formula reproduction** (independently computed from a published equation/table); or **Feature/method inspection** (page describes controls or method but no numerical result is available). Only the first category counts as a completed live interactive competitor submission.
+
+For every numeric comparison record: input values; selected conductor; conductor material/stranding where known; resistance or temperature basis; phase/path factor; ampacity edition and table; installation/cable; terminal rating; ambient and CCC assumptions; continuous-load factor; breaker/OCPD rules; voltage drop in volts and percent; and the source/result category above.
+
+### 5. Gate status
+
+This free research pass has improved methodology and public-example coverage, but **does not** complete the mandatory live custom submissions or exact Google US top-three/top-ten verification. Competitor gate remains **BLOCKED / NOT PASSED**. No implementation, code, page content, metadata, sitemap, main branch, merge, preview or production deployment was changed.
