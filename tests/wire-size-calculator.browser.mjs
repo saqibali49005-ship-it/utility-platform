@@ -467,6 +467,11 @@ try {
     assert.match(await value('resultAssumptions'), /53°C/i);
     await setFixture({ method: 'paige', task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, material: 'al1350' });
     assert.equal(await value('recommended'), '6 AWG');
+    await setFixture({ method: 'paige', task: 'find', circuit: 'three', load: 'amps', voltage: 400, amps: 25, length: 40, unit: 'm', target: 3, material: 'cu' });
+    assert.equal(await value('recommended'), '12 AWG');
+    const threePhaseArea = await page.evaluate(() => window.WireSizeCalculator.candidates('us').find(c => c.name === '12 AWG').area);
+    const threePhaseExpected = Math.sqrt(3) * 11.2 * 25 * (40 / 0.3048) / (threePhaseArea / 0.000506707479);
+    assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - threePhaseExpected) < 0.0011);
     await setFixture({ method: 'paige', task: 'find', circuit: 'single', load: 'watts', voltage: 120, watts: 2400, pf: 0.8, length: 100, unit: 'ft', target: 3, material: 'cu' });
     assert.equal(await page.locator('#pfField').isVisible(), true);
     assert.equal(await value('resultCurrent'), '25 A');
@@ -483,6 +488,9 @@ try {
     assert.equal(await value('recommended'), '3 AWG');
     assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - 3.5313) < 0.002);
     assert.match(await value('resultAssumptions'), /Omni published copper model/i);
+    await setFixture({ method: 'omni', task: 'find', circuit: 'three', load: 'amps', voltage: 400, amps: 25, length: 40, unit: 'm', target: 3, material: 'cu', temperature: 50 });
+    assert.equal(await value('recommended'), '12 AWG');
+    assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - 9.86) < 0.02);
   });
 
   await check('Manufacturer R/X mode checks a selected cable with the impedance voltage-drop equation', async () => {
@@ -503,6 +511,18 @@ try {
     assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - expected) < 0.0011);
     assert.match(await value('resultAssumptions'), /Manufacturer-entered R\/X model/i);
     assert.match(await value('resultAssumptions'), /reference frequency 60 Hz/i);
+    await setFixture({ method: 'manual', task: 'distance', circuit: 'three', load: 'amps', voltage: 400, amps: 25, target: 3, pf: 0.9 });
+    await page.locator('#selectedSize').selectOption('12 AWG');
+    await fill('manualResistance', 0.5);
+    await fill('manualReactance', 0.1);
+    await page.locator('#manualFrequency').selectOption('50');
+    await page.locator('#manualPfDirection').selectOption('lagging');
+    await page.locator('#calculateBtn').click();
+    const expectedDropPerMetre = 25 * Math.sqrt(3) * (0.5 * 0.9 + 0.1 * Math.sqrt(1 - 0.9 * 0.9)) / 304.8;
+    const expectedMaximumMetres = 12 / expectedDropPerMetre;
+    const maxDistance = Number((await value('maxDistance')).split('/')[0].replace('m', '').replace(/,/g, '').trim());
+    assert.ok(Math.abs(maxDistance - expectedMaximumMetres) < 0.02);
+    assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - 12) < 0.001);
   });
 
   await check('Manufacturer R/X mode refuses unsupported minimum-size search', async () => {
