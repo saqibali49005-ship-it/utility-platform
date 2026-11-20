@@ -507,9 +507,9 @@ try {
     assert.match(await value('status'), /maximum one-way distance/i);
   });
 
-  await check('External ampacity import accepts quoted UTF-8 BOM TSV data and decimal commas', async () => {
+  await check('External ampacity import accepts quoted UTF-8 BOM TSV data and decimal commas for a selected-conductor cross-check', async () => {
     await setFixture({
-      task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:5,
+      task:'check', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:5,
       ampacityMaterial:'cu', ampacitySource:'Manufacturer installation schedule, revision D',
       ampacityFinalConfirmed:true
     });
@@ -520,24 +520,26 @@ try {
       buffer:Buffer.from(tsv,'utf8')
     });
     await page.waitForFunction(()=>/Loaded 2 valid ampacity row/.test(document.querySelector('#ampacityTableImportStatus').textContent));
+    await page.locator('#selectedSize').selectOption('8 AWG');
     await page.locator('#calculateBtn').click();
     assert.equal(await value('recommended'),'8 AWG');
     assert.match(await value('ampacityValue'),/25.5 A \/ conductor/);
     assert.match(await value('resultAssumptions'),/Manufacturer installation schedule, revision D/);
   });
 
-  await check('External ampacity and manufacturer R/X tables combine for dual-constraint size search', async () => {
+  await check('External ampacity and manufacturer R/X tables support a selected-conductor cross-check', async () => {
     await setFixture({
       method:'manual', manualInputMode:'table',
       manualTable:'10 AWG,1.24,0.062\n8 AWG,0.778,0.052',
-      task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:5, pf:0.9,
+      task:'check', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:5, pf:0.9,
       ampacityMaterial:'cu', ampacitySource:'Manufacturer cable data sheet, table 4',
       ampacityFinalConfirmed:true
     });
     await fill('ampacityTable','10 AWG,15\n8 AWG,25');
+    await page.locator('#selectedSize').selectOption('8 AWG');
     await page.locator('#calculateBtn').click();
     assert.equal(await value('recommended'),'8 AWG');
-    assert.match(await value('status'),/both the voltage-drop target and the supplied ampacity comparison/i);
+    assert.match(await value('status'),/passes the supplied ampacity comparison/i);
     assert.match(await value('resultAssumptions'),/Manufacturer-entered per-size R\/X table/i);
     assert.match(await value('resultAssumptions'),/External ampacity screen/i);
   });
@@ -554,10 +556,11 @@ try {
 
   await check('Copied result summary discloses user-supplied ampacity and its unverified status', async () => {
     await setFixture({
-      task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:5,
+      task:'check', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:5,
       ampacityMaterial:'cu', ampacitySource:'Manufacturer final rating sheet, page 2', ampacityFinalConfirmed:true
     });
     await fill('ampacityTable','8 AWG,25');
+    await page.locator('#selectedSize').selectOption('8 AWG');
     await page.locator('#calculateBtn').click();
     await page.evaluate(() => {
       Object.defineProperty(navigator, 'clipboard', {
@@ -589,7 +592,7 @@ try {
   });
 
 
-  await check('External ampacity cross-check selects the smallest candidate passing voltage drop and per-conductor ampacity', async () => {
+  await check('Find mode refuses to use user-supplied ampacity values as an automatic wire-selection rule', async () => {
     await setFixture({
       task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft',
       construction:'solid', material:'cu', temperature:75, target:3,
@@ -597,12 +600,8 @@ try {
       ampacityFinalConfirmed:true,
       ampacityTable:'Size,AllowableAmpacityA\n10 AWG,35\n8 AWG,15\n6 AWG,30'
     });
-    assert.equal(await value('recommended'),'6 AWG');
-    assert.match(await value('status'),/Smallest listed conductor passes both/i);
-    assert.match(await value('whyText'),/not independently verified/i);
-    assert.match(await value('ampacityValue'),/30 A \/ conductor.*20 A \/ set.*Pass/);
-    assert.match(await value('resultAssumptions'),/Manufacturer cable data sheet, table 4, revision 2026/);
-    assert.equal(await page.locator('#materialComparison').isVisible(),false,'external table mode must not imply a cross-material ampacity comparison');
+    assert.match(await value('status'),/manual cross-check, not an automatic wire-selection rule/i);
+    assert.equal(await value('recommended'),'—','no conductor should be selected from user-supplied ampacity values');
   });
 
   await check('External ampacity table compares current per parallel conductor set', async () => {
@@ -649,11 +648,13 @@ try {
 
   await check('External ampacity comparison requires a source, material match and final-rating confirmation', async () => {
     await setFixture({
-      task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft',
+      task:'check', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft',
       construction:'solid', material:'cu', target:3,
       ampacityMaterial:'cu', ampacitySource:'', ampacityFinalConfirmed:false,
       ampacityTable:'8 AWG,30'
     });
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#calculateBtn').click();
     assert.match(await value('status'),/traceable ampacity source/i);
     await fill('ampacitySource','Source document, page 4');
     await page.locator('#calculateBtn').click();
@@ -666,7 +667,7 @@ try {
 
   await check('External ampacity table rejects duplicate and invalid numeric rows', async () => {
     await setFixture({
-      task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft',
+      task:'check', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft',
       material:'cu', target:3, ampacityMaterial:'cu', ampacitySource:'Source document, page 4',
       ampacityFinalConfirmed:true, ampacityTable:'8 AWG,30\n8 AWG,25'
     });
@@ -687,9 +688,9 @@ try {
     assert.equal(contents,'Size,AllowableAmpacityA\r\n');
   });
 
-  await check('External ampacity CSV import applies the listed table and reports its provenance', async () => {
+  await check('External ampacity CSV import applies the listed table and reports its provenance to a selected conductor', async () => {
     await setFixture({
-      task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft',
+      task:'check', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft',
       construction:'solid', material:'cu', temperature:75, target:3,
       ampacityMaterial:'cu', ampacitySource:'Manufacturer installation schedule, rev C',
       ampacityFinalConfirmed:true
@@ -699,8 +700,9 @@ try {
       name:'final-allowable-ampacity.csv',mimeType:'text/csv',buffer:Buffer.from(csv,'utf8')
     });
     await page.waitForFunction(()=>/Loaded 3 valid ampacity row/.test(document.querySelector('#ampacityTableImportStatus').textContent));
+    await page.locator('#selectedSize').selectOption('8 AWG');
     await page.locator('#calculateBtn').click();
-    assert.equal(await value('recommended'),'6 AWG');
+    assert.equal(await value('recommended'),'8 AWG');
     assert.match(await value('resultAssumptions'),/Manufacturer installation schedule, rev C/);
   });
 
