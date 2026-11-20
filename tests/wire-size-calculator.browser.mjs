@@ -244,16 +244,24 @@ try {
     await page.locator('#calculateBtn').isVisible();
   });
 
-  await check('Maximum-distance mode calculates the longest run for an existing conductor', async () => {
-    await setFixture({ task: 'check', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3 });
+  await check('Maximum-distance mode exactly inverts the selected conductor voltage-drop model', async () => {
+    await setFixture({ task: 'check', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, targetUnit: 'percent', size: '8 AWG' });
     await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#calculateBtn').click();
+    const baselineDropV = parseFloat((await value('dropV')).replace(' V', ''));
+    const expectedFeet = 100 * 3.6 / baselineDropV;
+
     await page.locator('[data-task="distance"]').click();
     await page.locator('#calculateBtn').click();
     assert.equal(await value('recommended'), '8 AWG');
     assert.equal(await page.locator('#maxDistanceRow').isVisible(), true);
     const distanceText = await value('maxDistance');
-    const feet = parseFloat(distanceText.split('/')[1].replace('ft','').trim());
-    assert.ok(feet > 100 && feet < 130, distanceText);
+    const displayedMetres = Number(distanceText.split('/')[0].replace('m', '').replace(/,/g, '').trim());
+    const displayedFeet = Number(distanceText.split('/')[1].replace('ft', '').replace(/,/g, '').trim());
+    assert.ok(Math.abs(displayedFeet - expectedFeet) < 0.02, distanceText);
+    assert.ok(Math.abs(displayedMetres - expectedFeet * 0.3048) < 0.01, distanceText);
+    assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - 3.6) < 0.001);
+    assert.ok(Math.abs(parseFloat((await value('dropPct')).replace('%', '')) - 3) < 0.001);
     assert.match(await value('status'), /maximum one-way distance/i);
   });
 
@@ -284,7 +292,7 @@ try {
     assert.equal(await value('currentPerSet'), '10 A');
   });
 
-  await check('Advanced AC reactance requires frequency and real spacing', async () => {
+  await check('Advanced AC reactance matches the published spacing/radius equation', async () => {
     await setFixture({ task: 'check', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', size: '8 AWG', pf: 0.9 });
     await page.locator('#selectedSize').selectOption('8 AWG');
     await page.locator('#useReactance').check();
@@ -295,7 +303,19 @@ try {
     await fill('singleSpacing', 0.45);
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#reactanceRow').isVisible(), true);
-    assert.ok(parseFloat((await value('reactanceValue')).split('Ω')[0]) > 0);
+
+    const area = await page.evaluate(() => window.WireSizeCalculator.candidates('us').find(c => c.name === '8 AWG').area);
+    const radiusIn = Math.sqrt(area / Math.PI) / 25.4;
+    const expectedX = 2 * Math.PI * 60 * (0.1404 * Math.log10(0.45 / radiusIn) + 0.0153) / 1000;
+    const displayedX = parseFloat((await value('reactanceValue')).split('Ω')[0]);
+    assert.ok(Math.abs(displayedX - expectedX) < 0.00006, 'single-phase reactance should match the independent equation');
+
+    const rhoAt75 = 0.017241 * (1 + 0.00393 * (75 - 20));
+    const resistancePerMetre = 1.02 * rhoAt75 / area;
+    const reactancePerMetre = expectedX / 304.8;
+    const expectedDropV = 20 * 2 * 30.48 * (resistancePerMetre * 0.9 + reactancePerMetre * Math.sqrt(1 - 0.9 * 0.9));
+    const displayedDropV = parseFloat((await value('dropV')).replace(' V', ''));
+    assert.ok(Math.abs(displayedDropV - expectedDropV) < 0.0011, 'single-phase R/X voltage drop should match the independent calculation');
   });
 
   await check('Advanced reactance raises drop at lagging PF and AWG 9 is in the U.S. list', async () => {
@@ -336,7 +356,7 @@ try {
     assert.equal(await page.locator('#dropVLabel').innerText(), 'Voltage Rise (V)');
   });
 
-  await check('Three-phase reactance uses all three spacings; DC hides reactance control', async () => {
+  await check('Three-phase reactance uses GMD and the correct balanced voltage-drop path; DC hides reactance control', async () => {
     await setFixture({ task: 'check', circuit: 'three', load: 'amps', voltage: 400, amps: 25, length: 40, unit: 'm', size: '12 AWG', pf: 0.9 });
     await page.locator('#selectedSize').selectOption('12 AWG');
     await page.locator('#useReactance').check();
@@ -347,6 +367,21 @@ try {
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#reactanceRow').isVisible(), true);
     assert.match(await value('resultAssumptions'), /spacing\/GMD/i);
+
+    const area = await page.evaluate(() => window.WireSizeCalculator.candidates('us').find(c => c.name === '12 AWG').area);
+    const radiusIn = Math.sqrt(area / Math.PI) / 25.4;
+    const gmdIn = Math.cbrt(0.5 * 0.6 * 0.7);
+    const expectedX = 2 * Math.PI * 50 * (0.1404 * Math.log10(gmdIn / radiusIn) + 0.0153) / 1000;
+    const displayedX = parseFloat((await value('reactanceValue')).split('Ω')[0]);
+    assert.ok(Math.abs(displayedX - expectedX) < 0.00006, 'three-phase reactance should use the geometric mean spacing');
+
+    const rhoAt75 = 0.017241 * (1 + 0.00393 * (75 - 20));
+    const resistancePerMetre = 1.02 * rhoAt75 / area;
+    const reactancePerMetre = expectedX / 304.8;
+    const expectedDropV = 25 * Math.sqrt(3) * 40 * (resistancePerMetre * 0.9 + reactancePerMetre * Math.sqrt(1 - 0.9 * 0.9));
+    const displayedDropV = parseFloat((await value('dropV')).replace(' V', ''));
+    assert.ok(Math.abs(displayedDropV - expectedDropV) < 0.0011, 'balanced three-phase voltage drop should match the independent R/X calculation');
+
     await page.locator('[data-circuit="dc"]').click();
     assert.equal(await page.locator('#reactanceToggleField').isVisible(), false);
   });
