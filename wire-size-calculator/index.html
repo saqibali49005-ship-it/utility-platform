@@ -7,6 +7,10 @@
 .wire-tool .result-main{overflow-wrap:anywhere}
 .wire-tool .field input:focus,.wire-tool .field select:focus{outline:none;border-color:#2778ea;box-shadow:0 0 0 3px rgba(39,120,234,.13)}
 @media(max-width:700px){.wire-tool .choice-grid.is-two{grid-template-columns:1fr}}
+.wire-tool .choice-grid.is-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wire-tool .reactance-toggle{display:flex;align-items:center;gap:9px;cursor:pointer}
+.wire-tool .reactance-toggle input{width:18px;height:18px;min-height:18px}
+@media(max-width:700px){.wire-tool .choice-grid.is-three{grid-template-columns:1fr}}
 </style>
 <base href="/">
 <meta charset="utf-8">
@@ -14,7 +18,7 @@
 <meta name="theme-color" content="#0b2f66">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Wire Size Calculator | Voltage Drop, AC, DC &amp; Solar</title>
-<meta name="description" content="Calculate wire size and voltage drop for AC, DC, solar and inverter circuits using load, distance, cable material and target drop.">
+<meta name="description" content="Find minimum wire size, check voltage drop or calculate maximum cable distance for DC and AC circuits. Compare AWG, KCMIL and metric conductors.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://zemtools.com/wire-size-calculator/">
 <meta property="og:type" content="website"><meta property="og:title" content="Wire Size &amp; Voltage Drop Calculator"><meta property="og:description" content="Find a planning-level cable size from voltage, load, distance and voltage-drop target for DC, AC, solar and inverter wiring."><meta property="og:url" content="https://zemtools.com/wire-size-calculator/"><meta property="og:image" content="https://zemtools.com/social-preview.png"><meta name="twitter:card" content="summary">
@@ -51,41 +55,56 @@
 </div>
 
 
+
 <div class="section-label">1. Calculation task</div>
-<div class="choice-grid is-two" role="group" aria-label="Calculation task">
+<div class="choice-grid is-three" role="group" aria-label="Calculation task">
 <button class="choice active" data-task="find" aria-pressed="true" type="button">Find minimum size</button>
-<button class="choice" data-task="check" aria-pressed="false" type="button">Check existing wire</button>
+<button class="choice" data-task="check" aria-pressed="false" type="button">Calculate voltage drop</button>
+<button class="choice" data-task="distance" aria-pressed="false" type="button">Maximum cable distance</button>
 </div>
 
-<div class="section-label">2. Size standard</div>
-<div class="field"><label for="sizeStandard">Conductor size standard</label><select id="sizeStandard"><option value="us" selected>U.S. AWG / KCMIL</option><option value="metric">Metric mm²</option></select><div class="hint">U.S. mode uses native AWG and KCMIL sizes. Metric mode uses a separate metric size list.</div></div>
-<div class="field hidden" id="selectedSizeField"><label for="selectedSize">Existing conductor size to check</label><select id="selectedSize"></select><div class="hint">The calculator checks only this selected size; it will not replace it with another size.</div></div>
+<div class="section-label">2. Size standard and conductor</div>
+<div class="field"><label for="sizeStandard">Conductor size standard</label><select id="sizeStandard"><option value="us" selected>U.S. AWG / KCMIL</option><option value="metric">Metric mm²</option></select><div class="hint">U.S. mode uses AWG/KCMIL sizes; metric mode uses a separate mm² series.</div></div>
+<div class="field hidden" id="selectedSizeField"><label for="selectedSize">Conductor size to check</label><select id="selectedSize"></select><div class="hint">Used for voltage-drop and maximum-distance calculations. The selected size is not silently changed.</div></div>
 
-<div class="section-label">3. Circuit type</div>
+<div class="section-label">3. Circuit and load</div>
 <div class="choice-grid" role="group" aria-label="Circuit type">
 <button class="choice active" data-circuit="dc" aria-pressed="true" type="button">DC</button><button class="choice" data-circuit="single" aria-pressed="false" type="button">AC Single-Phase</button><button class="choice" data-circuit="three" aria-pressed="false" type="button">AC 3-Phase</button>
 </div>
-
-<div class="section-label">4. Load</div>
 <div class="choice-grid is-two" role="group" aria-label="Load input type">
 <button class="choice active" data-load="amps" aria-pressed="true" type="button">I know current (A)</button><button class="choice" data-load="watts" aria-pressed="false" type="button">I know real power (W)</button>
 </div>
-
-<div class="field"><label for="voltage">System voltage (V)</label><input id="voltage" type="number" min="0.001" step="any" value="48" inputmode="decimal"><div class="hint">For three-phase, enter line-to-line voltage. Use the nominal voltage at the source.</div></div>
-<div class="field" id="ampsField"><label for="amps">Load current (A)</label><input id="amps" type="number" min="0.001" step="any" value="60" inputmode="decimal"><div class="hint">Enter the design current for this cable run.</div></div>
+<div class="field"><label for="voltage">System voltage (V)</label><input id="voltage" type="number" min="0.001" step="any" value="48" inputmode="decimal"><div class="hint">For three-phase, enter line-to-line voltage. Use the nominal source voltage.</div></div>
+<div class="field" id="ampsField"><label for="amps">Total design current at the load (A)</label><input id="amps" type="number" min="0.001" step="any" value="60" inputmode="decimal"><div class="hint">Enter the total design current for this cable run. Motor-table current and code-specific multipliers are not calculated here.</div></div>
 <div class="field hidden" id="wattsField"><label for="watts">Real load power (W)</label><input id="watts" type="number" min="0.001" step="any" value="3000" inputmode="decimal"></div>
-<div class="field hidden" id="pfField"><label for="pf">Power factor (PF)</label><input id="pf" type="number" min="0.001" max="1" step="0.01" value="1.00" inputmode="decimal"><div class="hint" id="pfHint">Assumed unity PF (1.00) for current mode. Edit it when your load power factor is known. Real-power mode requires a valid PF.</div></div>
+<div class="field hidden" id="pfField"><label for="pf">Power factor (PF)</label><input id="pf" type="number" min="0.001" max="1" step="0.01" value="1.00" inputmode="decimal"><div class="hint" id="pfHint">Unity PF is assumed only when explicitly displayed. Real-power mode requires a valid PF.</div></div>
 
-<div class="section-label">5. Cable run and conductor</div>
-<div class="field"><label for="length">One-way cable length</label><div class="input-row"><input id="length" type="number" min="0.001" step="any" value="5" inputmode="decimal"><select id="lengthUnit" aria-label="Length unit"><option value="m">metres</option><option value="ft">feet</option></select></div><div class="hint">Enter the physical one-way source-to-load distance. The circuit formula accounts for the return path where applicable.</div></div>
+<div class="section-label">4. Cable run and target</div>
+<div class="field" id="lengthField"><label for="length">One-way cable length</label><div class="input-row"><input id="length" type="number" min="0.001" step="any" value="5" inputmode="decimal"><select id="lengthUnit" aria-label="Length unit"><option value="m">metres</option><option value="ft">feet</option></select></div><div class="hint">Enter physical one-way source-to-load distance. The circuit model handles the electrical path factor.</div></div>
+<div class="field"><label for="target">Maximum voltage-drop target</label><div class="input-row"><input id="target" type="number" min="0.001" step="any" value="3" inputmode="decimal"><select id="targetUnit" aria-label="Voltage-drop target unit"><option value="percent" selected>percent (%)</option><option value="volts">volts (V)</option></select></div><div class="hint">Use either a percentage or an absolute voltage drop. The equivalent percentage must be between 0.1% and 10%. This is a planning target, not a universal code limit.</div></div>
+
+<div class="section-label">5. Conductor properties</div>
 <div class="field"><label for="material">Conductor material</label><select id="material"><option value="cu">Copper (annealed reference)</option><option value="al1350">Aluminium EC 1350 reference</option></select></div>
 <div class="field"><label for="construction">Conductor construction assumption</label><select id="construction"><option value="solid">Solid / reference conductor (1.00)</option><option value="stranded" selected>Class B/C stranded estimate (1.02)</option></select></div>
-<div class="field"><label for="temperature">Assumed conductor temperature (°C)</label><input id="temperature" type="number" min="20" max="90" step="any" value="75" list="temperature-presets" inputmode="decimal"><datalist id="temperature-presets"><option value="20"><option value="53"><option value="75"><option value="90"></datalist><div class="hint">Supported model range: 20–90°C. This adjusts resistance only; it is not an insulation or terminal temperature rating.</div></div>
-<div class="field"><label for="target">Maximum voltage-drop target (%)</label><input id="target" type="number" min="0.1" max="10" step="0.1" value="3" inputmode="decimal"><div class="hint">Enter 0.1–10%. This is a planning target, not a universal code limit.</div></div>
+<div class="field"><label for="temperature">Assumed conductor temperature (°C)</label><input id="temperature" type="number" min="20" max="90" step="any" value="75" list="temperature-presets" inputmode="decimal"><datalist id="temperature-presets"><option value="20"><option value="53"><option value="60"><option value="75"><option value="90"></datalist><div class="hint">Supported resistance-model range: 20–90°C. This is not an insulation or terminal temperature rating.</div></div>
+<div class="field"><label for="parallelSets">Parallel conductor sets per phase</label><input id="parallelSets" type="number" min="1" max="16" step="1" value="1" inputmode="numeric"><div class="hint">Model assumes identical conductors share current equally. Parallel wiring has separate installation/code requirements that this tool does not verify.</div></div>
+
+<div class="field" id="reactanceToggleField"><label class="reactance-toggle" for="useReactance"><input id="useReactance" type="checkbox"> Include approximate AC reactance (advanced)</label><div class="hint">Optional estimate using user-entered conductor geometry. Leave off when actual spacing is unknown; default AC mode uses X = 0.</div></div>
+<div id="reactanceFields" class="hidden">
+<div class="field"><label for="frequency">AC frequency</label><select id="frequency"><option value="60" selected>60 Hz</option><option value="50">50 Hz</option></select></div>
+<div class="field" id="singleSpacingField"><label for="singleSpacing">Single-phase conductor centre spacing (inches)</label><input id="singleSpacing" type="number" min="0.001" step="any" value="0.45" inputmode="decimal"><div class="hint">Enter the actual centre-to-centre spacing of the outgoing and return conductors.</div></div>
+<div id="threeSpacingFields" class="hidden">
+<div class="field"><label for="spacingAB">Three-phase spacing A–B (inches)</label><input id="spacingAB" type="number" min="0.001" step="any" value="0.45" inputmode="decimal"></div>
+<div class="field"><label for="spacingBC">Three-phase spacing B–C (inches)</label><input id="spacingBC" type="number" min="0.001" step="any" value="0.45" inputmode="decimal"></div>
+<div class="field"><label for="spacingCA">Three-phase spacing C–A (inches)</label><input id="spacingCA" type="number" min="0.001" step="any" value="0.45" inputmode="decimal"></div>
+<div class="hint">The model uses the geometric mean of the three phase spacings. Do not substitute cable outside diameter for conductor centre spacing.</div>
+</div>
+</div>
 
 <button id="calculateBtn" class="primary" type="button">Calculate wire size →</button>
-<div class="danger-note">This tool estimates voltage drop only. It does not check ampacity, NEC compliance, breaker or fuse sizing, installation derating, grounding, short-circuit withstand or terminal limits. A passing voltage-drop result does not prove a cable is safe or code-compliant.</div>
+<div class="danger-note">Voltage-drop and impedance estimates only. This tool does not calculate NEC ampacity, continuous-load or motor-table multipliers, breaker/fuse sizing, installation derating, grounding, short-circuit withstand or terminal limits. A passing voltage-drop result does not prove a cable is safe or code-compliant.</div>
 </article>
+
 
 
 <aside class="card result-card" aria-live="polite">
@@ -97,19 +116,25 @@
 <div class="stat"><div class="stat-icon">V</div><strong>Voltage Lost</strong><span id="dropV">—</span></div>
 <div class="stat"><div class="stat-icon">⚡</div><strong>Voltage at Load</strong><span id="loadV">—</span></div>
 <div class="stat"><div class="stat-icon">♨</div><strong>Conductor I²R Loss</strong><span id="lossW">—</span></div>
-<div class="stat stat-wide"><div class="stat-icon">I</div><strong>Calculated Current</strong><span id="resultCurrent">—</span></div>
+<div class="stat"><div class="stat-icon">I</div><strong>Total Load Current</strong><span id="resultCurrent">—</span></div>
+<div class="stat"><div class="stat-icon">ϕ</div><strong>Current per Set</strong><span id="currentPerSet">—</span></div>
+<div class="stat"><div class="stat-icon">A</div><strong>Area per Conductor</strong><span id="areaPerConductor">—</span></div>
+<div class="stat"><div class="stat-icon">Σ</div><strong>Total Parallel Area</strong><span id="totalArea">—</span></div>
+<div class="stat"><div class="stat-icon">⌀</div><strong>Equivalent Solid Diameter</strong><span id="equivDiameter">—</span></div>
+<div class="stat stat-wide hidden" id="maxDistanceRow"><div class="stat-icon">↔</div><strong>Maximum One-way Distance</strong><span id="maxDistance">—</span></div>
+<div class="stat stat-wide hidden" id="reactanceRow"><div class="stat-icon">X</div><strong>Estimated Reactance</strong><span id="reactanceValue">—</span></div>
 </div>
 <div class="comparison"><strong id="comparisonTitle">Candidate comparison</strong><div id="whyText" class="hint">The calculator will compare supported conductor sizes against your voltage-drop target.</div><div id="comparisonRows"></div></div>
 <div class="assumptions"><strong>Calculation assumptions</strong><p id="resultAssumptions" class="hint">Assumptions will appear with the result.</p></div>
-<div class="danger-note">Voltage-drop pass/fail is not an ampacity or code-compliance determination. This AC model is resistance-only and does not include conductor reactance.</div>
+<div class="danger-note">This remains a planning estimate. Parallel installation permission, ampacity, NEC compliance and installation-specific correction factors are not checked. The optional AC reactance model is approximate and requires actual conductor geometry.</div>
 </aside>
 
 </section>
 
 <section class="support-grid">
-<article class="card"><h2>What the Calculator Does</h2><p>It converts real load power to current when needed, adjusts a declared conductor-resistance model for material and temperature, and evaluates discrete AWG/KCMIL or metric candidates. You can find a minimum size or check one existing conductor.</p></article>
+<article class="card"><h2>What the Calculator Does</h2><p>It converts real load power to current when needed, applies material and temperature assumptions, and evaluates AWG/KCMIL or metric candidates. You can find a minimum size, calculate voltage drop for an existing conductor, or estimate the maximum one-way cable distance.</p></article>
 <article class="card"><h2>Useful for Solar &amp; Inverters</h2><p>DC mode is suited to planning runs such as solar-array wiring, battery-to-inverter cables and other low-voltage DC loads. One-way length is doubled internally for the outgoing and return conductors.</p></article>
-<article class="card"><h2>Formula</h2><div class="formula">R(T) = K × ρ20 × [1 + α20(T − 20)] / A</div><p>DC: ΔV = 2ILR. Single-phase AC: ΔV = 2ILR × PF. Balanced three-phase AC: ΔV = √3ILR × PF. AC reactance is not included.</p></article>
+<article class="card"><h2>Formula</h2><div class="formula">R(T) = K × ρ20 × [1 + α20(T − 20)] / A</div><p>DC and single-phase use a 2× path factor; balanced three-phase uses √3. AC drop can optionally include a geometry-based reactance estimate: ΔV ≈ I × L × path factor × (R × PF + X × sinφ), divided by parallel sets. With reactance off, X = 0.</p></article>
 </section>
 
 <section class="card">
@@ -121,7 +146,7 @@
 <li><strong>Enter one-way cable length.</strong> Measure the physical distance from the source to the load. Do not enter the combined outgoing-and-return length; the calculator applies its path factor.</li>
 <li><strong>Select material and voltage-drop target.</strong> Choose copper or aluminum and a target suitable for your design brief. A smaller permitted voltage drop can require a larger conductor.</li>
 </ol>
-<p>After calculating, review the displayed voltage drop and the assumptions behind the result. Then check ampacity, protection, installation conditions and the applicable electrical requirements separately before specifying a cable.</p>
+<p>Choose one of three tasks: find a minimum size, calculate drop for a conductor you already have, or calculate the maximum one-way run for that conductor. You can enter the target as a percentage or volts, and model equal-sharing parallel sets. For AC, the optional reactance estimate requires actual conductor spacing and frequency. After calculating, separately check ampacity, protection, installation conditions and applicable electrical requirements before specifying a cable.</p>
 </section>
 
 <section class="card">
@@ -135,7 +160,7 @@
 
 <section class="card">
 <h2>What this voltage-drop estimate does not model</h2>
-<p>The calculation applies a first-order temperature correction to a declared reference-resistivity model. It does not calculate cable ampacity, AC cable reactance, motor starting or locked-rotor current, short-circuit withstand, protective-device ratings or installation-specific correction factors.</p>
+<p>The generic resistance calculation applies a first-order temperature correction. The optional AC reactance estimate uses user-supplied geometry; it is not manufacturer-specific impedance data. The calculator does not calculate NEC ampacity, motor-table sizing, continuous-load multipliers, motor starting or locked-rotor current, short-circuit withstand, protective-device ratings or installation-specific ampacity corrections.</p>
 <p>Those checks can change the required cable size. Use the cable manufacturer's data, the equipment instructions and the electrical code adopted for the installation. Where the design is safety-critical, have the selection checked by a qualified electrician or electrical designer.</p>
 </section>
 
@@ -149,7 +174,7 @@
 <div class="faq"><button type="button"><span>Can I use this for an inverter or battery cable?</span><span class="faq-icon">+</span></button><div class="faq-answer">You can use DC mode for a voltage-drop planning estimate when you already know the design current, nominal voltage and one-way cable distance. The result does not account for inverter surge current, battery fault current, fuse selection, terminal limits or the cable maker's installation requirements. Check the inverter manual and cable datasheet before choosing a cable.</div></div>
 <div class="faq"><button type="button"><span>Does this calculator check ampacity or current-carrying capacity?</span><span class="faq-icon">+</span></button><div class="faq-answer">No. It selects a listed metric cross-section to meet the chosen voltage-drop target in its simplified model. Ampacity depends on cable construction, insulation rating, installation method, ambient temperature, grouping and local electrical rules, and must be checked separately.</div></div>
 <div class="faq"><button type="button"><span>Can I use it to choose a cable for an air compressor or motor?</span><span class="faq-icon">+</span></button><div class="faq-answer">Use it only as a voltage-drop estimate when the correct design current and one-way run length are already known. It does not calculate motor starting or locked-rotor current, overload protection or motor-circuit requirements, so it must not be used by itself to select a motor cable.</div></div>
-<div class="faq"><button type="button"><span>Does U.S. mode use native AWG and KCMIL sizes?</span><span class="faq-icon">+</span></button><div class="faq-answer">Yes. U.S. mode evaluates a discrete AWG and KCMIL size ladder. Metric mode is a separate list of mm² sizes. These are different sizing standards, so confirm the purchased conductor designation and construction with its datasheet.</div></div>
+<div class="faq"><button type="button"><span>Can I calculate maximum cable distance?</span><span class="faq-icon">+</span></button><div class="faq-answer">Yes. Select Maximum cable distance, choose the conductor size, enter voltage, load and voltage-drop target. The calculator returns a one-way distance under its declared resistance/optional reactance assumptions. It does not verify ampacity or installation-code requirements.</div></div>
 </section>
 
 <section class="card related-tools" aria-labelledby="related-title"><h2 id="related-title">Related Tools</h2><div class="related-grid">
@@ -163,33 +188,26 @@
 (function(){
 'use strict';
 
-const standards = {
-  us: [
-    {name:'20 AWG',area:0.518},{name:'18 AWG',area:0.823},{name:'16 AWG',area:1.31},
-    {name:'14 AWG',area:2.08},{name:'12 AWG',area:3.31},{name:'10 AWG',area:5.26},
-    {name:'8 AWG',area:8.37},{name:'6 AWG',area:13.3},{name:'4 AWG',area:21.15},
-    {name:'3 AWG',area:26.67},{name:'2 AWG',area:33.62},{name:'1 AWG',area:42.41},
-    {name:'1/0 AWG',area:53.49},{name:'2/0 AWG',area:67.43},
-    {name:'3/0 AWG',area:85.01},{name:'4/0 AWG',area:107.2},
-    {name:'250 KCMIL',area:250*0.506707479},{name:'300 KCMIL',area:300*0.506707479},
-    {name:'350 KCMIL',area:350*0.506707479},{name:'400 KCMIL',area:400*0.506707479},
-    {name:'500 KCMIL',area:500*0.506707479},{name:'600 KCMIL',area:600*0.506707479},
-    {name:'700 KCMIL',area:700*0.506707479},{name:'750 KCMIL',area:750*0.506707479},
-    {name:'800 KCMIL',area:800*0.506707479},{name:'900 KCMIL',area:900*0.506707479},
-    {name:'1000 KCMIL',area:1000*0.506707479},{name:'1250 KCMIL',area:1250*0.506707479},
-    {name:'1500 KCMIL',area:1500*0.506707479},{name:'1750 KCMIL',area:1750*0.506707479},
-    {name:'2000 KCMIL',area:2000*0.506707479}
-  ],
-  metric: [1,1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240].map(function(a){return {name:a+' mm²',area:a};})
+function awgArea(n){
+  const diameterMm=0.127*Math.pow(92,(36-n)/39);
+  return Math.PI*diameterMm*diameterMm/4;
+}
+const standards={
+  us:(function(){
+    const out=[];
+    for(let n=20;n>=1;n--) out.push({name:n+' AWG',area:awgArea(n)});
+    for(let n=0;n>=-3;n--) out.push({name:(n===0?'1/0':Math.abs(n+1)===1?'2/0':Math.abs(n+1)===2?'3/0':'4/0')+' AWG',area:awgArea(n)});
+    [250,300,350,400,500,600,700,750,800,900,1000,1250,1500,1750,2000].forEach(function(k){out.push({name:k+' KCMIL',area:k*0.506707479});});
+    return out;
+  })(),
+  metric:[1,1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240].map(function(a){return {name:a+' mm²',area:a};})
 };
-const materials = {
+const materials={
   cu:{label:'Copper, annealed reference',rho20:0.017241,alpha20:0.00393},
   al1350:{label:'Aluminium EC 1350 reference',rho20:0.028172,alpha20:0.00403}
 };
-const constructionFactors = {solid:1,stranded:1.02};
-let circuit='dc';
-let loadMode='amps';
-let task='find';
+const constructionFactors={solid:1,stranded:1.02};
+let circuit='dc',loadMode='amps',task='find';
 const $=function(id){return document.getElementById(id);};
 const num=function(id){return Number($(id).value);};
 const finitePositive=function(v){return Number.isFinite(v)&&v>0;};
@@ -204,172 +222,228 @@ function setActive(selector,attr,value){
   });
 }
 function updateSelectedOptions(){
-  const select=$('selectedSize'), old=select.value, list=candidates();
+  const select=$('selectedSize'),old=select.value,list=candidates();
   select.innerHTML=list.map(function(c){return '<option value="'+c.name+'">'+c.name+' — '+fmt(c.area,3)+' mm²</option>';}).join('');
-  if(list.some(function(c){return c.name===old;})) select.value=old;
-  else if(list.some(function(c){return c.name==='10 AWG';})) select.value='10 AWG';
+  if(list.some(function(c){return c.name===old;}))select.value=old;
+  else if(list.some(function(c){return c.name==='10 AWG';}))select.value='10 AWG';
+}
+function updateReactanceVisibility(){
+  const enabled=$('useReactance').checked&&circuit!=='dc';
+  $('reactanceToggleField').classList.toggle('hidden',circuit==='dc');
+  $('reactanceFields').classList.toggle('hidden',!enabled);
+  $('singleSpacingField').classList.toggle('hidden',circuit==='three');
+  $('threeSpacingFields').classList.toggle('hidden',circuit!=='three');
 }
 function setTask(v){
-  task=v; setActive('[data-task]','task',v);
-  $('selectedSizeField').classList.toggle('hidden',v!=='check');
-  $('calculateBtn').textContent=v==='check'?'Check selected conductor →':'Calculate wire size →';
-  $('resultTitle').textContent=v==='check'?'▥  Existing conductor check':'▥  Wire size recommendation';
-  $('resultLabel').textContent=v==='check'?'Conductor being checked':'Selected conductor';
-  $('comparisonTitle').textContent=v==='check'?'Selected conductor result':'Candidate comparison';
+  task=v;setActive('[data-task]','task',v);
+  $('selectedSizeField').classList.toggle('hidden',v==='find');
+  $('lengthField').classList.toggle('hidden',v==='distance');
+  $('calculateBtn').textContent=v==='find'?'Find minimum wire size →':v==='check'?'Calculate voltage drop →':'Calculate maximum distance →';
+  $('resultTitle').textContent=v==='find'?'▥  Minimum wire size':v==='check'?'▥  Voltage drop for selected wire':'▥  Maximum cable distance';
+  $('resultLabel').textContent=v==='find'?'Selected conductor':'Conductor being evaluated';
+  $('comparisonTitle').textContent=v==='find'?'Candidate comparison':'Selected conductor calculation';
   calculate();
 }
 function setCircuit(v){
-  circuit=v; setActive('[data-circuit]','circuit',v);
+  circuit=v;setActive('[data-circuit]','circuit',v);
   $('voltage').value=v==='dc'?48:v==='three'?400:120;
-  if(v==='dc'){
-    $('pfField').classList.add('hidden');
-  }else{
-    if(loadMode==='amps'&&!$('pf').value) $('pf').value='1.00';
+  if(v==='dc')$('pfField').classList.add('hidden');
+  else{
     $('pfField').classList.remove('hidden');
-    $('pfHint').textContent=loadMode==='amps'
-      ?'Assumed unity PF (1.00) for current mode. Edit it when your load power factor is known.'
-      :'Required for AC real-power mode. Enter a value greater than 0 and no greater than 1.';
+    if(loadMode==='amps'&&!finitePositive(num('pf')))$('pf').value='1.00';
+    $('pfHint').textContent=loadMode==='amps'?'Unity PF is prefilled as an explicit assumption. Edit it when known.':'Required for AC real-power mode; enter 0 < PF ≤ 1.';
   }
+  updateReactanceVisibility();
   calculate();
 }
 function setLoad(v){
-  loadMode=v; setActive('[data-load]','load',v);
+  loadMode=v;setActive('[data-load]','load',v);
   $('ampsField').classList.toggle('hidden',v!=='amps');
   $('wattsField').classList.toggle('hidden',v!=='watts');
   $('pfField').classList.toggle('hidden',circuit==='dc');
   if(circuit!=='dc'){
-    if(v==='watts' && $('pf').dataset.userEdited!=='true') $('pf').value='';
-    if(v==='amps' && !finitePositive(num('pf'))) $('pf').value='1.00';
-    $('pfHint').textContent=v==='amps'
-      ?'Assumed unity PF (1.00) for current mode. Edit it when your load power factor is known.'
-      :'Required for AC real-power mode. Enter a value greater than 0 and no greater than 1.';
+    if(v==='watts'&&$('pf').dataset.userEdited!=='true')$('pf').value='';
+    if(v==='amps'&&!finitePositive(num('pf')))$('pf').value='1.00';
+    $('pfHint').textContent=v==='amps'?'Unity PF is prefilled as an explicit assumption. Edit it when known.':'Required for AC real-power mode; enter 0 < PF ≤ 1.';
   }
   calculate();
 }
-function lengthMetres(){
-  const value=num('length');
-  return $('lengthUnit').value==='ft'?value*0.3048:value;
+function lengthMetres(value,unit){
+  const v=value===undefined?num('length'):value;
+  const u=unit===undefined?$('lengthUnit').value:unit;
+  return u==='ft'?v*0.3048:v;
 }
 function readInputs(){
-  const V=num('voltage'), L=lengthMetres(), target=num('target');
-  const temp=num('temperature'), material=materials[$('material').value];
-  const construction=constructionFactors[$('construction').value];
+  const V=num('voltage'),L=task==='distance'?1:lengthMetres(),rawTarget=num('target');
+  const targetUnit=$('targetUnit').value,temp=num('temperature');
+  const material=materials[$('material').value],construction=constructionFactors[$('construction').value];
   const pfValue=circuit==='dc'?1:num('pf');
-  if(!finitePositive(V)) return {error:'Enter a system voltage greater than zero.'};
-  if(loadMode==='amps'&&!finitePositive(num('amps'))) return {error:'Enter a load current greater than zero.'};
-  if(loadMode==='watts'&&!finitePositive(num('watts'))) return {error:'Enter real load power greater than zero.'};
-  if(loadMode==='watts'&&circuit!=='dc'&&(!Number.isFinite(pfValue)||pfValue<=0||pfValue>1)) return {error:'For AC real-power mode, enter a power factor greater than 0 and no greater than 1.'};
-  if(loadMode==='amps'&&circuit!=='dc'&&(!Number.isFinite(pfValue)||pfValue<=0||pfValue>1)) return {error:'For AC current mode, enter a power factor greater than 0 and no greater than 1.'};
-  if(!finitePositive(L)) return {error:'Enter a one-way cable length greater than zero.'};
-  if(!Number.isFinite(target)||target<0.1||target>10) return {error:'Voltage-drop target must be between 0.1% and 10%.'};
-  if(!Number.isFinite(temp)||temp<20||temp>90) return {error:'Conductor temperature must be between 20°C and 90°C for this model.'};
-  if(!material||!Number.isFinite(construction)) return {error:'Choose a supported material and conductor construction.'};
+  const parallelSets=num('parallelSets');
+  if(!finitePositive(V))return {error:'Enter a system voltage greater than zero.'};
+  if(loadMode==='amps'&&!finitePositive(num('amps')))return {error:'Enter total design current greater than zero.'};
+  if(loadMode==='watts'&&!finitePositive(num('watts')))return {error:'Enter real load power greater than zero.'};
+  if(circuit!=='dc'&&(!Number.isFinite(pfValue)||pfValue<=0||pfValue>1))return {error:'For AC, enter a valid power factor greater than 0 and no greater than 1.'};
+  if(task!=='distance'&&!finitePositive(L))return {error:'Enter a one-way cable length greater than zero.'};
+  if(!finitePositive(rawTarget))return {error:'Enter a voltage-drop target greater than zero.'};
+  const targetDropV=targetUnit==='volts'?rawTarget:V*rawTarget/100;
+  const targetPct=targetDropV/V*100;
+  if(!Number.isFinite(targetPct)||targetPct<0.1||targetPct>10)return {error:'The equivalent voltage-drop target must be between 0.1% and 10% of source voltage.'};
+  if(!Number.isFinite(temp)||temp<20||temp>90)return {error:'Conductor temperature must be between 20°C and 90°C.'};
+  if(!Number.isInteger(parallelSets)||parallelSets<1||parallelSets>16)return {error:'Parallel conductor sets must be a whole number from 1 to 16.'};
+  if(!material||!Number.isFinite(construction))return {error:'Choose a supported material and construction assumption.'};
   let I;
-  if(loadMode==='amps') I=num('amps');
-  else if(circuit==='dc') I=num('watts')/V;
-  else if(circuit==='single') I=num('watts')/(V*pfValue);
+  if(loadMode==='amps')I=num('amps');
+  else if(circuit==='dc')I=num('watts')/V;
+  else if(circuit==='single')I=num('watts')/(V*pfValue);
   else I=num('watts')/(Math.sqrt(3)*V*pfValue);
-  if(!finitePositive(I)) return {error:'The calculated current is not a valid positive finite value.'};
-  return {V:L>0?V:NaN,I,L,target,temp,pf:pfValue,materialKey:$('material').value,material,constructionKey:$('construction').value,construction,standard:$('sizeStandard').value};
+  if(!finitePositive(I))return {error:'The calculated current is not a valid positive finite value.'};
+  const useReactance=$('useReactance').checked&&circuit!=='dc';
+  let spacingIn=null,frequency=null;
+  if(useReactance){
+    frequency=num('frequency');
+    if(frequency!==50&&frequency!==60)return {error:'Choose a supported AC frequency of 50 or 60 Hz.'};
+    if(circuit==='single'){
+      spacingIn=num('singleSpacing');
+      if(!finitePositive(spacingIn))return {error:'Enter the actual single-phase conductor centre spacing in inches.'};
+    }else{
+      const a=num('spacingAB'),b=num('spacingBC'),c=num('spacingCA');
+      if(!finitePositive(a)||!finitePositive(b)||!finitePositive(c))return {error:'Enter all three positive phase-to-phase spacings in inches.'};
+      spacingIn=Math.cbrt(a*b*c);
+    }
+  }
+  return {V,I,L,target:targetPct,targetDropV,targetUnit,rawTarget,temp,pf:pfValue,materialKey:$('material').value,material,constructionKey:$('construction').value,construction,standard:$('sizeStandard').value,parallelSets,useReactance,spacingIn,frequency};
 }
-function runCandidate(input,candidate){
+function runCandidate(input,candidate,runLength){
+  const L=runLength===undefined?input.L:runLength;
   const temperatureFactor=1+input.material.alpha20*(input.temp-20);
   const rhoAtTemp=input.material.rho20*temperatureFactor;
   const resistancePerMetre=input.construction*rhoAtTemp/candidate.area;
-  const runResistance=resistancePerMetre*input.L;
+  const runResistance=resistancePerMetre*L;
+  const diameterMm=2*Math.sqrt(candidate.area/Math.PI);
+  const radiusIn=diameterMm/2/25.4;
+  let reactancePerMetre=0,reactanceOhmPer1000Ft=0;
+  if(input.useReactance){
+    if(input.spacingIn<=radiusIn)throw new Error('Conductor spacing must exceed the equivalent conductor radius. Check the spacing input.');
+    reactanceOhmPer1000Ft=2*Math.PI*input.frequency*(0.1404*Math.log10(input.spacingIn/radiusIn)+0.0153)*0.001;
+    if(!Number.isFinite(reactanceOhmPer1000Ft)||reactanceOhmPer1000Ft<0)throw new Error('The reactance estimate is outside the supported geometry range.');
+    reactancePerMetre=reactanceOhmPer1000Ft/304.8;
+  }
   const pathFactor=circuit==='three'?Math.sqrt(3):2;
-  const pfFactor=circuit==='dc'?1:input.pf;
-  const dropV=input.I*runResistance*pathFactor*pfFactor;
+  const cosPhi=circuit==='dc'?1:input.pf;
+  const sinPhi=circuit==='dc'?0:Math.sqrt(Math.max(0,1-input.pf*input.pf));
+  const impedanceDropPerMetre=resistancePerMetre*cosPhi+reactancePerMetre*sinPhi;
+  const dropV=input.I*L*pathFactor*impedanceDropPerMetre/input.parallelSets;
   const dropPct=dropV/input.V*100;
   const loadVoltage=input.V-dropV;
-  const lossW=input.I*input.I*runResistance*(circuit==='three'?3:2);
+  const lossW=input.I*input.I*runResistance*(circuit==='three'?3:2)/input.parallelSets;
   return {
-    conductor:candidate,area:candidate.area,resistancePerMetre,runResistance,
-    dropV,dropPct,loadVoltage,lossW,pass:dropPct<=input.target+1e-10&&loadVoltage>0,
-    temperatureFactor,rhoAtTemp
+    conductor:candidate,area:candidate.area,diameterMm,resistancePerMetre,runResistance,
+    reactancePerMetre,reactanceOhmPer1000Ft,dropPerMetre:input.I*pathFactor*impedanceDropPerMetre/input.parallelSets,
+    dropV,dropPct,loadVoltage,lossW,currentPerSet:input.I/input.parallelSets,
+    totalArea:candidate.area*input.parallelSets,
+    pass:dropV<=input.targetDropV+1e-10&&loadVoltage>0,
+    temperatureFactor,rhoAtTemp,runLength:L
   };
 }
 function clearOutputs(){
-  ['recommended','recommendedSub','dropPct','dropV','loadV','lossW','resultCurrent','whyText','resultAssumptions','comparisonRows'].forEach(function(id){$(id).textContent='—';});
+  ['recommended','recommendedSub','dropPct','dropV','loadV','lossW','resultCurrent','currentPerSet','areaPerConductor','totalArea','equivDiameter','maxDistance','reactanceValue','whyText','resultAssumptions','comparisonRows'].forEach(function(id){$(id).textContent='—';});
+  $('maxDistanceRow').classList.add('hidden');$('reactanceRow').classList.add('hidden');
 }
-function showError(message){
-  clearOutputs();$('status').className='status warn';$('status').textContent=message;
-}
+function showError(message){clearOutputs();$('status').className='status warn';$('status').textContent=message;}
 function renderComparison(input,selected,list){
   let shown=[];
-  if(task==='check') shown=[selected];
+  if(task!=='find')shown=[selected];
   else{
     const index=list.findIndex(function(c){return c.name===selected.conductor.name;});
-    if(index>0) shown.push(runCandidate(input,list[index-1]));
+    if(index>0)shown.push(runCandidate(input,list[index-1]));
     shown.push(selected);
-    if(index>=0&&index<list.length-1) shown.push(runCandidate(input,list[index+1]));
+    if(index>=0&&index<list.length-1)shown.push(runCandidate(input,list[index+1]));
   }
-  $('comparisonRows').innerHTML=
-    '<div class="comparison-row"><strong>Conductor</strong><strong>Drop</strong><span>Target result</span></div>'+
-    shown.map(function(r){
-      return '<div class="comparison-row"><strong>'+r.conductor.name+'</strong><strong>'+fmt(r.dropPct,3)+'%</strong><span>'+(r.pass?'Pass':'Fail')+'</span></div>';
-    }).join('');
+  $('comparisonRows').innerHTML='<div class="comparison-row"><strong>Conductor</strong><strong>Drop</strong><span>Target result</span></div>'+
+    shown.map(function(r){return '<div class="comparison-row"><strong>'+r.conductor.name+'</strong><strong>'+fmt(r.dropPct,3)+'%</strong><span>'+(r.pass?'Pass':'Fail')+'</span></div>';}).join('');
 }
-function render(input,result,list,isNoPass){
+function render(input,result,list,isNoPass,maxDistanceM){
   $('recommended').textContent=result.conductor.name;
-  $('resultLabel').textContent=isNoPass?'Largest supported conductor (does not pass)':task==='check'?'Conductor being checked':'Selected conductor';
-  $('recommendedSub').textContent='Nominal area: '+fmt(result.area,3)+' mm² · '+currentStandard();
+  $('resultLabel').textContent=isNoPass?'Largest supported conductor (does not pass)':task==='find'?'Minimum passing conductor':'Conductor being evaluated';
+  $('recommendedSub').textContent='Nominal size area: '+fmt(result.area,3)+' mm² · '+currentStandard();
+  if(task==='distance'){
+    const m=maxDistanceM,ft=m/0.3048;
+    $('resultLabel').textContent='Selected conductor';
+    $('recommendedSub').textContent='Maximum one-way run: '+fmt(m,2)+' m ('+fmt(ft,2)+' ft)';
+    $('maxDistance').textContent=fmt(m,2)+' m / '+fmt(ft,2)+' ft';
+    $('maxDistanceRow').classList.remove('hidden');
+  }
   $('dropPct').textContent=fmt(result.dropPct,3)+'%';
   $('dropV').textContent=fmt(result.dropV,3)+' V';
   $('loadV').textContent=fmt(result.loadVoltage,3)+' V';
   $('lossW').textContent=fmt(result.lossW,2)+' W';
   $('resultCurrent').textContent=fmt(input.I,3)+' A';
+  $('currentPerSet').textContent=fmt(result.currentPerSet,3)+' A';
+  $('areaPerConductor').textContent=fmt(result.area,3)+' mm²';
+  $('totalArea').textContent=fmt(result.totalArea,3)+' mm²';
+  $('equivDiameter').textContent=fmt(result.diameterMm,3)+' mm';
+  if(input.useReactance){
+    $('reactanceValue').textContent=fmt(result.reactanceOhmPer1000Ft,4)+' Ω / 1000 ft';
+    $('reactanceRow').classList.remove('hidden');
+  }
   if(task==='check'){
     $('status').className='status '+(result.pass?'ok':'warn');
     $('status').textContent=result.pass?'Selected conductor meets your voltage-drop target.':'Selected conductor does not meet your voltage-drop target.';
-    $('whyText').textContent='This is a check of '+result.conductor.name+' only. The calculator has not substituted a larger conductor.';
+    $('whyText').textContent='Voltage drop is calculated for '+result.conductor.name+' only. The selected conductor has not been substituted.';
+  }else if(task==='distance'){
+    $('status').className='status ok';
+    $('status').textContent='Maximum one-way distance under the selected voltage-drop target.';
+    $('whyText').textContent='The selected conductor and parallel-set assumptions are held fixed. Distance is calculated by inverting the same linear voltage-drop model.';
   }else if(isNoPass){
-    $('status').className='status warn';
-    $('status').textContent='No supported size meets this voltage-drop target.';
+    $('status').className='status warn';$('status').textContent='No supported size meets this voltage-drop target.';
     $('recommendedSub').textContent='Largest supported size shown for information only; it does not pass.';
     $('whyText').textContent='The largest supported candidate remains above your target. Increase conductor size beyond this list, shorten the run, reduce load or review the target. No passing size is recommended.';
   }else{
-    $('status').className='status ok';
-    $('status').textContent='Smallest supported conductor that meets your voltage-drop target.';
-    $('whyText').textContent='Candidates are evaluated from smallest to largest. This is the first supported size whose calculated voltage drop is within your target.';
+    $('status').className='status ok';$('status').textContent='Smallest supported conductor that meets your voltage-drop target.';
+    $('whyText').textContent='Candidates are evaluated from smallest to largest. This is the first supported conductor whose calculated drop is within the target.';
   }
   const pfText=circuit==='dc'?'PF: not applicable (DC).':'Power factor: '+fmt(input.pf,2)+'.';
+  const xText=input.useReactance?('Advanced approximate reactance enabled at '+input.frequency+' Hz; spacing/GMD '+fmt(input.spacingIn,3)+' inches.'): (circuit==='dc'?'Reactance: not applicable (DC).':'AC reactance: X = 0 (resistance-only mode).');
   $('resultAssumptions').textContent=
     'Circuit: '+(circuit==='dc'?'DC':circuit==='single'?'single-phase AC':'balanced three-phase AC, line-to-line voltage')+
-    '. Load input: '+(loadMode==='amps'?'current': 'real power')+
+    '. Load input: '+(loadMode==='amps'?'current':'real power')+
     '. Material: '+input.material.label+
     '. Size standard: '+currentStandard()+
-    '. One-way length: '+fmt(input.L,3)+' m'+
+    '. One-way length: '+(task==='distance'?'calculated maximum':fmt(result.runLength,3)+' m')+
     '. Conductor temperature: '+fmt(input.temp,1)+'°C'+
     '. Construction factor: '+fmt(input.construction,2)+
-    '. '+pfText+
-    (circuit==='dc'?'':' AC model: resistance-only; reactance X = 0.');
+    '. Parallel sets: '+input.parallelSets+
+    '. '+pfText+' '+xText;
   renderComparison(input,result,list);
 }
 function calculate(){
-  const input=readInputs();
-  if(input.error){showError(input.error);return;}
-  const list=candidates();
-  let result=null,isNoPass=false;
-  if(task==='check'){
-    const candidate=list.find(function(c){return c.name===$('selectedSize').value;});
-    if(!candidate){showError('Choose a supported existing conductor size to check.');return;}
-    result=runCandidate(input,candidate);
-  }else{
-    for(let i=0;i<list.length;i++){
-      const trial=runCandidate(input,list[i]);
-      if(trial.pass){result=trial;break;}
+  const input=readInputs();if(input.error){showError(input.error);return;}
+  const list=candidates();let result=null,isNoPass=false,maxDistanceM=null;
+  try{
+    if(task==='distance'){
+      const candidate=list.find(function(c){return c.name===$('selectedSize').value;});
+      if(!candidate){showError('Choose a supported conductor size for the maximum-distance calculation.');return;}
+      const base=runCandidate(input,candidate,1);
+      if(!finitePositive(base.dropPerMetre)){showError('The selected conductor cannot produce a valid maximum-distance estimate.');return;}
+      maxDistanceM=input.targetDropV/base.dropPerMetre;
+      if(!finitePositive(maxDistanceM)){showError('Maximum distance is not a positive finite value for these inputs.');return;}
+      result=runCandidate(input,candidate,maxDistanceM);
+    }else if(task==='check'){
+      const candidate=list.find(function(c){return c.name===$('selectedSize').value;});
+      if(!candidate){showError('Choose a supported conductor size to check.');return;}
+      result=runCandidate(input,candidate);
+    }else{
+      for(let i=0;i<list.length;i++){
+        const trial=runCandidate(input,list[i]);
+        if(trial.pass){result=trial;break;}
+      }
+      if(!result){result=runCandidate(input,list[list.length-1]);isNoPass=true;}
     }
-    if(!result){
-      result=runCandidate(input,list[list.length-1]);
-      isNoPass=true;
-    }
+  }catch(e){showError(e.message||'Unable to calculate this conductor configuration.');return;}
+  if(!result||!Number.isFinite(result.dropV)||!Number.isFinite(result.dropPct)||!Number.isFinite(result.lossW)||!Number.isFinite(result.diameterMm)||result.loadVoltage<=0){
+    showError('Load-end voltage is at or below zero, or a calculated result is not finite. Review the inputs.');return;
   }
-  if(!Number.isFinite(result.dropV)||!Number.isFinite(result.dropPct)||!Number.isFinite(result.lossW)||result.loadVoltage<=0){
-    showError('The calculated load-end voltage is at or below zero, or an intermediate result is not finite. Review the inputs.');
-    return;
-  }
-  render(input,result,list,isNoPass);
+  render(input,result,list,isNoPass,maxDistanceM);
 }
 document.querySelectorAll('[data-task]').forEach(function(b){b.addEventListener('click',function(){setTask(b.dataset.task);});});
 document.querySelectorAll('[data-circuit]').forEach(function(b){b.addEventListener('click',function(){setCircuit(b.dataset.circuit);});});
@@ -386,16 +460,18 @@ document.querySelectorAll('[data-preset]').forEach(function(b){
     setCircuit(p.c);setLoad(p.l);
     $('voltage').value=p.v;$('amps').value=p.a;$('watts').value=p.w;
     $('length').value=p.len;$('lengthUnit').value=p.unit;
-    $('material').value=p.mat;$('target').value=p.target;$('temperature').value=p.temp;
+    $('material').value=p.mat;$('target').value=p.target;$('targetUnit').value='percent';$('temperature').value=p.temp;
+    $('parallelSets').value=1;$('useReactance').checked=false;updateReactanceVisibility();
     if(p.pf!==undefined){$('pf').value=String(p.pf);$('pf').dataset.userEdited='true';}
     calculate();
   });
 });
 $('pf').addEventListener('input',function(){$('pf').dataset.userEdited='true';calculate();});
 $('sizeStandard').addEventListener('change',function(){updateSelectedOptions();calculate();});
-['voltage','amps','watts','length','temperature','target'].forEach(function(id){$(id).addEventListener('input',calculate);});
-['lengthUnit','material','construction'].forEach(function(id){$(id).addEventListener('change',calculate);});
+['voltage','amps','watts','length','temperature','target','parallelSets','singleSpacing','spacingAB','spacingBC','spacingCA'].forEach(function(id){$(id).addEventListener('input',calculate);});
+['lengthUnit','targetUnit','material','construction','frequency'].forEach(function(id){$(id).addEventListener('change',calculate);});
 $('selectedSize').addEventListener('change',calculate);
+$('useReactance').addEventListener('change',function(){updateReactanceVisibility();calculate();});
 $('calculateBtn').addEventListener('click',calculate);
 $('clearBtn').addEventListener('click',function(){location.reload();});
 document.querySelectorAll('.faq button').forEach(function(b){
@@ -407,14 +483,16 @@ document.querySelectorAll('.faq button').forEach(function(b){
 window.WireSizeCalculator={
   candidates:function(standard){return (standards[standard]||standards.us).map(function(c){return {name:c.name,area:c.area};});},
   calculateCandidate:function(options,candidate){
-    const material=materials[options.material||'cu'];
-    if(!material)throw new Error('Unsupported material');
-    const input={V:options.voltage,I:options.current,L:options.lengthMetres,target:options.target,temp:options.temperature,
-      pf:options.pf===undefined?1:options.pf,material,construction:options.constructionFactor===undefined?1.02:options.constructionFactor};
+    const material=materials[options.material||'cu'];if(!material)throw new Error('Unsupported material');
+    const input={V:options.voltage,I:options.current,L:options.lengthMetres,target:options.target,targetDropV:options.targetDropV===undefined?options.voltage*options.target/100:options.targetDropV,
+      temp:options.temperature,pf:options.pf===undefined?1:options.pf,material,construction:options.constructionFactor===undefined?1.02:options.constructionFactor,
+      parallelSets:options.parallelSets===undefined?1:options.parallelSets,useReactance:!!options.useReactance,frequency:options.frequency||60,spacingIn:options.spacingIn||1};
     return runCandidate(input,candidate);
-  }
+  },
+  awgArea:awgArea
 };
 updateSelectedOptions();
+updateReactanceVisibility();
 setTask('find');
 setLoad('amps');
 calculate();
