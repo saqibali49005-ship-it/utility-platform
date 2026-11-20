@@ -17,10 +17,13 @@ async function value(id) { return page.locator('#' + id).innerText(); }
 async function fill(id, val) { await page.locator('#' + id).fill(String(val)); }
 async function setFixture(options) {
   await page.locator('#ampacityTable').fill('');
+  await page.locator('#ampacitySource').fill('');
+  if (await page.locator('#ampacityFinalConfirmed').isChecked()) await page.locator('#ampacityFinalConfirmed').uncheck();
   const o = Object.assign({
     task: 'find', standard: 'us', circuit: 'single', load: 'amps', targetUnit: 'percent',
     voltage: 120, amps: 20, watts: 1200, pf: 1, length: 100, unit: 'ft',
-    material: 'cu', construction: 'stranded', temperature: 75, target: 3, parallelSets: 1, method: 'zemtools', manualInputMode: 'single', manualImpedanceUnits: 'per1000ft'
+    material: 'cu', construction: 'stranded', temperature: 75, target: 3, parallelSets: 1, method: 'zemtools', manualInputMode: 'single', manualImpedanceUnits: 'per1000ft',
+    ampacityTable: '', ampacitySource: '', ampacityMaterial: 'cu', ampacityFinalConfirmed: false
   }, options || {});
   await page.locator('[data-task="' + o.task + '"]').click();
   await page.locator('#useReactance').evaluate(el => {
@@ -49,6 +52,10 @@ async function setFixture(options) {
   if (await page.locator('#material').isEnabled()) await page.locator('#material').selectOption(o.material);
   if (await page.locator('#construction').isEnabled()) await page.locator('#construction').selectOption(o.construction);
   if (await page.locator('#temperature').isEnabled()) await fill('temperature', o.temperature);
+  await page.locator('#ampacityMaterial').selectOption(o.ampacityMaterial);
+  await fill('ampacitySource', o.ampacitySource);
+  if (o.ampacityFinalConfirmed) await page.locator('#ampacityFinalConfirmed').check();
+  await fill('ampacityTable', o.ampacityTable);
   await fill('target', o.target);
   await page.locator('#calculateBtn').click();
 }
@@ -580,6 +587,140 @@ try {
     await setFixture({ task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, material: 'al1350', temperature: 53, construction: 'solid' });
     assert.equal(await value('recommended'), '6 AWG');
     assert.ok(Math.abs(parseFloat((await value('dropPct')).replace('%','')) - 2.438) < 0.02);
+  });
+
+
+  await check('External ampacity cross-check selects the smallest candidate passing voltage drop and per-conductor ampacity', async () => {
+    await setFixture({
+      task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft',
+      construction:'solid', material:'cu', temperature:75, target:3,
+      ampacityMaterial:'cu', ampacitySource:'Manufacturer cable data sheet, table 4, revision 2026',
+      ampacityFinalConfirmed:true,
+      ampacityTable:'Size,AllowableAmpacityA\\n10 AWG,35\\n8 AWG,15\\n6 AWG,30'
+    });
+    assert.equal(await value('recommended'),'6 AWG');
+    assert.match(await value('status'),/Smallest listed conductor passes both/i);
+    assert.match(await value('whyText'),/not independently verified/i);
+    assert.match(await value('ampacityValue'),/30 A \/ conductor.*20 A \/ set.*Pass/);
+    assert.match(await value('resultAssumptions'),/Manufacturer cable data sheet, table 4, revision 2026/);
+    assert.equal(await page.locator('#materialComparison').isVisible(),false,'external table mode must not imply a cross-material ampacity comparison');
+  });
+
+  await check('External ampacity table compares current per parallel conductor set', async () => {
+    await setFixture({
+      task:'check', circuit:'dc', load:'amps', voltage:48, amps:40, length:5, unit:'m',
+      parallelSets:2, construction:'solid', material:'cu', target:3,
+      ampacityMaterial:'cu', ampacitySource:'Manufacturer final derated rating, page 2',
+      ampacityFinalConfirmed:true, ampacityTable:'8 AWG,20'
+    });
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await value('currentPerSet'),'20 A');
+    assert.match(await value('ampacityValue'),/20 A \/ conductor.*20 A \/ set.*Pass/);
+    assert.match(await value('status'),/passes the supplied ampacity comparison/i);
+  });
+
+  await check('Selected-conductor check reports an external ampacity failure even when the voltage-drop result passes', async () => {
+    await setFixture({
+      task:'check', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft',
+      construction:'solid', material:'cu', temperature:75, target:3,
+      ampacityMaterial:'cu', ampacitySource:'Manufacturer final rating document, page 3',
+      ampacityFinalConfirmed:true, ampacityTable:'8 AWG,15'
+    });
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('dropPct'),/</);
+    assert.match(await value('status'),/exceeds the user-supplied final allowable ampacity/i);
+    assert.match(await value('ampacityValue'),/Fail/);
+  });
+
+  await check('Maximum-distance mode keeps its voltage-drop distance separate from ampacity suitability', async () => {
+    await setFixture({
+      task:'distance', circuit:'single', load:'amps', voltage:120, amps:20, target:3,
+      construction:'solid', material:'cu', temperature:75,
+      ampacityMaterial:'cu', ampacitySource:'Manufacturer final rating document, page 3',
+      ampacityFinalConfirmed:true, ampacityTable:'8 AWG,15'
+    });
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('maxDistance'),/m\\s*\\//);
+    assert.match(await value('status'),/fails the supplied ampacity comparison/i);
+    assert.match(await value('whyText'),/Distance is inverted from the voltage-drop model only/i);
+  });
+
+  await check('External ampacity comparison requires a source, material match and final-rating confirmation', async () => {
+    await setFixture({
+      task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft',
+      construction:'solid', material:'cu', target:3,
+      ampacityMaterial:'cu', ampacitySource:'', ampacityFinalConfirmed:false,
+      ampacityTable:'8 AWG,30'
+    });
+    assert.match(await value('status'),/traceable ampacity source/i);
+    await fill('ampacitySource','Source document, page 4');
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('status'),/Confirm that the ampacity values are final allowable/i);
+    await page.locator('#ampacityFinalConfirmed').check();
+    await page.locator('#ampacityMaterial').selectOption('al1350');
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('status'),/does not match the selected conductor material/i);
+  });
+
+  await check('External ampacity table rejects duplicate and invalid numeric rows', async () => {
+    await setFixture({
+      task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft',
+      material:'cu', target:3, ampacityMaterial:'cu', ampacitySource:'Source document, page 4',
+      ampacityFinalConfirmed:true, ampacityTable:'8 AWG,30\\n8 AWG,25'
+    });
+    assert.match(await value('status'),/duplicate conductor size/i);
+    await fill('ampacityTable','8 AWG,-5');
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('status'),/final allowable ampacity must be a positive/i);
+  });
+
+  await check('External ampacity CSV template has no invented code ratings', async () => {
+    await setFixture({});
+    const [download]=await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#downloadAmpacityTableTemplate').click()
+    ]);
+    assert.equal(download.suggestedFilename(),'zemtools-allowable-ampacity-template.csv');
+    const contents=await readFile(await download.path(),'utf8');
+    assert.equal(contents,'Size,AllowableAmpacityA\\r\\n');
+  });
+
+  await check('External ampacity CSV import applies the listed table and reports its provenance', async () => {
+    await setFixture({
+      task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft',
+      construction:'solid', material:'cu', temperature:75, target:3,
+      ampacityMaterial:'cu', ampacitySource:'Manufacturer installation schedule, rev C',
+      ampacityFinalConfirmed:true
+    });
+    const csv='Size,AllowableAmpacityA\\r\\n10 AWG,35\\r\\n8 AWG,15\\r\\n6 AWG,30\\r\\n';
+    await page.locator('#ampacityTableFile').setInputFiles({
+      name:'final-allowable-ampacity.csv',mimeType:'text/csv',buffer:Buffer.from(csv,'utf8')
+    });
+    await page.waitForFunction(()=>/Loaded 3 valid ampacity row/.test(document.querySelector('#ampacityTableImportStatus').textContent));
+    await page.locator('#calculateBtn').click();
+    assert.equal(await value('recommended'),'6 AWG');
+    assert.match(await value('resultAssumptions'),/Manufacturer installation schedule, rev C/);
+  });
+
+  await check('External ampacity file import rejects workbooks rather than silently parsing them', async () => {
+    await setFixture({});
+    await page.locator('#ampacityTableFile').setInputFiles({
+      name:'ampacity.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:Buffer.from('not CSV')
+    });
+    await page.waitForFunction(()=>/Unsupported file type/.test(document.querySelector('#ampacityTableImportStatus').textContent));
+    assert.equal(await page.locator('#ampacityTable').inputValue(),'');
+  });
+
+  await check('External ampacity file import rejects files larger than 256 KB', async () => {
+    await setFixture({});
+    await page.locator('#ampacityTableFile').setInputFiles({
+      name:'oversized.csv',mimeType:'text/csv',buffer:Buffer.alloc(256*1024+1,65)
+    });
+    await page.waitForFunction(()=>/no larger than 256 KB/.test(document.querySelector('#ampacityTableImportStatus').textContent));
+    assert.equal(await page.locator('#ampacityTable').inputValue(),'');
   });
 
   await check('Minimum-size mode compares copper and aluminium side by side', async () => {
