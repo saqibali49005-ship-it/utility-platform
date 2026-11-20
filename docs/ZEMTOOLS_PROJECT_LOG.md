@@ -2807,3 +2807,14 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Previous PR Worker preview Lighthouse results for the earlier head passed its Wire Size gates: Mobile performance 84/100, accessibility 96/100, best practices 100/100, SEO 100/100; Desktop 100/100 for all four categories. The full Cloudflare preview workflow later failed at an unrelated Raised Bed Soil page gate (mobile Best Practices 77/100 and SEO 88/100). Wire Size browser tests and its own Lighthouse gates passed. Do not change unrelated page gates under this calculator task.
 - Latest Cloudflare PR Worker workflow #763 is queued/pending at the checkpoint. Its production deploy job is not authorized and must remain skipped; only the isolated review preview may deploy.
 - PR #122 remains open and draft. No merge, main-branch update or production deployment is authorized.
+
+
+## PR #122 — browser regression runner timeout/recovery — 21 November 2026
+
+- The expanded Wire Size suite had 72 named browser checks. Two earlier Foundation runs (#1531 and #1533) remained indefinitely at step #26 without a pass/fail outcome, preventing the later sitewide checks from running.
+- Updated `tests/wire-size-calculator.browser.mjs` with a per-check 30-second timeout, 15-second Playwright action timeout, 20-second navigation timeout, explicit START/PASS/FAIL logging, and a clean page reload after any timed-out test.
+- Timeout recovery does **not** skip or convert a failed check into a pass. The timed-out check is recorded as a failure, then the suite continues so subsequent regressions still execute and logs identify the blocking test.
+- Test-harness commit: `0c49a11330752c1aab514d05b159bc7f22c1bb45`.
+- Fresh Foundation Check **#1534** and Cloudflare PR-preview workflow **#766** have started against this commit. Foundation step #26 is pending at the initial checkpoint; Cloudflare has created the preview job and has not yet reached the Wire Size preview tests/Lighthouse steps.
+- The 8 AWG / 2.547% / 15 A supplied ampacity failure scenario was live-tested on the isolated Pages preview for earlier page commit `6e7b1b0fa69f1b28ee03d991ab1c6da06111edd9`; no auto-upsize occurred. The second live test for a missing ampacity row could not be completed because the connected browser research service had exhausted its credits. Its automated regression remains in the 72-check suite and must pass CI.
+- The current PR remains **open/draft**. No merge, `main` update or production deployment is authorized.
