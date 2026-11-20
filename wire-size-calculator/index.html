@@ -92,6 +92,7 @@
 <div class="field" id="reactanceToggleField"><label class="reactance-toggle" for="useReactance"><input id="useReactance" type="checkbox"> Include approximate AC reactance (advanced)</label><div class="hint">Optional estimate using user-entered conductor geometry. Leave off when actual spacing is unknown; default AC mode uses X = 0.</div></div>
 <div id="reactanceFields" class="hidden">
 <div class="field"><label for="frequency">AC frequency</label><select id="frequency"><option value="" selected>Choose frequency</option><option value="50">50 Hz</option><option value="60">60 Hz</option></select></div>
+<div class="field"><label for="pfDirection">Power-factor direction</label><select id="pfDirection"><option value="lagging" selected>Lagging (inductive)</option><option value="leading">Leading (capacitive)</option></select><div class="hint">Used only for the approximate reactance term. Confirm the actual load characteristic.</div></div>
 <div class="field" id="singleSpacingField"><label for="singleSpacing">Single-phase conductor centre spacing (inches)</label><input id="singleSpacing" type="number" min="0.001" step="any" value="" inputmode="decimal"><div class="hint">Enter the actual centre-to-centre spacing of the outgoing and return conductors.</div></div>
 <div id="threeSpacingFields" class="hidden">
 <div class="field"><label for="spacingAB">Three-phase spacing A–B (inches)</label><input id="spacingAB" type="number" min="0.001" step="any" value="" inputmode="decimal"></div>
@@ -299,10 +300,12 @@ function readInputs(){
   else I=num('watts')/(Math.sqrt(3)*V*pfValue);
   if(!finitePositive(I))return {error:'The calculated current is not a valid positive finite value.'};
   const useReactance=$('useReactance').checked&&circuit!=='dc';
-  let spacingIn=null,frequency=null;
+  let spacingIn=null,frequency=null,pfDirection='lagging';
   if(useReactance){
     frequency=num('frequency');
     if(frequency!==50&&frequency!==60)return {error:'Choose the actual AC frequency (50 or 60 Hz) before using reactance.'};
+    pfDirection=$('pfDirection').value;
+    if(pfDirection!=='lagging'&&pfDirection!=='leading')return {error:'Choose whether the AC load PF is leading or lagging.'};
     if(circuit==='single'){
       spacingIn=num('singleSpacing');
       if(!finitePositive(spacingIn))return {error:'Enter the actual single-phase conductor centre spacing in inches.'};
@@ -312,7 +315,7 @@ function readInputs(){
       spacingIn=Math.cbrt(a*b*c);
     }
   }
-  return {V,I,L,target:targetPct,targetDropV,targetUnit,rawTarget,temp,pf:pfValue,materialKey:$('material').value,material,constructionKey:$('construction').value,construction,standard:$('sizeStandard').value,parallelSets,useReactance,spacingIn,frequency};
+  return {V,I,L,target:targetPct,targetDropV,targetUnit,rawTarget,temp,pf:pfValue,pfDirection,materialKey:$('material').value,material,constructionKey:$('construction').value,construction,standard:$('sizeStandard').value,parallelSets,useReactance,spacingIn,frequency};
 }
 function runCandidate(input,candidate,runLength){
   const L=runLength===undefined?input.L:runLength;
@@ -331,7 +334,8 @@ function runCandidate(input,candidate,runLength){
   }
   const pathFactor=circuit==='three'?Math.sqrt(3):2;
   const cosPhi=circuit==='dc'?1:input.pf;
-  const sinPhi=circuit==='dc'?0:Math.sqrt(Math.max(0,1-input.pf*input.pf));
+  const sinMagnitude=circuit==='dc'?0:Math.sqrt(Math.max(0,1-input.pf*input.pf));
+  const sinPhi=input.pfDirection==='leading'?-sinMagnitude:sinMagnitude;
   const impedanceDropPerMetre=resistancePerMetre*cosPhi+reactancePerMetre*sinPhi;
   const dropV=input.I*L*pathFactor*impedanceDropPerMetre/input.parallelSets;
   const dropPct=dropV/input.V*100;
@@ -422,7 +426,7 @@ function render(input,result,list,isNoPass,maxDistanceM){
     $('whyText').textContent='Candidates are evaluated from smallest to largest. This is the first supported conductor whose calculated drop is within the target.';
   }
   const pfText=circuit==='dc'?'PF: not applicable (DC).':'Power factor: '+fmt(input.pf,2)+'.';
-  const xText=input.useReactance?('Advanced approximate reactance enabled at '+input.frequency+' Hz; spacing/GMD '+fmt(input.spacingIn,3)+' inches.'): (circuit==='dc'?'Reactance: not applicable (DC).':'AC reactance: X = 0 (resistance-only mode).');
+  const xText=input.useReactance?('Advanced approximate reactance enabled at '+input.frequency+' Hz; spacing/GMD '+fmt(input.spacingIn,3)+' inches; PF direction '+input.pfDirection+'.'): (circuit==='dc'?'Reactance: not applicable (DC).':'AC reactance: X = 0 (resistance-only mode).');
   $('resultAssumptions').textContent=
     'Circuit: '+(circuit==='dc'?'DC':circuit==='single'?'single-phase AC':'balanced three-phase AC, line-to-line voltage')+
     '. Load input: '+(loadMode==='amps'?'current':'real power')+
