@@ -328,6 +328,21 @@ try {
   });
 
 
+  await check('Paige 127°F copper formula fixtures: single-phase and balanced three-phase', async () => {
+    await setFixture({ task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, material: 'cu', temperature: 53, construction: 'solid' });
+    assert.equal(await value('recommended'), '9 AWG');
+    assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V','')) - 3.579) < 0.02);
+    await setFixture({ task: 'find', circuit: 'three', load: 'amps', voltage: 400, amps: 25, length: 40, unit: 'm', target: 3, material: 'cu', temperature: 53, construction: 'solid' });
+    assert.equal(await value('recommended'), '12 AWG');
+    assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V','')) - 10.196) < 0.02);
+  });
+
+  await check('Paige live aluminium benchmark fixture remains a separate observed comparison', async () => {
+    await setFixture({ task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, material: 'al1350', temperature: 53, construction: 'solid' });
+    assert.equal(await value('recommended'), '6 AWG');
+    assert.ok(Math.abs(parseFloat((await value('dropPct')).replace('%','')) - 2.438) < 0.02);
+  });
+
   await check('Minimum-size mode compares copper and aluminium side by side', async () => {
     await setFixture({ task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', material: 'cu' });
     assert.equal(await page.locator('#materialComparison').isVisible(), true);
