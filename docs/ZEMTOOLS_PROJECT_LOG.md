@@ -2402,3 +2402,25 @@ This section supersedes the earlier in-progress notes above. It records the fina
 - Browser regression tests have been authored but **have not yet been executed** in the repository's browser-test environment. Live same-input submissions to competitor calculators also remain outstanding.
 - The result is a voltage-drop planning estimate only. It does not implement ampacity, NEC compliance, overcurrent protection, derating, grounding or short-circuit checks.
 - Next gates: execute browser regression and foundation checks, inspect the isolated preview across mobile/desktop, compare live competitor outputs where accessible, then request user review. No merge or production deployment without separate explicit approval.
+
+
+### 2026-11-20 — Option A isolated preview validation
+
+- Cloudflare Pages isolated review preview: `https://feature-wire-size-calculator.zemtools-review.pages.dev/wire-size-calculator/`.
+- Cloudflare deployment stages (queue, initialize, clone, build, deploy) completed successfully for the feature branch. This is a preview deployment, not the production branch.
+- Rendered-browser checks were run on the deployed preview after the shared header stylesheets finished loading.
+- Acceptance fixture results observed in the rendered calculator:
+  - A: 120 V, 1-phase, 20 A, 100 ft, Cu → **8 AWG**, 3.115 V / 2.596%.
+  - B: 240 V, 1-phase, 40 A, 100 ft, Cu → **8 AWG**, 6.231 V / 2.596% (voltage-drop only).
+  - C: 12 V DC, 15 A, 20 ft, Cu → **6 AWG**, 0.294 V / 2.451%.
+  - D: 400 V L-L, balanced 3-phase, 25 A, 40 m, Cu → **12 AWG**, 11.191 V / 2.798%.
+  - E: 120 V, single-phase, 1,200 W, PF 0.80 → **12.5 A**.
+  - F: Existing 10 AWG fails at 4.131%; existing 8 AWG passes at 2.596%.
+  - G: 100 ft and 30.48 m produced the same displayed 8 AWG drop (3.115 V).
+  - H: For the same checked 8 AWG run, modeled drop rose monotonically from 2.562 V at 20°C to 2.894 V at 53°C, 3.115 V at 75°C and 3.266 V at 90°C.
+- Additional preview checks: Metric mode selected 10 mm² for fixture A; aluminium EC 1350 model selected a larger candidate than copper; a no-pass case reported 2000 KCMIL as the largest supported size and 35.173% drop without claiming it passed; AC real-power mode rejected blank, zero, negative and greater-than-one PF; DC mode hid PF.
+- Mobile viewport check after stylesheets loaded: 390 px viewport, 390 px document scroll width, no overflowing elements detected.
+- Validation distinction: these were live rendered-preview interaction checks. The committed Playwright browser suite still has **not** been executed in a local project test runner, and GitHub reported no Actions run/status for the PR head at the time of verification.
+- Live same-input competitor calculator submissions remain outstanding. Do not claim proven competitor output parity or a Google Top 3 ranking from this preview test.
+- Current implementation is Option A voltage-drop planning only; ampacity, NEC, OCPD, derating, grounding and short-circuit features remain intentionally excluded.
+- No merge, main-branch change or production deployment has occurred.
