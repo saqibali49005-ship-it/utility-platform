@@ -2777,3 +2777,16 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Cloudflare workflow's production `deploy` job was **skipped**. PR #122 remains **open/draft**; no merge, `main` update or production deployment has occurred.
 - Performance follow-up: mobile performance clears the existing 80-point release gate, but 82/100 and 3.4 s lab LCP leave limited margin. Do not lower the threshold; perform targeted LCP diagnostics/optimization before claiming a higher performance tier.
 - Product parity boundary remains unchanged: no claim of exact Southwire Re³ product-data or NEC/AHJ ampacity parity. Any code-based ampacity/installation layer remains blocked on licensed/traceable data, jurisdiction and edition scope, and qualified electrical engineering review.
+
+
+## PR #122 — manual ampacity selection guardrail — 21 November 2026
+
+- Continued only on `feature/wire-size-calculator-option-a-2026-11-20`; no `main` update, merge or production deployment.
+- Audited the Phase B licensing gate against the current implementation. The written gate explicitly allows a transparent manual reference/cross-check but prohibits using unverified or unlicensed NEC-like data to issue a code-based conductor recommendation.
+- Found a conflict: Find Minimum Wire Size filtered candidates to the user-supplied ampacity table and searched for the first candidate passing both voltage-drop and ampacity values. This could turn user-entered values into an automatic wire-selection rule, contrary to the Phase B gate.
+- Corrected `wire-size-calculator/index.html`: Find mode now rejects an attached external ampacity table with instructions to calculate the voltage-drop candidate first, then use the selected-conductor check for a manual comparison. Candidate discovery no longer filters by the external ampacity table.
+- Updated `tests/wire-size-calculator.browser.mjs`: import and comparison fixtures now exercise selected-conductor cross-checks; the prior automatic dual-constraint size-search assertion is replaced with a regression proving Find mode refuses automatic ampacity-based selection.
+- Page commit: `3d38ed74888e765aa499a88c5d8417b7b55d7947`.
+- Browser-test commit: `a3858e9c1bf6ca39a87e46aa83084f196cd0406a`.
+- Validation status: **not yet verified** on the updated head. Foundation Check #1526 was already running against the earlier head `25789f0fdcda882b094c57e36d03855c7182c74b`; it cannot validate the two later commits. A fresh run against `a3858e9c1bf6ca39a87e46aa83084f196cd0406a` is required. Do not mark the latest changes green until the dedicated Wire Size step and full workflow finish.
+- Remaining Phase B blocker is unchanged: licensed/traceable standards data, jurisdiction/adopted-edition scope, written data-use permission and qualified engineering review are still required before any NEC/AHJ ampacity implementation.
