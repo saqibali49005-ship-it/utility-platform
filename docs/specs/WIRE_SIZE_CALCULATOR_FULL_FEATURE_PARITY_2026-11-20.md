@@ -233,3 +233,13 @@ Foundation Check #1414 reported 26 pass / 2 fail on the new copy-summary and pri
 The copy action now falls back to selection-based copy if Clipboard API permission is denied. Its browser test uses a deterministic clipboard mock. Manual preview verification after recovery confirms copy success, selected 8 AWG and assumptions included in the copied text, print action invoked, permanent print styles loaded after header initialization, and mobile body content restored at 390 px with no horizontal overflow.
 
 Latest Foundation Check **#1420** is running after these corrections. The wire-size browser step is pending at the time of this note; do not mark the expanded copy/print regression green until it succeeds.
+
+
+### Latest Copy/Print regression outcome — 20 November 2026
+
+- Foundation Check **#1420: SUCCESS, 53/53 steps, zero failures**. Dedicated Wire Size Calculator browser regression step #29 passed, including the Copy result summary and Print/Save PDF tests.
+- Foundation Check **#1421** (documentation/PR-head rerun) has also passed its dedicated Wire Size Calculator browser regression step #29. The overall sitewide run continued through other calculator tests at the last checkpoint.
+- Manual 390 px mobile preview after the source restoration: body loaded, document/body width 390 px, no horizontal overflow, all calculator and export controls visible.
+- Manual export preview: Copy status confirms success and copied text includes selected size and assumptions; Print invokes the browser print flow; persistent print CSS remains after shared header initialization.
+- Latest PR workflow config validation passed; isolated preview job was still running an unrelated Sourdough mobile Lighthouse audit at the checkpoint. The PR production `deploy` job is skipped. No merge or production release has taken place.
+- Earlier #1414 copy/print test failures are superseded by the successful dedicated regression runs in #1420 and #1421.
