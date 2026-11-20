@@ -2501,3 +2501,13 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Regression coverage now asserts the leading/lagging relationship.
 - Latest preview source commit `d759cd5165a9bbeb217f5db8ad81120c58230542` deployed successfully; latest test commit `bf86d129c05ef21f64bbe6f74e79d59c0a2c8b52` is also deployed to the isolated preview.
 - Foundation Check run #1404 is still in progress; its wire-size browser test is pending while Chromium installation runs. No final green status is claimed yet.
+
+
+### 2026-11-20 — Additional Southwire live fixtures and automated test checkpoint
+
+- **Southwire DC fixture:** DC, 12 V, 15 A, 20 ft, copper, 3% target, commercial 75°C selector. Observed result: **6 AWG**, 2.21%. The result panel also displayed PF 0.9, R 0.4910 Ω/1000 ft and X 0.0510 Ω/1000 ft; those panel details are recorded as displayed, not treated as a verified DC model assumption.
+- **Southwire aluminium fixture:** 120 V single-phase, 20 A, 100 ft, aluminium, 3% target, commercial 75°C. Observed result: **6 AWG**, 2.50%; panel displayed PF 0.9, R 0.8080 Ω/1000 ft, X 0.0510 Ω/1000 ft and 50 A ampacity.
+- ZemTools' same DC fixture selects **6 AWG** in its disclosed resistance-only, 75°C/Class B/C model at approximately 2.45%. The same AC aluminium fixture's voltage-drop minimum selects **6 AWG** at approximately 2.68% with PF 1.00 and X=0. The size choice matches Southwire in these cases; drop percentages are not equivalent because PF, resistance/reactance basis and internal calculation assumptions differ.
+- Paige's live common single-phase case also returned **6 AWG aluminium**. A separate live Paige three-phase submission returned blank dashes, so it is not treated as a verified competitor result.
+- An Omni live DC interaction did not produce a trustworthy gauge/result reconciliation in the browser run and is not used as evidence. Omni's published page does state its field is allowable voltage drop in volts and documents DC/single-phase and three-phase formulas with temperature correction; use matched absolute-voltage inputs only after the interactive fixture can be reliably controlled.
+- **Foundation Check #1404:** dedicated **Run wire-size calculator browser regression tests** step completed successfully. The overall Foundation Check was still running other sitewide tool regression tests at the checkpoint, so its final workflow conclusion remains pending.
