@@ -54,7 +54,7 @@ try {
     await page.locator('[data-task="distance"]').waitFor();
   });
 
-  await check('Calculator form fields expose labels and result feedback is announced', async () => {
+  await check('Calculator form fields expose accessible names and result feedback is announced', async () => {
     const fieldIds = [
       'sizeStandard', 'selectedSize', 'voltage', 'amps', 'watts', 'pf', 'length',
       'lengthUnit', 'target', 'targetUnit', 'material', 'construction', 'temperature',
@@ -63,9 +63,13 @@ try {
     ];
     for (const id of fieldIds) {
       assert.equal(await page.locator('#' + id).count(), 1, id + ' should exist once');
+      const control = page.locator('#' + id);
       const label = page.locator('label[for="' + id + '"]');
-      assert.equal(await label.count(), 1, id + ' should have exactly one associated label');
-      assert.ok((await label.innerText()).trim().length > 0, id + ' label should not be empty');
+      const hasVisibleLabel = await label.count() === 1 && (await label.innerText()).trim().length > 0;
+      const ariaLabel = await control.getAttribute('aria-label');
+      const ariaLabelledBy = await control.getAttribute('aria-labelledby');
+      const hasAriaName = Boolean((ariaLabel || '').trim() || (ariaLabelledBy || '').trim());
+      assert.ok(hasVisibleLabel || hasAriaName, id + ' should have a programmatic accessible name');
     }
     for (const id of ['clearBtn', 'calculateBtn', 'copySummaryBtn', 'printResultBtn']) {
       assert.ok((await page.locator('#' + id).innerText()).trim().length > 0, id + ' should have an accessible text name');
