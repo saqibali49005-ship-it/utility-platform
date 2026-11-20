@@ -2623,3 +2623,17 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Keep Paige aluminium and Omni UI/formula discrepancies documented; do not tune the generic model to imitate a competitor without a traceable engineering basis.
 - NEC ampacity remains blocked pending licensed/traceable standards data, written permission, exact AHJ/edition scope and qualified electrical engineering review.
 - PR #122 remains draft. No merge, main-branch update or production deployment.
+
+
+### 2026-11-20 — PR #122 follow-up verification and accessibility guard
+
+- Re-checked PR #122 (`feature/wire-size-calculator-option-a-2026-11-20`): open, draft, unmerged; all six changed files remain scoped to the calculator page, its browser regression, two Wire Size specs, the project log and the Foundation Check workflow.
+- Latest page/source validation before the follow-up test commit: Foundation Check **#1429** completed successfully on page commit `e70350231583ef9cab43f9c9831a414b02052a93`. Its dedicated Wire Size browser regression step **#26** passed; the suite at that checkpoint contained 31 named checks, including Paige single-phase and balanced three-phase formula-derived copper fixtures, the separate aluminium observation, leading-PF voltage-rise guard, result copy and print/PDF.
+- Sitewide responsive/navigation browser regression step **#23** also passed on that page revision.
+- Cloudflare review preview build/deployment succeeded for `e703502`. The Cloudflare Production Deploy workflow's configuration check and preview job succeeded; its production `deploy` job was **skipped**. No merge or live deployment occurred.
+- Static accessibility audit of the page markup found one non-empty associated `<label for>` for each of the 21 calculator input/select controls, named text for the Clear/Calculate/Copy/Print actions, `aria-live="polite"` on the result card and `role="status"` for copy feedback.
+- Added browser regression coverage for those accessibility contracts in test commit `8b09cb58b8d24029d91abd018e9ffaf06b709f1e`. No workflow run was returned for that new commit at the time of this note. Its new assertion is **pending CI**, not claimed as passed.
+- The calculator page itself was unchanged by that test-only commit; the last successful page preview remains the `e703502` deployment.
+- Refreshed `docs/specs/WIRE_SIZE_CALCULATOR_FULL_FEATURE_PARITY_2026-11-20.md` so its validation checkpoint and next execution order no longer refer to the older #1425 state.
+- Keep the NEC ampacity/code-sizing Phase B gate closed until licensed/traceable data, written data-use permission, adopted AHJ/edition scope and qualified electrical review are provided. Continue only voltage-drop planning, verified benchmark fixtures, transparency and UX/regression work.
+- PR #122 remains **open/draft**. Do not merge, update `main`, or deploy production without separate explicit user approval.
