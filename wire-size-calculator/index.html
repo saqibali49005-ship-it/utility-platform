@@ -121,13 +121,14 @@
 <div id="manualImpedanceFields" class="hidden">
 <div class="field"><label for="manualInputMode">Manufacturer impedance input</label><select id="manualInputMode"><option value="single" selected>One selected conductor (single R/X pair)</option><option value="table">Multiple conductor sizes (R/X table)</option></select><div class="hint">Use a single pair to check one cable, or provide a per-size table to search only the conductor sizes listed in that manufacturer data.</div></div>
 <div id="manualSingleFields">
-<div class="field"><label for="manualResistance">Manufacturer conductor resistance (Ω / 1000 ft)</label><input id="manualResistance" type="number" min="0.000001" step="any" value="" inputmode="decimal"><div class="hint">Enter the appropriate DC resistance or AC effective resistance per conductor at the actual operating temperature, size and installation arrangement.</div></div>
-<div class="field"><label for="manualReactance">Manufacturer AC reactance (Ω / 1000 ft)</label><input id="manualReactance" type="number" min="0" step="any" value="0" inputmode="decimal"><div class="hint">Enter per-conductor reactance at the actual system frequency. Use 0 only when reactance is unavailable or intentionally neglected.</div></div>
+<div class="field"><label for="manualImpedanceUnits">Manufacturer R/X input units</label><select id="manualImpedanceUnits"><option value="per1000ft">Ω / 1000 ft</option><option value="perKm">Ω / km</option></select><div class="hint">This unit applies to single-value entry, pasted rows and imported files. The calculator converts values internally to Ω / 1000 ft.</div></div>
+<div class="field"><label id="manualResistanceLabel" for="manualResistance">Manufacturer conductor resistance (Ω / 1000 ft)</label><input id="manualResistance" type="number" min="0.000001" step="any" value="" inputmode="decimal"><div class="hint">Enter DC resistance or AC effective resistance per conductor at the actual operating temperature, conductor size and installation arrangement.</div></div>
+<div class="field"><label id="manualReactanceLabel" for="manualReactance">Manufacturer AC reactance (Ω / 1000 ft)</label><input id="manualReactance" type="number" min="0" step="any" value="0" inputmode="decimal"><div class="hint">Enter per-conductor reactance at the actual system frequency. Use 0 only when reactance is unavailable or intentionally neglected.</div></div>
 </div>
 <div id="manualTableFields" class="hidden">
-<div class="field"><label for="manualTableFile">Import manufacturer R/X table (CSV or tab-separated file)</label><input id="manualTableFile" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values"><div class="hint">Import a cable-maker spreadsheet saved as CSV or tab-separated text. Columns: exact conductor size, resistance, reactance — both in Ω / 1000 ft. A header row such as Size, Resistance, Reactance is optional. Maximum file size: 256 KB.</div></div>
+<div class="field"><label for="manualTableFile">Import manufacturer R/X table (CSV or tab-separated file)</label><input id="manualTableFile" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values"><div class="hint">Import a cable-maker spreadsheet saved as CSV or tab-separated text. Columns: exact conductor size, resistance, reactance — using the selected units above. A header row such as Size, Resistance, Reactance is optional. Maximum file size: 256 KB.</div></div>
 <div class="manual-table-actions"><button id="downloadManualTableTemplate" class="result-action" type="button">Download blank CSV template</button><span id="manualTableImportStatus" class="hint" role="status" aria-live="polite">You can also paste rows below.</span></div>
-<div class="field"><label for="manualTable">Manufacturer R/X table (one row per conductor size)</label><textarea id="manualTable" rows="7" spellcheck="false" placeholder="10 AWG,1.24,0.062&#10;8 AWG,0.7780,0.0520&#10;6 AWG,0.4910,0.0450"></textarea><div class="hint">Paste CSV or tab-separated rows. Quoted fields and a UTF-8 BOM are supported. Example values are illustrative only; replace them with the actual cable manufacturer's data at the applicable operating temperature and frequency.</div></div>
+<div class="field"><label for="manualTable">Manufacturer R/X table (one row per conductor size)</label><textarea id="manualTable" rows="7" spellcheck="false" placeholder="10 AWG,1.24,0.062&#10;8 AWG,0.7780,0.0520&#10;6 AWG,0.4910,0.0450"></textarea><div class="hint">Paste CSV or tab-separated rows. Quoted fields and a UTF-8 BOM are supported; values use the selected R/X units above. Example values are illustrative only; replace them with the actual cable manufacturer's data at the applicable operating temperature and frequency.</div></div>
 <div class="hint">Minimum-size mode returns the smallest passing conductor among the rows you supply only. It cannot evaluate omitted sizes, so this is not a guaranteed minimum across the full AWG/KCMIL or metric ladder. In check and distance modes, choose a size present in the table.</div>
 </div>
 <div class="field"><label for="manualFrequency">Manufacturer R/X reference frequency</label><select id="manualFrequency"><option value="50" selected>50 Hz</option><option value="60">60 Hz</option></select></div>
@@ -371,6 +372,7 @@ function updateCalculationMethod(){
   };
   $('calculationMethodHint').textContent=hints[method]||hints.zemtools;
   updateManualInputVisibility();
+  updateManualImpedanceUnitLabels();
   updateReactanceVisibility();
   updatePowerFactorVisibility();
   if(task!=='find')updateSelectedOptions();
@@ -427,12 +429,18 @@ function readInputs(){
   const needsPowerFactor=circuit!=='dc'&&(loadMode==='watts'||method==='zemtools'||method==='manual');
   const pfValue=needsPowerFactor?num('pf'):1;
   const parallelSets=num('parallelSets');
-  const manualResistance=num('manualResistance'),manualReactance=num('manualReactance'),manualFrequency=num('manualFrequency');
+  const manualImpedanceUnits=$('manualImpedanceUnits').value;
+  const manualToPer1000Ft=manualImpedanceUnits==='perKm'?0.3048:1;
+  const manualResistance=num('manualResistance')*manualToPer1000Ft,manualReactance=num('manualReactance')*manualToPer1000Ft,manualFrequency=num('manualFrequency');
+  const manualTableRows=Object.create(null);
+  Object.keys(manualTable.rows).forEach(function(size){
+    manualTableRows[size]={resistance:manualTable.rows[size].resistance*manualToPer1000Ft,reactance:manualTable.rows[size].reactance*manualToPer1000Ft};
+  });
   if(method==='manual'&&manualInputMode==='single'&&task==='find')return {error:'A single manufacturer R/X pair checks one selected conductor or its maximum distance. Use the per-size R/X table to search the listed conductor sizes.'};
   if(method==='manual'&&manualInputMode==='table'&&manualTable.errors.length)return {error:manualTable.errors[0]};
   if(method==='manual'&&manualInputMode==='table'&&!Object.keys(manualTable.rows).length)return {error:'Enter at least one valid manufacturer R/X table row for the selected size standard.'};
   if(method==='omni'&&$('material').value!=='cu')return {error:'The published Omni numerical reference is copper-only. Select copper or another calculation basis.'};
-  if(method==='manual'&&manualInputMode==='single'&&(!finitePositive(manualResistance)||!Number.isFinite(manualReactance)||manualReactance<0))return {error:'Enter a positive manufacturer resistance and a zero-or-positive reactance in Ω / 1000 ft.'};
+  if(method==='manual'&&manualInputMode==='single'&&(!finitePositive(manualResistance)||!Number.isFinite(manualReactance)||manualReactance<0))return {error:'Enter a positive manufacturer resistance and a zero-or-positive reactance in the selected R/X units.'};
   if(method==='manual'&&circuit!=='dc'&&manualFrequency!==50&&manualFrequency!==60)return {error:'Choose the actual frequency for the supplied manufacturer R/X values (50 or 60 Hz).'};
   if(!finitePositive(V))return {error:'Enter a system voltage greater than zero.'};
   if(loadMode==='amps'&&!finitePositive(num('amps')))return {error:'Enter total design current greater than zero.'};
@@ -468,7 +476,7 @@ function readInputs(){
       spacingIn=Math.cbrt(a*b*c);
     }
   }
-  return {V,I,L,target:targetPct,targetDropV,targetUnit,rawTarget,temp,pf:pfValue,pfDirection,materialKey:$('material').value,material,constructionKey:$('construction').value,construction,standard:$('sizeStandard').value,parallelSets,useReactance,spacingIn,frequency,method,manualInputMode,manualTableRows:manualTable.rows,manualResistance,manualReactance,manualFrequency};
+  return {V,I,L,target:targetPct,targetDropV,targetUnit,rawTarget,temp,pf:pfValue,pfDirection,materialKey:$('material').value,material,constructionKey:$('construction').value,construction,standard:$('sizeStandard').value,parallelSets,useReactance,spacingIn,frequency,method,manualInputMode,manualTableRows:manualTableRows,manualResistance,manualReactance,manualFrequency,manualImpedanceUnits};
 }
 function runCandidate(input,candidate,runLength){
   const L=runLength===undefined?input.L:runLength;
@@ -608,7 +616,7 @@ function render(input,result,list,isNoPass,maxDistanceM){
     $('whyText').textContent=manualTableSearch?'Only entries in the supplied manufacturer table were evaluated, in nominal conductor-size order. Sizes not listed in the table are not inferred or checked.':'Candidates are evaluated from smallest to largest. This is the first supported conductor whose calculated drop is within the target.';
   }
   const pfText=circuit==='dc'?'PF: not applicable (DC).':(input.method==='paige'||input.method==='omni'?(loadMode==='watts'?'PF '+fmt(input.pf,2)+' is used only to derive line current from real power; no additional PF multiplier is applied.':'PF is not used; current is entered directly and the published reference equation has no PF term.'):'Power factor: '+fmt(input.pf,2)+'.');
-  const xText=input.method==='manual'?'Manufacturer R: '+fmt(result.manualResistanceOhmPer1000Ft,5)+' Ω / 1000 ft; X: '+fmt(result.manualReactanceOhmPer1000Ft,5)+' Ω / 1000 ft; '+(circuit==='dc'?'DC mode; X not applied.':'reference frequency '+input.manualFrequency+' Hz; PF direction '+input.pfDirection+'.'):input.useReactance?('Advanced approximate reactance enabled at '+input.frequency+' Hz; spacing/GMD '+fmt(input.spacingIn,3)+' inches; PF direction '+input.pfDirection+'.'): (circuit==='dc'?'Reactance: not applicable (DC).':'AC reactance: X = 0 (resistance-only mode).');
+  const xText=input.method==='manual'?'Entered units: '+(input.manualImpedanceUnits==='perKm'?'Ω / km':'Ω / 1000 ft')+'; normalized manufacturer R: '+fmt(result.manualResistanceOhmPer1000Ft,5)+' Ω / 1000 ft; X: '+fmt(result.manualReactanceOhmPer1000Ft,5)+' Ω / 1000 ft; '+(circuit==='dc'?'DC mode; X not applied.':'reference frequency '+input.manualFrequency+' Hz; PF direction '+input.pfDirection+'.'):input.useReactance?('Advanced approximate reactance enabled at '+input.frequency+' Hz; spacing/GMD '+fmt(input.spacingIn,3)+' inches; PF direction '+input.pfDirection+'.'): (circuit==='dc'?'Reactance: not applicable (DC).':'AC reactance: X = 0 (resistance-only mode).');
   const methodText=input.method==='paige'?'Paige published K-factor model (Cu 11.2 / Al 17.4, fixed 127°F / 53°C; no PF or X correction)':input.method==='omni'?'Omni published copper model (ρ20 0.0168 Ω·mm²/m, α 0.00404/°C; no PF or X correction)':input.method==='manual'?(input.manualInputMode==='table'?'Manufacturer-entered per-size R/X table (Ω / 1000 ft; only listed conductor sizes evaluated)':'Manufacturer-entered single-conductor R/X model (Ω / 1000 ft at user-specified operating conditions)'):'ZemTools 100% IACS / EC 1350 resistance model';
   $('resultAssumptions').textContent=
     'Calculation basis: '+methodText+
@@ -679,6 +687,13 @@ $('pf').addEventListener('input',function(){$('pf').dataset.userEdited='true';ca
 $('sizeStandard').addEventListener('change',function(){updateSelectedOptions();calculate();});
 $('calculationMethod').addEventListener('change',function(){updateCalculationMethod();updateSelectedOptions();calculate();});
 $('manualInputMode').addEventListener('change',function(){updateManualInputVisibility();updateSelectedOptions();calculate();});
+function updateManualImpedanceUnitLabels(){
+  const unit=$('manualImpedanceUnits').value==='perKm'?'Ω / km':'Ω / 1000 ft';
+  $('manualResistanceLabel').textContent='Manufacturer conductor resistance ('+unit+')';
+  $('manualReactanceLabel').textContent='Manufacturer AC reactance ('+unit+')';
+}
+$('manualImpedanceUnits').addEventListener('change',function(){updateManualImpedanceUnitLabels();calculate();});
+
 $('manualTable').addEventListener('input',function(){updateSelectedOptions();calculate();});
 $('manualTableFile').addEventListener('change',async function(){
   const file=this.files&&this.files[0];if(!file)return;
@@ -722,6 +737,7 @@ function buildResultSummary(){
     'Voltage-drop target: '+$('target').value+' '+($('targetUnit').value==='percent'?'%':'V'),
     'Conductor material: '+($('calculationMethod').value==='manual'?'not used separately; manufacturer R/X supplied directly':$('material').selectedOptions[0].textContent),
     'Parallel sets: '+$('parallelSets').value,
+    'Manufacturer R/X entered units: '+($('manualImpedanceUnits').value==='perKm'?'Ω / km':'Ω / 1000 ft'),
     'Result: '+$('recommended').textContent,
     'Voltage change (a negative value means estimated voltage rise): '+$('dropV').textContent+' ('+$('dropPct').textContent+')',
     'Load-end voltage: '+$('loadV').textContent,
