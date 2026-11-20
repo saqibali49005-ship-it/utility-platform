@@ -122,6 +122,22 @@ async function setFixture(options) {
 try {
   await page.goto(baseUrl + '/wire-size-calculator/', { waitUntil: 'domcontentloaded' });
 
+  await check('Wire gauge search intent is supported by accurate AWG and metric guidance', async () => {
+    assert.equal(await page.title(), 'Wire Size & Wire Gauge Calculator | Voltage Drop');
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    const socialTitle = await page.locator('meta[property="og:title"]').getAttribute('content');
+    const socialDescription = await page.locator('meta[property="og:description"]').getAttribute('content');
+    assert.match(description, /wire size or wire gauge/i);
+    assert.equal(socialTitle, await page.title(), 'Open Graph title must match the page title');
+    assert.equal(socialDescription, description, 'Open Graph description must match the meta description');
+    const gaugeFaq = page.locator('.faq').filter({ hasText: 'Is wire size the same as wire gauge?' });
+    assert.equal(await gaugeFaq.count(), 1, 'the page should explain wire-gauge terminology once');
+    const explanation = await gaugeFaq.innerText();
+    assert.match(explanation, /lower AWG number means a larger conductor/i);
+    assert.match(explanation, /cross-sectional area in mm²/i);
+    assert.match(explanation, /separate size series/i);
+  });
+
   await check('Wire Size internal navigation and related links resolve to site-root paths', async () => {
     const unresolved = await page.locator('a[href]').evaluateAll(anchors => anchors
       .map(anchor => {
