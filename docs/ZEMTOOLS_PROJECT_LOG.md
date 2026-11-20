@@ -2880,3 +2880,9 @@ The Omni-profile ten-case browser assertions and bounded recovery/step-timeout c
 - Follow-up sitemap quality improvement on 21 November: added an accurate `<lastmod>2026-11-21</lastmod>` to the canonical Wire Size sitemap entry because the page's internal links and metadata received significant edits on this date. Added a browser regression that requires the canonical URL to appear exactly once in the sitemap and its lastmod to match the significant update date. This follows Google's guidance that lastmod should only reflect verifiable significant page changes; it is a crawl hint, not a ranking guarantee.
 - Sitemap commit: `d3df0819cd9b2522026e5d11b8418d761f56d322`; sitemap regression-test commit: `ffadf86b574f78034197a201618a07930f8a1c5b`. Latest PR head after these changes: `ffadf86b574f78034197a201618a07930f8a1c5b`.
 - Expected Wire Size browser regression count is now 104. Latest-head Foundation and Cloudflare preview workflows must be checked against this exact/newer head before calling the sitemap/link changes verified.
+
+## Wire Size SEO sitemap browser-test correction — 21 November 2026
+
+- Reviewed the newly added sitemap regression source and replaced regex-based XML block parsing with bounded string-based <url> / </url> extraction plus a direct lastmod substring assertion. This avoids unnecessary regex-escape ambiguity in the JavaScript test harness; the intended check is unchanged.
+- Test correction commit: cc05cad23cf946f5c1385e5da5fb12098675ac6b. Latest PR head at this checkpoint: cc05cad23cf946f5c1385e5da5fb12098675ac6b.
+- Prior runs started before this correction are not authoritative for the final test file. Require a new Foundation Check and isolated preview on this or a later head, with the full Wire Size test suite passing.
