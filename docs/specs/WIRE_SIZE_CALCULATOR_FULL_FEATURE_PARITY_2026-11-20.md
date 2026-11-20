@@ -257,6 +257,9 @@ The voltage-drop model and the limits of its reference data were reviewed agains
 - The aluminium reference resistivity 0.028172 Ω·mm²/m and 61.2% IACS correspond to the ASTM B230/B230M-22 average-lot value for 1350-H19 wire. The UI now identifies this as a 61.2% IACS reference rather than implying that every EC 1350 temper or cable has identical resistance. The model is still not a substitute for a manufacturer's resistance data.
 - The optional reactance expression is a geometry-based approximation consistent with published cable-handbook expressions. It derives an equivalent solid-round radius from nominal area and uses user-entered spacing/GMD. It does not calculate strand-specific GMR, cable lay, magnetic armour, sheath effects, proximity effects, or manufacturer-specific AC resistance/impedance. The interface now says this explicitly; use exact manufacturer R/X data for detailed design. The default remains resistance-only, X=0.
 
+
+- Southwire's Power Cable Manual distinguishes the full AC voltage-regulation phasor relationship from its simplified first-order \(I(R\cos\theta + X\sin\theta)\ell\) approximation, and gives the DC two-wire and single-phase path factors. ZemTools uses the simplified steady-load estimate, not the full phasor solution; this distinction is now stated in the page disclaimer. Reference: https://www.southwire.com/medias/Power-Cable-Installation-Guide-Southwire.pdf
+
 A correctness edge case was found: with leading PF and enabled approximate reactance, the first-order model can return a negative voltage change (estimated voltage rise). The previous boolean test could incorrectly count a negative change as a voltage-drop pass. The code now requires a non-negative voltage change before a candidate can pass. The result UI and copy summary distinguish voltage rise from voltage drop and show a warning rather than issuing a minimum-size/pass recommendation for that condition. A dedicated browser regression fixture covers this case.
 
 ### CI sequencing correction
@@ -265,6 +268,7 @@ Foundation Check #1422 stopped at the unrelated GA4 preview-host assertion befor
 
 ### Evidence and remaining validation boundaries
 
+- Southwire Power Cable Manual, Chapter 6, voltage-drop equations and full-vs-approximate AC relationship: https://www.southwire.com/medias/Power-Cable-Installation-Guide-Southwire.pdf
 - Schneider Electric Electrical Installation Guide, voltage-drop formulas: https://download.se.com/files?p_Doc_Ref=Elektrik_Kurulum_Kilavuzu_G_H&p_File_Name=Electrical+Installation+Guide+2018+G-H.pdf&p_enDocType=User+guide
 - NIST Circular 31, International Annealed Copper Standard resistivity: https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular31e4.pdf
 - ASTM B230/B230M-22, Aluminium 1350-H19 resistivity table: https://standards.iteh.ai/catalog/standards/astm/32468893-c2d3-4f21-804c-657e688786fd/astm-b230-b230m-22

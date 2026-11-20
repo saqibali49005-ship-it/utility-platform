@@ -45,12 +45,13 @@ async function setFixture(options) {
 try {
   await page.goto('http://127.0.0.1:4173/wire-size-calculator/', { waitUntil: 'domcontentloaded' });
 
-  await check('Page loads with canonical URL and two calculator tasks', async () => {
+  await check('Page loads with canonical URL and all three calculator tasks', async () => {
     assert.match(await page.title(), /Wire Size/i);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://zemtools.com/wire-size-calculator/');
     await page.getByRole('heading', { name: 'Size Your Cable' }).waitFor();
     await page.locator('[data-task="find"]').waitFor();
     await page.locator('[data-task="check"]').waitFor();
+    await page.locator('[data-task="distance"]').waitFor();
   });
 
   await check('Fixture A: 120 V single-phase selects 8 AWG and meets 3%', async () => {

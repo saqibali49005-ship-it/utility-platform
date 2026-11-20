@@ -97,7 +97,7 @@
 <div class="field"><label for="target">Maximum voltage-drop target</label><div class="input-row"><input id="target" type="number" min="0.001" step="any" value="3" inputmode="decimal"><select id="targetUnit" aria-label="Voltage-drop target unit"><option value="percent" selected>percent (%)</option><option value="volts">volts (V)</option></select></div><div class="hint">Use either a percentage or an absolute voltage drop. The equivalent percentage must be between 0.1% and 10%. This is a planning target, not a universal code limit.</div></div>
 
 <div class="section-label">5. Conductor properties</div>
-<div class="field"><label for="material">Conductor material</label><select id="material"><option value="cu">Copper (annealed reference)</option><option value="al1350">Aluminium EC 1350 reference (61.2% IACS average)</option></select></div>
+<div class="field"><label for="material">Conductor material</label><select id="material"><option value="cu">Copper (annealed reference)</option><option value="al1350">Aluminium EC 1350 reference (61.2% IACS average)</option></select><div class="hint">These are generic resistivity references, not a specific cable product. Alloy/temper, stranding, manufacturing tolerances and actual conductor temperature can change resistance; use the selected cable manufacturer data for detailed design.</div></div>
 <div class="field"><label for="construction">Conductor construction assumption</label><select id="construction"><option value="solid">Solid / reference conductor (1.00)</option><option value="stranded" selected>Class B/C stranded estimate (1.02)</option></select></div>
 <div class="field"><label for="temperature">Assumed conductor temperature (°C)</label><input id="temperature" type="number" min="20" max="90" step="any" value="75" list="temperature-presets" inputmode="decimal"><datalist id="temperature-presets"><option value="20"><option value="53"><option value="60"><option value="75"><option value="90"></datalist><div class="hint">Supported resistance-model range: 20–90°C. This is not an insulation or terminal temperature rating.</div></div>
 <div class="field"><label for="parallelSets">Parallel conductor sets</label><input id="parallelSets" type="number" min="1" max="16" step="1" value="1" inputmode="numeric"><div class="hint">Model assumes identical conductor sets share total current equally (per polarity/phase as applicable). Parallel wiring has separate installation/code requirements that this tool does not verify.</div></div>
@@ -116,7 +116,7 @@
 </div>
 
 <button id="calculateBtn" class="primary" type="button">Calculate wire size →</button>
-<div class="danger-note">Voltage-drop and impedance estimates only. This tool does not calculate NEC ampacity, continuous-load or motor-table multipliers, breaker/fuse sizing, installation derating, grounding, short-circuit withstand or terminal limits. A passing voltage-drop result does not prove a cable is safe or code-compliant.</div>
+<div class="danger-note">Voltage-drop and impedance planning estimates only. AC results use a simplified steady-load R cosφ + X sinφ approximation, not a full phasor, network/load-flow or transient analysis. This tool does not calculate NEC ampacity, continuous-load or motor-table multipliers, breaker/fuse sizing, installation derating, grounding, short-circuit withstand or terminal limits. A passing voltage-drop result does not prove a cable is safe or code-compliant.</div>
 </article>
 
 
@@ -146,7 +146,7 @@
 <div class="comparison"><strong id="comparisonTitle">Candidate comparison</strong><div id="whyText" class="hint">The calculator will compare supported conductor sizes against your voltage-drop target.</div><div id="comparisonRows"></div></div>
 <div class="comparison hidden" id="materialComparison"><strong>Copper and aluminium comparison</strong><div class="hint">Both material results use the same circuit, target, temperature, construction, spacing and parallel-set assumptions. Voltage-drop sizing only.</div><div id="materialComparisonRows"></div></div>
 <div class="assumptions"><strong>Calculation assumptions</strong><p id="resultAssumptions" class="hint">Assumptions will appear with the result.</p></div>
-<div class="danger-note">This remains a planning estimate. Parallel installation permission, ampacity, NEC compliance and installation-specific correction factors are not checked. The optional AC reactance model is approximate and requires actual conductor geometry.</div>
+<div class="danger-note">This remains a simplified planning estimate. AC calculations use a first-order steady-load approximation rather than a full phasor or network solution. Parallel installation permission, ampacity, NEC compliance and installation-specific correction factors are not checked. Optional AC reactance is approximate and requires actual conductor geometry.</div>
 </aside>
 
 </section>
@@ -544,7 +544,7 @@ function buildResultSummary(){
     'Maximum distance: '+$('maxDistance').textContent,
     'Status: '+$('status').textContent,
     'Assumptions: '+$('resultAssumptions').textContent,
-    'Note: Voltage-drop planning estimate only. Not an ampacity, code-compliance or installation-safety determination.'
+    'Note: Voltage-drop planning estimate only. AC uses a simplified steady-load approximation, not full phasor/load-flow/transient analysis. Not an ampacity, code-compliance or installation-safety determination.'
   ];
   return rows.join('\n');
 }

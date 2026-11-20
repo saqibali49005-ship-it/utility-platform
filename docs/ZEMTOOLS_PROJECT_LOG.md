@@ -2604,3 +2604,11 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Added two formula-derived copper browser fixtures and a separate aluminium observation regression to keep these cases repeatable. These tests were added after Foundation Check #1425; a new CI run must confirm them.
 - The earlier #1425 dedicated Wire Size browser test passed before these two new fixtures were appended. The overall Foundation run later encountered the distinct GA4 preview-domain policy gate; the Wire Size step result remains separately green.
 
+
+
+### 2026-11-20 — AC model scope and material-data disclosure
+
+- Reviewed Southwire's Power Cable Manual Chapter 6: it distinguishes the full phasor voltage-regulation relationship from the simplified steady-load \(I(R\cos\theta + X\sin\theta)\ell\) approximation. ZemTools uses the latter as a planning estimate, not a full phasor/network/transient solution. The calculator and copy summary now state this explicitly.
+- The conductor selector now clarifies that copper and EC 1350 values are generic material references, not a manufacturer cable product; actual alloy/temper, construction and datasheet resistance take precedence.
+- Corrected the browser test's stale wording from “two calculator tasks” to all three supported tasks and explicitly asserts that maximum-distance mode is present.
+- Reference: https://www.southwire.com/medias/Power-Cable-Installation-Guide-Southwire.pdf
