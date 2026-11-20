@@ -344,6 +344,19 @@ jobs:
               }
             }
             console.log(profile.name + ' lab metrics: FCP=' + metric('first-contentful-paint') + ', LCP=' + metric('largest-contentful-paint') + ', CLS=' + metric('cumulative-layout-shift') + ', TBT=' + metric('total-blocking-time'));
+            for (const auditId of ['cls-culprits-insight','layout-shifts']) {
+              const items = audits[auditId]?.details?.items ?? [];
+              if (items.length) {
+                const detail = items.slice(0,8).map(item => ({
+                  selector:item.node?.selector ?? item.node?.path ?? null,
+                  snippet:item.node?.snippet ?? item.node?.nodeLabel ?? null,
+                  explanation:item.node?.explanation ?? null,
+                  cause:item.cause ?? item.failureReason ?? null,
+                  score:item.score ?? null
+                }));
+                console.log(profile.name + ' ' + auditId + ' element details: ' + JSON.stringify(detail));
+              }
+            }
           }
           if (failed) {
             console.error('Wire Size Calculator did not meet the preview Lighthouse quality thresholds.');
