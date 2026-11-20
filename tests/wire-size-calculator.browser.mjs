@@ -32,8 +32,10 @@ async function setFixture(options) {
   if (o.load === 'amps') await fill('amps', o.amps);
   else await fill('watts', o.watts);
   if (o.circuit !== 'dc') await fill('pf', o.pf);
-  await fill('length', o.length);
-  await page.locator('#lengthUnit').selectOption(o.unit);
+  if (o.task !== 'distance') {
+    await fill('length', o.length);
+    await page.locator('#lengthUnit').selectOption(o.unit);
+  }
   await page.locator('#material').selectOption(o.material);
   await page.locator('#construction').selectOption(o.construction);
   await fill('temperature', o.temperature);
