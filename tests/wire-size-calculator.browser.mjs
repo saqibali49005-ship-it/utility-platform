@@ -496,10 +496,10 @@ try {
     });
     await page.locator('#selectedSize').selectOption('6 AWG');
     await page.locator('#calculateBtn').click();
-    assert.match(await value('status'), /manufacturer R\\/X table does not include the selected conductor size 6 AWG/i);
+    assert.match(await value('status'), /manufacturer R\/X table does not include the selected conductor size 6 AWG/i);
     assert.equal(await page.locator('#selectedSize').inputValue(), '6 AWG', 'the selected conductor must remain unchanged when its R/X row is missing');
     await page.locator('[data-task="distance"]').click();
-    assert.match(await value('status'), /manufacturer R\\/X table does not include the selected conductor size 6 AWG/i);
+    assert.match(await value('status'), /manufacturer R\/X table does not include the selected conductor size 6 AWG/i);
     assert.equal(await page.locator('#selectedSize').inputValue(), '6 AWG', 'maximum-distance mode must preserve the selected conductor too');
     await fill('manualTable', '6 AWG,0.491,0.045');
     await page.locator('#calculateBtn').click();
