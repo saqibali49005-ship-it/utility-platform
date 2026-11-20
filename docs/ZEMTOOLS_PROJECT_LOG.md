@@ -2637,3 +2637,13 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Refreshed `docs/specs/WIRE_SIZE_CALCULATOR_FULL_FEATURE_PARITY_2026-11-20.md` so its validation checkpoint and next execution order no longer refer to the older #1425 state.
 - Keep the NEC ampacity/code-sizing Phase B gate closed until licensed/traceable data, written data-use permission, adopted AHJ/edition scope and qualified electrical review are provided. Continue only voltage-drop planning, verified benchmark fixtures, transparency and UX/regression work.
 - PR #122 remains **open/draft**. Do not merge, update `main`, or deploy production without separate explicit user approval.
+
+
+### 2026-11-20 — PR #122 accessibility regression test correction
+
+- Foundation Check **#1433** on commit `d43ced0cd2d043563153e6d099d766eebb20de9d` failed at Wire Size browser test step #26.
+- Exact failure: the new accessibility test expected a `<label for>` element for `lengthUnit`; the calculator already provides a non-empty `aria-label="Length unit"`. The `targetUnit` select also has an explicit non-empty `aria-label`. These are valid programmatic accessible names, so the original assertion was too restrictive.
+- The same run completed the other **31 Wire Size feature/calculation tests successfully**, including all sizing fixtures, Paige formula comparisons, voltage-rise regression, copy summary and print/PDF.
+- Corrected the test to accept a visible associated label or a non-empty `aria-label` / `aria-labelledby`, while preserving text-name assertions for Clear/Calculate/Copy/Print and live result/status announcements.
+- Fix commit: `478953ed1f13827a996c8c6672e0a6bd77929bca`. Its fresh CI result has not yet been confirmed; this accessibility test remains **pending verification**.
+- No calculator page or calculation logic was changed for this fix. PR #122 remains open/draft; no merge, `main` update or production deploy is authorized.
