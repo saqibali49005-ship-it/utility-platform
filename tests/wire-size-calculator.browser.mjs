@@ -15,10 +15,6 @@ async function check(name, fn) {
 }
 async function value(id) { return page.locator('#' + id).innerText(); }
 async function fill(id, val) { await page.locator('#' + id).fill(String(val)); }
-async function setAmpacitySource() {
-  await fill('ampacitySource','Regression fixture source record, documented final rating.');
-  await page.locator('#ampacityFinalConfirmed').check();
-}
 async function setFixture(options) {
   await page.locator('#ampacityTable').fill('');
   await page.locator('#ampacitySource').fill('');
@@ -480,7 +476,7 @@ try {
       ampacityMaterial:'cu', ampacitySource:'Manufacturer installation schedule, revision D',
       ampacityFinalConfirmed:true
     });
-    const tsv='\\uFEFF"Size"\\t"AllowableAmpacityA"\\r\\n"10 AWG"\\t15,5\\r\\n"8 AWG"\\t"25,5"\\r\\n';
+    const tsv='\uFEFF"Size"\t"AllowableAmpacityA"\r\n"10 AWG"\t15,5\r\n"8 AWG"\t"25,5"\r\n';
     await page.locator('#ampacityTableFile').setInputFiles({
       name:'allowable-ampacity.tsv',
       mimeType:'text/tab-separated-values',
@@ -489,23 +485,23 @@ try {
     await page.waitForFunction(()=>/Loaded 2 valid ampacity row/.test(document.querySelector('#ampacityTableImportStatus').textContent));
     await page.locator('#calculateBtn').click();
     assert.equal(await value('recommended'),'8 AWG');
-    assert.match(await value('ampacityValue'),/25.5 A \\/ conductor/);
+    assert.match(await value('ampacityValue'),/25.5 A \/ conductor/);
     assert.match(await value('resultAssumptions'),/Manufacturer installation schedule, revision D/);
   });
 
   await check('External ampacity and manufacturer R/X tables combine for dual-constraint size search', async () => {
     await setFixture({
       method:'manual', manualInputMode:'table',
-      manualTable:'10 AWG,1.24,0.062\\n8 AWG,0.778,0.052',
+      manualTable:'10 AWG,1.24,0.062\n8 AWG,0.778,0.052',
       task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:5, pf:0.9,
       ampacityMaterial:'cu', ampacitySource:'Manufacturer cable data sheet, table 4',
       ampacityFinalConfirmed:true
     });
-    await fill('ampacityTable','10 AWG,15\\n8 AWG,25');
+    await fill('ampacityTable','10 AWG,15\n8 AWG,25');
     await page.locator('#calculateBtn').click();
     assert.equal(await value('recommended'),'8 AWG');
     assert.match(await value('status'),/both the voltage-drop target and the supplied ampacity comparison/i);
-    assert.match(await value('resultAssumptions'),/Manufacturer-entered per-size R\\/X table/i);
+    assert.match(await value('resultAssumptions'),/Manufacturer-entered per-size R\/X table/i);
     assert.match(await value('resultAssumptions'),/External ampacity screen/i);
   });
 
@@ -536,7 +532,7 @@ try {
     await page.waitForFunction(() => /summary copied/i.test(document.querySelector('#resultActionStatus')?.textContent || ''));
     const copied=await page.evaluate(()=>window.__wireSummaryCopied||'');
     assert.match(copied,/External ampacity table: user-supplied final allowable ampacity values/i);
-    assert.match(copied,/25 A \\/ conductor/);
+    assert.match(copied,/25 A \/ conductor/);
     assert.match(copied,/not an ampacity, code-compliance or installation-safety determination/i);
   });
 
