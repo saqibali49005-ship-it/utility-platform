@@ -253,7 +253,7 @@ function parseManualImpedanceTable(){
   $('manualTable').value.split(/\r?\n/).forEach(function(line,index){
     const trimmed=line.trim();if(!trimmed)return;
     const columns=trimmed.split(',').map(function(v){return v.trim();});
-    if(/^(size|conductor|wire)$/i.test(columns[0]||'')&&/^(resistance|r)\\b/i.test(columns[1]||'')&&/^(reactance|x)\\b/i.test(columns[2]||''))return;
+    if(/^(size|conductor|wire)$/i.test(columns[0]||'')&&/^(resistance|r)\b/i.test(columns[1]||'')&&/^(reactance|x)\b/i.test(columns[2]||''))return;
     if(columns.length!==3){errors.push('Line '+(index+1)+': use conductor size, resistance, reactance.');return;}
     const candidate=list.find(function(c){return c.name===columns[0];});
     if(!candidate){errors.push('Line '+(index+1)+': '+columns[0]+' is not a supported size in the selected standard.');return;}
