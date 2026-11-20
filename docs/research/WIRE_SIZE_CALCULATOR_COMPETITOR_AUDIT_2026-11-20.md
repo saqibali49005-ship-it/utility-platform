@@ -1035,3 +1035,11 @@ For the same 3% threshold, these published models imply:
 7. Live same-input competitor submissions remain outstanding and are a separate acceptance item. This addendum does not mark that gate passed.
 
 **Status:** Method audit and Fixture A formula reproductions added. Live custom result capture remains **NOT COMPLETED**. Competitor gate remains **BLOCKED / NOT PASSED**. No ZemTools calculator code, page copy/metadata, sitemap, main branch, merge or production deployment was changed.
+
+
+### Execution constraint check — direct browser submissions
+
+- Attempted to find a separate locally available browser path for direct form submissions. The active container has neither Playwright nor Puppeteer installed, and DNS resolution for a competitor domain failed (`Could not resolve host`).
+- The connected Firecrawl browser-research service's last verified balance was **-11 credits**. No paid credit purchase, alternate paid provider, or additional browser-interaction charge was initiated.
+- Therefore the actual competitor Calculate-button submissions remain unavailable in this environment. This is a tooling/access blocker, not a completed test. Do not convert the formula reproductions above into live result claims.
+- The seven-site method audit and the common Fixture A arithmetic remain the completed work for this pass. Resume direct submissions only when a permitted browser route with available quota exists.
