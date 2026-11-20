@@ -110,7 +110,10 @@
 <div class="section-label">6. Optional external ampacity cross-check</div>
 <div class="field"><label for="ampacityTableFile">Import user-supplied allowable-ampacity table (CSV or TSV)</label><input id="ampacityTableFile" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values"><div class="hint">Optional. Import two columns: exact conductor size and final allowable current in amperes per conductor. Maximum file size: 256 KB.</div></div>
 <div class="manual-table-actions"><button id="downloadAmpacityTableTemplate" class="result-action" type="button">Download ampacity CSV template</button><span id="ampacityTableImportStatus" class="hint" role="status" aria-live="polite">No external ampacity table loaded; results are voltage-drop only.</span></div>
-<div class="field"><label for="ampacityTable">External allowable ampacity (A per conductor)</label><textarea id="ampacityTable" rows="5" spellcheck="false" placeholder="Size,AllowableAmpacityA&#10;10 AWG,15&#10;8 AWG,25&#10;6 AWG,40"></textarea><div class="hint">Enter only the final allowable ampacity for the exact material/cable and installation, already determined from an appropriate licensed/traceable source after applicable ambient, conductor-count, installation and terminal limits. In parallel mode the value is compared with modeled current per set. ZemTools does not derive, verify or certify the supplied ampacity.</div></div>
+<div class="field"><label for="ampacityMaterial">Material used by the ampacity source</label><select id="ampacityMaterial"><option value="cu" selected>Copper</option><option value="al1350">Aluminium</option></select><div class="hint">Must match the selected conductor material. In manufacturer R/X mode, choose the material of the cable represented by the external rating table.</div></div>
+<div class="field"><label for="ampacitySource">Ampacity source / document reference</label><input id="ampacitySource" type="text" maxlength="180" placeholder="Manufacturer data sheet, code table and edition, or document/page"><div class="hint">Enter a traceable source description. ZemTools does not verify the source, licence, table edition or the applicability of its ratings.</div></div>
+<div class="field"><label class="reactance-toggle" for="ampacityFinalConfirmed"><input id="ampacityFinalConfirmed" type="checkbox"> I confirm these are final allowable A-per-conductor values after all applicable installation, ambient, conductor-count and terminal corrections.</label><div class="hint">Do not enter uncorrected base table ampacity here. A qualified professional must establish the final values for the actual cable and installation.</div></div>
+<div class="field"><label for="ampacityTable">External allowable ampacity (A per conductor)</label><textarea id="ampacityTable" rows="5" spellcheck="false" placeholder="Size,AllowableAmpacityA"></textarea><div class="hint">Enter one row per conductor size, using the exact label in the selected AWG/KCMIL or metric list. Only sizes present in this table are evaluated. In parallel mode the value is compared with modeled current per set. ZemTools does not derive, verify or certify the supplied ampacity.</div></div>
 <div class="danger-note">This optional screen is a comparison against user-entered values only. It is not an NEC lookup, code-compliance check, installation derating calculator or safety approval. The table must match the selected conductor material and actual installation; a qualified electrical professional must establish the values and verify parallel-conductor eligibility.</div>
 
 <div class="field" id="reactanceToggleField"><label class="reactance-toggle" for="useReactance"><input id="useReactance" type="checkbox"> Include approximate AC reactance (advanced)</label><div class="hint">Optional geometry-based estimate. It uses an equivalent solid-round radius, not strand-specific GMR; cable lay, armour, sheath, proximity effects and manufacturer R/X data can differ. Leave off when geometry is unknown; default AC mode uses X = 0.</div></div>
@@ -368,7 +371,7 @@ function setActive(selector,attr,value){
 function updateSelectedOptions(){
   const select=$('selectedSize'),old=select.value,list=candidates();
   select.innerHTML=list.map(function(c){return '<option value="'+c.name+'">'+c.name+' — '+fmt(c.area,3)+' mm²</option>';}).join('');
-  if(!list.length){select.innerHTML='<option value="">No matching manufacturer table sizes</option>';return;}
+  if(!list.length){select.innerHTML='<option value="">No matching supplied table sizes</option>';return;}
   if(list.some(function(c){return c.name===old;}))select.value=old;
   else if(list.some(function(c){return c.name==='10 AWG';}))select.value='10 AWG';
   else select.value=list[0].name;
@@ -487,6 +490,9 @@ function readInputs(){
   if(method==='manual'&&manualInputMode==='table'&&!Object.keys(manualTable.rows).length)return {error:'Enter at least one valid manufacturer R/X table row for the selected size standard.'};
   if(ampacityText&&ampacityTable.errors.length)return {error:ampacityTable.errors[0]};
   if(ampacityText&&!Object.keys(ampacityTable.rows).length)return {error:'Enter at least one valid size and final allowable ampacity row.'};
+  if(ampacityText&&$('ampacitySource').value.trim().length<3)return {error:'Enter a traceable ampacity source or document reference before applying the external comparison.'};
+  if(ampacityText&&!$('ampacityFinalConfirmed').checked)return {error:'Confirm that the ampacity values are final allowable A-per-conductor ratings after applicable installation and terminal corrections.'};
+  if(ampacityText&&method!=='manual'&&$('ampacityMaterial').value!==$('material').value)return {error:'The external ampacity table material does not match the selected conductor material.'};
   if(method==='omni'&&$('material').value!=='cu')return {error:'The published Omni numerical reference is copper-only. Select copper or another calculation basis.'};
   if(method==='manual'&&manualInputMode==='single'&&(!finitePositive(manualResistance)||!Number.isFinite(manualReactance)||manualReactance<0))return {error:'Enter a positive manufacturer resistance and a zero-or-positive reactance in the selected R/X units.'};
   if(method==='manual'&&circuit!=='dc'&&manualFrequency!==50&&manualFrequency!==60)return {error:'Choose the actual frequency for the supplied manufacturer R/X values (50 or 60 Hz).'};
@@ -526,7 +532,7 @@ function readInputs(){
   }
   const ampacityRows=Object.create(null);
   Object.keys(ampacityTable.rows).forEach(function(size){ampacityRows[size]=ampacityTable.rows[size].allowableAmpacity;});
-  return {V,I,L,target:targetPct,targetDropV,targetUnit,rawTarget,temp,pf:pfValue,pfDirection,materialKey:$('material').value,material,constructionKey:$('construction').value,construction,standard:$('sizeStandard').value,parallelSets,useReactance,spacingIn,frequency,method,manualInputMode,manualTableRows:manualTableRows,manualResistance,manualReactance,manualFrequency,manualImpedanceUnits,hasAmpacityTable:Boolean(ampacityText),ampacityRows:ampacityRows};
+  return {V,I,L,target:targetPct,targetDropV,targetUnit,rawTarget,temp,pf:pfValue,pfDirection,materialKey:$('material').value,material,constructionKey:$('construction').value,construction,standard:$('sizeStandard').value,parallelSets,useReactance,spacingIn,frequency,method,manualInputMode,manualTableRows:manualTableRows,manualResistance,manualReactance,manualFrequency,manualImpedanceUnits,hasAmpacityTable:Boolean(ampacityText),ampacityRows:ampacityRows,ampacityMaterial:$('ampacityMaterial').value,ampacitySource:$('ampacitySource').value.trim()};
 }
 function runCandidate(input,candidate,runLength){
   const L=runLength===undefined?input.L:runLength;
@@ -713,7 +719,7 @@ function render(input,result,list,isNoPass,maxDistanceM){
     (input.method==='zemtools'?'. Construction factor: '+fmt(input.construction,2):'. Construction factor: not applied by selected reference')+
     '. Parallel sets: '+input.parallelSets+
     '. '+pfText+' '+xText+
-    (input.hasAmpacityTable?'. External ampacity screen: user-supplied final allowable ampacity '+fmt(result.allowableAmpacityA,2)+' A per conductor, compared with '+fmt(result.currentPerSet,2)+' A per set ('+(result.ampacityPass?'passes':'fails')+'). This user-supplied value is not verified by ZemTools; code tables, derating, installation and terminal corrections are not calculated.':'');
+    (input.hasAmpacityTable?'. External ampacity screen: '+(input.ampacityMaterial==='cu'?'copper':'aluminium')+' table from '+input.ampacitySource+'; user-supplied final allowable ampacity '+fmt(result.allowableAmpacityA,2)+' A per conductor, compared with '+fmt(result.currentPerSet,2)+' A per set ('+(result.ampacityPass?'passes':'fails')+'). This user-supplied value is not verified by ZemTools; code tables, derating, installation and terminal corrections are not calculated.':'');
   renderComparison(input,result,list);
   if(task==='find'&&input.method!=='omni'&&input.method!=='manual'&&!input.hasAmpacityTable)renderMaterialComparison(input,list);
 }
@@ -855,6 +861,9 @@ function buildResultSummary(){
     'Parallel sets: '+$('parallelSets').value,
     'Manufacturer R/X entered units: '+($('manualImpedanceUnits').value==='perKm'?'Ω / km':'Ω / 1000 ft'),
     'External ampacity table: '+($('ampacityTable').value.trim()?'user-supplied final allowable ampacity values; not verified by ZemTools':'not supplied'),
+    'Ampacity material: '+$('ampacityMaterial').selectedOptions[0].textContent,
+    'Ampacity source: '+($('ampacitySource').value.trim()||'not supplied'),
+    'Final allowable basis confirmed: '+($('ampacityFinalConfirmed').checked?'yes':'no'),
     'Ampacity result: '+$('ampacityValue').textContent,
     'Result: '+$('recommended').textContent,
     'Voltage change (a negative value means estimated voltage rise): '+$('dropV').textContent+' ('+$('dropPct').textContent+')',
