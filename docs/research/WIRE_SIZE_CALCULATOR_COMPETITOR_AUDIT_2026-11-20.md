@@ -1158,3 +1158,23 @@ The current checks do **not** exercise:
 6. Keep AC reactance/R/X out of v1 unless reliable, licensed/traceable conductor data is available and a validated model is separately approved.
 
 **Status:** Current implementation audit complete; specific gaps documented. These are findings/recommendations only, not permission to edit the calculator. No source file, tests, page content/metadata, sitemap, main branch or production deployment has been changed. User approval is still required before implementation.
+
+
+## Option A v1 engineering baseline — proposed spec recorded (20 November 2026)
+
+A dedicated engineering specification has been created:
+
+- `docs/specs/WIRE_SIZE_CALCULATOR_OPTION_A_ENGINEERING_SPEC_2026-11-20.md`
+- Spec version 1.0; proposed baseline for user review; implementation is **not authorized**.
+- U.S. AWG/KCMIL is first-class/default; the existing metric mode is retained separately.
+- Two user tasks: minimum size by voltage drop and check a selected existing size.
+- DC, single-phase and balanced three-phase formulas defined; AC v1 explicitly remains resistance-only and discloses omitted reactance.
+- PF behavior, current/watts derivation, model material constants, temperature adjustment, construction/stranding assumption, validation rules and output contract defined.
+- AWG/KCMIL candidate ladder and independent expected-value fixtures are specified.
+- NEC ampacity, continuous-load, OCPD/breaker, grounding, derating, installation and code-compliance outputs remain outside Option A and belong to future Option B.
+- Source/licensing requirements and no-copy restriction for copyrighted NFPA tables are documented.
+- Acceptance fixtures A–H and required regression matrix are included.
+
+Primary source references recorded in the spec: NIST Circular 31; ASTM B258-18(2026); ASTM B230/B230M aluminium-conductor reference; Southwire Power Cable Installation Guide; Southwire Re³ scope; NFPA 70 official page.
+
+The spec is a **design baseline only**. No calculator code, tests, page content/metadata, sitemap, main branch or production deployment was changed. The live competitor-submission gate is still outstanding.
