@@ -2618,3 +2618,14 @@ This section supersedes the earlier in-progress notes above. It records the fina
 - The screenshot evidence strengthens the Option A product boundary and reveals workflow distinctions: Southwire combines voltage-drop and ampacity constraints in its stated sizing model; Encore separates ampacity/breaker stage from voltage-drop stage; Calculator.net separates NEC data, estimated resistance and custom impedance; Omni exposes conductor temperature; WireSizeCalculator.net and Busybusy expose installation/insulation selectors.
 - Exact visual SERP sequences and limitations are captured in `docs/research/WIRE_SIZE_CALCULATOR_COMPETITOR_AUDIT_2026-11-20.md`.
 - No live competitor calculation results are claimed. No calculator code, page copy/metadata, sitemap, main branch, merge or production deployment was changed. Competitor gate remains **BLOCKED / NOT PASSED**; coding remains unauthorized pending completion of the target-US and same-input competitor tests plus user approval.
+
+
+### 2026-11-20 — User decision: lock competitor benchmark cohort, no location blocker
+
+- User clarified that exact Google country/location is not a prerequisite for identifying or benchmarking the leading wire-size / voltage-drop calculator products. The goal is to make ZemTools' product competitive with, and ultimately better than, the established products repeatedly appearing in the supplied screenshots.
+- Locked primary product-benchmark cohort: Southwire Re³, Omni Calculator, WireSizeCalculator.net, Calculator.net, Encore Wire, Paige Connected and Busybusy. Additional visible references remain in the research report.
+- Do **not** ask the user again whether the supplied screenshots used US or Pakistan Google location as a prerequisite for continuing competitor analysis.
+- Only exact ranking/position claims require market qualification. Until search-region context is independently established, describe the images as the user's observed Google SERP sequence, not certified US-wide ranks.
+- Continue product comparison from visible controls/workflows, methods, formulas, assumptions, outputs, edge cases, mobile operation, clarity, accessibility, privacy, performance and scope. Blank/default screens are not live custom submissions.
+- Do not imply that feature parity guarantees a Google ranking; product superiority and search visibility are related but separate outcomes.
+- This decision supersedes any prior interpretation that uncertain search location blocks product benchmarking. No implementation or production change is authorized by this clarification.
