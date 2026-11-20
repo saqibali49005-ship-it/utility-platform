@@ -2818,3 +2818,16 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Fresh Foundation Check **#1534** and Cloudflare PR-preview workflow **#766** have started against this commit. Foundation step #26 is pending at the initial checkpoint; Cloudflare has created the preview job and has not yet reached the Wire Size preview tests/Lighthouse steps.
 - The 8 AWG / 2.547% / 15 A supplied ampacity failure scenario was live-tested on the isolated Pages preview for earlier page commit `6e7b1b0fa69f1b28ee03d991ab1c6da06111edd9`; no auto-upsize occurred. The second live test for a missing ampacity row could not be completed because the connected browser research service had exhausted its credits. Its automated regression remains in the 72-check suite and must pass CI.
 - The current PR remains **open/draft**. No merge, `main` update or production deployment is authorized.
+
+
+## PR #122 — Final safety disclosure polish — 21 November 2026
+
+- Added a prominent notice immediately below the calculator introduction stating that the tool provides voltage-drop / impedance planning estimates only and does not determine a safe or code-compliant conductor size. It calls out professional verification of ampacity, cable type, terminal ratings, installation conditions, protective devices, grounding and locally adopted requirements.
+- Added a second concise limitation directly in the result panel so the caution remains visible beside the calculated output and in the result-only print/PDF layout.
+- Changed the result heading and primary action wording to identify the output as a voltage-drop planning estimate rather than an unconditional wire-size recommendation.
+- Renamed the unqualified candidate "Pass/Fail" labels in the material/candidate comparison to "Meets drop target / Does not meet target". External ampacity rows now say "Supplied ampacity: Meets entered value / Below entered value", keeping the two independent checks distinct.
+- Added a dedicated browser regression for the top safety notice, result-panel notice, and planning-only result/action labels. The expected current Wire Size browser suite is now **92 checks**; it is not considered validated until CI and isolated-preview regression finish on the final PR head.
+- Source commit: `8d43016e0a4cbc821ccfbe3f6ac58d6412bd95a3`.
+- Regression-test commit: `7741b1f1da7ae884bc9a0efe0af5cca5f7da35a0`.
+- The scope is unchanged: no new calculation feature, no new engineering data, and no NEC/AHJ or proprietary manufacturer parity claim. Licensed ampacity tables and code-compliant conductor selection remain Phase B blockers pending the documented data-use licence, jurisdiction scope and qualified engineering review.
+- PR #122 remains open and draft. This update does not merge to `main`, publish to production, or authorize deployment. Only isolated preview validation is permitted.
