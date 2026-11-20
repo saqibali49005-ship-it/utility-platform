@@ -168,6 +168,7 @@ try {
         if (source.heading) {
           const card = sourcePage.locator('article.dir-card').filter({ has: sourcePage.getByRole('heading', { name: source.heading, exact: true }) });
           assert.equal(await card.count(), 1, source.path + ': expected exactly one Wire Size directory card');
+          assert.equal(await card.getAttribute('data-category'), null, 'the test must exercise the live registry-rendered card, not the static fallback');
           target = card.locator('a[href]');
         } else {
           target = sourcePage.locator(source.selector);

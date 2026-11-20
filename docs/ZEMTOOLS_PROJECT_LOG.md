@@ -2971,3 +2971,8 @@ Report a page's completion score as the percentage of **applicable, controllable
 - Corrected the regression to locate the live rendered Wire Size card by its heading, then assert the resolved anchor URL (anchor.href), which correctly honors the page's existing base href. The check still requires one exact canonical destination and the intended descriptive CTA; it does not weaken link verification.
 - Extended scripts/validate-foundation.mjs to accept and validate the optional catalog CTA field. This is a backward-compatible optional field; existing registry records remain unchanged.
 - This commit requires fresh Foundation Check, isolated preview, Wire Size browser regression, and mobile/desktop Lighthouse gates before bypass-code request or release review.
+
+
+### Live catalog rendering regression strengthened — 21 November 2026
+- The All Tools browser check now also verifies that the Wire Size card is the dynamically rendered central-registry card (no static fallback data-category attribute). It must display the explicit CTA and resolve through the page's base URL to the canonical Wire Size page.
+- This guards against a false pass where JavaScript fails and only the no-JavaScript fallback card remains visible.
