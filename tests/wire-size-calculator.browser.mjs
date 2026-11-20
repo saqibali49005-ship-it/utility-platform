@@ -54,6 +54,26 @@ try {
     await page.locator('[data-task="distance"]').waitFor();
   });
 
+  await check('Calculator form fields expose labels and result feedback is announced', async () => {
+    const fieldIds = [
+      'sizeStandard', 'selectedSize', 'voltage', 'amps', 'watts', 'pf', 'length',
+      'lengthUnit', 'target', 'targetUnit', 'material', 'construction', 'temperature',
+      'parallelSets', 'useReactance', 'frequency', 'pfDirection', 'singleSpacing',
+      'spacingAB', 'spacingBC', 'spacingCA'
+    ];
+    for (const id of fieldIds) {
+      assert.equal(await page.locator('#' + id).count(), 1, id + ' should exist once');
+      const label = page.locator('label[for="' + id + '"]');
+      assert.equal(await label.count(), 1, id + ' should have exactly one associated label');
+      assert.ok((await label.innerText()).trim().length > 0, id + ' label should not be empty');
+    }
+    for (const id of ['clearBtn', 'calculateBtn', 'copySummaryBtn', 'printResultBtn']) {
+      assert.ok((await page.locator('#' + id).innerText()).trim().length > 0, id + ' should have an accessible text name');
+    }
+    assert.equal(await page.locator('.result-card').getAttribute('aria-live'), 'polite');
+    assert.equal(await page.locator('#resultActionStatus').getAttribute('role'), 'status');
+  });
+
   await check('Fixture A: 120 V single-phase selects 8 AWG and meets 3%', async () => {
     await setFixture({ voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3 });
     assert.equal(await value('recommended'), '8 AWG');
