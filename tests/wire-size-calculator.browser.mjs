@@ -155,10 +155,11 @@ try {
     const response = await page.request.get(baseUrl + '/sitemap.xml');
     assert.equal(response.status(), 200, 'sitemap must be accessible');
     const xml = await response.text();
-    const entries = [...xml.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)]
-      .filter(match => match[1].includes('<loc>https://zemtools.com/wire-size-calculator/</loc>'));
+    const entries = xml.split('<url>').slice(1)
+      .map(entry => entry.split('</url>')[0])
+      .filter(entry => entry.includes('<loc>https://zemtools.com/wire-size-calculator/</loc>'));
     assert.equal(entries.length, 1, 'canonical Wire Size URL must appear exactly once in sitemap');
-    assert.match(entries[0][1], /<lastmod>2026-11-21<\\/lastmod>/,
+    assert.ok(entries[0].includes('<lastmod>2026-11-21</lastmod>'),
       'Wire Size lastmod must match the significant page/link update date');
   });
 
