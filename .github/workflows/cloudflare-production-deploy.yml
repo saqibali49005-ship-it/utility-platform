@@ -308,13 +308,13 @@ jobs:
           export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
           npx lighthouse "$PREVIEW_URL/wire-size-calculator/" --only-categories=performance,accessibility,best-practices,seo --skip-audits=is-crawlable --output=json --output-path=/tmp/wire-size-mobile-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
         env:
-          PREVIEW_URL: \${{ steps.preview.outputs.preview_url }}
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
       - name: Run desktop Lighthouse audit for Wire Size Calculator
         run: |
           export CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
           npx lighthouse "$PREVIEW_URL/wire-size-calculator/" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --skip-audits=is-crawlable --output=json --output-path=/tmp/wire-size-desktop-lighthouse.json --quiet --chrome-flags="--headless --no-sandbox"
         env:
-          PREVIEW_URL: \${{ steps.preview.outputs.preview_url }}
+          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
       - name: Enforce Wire Size Lighthouse quality thresholds and report metrics
         run: |
           node <<'NODE'
