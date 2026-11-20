@@ -5,107 +5,203 @@ const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] }
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
 const failures = [];
 let passed = 0;
+
 async function check(name, fn) {
   try { await fn(); passed++; console.log('PASS', name); }
   catch (error) { failures.push({ name, error: error.message }); console.error('FAIL', name, error.message); }
 }
-async function value(id) { return page.locator('#'+id).innerText(); }
-async function preset(name) { await page.locator('[data-preset="'+name+'"]').click(); }
+async function value(id) { return page.locator('#' + id).innerText(); }
+async function fill(id, val) { await page.locator('#' + id).fill(String(val)); }
+async function setFixture(options) {
+  const o = Object.assign({
+    task: 'find', standard: 'us', circuit: 'single', load: 'amps',
+    voltage: 120, amps: 20, watts: 1200, pf: 1, length: 100, unit: 'ft',
+    material: 'cu', construction: 'stranded', temperature: 75, target: 3
+  }, options || {});
+  await page.locator('[data-task="' + o.task + '"]').click();
+  await page.locator('[data-circuit="' + o.circuit + '"]').click();
+  await page.locator('[data-load="' + o.load + '"]').click();
+  await page.locator('#sizeStandard').selectOption(o.standard);
+  await fill('voltage', o.voltage);
+  if (o.load === 'amps') await fill('amps', o.amps);
+  else await fill('watts', o.watts);
+  if (o.circuit !== 'dc') await fill('pf', o.pf);
+  await fill('length', o.length);
+  await page.locator('#lengthUnit').selectOption(o.unit);
+  await page.locator('#material').selectOption(o.material);
+  await page.locator('#construction').selectOption(o.construction);
+  await fill('temperature', o.temperature);
+  await fill('target', o.target);
+  await page.locator('#calculateBtn').click();
+}
+
 try {
   await page.goto('http://127.0.0.1:4173/wire-size-calculator/', { waitUntil: 'domcontentloaded' });
 
-  await check('Page loads with canonical URL and calculator', async () => {
+  await check('Page loads with canonical URL and two calculator tasks', async () => {
     assert.match(await page.title(), /Wire Size/i);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://zemtools.com/wire-size-calculator/');
     await page.getByRole('heading', { name: 'Size Your Cable' }).waitFor();
+    await page.locator('[data-task="find"]').waitFor();
+    await page.locator('[data-task="check"]').waitFor();
   });
 
-  await check('Default DC calculation selects a passing standard size', async () => {
+  await check('Fixture A: 120 V single-phase selects 8 AWG and meets 3%', async () => {
+    await setFixture({ voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3 });
+    assert.equal(await value('recommended'), '8 AWG');
+    assert.match(await value('status'), /smallest supported conductor/i);
+    assert.ok(Math.abs(parseFloat(await value('dropV')) - 3.115) < 0.02);
+    assert.ok(Math.abs(parseFloat((await value('dropPct')).replace('%','')) - 2.596) < 0.02);
+  });
+
+  await check('Fixture B: 240 V 40 A voltage-drop-only result is 8 AWG', async () => {
+    await setFixture({ voltage: 240, amps: 40, length: 100, unit: 'ft', target: 3 });
+    assert.equal(await value('recommended'), '8 AWG');
+    assert.ok(Math.abs(parseFloat((await value('dropPct')).replace('%','')) - 2.596) < 0.02);
+    assert.match(await value('resultAssumptions'), /not|AC model/i);
+  });
+
+  await check('Fixture C: 12 V DC low-voltage run selects 6 AWG', async () => {
+    await setFixture({ circuit: 'dc', voltage: 12, amps: 15, length: 20, unit: 'ft', target: 3 });
+    assert.equal(await value('recommended'), '6 AWG');
+    assert.ok(Math.abs(parseFloat((await value('dropPct')).replace('%','')) - 2.451) < 0.02);
+    assert.equal(await page.locator('#pfField').isVisible(), false);
+    assert.match(await value('resultAssumptions'), /PF: not applicable/);
+  });
+
+  await check('Fixture D: balanced 400 V three-phase selects 12 AWG', async () => {
+    await setFixture({ circuit: 'three', voltage: 400, amps: 25, length: 40, unit: 'm', target: 3 });
+    assert.equal(await value('recommended'), '12 AWG');
+    assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V','')) - 11.191) < 0.02);
+    assert.ok(Math.abs(parseFloat((await value('dropPct')).replace('%','')) - 2.798) < 0.02);
+  });
+
+  await check('Fixture E: 1,200 W at 120 V and PF 0.80 gives 12.50 A', async () => {
+    await setFixture({ circuit: 'single', load: 'watts', voltage: 120, watts: 1200, pf: 0.8, length: 100, unit: 'ft' });
+    assert.ok(Math.abs(parseFloat((await value('resultCurrent')).replace(' A','')) - 12.5) < 0.01);
+    assert.match(await value('resultAssumptions'), /Power factor: 0.8/);
+  });
+
+  await check('Invalid AC power factor values are rejected, not clamped', async () => {
+    await setFixture({ circuit: 'single', load: 'watts', voltage: 120, watts: 1200, pf: 0.8 });
+    for (const bad of ['', '0', '-0.2', '1.1']) {
+      await fill('pf', bad);
+      await page.locator('#calculateBtn').click();
+      assert.match(await value('status'), /power factor/i);
+    }
+  });
+
+  await check('AC current mode shows PF and explicitly reports unity assumption', async () => {
+    await setFixture({ circuit: 'single', load: 'amps', pf: 1, voltage: 120, amps: 20 });
+    assert.equal(await page.locator('#pfField').isVisible(), true);
+    assert.match(await page.locator('#pfHint').innerText(), /Assumed unity PF/i);
+    assert.match(await value('resultAssumptions'), /Power factor: 1/);
+  });
+
+  await check('Fixture F: selected existing 10 AWG fails and 8 AWG passes', async () => {
+    await setFixture({ task: 'check', circuit: 'single', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3 });
+    assert.equal(await page.locator('#selectedSizeField').isVisible(), true);
+    await page.locator('#selectedSize').selectOption('10 AWG');
     await page.locator('#calculateBtn').click();
-    assert.equal(await value('recommended'), '16 mm²');
-    assert.match(await value('status'), /Meets your voltage-drop target/i);
-    assert.ok(parseFloat((await value('dropPct')).replace('%','')) <= 2);
+    assert.equal(await value('recommended'), '10 AWG');
+    assert.match(await value('status'), /does not meet/i);
+    assert.ok(Math.abs(parseFloat((await value('dropPct')).replace('%','')) - 4.131) < 0.02);
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await value('recommended'), '8 AWG');
+    assert.match(await value('status'), /meets your voltage-drop target/i);
   });
 
-  await check('Feet input converts to metres in the calculation', async () => {
-    await page.locator('#length').fill('10');
-    await page.locator('#lengthUnit').selectOption('ft');
+  await check('Metric mode remains separate and selects 10 mm² for Fixture A', async () => {
+    await setFixture({ standard: 'metric', circuit: 'single', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3 });
+    assert.equal(await value('recommended'), '10 mm²');
+    assert.match(await value('recommendedSub'), /Metric mm²/);
+  });
+
+  await check('Feet and metre inputs produce equivalent drops', async () => {
+    await setFixture({ task: 'check', circuit: 'single', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3 });
+    await page.locator('#selectedSize').selectOption('8 AWG');
     await page.locator('#calculateBtn').click();
     const ftDrop = parseFloat((await value('dropV')).replace(' V',''));
-    await page.locator('#length').fill('3.048');
+    await fill('length', 30.48);
     await page.locator('#lengthUnit').selectOption('m');
     await page.locator('#calculateBtn').click();
-    const mDrop = parseFloat((await value('dropV')).replace(' V',''));
-    assert.ok(Math.abs(ftDrop-mDrop) < 0.002, 'ft/metre conversion should preserve voltage drop');
+    const metreDrop = parseFloat((await value('dropV')).replace(' V',''));
+    assert.ok(Math.abs(ftDrop - metreDrop) < 0.001);
   });
 
-  await check('Copper and aluminium selections affect conductor sizing', async () => {
-    await page.locator('#length').fill('30');
-    await page.locator('#material').selectOption('cu');
+  await check('Temperature correction increases resistance and voltage drop', async () => {
+    await setFixture({ task: 'check', circuit: 'single', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, temperature: 20 });
+    await page.locator('#selectedSize').selectOption('8 AWG');
     await page.locator('#calculateBtn').click();
+    const cold = parseFloat((await value('dropV')).replace(' V',''));
+    await fill('temperature', 90);
+    await page.locator('#calculateBtn').click();
+    const hot = parseFloat((await value('dropV')).replace(' V',''));
+    assert.ok(hot > cold);
+  });
+
+  await check('Class B/C construction factor increases modelled drop', async () => {
+    await setFixture({ task: 'check', circuit: 'single', voltage: 120, amps: 20, length: 100, unit: 'ft', temperature: 75 });
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#construction').selectOption('solid');
+    await page.locator('#calculateBtn').click();
+    const solid = parseFloat((await value('dropV')).replace(' V',''));
+    await page.locator('#construction').selectOption('stranded');
+    await page.locator('#calculateBtn').click();
+    const stranded = parseFloat((await value('dropV')).replace(' V',''));
+    assert.ok(stranded > solid);
+  });
+
+  await check('Copper and aluminium properties affect selected conductor size', async () => {
+    await setFixture({ task: 'find', circuit: 'single', voltage: 120, amps: 20, length: 100, unit: 'ft', material: 'cu' });
     const copper = await value('recommended');
-    await page.locator('#material').selectOption('al');
+    await page.locator('#material').selectOption('al1350');
     await page.locator('#calculateBtn').click();
     const aluminium = await value('recommended');
-    assert.ok(parseFloat(aluminium) >= parseFloat(copper));
+    assert.ok(parseFloat((await page.locator('#recommendedSub').innerText()).match(/[0-9.]+/)[0]) > 0);
+    assert.notEqual(aluminium, copper);
   });
 
-  await check('Single-phase preset applies circuit and voltage', async () => {
-    await preset('home');
-    assert.equal(await page.locator('[data-circuit="single"]').getAttribute('aria-pressed'), 'true');
-    assert.equal(await page.locator('#voltage').inputValue(), '230');
-    assert.match(await value('recommended'), /mm²/);
+  await check('No passing candidate is not labelled as a recommendation', async () => {
+    await setFixture({ task: 'find', circuit: 'dc', voltage: 12, amps: 100, length: 1000, unit: 'm', target: 0.1 });
+    assert.equal(await value('status'), 'No supported size meets this voltage-drop target.');
+    assert.match(await value('recommendedSub'), /does not pass/i);
+    assert.match(await page.locator('#resultLabel').innerText(), /does not pass/i);
   });
 
-  await check('Three-phase power-loss formula uses 3 × I² × R × L', async () => {
-    await preset('three');
-    assert.equal(await page.locator('#voltage').inputValue(), '400');
-    const size = parseFloat(await value('recommended'));
-    // With the preset's 25 A, 40 m, 400 V, and 3% target, 2.5 mm² is the next standard size.
-    assert.equal(size, 2.5);
-    const expected = 3 * 25 * 25 * (0.01724 / size) * 40;
-    const actual = parseFloat((await value('lossW')).replace(' W',''));
-    assert.ok(Math.abs(actual-expected) < 0.02, 'expected '+expected+' W, got '+actual+' W');
-  });
-
-  await check('Three-phase watts mode calculates current using √3 × V × PF', async () => {
-    await page.locator('[data-load="watts"]').click();
-    await page.locator('#watts').fill('17320.508');
-    await page.locator('#pf').fill('1');
+  await check('Invalid voltage, length, target and temperature are rejected', async () => {
+    await setFixture({ circuit: 'dc', voltage: 48, amps: 60, length: 5, unit: 'm' });
+    await fill('length', 0);
     await page.locator('#calculateBtn').click();
-    const current = parseFloat((await value('resultCurrent')).replace(' A',''));
-    assert.ok(Math.abs(current-25) < 0.01);
+    assert.match(await value('status'), /length/i);
+    await fill('length', 5);
+    await fill('temperature', 91);
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('status'), /temperature/i);
+    await fill('temperature', 75);
+    await fill('target', 10.1);
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('status'), /target/i);
+    await fill('target', 3);
+    await fill('voltage', 0);
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('status'), /voltage/i);
   });
 
-  await check('Oversized requirement is not falsely presented as a passing size', async () => {
-    await page.locator('#voltage').fill('48');
-    await page.locator('#watts').fill('100000');
-    await page.locator('#length').fill('1000');
-    await page.locator('#lengthUnit').selectOption('m');
-    await page.locator('#target').selectOption('1');
-    await page.locator('#calculateBtn').click();
-    assert.equal(await value('recommended'), 'No listed size meets target');
-    assert.match(await value('status'), /largest size/i);
-    assert.match(await value('recommendedSub'), /Largest listed size/i);
-  });
-
-  await check('Zero and negative cable length are rejected', async () => {
-    await page.locator('#length').fill('0');
-    await page.locator('#calculateBtn').click();
-    assert.match(await value('status'), /valid positive/i);
-    await page.locator('#length').fill('-5');
-    await page.locator('#calculateBtn').click();
-    assert.match(await value('status'), /valid positive/i);
+  await check('Three-phase watts use line-to-line voltage and PF', async () => {
+    await setFixture({ circuit: 'three', load: 'watts', voltage: 400, watts: 17320.508, pf: 1, length: 40, unit: 'm' });
+    assert.ok(Math.abs(parseFloat((await value('resultCurrent')).replace(' A','')) - 25) < 0.01);
   });
 
   await check('Mobile layout has no horizontal page overflow', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
-    const d = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
-    assert.ok(d.scroll <= d.client + 1, JSON.stringify(d));
+    const dimensions = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+    assert.ok(dimensions.scroll <= dimensions.client + 1, JSON.stringify(dimensions));
     await page.locator('#calculateBtn').isVisible();
   });
 } finally {
   await browser.close();
 }
-console.log(`Wire-size browser checks: ${passed} passed, ${failures.length} failed`);
+console.log('Wire-size browser checks: ' + passed + ' passed, ' + failures.length + ' failed');
 if (failures.length) process.exitCode = 1;
