@@ -507,7 +507,7 @@ try {
     assert.match(await value('status'),/supplied ampacity comparison also passes/i);
   });
 
-
+  await check('External ampacity table downloads template and imports CSV rows', async () => {
     await setFixture({ task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:5 });
     const [download]=await Promise.all([
       page.waitForEvent('download'),
