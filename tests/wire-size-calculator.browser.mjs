@@ -109,7 +109,7 @@ try {
       'lengthUnit', 'target', 'targetUnit', 'material', 'construction', 'temperature',
       'parallelSets', 'useReactance', 'frequency', 'pfDirection', 'singleSpacing', 'manualImpedanceUnits', 'manualTableFile',
       'spacingAB', 'spacingBC', 'spacingCA', 'manualInputMode', 'manualResistance',
-      'manualReactance', 'manualFrequency', 'manualPfDirection', 'manualTable', 'ampacityTable', 'ampacityTableFile', 'ampacityMaterial', 'ampacitySource', 'ampacityFinalConfirmed', 'downloadAmpacityTableTemplate'
+      'manualReactance', 'manualFrequency', 'manualPfDirection', 'manualTable', 'ampacityTable', 'ampacityTableFile', 'ampacityMaterial', 'ampacitySource', 'ampacityFinalConfirmed'
     ];
     for (const id of fieldIds) {
       assert.equal(await page.locator('#' + id).count(), 1, id + ' should exist once');
@@ -121,7 +121,7 @@ try {
       const hasAriaName = Boolean((ariaLabel || '').trim() || (ariaLabelledBy || '').trim());
       assert.ok(hasVisibleLabel || hasAriaName, id + ' should have a programmatic accessible name');
     }
-    for (const id of ['clearBtn', 'calculateBtn', 'copySummaryBtn', 'printResultBtn']) {
+    for (const id of ['clearBtn', 'calculateBtn', 'copySummaryBtn', 'printResultBtn', 'downloadAmpacityTableTemplate']) {
       assert.ok((await page.locator('#' + id).innerText()).trim().length > 0, id + ' should have an accessible text name');
     }
     assert.equal(await page.locator('.result-card').getAttribute('aria-live'), 'polite');
