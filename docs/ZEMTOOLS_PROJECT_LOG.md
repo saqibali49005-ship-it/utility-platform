@@ -2645,3 +2645,6 @@ This section supersedes the earlier in-progress notes above. It records the fina
 - Official page text/screenshots still do not provide same-input live results for Southwire, Encore, Calculator.net or Busybusy. WireSizeCalculator.net direct form pages returned 502/time-out through the web reader. No live form submission is claimed.
 - Added a decision: Option A should provide both minimum-size-by-voltage-drop and selected-conductor voltage-drop tasks with explicit model assumptions; maximum-distance may be a later candidate; ampacity/OCPD remains separate Option B.
 - **No coding or production work performed.** Only the audit report and this master log were updated on the existing documentation branch. Live custom competitor testing remains outstanding; the gate is still BLOCKED / NOT PASSED.
+
+
+- Direct browser-route check for competitor form submission: current container has no Playwright/Puppeteer and cannot resolve competitor domains via DNS. Last verified Firecrawl balance was -11 credits. No credit purchase or paid alternative was used. Actual live competitor form submissions remain blocked by execution access; do not present formula reproductions as live outputs.
