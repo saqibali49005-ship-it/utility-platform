@@ -113,7 +113,7 @@
 <div class="field"><label for="ampacityMaterial">Material used by the ampacity source</label><select id="ampacityMaterial"><option value="cu" selected>Copper</option><option value="al1350">Aluminium</option></select><div class="hint">Must match the selected conductor material. In manufacturer R/X mode, choose the material of the cable represented by the external rating table.</div></div>
 <div class="field"><label for="ampacitySource">Ampacity source / document reference</label><input id="ampacitySource" type="text" maxlength="180" placeholder="Manufacturer data sheet, code table and edition, or document/page"><div class="hint">Enter a traceable source description. ZemTools does not verify the source, licence, table edition or the applicability of its ratings.</div></div>
 <div class="field"><label class="reactance-toggle" for="ampacityFinalConfirmed"><input id="ampacityFinalConfirmed" type="checkbox"> I confirm these are final allowable A-per-conductor values after all applicable installation, ambient, conductor-count and terminal corrections.</label><div class="hint">Do not enter uncorrected base table ampacity here. A qualified professional must establish the final values for the actual cable and installation.</div></div>
-<div class="field"><label for="ampacityTable">External allowable ampacity (A per conductor)</label><textarea id="ampacityTable" rows="5" spellcheck="false" placeholder="Size,AllowableAmpacityA"></textarea><div class="hint">Enter one row per conductor size, using the exact label in the selected AWG/KCMIL or metric list. Only sizes present in this table are evaluated. In parallel mode the value is compared with modeled current per set. ZemTools does not derive, verify or certify the supplied ampacity.</div></div>
+<div class="field"><label for="ampacityTable">External allowable ampacity (A per conductor)</label><textarea id="ampacityTable" rows="5" spellcheck="false" placeholder="Size,AllowableAmpacityA"></textarea><div class="hint">Enter one row per conductor size, using the exact label in the selected AWG/KCMIL or metric list. Only listed sizes receive a manual comparison. The minimum-size task still selects by voltage drop only; supplied ampacity never filters or automatically upsizes a conductor. In parallel mode the value is compared with modeled current per set. ZemTools does not derive, verify or certify the supplied ampacity.</div></div>
 <div class="danger-note">This optional screen is a comparison against user-entered values only. It is not an NEC lookup, code-compliance check, installation derating calculator or safety approval. The table must match the selected conductor material and actual installation; a qualified electrical professional must establish the values and verify parallel-conductor eligibility.</div>
 
 <div class="field" id="reactanceToggleField"><label class="reactance-toggle" for="useReactance"><input id="useReactance" type="checkbox"> Include approximate AC reactance (advanced)</label><div class="hint">Optional geometry-based estimate. It uses an equivalent solid-round radius, not strand-specific GMR; cable lay, armour, sheath, proximity effects and manufacturer R/X data can differ. Leave off when geometry is unknown; default AC mode uses X = 0.</div></div>
@@ -488,7 +488,6 @@ function readInputs(){
   }
   if(ampacityText&&ampacityTable.errors.length)return {error:ampacityTable.errors[0]};
   if(ampacityText&&!Object.keys(ampacityTable.rows).length)return {error:'Enter at least one valid size and final allowable ampacity row.'};
-  if(ampacityText&&task==='find')return {error:'External ampacity values are a manual cross-check, not an automatic wire-selection rule. First calculate the voltage-drop size without this table, then switch to Calculate voltage drop and check that selected conductor against your verified source values.'};
   if(ampacityText&&task!=='find'&&!Object.prototype.hasOwnProperty.call(ampacityTable.rows,$('selectedSize').value)){
     return {error:'The supplied ampacity table does not include the selected conductor size '+$('selectedSize').value+'. Add its final allowable ampacity or choose a size that is listed; the selected conductor has not been changed.'};
   }
@@ -583,7 +582,7 @@ function runCandidate(input,candidate,runLength){
     dropV,dropPct,loadVoltage,lossW,currentPerSet:input.I/input.parallelSets,
     totalArea:candidate.area*input.parallelSets,
     pass:voltageDropPass,voltageDropPass:voltageDropPass,ampacityPass:ampacityPass,
-    selectionPass:voltageDropPass&&ampacityPass!==false,allowableAmpacityA:allowableAmpacityA,
+    selectionPass:voltageDropPass,allowableAmpacityA:allowableAmpacityA,
     temperatureFactor,rhoAtTemp,runLength:L,
     manualResistanceOhmPer1000Ft:input.method==='manual'?manualResistanceUsed:null,
     manualReactanceOhmPer1000Ft:input.method==='manual'?manualReactanceUsed:null
@@ -606,9 +605,11 @@ function renderComparison(input,selected,list){
     shown.push(selected);
     if(index>=0&&index<list.length-1)shown.push(runCandidate(input,list[index+1]));
   }
-  $('comparisonRows').innerHTML='<div class="comparison-row"><strong>Conductor</strong><strong>Drop</strong><span>Target result</span></div>'+
+  $('comparisonRows').innerHTML='<div class="comparison-row"><strong>Conductor</strong><strong>Drop</strong><span>'+(input.hasAmpacityTable?'Supplied ampacity cross-check':'Voltage-drop target')+'</span></div>'+
     shown.map(function(r){
-      const state=r.ampacityPass===false?'Fail · ampacity':r.pass?'Pass':'Fail';
+      let state;
+      if(input.hasAmpacityTable)state=r.ampacityPass===true?'Supplied value: Pass':r.ampacityPass===false?'Supplied value: Fail':'No supplied value';
+      else state=r.pass?'Pass':'Fail';
       return '<div class="comparison-row"><strong>'+r.conductor.name+'</strong><strong>'+fmt(r.dropPct,3)+'%</strong><span>'+state+'</span></div>';
     }).join('');
 }
@@ -642,9 +643,14 @@ function render(input,result,list,isNoPass,maxDistanceM){
     $('recommendedSub').textContent='Manufacturer impedance applied to this listed size; omitted sizes are not evaluated.';
   }
   if(input.hasAmpacityTable&&!isVoltageRise){
-    $('resultLabel').textContent=task==='find'?(isNoPass?'Largest listed conductor (does not pass)':'Smallest listed conductor passing both checks'):'Conductor being evaluated';
-    $('recommendedSub').textContent='Supplied final allowable ampacity: '+fmt(result.allowableAmpacityA,2)+' A per conductor · modeled current: '+fmt(result.currentPerSet,2)+' A per set.';
-    $('ampacityValue').textContent=fmt(result.allowableAmpacityA,2)+' A / conductor · '+fmt(result.currentPerSet,2)+' A / set · '+(result.ampacityPass?'Pass':'Fail');
+    $('resultLabel').textContent=task==='find'?(isNoPass?'Largest voltage-drop candidate (does not pass)':'Minimum voltage-drop size'):'Conductor being evaluated';
+    if(Number.isFinite(result.allowableAmpacityA)){
+      $('recommendedSub').textContent='Supplied final allowable ampacity: '+fmt(result.allowableAmpacityA,2)+' A per conductor · modeled current: '+fmt(result.currentPerSet,2)+' A per set.';
+      $('ampacityValue').textContent=fmt(result.allowableAmpacityA,2)+' A / conductor · '+fmt(result.currentPerSet,2)+' A / set · '+(result.ampacityPass?'Pass':'Fail');
+    }else{
+      $('recommendedSub').textContent='No ampacity value was supplied for '+result.conductor.name+'; voltage-drop result only.';
+      $('ampacityValue').textContent='No supplied value for '+result.conductor.name+' · comparison unavailable';
+    }
     $('ampacityRow').classList.remove('hidden');
   }
   if(task==='distance'){
@@ -671,14 +677,29 @@ function render(input,result,list,isNoPass,maxDistanceM){
     $('status').className='status warn';
     $('status').textContent='The approximate model predicts voltage rise, not a positive voltage drop. It cannot issue a voltage-drop pass or minimum-size recommendation for this condition.';
     $('whyText').textContent='The leading-PF reactance estimate gives a negative voltage change (load-end voltage above source). Verify with manufacturer R/X data and an independent AC voltage-regulation analysis.';
-  }else if(task==='check'){
+  }else if(task==='find'&&!isNoPass&&input.hasAmpacityTable){
+    if(result.ampacityPass===false){
+      $('status').className='status warn';
+      $('status').textContent='Minimum voltage-drop size passes the drop target, but fails the user-supplied ampacity cross-check. ZemTools has not automatically upsized the conductor.';
+    }else if(result.ampacityPass===true){
+      $('status').className='status ok';
+      $('status').textContent='Minimum voltage-drop size also passes the supplied ampacity comparison. The source and its installation applicability are not verified by ZemTools.';
+    }else{
+      $('status').className='status warn';
+      $('status').textContent='Minimum voltage-drop size calculated, but no ampacity value was supplied for this conductor. Ampacity comparison is unavailable.';
+    }
+    $('whyText').textContent='The minimum candidate is selected from the voltage-drop model only. The user-supplied ampacity table is compared against that single selected size; it does not filter candidates or automatically choose a larger conductor. Values, licence, adopted code, installation conditions and terminal corrections are not independently verified by ZemTools.';
+  }else if(task==='check'){ 
     const ampacityFailure=input.hasAmpacityTable&&result.ampacityPass===false;
-    $('status').className='status '+(result.pass&&!ampacityFailure?'ok':'warn');
+    const ampacityMissing=input.hasAmpacityTable&&!Number.isFinite(result.allowableAmpacityA);
+    $('status').className='status '+(result.pass&&!ampacityFailure&&!ampacityMissing?'ok':'warn');
     $('status').textContent=ampacityFailure
       ?'Selected conductor exceeds the user-supplied final allowable ampacity for this per-set current.'
-      :result.pass
-        ?(input.hasAmpacityTable?'Selected conductor meets the voltage-drop target and passes the supplied ampacity comparison.':'Selected conductor meets your voltage-drop target.')
-        :'Selected conductor does not meet your voltage-drop target.';
+      :ampacityMissing
+        ?'No user-supplied ampacity value is available for this selected conductor.'
+        :result.pass
+          ?(input.hasAmpacityTable?'Selected conductor meets the voltage-drop target and passes the supplied ampacity comparison.':'Selected conductor meets your voltage-drop target.')
+          :'Selected conductor does not meet your voltage-drop target.';
     $('whyText').textContent='Voltage drop is calculated for '+result.conductor.name+' only. The selected conductor has not been substituted.'+(input.hasAmpacityTable?' The supplied ampacity value is compared with current per set; it is not verified by ZemTools.':'');
   }else if(task==='distance'){
     const ampacityFailure=input.hasAmpacityTable&&result.ampacityPass===false;
@@ -690,21 +711,18 @@ function render(input,result,list,isNoPass,maxDistanceM){
   }else if(isNoPass){
     $('status').className='status warn';
     $('status').textContent=input.hasAmpacityTable
-      ?'No listed conductor meets both the voltage-drop target and the supplied final allowable ampacity limit.'
+      ?'No supported conductor meets the voltage-drop target. The supplied ampacity table was not used to select or upsize a conductor.'
       :manualTableSearch?'No conductor listed in the manufacturer table meets this voltage-drop target.':'No supported size meets this voltage-drop target.';
-    $('recommendedSub').textContent='Largest listed/supported conductor shown for information only; it does not pass all active checks.';
+    $('recommendedSub').textContent='Largest listed/supported conductor shown for information only; it does not pass the voltage-drop target.';
     $('whyText').textContent=input.hasAmpacityTable
-      ?'Only sizes present in the supplied ampacity table (and the active impedance table, where applicable) were evaluated. No listed conductor passed both checks.'
+      ?'Candidate selection uses voltage drop only. The ampacity row, when present, is a separate comparison for the displayed conductor and is not independently verified.'
       :manualTableSearch?'Only the sizes listed in the supplied manufacturer table were evaluated. Add verified larger sizes or review the run and target; no listed conductor passes.'
       :'The largest supported candidate remains above your target. Increase conductor size beyond this list, shorten the run, reduce load or review the target. No passing size is recommended.';
   }else{
     $('status').className='status ok';
-    $('status').textContent=input.hasAmpacityTable
-      ?'Smallest listed conductor passes both the voltage-drop target and the supplied ampacity comparison.'
-      :manualTableSearch?'Smallest listed manufacturer-table conductor that meets your voltage-drop target.':'Smallest supported conductor that meets your voltage-drop target.';
-    $('whyText').textContent=input.hasAmpacityTable
-      ?'Only sizes present in the user-supplied ampacity table (and the active impedance table, where applicable) were evaluated. Ampacity values were not independently verified by ZemTools.'
-      :manualTableSearch?'Only entries in the supplied manufacturer table were evaluated, in nominal conductor-size order. Sizes not listed in the table are not inferred or checked.'
+    $('status').textContent=manualTableSearch?'Smallest listed manufacturer-table conductor that meets your voltage-drop target.':'Smallest supported conductor that meets your voltage-drop target.';
+    $('whyText').textContent=manualTableSearch
+      ?'Only entries in the supplied manufacturer table were evaluated, in nominal conductor-size order. Sizes not listed in the table are not inferred or checked.'
       :'Candidates are evaluated from smallest to largest. This is the first supported conductor whose calculated drop is within the target.';
   }
   const pfText=circuit==='dc'?'PF: not applicable (DC).':(input.method==='paige'||input.method==='omni'?(loadMode==='watts'?'PF '+fmt(input.pf,2)+' is used only to derive line current from real power; no additional PF multiplier is applied.':'PF is not used; current is entered directly and the published reference equation has no PF term.'):'Power factor: '+fmt(input.pf,2)+'.');
@@ -721,7 +739,7 @@ function render(input,result,list,isNoPass,maxDistanceM){
     (input.method==='zemtools'?'. Construction factor: '+fmt(input.construction,2):'. Construction factor: not applied by selected reference')+
     '. Parallel sets: '+input.parallelSets+
     '. '+pfText+' '+xText+
-    (input.hasAmpacityTable?'. External ampacity screen: '+(input.ampacityMaterial==='cu'?'copper':'aluminium')+' table from '+input.ampacitySource+'; user-supplied final allowable ampacity '+fmt(result.allowableAmpacityA,2)+' A per conductor, compared with '+fmt(result.currentPerSet,2)+' A per set ('+(result.ampacityPass?'passes':'fails')+'). This user-supplied value is not verified by ZemTools; code tables, derating, installation and terminal corrections are not calculated.':'');
+    (input.hasAmpacityTable?'. External ampacity screen: '+(input.ampacityMaterial==='cu'?'copper':'aluminium')+' table from '+input.ampacitySource+'; '+(Number.isFinite(result.allowableAmpacityA)?'user-supplied final allowable ampacity '+fmt(result.allowableAmpacityA,2)+' A per conductor, compared with '+fmt(result.currentPerSet,2)+' A per set ('+(result.ampacityPass?'passes':'fails')+')':'no value supplied for selected size '+result.conductor.name+'; no comparison possible')+'. This table is only compared against the displayed conductor; it never selects or upsizes a candidate and is not verified by ZemTools. Code tables, derating, installation and terminal corrections are not calculated.':'');
   renderComparison(input,result,list);
   if(task==='find'&&input.method!=='omni'&&input.method!=='manual'&&!input.hasAmpacityTable)renderMaterialComparison(input,list);
 }
@@ -796,7 +814,7 @@ $('manualImpedanceUnits').addEventListener('change',function(){updateManualImped
 $('manualTable').addEventListener('input',function(){updateSelectedOptions();calculate();});
 $('ampacityTable').addEventListener('input',function(){
   const hasData=$('ampacityTable').value.trim().length>0;
-  $('ampacityTableImportStatus').textContent=hasData?'Ampacity table entered. Calculate to validate and apply the listed per-conductor limits.':'No external ampacity table loaded; results are voltage-drop only.';
+  $('ampacityTableImportStatus').textContent=hasData?'Ampacity table entered. Calculate to compare the displayed conductor only; it will not select or upsize a wire.':'No external ampacity table loaded; results are voltage-drop only.';
   updateSelectedOptions();calculate();
 });
 $('ampacityTableFile').addEventListener('change',async function(){
@@ -873,6 +891,7 @@ function buildResultSummary(){
     'Ampacity source: '+($('ampacitySource').value.trim()||'not supplied'),
     'Final allowable basis confirmed: '+($('ampacityFinalConfirmed').checked?'yes':'no'),
     'Ampacity result: '+$('ampacityValue').textContent,
+    'Selection rule: the minimum-size task selects by voltage drop only; the user-supplied ampacity table is a separate manual comparison and never automatically selects or upsizes a conductor.',
     'Result: '+$('recommended').textContent,
     'Voltage change (a negative value means estimated voltage rise): '+$('dropV').textContent+' ('+$('dropPct').textContent+')',
     'Load-end voltage: '+$('loadV').textContent,
