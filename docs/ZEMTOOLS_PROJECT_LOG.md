@@ -2662,3 +2662,16 @@ This section supersedes the earlier in-progress notes above. It records the fina
 - **P2 accuracy boundary:** current AC voltage-drop equation is resistance-only; no reactance or power-factor-angle term. This is disclosed in page content, but result/labels must not imply full AC impedance accuracy. R/X precision belongs to a separately validated scope.
 - Regression gaps added to the report: PF boundary validation, DC PF visibility, AWG/KCMIL mapping/boundaries, temperature corrections, exact AC voltage-drop fixtures, selected-wire mode, metric/AWG correspondence and R-only disclosure.
 - Added a proposed implementation order, but no code or tests changed. This is a read-only audit. No page copy, metadata, sitemap, main branch, merge or production deployment changed. Coding remains unauthorized pending user's review/approval.
+
+
+### 2026-11-20 — Option A v1 engineering specification drafted and saved
+
+- Created `docs/specs/WIRE_SIZE_CALCULATOR_OPTION_A_ENGINEERING_SPEC_2026-11-20.md` (version 1.0) as the proposed engineering baseline for user review.
+- Locked the product boundary for the draft: first-class/default U.S. AWG/KCMIL mode with a retained separate metric mode; two tasks (minimum size by voltage drop and check a selected conductor); DC, single-phase and balanced three-phase; explicit real-power/PF contract; material, temperature and construction assumptions; output/validation behavior; and a resistance-only AC disclosure for v1.
+- Defined an auditable resistance model using NIST copper reference values and a specific EC 1350 aluminium basis, with source metadata/licensing checks required. Stranding correction is disclosed as a model assumption, not a universal cable guarantee.
+- Defined a discrete AWG/KCMIL ladder, native candidate iteration, no-false-pass behavior when no size meets target, separate metric ladder and exact nominal-area display.
+- Defined expected-value regression fixtures A–H, including single-phase, continuous-load boundary (drop-only), low-voltage DC, balanced three-phase, PF validation, selected-wire check, units and temperature monotonicity.
+- Explicitly excluded NEC ampacity, 125% continuous-load sizing, breakers/OCPD, grounding, derating, installation-specific code corrections and any NEC-compliant/safe-to-install claim; these remain future Option B.
+- Documented that ASTM/NFPA/manufacturer data reuse must be rights-reviewed and no NFPA table may be copied into the product without permission.
+- Linked the specification from the canonical competitor audit report.
+- **No source code, tests, page content/metadata, sitemap, main branch, merge or production deployment changed.** This is specification only; implementation still requires the user's separate approval. Live competitor submissions remain an outstanding research gate.
