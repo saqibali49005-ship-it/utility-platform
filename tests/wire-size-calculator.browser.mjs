@@ -122,6 +122,35 @@ async function setFixture(options) {
 try {
   await page.goto(baseUrl + '/wire-size-calculator/', { waitUntil: 'domcontentloaded' });
 
+  await check('Wire Size internal navigation and related links resolve to site-root paths', async () => {
+    const unresolved = await page.locator('a[href]').evaluateAll(anchors => anchors
+      .map(anchor => {
+        const href = anchor.getAttribute('href') || '';
+        const url = new URL(href, document.baseURI);
+        return { href, pathname: url.pathname, origin: url.origin };
+      })
+      .filter(link => link.origin === location.origin && !link.href.startsWith('/') && !link.href.startsWith('#')));
+    assert.deepEqual(unresolved, [], 'Wire Size page must not contain nested-path relative internal links');
+
+    const sources = [
+      { path: '/energy-electrical/', selector: 'article.card a.button[href="/wire-size-calculator/"]' },
+      { path: '/conduit-fill-calculator/', selector: 'a.related-item[href="/wire-size-calculator/"]' }
+    ];
+    for (const source of sources) {
+      const sourcePage = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+      try {
+        await sourcePage.goto(baseUrl + source.path, { waitUntil: 'domcontentloaded', timeout: 20000 });
+        const target = sourcePage.locator(source.selector);
+        assert.equal(await target.count(), 1, source.path + ': expected exactly one canonical Wire Size link');
+        const href = await target.getAttribute('href');
+        assert.equal(new URL(href, sourcePage.url()).pathname, '/wire-size-calculator/',
+          source.path + ': link must resolve to the canonical Wire Size URL');
+      } finally {
+        await sourcePage.close().catch(() => {});
+      }
+    }
+  });
+
   await check('Unified header CSS is in the document head before shared UI initialization and reserves stable geometry', async () => {
     const structure = await page.evaluate(() => {
       const headerCss = document.querySelector('head link[rel="stylesheet"][href*="master-header.css?v=20261115-tap-highlight-1"]');
