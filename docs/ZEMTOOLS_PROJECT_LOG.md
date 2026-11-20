@@ -2703,3 +2703,15 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Calculation reference sources: Paige https://paigeconnected.com/calculators/wiresize-calculator ; Omni https://www.omnicalculator.com/physics/wire-size ; Southwire Re³ https://www.southwire.com/calculator-vdrop ; Southwire Power Cable Installation Guide Chapter 6 https://www.southwire.com/medias/Power-Cable-Installation-Guide-Southwire.pdf
 - The IACS/ZemTools default remains unchanged. No calculation profile silently replaces the default. No changes to main, production or unrelated calculators.
 - Fresh Foundation and Cloudflare preview validation are required for the new page/test commits. PR #122 remains draft/open; no merge or production deployment.
+
+
+### 2026-11-20 — PR #122 per-conductor manufacturer R/X table workflow
+
+- Extended the manual manufacturer-impedance profile from one fixed R/X pair to two explicit input modes: single selected-conductor pair, or a pasted per-size table.
+- Table rows use three comma-separated columns: exact conductor size, resistance and reactance, both in Ω / 1000 ft. An optional `Size, Resistance, Reactance` header is accepted. Rows are validated for supported size in the selected AWG/KCMIL or metric standard, positive resistance, non-negative reactance and duplicate entries.
+- Minimum-size search now evaluates only the sizes explicitly present in the user-supplied table, in nominal conductor-size order. The result states that omitted sizes are not evaluated; it is not described as the global minimum across the full standard.
+- Existing-conductor voltage-drop checks and reverse maximum-distance calculations use the R/X record that matches the selected size. Manual single-pair mode continues to refuse auto-sizing from a fixed pair.
+- The input values are used as supplied at the stated frequency and operating conditions. ZemTools does not verify the manufacturer's data or add a separate material, temperature, strand or installation correction. This is a user-supplied impedance workflow, not a bundled product library, Southwire Re³ parity or ampacity/code calculation.
+- Added browser regressions for table-driven minimum listed conductor selection, selected-row voltage-drop calculation, maximum-distance closure and duplicate/unsupported/malformed row rejection. A further guard preserves the voltage-rise warning instead of labelling it a size recommendation.
+- Latest code/test commits at this note: `b11342caef2abec4ca7304baa0ab0fe0d7093439` (page) and `6c6925bd8bc00e6b7a6480c8e280ff51c50062a8` (tests). Fresh Foundation and isolated-preview runs are required; no pass is claimed for the new test head yet.
+- PR #122 remains draft/open. No `main` update, merge or production deployment.
