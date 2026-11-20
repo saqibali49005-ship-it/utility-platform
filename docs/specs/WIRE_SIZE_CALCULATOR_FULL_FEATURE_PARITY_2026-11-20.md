@@ -140,13 +140,13 @@ The following practical workflows are now present in the isolated feature-branch
 
 ### Regression result — latest verified checkpoint
 
-- Foundation Check **#1429** completed with overall **SUCCESS** on commit `e70350231583ef9cab43f9c9831a414b02052a93`.
-- Dedicated **Run wire-size calculator browser regression tests** step **#26** completed successfully. The checked suite contains 31 named calculator checks, including the two Paige formula-derived copper fixtures, the separate Paige aluminium observation, signed voltage-rise behavior, Copy summary and Print/PDF.
-- Sitewide responsive/navigation browser audit step **#23** completed successfully on the same page revision.
-- Cloudflare review preview build/deployment succeeded for page commit `e703502`. Production deploy job was **skipped**.
-- Follow-up test commit `8b09cb58b8d24029d91abd018e9ffaf06b709f1e` initially failed its new accessibility assertion because the test required a visible `<label for>` for every select and did not accept the existing explicit `aria-label` on the length-unit and target-unit selects. The same run reported **31 passing feature/calculation checks and 1 failing accessibility-test assertion**; this was a test expectation issue, not a calculator behavior failure.
-- Corrected the regression to accept either a non-empty associated label or an explicit non-empty `aria-label` / `aria-labelledby`, while retaining checks for action-button names and polite result announcements. Fix commit: `478953ed1f13827a996c8c6672e0a6bd77929bca`. A fresh workflow result for this fix commit is pending; do **not** call the expanded suite green until it passes.
-- The page source itself was not changed by the follow-up test-only commit, so the latest page preview remains the successful `e703502` deployment.
+- Foundation Check **#1435** completed with overall **FAILURE** on the sitewide job, but the dedicated Wire Size browser regression step **#26 passed: 32 checks passed, 0 failed**. This includes the corrected accessibility guard, all calculation fixtures, Paige formula comparisons, signed voltage-rise handling, Copy summary and Print/PDF.
+- The new accessibility assertion now accepts either a non-empty associated `<label for>` or a valid explicit `aria-label` / `aria-labelledby`. This correctly recognizes the existing accessible names on the length-unit and target-unit selects.
+- Sitewide responsive/navigation browser audit step **#23** also completed successfully on this PR head.
+- Foundation Check's later separate **GA4 tool-usage tracking step #27 failed**: an informational `*.pages.dev` fixture requested the Google tag library (observed 1 request; expected 0). This is a distinct sitewide preview-host policy failure, not a Wire Size calculation or accessibility test failure. Do not disable or weaken the GA4 assertion as part of this calculator scope.
+- Cloudflare isolated PR preview build/deployment succeeded for commit `bacaeb6`; current branch preview is available at the PR's Cloudflare preview URL. The Cloudflare Production Deploy workflow's production `deploy` job was **skipped**.
+- Cloudflare preview quality gate later failed on the unrelated Tea Outturn Calculator mobile Lighthouse **Best Practices 77/100 vs minimum 95**. That gate prevented subsequent Sourdough Lighthouse steps and the workflow's final preview-share step. Raised Bed Lighthouse checks passed; the Tea Outturn browser checks also passed. Do not modify Tea Outturn or weaken its threshold under this Wire Size PR.
+- PR #122 remains open/draft. No merge, main-branch update or production deployment has occurred.
 
 ### Competitor parity boundary
 This feature work closes practical voltage-drop workflows but does not yet match Southwire's code-based ampacity selection or NEC-specific residential/commercial modes. It also does not implement Paige's NEC motor-table / 125% motor-load guidance. These are intentionally excluded pending licensed/traceable data, jurisdiction and edition handling, permission for use and qualified electrical engineering review. Voltage-drop pass/fail is not a code compliance or safety check.
