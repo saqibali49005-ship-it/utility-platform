@@ -848,3 +848,63 @@ For every numeric comparison record: input values; selected conductor; conductor
 ### 5. Gate status
 
 This free research pass has improved methodology and public-example coverage, but **does not** complete the mandatory live custom submissions or exact Google US top-three/top-ten verification. Competitor gate remains **BLOCKED / NOT PASSED**. No implementation, code, page content, metadata, sitemap, main branch, merge, preview or production deployment was changed.
+
+
+## Addendum — Option A voltage-drop foundation: technical feasibility (20 November 2026)
+
+### Decision checkpoint
+
+The user's stated preference is to make **Option A** a dependable voltage-drop foundation and keep **Option B** as a separate advanced/code-assisted workflow. This remains a product direction, not approval to implement. The calculator source, page content, metadata, sitemap, main branch and production remain unchanged.
+
+### What the fresh source check establishes
+
+- **AWG is not a metric-first lookup.** The AWG scale is geometric and can be derived from the ASTM B258 formula. For gauge number (n), using (n=0) for 1/0, (-1) for 2/0, (-2) for 3/0 and (-3) for 4/0: (d_{mm}=0.127\times92^{(36-n)/39}); nominal solid-round area is (A=\pi d^2/4). Above 4/0, kcmil is used; 1 kcmil = 0.5067 mm². A published engineering reference gives 12 AWG = 3.309 mm², 8 AWG = 8.366 mm² and 250 kcmil = 126.7 mm². This directly confirms why a result selected as 10 mm² must not simply be labelled “8 AWG” or treated as equivalent. Source: Galco engineering reference, https://www.galco.com/engineering-reference/awg-mm2-wire-gauge-chart
+- **Copper reference model:** NIST's *Copper Wire Tables* gives International Annealed Copper Standard resistivity as 0.017241 Ω·mm²/m at 20°C and an annealed-copper 20°C resistance temperature coefficient of 0.00393. The standard reference is a useful physical baseline, not a manufacturer-specific stranded-cable resistance guarantee. Source: NIST Circular 31, https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular31e4.pdf
+- **Temperature adjustment:** a documented first-order model is (R_T=R_{20}[1+\alpha_{20}(T-20)]). The selected material, base temperature and coefficient must be stated in the UI/result. Copper's coefficient varies with conductivity; NIST itself notes sample variation. Do not label an assumed coefficient as exact for every conductor.
+- **Aluminium:** public references show commercial-aluminium resistivity and temperature coefficient depend on conductor type/alloy. A generic aluminium preset can only be described as an approximate material model until its precise conductor basis is selected and independently checked against manufacturer data. Do not reuse copper's coefficient for aluminium.
+- **Circuit equations:** with one-way run length (L) and per-conductor resistance/reactance per unit length, the commonly published approximate equations are: DC two-wire, (\Delta V=2ILR); AC single-phase, (\Delta V\approx2IL(R\cos\phi+X\sin\phi)); AC three-phase, (\Delta V\approx\sqrt3 IL(R\cos\phi+X\sin\phi)). Southwire explains that AC resistance, reactance and power factor can matter; its guide also states the DC and single-phase loop equations. Source: Southwire Power Cable Installation Guide, https://www.southwire.com/medias/Power-Cable-Installation-Guide-Southwire.pdf
+- **Option A boundary:** if a validated reactance model and installation geometry are not available, v1 must label AC results as a resistance-only approximation (effectively (X=0)); do not imply full impedance modelling. The limitations must be especially visible for low power factor, long runs, large conductors and configurations where reactance is material.
+- **Competitor feature distinction:** Southwire Re³ describes three distinct tasks—minimum conductor size, maximum circuit distance and voltage drop for an already selected conductor—and says its sizing constrains both voltage drop and NEC ampacity. It uses AWG/KCMIL and provides separate residential and commercial temperature modes. This confirms the value of a direct U.S. conductor ladder and clear separation of the voltage-drop calculation from ampacity. Source: https://www.southwire.com/calculator-vdrop
+- **Code edition:** NFPA currently lists NFPA 70 / NEC 2026 as the current edition. That does not mean every U.S. jurisdiction has adopted it, and it does not grant permission to reproduce NFPA tables. Sources: https://www.nfpa.org/en/Codes-and-Standards/Document-information-pages/70 and https://www.nfpa.org/product/nfpa-70-standard/p0070code
+
+### Proposed Option A v1 product contract — recommendation only
+
+**Positioning:** make the existing tool honest about its scope as a voltage-drop wire-size calculator. Keep the canonical URL; do not create a duplicate tool page. Any title, description, H1 or visible copy change still needs separate user approval.
+
+**Core tasks:**
+1. Find a nominal AWG/KCMIL conductor size that meets a user-entered voltage-drop target under explicitly stated resistance assumptions.
+2. Check a user-selected AWG/KCMIL conductor and report the calculated voltage drop.
+3. Accept DC, single-phase AC and three-phase AC; current or watts input; nominal voltage; one-way run length and units; copper/aluminium; conductor temperature/reference basis; target drop. Power factor is an AC-only input/assumption and must be validated.
+4. Select directly from an ordered, discrete U.S. size ladder. Do not select an IEC metric size first and translate it into an approximate AWG label. A result above the supported list must say “outside supported size range”; never pretend the largest listed conductor passes.
+5. Show the selected conductor, actual nominal area, material, temperature/resistance assumptions, volts lost, percentage drop, estimated load-end voltage, and resistive conductor-loss estimate where the assumptions support it.
+6. Clearly state: voltage-drop-only result; not an ampacity, breaker, grounding, installation-method or NEC-compliance determination.
+
+**Keep out of Option A:** NEC ampacity tables; continuous-load sizing; breaker/OCPD selection; grounding conductor sizing; ambient/conductor-count derating; cable/terminal temperature ratings; installation-specific correction factors; parallel sets; motor/service-specific rules; and a blanket “NEC compliant” claim. Those belong to a separately researched Option B and need licensed/traceable code data and qualified electrical review.
+
+**Power and PF validation:** for watts input, derive current using the stated circuit type: DC (I=P/V), single-phase AC (I=P/(V\,PF)), three-phase AC (I=P/(\sqrt3 V\,PF)). Require (0<PF\le1) for AC watts mode; do not silently convert blank or zero PF to unity. Hide/ignore PF for DC. The existing audit has already flagged a possible source-level issue where a blank PF may fall back to 1 and where an unused PF control may remain visible in DC mode; that finding still needs a focused browser test and is not being called a confirmed arithmetic failure.
+
+**Resistance and loss contract:** derive resistance using a declared material basis and nominal area, with temperature correction shown explicitly. If AC reactance is not modelled, disclose that limitation instead of claiming impedance-accurate AC sizing. Calculate resistive loss only from the modelled resistance and circuit current; do not present it as total system loss.
+
+### Acceptance-test fixture mapping
+
+Retain the controlled audit fixtures already defined in this report:
+- **A — 120 V, single-phase, 20 A, 100 ft one-way, copper, 3%:** compare voltage-drop math on a common conductor/resistance-temperature basis.
+- **B1 — 240 V, 40 A continuous, 100 ft, THHN / 75°C terminals / 30°C ambient / ≤3 CCC:** Option A may check voltage drop for a specified size only; it must not claim the ampacity or final code-selected size.
+- **B2 — same circuit with NM-B / 60°C ampacity basis:** same boundary; installation/ampacity selection remains outside Option A.
+- **C — 12 V DC, 15 A, 20 ft one-way, copper, 3%:** test DC loop factor and temperature assumptions against a clearly stated reference basis.
+
+Required regression cases additionally include every AWG/KCMIL boundary and the transition 4/0 → kcmil; metric-to-AWG non-equivalence; increasing length/current/temperature monotonicity; Cu vs Al; DC/single/three-phase; watts-to-amps with valid and invalid PF; zero/negative/blank inputs; rounding without early truncation; and “no supported size passes” behavior. Existing browser tests must be extended rather than replacing unrelated tests.
+
+### Data-rights and engineering boundary
+
+- Do not copy NEC Table 310.16 or NEC Chapter 9 Table 8 into ZemTools without a verified licence/permission basis. The Option A model should use transparent, independently implemented physical equations and traceable material assumptions, while warning that actual stranded conductor resistance differs with construction, coating and manufacturer.
+- ASTM B258 is the nominal AWG dimensional reference. Use a properly reviewed formula-derived gauge implementation or a source with an appropriate reuse right; do not paste a copyrighted standard table into the project by assumption.
+- Before marketing accuracy claims, compare the proposed result with manufacturer conductor data for the exact conductor type, construction and operating-temperature basis and have the fixtures independently reviewed by a qualified electrical professional.
+
+### Current blockers — not waived
+
+1. The direct Google US query URLs for `wire size calculator` and `electrical wire size calculator` are not accessible through the current web reader. Search discovery and user-supplied URLs remain useful competitor discovery, but they are not a verified, location-personalized Google top-three/top-ten capture.
+2. Live custom same-input submissions in the competitors' interactive calculators have not been completed. Published examples, formula reproductions and visible control/method inspection remain separate evidence categories and do not satisfy the live-submission gate.
+3. Option A is technically feasible as a bounded voltage-drop-only product, but the final feasibility decision still needs the live SERP/interactive competitor evidence, the material/resistance data choice, and the user's review/approval of the proposed scope.
+
+**Status:** Option A feasibility is now materially specified; competitor gate remains **BLOCKED / NOT PASSED**. This addendum is documentation/research only. No calculator code, page copy/metadata, sitemap, main branch, merge or production deployment was changed.
