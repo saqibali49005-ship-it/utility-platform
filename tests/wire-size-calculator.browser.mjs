@@ -133,8 +133,9 @@ try {
     assert.deepEqual(unresolved, [], 'Wire Size page must not contain nested-path relative internal links');
 
     const sources = [
-      { path: '/energy-electrical/', selector: 'article.card a.button[href="/wire-size-calculator/"]' },
-      { path: '/conduit-fill-calculator/', selector: 'a.related-item[href="/wire-size-calculator/"]' }
+      { path: '/energy-electrical/', selector: 'article.card a.button[href="/wire-size-calculator/"]', expectedText: 'Open Wire Size Calculator' },
+      { path: '/conduit-fill-calculator/', selector: 'a.related-item[href="/wire-size-calculator/"]', expectedText: 'Wire Size & Voltage Drop Calculator' },
+      { path: '/tools/', selector: 'a[href="/wire-size-calculator/"]', expectedText: 'Open Wire Size Calculator' }
     ];
     for (const source of sources) {
       const sourcePage = await browser.newPage({ viewport: { width: 1365, height: 900 } });
@@ -145,6 +146,8 @@ try {
         const href = await target.getAttribute('href');
         assert.equal(new URL(href, sourcePage.url()).pathname, '/wire-size-calculator/',
           source.path + ': link must resolve to the canonical Wire Size URL');
+        assert.ok((await target.innerText()).includes(source.expectedText),
+          source.path + ': link text must clearly identify the Wire Size Calculator');
       } finally {
         await sourcePage.close().catch(() => {});
       }
