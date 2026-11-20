@@ -17,7 +17,7 @@ async function setFixture(options) {
   const o = Object.assign({
     task: 'find', standard: 'us', circuit: 'single', load: 'amps', targetUnit: 'percent',
     voltage: 120, amps: 20, watts: 1200, pf: 1, length: 100, unit: 'ft',
-    material: 'cu', construction: 'stranded', temperature: 75, target: 3, parallelSets: 1, method: 'zemtools', manualInputMode: 'single'
+    material: 'cu', construction: 'stranded', temperature: 75, target: 3, parallelSets: 1, method: 'zemtools', manualInputMode: 'single', manualImpedanceUnits: 'per1000ft'
   }, options || {});
   await page.locator('[data-task="' + o.task + '"]').click();
   await page.locator('#useReactance').evaluate(el => {
@@ -29,6 +29,7 @@ async function setFixture(options) {
   await page.locator('#sizeStandard').selectOption(o.standard);
   if (o.method === 'manual') {
     await page.locator('#manualInputMode').selectOption(o.manualInputMode);
+    await page.locator('#manualImpedanceUnits').selectOption(o.manualImpedanceUnits);
     if (o.manualInputMode === 'table') await fill('manualTable', o.manualTable || '');
     else await page.locator('#manualTable').evaluate(el => { el.value = ''; });
   }
@@ -65,7 +66,7 @@ try {
     const fieldIds = [
       'sizeStandard', 'calculationMethod', 'selectedSize', 'voltage', 'amps', 'watts', 'pf', 'length',
       'lengthUnit', 'target', 'targetUnit', 'material', 'construction', 'temperature',
-      'parallelSets', 'useReactance', 'frequency', 'pfDirection', 'singleSpacing', 'manualTableFile',
+      'parallelSets', 'useReactance', 'frequency', 'pfDirection', 'singleSpacing', 'manualImpedanceUnits', 'manualTableFile',
       'spacingAB', 'spacingBC', 'spacingCA', 'manualInputMode', 'manualResistance',
       'manualReactance', 'manualFrequency', 'manualPfDirection', 'manualTable'
     ];
@@ -530,6 +531,24 @@ try {
     const maxDistance = Number((await value('maxDistance')).split('/')[0].replace('m', '').replace(/,/g, '').trim());
     assert.ok(Math.abs(maxDistance - expectedMaximumMetres) < 0.02);
     assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - 12) < 0.001);
+  });
+
+  await check('Manufacturer R/X table supports Ω/km and produces the same result as Ω/1000 ft', async () => {
+    const run = async (units, table) => {
+      await setFixture({
+        method:'manual', manualInputMode:'table', manualImpedanceUnits:units, manualTable:table,
+        task:'check', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:3, pf:0.9
+      });
+      await page.locator('#selectedSize').selectOption('8 AWG');
+      await page.locator('#calculateBtn').click();
+      return parseFloat((await value('dropV')).replace(' V',''));
+    };
+    const per1000ft = await run('per1000ft','8 AWG,0.778,0.052');
+    const perKm = await run('perKm','8 AWG,2.55249343832021,0.170603674540682');
+    assert.ok(Math.abs(per1000ft-perKm)<0.0001, 'Ω/km and Ω/1000 ft inputs must normalize to the same voltage drop');
+    assert.match(await value('resultAssumptions'),/Entered units: Ω \/ km/);
+    assert.match(await page.locator('#manualResistanceLabel').innerText(),/Ω \/ km/);
+    assert.match(await page.locator('#manualReactanceLabel').innerText(),/Ω \/ km/);
   });
 
   await check('Manufacturer R/X mode refuses unsupported minimum-size search from one fixed pair', async () => {
