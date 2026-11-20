@@ -713,7 +713,7 @@ function render(input,result,list,isNoPass,maxDistanceM){
     (input.method==='zemtools'?'. Construction factor: '+fmt(input.construction,2):'. Construction factor: not applied by selected reference')+
     '. Parallel sets: '+input.parallelSets+
     '. '+pfText+' '+xText+
-    (input.hasAmpacityTable?'. External ampacity screen: user-supplied final allowable ampacity '+fmt(result.allowableAmpacityA,2)+' A per conductor, compared with '+fmt(result.currentPerSet,2)+' A per set ('+(result.ampacityPass?'passes':'fails')+'). ZemTools does not verify the source value or calculate code tables, derating, installation or terminal corrections.':'');
+    (input.hasAmpacityTable?'. External ampacity screen: user-supplied final allowable ampacity '+fmt(result.allowableAmpacityA,2)+' A per conductor, compared with '+fmt(result.currentPerSet,2)+' A per set ('+(result.ampacityPass?'passes':'fails')+'). This user-supplied value is not verified by ZemTools; code tables, derating, installation and terminal corrections are not calculated.':'');
   renderComparison(input,result,list);
   if(task==='find'&&input.method!=='omni'&&input.method!=='manual'&&!input.hasAmpacityTable)renderMaterialComparison(input,list);
 }
