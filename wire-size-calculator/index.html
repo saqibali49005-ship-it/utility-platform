@@ -417,6 +417,7 @@ function render(input,result,list,isNoPass,maxDistanceM){
   renderComparison(input,result,list);
 }
 function calculate(){
+  clearOutputs();
   const input=readInputs();if(input.error){showError(input.error);return;}
   const list=candidates();let result=null,isNoPass=false,maxDistanceM=null;
   try{
