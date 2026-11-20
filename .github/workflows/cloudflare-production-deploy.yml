@@ -175,6 +175,23 @@ jobs:
               }
             }
             console.log(profile.name + ' lab metrics: FCP=' + metric('first-contentful-paint') + ', LCP=' + metric('largest-contentful-paint') + ', CLS=' + metric('cumulative-layout-shift') + ', TBT=' + metric('total-blocking-time'));
+            for (const auditId of ['largest-contentful-paint-element','lcp-discovery-insight','lcp-breakdown-insight','render-blocking-insight','network-dependency-tree-insight','server-response-time']) {
+              const audit = audits[auditId];
+              if (!audit) continue;
+              const items = audit.details?.items ?? [];
+              const summary = items.slice(0,3).map(item => {
+                const node = item.node ?? item.subItems?.items?.[0]?.node ?? {};
+                return {
+                  url:item.url ?? item.request?.url ?? item.subItems?.items?.[0]?.url ?? null,
+                  selector:node.selector ?? node.path ?? null,
+                  snippet:node.snippet ?? node.nodeLabel ?? null,
+                  timing:item.timing ?? item.phase ?? null,
+                  totalBytes:item.totalBytes ?? item.transferSize ?? null,
+                  duration:item.duration ?? item.wastedMs ?? null
+                };
+              });
+              console.log(profile.name + ' ' + auditId + ': score=' + audit.score + ', value=' + metric(auditId) + ', details=' + JSON.stringify(summary).slice(0,1800));
+            }
             for (const auditId of ['cls-culprits-insight','layout-shifts']) {
               const items = audits[auditId]?.details?.items ?? [];
               if (items.length) {

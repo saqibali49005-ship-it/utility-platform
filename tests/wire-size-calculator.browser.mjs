@@ -68,6 +68,7 @@ try {
       const headerCss = document.querySelector('head link[rel="stylesheet"][href*="master-header.css?v=20261115-tap-highlight-1"]');
       const toolsData = document.querySelector('script[src="/tools-data.js"]');
       const sharedUi = document.querySelector('script[src*="master-ui.js?v=20261114-shell-final"]');
+      const pageEngine = document.querySelector('script[type="module"]');
       let parsedRules = 0;
       try { parsedRules = headerCss?.sheet?.cssRules?.length ?? 0; } catch (_) {}
       return {
@@ -76,6 +77,10 @@ try {
           (headerCss.compareDocumentPosition(sharedUi) & Node.DOCUMENT_POSITION_FOLLOWING)),
         toolsDataDeferred: Boolean(toolsData?.defer),
         sharedUiDeferred: Boolean(sharedUi?.defer),
+        pageEngineIsModule: Boolean(pageEngine),
+        pageEngineBeforeSharedUi: Boolean(pageEngine && sharedUi &&
+          (pageEngine.compareDocumentPosition(sharedUi) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        pageEngineAvailable: typeof window.WireSizeCalculator?.calculateCandidate === 'function',
         toolsDataBeforeSharedUi: Boolean(toolsData && sharedUi &&
           (toolsData.compareDocumentPosition(sharedUi) & Node.DOCUMENT_POSITION_FOLLOWING)),
         toolsDataAvailable: Array.isArray(window.UTILITY_TOOLS) && window.UTILITY_TOOLS.length > 0,
@@ -88,6 +93,9 @@ try {
     assert.ok(structure.cssBeforeSharedUi, 'header stylesheet link should precede master-ui.js in document order');
     assert.equal(structure.toolsDataDeferred, true, 'shared tool data should not block the HTML parser');
     assert.equal(structure.sharedUiDeferred, true, 'shared header UI should initialize after parsing');
+    assert.equal(structure.pageEngineIsModule, true, 'calculator engine should use a deferred inline module instead of blocking the HTML parser');
+    assert.equal(structure.pageEngineBeforeSharedUi, true, 'calculator module should precede shared header initialization in document order');
+    assert.equal(structure.pageEngineAvailable, true, 'calculator engine should be available by DOMContentLoaded');
     assert.equal(structure.toolsDataBeforeSharedUi, true, 'deferred tool data must execute before shared UI initialization');
     assert.equal(structure.toolsDataAvailable, true, 'tool search data must be available when the shared UI initializes');
     assert.ok(structure.parsedRules > 0, 'shared header stylesheet should be parsed before the UI script initializes');
