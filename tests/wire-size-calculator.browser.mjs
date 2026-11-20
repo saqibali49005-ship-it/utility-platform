@@ -66,6 +66,7 @@ try {
   await check('Unified header CSS is in the document head before shared UI initialization and reserves stable geometry', async () => {
     const structure = await page.evaluate(() => {
       const headerCss = document.querySelector('head link[rel="stylesheet"][href*="master-header.css?v=20261115-tap-highlight-1"]');
+      const toolsData = document.querySelector('script[src="/tools-data.js"]');
       const sharedUi = document.querySelector('script[src*="master-ui.js?v=20261114-shell-final"]');
       let parsedRules = 0;
       try { parsedRules = headerCss?.sheet?.cssRules?.length ?? 0; } catch (_) {}
@@ -73,6 +74,11 @@ try {
         cssInHead: Boolean(headerCss && headerCss.parentElement === document.head),
         cssBeforeSharedUi: Boolean(headerCss && sharedUi &&
           (headerCss.compareDocumentPosition(sharedUi) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        toolsDataDeferred: Boolean(toolsData?.defer),
+        sharedUiDeferred: Boolean(sharedUi?.defer),
+        toolsDataBeforeSharedUi: Boolean(toolsData && sharedUi &&
+          (toolsData.compareDocumentPosition(sharedUi) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        toolsDataAvailable: Array.isArray(window.UTILITY_TOOLS) && window.UTILITY_TOOLS.length > 0,
         parsedRules,
         unified: document.querySelector('header.site-header')?.dataset.zemUnified === '1',
         desktopHeight: document.querySelector('header.site-header')?.getBoundingClientRect().height
@@ -80,6 +86,10 @@ try {
     });
     assert.ok(structure.cssInHead, 'shared header stylesheet should be linked from the document head');
     assert.ok(structure.cssBeforeSharedUi, 'header stylesheet link should precede master-ui.js in document order');
+    assert.equal(structure.toolsDataDeferred, true, 'shared tool data should not block the HTML parser');
+    assert.equal(structure.sharedUiDeferred, true, 'shared header UI should initialize after parsing');
+    assert.equal(structure.toolsDataBeforeSharedUi, true, 'deferred tool data must execute before shared UI initialization');
+    assert.equal(structure.toolsDataAvailable, true, 'tool search data must be available when the shared UI initializes');
     assert.ok(structure.parsedRules > 0, 'shared header stylesheet should be parsed before the UI script initializes');
     assert.equal(structure.unified, true, 'shared header should finish initialization');
     assert.ok(structure.desktopHeight >= 70 && structure.desktopHeight < 100, 'desktop header should retain its reserved layout height');
