@@ -597,6 +597,17 @@ try {
     assert.match(await value('status'),/smallest listed manufacturer-table conductor/i);
   });
 
+  await check('Manufacturer R/X table refuses unsupported workbook file types', async () => {
+    await setFixture({method:'manual',manualInputMode:'table',manualTable:'',task:'find',circuit:'single',load:'amps',voltage:120,amps:20,length:100,unit:'ft',target:3});
+    await page.locator('#manualTableFile').setInputFiles({
+      name:'manufacturer-data.xlsx',
+      mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      buffer:Buffer.from('not a csv')
+    });
+    await page.waitForFunction(()=>/Unsupported file type/.test(document.querySelector('#manualTableImportStatus').textContent));
+    assert.equal(await page.locator('#manualTable').inputValue(),'');
+  });
+
   await check('Manufacturer R/X table rejects files larger than 256 KB', async () => {
     await setFixture({method:'manual',manualInputMode:'table',manualTable:'',task:'find',circuit:'single',load:'amps',voltage:120,amps:20,length:100,unit:'ft',target:3});
     await page.locator('#manualTableFile').setInputFiles({
