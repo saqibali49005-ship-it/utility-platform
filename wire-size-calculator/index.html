@@ -116,11 +116,18 @@
 </div>
 </div>
 <div id="manualImpedanceFields" class="hidden">
+<div class="field"><label for="manualInputMode">Manufacturer impedance input</label><select id="manualInputMode"><option value="single" selected>One selected conductor (single R/X pair)</option><option value="table">Multiple conductor sizes (R/X table)</option></select><div class="hint">Use a single pair to check one cable, or provide a per-size table to search only the conductor sizes listed in that manufacturer data.</div></div>
+<div id="manualSingleFields">
 <div class="field"><label for="manualResistance">Manufacturer conductor resistance (Ω / 1000 ft)</label><input id="manualResistance" type="number" min="0.000001" step="any" value="" inputmode="decimal"><div class="hint">Enter the appropriate DC resistance or AC effective resistance per conductor at the actual operating temperature, size and installation arrangement.</div></div>
 <div class="field"><label for="manualReactance">Manufacturer AC reactance (Ω / 1000 ft)</label><input id="manualReactance" type="number" min="0" step="any" value="0" inputmode="decimal"><div class="hint">Enter per-conductor reactance at the actual system frequency. Use 0 only when reactance is unavailable or intentionally neglected.</div></div>
+</div>
+<div id="manualTableFields" class="hidden">
+<div class="field"><label for="manualTable">Manufacturer R/X table (one row per conductor size)</label><textarea id="manualTable" rows="7" spellcheck="false" placeholder="10 AWG,1.24,0.062&#10;8 AWG,0.7780,0.0520&#10;6 AWG,0.4910,0.0450"></textarea><div class="hint">CSV columns: exact conductor size, resistance, reactance — both in Ω / 1000 ft. Optional header: Size, Resistance, Reactance. Example values are illustrative only; replace them with the actual cable manufacturer's data at the applicable operating temperature and frequency.</div></div>
+<div class="hint">Minimum-size mode returns the smallest passing conductor among the rows you supply only. It cannot evaluate omitted sizes, so this is not a guaranteed minimum across the full AWG/KCMIL or metric ladder. In check and distance modes, choose a size present in the table.</div>
+</div>
 <div class="field"><label for="manualFrequency">Manufacturer R/X reference frequency</label><select id="manualFrequency"><option value="50" selected>50 Hz</option><option value="60">60 Hz</option></select></div>
 <div class="field"><label for="manualPfDirection">Power-factor direction</label><select id="manualPfDirection"><option value="lagging" selected>Lagging (inductive)</option><option value="leading">Leading (capacitive)</option></select></div>
-<div class="hint">Manual impedance mode supports checking an existing cable or calculating its maximum distance. A single R/X pair cannot automatically size a different cable because impedance changes with conductor size and construction. This uses the same R cosφ + X sinφ voltage-drop form as cable-manufacturer tools; it does not include Southwire's proprietary cable database or NEC ampacity calculation.</div>
+<div class="hint">R and X are applied exactly as entered; this mode does not add a separate material, temperature, strand or installation correction. It uses the simplified R cosφ + X sinφ voltage-drop form. User-supplied data is not verified by ZemTools and does not include Southwire Re³'s proprietary cable database or NEC ampacity calculation.</div>
 </div>
 
 <button id="calculateBtn" class="primary" type="button">Calculate wire size →</button>
@@ -240,8 +247,29 @@ const $=function(id){return document.getElementById(id);};
 const num=function(id){return Number($(id).value);};
 const finitePositive=function(v){return Number.isFinite(v)&&v>0;};
 function fmt(v,d){return Number(v).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:d===undefined?2:d});}
+function parseManualImpedanceTable(){
+  const rows=Object.create(null),errors=[];
+  const list=standards[$('sizeStandard').value]||standards.us;
+  $('manualTable').value.split(/\r?\n/).forEach(function(line,index){
+    const trimmed=line.trim();if(!trimmed)return;
+    const columns=trimmed.split(',').map(function(v){return v.trim();});
+    if(index===0&&/^size$/i.test(columns[0]||'')&&/resistance/i.test(columns[1]||'')&&/reactance/i.test(columns[2]||''))return;
+    if(columns.length!==3){errors.push('Line '+(index+1)+': use conductor size, resistance, reactance.');return;}
+    const candidate=list.find(function(c){return c.name===columns[0];});
+    if(!candidate){errors.push('Line '+(index+1)+': '+columns[0]+' is not a supported size in the selected standard.');return;}
+    const resistance=Number(columns[1]),reactance=Number(columns[2]);
+    if(!finitePositive(resistance)||!Number.isFinite(reactance)||reactance<0){errors.push('Line '+(index+1)+': resistance must be positive and reactance must be zero or positive.');return;}
+    if(Object.prototype.hasOwnProperty.call(rows,candidate.name)){errors.push('Line '+(index+1)+': duplicate conductor size '+candidate.name+'.');return;}
+    rows[candidate.name]={resistance:resistance,reactance:reactance};
+  });
+  return {rows:rows,errors:errors};
+}
 function candidates(){
   const list=standards[$('sizeStandard').value]||standards.us;
+  if($('calculationMethod').value==='manual'&&$('manualInputMode').value==='table'){
+    const table=parseManualImpedanceTable();
+    return list.filter(function(c){return Object.prototype.hasOwnProperty.call(table.rows,c.name);});
+  }
   if($('calculationMethod').value==='paige'&&task==='find'&&$('sizeStandard').value==='us'){
     const common=/^(20|18|16|14|12|10|8|6|4|3|2|1) AWG$|^(1\/0|2\/0|3\/0|4\/0) AWG$|^[0-9,]+ KCMIL$/;
     return list.filter(function(c){return common.test(c.name);});
@@ -259,8 +287,10 @@ function setActive(selector,attr,value){
 function updateSelectedOptions(){
   const select=$('selectedSize'),old=select.value,list=candidates();
   select.innerHTML=list.map(function(c){return '<option value="'+c.name+'">'+c.name+' — '+fmt(c.area,3)+' mm²</option>';}).join('');
+  if(!list.length){select.innerHTML='<option value="">No matching manufacturer table sizes</option>';return;}
   if(list.some(function(c){return c.name===old;}))select.value=old;
   else if(list.some(function(c){return c.name==='10 AWG';}))select.value='10 AWG';
+  else select.value=list[0].name;
 }
 function updateReactanceVisibility(){
   const enabled=$('useReactance').checked&&circuit!=='dc'&&$('calculationMethod').value==='zemtools';
@@ -276,6 +306,11 @@ function updatePowerFactorVisibility(){
   if(circuit!=='dc'&&(method==='paige'||method==='omni')&&loadMode==='watts'){
     $('pfHint').textContent='Used only to convert real load power into line current. This published voltage-drop equation does not apply another PF multiplier.';
   }
+}
+function updateManualInputVisibility(){
+  const tableMode=$('manualInputMode').value==='table';
+  $('manualSingleFields').classList.toggle('hidden',tableMode);
+  $('manualTableFields').classList.toggle('hidden',!tableMode);
 }
 function updateCalculationMethod(){
   const method=$('calculationMethod').value;
@@ -299,6 +334,7 @@ function updateCalculationMethod(){
     manual:'Enter manufacturer cable R/X values per 1000 ft at actual operating conditions. This is a Southwire-style impedance calculation for checking an existing conductor or maximum distance; minimum-size search is unavailable from one fixed R/X pair.'
   };
   $('calculationMethodHint').textContent=hints[method]||hints.zemtools;
+  updateManualInputVisibility();
   updateReactanceVisibility();
   updatePowerFactorVisibility();
   if(task!=='find')updateSelectedOptions();
@@ -348,15 +384,19 @@ function lengthMetres(value,unit){
 function readInputs(){
   const V=num('voltage'),L=task==='distance'?1:lengthMetres(),rawTarget=num('target');
   const method=$('calculationMethod').value;
+  const manualInputMode=$('manualInputMode').value;
+  const manualTable=method==='manual'&&manualInputMode==='table'?parseManualImpedanceTable():{rows:Object.create(null),errors:[]};
   const targetUnit=$('targetUnit').value,temp=method==='paige'?53:num('temperature');
   const material=materials[$('material').value],construction=method==='zemtools'?constructionFactors[$('construction').value]:1;
   const needsPowerFactor=circuit!=='dc'&&(loadMode==='watts'||method==='zemtools'||method==='manual');
   const pfValue=needsPowerFactor?num('pf'):1;
   const parallelSets=num('parallelSets');
   const manualResistance=num('manualResistance'),manualReactance=num('manualReactance'),manualFrequency=num('manualFrequency');
-  if(method==='manual'&&task==='find')return {error:'Manual R/X mode checks a selected conductor or its maximum distance. Select Calculate voltage drop or Maximum cable distance; one fixed impedance pair cannot size a different cable.'};
+  if(method==='manual'&&manualInputMode==='single'&&task==='find')return {error:'A single manufacturer R/X pair checks one selected conductor or its maximum distance. Use the per-size R/X table to search the listed conductor sizes.'};
+  if(method==='manual'&&manualInputMode==='table'&&manualTable.errors.length)return {error:manualTable.errors[0]};
+  if(method==='manual'&&manualInputMode==='table'&&!Object.keys(manualTable.rows).length)return {error:'Enter at least one valid manufacturer R/X table row for the selected size standard.'};
   if(method==='omni'&&$('material').value!=='cu')return {error:'The published Omni numerical reference is copper-only. Select copper or another calculation basis.'};
-  if(method==='manual'&&(!finitePositive(manualResistance)||!Number.isFinite(manualReactance)||manualReactance<0))return {error:'Enter a positive manufacturer resistance and a zero-or-positive reactance in Ω / 1000 ft.'};
+  if(method==='manual'&&manualInputMode==='single'&&(!finitePositive(manualResistance)||!Number.isFinite(manualReactance)||manualReactance<0))return {error:'Enter a positive manufacturer resistance and a zero-or-positive reactance in Ω / 1000 ft.'};
   if(method==='manual'&&circuit!=='dc'&&manualFrequency!==50&&manualFrequency!==60)return {error:'Choose the actual frequency for the supplied manufacturer R/X values (50 or 60 Hz).'};
   if(!finitePositive(V))return {error:'Enter a system voltage greater than zero.'};
   if(loadMode==='amps'&&!finitePositive(num('amps')))return {error:'Enter total design current greater than zero.'};
@@ -392,7 +432,7 @@ function readInputs(){
       spacingIn=Math.cbrt(a*b*c);
     }
   }
-  return {V,I,L,target:targetPct,targetDropV,targetUnit,rawTarget,temp,pf:pfValue,pfDirection,materialKey:$('material').value,material,constructionKey:$('construction').value,construction,standard:$('sizeStandard').value,parallelSets,useReactance,spacingIn,frequency,method,manualResistance,manualReactance,manualFrequency};
+  return {V,I,L,target:targetPct,targetDropV,targetUnit,rawTarget,temp,pf:pfValue,pfDirection,materialKey:$('material').value,material,constructionKey:$('construction').value,construction,standard:$('sizeStandard').value,parallelSets,useReactance,spacingIn,frequency,method,manualInputMode,manualTableRows:manualTable.rows,manualResistance,manualReactance,manualFrequency};
 }
 function runCandidate(input,candidate,runLength){
   const L=runLength===undefined?input.L:runLength;
@@ -406,14 +446,17 @@ function runCandidate(input,candidate,runLength){
     rhoAtTemp=0.0168*(1+0.00404*(input.temp-20));
     temperatureFactor=1+0.00404*(input.temp-20);
   }
+  const manualRecord=input.method==='manual'&&input.manualInputMode==='table'?input.manualTableRows[candidate.name]:null;
+  const manualResistanceUsed=manualRecord?manualRecord.resistance:input.manualResistance;
+  const manualReactanceUsed=manualRecord?manualRecord.reactance:input.manualReactance;
   const resistancePerMetre=input.method==='manual'
-    ? input.manualResistance/304.8
+    ? manualResistanceUsed/304.8
     : (input.method==='zemtools'?input.construction:1)*rhoAtTemp/candidate.area;
   const runResistance=resistancePerMetre*L;
   const diameterMm=2*Math.sqrt(candidate.area/Math.PI);
   const radiusIn=diameterMm/2/25.4;
-  let reactancePerMetre=input.method==='manual'?input.manualReactance/304.8:0;
-  let reactanceOhmPer1000Ft=input.method==='manual'?input.manualReactance:0;
+  let reactancePerMetre=input.method==='manual'?manualReactanceUsed/304.8:0;
+  let reactanceOhmPer1000Ft=input.method==='manual'?manualReactanceUsed:0;
   if(input.useReactance){
     if(input.spacingIn<=radiusIn)throw new Error('Conductor spacing must exceed the equivalent conductor radius. Check the spacing input.');
     reactanceOhmPer1000Ft=2*Math.PI*input.frequency*(0.1404*Math.log10(input.spacingIn/radiusIn)+0.0153)*0.001;
@@ -435,7 +478,9 @@ function runCandidate(input,candidate,runLength){
     dropV,dropPct,loadVoltage,lossW,currentPerSet:input.I/input.parallelSets,
     totalArea:candidate.area*input.parallelSets,
     pass:dropV>=-1e-9&&dropV<=input.targetDropV+1e-10&&loadVoltage>0,
-    temperatureFactor,rhoAtTemp,runLength:L
+    temperatureFactor,rhoAtTemp,runLength:L,
+    manualResistanceOhmPer1000Ft:input.method==='manual'?manualResistanceUsed:null,
+    manualReactanceOhmPer1000Ft:input.method==='manual'?manualReactanceUsed:null
   };
 }
 function clearOutputs(){
@@ -481,6 +526,11 @@ function render(input,result,list,isNoPass,maxDistanceM){
   $('recommended').textContent=result.conductor.name;
   $('resultLabel').textContent=isVoltageRise?'Voltage-rise estimate only':isNoPass?'Largest supported conductor (does not pass)':task==='find'?'Minimum passing conductor':'Conductor being evaluated';
   $('recommendedSub').textContent=isVoltageRise?'The approximate model predicts voltage rise; this is not a minimum-size recommendation.':'Nominal size area: '+fmt(result.area,3)+' mm² · '+currentStandard();
+  const manualTableSearch=input.method==='manual'&&input.manualInputMode==='table'&&task==='find';
+  if(manualTableSearch){
+    $('resultLabel').textContent=isNoPass?'Largest listed conductor (does not pass)':'Smallest passing size in supplied manufacturer table';
+    $('recommendedSub').textContent='Manufacturer impedance applied to this listed size; omitted sizes are not evaluated.';
+  }
   if(task==='distance'){
     const m=maxDistanceM,ft=m/0.3048;
     $('resultLabel').textContent='Selected conductor';
@@ -514,16 +564,16 @@ function render(input,result,list,isNoPass,maxDistanceM){
     $('status').textContent='Maximum one-way distance under the selected voltage-drop target.';
     $('whyText').textContent='The selected conductor and parallel-set assumptions are held fixed. Distance is calculated by inverting the same linear voltage-drop model.';
   }else if(isNoPass){
-    $('status').className='status warn';$('status').textContent='No supported size meets this voltage-drop target.';
-    $('recommendedSub').textContent='Largest supported size shown for information only; it does not pass.';
-    $('whyText').textContent='The largest supported candidate remains above your target. Increase conductor size beyond this list, shorten the run, reduce load or review the target. No passing size is recommended.';
+    $('status').className='status warn';$('status').textContent=manualTableSearch?'No conductor listed in the manufacturer table meets this voltage-drop target.':'No supported size meets this voltage-drop target.';
+    $('recommendedSub').textContent=manualTableSearch?'Largest listed conductor shown for information only; it does not pass.':'Largest supported size shown for information only; it does not pass.';
+    $('whyText').textContent=manualTableSearch?'Only the sizes listed in the supplied manufacturer table were evaluated. Add verified larger sizes or review the run and target; no listed conductor passes.':'The largest supported candidate remains above your target. Increase conductor size beyond this list, shorten the run, reduce load or review the target. No passing size is recommended.';
   }else{
-    $('status').className='status ok';$('status').textContent='Smallest supported conductor that meets your voltage-drop target.';
-    $('whyText').textContent='Candidates are evaluated from smallest to largest. This is the first supported conductor whose calculated drop is within the target.';
+    $('status').className='status ok';$('status').textContent=manualTableSearch?'Smallest listed manufacturer-table conductor that meets your voltage-drop target.':'Smallest supported conductor that meets your voltage-drop target.';
+    $('whyText').textContent=manualTableSearch?'Only entries in the supplied manufacturer table were evaluated, in nominal conductor-size order. Sizes not listed in the table are not inferred or checked.':'Candidates are evaluated from smallest to largest. This is the first supported conductor whose calculated drop is within the target.';
   }
   const pfText=circuit==='dc'?'PF: not applicable (DC).':(input.method==='paige'||input.method==='omni'?(loadMode==='watts'?'PF '+fmt(input.pf,2)+' is used only to derive line current from real power; no additional PF multiplier is applied.':'PF is not used; current is entered directly and the published reference equation has no PF term.'):'Power factor: '+fmt(input.pf,2)+'.');
-  const xText=input.method==='manual'?'Manufacturer R: '+fmt(input.manualResistance,5)+' Ω / 1000 ft; X: '+fmt(input.manualReactance,5)+' Ω / 1000 ft; '+(circuit==='dc'?'DC mode; X not applied.':'reference frequency '+input.manualFrequency+' Hz; PF direction '+input.pfDirection+'.'):input.useReactance?('Advanced approximate reactance enabled at '+input.frequency+' Hz; spacing/GMD '+fmt(input.spacingIn,3)+' inches; PF direction '+input.pfDirection+'.'): (circuit==='dc'?'Reactance: not applicable (DC).':'AC reactance: X = 0 (resistance-only mode).');
-  const methodText=input.method==='paige'?'Paige published K-factor model (Cu 11.2 / Al 17.4, fixed 127°F / 53°C; no PF or X correction)':input.method==='omni'?'Omni published copper model (ρ20 0.0168 Ω·mm²/m, α 0.00404/°C; no PF or X correction)':input.method==='manual'?'Manufacturer-entered R/X model (Ω / 1000 ft at user-specified operating conditions; selected size is a label for the supplied impedance)':'ZemTools 100% IACS / EC 1350 resistance model';
+  const xText=input.method==='manual'?'Manufacturer R: '+fmt(result.manualResistanceOhmPer1000Ft,5)+' Ω / 1000 ft; X: '+fmt(result.manualReactanceOhmPer1000Ft,5)+' Ω / 1000 ft; '+(circuit==='dc'?'DC mode; X not applied.':'reference frequency '+input.manualFrequency+' Hz; PF direction '+input.pfDirection+'.'):input.useReactance?('Advanced approximate reactance enabled at '+input.frequency+' Hz; spacing/GMD '+fmt(input.spacingIn,3)+' inches; PF direction '+input.pfDirection+'.'): (circuit==='dc'?'Reactance: not applicable (DC).':'AC reactance: X = 0 (resistance-only mode).');
+  const methodText=input.method==='paige'?'Paige published K-factor model (Cu 11.2 / Al 17.4, fixed 127°F / 53°C; no PF or X correction)':input.method==='omni'?'Omni published copper model (ρ20 0.0168 Ω·mm²/m, α 0.00404/°C; no PF or X correction)':input.method==='manual'?(input.manualInputMode==='table'?'Manufacturer-entered per-size R/X table (Ω / 1000 ft; only listed conductor sizes evaluated)':'Manufacturer-entered single-conductor R/X model (Ω / 1000 ft at user-specified operating conditions)'):'ZemTools 100% IACS / EC 1350 resistance model';
   $('resultAssumptions').textContent=
     'Calculation basis: '+methodText+
     '. Circuit: '+(circuit==='dc'?'DC':circuit==='single'?'single-phase AC':'balanced three-phase AC, line-to-line voltage')+
@@ -536,12 +586,12 @@ function render(input,result,list,isNoPass,maxDistanceM){
     '. Parallel sets: '+input.parallelSets+
     '. '+pfText+' '+xText;
   renderComparison(input,result,list);
-  if(task==='find'&&input.method!=='omni')renderMaterialComparison(input,list);
+  if(task==='find'&&input.method!=='omni'&&input.method!=='manual')renderMaterialComparison(input,list);
 }
 function calculate(){
   clearOutputs();
   const input=readInputs();if(input.error){showError(input.error);return;}
-  const list=candidates();let result=null,isNoPass=false,maxDistanceM=null;
+  const list=candidates();if(!list.length){showError('No usable conductor sizes are available. Check the selected size standard and manufacturer table entries.');return;}let result=null,isNoPass=false,maxDistanceM=null;
   try{
     if(task==='distance'){
       const candidate=list.find(function(c){return c.name===$('selectedSize').value;});
@@ -591,7 +641,9 @@ document.querySelectorAll('[data-preset]').forEach(function(b){
 });
 $('pf').addEventListener('input',function(){$('pf').dataset.userEdited='true';calculate();});
 $('sizeStandard').addEventListener('change',function(){updateSelectedOptions();calculate();});
-$('calculationMethod').addEventListener('change',function(){updateCalculationMethod();calculate();});
+$('calculationMethod').addEventListener('change',function(){updateCalculationMethod();updateSelectedOptions();calculate();});
+$('manualInputMode').addEventListener('change',function(){updateManualInputVisibility();updateSelectedOptions();calculate();});
+$('manualTable').addEventListener('input',function(){updateSelectedOptions();calculate();});
 ['manualResistance','manualReactance'].forEach(function(id){$(id).addEventListener('input',calculate);});
 ['manualPfDirection','manualFrequency'].forEach(function(id){$(id).addEventListener('change',calculate);});
 ['voltage','amps','watts','length','temperature','target','parallelSets','singleSpacing','spacingAB','spacingBC','spacingCA'].forEach(function(id){$(id).addEventListener('input',calculate);});
