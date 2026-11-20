@@ -2852,3 +2852,8 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Files changed in this update: `tests/wire-size-calculator.browser.mjs`, `.github/workflows/foundation-check.yml`, and this project log. New-head validation is required before treating the added fixtures or runner recovery as passed.
 - PR #122 remains draft/open. No merge, main-branch update or production deployment.
 
+
+
+### Latest audit verification checkpoint — 21 November 2026
+
+The Omni-profile ten-case browser assertions and bounded recovery/step-timeout changes are present in the branch. The GitHub PR head now points to the combined test-only update. The earlier #1538 run remains tied to the prior head and cannot validate these additions; a fresh run on the updated head is required. Do not treat an absent check, a pending check or a timed-out run as a passing regression.
