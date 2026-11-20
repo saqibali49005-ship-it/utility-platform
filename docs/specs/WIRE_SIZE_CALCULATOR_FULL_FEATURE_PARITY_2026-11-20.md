@@ -3,7 +3,7 @@
 **Date:** 20 November 2026  
 **Target references:** Southwire Re³, Paige Electric, Omni Calculator  
 **Implementation branch:** `feature/wire-size-calculator-option-a-2026-11-20`  
-**Status:** Implementation scope for isolated preview; code/NEC compliance is explicitly excluded.
+**Status:** Core voltage-drop competitor workflows implemented in isolated preview; latest expanded regression rerun required. NEC/ampacity compliance remains explicitly excluded.
 
 ## Product objective
 
@@ -110,3 +110,42 @@ NFPA 70 (2026) is the current published edition, but the edition adopted by the 
 ## Release gate
 
 This work remains on the isolated feature branch and review preview. No production merge or deployment is authorized by this document. User review of the preview is required. NEC/ampacity must not be advertised until the separate licensed-data and qualified-review phase is completed.
+
+
+## Current implementation status — 20 November 2026
+
+The following practical workflows are now present in the isolated feature-branch page:
+- [x] Find minimum size (U.S. AWG/KCMIL and separate Metric mode).
+- [x] Calculate voltage drop for a user-selected conductor.
+- [x] Calculate maximum one-way cable distance for a selected conductor.
+- [x] DC, single-phase AC and balanced three-phase AC.
+- [x] Current and real-power input; explicit AC PF validation.
+- [x] Target in percent or absolute volts.
+- [x] Copper and EC 1350 aluminium model; side-by-side minimum-size comparison.
+- [x] Temperature correction and declared solid/reference or provisional Class B/C construction factor.
+- [x] Parallel sets with equal-sharing assumption and per-set current.
+- [x] Optional 50/60 Hz AC reactance approximation using user-provided conductor spacing / three-phase GMD.
+- [x] Nominal area and equivalent solid-round diameter outputs; drop V/%, load-end voltage, estimated I²R loss.
+- [x] Invalid input, no-supported-size-passes and mode-specific result states.
+
+### Latest observed preview examples
+- Common benchmark case (120 V, 20 A, 100 ft, Cu, 3%): 8 AWG, approximately 3.117 V / 2.597% at PF 1.00, 75°C, Class B/C.
+- Same case with PF 0.90 and advanced 60 Hz reactance enabled at entered 0.45-inch spacing: approximately 2.411%, X approximately 0.0505 Ω/1000 ft.
+- 8 AWG maximum one-way distance at 120 V / 20 A / 3%: approximately 35.2 m / 115.5 ft.
+- Two equal parallel sets: 10 A per set; modelled drop and I²R loss are each half the one-set case.
+- Copper / aluminium comparison for the common case: 8 AWG Cu and 6 AWG EC 1350 Al.
+- Mobile viewport: 390 px, 390 px document scroll width, no overflow after shared stylesheets loaded.
+
+### Regression result — do not misstate
+The expanded browser suite has been run by GitHub Actions, but the last completed run had 3 test failures caused by assertion/helper issues. Those were corrected in subsequent commits: PF copy assertion, resistance-only assumption wording, distance-mode setup and hidden reactance checkbox handling. A rerun for the latest feature branch is pending/in progress as of this plan update. The expanded work must not be treated as release-ready until the rerun completes with zero failures.
+
+### Competitor parity boundary
+This feature work closes practical voltage-drop workflows but does not yet match Southwire's code-based ampacity selection or NEC-specific residential/commercial modes. It also does not implement Paige's NEC motor-table / 125% motor-load guidance. These are intentionally excluded pending licensed/traceable data, jurisdiction and edition handling, permission for use and qualified electrical engineering review. Voltage-drop pass/fail is not a code compliance or safety check.
+
+### Next execution order
+1. Finish the latest Foundation Check and require the dedicated wire-size browser suite to pass.
+2. Fix any remaining regressions and rerun the full test suite.
+3. Inspect the latest exact commit's isolated preview at mobile, tablet and desktop.
+4. Run additional normalized competitor fixtures: DC low voltage, 3-phase, aluminium, temperature sweep and reactance; save inputs/outputs and competitor assumptions.
+5. Conduct a safety/accuracy audit of the R/X approximation, parallel-set assumptions, AWG geometry and resistance-model provenance before calling the practical voltage-drop scope complete.
+6. Keep PR #122 draft for user review. No merge or production deployment without separate explicit approval.
