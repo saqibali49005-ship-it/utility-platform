@@ -31,7 +31,7 @@ async function setFixture(options) {
   await fill('voltage', o.voltage);
   if (o.load === 'amps') await fill('amps', o.amps);
   else await fill('watts', o.watts);
-  if (o.circuit !== 'dc') await fill('pf', o.pf);
+  if (o.circuit !== 'dc' && await page.locator('#pfField').isVisible()) await fill('pf', o.pf);
   if (o.task !== 'distance') {
     await fill('length', o.length);
     await page.locator('#lengthUnit').selectOption(o.unit);
