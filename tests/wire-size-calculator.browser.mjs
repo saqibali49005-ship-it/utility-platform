@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
@@ -64,7 +65,7 @@ try {
     const fieldIds = [
       'sizeStandard', 'calculationMethod', 'selectedSize', 'voltage', 'amps', 'watts', 'pf', 'length',
       'lengthUnit', 'target', 'targetUnit', 'material', 'construction', 'temperature',
-      'parallelSets', 'useReactance', 'frequency', 'pfDirection', 'singleSpacing',
+      'parallelSets', 'useReactance', 'frequency', 'pfDirection', 'singleSpacing', 'manualTableFile',
       'spacingAB', 'spacingBC', 'spacingCA', 'manualInputMode', 'manualResistance',
       'manualReactance', 'manualFrequency', 'manualPfDirection', 'manualTable'
     ];
@@ -534,6 +535,58 @@ try {
   await check('Manufacturer R/X mode refuses unsupported minimum-size search from one fixed pair', async () => {
     await setFixture({ method: 'manual', manualInputMode: 'single', task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, pf: 0.9 });
     assert.match(await value('status'), /single manufacturer R\/X pair checks one selected conductor/i);
+  });
+
+  await check('Manufacturer R/X table downloads a correctly headed CSV template', async () => {
+    await setFixture({method:'manual',manualInputMode:'table',manualTable:'',task:'find',circuit:'single',load:'amps',voltage:120,amps:20,length:100,unit:'ft',target:3});
+    const [download]=await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#downloadManualTableTemplate').click()
+    ]);
+    assert.equal(download.suggestedFilename(),'zemtools-manufacturer-rx-template.csv');
+    const filePath=await download.path();
+    const contents=await readFile(filePath,'utf8');
+    assert.equal(contents,'Size,Resistance,Reactance\r\n');
+  });
+
+  await check('Manufacturer R/X table imports CSV files and feeds listed sizes into the calculator', async () => {
+    await setFixture({method:'manual',manualInputMode:'table',manualTable:'',task:'find',circuit:'single',load:'amps',voltage:120,amps:20,length:100,unit:'ft',target:3,pf:0.9});
+    const csv='Size,Resistance,Reactance\r\n10 AWG,1.24,0.062\r\n8 AWG,0.7780,0.0520\r\n';
+    await page.locator('#manualTableFile').setInputFiles({
+      name:'manufacturer-impedance.csv',
+      mimeType:'text/csv',
+      buffer:Buffer.from(csv,'utf8')
+    });
+    await page.waitForFunction(()=>/Loaded 2 valid conductor row/.test(document.querySelector('#manualTableImportStatus').textContent));
+    assert.equal(await page.locator('#manualTable').inputValue(),csv);
+    await page.locator('#calculateBtn').click();
+    assert.equal(await value('recommended'),'8 AWG');
+    assert.match(await value('resultAssumptions'),/Manufacturer R: 0\.778/);
+  });
+
+  await check('Manufacturer R/X table imports UTF-8 BOM and quoted tab-separated exports', async () => {
+    await setFixture({method:'manual',manualInputMode:'table',manualTable:'',task:'find',circuit:'single',load:'amps',voltage:120,amps:20,length:100,unit:'ft',target:3,pf:0.9});
+    const tsv='\uFEFF"Size"\t"Resistance"\t"Reactance"\r\n"10 AWG"\t1.24\t0.062\r\n"8 AWG"\t0.7780\t0.0520\r\n';
+    await page.locator('#manualTableFile').setInputFiles({
+      name:'manufacturer-impedance.tsv',
+      mimeType:'text/tab-separated-values',
+      buffer:Buffer.from(tsv,'utf8')
+    });
+    await page.waitForFunction(()=>/Loaded 2 valid conductor row/.test(document.querySelector('#manualTableImportStatus').textContent));
+    await page.locator('#calculateBtn').click();
+    assert.equal(await value('recommended'),'8 AWG');
+    assert.match(await value('status'),/smallest listed manufacturer-table conductor/i);
+  });
+
+  await check('Manufacturer R/X table rejects files larger than 256 KB', async () => {
+    await setFixture({method:'manual',manualInputMode:'table',manualTable:'',task:'find',circuit:'single',load:'amps',voltage:120,amps:20,length:100,unit:'ft',target:3});
+    await page.locator('#manualTableFile').setInputFiles({
+      name:'oversized.csv',
+      mimeType:'text/csv',
+      buffer:Buffer.alloc(256*1024+1,65)
+    });
+    await page.waitForFunction(()=>/no larger than 256 KB/.test(document.querySelector('#manualTableImportStatus').textContent));
+    assert.equal(await page.locator('#manualTable').inputValue(),'');
   });
 
   await check('Per-size manufacturer R/X table finds the smallest passing listed conductor', async () => {
