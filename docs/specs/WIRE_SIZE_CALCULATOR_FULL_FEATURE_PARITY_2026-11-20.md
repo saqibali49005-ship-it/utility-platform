@@ -308,3 +308,19 @@ Reference for the nominal cross-section series: Nexans, *Classification of condu
 - Southwire six cases remain formula-structure tests of the manual's DC/single-phase/three-phase relations at X=0 using the same generic conductor resistance model, not independent product-resistance parity.
 - Matrix detail and source notes: `docs/specs/WIRE_SIZE_CALCULATOR_COMPETITOR_BENCHMARK_MATRIX_2026-11-20.md`.
 - No calculator constants changed. The corrected 20-case suite is pending fresh CI on the source-audited commit.
+
+
+## Competitor-reference calculation profiles — added 20 November 2026
+
+The calculator now exposes a visible **Calculation reference** selector rather than forcing users to treat all published methods as if they were the same model.
+
+| Profile | Behaviour | Supported task |
+|---|---|---|
+| ZemTools IACS | Original copper IACS / EC 1350 reference, adjustable temperature and construction factor, optional geometry-based X | Minimum size, check, maximum distance |
+| Paige published K | K=11.2 copper / 17.4 aluminium at fixed 127°F (53°C); no additional PF/X term is inserted into Paige's published equation | Minimum size, check, maximum distance |
+| Omni published copper | 0.0168 Ω·mm²/m at 20°C, α=0.00404/°C; copper only, 2-wire path factor or √3 balanced three-phase factor | Minimum size, check, maximum distance |
+| Manufacturer manual R/X | Enter actual per-conductor R and X in Ω/1000 ft; uses the R cosφ + X sinφ approximate equation | Existing conductor check, maximum distance |
+
+The default remains ZemTools IACS. Paige's reference temperature and K constants are locked in its profile; Omni's aluminium option is disabled because the cited article does not publish a numerical aluminium reference; temperature and construction assumptions from the default model are not silently applied to those competitor profiles.
+
+Manual R/X mode cannot perform a valid minimum-size search from a single impedance pair: candidate-specific impedance changes with conductor size and construction. It therefore only checks the selected conductor or inverts its drop for maximum distance. This reproduces the published impedance calculation form used in cable tools, but it is not the Southwire Re³ cable library, installation selector or NEC ampacity calculation. Those require actual product impedance tables and licensed/traceable standards data.
