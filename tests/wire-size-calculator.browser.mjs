@@ -613,7 +613,7 @@ try {
       construction:'solid', material:'cu', temperature:75, target:3,
       ampacityMaterial:'cu', ampacitySource:'Manufacturer cable data sheet, table 4, revision 2026',
       ampacityFinalConfirmed:true,
-      ampacityTable:'Size,AllowableAmpacityA\\n10 AWG,35\\n8 AWG,15\\n6 AWG,30'
+      ampacityTable:'Size,AllowableAmpacityA\n10 AWG,35\n8 AWG,15\n6 AWG,30'
     });
     assert.equal(await value('recommended'),'6 AWG');
     assert.match(await value('status'),/Smallest listed conductor passes both/i);
@@ -660,7 +660,7 @@ try {
     });
     await page.locator('#selectedSize').selectOption('8 AWG');
     await page.locator('#calculateBtn').click();
-    assert.match(await value('maxDistance'),/m\\s*\\//);
+    assert.match(await value('maxDistance'),/m\s*\//);
     assert.match(await value('status'),/fails the supplied ampacity comparison/i);
     assert.match(await value('whyText'),/Distance is inverted from the voltage-drop model only/i);
   });
@@ -686,7 +686,7 @@ try {
     await setFixture({
       task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft',
       material:'cu', target:3, ampacityMaterial:'cu', ampacitySource:'Source document, page 4',
-      ampacityFinalConfirmed:true, ampacityTable:'8 AWG,30\\n8 AWG,25'
+      ampacityFinalConfirmed:true, ampacityTable:'8 AWG,30\n8 AWG,25'
     });
     assert.match(await value('status'),/duplicate conductor size/i);
     await fill('ampacityTable','8 AWG,-5');
@@ -702,7 +702,7 @@ try {
     ]);
     assert.equal(download.suggestedFilename(),'zemtools-allowable-ampacity-template.csv');
     const contents=await readFile(await download.path(),'utf8');
-    assert.equal(contents,'Size,AllowableAmpacityA\\r\\n');
+    assert.equal(contents,'Size,AllowableAmpacityA\r\n');
   });
 
   await check('External ampacity CSV import applies the listed table and reports its provenance', async () => {
@@ -712,7 +712,7 @@ try {
       ampacityMaterial:'cu', ampacitySource:'Manufacturer installation schedule, rev C',
       ampacityFinalConfirmed:true
     });
-    const csv='Size,AllowableAmpacityA\\r\\n10 AWG,35\\r\\n8 AWG,15\\r\\n6 AWG,30\\r\\n';
+    const csv='Size,AllowableAmpacityA\r\n10 AWG,35\r\n8 AWG,15\r\n6 AWG,30\r\n';
     await page.locator('#ampacityTableFile').setInputFiles({
       name:'final-allowable-ampacity.csv',mimeType:'text/csv',buffer:Buffer.from(csv,'utf8')
     });
