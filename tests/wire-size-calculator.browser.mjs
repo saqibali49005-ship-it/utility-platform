@@ -27,7 +27,6 @@ async function setFixture(options) {
   await page.locator('#sizeStandard').selectOption(o.standard);
   await page.locator('#targetUnit').selectOption(o.targetUnit);
   await fill('parallelSets', o.parallelSets);
-  if (await page.locator('#useReactance').isChecked()) await page.locator('#useReactance').uncheck();
   await fill('voltage', o.voltage);
   if (o.load === 'amps') await fill('amps', o.amps);
   else await fill('watts', o.watts);
@@ -66,7 +65,7 @@ try {
     await setFixture({ voltage: 240, amps: 40, length: 100, unit: 'ft', target: 3 });
     assert.equal(await value('recommended'), '8 AWG');
     assert.ok(Math.abs(parseFloat((await value('dropPct')).replace('%','')) - 2.596) < 0.02);
-    assert.match(await value('resultAssumptions'), /not|AC model/i);
+    assert.match(await value('resultAssumptions'), /resistance-only|reactance/i);
   });
 
   await check('Fixture C: 12 V DC low-voltage run selects 6 AWG', async () => {
@@ -210,8 +209,9 @@ try {
   });
 
   await check('Maximum-distance mode calculates the longest run for an existing conductor', async () => {
-    await setFixture({ task: 'distance', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3 });
+    await setFixture({ task: 'check', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3 });
     await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('[data-task="distance"]').click();
     await page.locator('#calculateBtn').click();
     assert.equal(await value('recommended'), '8 AWG');
     assert.equal(await page.locator('#maxDistanceRow').isVisible(), true);
