@@ -2715,3 +2715,15 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Added browser regressions for table-driven minimum listed conductor selection, selected-row voltage-drop calculation, maximum-distance closure and duplicate/unsupported/malformed row rejection. A further guard preserves the voltage-rise warning instead of labelling it a size recommendation.
 - Latest code/test commits at this note: `b11342caef2abec4ca7304baa0ab0fe0d7093439` (page) and `6c6925bd8bc00e6b7a6480c8e280ff51c50062a8` (tests). Fresh Foundation and isolated-preview runs are required; no pass is claimed for the new test head yet.
 - PR #122 remains draft/open. No `main` update, merge or production deployment.
+
+
+### 2026-11-20 — Wire Size competitor workflow completion pass (PR #122)
+
+- Kept all work on `feature/wire-size-calculator-option-a-2026-11-20`; PR #122 remains draft/open. No merge, main update or production deployment.
+- Verified baseline latest completed Foundation Check on the preceding head: the Wire Size browser suite reported 62 passed / 0 failed and the full Foundation validation job succeeded.
+- Expanded the manual manufacturer R/X workflow with CSV and TSV file import, quoted-field/BOM support, a downloadable blank CSV template, 256 KB upload limit and explicit rejection of unsupported workbook file types. File data remains user supplied and is validated against the selected AWG/KCMIL or Metric size list; no missing product values are inferred.
+- Added selectable manufacturer impedance units Ω/1000 ft and Ω/km. Imported, pasted and single-pair values are normalized internally to Ω/1000 ft using 1000 ft = 0.3048 km. Result assumptions record the entered and normalized units.
+- Added dedicated browser tests for template download, CSV import, quoted TSV/BOM import, size and file-type guards, Ω/km equivalence, and explicit Paige/Omni published-profile worked cases.
+- Fresh workflow run at the last check: Foundation Check run #44756360154 was in progress; Wire Size step #26 had not yet run. Cloudflare run #44756360556 was pending; production deploy remained skipped. The previous run #44754863653 exposed one CSV textarea line-ending assertion mismatch (the browser normalized CRLF to LF); the assertion was corrected to check browser-normalized content, without weakening calculation or data validation.
+- Remaining safety/data boundary: Southwire Re³'s integrated installation/NEC ampacity workflow is not reproduced. No proprietary cable records or copyrighted NEC tables have been copied. Phase B remains blocked pending licensed/traceable source data, adopted jurisdiction/edition scope and qualified electrical engineering review.
+- Next step: verify fresh Foundation and isolated-preview results for the latest branch head, fix any specific Wire Size regression, then provide the updated preview for user review. Keep PR draft and do not merge/deploy without explicit separate approval.
