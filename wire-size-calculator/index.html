@@ -350,7 +350,7 @@ function candidates(){
     const ampacity=parseAmpacityTable();
     list=list.filter(function(c){return Object.prototype.hasOwnProperty.call(ampacity.rows,c.name);});
   }
-  if($('calculationMethod').value==='manual'&&$('manualInputMode').value==='table'){
+  if($('calculationMethod').value==='manual'&&$('manualInputMode').value==='table'&&task==='find'){
     const impedance=parseManualImpedanceTable();
     list=list.filter(function(c){return Object.prototype.hasOwnProperty.call(impedance.rows,c.name);});
   }
@@ -488,6 +488,9 @@ function readInputs(){
   if(method==='manual'&&manualInputMode==='single'&&task==='find')return {error:'A single manufacturer R/X pair checks one selected conductor or its maximum distance. Use the per-size R/X table to search the listed conductor sizes.'};
   if(method==='manual'&&manualInputMode==='table'&&manualTable.errors.length)return {error:manualTable.errors[0]};
   if(method==='manual'&&manualInputMode==='table'&&!Object.keys(manualTable.rows).length)return {error:'Enter at least one valid manufacturer R/X table row for the selected size standard.'};
+  if(method==='manual'&&manualInputMode==='table'&&task!=='find'&&!Object.prototype.hasOwnProperty.call(manualTable.rows,$('selectedSize').value)){
+    return {error:'The manufacturer R/X table does not include the selected conductor size '+$('selectedSize').value+'. Add its matching R/X row or choose a conductor listed in the table; the selected conductor has not been changed.'};
+  }
   if(ampacityText&&ampacityTable.errors.length)return {error:ampacityTable.errors[0]};
   if(ampacityText&&!Object.keys(ampacityTable.rows).length)return {error:'Enter at least one valid size and final allowable ampacity row.'};
   if(ampacityText&&task!=='find'&&!Object.prototype.hasOwnProperty.call(ampacityTable.rows,$('selectedSize').value)){

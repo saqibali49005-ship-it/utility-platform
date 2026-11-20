@@ -488,6 +488,25 @@ try {
     assert.match(await value('status'),/supplied ampacity comparison also passes/i);
   });
 
+  await check('Manual R/X check and distance modes preserve an omitted selected conductor and require its matching table row', async () => {
+    await setFixture({
+      method:'manual', manualInputMode:'table',
+      manualTable:'8 AWG,0.778,0.052',
+      task:'check', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:5, pf:1
+    });
+    await page.locator('#selectedSize').selectOption('6 AWG');
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('status'), /manufacturer R\\/X table does not include the selected conductor size 6 AWG/i);
+    assert.equal(await page.locator('#selectedSize').inputValue(), '6 AWG', 'the selected conductor must remain unchanged when its R/X row is missing');
+    await page.locator('[data-task="distance"]').click();
+    assert.match(await value('status'), /manufacturer R\\/X table does not include the selected conductor size 6 AWG/i);
+    assert.equal(await page.locator('#selectedSize').inputValue(), '6 AWG', 'maximum-distance mode must preserve the selected conductor too');
+    await fill('manualTable', '6 AWG,0.491,0.045');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#selectedSize').inputValue(), '6 AWG');
+    assert.match(await value('status'), /maximum one-way distance/i);
+  });
+
   await check('External ampacity import accepts quoted UTF-8 BOM TSV data and decimal commas', async () => {
     await setFixture({
       task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:5,
