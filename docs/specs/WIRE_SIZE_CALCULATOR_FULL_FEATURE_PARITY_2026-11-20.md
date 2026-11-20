@@ -324,3 +324,17 @@ The calculator now exposes a visible **Calculation reference** selector rather t
 The default remains ZemTools IACS. Paige's reference temperature and K constants are locked in its profile; Omni's aluminium option is disabled because the cited article does not publish a numerical aluminium reference; temperature and construction assumptions from the default model are not silently applied to those competitor profiles.
 
 Manual R/X mode cannot perform a valid minimum-size search from a single impedance pair: candidate-specific impedance changes with conductor size and construction. It therefore only checks the selected conductor or inverts its drop for maximum distance. This reproduces the published impedance calculation form used in cable tools, but it is not the Southwire Re³ cable library, installation selector or NEC ampacity calculation. Those require actual product impedance tables and licensed/traceable standards data.
+
+
+### Per-conductor manufacturer impedance table — added 20 November 2026
+
+The manual manufacturer R/X profile now supports two distinct input workflows:
+
+1. **Single selected-conductor pair:** enter one conductor's R and X values to calculate voltage drop or maximum one-way distance for that selected size. It still cannot infer other conductor sizes from one R/X pair.
+2. **Per-size manufacturer table:** paste rows in `conductor size, resistance, reactance` form, with R and X in Ω/1000 ft. The calculator validates each size against the active AWG/KCMIL or metric list, rejects duplicates and malformed values, and uses the matching row for each candidate.
+
+The new minimum-size task means **the smallest passing conductor among the sizes actually present in the supplied table**. Sizes omitted from the table are not inferred or evaluated; the UI and result explanation make this limitation explicit. Fixed-conductor check and maximum-distance modes use that same selected conductor's row, and the inverse calculation closes back to the entered voltage-drop target.
+
+This materially narrows the Southwire-style data-workflow gap by allowing actual cable-specific manufacturer impedance values to drive candidate selection, without bundling or copying a proprietary product database. The data is user supplied and not verified by ZemTools. Values must represent the actual conductor size, operating temperature, installation arrangement and system frequency; no extra material/temperature/construction correction is applied. This still does **not** add product-library coverage, NEC ampacity, installation derating, OCPD or code compliance.
+
+Regression coverage added for table-driven minimum listed-size selection, fixed-size calculation using the correct row, maximum-distance inverse closure, duplicate/unsupported/malformed row rejection, and preservation of the leading-PF voltage-rise warning. CI status for the new page/test commits is pending until the fresh workflow finishes.
