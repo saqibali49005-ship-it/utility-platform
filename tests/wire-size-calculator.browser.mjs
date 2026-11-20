@@ -109,7 +109,7 @@ try {
       'lengthUnit', 'target', 'targetUnit', 'material', 'construction', 'temperature',
       'parallelSets', 'useReactance', 'frequency', 'pfDirection', 'singleSpacing', 'manualImpedanceUnits', 'manualTableFile',
       'spacingAB', 'spacingBC', 'spacingCA', 'manualInputMode', 'manualResistance',
-      'manualReactance', 'manualFrequency', 'manualPfDirection', 'manualTable', 'ampacityTable', 'ampacityTableFile'
+      'manualReactance', 'manualFrequency', 'manualPfDirection', 'manualTable', 'ampacityTable', 'ampacityTableFile', 'ampacityMaterial', 'ampacitySource', 'ampacityFinalConfirmed', 'downloadAmpacityTableTemplate'
     ];
     for (const id of fieldIds) {
       assert.equal(await page.locator('#' + id).count(), 1, id + ' should exist once');
@@ -646,7 +646,7 @@ try {
     });
     await page.locator('#selectedSize').selectOption('8 AWG');
     await page.locator('#calculateBtn').click();
-    assert.match(await value('dropPct'),/</);
+    assert.ok(parseFloat((await value('dropPct')).replace('%','')) <= 3, 'selected 8 AWG conductor should pass the voltage-drop target');
     assert.match(await value('status'),/exceeds the user-supplied final allowable ampacity/i);
     assert.match(await value('ampacityValue'),/Fail/);
   });
