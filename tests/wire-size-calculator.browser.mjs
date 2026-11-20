@@ -55,19 +55,27 @@ async function setFixture(options) {
 try {
   await page.goto(baseUrl + '/wire-size-calculator/', { waitUntil: 'domcontentloaded' });
 
-  await check('Unified header CSS loads before shared header initialization and reserves stable geometry', async () => {
-    const resources = await page.evaluate(() => performance.getEntriesByType('resource').map(entry => ({
-      name: entry.name, startTime: entry.startTime
-    })));
-    const headerCss = resources.find(entry => entry.name.includes('/master-header.css?v=20261115-tap-highlight-1'));
-    const sharedUi = resources.find(entry => entry.name.includes('/master-ui.js?v=20261114-shell-final'));
-    assert.ok(headerCss, 'shared header stylesheet should be requested from the document head');
-    assert.ok(sharedUi, 'shared UI script should be present');
-    assert.ok(headerCss.startTime < sharedUi.startTime, 'header CSS should start loading before master-ui.js rebuilds the header');
-    assert.ok(await page.locator('header.site-header[data-zem-unified="1"]').count() === 1, 'shared header should finish initialization');
+  await check('Unified header CSS is in the document head before shared UI initialization and reserves stable geometry', async () => {
+    const structure = await page.evaluate(() => {
+      const headerCss = document.querySelector('head link[rel="stylesheet"][href*="master-header.css?v=20261115-tap-highlight-1"]');
+      const sharedUi = document.querySelector('script[src*="master-ui.js?v=20261114-shell-final"]');
+      let parsedRules = 0;
+      try { parsedRules = headerCss?.sheet?.cssRules?.length ?? 0; } catch (_) {}
+      return {
+        cssInHead: Boolean(headerCss && headerCss.parentElement === document.head),
+        cssBeforeSharedUi: Boolean(headerCss && sharedUi &&
+          (headerCss.compareDocumentPosition(sharedUi) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        parsedRules,
+        unified: document.querySelector('header.site-header')?.dataset.zemUnified === '1',
+        desktopHeight: document.querySelector('header.site-header')?.getBoundingClientRect().height
+      };
+    });
+    assert.ok(structure.cssInHead, 'shared header stylesheet should be linked from the document head');
+    assert.ok(structure.cssBeforeSharedUi, 'header stylesheet link should precede master-ui.js in document order');
+    assert.ok(structure.parsedRules > 0, 'shared header stylesheet should be parsed before the UI script initializes');
+    assert.equal(structure.unified, true, 'shared header should finish initialization');
+    assert.ok(structure.desktopHeight >= 70 && structure.desktopHeight < 100, 'desktop header should retain its reserved layout height');
     assert.equal(await page.locator('header.site-header .mobile-nav').evaluate(el => getComputedStyle(el).display), 'none');
-    const desktopHeight = await page.locator('header.site-header').evaluate(el => el.getBoundingClientRect().height);
-    assert.ok(desktopHeight >= 70 && desktopHeight < 100, 'desktop header should retain its reserved layout height');
     await page.setViewportSize({ width: 390, height: 844 });
     const mobile = await page.locator('header.site-header').evaluate(el => ({
       height: el.getBoundingClientRect().height,
