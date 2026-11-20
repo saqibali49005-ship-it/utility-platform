@@ -11,6 +11,19 @@
 .wire-tool .reactance-toggle{display:flex;align-items:center;gap:9px;cursor:pointer}
 .wire-tool .reactance-toggle input{width:18px;height:18px;min-height:18px}
 @media(max-width:700px){.wire-tool .choice-grid.is-three{grid-template-columns:1fr}}
+.wire-tool .result-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.wire-tool .result-action{border:1px solid #c6d9ec;background:#f7fbff;color:#244d79;border-radius:10px;padding:9px 12px;font-weight:800;font-size:13px;cursor:pointer}
+.wire-tool .result-action:hover{background:#edf6ff}
+@media print{
+  body.tool-page.wire-page{background:#fff!important}
+  body.wire-page>header,body.wire-page>footer,body.wire-page>.skip-link{display:none!important}
+  body.wire-page .wire-tool> :not(.layout){display:none!important}
+  body.wire-page .wire-tool .layout{display:block!important;margin:0!important;padding:0!important;max-width:none!important}
+  body.wire-page .wire-tool .tool-card{display:none!important}
+  body.wire-page .wire-tool .result-card{display:block!important;width:100%!important;max-width:none!important;box-shadow:none!important;border:0!important}
+  body.wire-page .wire-tool .result-actions{display:none!important}
+  body.wire-page .wire-tool .danger-note{break-inside:avoid}
+}
 </style>
 <base href="/">
 <meta charset="utf-8">
@@ -110,6 +123,11 @@
 
 <aside class="card result-card" aria-live="polite">
 <h2 id="resultTitle">▥ &nbsp; Wire size recommendation</h2>
+<div class="result-actions" aria-label="Result actions">
+<button id="copySummaryBtn" class="result-action" type="button">Copy result summary</button>
+<button id="printResultBtn" class="result-action" type="button">Print / Save PDF</button>
+<span id="resultActionStatus" class="hint" role="status" aria-live="polite"></span>
+</div>
 <div id="status" class="status">Enter your circuit details and calculate.</div>
 <div class="result-main"><div class="result-label" id="resultLabel">Selected conductor</div><div id="recommended" class="result-value">—</div><div id="recommendedSub" class="result-sub">Your result will appear here.</div></div>
 <div class="result-grid">
@@ -498,6 +516,50 @@ $('sizeStandard').addEventListener('change',function(){updateSelectedOptions();c
 $('selectedSize').addEventListener('change',calculate);
 $('useReactance').addEventListener('change',function(){updateReactanceVisibility();calculate();});
 $('calculateBtn').addEventListener('click',calculate);
+function buildResultSummary(){
+  const rows=[
+    'ZemTools Wire Size Calculator — Calculation Summary',
+    'Task: '+(task==='find'?'Find minimum size':task==='check'?'Calculate voltage drop':'Maximum cable distance'),
+    'Circuit: '+(circuit==='dc'?'DC':circuit==='single'?'AC single-phase':'Balanced AC three-phase'),
+    'System voltage: '+$('voltage').value+' V',
+    'Load input: '+(loadMode==='amps'?$('amps').value+' A':$('watts').value+' W real power'),
+    'One-way length: '+(task==='distance'?'calculated maximum':$('length').value+' '+$('lengthUnit').value),
+    'Voltage-drop target: '+$('target').value+' '+($('targetUnit').value==='percent'?'%':'V'),
+    'Conductor material: '+$('material').selectedOptions[0].textContent,
+    'Parallel sets: '+$('parallelSets').value,
+    'Result: '+$('recommended').textContent,
+    'Voltage drop: '+$('dropV').textContent+' ('+$('dropPct').textContent+')',
+    'Load-end voltage: '+$('loadV').textContent,
+    'Estimated conductor I²R loss: '+$('lossW').textContent,
+    'Equivalent solid-round diameter: '+$('equivDiameter').textContent,
+    'Current per parallel set: '+$('currentPerSet').textContent,
+    'Maximum distance: '+$('maxDistance').textContent,
+    'Status: '+$('status').textContent,
+    'Assumptions: '+$('resultAssumptions').textContent,
+    'Note: Voltage-drop planning estimate only. Not an ampacity, code-compliance or installation-safety determination.'
+  ];
+  return rows.join('\n');
+}
+async function copyResultSummary(){
+  const status=$('resultActionStatus');
+  try{
+    const summary=buildResultSummary();
+    if(!$('recommended').textContent||$('recommended').textContent==='—')throw new Error('Calculate a result first.');
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(summary);
+    }else{
+      const area=document.createElement('textarea');
+      area.value=summary;area.setAttribute('readonly','');
+      area.style.position='fixed';area.style.opacity='0';area.style.pointerEvents='none';
+      document.body.appendChild(area);area.select();
+      const copied=document.execCommand('copy');area.remove();
+      if(!copied)throw new Error('Clipboard access is not available in this browser.');
+    }
+    status.textContent='Result summary copied.';
+  }catch(error){status.textContent=error.message||'Could not copy the result summary.';}
+}
+$('copySummaryBtn').addEventListener('click',copyResultSummary);
+$('printResultBtn').addEventListener('click',function(){window.print();});
 $('clearBtn').addEventListener('click',function(){location.reload();});
 document.querySelectorAll('.faq button').forEach(function(b){
   b.addEventListener('click',function(){
