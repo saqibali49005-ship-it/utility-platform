@@ -2648,3 +2648,17 @@ This section supersedes the earlier in-progress notes above. It records the fina
 
 
 - Direct browser-route check for competitor form submission: current container has no Playwright/Puppeteer and cannot resolve competitor domains via DNS. Last verified Firecrawl balance was -11 credits. No credit purchase or paid alternative was used. Actual live competitor form submissions remain blocked by execution access; do not present formula reproductions as live outputs.
+
+
+### 2026-11-20 — Read-only implementation audit of current Wire Size Calculator
+
+- Inspected current `main` source `wire-size-calculator/index.html` (blob SHA `ceaf17b7a4898d3a9edde66a8ba2dbb5312ba05e`) and `tests/wire-size-calculator.browser.mjs` (blob SHA `c953211518a7d7824e70ea3748d95fbac9592314`). The page blob SHA is identical on the current documentation branch and `main`; source is unchanged.
+- Existing test file contains 10 checks: canonical/page load, default DC, ft↔m conversion, Cu/Al ordering, single-phase preset, 3-phase I²R loss, 3-phase watts with PF=1, max-size failure, zero/negative length, mobile overflow.
+- **P0 input correctness finding:** current PF function silently maps blank/zero to 1 and clamps out-of-range values to 0.1–1. For 120V single-phase, 1,200W, blank/zero PF returns 10A rather than 12.5A at PF 0.8. Require a valid PF or an explicit user-selected unity assumption; never silently substitute.
+- **P1 U.S. sizing gap:** current recommendation ladder is metric-only (1–240mm²); AWG table is used only to display an approximate label and ends at 4/0. It has no KCMIL ladder. Fixture A at 120V/20A/100ft/Cu/3% produces minimum 5.839mm², selects 6mm² and then labels it “Approx. 8 AWG”; actual nominal 8AWG is 8.37mm². Native AWG/KCMIL selection is required for a U.S.-first product.
+- **P1 temperature gap:** fixed material resistivity constants are used; no temperature input/correction exists. UI copy admits this. This must be resolved or prominently fixed in the model contract before comparable 53°C/75°C/90°C results are claimed.
+- **P1 workflow gap:** no selected-existing-conductor voltage-drop mode; current flow only automatically selects a metric area. Add minimum-size-by-drop and selected-conductor checker as two separate tasks.
+- **P1 input/UX finding:** “I know Watts” and “Power + PF” enter the same calculation path. Depending on switching order, DC Power+PF can show a PF field that the DC equation ignores. Consolidate modes and make PF visibility/validation deterministic.
+- **P2 accuracy boundary:** current AC voltage-drop equation is resistance-only; no reactance or power-factor-angle term. This is disclosed in page content, but result/labels must not imply full AC impedance accuracy. R/X precision belongs to a separately validated scope.
+- Regression gaps added to the report: PF boundary validation, DC PF visibility, AWG/KCMIL mapping/boundaries, temperature corrections, exact AC voltage-drop fixtures, selected-wire mode, metric/AWG correspondence and R-only disclosure.
+- Added a proposed implementation order, but no code or tests changed. This is a read-only audit. No page copy, metadata, sitemap, main branch, merge or production deployment changed. Coding remains unauthorized pending user's review/approval.
