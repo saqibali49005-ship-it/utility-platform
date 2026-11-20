@@ -908,3 +908,61 @@ Required regression cases additionally include every AWG/KCMIL boundary and the 
 3. Option A is technically feasible as a bounded voltage-drop-only product, but the final feasibility decision still needs the live SERP/interactive competitor evidence, the material/resistance data choice, and the user's review/approval of the proposed scope.
 
 **Status:** Option A feasibility is now materially specified; competitor gate remains **BLOCKED / NOT PASSED**. This addendum is documentation/research only. No calculator code, page copy/metadata, sitemap, main branch, merge or production deployment was changed.
+
+
+## Addendum — User-supplied competitor interfaces and Google SERP screenshots (20 November 2026)
+
+### Evidence received
+
+The user supplied ten mobile screenshots in this conversation: seven competitor calculator interfaces and three Google search-result pages. These are retained in the conversation as user-supplied visual evidence; no claim is made that the screenshot files are stored in GitHub.
+
+### A. Competitor interface observations
+
+The following are **visible interface / feature observations only**. In the supplied calculator screenshots, required fields are blank or at defaults and output panels are empty/placeholders; they do **not** show completed custom calculations.
+
+| Competitor | What the supplied screenshot visibly shows | Evidence category |
+|---|---|---|
+| WireSizeCalculator.net | Voltage, amperes, phase, insulation, conductor material, installation method, voltage-drop target and distance; result rows for wire size and voltage at max drop; separate explanatory sections about conductor sizing, voltage drop and motors | Feature / interface inspection; no submitted result |
+| Calculator.net | Tabs for NEC data, estimated resistance and custom/other impedance; wire material and size, conduit material, power factor, voltage, phase, conductors, one-way distance and current | Feature / interface inspection; fields show example/default values but no captured calculated result |
+| Omni Calculator | DC/AC single-phase or AC three-phase, source voltage, allowable drop, copper/aluminium, current, one-way distance, maximum wire temperature; result fields for cross-sectional area and diameter | Feature / interface inspection; no captured calculated result |
+| Encore Wire | Two separate stages: Step 1 conductor size with current-carrying conductor count, construction, continuous/non-continuous load, ambient and termination temperature, OCPD setting; Step 2 voltage-drop calculation using voltage, phase, distance, current and selected conductor size | Feature / workflow inspection; both result areas empty |
+| Southwire Re³ | Residential mode, AC/DC current selector, length units, phase, conductor material, installation choice, and a calculator selector including Minimum Conductor Size; page text says sizing is constrained by voltage drop and NEC ampacity and uses AWG/KCMIL | Feature / interface inspection; required numeric inputs/results not captured |
+| Busybusy | Units, voltage, maximum amps, phases, insulation, conductor material, installation, allowable voltage drop and distance; output panel for wire size and voltage at max drop | Feature / interface inspection; no submitted result |
+| Paige Connected | Source-voltage choices, phase, amps, one-way distance and allowable voltage drop; copper and aluminium result columns; page description narrows the visible use case toward pump applications | Feature / interface inspection; result columns empty |
+
+### B. Google SERP screenshot observations
+
+The three Google screenshots show the following visible search-result sequences. This is a transcription of the user's screenshots, **not** a claim about permanent or nationwide rank positions:
+
+1. Query: `electrical wire size calculator`
+   - A Google AI Overview appears before the organic list.
+   - First visible organic entries: Paige Electric, WireSizeCalculator.net, Southwire Re³.
+   - Lower visible organic entries include Nassau National Cable and Batteries in a Flash.
+2. Query: `wire size calculator`
+   - Visible organic sequence: Paige Electric, Southwire Re³, Omni Calculator, Batteries in a Flash, Explorist.life, Nassau National Cable, WireSizeCalculator.net and FarOutRide.
+   - A Google AI Overview appears between the first two organic entries and Omni Calculator.
+3. Query: `wire size calculator voltage drop`
+   - First visible organic entries: Southwire Re³, Encore Wire and Calculator.net.
+   - Lower visible entries include Cerrowire, Blue Robotics, Paige Electric, WAC Lighting and Unbound Solar.
+   - A Google AI Overview and People Also Ask block are also visible.
+
+**Important capture qualification:** Google is visible in the browser address bar, but the screenshots do not show a confirmed search-country setting, US location setting, date stamp, or a reproducible clean-browser/search-personalization context. The visible order is useful user-supplied live SERP evidence and competitor discovery, but it is **not certified as a US-specific or nationwide Google ranking capture**. Do not translate these visible positions into a universal rank claim.
+
+### C. New intent/product implications
+
+- The broad `wire size calculator` screenshot shows a mixed field: broad wire-size pages, Southwire, an Omni tool and specialist DC/solar resources. Different result types cover different user intents; they are not interchangeable.
+- The `electrical wire size calculator` screenshot places Paige, WireSizeCalculator.net and Southwire in the first visible organic entries. Paige's visible description focuses on pump applications; that makes its generic title/search presence different from a broad general-purpose product claim.
+- The `wire size calculator voltage drop` screenshot has Southwire, Encore and Calculator.net among the first three visible entries. This reinforces the need to make the search intent and product promise specific and truthful.
+- The screenshots support the previously recommended Option A boundary: a transparent voltage-drop tool should distinguish “minimum size by voltage drop” from code-assisted final conductor selection. They do not prove numerical accuracy or competitor output parity.
+- Southwire and Encore have visibly distinct workflows: Southwire exposes calculation modes and says its sizing considers voltage drop and NEC ampacity; Encore separates conductor ampacity/breaker selection from a second voltage-drop step. This is a workflow distinction, not proof that either always returns a correct result for every installation.
+- WireSizeCalculator.net and Busybusy show multiple installation / insulation inputs; Calculator.net distinguishes NEC data from estimated/custom resistance; Omni exposes conductor temperature. These are useful items for the final feature-gap matrix.
+
+### D. Updated gate status
+
+- **Competitor discovery and interface inspection:** materially strengthened by the seven supplied page screenshots.
+- **Live SERP:** screenshots now provide observed result sequences for three exact queries, but US location/region is unconfirmed; the target-US live SERP gate therefore remains **not fully passed**.
+- **Live interactive submissions:** still outstanding. None of the supplied competitor screenshots captures a completed custom result. Do not label them as live custom submissions.
+- **Source implementation:** unchanged. No calculator code, page copy/metadata, sitemap, main branch or production deployment was changed by this documentation update.
+- **Next research step:** obtain a US-located, reproducible SERP capture (with market context noted) and complete same-input live calculator submissions against the most relevant available competitors when a permitted free browser route is available. If a competitor cannot be submitted, record the exact access limitation and keep that cell unverified.
+
+**Status:** screenshot evidence recorded; competitor gate remains **BLOCKED / NOT PASSED**. No coding authorization is implied.
