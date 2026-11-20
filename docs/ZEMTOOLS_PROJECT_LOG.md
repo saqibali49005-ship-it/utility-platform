@@ -94,7 +94,7 @@ Full PWA/offline conversion is **POSTPONED**. It is technically possible but not
 
 ## 4A. New-tool keyword ownership, SERP snippet and competitor-quality gate — MANDATORY
 
-This gate applies to every new tool and every material rebuild, regardless of category.
+This gate applies to every new tool and to every existing-tool change that adds, removes, changes, replaces, or materially repairs calculator/tool functionality, regardless of category. Minor copy-only or metadata-only edits may use the narrower relevant review, but must not be used to sidestep a known functionality gap.
 
 ### A. One query intent, one canonical owner page
 1. Before coding, write a keyword-to-URL map: one primary query/intent cluster, one intended canonical tool URL, closely related secondary queries, and the reason the intent belongs to that tool.
@@ -115,8 +115,8 @@ This gate applies to every new tool and every material rebuild, regardless of ca
 4. Check length/display fit and readability, then freeze the chosen launch snippet for an observation period. Do not casually change it after launch. Reopen only when sufficiently complete GSC evidence shows a meaningful CTR/intent problem or the user requests a review; record what changed and why.
 5. Google may rewrite title links or snippets using page content and query context. A careful snippet can improve clarity and click appeal, but CTR and Google's displayed wording cannot be guaranteed.
 
-### C. Top-10 competitor and best-in-class product gate
-1. Recheck the current target-query SERP, not just an old saved list. Distinguish organic pages from apps, videos, directories and community discussions. Include capable direct competitors outside the displayed top ten if relevant.
+### C. Top-10 competitor and best-in-class product gate — NEW TOOLS AND EXISTING-TOOL FUNCTIONALITY CHANGES
+1. Recheck the current target-query SERP live for the target market (United States unless the user approves another market); never substitute GSC average position, stale screenshots, or old saved rankings for a live SERP check. Identify the actual organic results and distinguish them from apps, videos, directories, ads and community discussions. Fully open and practically test, at minimum, the current organic positions 1, 2 and 3. Inspect the rest of the top 10 and stronger specialist competitors where accessible. If the live SERP or competitor tools cannot be accessed, mark the gate BLOCKED; do not pretend the research is complete.
 2. Inspect all available top-ten competitors and the strongest specialist tools. Record page/product type, intended query, inputs, formulas and assumptions, outputs, modes, edge cases, explanations, sharing/export, mobile usability, speed/friction, accessibility and privacy where visible.
 3. Build a feature-gap matrix and use repeatable common test inputs wherever comparison is possible. Mark features as observed, not observed, unverified or not applicable. Do not invent competitor keyword ranks, traffic, backlinks or weaknesses.
 4. Do not treat a small brand, low authority score or one weak search result as proof that the opportunity is easy. A defensible opportunity needs a real user-serving gap or a materially better workflow.
@@ -129,6 +129,21 @@ This gate applies to every new tool and every material rebuild, regardless of ca
 - Browser tests cover the real user workflows, all controls, results, reset/copy/share, keyboard/accessibility basics, mobile and desktop layouts, no horizontal overflow, and no console errors introduced by the tool.
 - SEO regression tests cover title, description, social metadata, H1, canonical, robots, structured data, sitemap, direct internal links, selected category placement and query-owner separation.
 - Run repository-wide regression checks and inspect the isolated preview before asking for approval. Production remains untouched until explicit approval.
+
+### E. Password-protected STOP-WORK gate — MANDATORY, NO SILENT BYPASS
+
+This rule protects the competitor-analysis and feasibility gate in Sections 4A(C) and 4C. It applies to every new tool and every material functionality improvement, rebuild, or repair to an existing tool.
+
+1. **Default rule: STOP before coding.** Do not start implementation, create a page, change calculator logic, or materially extend an existing tool until the live competitor review and written feasibility report are complete and the user has approved the proposed scope.
+2. **No implied bypass.** Words such as "go", "approved", "continue", "do it", or general permission to build do not waive competitor analysis. The assistant must not silently skip the gate because of time pressure, tool limitations, prior discussion, or an assumption that the feature is simple.
+3. **When the requested path would skip the gate:** stop and explicitly ask the user for the confidential ZemTools override code. Do not reveal, repeat, hint at, or print the expected code in chat, GitHub, PRs, issues, logs, reports, source code, or public project files.
+4. **Validation source:** the confidential override code is stored separately in the user's private ChatGPT Library at `/ZemTools Private/ZEMTOOLS_PRIVATE_OVERRIDE_CODE.txt`. It is deliberately not written into this public GitHub repository. Before honoring a bypass, retrieve that private record and compare the exact code supplied by the user. The user must provide it in the current conversation in response to the request. Do not accept a guessed, partial, paraphrased, or merely remembered value.
+5. **Failure behavior:** if the code is absent, incorrect, or the private reference cannot be accessed and verified, the gate remains LOCKED. Explain the blocker and continue only with competitor research, feasibility work, or other non-coding tasks that do not violate the gate.
+6. **Scope of a valid override:** a correct code authorizes skipping only the competitor-analysis/feasibility gate for the specific tool and task the user explicitly identifies. It does not authorize production changes, merging, deployment, skipping formula/logic tests, browser QA, preview review, security checks, or any other separate approval requirement. Obtain explicit approval for those steps as already required by this master plan.
+7. **Confidentiality:** never expose the code or store it in this public repository. If the private reference is unavailable in a future session, do not infer the value from an old conversation or bypass the gate; ask the user to restore/re-enter the code through the private process.
+8. **Existing tools are included.** If an existing tool has a functionality gap and a proposed fix would skip current competitor testing and feasibility review, the same STOP-WORK and code-validation process applies. No exception is made merely because the page already exists.
+
+**Enforcement test before every tool task:** Ask internally: "Have I completed and documented a current live-SERP review of the leading competitors' actual tools, verified the feature/formula gaps, and obtained the user's approval?" If no, coding remains blocked unless a valid, task-specific override is requested by the user and verified under this section.
 
 ## 5. Suggested 90-day roadmap — experiment, not automatic task list
 
@@ -2390,3 +2405,273 @@ This section supersedes the earlier in-progress notes above. It records the fina
 - **Phase 1 implementation and isolated-preview validation are complete.**
 - This is not production approval. No production merge or deployment has occurred.
 - Next release step is user review of the exact isolated preview and explicit approval. Until then leave PR #118 open and leave `main` and `zemtools.com` untouched.
+
+
+## 2026-11-20 — Repository privacy hardening and security audit
+
+### User decision and completed changes
+- User explicitly decided that the ZemTools source repository should not be publicly visible; the public website must remain accessible at its domain while source files remain private.
+- Repository `saqibali49005-ship-it/utility-platform` was changed from Public to **Private** by the user.
+- Verified through GitHub repository metadata after the change: `visibility = private`.
+- Cloudflare Workers & Pages GitHub App repository access was changed by the user to **Only select repositories**, with `utility-platform` selected. This is consistent with the connected installation's selected-repository scope; do not assume other Cloudflare access has been removed.
+- ChatGPT/OpenAI GitHub App access was also changed by the user to **Only select repositories**. The connected installation metadata reports `repository_selection = selected`, and its repository listing returns only `saqibali49005-ship-it/utility-platform`.
+- Cloudflare Pages project `zemtools-live` remains configured with GitHub source `saqibali49005-ship-it/utility-platform`, production branch `main`, production deployments enabled, preview deployments enabled, and custom domain `zemtools.com` active.
+- User manually checked the live site and reported it was working normally after the privacy change. This is a user-reported live check, not a new post-change production deployment verification.
+- No website source, DNS, production deployment, PR merge, or other production change was made during this privacy workflow.
+
+### Read-only security audit findings
+- GitHub repository visibility was re-verified as Private.
+- GitHub connected installation reports selected repository access; the selected repository list contains only `utility-platform`.
+- Cloudflare account member endpoint returned one accepted member with the Super Administrator role. This is an account-level membership snapshot, not a full inventory of every possible external authorization path.
+- Cloudflare account-owned API token list returned zero entries. User-level API token inventory could not be retrieved because the connected OAuth scope does not cover that endpoint; do not infer that no user-level tokens exist.
+- Cloudflare account-wide `enforce_twofactor` setting returned `false`. This indicates account-wide enforcement is not enabled; it does not prove whether the owner's individual login already has 2FA.
+- GitHub `main` branch metadata reports `protected = false`. The detailed branch-protection endpoint was not accessible to the connected integration, so no deeper ruleset/branch rule claims are made. The private repository's current plan also returned a GitHub API limitation for repository rulesets; do not claim branch protection is available on the current plan.
+- Current main-branch file tree contained 149 files and no obvious secret-like filenames. Common credential-path history searches (.env variants, credentials.json, secrets.json, id_rsa, service-account.json, cloudflare.env) returned no commits. This is a limited filename/path check, **not** a complete historical secret scan or proof that no secret was ever exposed.
+- The repository's Cloudflare production workflow references `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` through GitHub Actions Secrets rather than embedding token values in the workflow text. No secret values were retrieved or printed.
+- No collaborator list, complete fork inventory, full Git history secret scan, Cloudflare user-level token inventory, or personal-login 2FA state was verified in this audit. Keep these as open checks, not assumed clean.
+
+### Security recommendations / next steps
+1. User should inspect GitHub repository access at `https://github.com/saqibali49005-ship-it/utility-platform/settings/access` and confirm no unknown collaborator/team has access.
+2. User should enable and verify personal GitHub 2FA at `https://github.com/settings/security`.
+3. User should enable and verify Cloudflare login 2FA at `https://dash.cloudflare.com/profile/authentication`.
+4. Review Cloudflare user-level API tokens manually in the Cloudflare profile dashboard; rotate/revoke only after identifying their purpose and dependencies.
+5. Add a suitable `.gitignore` covering environment files and local secrets in a future reviewed change; do not make this a direct production edit.
+6. Consider a full secret-scanning/history review and branch protection/plan options before claiming the repository is fully hardened.
+7. Do not delete old public forks or rotate credentials blindly. First establish what exists and whether any credential was actually exposed; rotate exposed secrets promptly if found.
+
+### PR #121 — current status and handover
+- PR #121: `Add password-protected competitor gate and stop-work rule`.
+- URL: `https://github.com/saqibali49005-ship-it/utility-platform/pull/121`.
+- At this checkpoint PR #121 is **OPEN, not merged**, and GitHub's latest PR metadata check reports it mergeable.
+- Head branch: `docs/competitor-gate-override-lock-2026-11-20`; base: `main`.
+- The PR contains documentation-only changes. In the 2026-11-20 audit update, a second Markdown file was added at `docs/research/WIRE_SIZE_CALCULATOR_COMPETITOR_AUDIT_2026-11-20.md`; consult current GitHub PR metadata for up-to-date file/stat totals. The diff extends the live top-10 competitor gate to existing-tool functionality changes and adds the mandatory password-protected STOP-WORK / no-silent-bypass rule.
+- The confidential override value is deliberately excluded from GitHub, PR text, and this log. It remains in the separate private Library reference. Never reproduce it in public project material.
+- Cloudflare reported a successful PR preview deployment for the PR head. This is a preview only; it is not production approval.
+- User returned to PR #121 after the privacy/security workflow. Next action: review PR #121's exact diff and preview against the user's intent, then explain the implications and ask for explicit merge approval. Do not merge without approval.
+- No merge, production deployment, or main-branch change is authorized by this entry.
+
+
+## 2026-11-20 — Wire Size Calculator US competitor and product-gap audit
+
+### Scope and sources
+- User authorized an audit of the existing Wire Size Calculator, not an implementation.
+- Canonical page reviewed: `/wire-size-calculator/`; source: `wire-size-calculator/index.html`; current browser suite: `tests/wire-size-calculator.browser.mjs`.
+- Reviewed a US-targeted search-result sample for `wire size calculator` and a second sample for `electrical wire size calculator voltage drop ampacity`. These samples are for competitor discovery, not a definitive location-personalized Google ranking report.
+- Opened and inspected live competitor calculator pages and their visible controls/method descriptions: Paige Connected, Southwire Re³, Explorist.life, Omni Calculator, AmpSizer, EleCalculator, Wire & Watts, Encore Wire, VoltageDropSolver and WireGaugeCalc.
+- US GSC window: **2026-10-21 through 2026-11-19**, United States filter; supplementary country aggregate excludes Pakistan. The connected trial could not retrieve more than the last 30 days. Wire Size page: 260 US impressions, 0 clicks, 0% CTR, average position 70.3. The 80 returned US query rows for this page contained no clicks; query-level examples and details are preserved in the report. These low-volume data do not prove a formula defect.
+- GA4's returned custom tool dimensions `tool_name`, `tool_path` and `action_type` were `(not set)` for standard events. No reliable Wire Size completion/click rate was available from this pull.
+
+### Verified product findings
+- Current ZemTools page is a simplified resistive voltage-drop sizing calculator. It supports DC/single/three-phase, amp or watts input, voltage, one-way length, copper/aluminium and a voltage-drop target; it returns metric cross-section, approximate AWG, drop, load voltage and loss.
+- Source uses fixed copper/aluminium resistivity values, a metric conductor list capped at 240 mm², and an AWG display map capped at 4/0. It uses a simplified resistance-based voltage-drop formula and does not model AC reactance.
+- The page already discloses that voltage-drop sizing alone is not final cable selection and lists further checks (ampacity, insulation temperature, installation method, protection, short-circuit withstand and applicable electrical code).
+- The source has no NEC ampacity lookup, continuous-load adjustment, ambient/conductor-count derating, cable construction selection, terminal-temperature basis, breaker/OCPD check or motor/service-specific method.
+- Existing browser tests contain 10 named checks, including length conversion, Cu/Al, 3-phase current/power loss, oversized limits, negative/zero length and mobile overflow. They do not independently validate U.S. NEC branch-circuit acceptance examples, temperature/reactance cases or KCMIL sizing.
+- No proven arithmetic bug was identified from this source review. This is a product-scope/search-intent gap, not a confirmed calculation failure.
+
+### Competitor findings
+- Several broad US electrician-focused tools separately check ampacity and voltage drop and recommend a size satisfying both (e.g. Southwire Re³, Wire & Watts, AmpSizer, EleCalculator and Encore).
+- Specialist competitors target narrower use cases: Paige for pump/landscape/agriculture; Explorist.life for RV/marine/solar DC.
+- Competitors also have declared exclusions and different data editions. Do not copy their feature claims without validating formulas, source tables, edition, licensing and exclusions.
+- NFPA's official listing currently identifies **NFPA 70 / NEC 2026 as the current edition**. Local adoption/amendments can differ. A future NEC-based ZemTools product must have verified/licensed data, explicit edition and jurisdiction caveats; 2023/older competitor datasets must not silently be treated as 2026.
+- Four source-derived ZemTools formula scenarios were calculated and recorded in the research report. These are source-code calculations, not live competitor browser tests.
+
+### Main product decision
+- High-priority review is warranted because the generic US `Wire Size Calculator` positioning is broader than the current voltage-drop-only calculation.
+- Two possible directions were documented, neither approved:
+  1. Narrow and clarify the product as a Voltage Drop Wire Size Calculator; or
+  2. Consider a broader U.S. ampacity + voltage-drop sizing workflow only after the 2026 NEC data/licensing and expert validation path is established.
+- No implementation choice has been made. No code/SEO/page/sitemap change is authorized by this audit.
+
+### Mandatory outstanding gate / release boundary
+- The top three US-targeted sample pages (Paige, Southwire, Explorist.life) were opened and their published controls/methods inspected.
+- Same-input interactive browser submissions against the top three were **not completed**: Firecrawl browser-interaction call failed because the connected service had insufficient credits. No competitor output comparison is claimed. The top-10 gate is therefore **BLOCKED / NOT PASSED**; ordinary `Go` does not authorize coding.
+- Next step: finish the live same-input competitor tests when browser interaction is available; re-confirm the live US SERP in a normal browser; choose product scope; then provide a written feasibility/specification for user approval.
+- Full evidence and feature matrix: `docs/research/WIRE_SIZE_CALCULATOR_COMPETITOR_AUDIT_2026-11-20.md`.
+- No main-branch change, no merge, no preview build, no production deployment and no code change occurred for this audit.
+
+
+### 2026-11-20 — User-supplied Wire Size Calculator competitor URLs
+- User supplied keyword-grouped Google US competitor links: primary `wire size calculator` (Paige Electric, WireSizeCalculator.net, busybusy) and secondary `electrical wire size calculator` (Southwire Re³, Calculator.net, Encore Wire), plus Nassau National Cable as an additional comparator. Seven unique pages after de-duplicating Paige and Southwire.
+- Read-only page/formula/feature inspection completed for all seven unique URLs. Key distinctions: Southwire combines voltage-drop and NEC ampacity limits, offers minimum-size / maximum-distance / voltage-drop modes, AC/DC, conductor temperature modes and parallels; Encore uses a two-step ampacity/breaker then voltage-drop workflow; Calculator.net supports NEC resistance/reactance or custom impedance but calculates drop for a selected wire; busybusy offers metric/imperial, insulation/install choices and voltage-drop sizing but recommends verifying ampacity separately; Paige and Nassau are simpler published circular-mil sizing tools; WireSizeCalculator.net offers a wider cluster of separate and advanced ampacity/voltage-drop/motor/ground tools.
+- The comparison strengthens the product-scope gap already identified: current ZemTools is a simplified voltage-drop estimator and does not implement code-table ampacity, breaker/OCPD, temperature/conductor-count/installation corrections, AC reactance or parallel conductor sizing. No proof of a mathematical defect was established by this page-level review.
+- Important caveat: same-input live Calculate submissions were **not** performed; direct page inspection does not establish returned outputs. Exact Google US position order was not independently re-verified. User-provided list ordering is preserved as unverified input.
+- Competitor gate remains **BLOCKED / NOT PASSED**. No code, SEO, metadata or sitemap changes; no merge or production deployment. No implementation is authorized. Detailed supplement is in `docs/research/WIRE_SIZE_CALCULATOR_COMPETITOR_AUDIT_2026-11-20.md`.
+
+
+### 2026-11-20 — Wire Size benchmark protocol and product blueprint
+- Added a repeatable six-case benchmark set (baseline AC, long run, three-phase, low-voltage DC, ampacity correction stress, AC impedance case) and explicit compatibility notes. These are prepared test inputs, **not** competitor Calculate results.
+- Rechecked accessible page evidence for Paige, busybusy, Calculator.net and Encore. Paige's fixed voltage/phase controls and motor-load guidance; busybusy's units, insulation, conductor and installation choices; Calculator.net's NEC/resistance/custom impedance modes; and Encore's two-step ampacity/breaker then voltage-drop process are recorded with limitations. Fresh direct retrieval timed out on Southwire and WireSizeCalculator.net, so this recheck does not claim fresh live-UI inspection for those two.
+- Added a technical product blueprint: quick voltage-drop path; separately validated US code-assisted AC path; separate DC/solar path; AC impedance support; explicit governing constraint; calculation traceability and exclusions.
+- Feasibility judgement: bounded voltage-drop parity is technically achievable in principle; wider US code-assisted sizing carries significantly higher data/licensing/expert-validation requirements. Architecture should separate simple and advanced calculation paths rather than merge unsupported assumptions.
+- No competitor Calculate submissions were completed. No numerical parity claim, ranking promise, implementation approval, code edit, SEO edit, main-branch write, merge or production deployment.
+- Competitor gate remains BLOCKED / NOT PASSED until practical same-input outputs and exact live US SERP order are verified and the user approves a written build scope.
+
+
+### 2026-11-20 — Extended Wire Size specialist benchmark and source-code review
+- Expanded specialist comparison beyond user-supplied keyword result pages to WireSizes.com, NovaCalculator, AmpWireSize, Galco and WireGauge.app. Useful differentiators observed in indexed source material include modular tools, published methodology/source/edition, independent ampacity and voltage-drop calculations, and explicit “which limit governs?” explanations.
+- Verified NFPA currently labels NEC 2026 as the current edition, but the ESFI June 2026 map shows different editions and local adoption across U.S. jurisdictions. NFPA copyright guidance says reproducing standards' tables/figures/text requires permission. Any NEC-based dataset therefore needs legal/data-rights review, edition/jurisdiction selection and qualified technical validation before build/marketing.
+- Audited current `wire-size-calculator/index.html` on main (same blob SHA on audit branch). Confirmed metric list 1–240 mm², AWG label list only 20 through 4/0, fixed Cu/Al resistivity, resistance-only drop model and disclosed unsupported ampacity/temperature/reactance/protection checks.
+- Identified a **candidate source-level PF input validation defect**: blank PF is silently defaulted to 1 because of the `Number(pf) || 1` fallback; out-of-range values are clamped. The second `Power + PF` option shares the watts path and may show an unused PF input in DC mode. No browser regression was performed, so this is a source finding pending test.
+- AWG labels are a next-in-list approximation from metric area, not an independent U.S. standard size calculation; all metric sizes above 107.2 mm² collapse to `4/0+`, with no KCMIL ladder. Recommended U.S. mode should directly use a validated AWG/KCMIL ladder.
+- Calculated four ZemTools-only examples from source formulas; clearly labelled as internal model calculations, not competitor outputs. A published Nova example illustrates that numerical comparison must match actual conductor size and resistance temperature basis; differing outputs are not automatically formula defects.
+- Rechecked existing browser suite: 10 tests exist; PF blanks/bounds, AWG boundaries/KCMIL, AC reactance, temperature, parallel conductors and real mobile interaction are not covered.
+- Feasibility assessment: bounded, transparent voltage-drop tool with proper metric and U.S. AWG/KCMIL paths is feasible in principle. Broader code-assisted sizing is a separate high-validation, licensing/data/jurisdiction project. No implementation authorized.
+- Same-input live competitor submissions remain outstanding; gate stays BLOCKED / NOT PASSED. No source changes, SEO/content changes, main-branch writes, merge or production deploy.
+
+
+- Fresh Google organic SERP verification attempted for the 3 target US/English queries through the connected SEO project, but all queries returned `INSUFFICIENT_CREDITS`. User-provided ranking URLs remain the audit set; exact current Google positions are not independently confirmed. Broad web index results and direct page reads are not represented as a verified personalized Google SERP.
+
+
+### 2026-11-20 — Fresh Wire Size competitor cross-check and verification blockers
+- Added current indexed specialist references: WireGauge.app (U.S. wire size + voltage-drop pages), EleCalculator (load/breaker/ampacity/ambient/drop sequence), SiteReckoner (published 40 A / 240 V / 120 ft example), Wirewright App, and Southwire's separate Re³ Voltage Drop and Building Wire Selector tools.
+- Reproduced three same-input comparisons against Paige's **published equation** (120 V/20 A/50 ft; 240 V/50 A/150 ft; 480 V three-phase/67 A/250 ft). These are hand-calculated from the competitor's documented K constants and the ZemTools source, **not live competitor form results**. Paige specifies a 127°F copper constant while ZemTools uses a fixed 20°C resistivity constant; direct accuracy verdict is not supported.
+- Additional published SiteReckoner example (40 A, 240 V, 120 ft, 3%) was compared with the ZemTools source calculation. The difference (SiteReckoner 6 AWG / 4.72 V / 1.97%; ZemTools 10 mm² / approx next-larger 6 AWG / 5.0446 V / 2.1019%) is not a proven defect because conductor-size and resistance-temperature bases differ.
+- New specialist evidence strengthens the recommended architecture: retain a transparent voltage-drop-only path, and make any broader NEC-aware ampacity + drop engine a distinct mode with separate standard AWG/KCMIL tables, table provenance, validated exclusions and a clearly identified governing constraint.
+- Current access recheck: OpenSEO project has only 1 credit remaining while its default live SERP retrieval costs about 5 credits/query; Firecrawl balance is −11 credits; direct Google SERP URL could not be opened in the available web reader; container-side DNS also failed. Thus exact current Google US top-three/top-ten positions and same-input live form submissions remain unverified.
+- Competitor gate remains **BLOCKED / NOT PASSED**. Formula-based reproductions and public page reads do not count as live competitor submissions. No coding, content/metadata, sitemap, main branch, merge, preview build or production deployment has been performed for this task. The detailed report addendum is in `docs/research/WIRE_SIZE_CALCULATOR_COMPETITOR_AUDIT_2026-11-20.md`.
+
+
+### 2026-11-20 — Fresh U.S. wire-size competitor discovery and feature recheck
+- Added current search-discovery sources and page-level evidence for WireSizes.com, ElectricalToolbox, VoltDrop.app, Southwire Re³, Calculator.net, Busybusy, Encore Wire and Paige Electric. This is product/methodology discovery, **not verified Google US rank order**.
+- Important distinctions: WireSizes advertises a broad NEC 2023 calculator suite; ElectricalToolbox describes a separate suite on NEC 2020; VoltDrop has distinct voltage-drop, wire-size and max-distance paths plus a separately linked ampacity tool; Southwire Re³ exposes 60/75/90°C modes, AC/DC, parallel sets, three calculation modes and an additional Building Wire Selector; Calculator.net supports NEC resistance/reactance, estimated resistance and custom impedance modes; Busybusy says to verify ampacity after its drop-based sizing; Encore separates conductor/ampacity from voltage-drop steps and discloses its table basis/exclusions; Paige is a pump/landscape/agriculture-focused tool with published 127°F K constants and motor-current notes.
+- Google US personalized/current exact rank order remains unverified: direct Google gl=us URL inaccessible through web reader; OpenSEO project has 1 credit remaining and default SERP call costs about 5 credits; no project rank tracker exists. Do not call web search result order a verified Google rank.
+- Live same-input competitor form submissions remain blocked: Firecrawl balance previously checked at −11 and its exhausted-credit response directed no retries with altered parameters. This research pass did not submit forms and does not claim competitor output parity.
+- Updated competitor audit accordingly. Gate remains **BLOCKED / NOT PASSED**. No code, SEO metadata/content, sitemap, main branch, merge, preview build or production deployment made.
+
+### 2026-11-20 — Free-path numerical benchmark against published competitor examples
+- Used only free web search/page reading and manual arithmetic; no OpenSEO or Firecrawl credits were used/replenished.
+- Shared U.S. example (120 V, single phase, 20 A, 100 ft one-way, copper, 3%): AmpSizer publishes a 12 AWG example at about 7.9 V / 6.6% and says 8 AWG is the smallest size meeting both its ampacity and drop constraints. RoughInCalc's indexed sample/table gives the same approximate 12 AWG result and lists 8 AWG at 2.59% drop. JobVolt's public NEC Table 8 page lists 75°C stranded Cu resistances: 12 AWG 1.975 Ω/kft, 10 AWG 1.243, 8 AWG 0.781.
+- ZemTools source formula for that input calculates minimum 5.8386 mm², selects 6 mm², and reports 3.5032 V / 2.9193% under its fixed 20°C resistivity model; the approximate cross-reference maps 6 mm² to 8 AWG, but actual 8 AWG area is 8.37 mm². This is a standards/resistance-basis and ladder distinction, not proof of an arithmetic defect.
+- Shared DC illustration (12 V, 15 A, 20 ft one-way): WireGauge publishes 10 AWG at about 0.74 V / 6.2%, says 8 AWG is 3.89% and 6 AWG is 2.46% against a 3% target. ZemTools source formula for 3% selects 10 mm² and calculates 0.3153 V / 2.6274% using fixed 20°C resistivity; 10 mm² is merely shown as approximate 6 AWG (actual AWG 6 area 13.3 mm²). Do not read these different table bases as a direct formula parity pass/fail.
+- Free browser reader cannot submit interactive forms; direct Google US URL remains inaccessible; general web search is not verified Google rank order. OpenSEO has only 1 credit versus ~5/query; Firecrawl balance is negative and no browser retry was made after its stop instruction.
+- Full new calculations and limitations recorded in the research report. Gate remains BLOCKED / NOT PASSED. No calculator code, content/metadata, sitemap, main branch, merge, preview or production change.
+
+### 2026-11-20 — Direct free-reader review of supplied competitor pages
+- Directly inspected accessible public page contents for Paige, busybusy, Calculator.net, Encore Wire and Southwire Re³ using the free web reader. WireSizeCalculator.net timed out on this new exact-URL attempt; prior page-level notes remain documented.
+- Confirmed distinctions: Paige is pump/agriculture-focused, with 127°F K constants and motor 125% current guidance; busybusy offers insulation/install selections but explicitly tells users to verify ampacity after drop calculation; Calculator.net provides NEC, estimated-resistance and custom impedance modes for selected conductor drop; Encore separates conductor/OCPD and voltage-drop steps and discloses 2017/2020 basis and exclusions; Southwire Re³ has Residential and 60/75/90°C commercial modes, AWG/KCMIL and parallels, plus minimum-size/max-distance/drop modes while stating both voltage drop and NEC ampacity constrain sizing.
+- These are accessible page content and feature observations only; no calculator form was submitted and no exact current Google US ranking was verified. Gate remains BLOCKED / NOT PASSED; code/production unchanged.
+
+### 2026-11-20 — Expanded free-source benchmark cross-check
+- Independent public page examples from AmpSizer, KVCalc and ToolsACE converge on 120 V / 20 A / 100 ft one-way / copper: 12 AWG gives about 7.9 V / 6.6% drop and 8 AWG is the smallest published size meeting 3% (ToolsACE reports about 3.12 V / 2.6%). These are published worked/pre-filled examples, not values submitted during this audit.
+- Recomputed current ZemTools model for the same inputs: minimum 5.8386 mm²; selects 6 mm²; 3.5032 V / 2.9193% using fixed 20°C resistivity. Existing AWG display maps 6 mm² to 8 AWG because that is the first larger lookup area; actual 8 AWG area is 8.37 mm². Future U.S. mode should calculate directly on AWG/KCMIL ladder and not present an approximate cross-reference as an equivalent.
+- Public NEC Chapter 9 Table 8 reproductions show the same example at 75°C: 12 AWG 1.975 ohm/kft → 7.90 V / 6.58%; 10 AWG 1.243 → 4.972 V / 4.14%; 8 AWG 0.781 → 3.124 V / 2.60%. Treat these as public reproductions, not direct licensed NFPA data.
+- Nextritech's published 40 A continuous / 240 V / 100 ft example: 50 A design current (125%), 50 A standard breaker, 8 AWG from ampacity and drop, 6.11 V / 2.55%; stated assumptions include 30°C ambient and <=3 current-carrying conductors. ZemTools source model for the corresponding voltage-drop inputs gives 6 mm², 7.0063 V / 2.9193%, and does not check load continuity, ampacity or breaker.
+- KVCalc's public 12 V DC / 10 A / 20 ft / 10 AWG sample reports 0.50 V / 4.14%, with 8 AWG within 3%, on a 75°C K-factor basis.
+- These are independent reproductions/public examples only, not live form submissions. General web search is not a verified Google US top-ten capture; live Google SERP and live competitor input submissions remain outstanding. Gate stays BLOCKED / NOT PASSED. No code or production changes.
+
+
+### 2026-11-20 — Free-source direct formula reproductions for Paige, Omni and public Table 8
+
+- Reviewed the supplied screenshots for WireSizeCalculator.net and Omni Calculator, and directly inspected current public page text for Paige, Omni, Busybusy, Calculator.net and Encore. Southwire's indexed product page and technical whitepaper were also consulted. No competitor Calculate button was submitted.
+- Paige publishes circular-mil equations and K constants of 11.2 copper / 17.4 aluminium at 127°F (53°C), plus motor sizing guidance (single motor table current ×125%). Reproducing its copper method gives 12,444 circular mils minimum for both 120V/20A/100ft and 240V/40A/100ft at 3%; next AWG is 8 AWG. Formula-derived drop on 8 AWG is approximately 2.714V/2.261% and 5.427V/2.261%, respectively. Paige's input presets do not support the 12V DC test.
+- Omni publishes Ohm/Pouillet-based sizing, a temperature adjustment equation, copper reference resistivity 1.68×10⁻⁸ Ω·m and temperature coefficient 0.00404/°C. At its screenshot's 75°C setting, reproduced minimum areas are about 6.954mm² for the first two tests and 10.431mm² for 12V/15A/20ft DC; next standard AWG cross-references are 8 AWG and 6 AWG. These are formula reproductions, not live result-panel outputs.
+- Reproduced ZemTools' current source for the same three tests: (A) 120V/20A/100ft: 5.8386mm² minimum, selects 6mm², 3.5032V/2.9193%; (B) 240V/40A/100ft: 5.8386mm² minimum, 6mm², 7.0063V/2.9193%; (C) 12V DC/15A/20ft: 8.7579mm² minimum, 10mm², 0.3153V/2.6274%. Metric-to-AWG display remains approximate; actual AWG 8 is 8.37mm² and AWG 6 is 13.3mm².
+- Public 75°C NEC Chapter 9 Table 8 reproductions produce 8 AWG drops of 3.124V/2.603% (Test A) and 6.248V/2.603% (Test B); 6 AWG produces 0.2952V/2.46% (Test C). These public reproductions are not direct licensed NFPA table data.
+- Confirmed distinctions: Calculator.net calculates drop for a selected wire and exposes NEC, estimated-resistance and custom impedance modes; Busybusy explicitly says to verify ampacity separately; WireSizeCalculator.net screenshot likewise tells users to check ampacity after drop sizing; Encore uses a staged ampacity/OCPD then drop workflow; Southwire Re³ describes combined drop/ampacity constraints and three sizing/distance/drop modes.
+- Main implication remains a direct AWG/KCMIL conductor ladder plus visible temperature/resistance assumptions for a US mode, with any code-assisted ampacity workflow kept distinct and independently validated. These calculations are formula reproductions, not actual live form submissions.
+- Competitor gate remains **BLOCKED / NOT PASSED**: interactive outputs and exact current US Google top 3/top 10 remain unverified. No calculator code, page content/metadata, sitemap, main-branch update, merge, preview or production deployment occurred.
+- Research detail: `docs/research/WIRE_SIZE_CALCULATOR_COMPETITOR_AUDIT_2026-11-20.md`, addendum “Free-path direct formula reproductions from the supplied SERP competitors”.
+
+
+### 2026-11-20 — Wire & Watts methodology and public sample cross-check
+
+- Added Wire & Watts as a newly discovered specialist comparator (not claimed as a verified Google US rank). Its page was updated 2026-11-11 and publishes a prefilled 120V/20A/Cu NM-B/50ft example: ampacity minimum 12AWG, 20A breaker, then 10AWG after voltage-drop check, 2.42V / 2.02%.
+- Its published workflow is design-current calculation (125% continuous load), breaker selection, NEC Table 310.16 ampacity in the cable/termination temperature column allowed, then voltage-drop upsizing using NEC Chapter 9 Table 8 resistance. The methodology states <=3 current-carrying conductors, 30°C ambient, NM-B/UF-B 60°C ampacity column, THHN 75°C only with qualifying terminations, and exclusions for extra CCC, hot ambient, motors/services.
+- Reproduced audit Test A from its resistance list: 10AWG Cu at 1.21Ω/kft gives 4.84V/4.03% over 100ft one-way at 20A; 8AWG at 0.764Ω/kft gives 3.056V/2.547%. Combined with its 12AWG ampacity minimum for 20A NM-B, drop check leads to 8AWG for the 100ft case. This is table/methodology arithmetic, not a live form result.
+- Test B needs explicit installation fixtures. At 40A continuous (50A design current), its 60°C NM-B table requires 6AWG (55A column); 6AWG drop at 40A/240V/100ft is about 3.928V/1.637%. With THHN and qualifying 75°C terminations, 8AWG is 50A and its drop estimate is 6.112V/2.547%. Thus original Test B is underspecified for an NEC-aware comparison without cable and terminal assumptions.
+- Public 8AWG Cu resistance reproductions differ: JobVolt 0.781, Zing² 0.778, Wire & Watts 0.764 Ω/kft. Do not average or merge them; future benchmark must pin conductor construction, temperature and data table/edition.
+- Free web search also surfaced Southwire's current page explicitly describing its NEC-constrained AWG/KCMIL modes, Residential and Commercial 60/75/90°C profiles, parallel sets and three separate calculator operations.
+- Live form submissions and exact current Google US top-three/top-ten remain unverified. Competitor gate remains **BLOCKED / NOT PASSED**. No calculator code, page content/metadata, sitemap, main-branch update, merge, preview or production deployment occurred.
+- Report details: `docs/research/WIRE_SIZE_CALCULATOR_COMPETITOR_AUDIT_2026-11-20.md`, “Wire & Watts public methodology and 2026 competitor sample”.
+
+
+### 2026-11-20 — AmpSizer / Nextritech methodology and benchmark fixture refinement
+
+- Fresh public-source review: AmpSizer methodology documents load/design current, NEC Table 310.16 ampacity with ambient and conductor-count corrections, Chapter 9 Table 8 voltage drop, and final selection as the larger constraint. It identifies NEC 2023 data and exclusions (motors/AC, parallel conductors, free-air/direct burial and some reactance/PF cases). Its published 120V/20A/100ft/12AWG sample is about 7.9V / 6.6%, 112.1V at load, and 45ft maximum at 3%.
+- Nextritech's current published US sample confirms 240V/40A/100ft Cu continuous: 50A design current, 50A breaker, 8AWG and 6.11V / 2.55% at 75°C, 30°C ambient and up to three CCC. Its metric path is explicitly voltage-drop-only; US path includes ampacity. This is a published prefilled result, not an audit custom submission.
+- EleCalculator currently describes load basis → breaker review → ampacity → ambient correction → voltage-drop workflow and relevant inputs, but retrieved page content did not expose a numerical prefilled output.
+- Refined benchmark protocol: keep Test A (120V/20A/100ft Cu 3%); split Test B into B1 THHN/75°C qualifying terminals and B2 NM-B/60°C (both 240V/40A continuous/100ft/3%); retain Test C (12V DC/15A/20ft Cu 3%). This prevents installation assumptions from being hidden in an apples-to-apples claim.
+- Added strict evidence categories: live custom submission, published prefilled/worked example, formula reproduction, feature/method inspection. Only live custom submission satisfies interactive test gate.
+- Competitor gate remains **BLOCKED / NOT PASSED**: exact Google US top 3/top 10 and live custom form submissions remain outstanding. No calculator code or production change.
+- Report details: docs/research/WIRE_SIZE_CALCULATOR_COMPETITOR_AUDIT_2026-11-20.md, “AmpSizer, Nextritech and controlled benchmark fixture design”.
+
+
+### 2026-11-20 — Wire Size Calculator Option A feasibility model checkpoint
+
+- Continued from the existing Wire Size Calculator audit; no new tool or separate optimization task was started.
+- Added a documentation-only technical feasibility addendum to `docs/research/WIRE_SIZE_CALCULATOR_COMPETITOR_AUDIT_2026-11-20.md`.
+- Fresh primary/reference checks: NIST Copper Wire Tables for IACS copper resistivity (0.017241 Ω·mm²/m at 20°C) and copper temperature coefficient (0.00393 at 20°C); Southwire Power Cable Installation Guide for DC, single-phase AC and three-phase AC voltage-drop equation structure and the importance of AC reactance/power factor; Southwire Re³ live calculator page for direct AWG/KCMIL sizing and separation of minimum conductor, maximum-distance and voltage-drop modes; Galco engineering reference for formula-derived AWG dimensions, KCMIL conversion and the warning that conductor construction changes actual resistance; NFPA official page for current NEC 2026 edition status.
+- Recommended Option A v1 contract: direct discrete AWG/KCMIL selection; voltage-drop-only sizing and existing-size check; visible resistance/material/temperature assumptions; DC, single-phase and three-phase paths; clear approximation when AC reactance is not modelled; output volts/% drop and load-end voltage; no ampacity, continuous-load, breaker/OCPD, grounding, derating, installation or NEC-compliance claim.
+- Preserved the user's preferred split: Option A is the strong base; Option B stays a separate advanced NEC-aware workflow requiring licensed/traceable code data and qualified technical validation.
+- Added explicit validation rules for AC watts/power factor (0 < PF ≤ 1; no silent blank/zero-to-unity fallback; no PF UI in DC), direct AWG/KCMIL boundary tests, no-supported-size behavior, temperature and length/current monotonicity, and the previously flagged possible PF fallback issue as a candidate requiring a focused browser test—not a confirmed arithmetic defect.
+- Current gates remain outstanding: direct Google US SERP query capture is inaccessible via the current web reader; exact current top-three/top-ten order is not independently verified; live same-input interactive submissions have not been completed. Published examples, formula reproductions and feature inspection do not count as live custom submissions.
+- **No coding authorized or performed.** No Wire Size calculator source, page copy/metadata, sitemap, main branch, merge, or production deployment was changed. User review/approval is still required after the remaining competitor gate and feasibility evidence are complete.
+
+
+### 2026-11-20 — User-supplied Wire Size competitor and Google SERP screenshots recorded
+
+- User supplied ten mobile screenshots: seven competitor calculator interfaces (WireSizeCalculator.net, Calculator.net, Omni Calculator, Encore Wire, Southwire Re³, Busybusy, Paige Connected) and three Google SERP pages for `electrical wire size calculator`, `wire size calculator`, and `wire size calculator voltage drop`.
+- The research report records the visible controls/workflows and transcribes the visible organic result sequences for each query.
+- Screenshot pages are feature/interface inspection only: calculator input screens show blank/default fields and no captured completed result panels. They are not counted as live custom same-input submissions.
+- Google screenshots show user-session result sequences but do not expose a confirmed US search-location setting, date stamp or clean-browser personalization context. They are not represented as verified nationwide/US-specific rankings. The target-US live SERP gate remains outstanding.
+- The screenshot evidence strengthens the Option A product boundary and reveals workflow distinctions: Southwire combines voltage-drop and ampacity constraints in its stated sizing model; Encore separates ampacity/breaker stage from voltage-drop stage; Calculator.net separates NEC data, estimated resistance and custom impedance; Omni exposes conductor temperature; WireSizeCalculator.net and Busybusy expose installation/insulation selectors.
+- Exact visual SERP sequences and limitations are captured in `docs/research/WIRE_SIZE_CALCULATOR_COMPETITOR_AUDIT_2026-11-20.md`.
+- No live competitor calculation results are claimed. No calculator code, page copy/metadata, sitemap, main branch, merge or production deployment was changed. Competitor gate remains **BLOCKED / NOT PASSED**; coding remains unauthorized pending completion of the target-US and same-input competitor tests plus user approval.
+
+
+### 2026-11-20 — User decision: lock competitor benchmark cohort, no location blocker
+
+- User clarified that exact Google country/location is not a prerequisite for identifying or benchmarking the leading wire-size / voltage-drop calculator products. The goal is to make ZemTools' product competitive with, and ultimately better than, the established products repeatedly appearing in the supplied screenshots.
+- Locked primary product-benchmark cohort: Southwire Re³, Omni Calculator, WireSizeCalculator.net, Calculator.net, Encore Wire, Paige Connected and Busybusy. Additional visible references remain in the research report.
+- Do **not** ask the user again whether the supplied screenshots used US or Pakistan Google location as a prerequisite for continuing competitor analysis.
+- Only exact ranking/position claims require market qualification. Until search-region context is independently established, describe the images as the user's observed Google SERP sequence, not certified US-wide ranks.
+- Continue product comparison from visible controls/workflows, methods, formulas, assumptions, outputs, edge cases, mobile operation, clarity, accessibility, privacy, performance and scope. Blank/default screens are not live custom submissions.
+- Do not imply that feature parity guarantees a Google ranking; product superiority and search visibility are related but separate outcomes.
+- This decision supersedes any prior interpretation that uncertain search location blocks product benchmarking. No implementation or production change is authorized by this clarification.
+
+
+### 2026-11-20 — Primary competitor method audit and common Fixture A reproduction
+
+- Continued directly from the locked seven-product benchmark cohort; existing Paige/Omni formula work was not rewritten. Added current method evidence for all seven primary competitors to the canonical audit report.
+- **Southwire Re³:** confirmed official published scope: minimum conductor size, maximum circuit distance and selected-conductor voltage drop; conductor sizing constrained by voltage drop + NEC ampacity; Residential and Commercial 60/75/90°C modes; AC/DC, phase, material, installation, length unit and PF controls; AWG/KCMIL-only; total combined load/run assumptions; no multi-load-per-circuit optimization.
+- **Omni:** confirmed Ohm's law + Pouillet's law area sizing, DC/AC single-phase and AC three-phase formulas, selectable max wire temperature and copper/aluminium resistivity model. It is not a full NEC ampacity/breaker selector.
+- **WireSizeCalculator.net:** clarified it is a toolkit with separate basic ampacity, advanced corrected wire-size, selected-wire voltage-drop and circuit-distance calculators. Its published drop method uses K=12.9 Cu / 21.2 Al at 75°C and circular-mil sizing.
+- **Calculator.net:** confirmed three distinct paths: NEC resistance/reactance data, estimated resistance based on conductor size and custom resistance/impedance. It is a selected-conductor voltage-drop/impedance check rather than an automatic minimum conductor-size engine.
+- **Encore:** confirmed two-step structure: Step 1 code/ampacity conductor and OCPD output with ambient/CCC/terminal/construction assumptions; Step 2 selected-conductor voltage-drop calculation. The published page refers to 2017/2020 NEC data and lists exclusions, so this is not silently treated as NEC 2026.
+- **Paige:** reconfirmed official K-factor basis (Cu 11.2 / Al 17.4 at 127°F), published single-/three-phase circular-mil formulas, 120/240/480V presets and 125% motor-load instruction; retain specialist pump/landscape/agriculture intent.
+- **Busybusy:** confirmed unit, voltage, amps, phase, insulation, conductor, installation, drop and distance inputs; result wire size/load voltage; its published guidance expressly recommends checking ampacity after drop sizing and suggests 1.25× nameplate FLA for machinery. Engine formula remains undisclosed.
+- Ran formula-only common Fixture A (120V, 1-phase, 20A, 100ft one-way, Cu, 3%; fixed 8AWG): Paige model 2.714V/2.261% at 127°F; WireSizeCalculator.net 3.125V/2.604% at 75°C; Omni 2.991V/2.492% at 75°C. All three independently imply 8AWG for 3% when their disclosed models are used. Differences are attributable to the stated resistance/temperature bases; they are not live calculator outputs and do not prove formula parity.
+- Official page text/screenshots still do not provide same-input live results for Southwire, Encore, Calculator.net or Busybusy. WireSizeCalculator.net direct form pages returned 502/time-out through the web reader. No live form submission is claimed.
+- Added a decision: Option A should provide both minimum-size-by-voltage-drop and selected-conductor voltage-drop tasks with explicit model assumptions; maximum-distance may be a later candidate; ampacity/OCPD remains separate Option B.
+- **No coding or production work performed.** Only the audit report and this master log were updated on the existing documentation branch. Live custom competitor testing remains outstanding; the gate is still BLOCKED / NOT PASSED.
+
+
+- Direct browser-route check for competitor form submission: current container has no Playwright/Puppeteer and cannot resolve competitor domains via DNS. Last verified Firecrawl balance was -11 credits. No credit purchase or paid alternative was used. Actual live competitor form submissions remain blocked by execution access; do not present formula reproductions as live outputs.
+
+
+### 2026-11-20 — Read-only implementation audit of current Wire Size Calculator
+
+- Inspected current `main` source `wire-size-calculator/index.html` (blob SHA `ceaf17b7a4898d3a9edde66a8ba2dbb5312ba05e`) and `tests/wire-size-calculator.browser.mjs` (blob SHA `c953211518a7d7824e70ea3748d95fbac9592314`). The page blob SHA is identical on the current documentation branch and `main`; source is unchanged.
+- Existing test file contains 10 checks: canonical/page load, default DC, ft↔m conversion, Cu/Al ordering, single-phase preset, 3-phase I²R loss, 3-phase watts with PF=1, max-size failure, zero/negative length, mobile overflow.
+- **P0 input correctness finding:** current PF function silently maps blank/zero to 1 and clamps out-of-range values to 0.1–1. For 120V single-phase, 1,200W, blank/zero PF returns 10A rather than 12.5A at PF 0.8. Require a valid PF or an explicit user-selected unity assumption; never silently substitute.
+- **P1 U.S. sizing gap:** current recommendation ladder is metric-only (1–240mm²); AWG table is used only to display an approximate label and ends at 4/0. It has no KCMIL ladder. Fixture A at 120V/20A/100ft/Cu/3% produces minimum 5.839mm², selects 6mm² and then labels it “Approx. 8 AWG”; actual nominal 8AWG is 8.37mm². Native AWG/KCMIL selection is required for a U.S.-first product.
+- **P1 temperature gap:** fixed material resistivity constants are used; no temperature input/correction exists. UI copy admits this. This must be resolved or prominently fixed in the model contract before comparable 53°C/75°C/90°C results are claimed.
+- **P1 workflow gap:** no selected-existing-conductor voltage-drop mode; current flow only automatically selects a metric area. Add minimum-size-by-drop and selected-conductor checker as two separate tasks.
+- **P1 input/UX finding:** “I know Watts” and “Power + PF” enter the same calculation path. Depending on switching order, DC Power+PF can show a PF field that the DC equation ignores. Consolidate modes and make PF visibility/validation deterministic.
+- **P2 accuracy boundary:** current AC voltage-drop equation is resistance-only; no reactance or power-factor-angle term. This is disclosed in page content, but result/labels must not imply full AC impedance accuracy. R/X precision belongs to a separately validated scope.
+- Regression gaps added to the report: PF boundary validation, DC PF visibility, AWG/KCMIL mapping/boundaries, temperature corrections, exact AC voltage-drop fixtures, selected-wire mode, metric/AWG correspondence and R-only disclosure.
+- Added a proposed implementation order, but no code or tests changed. This is a read-only audit. No page copy, metadata, sitemap, main branch, merge or production deployment changed. Coding remains unauthorized pending user's review/approval.
+
+
+### 2026-11-20 — Option A v1 engineering specification drafted and saved
+
+- Created `docs/specs/WIRE_SIZE_CALCULATOR_OPTION_A_ENGINEERING_SPEC_2026-11-20.md` (version 1.0) as the proposed engineering baseline for user review.
+- Locked the product boundary for the draft: first-class/default U.S. AWG/KCMIL mode with a retained separate metric mode; two tasks (minimum size by voltage drop and check a selected conductor); DC, single-phase and balanced three-phase; explicit real-power/PF contract; material, temperature and construction assumptions; output/validation behavior; and a resistance-only AC disclosure for v1.
+- Defined an auditable resistance model using NIST copper reference values and a specific EC 1350 aluminium basis, with source metadata/licensing checks required. Stranding correction is disclosed as a model assumption, not a universal cable guarantee.
+- Defined a discrete AWG/KCMIL ladder, native candidate iteration, no-false-pass behavior when no size meets target, separate metric ladder and exact nominal-area display.
+- Defined expected-value regression fixtures A–H, including single-phase, continuous-load boundary (drop-only), low-voltage DC, balanced three-phase, PF validation, selected-wire check, units and temperature monotonicity.
+- Explicitly excluded NEC ampacity, 125% continuous-load sizing, breakers/OCPD, grounding, derating, installation-specific code corrections and any NEC-compliant/safe-to-install claim; these remain future Option B.
+- Documented that ASTM/NFPA/manufacturer data reuse must be rights-reviewed and no NFPA table may be copied into the product without permission.
+- Linked the specification from the canonical competitor audit report.
+- **No source code, tests, page content/metadata, sitemap, main branch, merge or production deployment changed.** This is specification only; implementation still requires the user's separate approval. Live competitor submissions remain an outstanding research gate.
