@@ -116,7 +116,7 @@
 </div>
 </div>
 <div id="manualImpedanceFields" class="hidden">
-<div class="field"><label for="manualResistance">Manufacturer AC resistance (Ω / 1000 ft)</label><input id="manualResistance" type="number" min="0.000001" step="any" value="" inputmode="decimal"><div class="hint">Enter resistance per conductor at the actual operating temperature, conductor size and installation arrangement.</div></div>
+<div class="field"><label for="manualResistance">Manufacturer conductor resistance (Ω / 1000 ft)</label><input id="manualResistance" type="number" min="0.000001" step="any" value="" inputmode="decimal"><div class="hint">Enter the appropriate DC resistance or AC effective resistance per conductor at the actual operating temperature, size and installation arrangement.</div></div>
 <div class="field"><label for="manualReactance">Manufacturer AC reactance (Ω / 1000 ft)</label><input id="manualReactance" type="number" min="0" step="any" value="0" inputmode="decimal"><div class="hint">Enter per-conductor reactance at the actual system frequency. Use 0 only when reactance is unavailable or intentionally neglected.</div></div>
 <div class="field"><label for="manualPfDirection">Power-factor direction</label><select id="manualPfDirection"><option value="lagging" selected>Lagging (inductive)</option><option value="leading">Leading (capacitive)</option></select></div>
 <div class="hint">Manual impedance mode supports checking an existing cable or calculating its maximum distance. A single R/X pair cannot automatically size a different cable because impedance changes with conductor size and construction. This uses the same R cosφ + X sinφ voltage-drop form as cable-manufacturer tools; it does not include Southwire's proprietary cable database or NEC ampacity calculation.</div>
@@ -498,18 +498,18 @@ function render(input,result,list,isNoPass,maxDistanceM){
     $('status').className='status ok';$('status').textContent='Smallest supported conductor that meets your voltage-drop target.';
     $('whyText').textContent='Candidates are evaluated from smallest to largest. This is the first supported conductor whose calculated drop is within the target.';
   }
-  const pfText=circuit==='dc'?'PF: not applicable (DC).':'Power factor: '+fmt(input.pf,2)+'.';
-  const xText=input.useReactance?('Advanced approximate reactance enabled at '+input.frequency+' Hz; spacing/GMD '+fmt(input.spacingIn,3)+' inches; PF direction '+input.pfDirection+'.'): (circuit==='dc'?'Reactance: not applicable (DC).':'AC reactance: X = 0 (resistance-only mode).');
-  const methodText=input.method==='paige'?'Paige published K-factor model (Cu 11.2 / Al 17.4, fixed 127°F / 53°C; no PF or X correction)':input.method==='omni'?'Omni published copper model (ρ20 0.0168 Ω·mm²/m, α 0.00404/°C; no PF or X correction)':input.method==='manual'?'Manufacturer-entered R/X model (Ω / 1000 ft at user-specified operating conditions)':'ZemTools 100% IACS / EC 1350 resistance model';
+  const pfText=circuit==='dc'?'PF: not applicable (DC).':(input.method==='paige'||input.method==='omni'?'PF is not applied by this published reference equation.':'Power factor: '+fmt(input.pf,2)+'.');
+  const xText=input.method==='manual'?'Manufacturer R: '+fmt(input.manualResistance,5)+' Ω / 1000 ft; X: '+fmt(input.manualReactance,5)+' Ω / 1000 ft; PF direction '+input.pfDirection+'.':input.useReactance?('Advanced approximate reactance enabled at '+input.frequency+' Hz; spacing/GMD '+fmt(input.spacingIn,3)+' inches; PF direction '+input.pfDirection+'.'): (circuit==='dc'?'Reactance: not applicable (DC).':'AC reactance: X = 0 (resistance-only mode).');
+  const methodText=input.method==='paige'?'Paige published K-factor model (Cu 11.2 / Al 17.4, fixed 127°F / 53°C; no PF or X correction)':input.method==='omni'?'Omni published copper model (ρ20 0.0168 Ω·mm²/m, α 0.00404/°C; no PF or X correction)':input.method==='manual'?'Manufacturer-entered R/X model (Ω / 1000 ft at user-specified operating conditions; selected size is a label for the supplied impedance)':'ZemTools 100% IACS / EC 1350 resistance model';
   $('resultAssumptions').textContent=
     'Calculation basis: '+methodText+
     '. Circuit: '+(circuit==='dc'?'DC':circuit==='single'?'single-phase AC':'balanced three-phase AC, line-to-line voltage')+
     '. Load input: '+(loadMode==='amps'?'current':'real power')+
-    '. Material: '+input.material.label+
+    '. Material: '+(input.method==='manual'?'not used separately; conductor impedance is supplied directly':input.material.label)+
     '. Size standard: '+currentStandard()+
     '. One-way length: '+(task==='distance'?'calculated maximum':fmt(result.runLength,3)+' m')+
-    '. Conductor temperature: '+fmt(input.temp,1)+'°C'+
-    '. Construction factor: '+fmt(input.construction,2)+
+    (input.method==='manual'?'. Temperature correction: not applied separately; enter R/X at actual conductor operating conditions':'. Conductor temperature: '+fmt(input.temp,1)+'°C')+
+    (input.method==='zemtools'?'. Construction factor: '+fmt(input.construction,2):'. Construction factor: not applied by selected reference')+
     '. Parallel sets: '+input.parallelSets+
     '. '+pfText+' '+xText;
   renderComparison(input,result,list);
