@@ -261,7 +261,7 @@ function detectManualTableDelimiter(line){
     if(ch==='"'){quoted=!quoted;continue;}
     if(!quoted&&Object.prototype.hasOwnProperty.call(counts,ch))counts[ch]++;
   }
-  return Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];})[0]||',';
+  return ['\\t',';',','].sort(function(a,b){return counts[b]-counts[a];})[0]||',';
 }
 function splitManualTableRow(line,delimiter){
   const columns=[];let field='',quoted=false,malformed=false;
@@ -294,7 +294,12 @@ function parseManualImpedanceTable(){
     if(columns.length!==3){errors.push('Line '+(index+1)+': use conductor size, resistance, reactance.');return;}
     const candidate=list.find(function(c){return c.name===columns[0];});
     if(!candidate){errors.push('Line '+(index+1)+': '+columns[0]+' is not a supported size in the selected standard.');return;}
-    const resistance=Number(columns[1]),reactance=Number(columns[2]);
+    const parseValue=function(value){
+      const raw=value.trim();
+      const decimalComma=(delimiter===';'||delimiter==='\\t')&&/^[+-]?\\d+,\\d+(?:[eE][+-]?\\d+)?$/.test(raw);
+      return Number(decimalComma?raw.replace(',','.'):raw);
+    };
+    const resistance=parseValue(columns[1]),reactance=parseValue(columns[2]);
     if(!finitePositive(resistance)||!Number.isFinite(reactance)||reactance<0){errors.push('Line '+(index+1)+': resistance must be positive and reactance must be zero or positive.');return;}
     if(Object.prototype.hasOwnProperty.call(rows,candidate.name)){errors.push('Line '+(index+1)+': duplicate conductor size '+candidate.name+'.');return;}
     rows[candidate.name]={resistance:resistance,reactance:reactance};
