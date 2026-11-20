@@ -515,7 +515,7 @@ try {
     await page.locator('#calculateBtn').click();
     const expected = 20 * 2 * 100 / 1000 * (0.778 * 0.9 + 0.052 * Math.sqrt(1 - 0.9 * 0.9));
     assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - expected) < 0.0011);
-    assert.match(await value('resultAssumptions'), /Manufacturer-entered R\/X model/i);
+    assert.match(await value('resultAssumptions'), /Manufacturer-entered (?:single-conductor )?R\/X model/i);
     assert.match(await value('resultAssumptions'), /reference frequency 60 Hz/i);
     await setFixture({ method: 'manual', task: 'distance', circuit: 'three', load: 'amps', voltage: 400, amps: 25, target: 3, pf: 0.9 });
     await page.locator('#selectedSize').selectOption('12 AWG');
