@@ -364,3 +364,27 @@ A regression fixture compares equivalent R/X values expressed in both unit syste
 The first CI run after adding the Ω/km selector exposed a UI-state defect: the shared input-unit control had been nested inside the single-pair-only field group. Selecting table mode hid the selector, so every table-mode fixture timed out while trying to select its units. The 20-case published-equation benchmark and the existing single-pair checks still passed in that run, while 11 table/workflow checks failed at the hidden control before their calculations ran.
 
 The selector has been moved to the common manual-impedance section, above the single-pair/table conditional panels. Both modes now use the same selected unit and normalize inputs to Ω/1000 ft. Fresh Foundation and isolated-preview workflows were started on the correction commit; this note records the diagnosis/fix, not a passing rerun.
+
+
+## One-screen voltage-drop selection + manual ampacity cross-check — 21 November 2026
+
+The Find Minimum Size workflow has been improved so a user can keep the ampacity comparison visible on the same result screen without turning user-supplied values into an automatic wire-selection rule.
+
+- The minimum candidate is selected **only** by the chosen voltage-drop model and its supported conductor list.
+- When the user supplies a traceable source, confirms that the entered figures are final allowable per-conductor values, and enters a material-matched table, the selected voltage-drop candidate is checked against its row when one exists.
+- If the selected candidate's supplied ampacity is lower than modeled current per set, the result keeps the voltage-drop candidate and explicitly reports the ampacity cross-check failure. It does not silently upsize to another conductor.
+- If no table row exists for the selected conductor, the result states that the manual ampacity comparison is unavailable for that size.
+- The adjacent candidate comparison labels each user-provided ampacity value as a separate, unverified comparison. It does not state or imply that another size is code-compliant or safe.
+- The copied calculation summary now expressly records that the ampacity table never automatically selects or upsizes a conductor.
+- The code keeps source-reference, final-allowable-value confirmation, duplicate/invalid-row, supported-size and material-matching validation.
+
+This is a workflow improvement over the former two-step process (find a voltage-drop size, then switch to selected-conductor check). It remains **manual data comparison only**. ZemTools does not verify licensing, adopted code edition/AHJ, the source's applicability, installation corrections, terminal limits, protection or grounding.
+
+Regression changes:
+- Replaced the Find-mode blanket block with a test proving that the 120 V / 20 A / 100 ft / copper / 75°C / solid / 3% case keeps the 8 AWG voltage-drop candidate while reporting a user-supplied 15 A-per-conductor rating as a fail against 20 A per set; the 6 AWG row does not trigger automatic upsizing.
+- Added a missing-row case proving the 8 AWG candidate remains selected when the supplied table omits 8 AWG, with an explicit “no supplied value” result.
+- Copy-summary regression now verifies the no-auto-upsize disclosure.
+- Browser suite now contains **72 checks**. The latest Foundation Check #1531 is still running against head `93dfcf675d7d5dc420a9f1efb69ba98e31000621`; do not report the new tests as CI-passed until the dedicated Wire Size step and full workflow complete.
+- Cloudflare Pages review deployment for test head `93dfcf675d7d5dc420a9f1efb69ba98e31000621` completed successfully at `https://37b7d45c.zemtools-review.pages.dev`. This is a preview only; the PR Worker preview validation run is pending.
+- Prior PR Worker preview validation for the earlier head passed Wire Size browser checks and its Lighthouse thresholds: mobile performance 84, accessibility 96, best practices 100, SEO 100; desktop 100 in all four categories. The same workflow later failed on an unrelated Raised Bed Soil page Lighthouse gate (mobile Best Practices 77 and SEO 88), so the overall workflow was not green. No other page's gates were weakened or changed.
+- PR #122 remains open/draft. No merge, main-branch update or production deployment is authorized.
