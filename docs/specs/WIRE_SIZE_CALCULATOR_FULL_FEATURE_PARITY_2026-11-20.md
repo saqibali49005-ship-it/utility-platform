@@ -72,6 +72,7 @@ This does **not** claim formula parity for every cable product or an exact copy 
 - Current per parallel set.
 - R/X assumptions and PF, temperature, construction, frequency and geometry assumptions where applicable.
 - Clear pass/fail and no-supported-size-passes states.
+- Copyable calculation summary and print / Save PDF result report.
 
 ## Deliberately excluded — licensing and electrical-safety boundary
 
@@ -214,3 +215,12 @@ Using Omni's own published copper constants and equation:
 - At 20°C, the same inputs produce about 5.69 mm² required. Standard 10 AWG is about 5.26 mm²; 9 AWG is about 6.63 mm². The live UI returned 10 AWG.
 
 The paired UI outputs look consistent with mapping continuous gauge to the nearest AWG integer rather than rounding upward to a conductor whose nominal area satisfies the calculated requirement. This is an inference from the two observed fixtures, not confirmed implementation knowledge. It also appears to conflict with the article's statement that it returns the next AWG size up. ZemTools must keep the explicit discrete-candidate rule: calculate each standard nominal size and select the first whose modelled drop actually meets the target. Do not imitate a potentially undersized nearest-gauge output. Additional fixture combinations are required before making a definitive statement about Omni's internal rounding rule.
+
+
+### Result export and sharing workflow
+
+The isolated preview now includes:
+- **Copy result summary:** a text summary containing the selected conductor, circuit inputs, target, voltage drop, load voltage, estimated losses, material/construction/temperature/parallel/PF/reactance assumptions and explicit planning-only warning.
+- **Print / Save PDF:** print layout hides the input form, shared site navigation and action buttons, leaving the calculation result and its assumptions in a printable report. Users can choose Save as PDF in the browser print interface.
+
+Rendered preview interaction check confirmed copied summary contains the selected wire and assumptions, the UI reports successful copy, and the print action invokes the browser print flow. Browser regression tests were added; latest Foundation Check #1414 is in progress and must complete before declaring this addition automatically validated.
