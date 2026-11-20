@@ -574,6 +574,7 @@ try {
     assert.match(copied,/External ampacity table: user-supplied final allowable ampacity values/i);
     assert.match(copied,/25 A \/ conductor/);
     assert.match(copied,/not an ampacity, code-compliance or installation-safety determination/i);
+    assert.match(copied,/user-supplied ampacity table is a separate manual comparison and never automatically selects or upsizes a conductor/i);
   });
 
   await check('Paige 127°F copper formula fixtures: single-phase and balanced three-phase', async () => {
@@ -592,7 +593,7 @@ try {
   });
 
 
-  await check('Find mode refuses to use user-supplied ampacity values as an automatic wire-selection rule', async () => {
+  await check('Find mode selects by voltage drop and displays the supplied ampacity comparison without automatic upsizing', async () => {
     await setFixture({
       task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft',
       construction:'solid', material:'cu', temperature:75, target:3,
@@ -600,8 +601,23 @@ try {
       ampacityFinalConfirmed:true,
       ampacityTable:'Size,AllowableAmpacityA\n10 AWG,35\n8 AWG,15\n6 AWG,30'
     });
-    assert.match(await value('status'),/manual cross-check, not an automatic wire-selection rule/i);
-    assert.equal(await value('recommended'),'—','no conductor should be selected from user-supplied ampacity values');
+    assert.equal(await value('recommended'),'8 AWG','the minimum size must be selected by voltage drop only');
+    assert.match(await value('ampacityValue'),/15 A \/ conductor.*20 A \/ set.*Fail/);
+    assert.match(await value('status'),/fails the user-supplied ampacity cross-check/i);
+    assert.match(await value('status'),/not automatically upsized/i);
+    assert.match(await value('whyText'),/does not filter candidates or automatically choose a larger conductor/i);
+  });
+
+  await check('Find mode reports a missing ampacity row for its selected voltage-drop size without substituting another size', async () => {
+    await setFixture({
+      task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft',
+      construction:'solid', material:'cu', temperature:75, target:3,
+      ampacityMaterial:'cu', ampacitySource:'Manufacturer installation schedule, page 4',
+      ampacityFinalConfirmed:true, ampacityTable:'10 AWG,35\n6 AWG,30'
+    });
+    assert.equal(await value('recommended'),'8 AWG');
+    assert.match(await value('ampacityValue'),/No supplied value for 8 AWG/i);
+    assert.match(await value('status'),/no ampacity value was supplied for this conductor/i);
   });
 
   await check('External ampacity table compares current per parallel conductor set', async () => {
