@@ -19,6 +19,9 @@ async function setFixture(options) {
     material: 'cu', construction: 'stranded', temperature: 75, target: 3, parallelSets: 1
   }, options || {});
   await page.locator('[data-task="' + o.task + '"]').click();
+  await page.locator('#useReactance').evaluate(el => {
+    if (el.checked) { el.checked = false; el.dispatchEvent(new Event('change', { bubbles: true })); }
+  });
   await page.locator('[data-circuit="' + o.circuit + '"]').click();
   await page.locator('[data-load="' + o.load + '"]').click();
   await page.locator('#sizeStandard').selectOption(o.standard);
