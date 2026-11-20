@@ -16,12 +16,13 @@ async function setFixture(options) {
   const o = Object.assign({
     task: 'find', standard: 'us', circuit: 'single', load: 'amps', targetUnit: 'percent',
     voltage: 120, amps: 20, watts: 1200, pf: 1, length: 100, unit: 'ft',
-    material: 'cu', construction: 'stranded', temperature: 75, target: 3, parallelSets: 1
+    material: 'cu', construction: 'stranded', temperature: 75, target: 3, parallelSets: 1, method: 'zemtools'
   }, options || {});
   await page.locator('[data-task="' + o.task + '"]').click();
   await page.locator('#useReactance').evaluate(el => {
     if (el.checked) { el.checked = false; el.dispatchEvent(new Event('change', { bubbles: true })); }
   });
+  await page.locator('#calculationMethod').selectOption(o.method);
   await page.locator('[data-circuit="' + o.circuit + '"]').click();
   await page.locator('[data-load="' + o.load + '"]').click();
   await page.locator('#sizeStandard').selectOption(o.standard);
@@ -35,9 +36,9 @@ async function setFixture(options) {
     await fill('length', o.length);
     await page.locator('#lengthUnit').selectOption(o.unit);
   }
-  await page.locator('#material').selectOption(o.material);
-  await page.locator('#construction').selectOption(o.construction);
-  await fill('temperature', o.temperature);
+  if (await page.locator('#material').isEnabled()) await page.locator('#material').selectOption(o.material);
+  if (await page.locator('#construction').isEnabled()) await page.locator('#construction').selectOption(o.construction);
+  if (await page.locator('#temperature').isEnabled()) await fill('temperature', o.temperature);
   await fill('target', o.target);
   await page.locator('#calculateBtn').click();
 }
@@ -56,10 +57,10 @@ try {
 
   await check('Calculator form fields expose accessible names and result feedback is announced', async () => {
     const fieldIds = [
-      'sizeStandard', 'selectedSize', 'voltage', 'amps', 'watts', 'pf', 'length',
+      'sizeStandard', 'calculationMethod', 'selectedSize', 'voltage', 'amps', 'watts', 'pf', 'length',
       'lengthUnit', 'target', 'targetUnit', 'material', 'construction', 'temperature',
       'parallelSets', 'useReactance', 'frequency', 'pfDirection', 'singleSpacing',
-      'spacingAB', 'spacingBC', 'spacingCA'
+      'spacingAB', 'spacingBC', 'spacingCA', 'manualResistance', 'manualReactance', 'manualPfDirection'
     ];
     for (const id of fieldIds) {
       assert.equal(await page.locator('#' + id).count(), 1, id + ' should exist once');
@@ -364,6 +365,7 @@ try {
     await fill('spacingAB', 0.5);
     await fill('spacingBC', 0.6);
     await fill('spacingCA', 0.7);
+    await page.locator('#pfDirection').selectOption('lagging');
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#reactanceRow').isVisible(), true);
     assert.match(await value('resultAssumptions'), /spacing\/GMD/i);
@@ -451,6 +453,47 @@ try {
     assert.match(await page.locator('#printResultBtn').innerText(), /Print \/ Save PDF/);
   });
 
+
+  await check('Paige published K-factor profile reproduces the 127°F copper sizing basis', async () => {
+    await setFixture({ method: 'paige', task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, material: 'cu', temperature: 90, construction: 'stranded' });
+    assert.equal(await page.locator('#temperature').isDisabled(), true);
+    assert.equal(await page.locator('#construction').isDisabled(), true);
+    assert.equal(await value('recommended'), '9 AWG');
+    const area = await page.evaluate(() => window.WireSizeCalculator.candidates('us').find(c => c.name === '9 AWG').area);
+    const expectedDrop = 2 * 11.2 * 20 * 100 / (area / 0.000506707479);
+    assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - expectedDrop) < 0.0011);
+    assert.match(await value('resultAssumptions'), /Paige published K-factor model/i);
+    assert.match(await value('resultAssumptions'), /53°C/i);
+  });
+
+  await check('Omni published copper profile reproduces its 3 AWG worked example', async () => {
+    await setFixture({ method: 'omni', task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 25, length: 100, unit: 'm', target: 3, material: 'cu', temperature: 50, construction: 'stranded' });
+    assert.equal(await page.locator('#material').isEnabled(), true);
+    assert.equal(await page.locator('#material option[value="al1350"]').isDisabled(), true);
+    assert.equal(await page.locator('#construction').isDisabled(), true);
+    assert.equal(await value('recommended'), '3 AWG');
+    assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - 3.5313) < 0.002);
+    assert.match(await value('resultAssumptions'), /Omni published copper model/i);
+  });
+
+  await check('Manufacturer R/X mode checks a selected cable with the impedance voltage-drop equation', async () => {
+    await setFixture({ method: 'manual', task: 'check', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, material: 'cu', pf: 0.9 });
+    assert.equal(await page.locator('#manualImpedanceFields').isVisible(), true);
+    assert.equal(await page.locator('#temperature').isDisabled(), true);
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await fill('manualResistance', 0.778);
+    await fill('manualReactance', 0.052);
+    await page.locator('#manualPfDirection').selectOption('lagging');
+    await page.locator('#calculateBtn').click();
+    const expected = 20 * 2 * 100 / 1000 * (0.778 * 0.9 + 0.052 * Math.sqrt(1 - 0.9 * 0.9));
+    assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - expected) < 0.0011);
+    assert.match(await value('resultAssumptions'), /Manufacturer-entered R\/X model/i);
+  });
+
+  await check('Manufacturer R/X mode refuses unsupported minimum-size search', async () => {
+    await setFixture({ method: 'manual', task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, pf: 0.9 });
+    assert.match(await value('status'), /one fixed impedance pair cannot size a different cable/i);
+  });
 
   // Independent 20-case benchmark matrix. Each fixture holds a selected
   // conductor fixed and checks the UI result against a separately calculated
