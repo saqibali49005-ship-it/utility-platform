@@ -66,3 +66,13 @@ The Omni example uses the official article's published copper resistivity and te
 ## Validation status
 
 The 20 fixtures are in the PR browser regression suite. Their CI result remains pending until the Foundation Check for the latest benchmark commit completes. The preceding Foundation Check #1438 passed the pre-matrix Wire Size suite only and does not validate the new fixtures. No calculation constants have changed in this benchmark pass.
+
+
+## Implemented reference-profile comparison — 20 November 2026
+
+The page now includes three voltage-drop reference profiles alongside its default model: Paige published K factors, Omni's published copper resistivity/temperature coefficients, and manual cable-maker R/X input. This makes the published models reproducible as independent options without changing the ZemTools default constants.
+
+- Paige profile: copper K=11.2 and aluminium K=17.4 fixed at 127°F (53°C); no extra PF or reactance term is applied beyond Paige's published equations.
+- Omni profile: copper ρ20=0.0168 Ω·mm²/m and α=0.00404/°C; includes the published 120 V / 25 A / 100 m / 50°C / 3% worked example returning 3 AWG. Aluminium is unavailable in this profile because no numerical aluminium properties are published in the cited article.
+- Southwire-style manufacturer impedance: users may enter cable-specific R and X in Ω/1000 ft and calculate an existing cable's voltage drop or maximum distance with the R cosφ + X sinφ form. It does not auto-size from a single impedance pair and does not import Re³ cable data, installation tables or NEC ampacity.
+- The default IACS/EC 1350 model remains available unchanged. The published reference-profile tests are new regression checks; the latest CI status must be read from the Foundation Check for the current PR head.
