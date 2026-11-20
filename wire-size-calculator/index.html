@@ -345,11 +345,6 @@ function parseAmpacityTable(){
 }
 function candidates(){
   let list=standards[$('sizeStandard').value]||standards.us;
-  const ampacityText=$('ampacityTable').value.trim();
-  if(ampacityText&&task==='find'){
-    const ampacity=parseAmpacityTable();
-    list=list.filter(function(c){return Object.prototype.hasOwnProperty.call(ampacity.rows,c.name);});
-  }
   if($('calculationMethod').value==='manual'&&$('manualInputMode').value==='table'&&task==='find'){
     const impedance=parseManualImpedanceTable();
     list=list.filter(function(c){return Object.prototype.hasOwnProperty.call(impedance.rows,c.name);});
@@ -493,6 +488,7 @@ function readInputs(){
   }
   if(ampacityText&&ampacityTable.errors.length)return {error:ampacityTable.errors[0]};
   if(ampacityText&&!Object.keys(ampacityTable.rows).length)return {error:'Enter at least one valid size and final allowable ampacity row.'};
+  if(ampacityText&&task==='find')return {error:'External ampacity values are a manual cross-check, not an automatic wire-selection rule. First calculate the voltage-drop size without this table, then switch to Calculate voltage drop and check that selected conductor against your verified source values.'};
   if(ampacityText&&task!=='find'&&!Object.prototype.hasOwnProperty.call(ampacityTable.rows,$('selectedSize').value)){
     return {error:'The supplied ampacity table does not include the selected conductor size '+$('selectedSize').value+'. Add its final allowable ampacity or choose a size that is listed; the selected conductor has not been changed.'};
   }
