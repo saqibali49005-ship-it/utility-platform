@@ -243,3 +243,28 @@ Latest Foundation Check **#1420** is running after these corrections. The wire-s
 - Manual export preview: Copy status confirms success and copied text includes selected size and assumptions; Print invokes the browser print flow; persistent print CSS remains after shared header initialization.
 - Latest PR workflow config validation passed; isolated preview job was still running an unrelated Sourdough mobile Lighthouse audit at the checkpoint. The PR production `deploy` job is skipped. No merge or production release has taken place.
 - Earlier #1414 copy/print test failures are superseded by the successful dedicated regression runs in #1420 and #1421.
+
+
+### Technical model audit and edge-case correction — 20 November 2026
+
+The voltage-drop model and the limits of its reference data were reviewed against external engineering references:
+
+- Schneider Electric's Electrical Installation Guide gives the familiar single-phase relationship \(\Delta U = 2 I (R\cos\varphi + X\sin\varphi)L\) and balanced three-phase relationship \(\Delta U = \sqrt{3} I (R\cos\varphi + X\sin\varphi)L\). These support the code's stated path factors and first-order AC voltage-drop structure. The equations are steady-load estimates, not a complete network/load-flow or transient model.
+- The copper reference resistivity (0.017241 Ω·mm²/m at 20°C) matches the NIST International Annealed Copper Standard value. The temperature coefficient remains a generic reference assumption; actual conductor product data and operating conditions can differ.
+- The aluminium reference resistivity 0.028172 Ω·mm²/m and 61.2% IACS correspond to the ASTM B230/B230M-22 average-lot value for 1350-H19 wire. The UI now identifies this as a 61.2% IACS reference rather than implying that every EC 1350 temper or cable has identical resistance. The model is still not a substitute for a manufacturer's resistance data.
+- The optional reactance expression is a geometry-based approximation consistent with published cable-handbook expressions. It derives an equivalent solid-round radius from nominal area and uses user-entered spacing/GMD. It does not calculate strand-specific GMR, cable lay, magnetic armour, sheath effects, proximity effects, or manufacturer-specific AC resistance/impedance. The interface now says this explicitly; use exact manufacturer R/X data for detailed design. The default remains resistance-only, X=0.
+
+A correctness edge case was found: with leading PF and enabled approximate reactance, the first-order model can return a negative voltage change (estimated voltage rise). The previous boolean test could incorrectly count a negative change as a voltage-drop pass. The code now requires a non-negative voltage change before a candidate can pass. The result UI and copy summary distinguish voltage rise from voltage drop and show a warning rather than issuing a minimum-size/pass recommendation for that condition. A dedicated browser regression fixture covers this case.
+
+### CI sequencing correction
+
+Foundation Check #1422 stopped at the unrelated GA4 preview-host assertion before the Wire Size regression step, so the Wire Size step was skipped in that run. The workflow now runs the Wire Size browser regression immediately before that GA4 step. This ensures Wire Size's dedicated test outcome remains visible even if a later unrelated sitewide test fails. It does not waive or hide the GA4 gate, nor does it change analytics behavior.
+
+### Evidence and remaining validation boundaries
+
+- Schneider Electric Electrical Installation Guide, voltage-drop formulas: https://download.se.com/files?p_Doc_Ref=Elektrik_Kurulum_Kilavuzu_G_H&p_File_Name=Electrical+Installation+Guide+2018+G-H.pdf&p_enDocType=User+guide
+- NIST Circular 31, International Annealed Copper Standard resistivity: https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular31e4.pdf
+- ASTM B230/B230M-22, Aluminium 1350-H19 resistivity table: https://standards.iteh.ai/catalog/standards/astm/32468893-c2d3-4f21-804c-657e688786fd/astm-b230-b230m-22
+- Okonite 2025 Electrical Handbook, conductor-reactance equation and equivalent spacing: https://www.okonite.com/media/catalog/product/files/EHB_2025.pdf?v=1744296190
+
+These references support formula structure and selected material reference values; they do not prove exact compatibility with every cable construction or every competitor's implementation. The practical module remains a voltage-drop planning estimate. NEC ampacity, code selection, derating, continuous-load/motor rules, OCPD and grounding remain blocked by the separate licence/AHJ/engineering gate.
