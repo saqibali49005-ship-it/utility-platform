@@ -268,6 +268,14 @@ function updateReactanceVisibility(){
   $('singleSpacingField').classList.toggle('hidden',circuit==='three');
   $('threeSpacingFields').classList.toggle('hidden',circuit!=='three');
 }
+function updatePowerFactorVisibility(){
+  const method=$('calculationMethod').value;
+  const referenceIgnoresPf=(method==='paige'||method==='omni')&&loadMode==='amps';
+  $('pfField').classList.toggle('hidden',circuit==='dc'||referenceIgnoresPf);
+  if(circuit!=='dc'&&(method==='paige'||method==='omni')&&loadMode==='watts'){
+    $('pfHint').textContent='Used only to convert real load power into line current. This published voltage-drop equation does not apply another PF multiplier.';
+  }
+}
 function updateCalculationMethod(){
   const method=$('calculationMethod').value;
   const copperOnly=method==='omni';
@@ -291,6 +299,7 @@ function updateCalculationMethod(){
   };
   $('calculationMethodHint').textContent=hints[method]||hints.zemtools;
   updateReactanceVisibility();
+  updatePowerFactorVisibility();
   if(task!=='find')updateSelectedOptions();
 }
 function setTask(v){
@@ -314,6 +323,7 @@ function setCircuit(v){
     $('pfHint').textContent=loadMode==='amps'?'Assumed unity PF (1.00) is prefilled as an explicit assumption. Edit it when known.':'Required for AC real-power mode; enter 0 < PF ≤ 1.';
   }
   updateReactanceVisibility();
+  updatePowerFactorVisibility();
   calculate();
 }
 function setLoad(v){
@@ -326,6 +336,7 @@ function setLoad(v){
     if(v==='amps'&&!finitePositive(num('pf')))$('pf').value='1.00';
     $('pfHint').textContent=v==='amps'?'Assumed unity PF (1.00) is prefilled as an explicit assumption. Edit it when known.':'Required for AC real-power mode; enter 0 < PF ≤ 1.';
   }
+  updatePowerFactorVisibility();
   calculate();
 }
 function lengthMetres(value,unit){
@@ -338,7 +349,8 @@ function readInputs(){
   const method=$('calculationMethod').value;
   const targetUnit=$('targetUnit').value,temp=method==='paige'?53:num('temperature');
   const material=materials[$('material').value],construction=method==='zemtools'?constructionFactors[$('construction').value]:1;
-  const pfValue=circuit==='dc'?1:num('pf');
+  const needsPowerFactor=circuit!=='dc'&&(loadMode==='watts'||method==='zemtools'||method==='manual');
+  const pfValue=needsPowerFactor?num('pf'):1;
   const parallelSets=num('parallelSets');
   const manualResistance=num('manualResistance'),manualReactance=num('manualReactance');
   if(method==='manual'&&task==='find')return {error:'Manual R/X mode checks a selected conductor or its maximum distance. Select Calculate voltage drop or Maximum cable distance; one fixed impedance pair cannot size a different cable.'};
@@ -347,7 +359,7 @@ function readInputs(){
   if(!finitePositive(V))return {error:'Enter a system voltage greater than zero.'};
   if(loadMode==='amps'&&!finitePositive(num('amps')))return {error:'Enter total design current greater than zero.'};
   if(loadMode==='watts'&&!finitePositive(num('watts')))return {error:'Enter real load power greater than zero.'};
-  if(circuit!=='dc'&&(!Number.isFinite(pfValue)||pfValue<=0||pfValue>1))return {error:'For AC, enter a valid power factor greater than 0 and no greater than 1.'};
+  if(needsPowerFactor&&(!Number.isFinite(pfValue)||pfValue<=0||pfValue>1))return {error:'For AC, enter a valid power factor greater than 0 and no greater than 1.'};
   if(task!=='distance'&&!finitePositive(L))return {error:'Enter a one-way cable length greater than zero.'};
   if(!finitePositive(rawTarget))return {error:'Enter a voltage-drop target greater than zero.'};
   const targetDropV=targetUnit==='volts'?rawTarget:V*rawTarget/100;
@@ -507,7 +519,7 @@ function render(input,result,list,isNoPass,maxDistanceM){
     $('status').className='status ok';$('status').textContent='Smallest supported conductor that meets your voltage-drop target.';
     $('whyText').textContent='Candidates are evaluated from smallest to largest. This is the first supported conductor whose calculated drop is within the target.';
   }
-  const pfText=circuit==='dc'?'PF: not applicable (DC).':(input.method==='paige'||input.method==='omni'?'PF is not applied by this published reference equation.':'Power factor: '+fmt(input.pf,2)+'.');
+  const pfText=circuit==='dc'?'PF: not applicable (DC).':(input.method==='paige'||input.method==='omni'?(loadMode==='watts'?'PF '+fmt(input.pf,2)+' is used only to derive line current from real power; no additional PF multiplier is applied.':'PF is not used; current is entered directly and the published reference equation has no PF term.'):'Power factor: '+fmt(input.pf,2)+'.');
   const xText=input.method==='manual'?'Manufacturer R: '+fmt(input.manualResistance,5)+' Ω / 1000 ft; X: '+fmt(input.manualReactance,5)+' Ω / 1000 ft; PF direction '+input.pfDirection+'.':input.useReactance?('Advanced approximate reactance enabled at '+input.frequency+' Hz; spacing/GMD '+fmt(input.spacingIn,3)+' inches; PF direction '+input.pfDirection+'.'): (circuit==='dc'?'Reactance: not applicable (DC).':'AC reactance: X = 0 (resistance-only mode).');
   const methodText=input.method==='paige'?'Paige published K-factor model (Cu 11.2 / Al 17.4, fixed 127°F / 53°C; no PF or X correction)':input.method==='omni'?'Omni published copper model (ρ20 0.0168 Ω·mm²/m, α 0.00404/°C; no PF or X correction)':input.method==='manual'?'Manufacturer-entered R/X model (Ω / 1000 ft at user-specified operating conditions; selected size is a label for the supplied impedance)':'ZemTools 100% IACS / EC 1350 resistance model';
   $('resultAssumptions').textContent=
