@@ -549,6 +549,16 @@ try {
     assert.match(await value('resultAssumptions'),/Entered units: Ω \/ km/);
     assert.match(await page.locator('#manualResistanceLabel').innerText(),/Ω \/ km/);
     assert.match(await page.locator('#manualReactanceLabel').innerText(),/Ω \/ km/);
+    await setFixture({
+      method:'manual', manualInputMode:'single', manualImpedanceUnits:'perKm',
+      task:'check', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:3, pf:0.9
+    });
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await fill('manualResistance','2.55249343832021');
+    await fill('manualReactance','0.170603674540682');
+    await page.locator('#calculateBtn').click();
+    const singlePairPerKm = parseFloat((await value('dropV')).replace(' V',''));
+    assert.ok(Math.abs(per1000ft-singlePairPerKm)<0.0001, 'single-pair Ω/km values must use the same conversion as table values');
   });
 
   await check('Manufacturer R/X mode refuses unsupported minimum-size search from one fixed pair', async () => {
