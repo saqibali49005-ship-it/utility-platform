@@ -6,7 +6,8 @@ const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] }
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
 const failures = [];
 let passed = 0;
-const baseUrl = (process.env.BASE_URL || 'http://127.0.0.1:4173').replace(/\\/+$/, '');
+let baseUrl = process.env.BASE_URL || 'http://127.0.0.1:4173';
+while (baseUrl.endsWith('/')) baseUrl = baseUrl.slice(0, -1);
 
 async function check(name, fn) {
   try { await fn(); passed++; console.log('PASS', name); }
