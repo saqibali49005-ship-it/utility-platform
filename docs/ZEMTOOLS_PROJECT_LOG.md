@@ -2399,7 +2399,7 @@ This section supersedes the earlier in-progress notes above. It records the fina
 - Updated `wire-size-calculator/index.html` with separate minimum-size and existing-conductor-check tasks; U.S. AWG/KCMIL and Metric size standards; current and real-power load modes; PF validation; copper and EC 1350 aluminium reference properties; temperature correction; solid and provisional Class B/C construction assumptions; and explicit resistance-only AC limitations.
 - Updated `tests/wire-size-calculator.browser.mjs` with engineering fixtures A–F, unit equivalence, PF boundaries, temperature/construction/material behavior, invalid-input states and mobile overflow checks.
 - Fixture calculations A–D were independently recalculated against the approved generic model and match the expected conductor selections within the specified display tolerance.
-- Browser regression tests have been authored but **have not yet been executed** in the repository's browser-test environment. Live same-input submissions to competitor calculators also remain outstanding.
+- Browser regression tests were subsequently executed by the Foundation Check and Cloudflare isolated-preview workflows and passed. Live same-input submissions to Southwire, Paige and Omni were also completed; details are recorded in the later benchmark section.
 - The result is a voltage-drop planning estimate only. It does not implement ampacity, NEC compliance, overcurrent protection, derating, grounding or short-circuit checks.
 - Next gates: execute browser regression and foundation checks, inspect the isolated preview across mobile/desktop, compare live competitor outputs where accessible, then request user review. No merge or production deployment without separate explicit approval.
 
@@ -2424,3 +2424,22 @@ This section supersedes the earlier in-progress notes above. It records the fina
 - Live same-input competitor calculator submissions remain outstanding. Do not claim proven competitor output parity or a Google Top 3 ranking from this preview test.
 - Current implementation is Option A voltage-drop planning only; ampacity, NEC, OCPD, derating, grounding and short-circuit features remain intentionally excluded.
 - No merge, main-branch change or production deployment has occurred.
+
+
+### 2026-11-20 — Live same-input competitor benchmark
+
+Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), copper, 3% allowable drop (3.6 V). Competitor-specific assumptions are recorded because their percentages are not all directly comparable.
+
+- **Southwire Re³ Voltage Drop Calculator:** commercial 75°C mode, AC, single-phase, copper, 100 ft, 120 V, 20 A, 3% target. Observed result: **8 AWG**, 2.41% drop (2.891 V). Its engineering panel displayed PF 0.9, resistance 0.7780 Ω/1000 ft and reactance 0.0520 Ω/1000 ft. Its percentage is therefore not an apples-to-apples comparison to ZemTools PF 1.00 and resistance-only output.
+- **Paige Electric Wire Size Calculator:** 120 V, single-phase, 20 A, 100 ft, 3% target. Observed result: **8 AWG copper** and **6 AWG aluminium**. Paige's published reference uses conductor resistivity at 127°F (53°C); its visible form exposes no temperature or PF input.
+- **Omni Calculator Wire Size Calculator:** DC/AC single-phase, 120 V, 20 A, one-way distance 30.48 m, copper, allowable drop 3.6 V, 75°C. Observed result: **9 AWG**. The approved Option A initial U.S. candidate ladder does not include 9 AWG; ZemTools therefore returns the next supported passing candidate, **8 AWG**.
+- **ZemTools Option A preview:** common benchmark fixture returns **8 AWG**, 3.115 V / 2.596%, with PF 1.00 and the disclosed Class B/C 1.02 resistance factor.
+- Interpretation: this one-fixture observation matches Southwire and Paige on selected copper AWG size, and selects the next supported size above Omni's 9 AWG output. It does not prove broad formula parity, ampacity parity, code compliance or Google Top 3 ranking. Additional matched fixtures and normalized assumptions are required for broader parity claims.
+- Sources used for the live benchmark: Southwire Re³ Voltage Drop Calculator; Paige Electric Wire Size Calculator; Omni Calculator Wire Size Calculator. Recheck interfaces and defaults before publishing a refreshed comparison.
+
+### 2026-11-20 — GitHub automated validation status
+
+- Foundation Check run #1389 completed successfully; its dedicated **Run wire-size calculator browser regression tests** step completed successfully.
+- PR workflow run #621 completed successfully. The `validate-config` and isolated `preview` jobs passed, including Playwright installation and the **Run browser regression tests against the isolated Preview** step. The PR `deploy` job was **skipped**; no production deployment occurred.
+- The Cloudflare Pages review preview for the feature-branch head completed successfully in the `zemtools-review` project and uses the isolated review alias.
+- No merge, main-branch change or production deployment was authorized or performed. PR #122 remains draft pending user review.
