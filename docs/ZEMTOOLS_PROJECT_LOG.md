@@ -2559,3 +2559,14 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Added **Print / Save PDF** action. Print CSS hides the shared site header/footer, form inputs and action buttons, and presents the result card as the printable report. The browser's print dialog can be used to save as PDF.
 - Preview interaction confirmed the copy status becomes **Result summary copied**, copied text contains the selected wire and full assumptions, and the print action invokes the browser print flow. Source HTML contains the dedicated print stylesheet.
 - Added browser regression checks for the clipboard summary content and print-result styling. Latest Foundation Check #1414 is running; the wire-size test step has not yet reported its final result.
+
+### 2026-11-20 — Copy/Print regression diagnosis and source recovery
+
+- Foundation Check #1414 ran the expanded wire-size suite with **26 passing / 2 failing**. Failures were in the new copy-summary confirmation and print-CSS assertions; the earlier core 26 calculation checks passed.
+- Investigation found the print/action styles had initially been placed inside the temporary `zem-header-prepaint` style. `master-ui.js` intentionally removes that prepaint block after the real header stylesheet is ready, so persistent print/action styling was lost.
+- A first relocation attempt used stale string offsets and truncated the HTML after the page style block. The regression was detected by source structure inspection (missing `<body>` / main content) before any release. The page was restored from the last clean implementation commit and the CSS was moved using freshly recomputed offsets.
+- Clipboard handling now falls back to a hidden text selection + `execCommand('copy')` path when the Clipboard API rejects. The browser regression uses a deterministic clipboard mock, then verifies the copied summary contents. The print stylesheet is in the persistent page style block, not the removable prepaint block.
+- Latest restored calculator page commit: `16cfa0141ba7982ce33990d19f5f49ac9026207b`; preview deployment completed successfully and the branch alias points to it at the recorded checkpoint.
+- Latest test commit: `83e791667a65e8418bb43132ec4a880add68103b`. Foundation Check #1420 is running; its dedicated wire-size test is pending at the time of this note. Do not mark this new copy/print test expansion green until that step succeeds.
+- Manual preview verification after page restoration: copy status **Result summary copied**, copied summary contained 8 AWG and the assumptions, print action invoked `window.print()`, and permanent print CSS was present after shared header initialization.
+- Latest 390 px mobile preview after page restoration: body content loaded, document/body width 390 px, no overflowing elements, and all new calculator/export controls were present.
