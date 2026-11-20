@@ -62,6 +62,7 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="crumb-sep">›</span><a href="energy-electrical/">Energy &amp; Electrical</a><span class="crumb-sep">›</span><span>Wire Size &amp; Voltage Drop Calculator</span></nav>
 <div class="hero"><div class="tool-icon" aria-hidden="true">⚡</div><div><h1>Wire Size &amp; Voltage Drop Calculator</h1><p>Find a planning-level cable size from voltage, load, distance and your voltage-drop target for DC, single-phase AC and three-phase circuits.</p></div></div>
 <div class="info-callout"><div class="info-icon">i</div><div><strong>Three practical wire-sizing tasks</strong>Find the smallest supported AWG/KCMIL or metric size that meets your voltage-drop target, check an existing conductor, or calculate the longest one-way run for a selected size. Every result states its material, temperature, construction and power-factor assumptions.</div></div>
+<div class="danger-note" id="safetyNotice" role="note"><strong>Important — planning estimate only.</strong> This calculator models voltage drop and cable impedance; it does not determine a safe or code-compliant conductor size. Before installation, have a qualified electrical professional verify ampacity, cable type, terminals, installation conditions, protective devices, grounding and the locally adopted electrical requirements.</div>
 </section>
 
 <section class="layout" aria-label="Wire size calculator">
@@ -146,14 +147,15 @@
 <div class="hint">R and X are applied exactly as entered; this mode does not add a separate material, temperature, strand or installation correction. It uses the simplified R cosφ + X sinφ voltage-drop form. User-supplied data is not verified by ZemTools and does not include Southwire Re³'s proprietary cable database or NEC ampacity calculation.</div>
 </div>
 
-<button id="calculateBtn" class="primary" type="button">Calculate wire size →</button>
+<button id="calculateBtn" class="primary" type="button">Calculate planning estimate →</button>
 <div class="danger-note">Voltage-drop and impedance planning estimates only. AC results use a simplified steady-load R cosφ + X sinφ approximation, not a full phasor, network/load-flow or transient analysis. The optional ampacity screen only compares user-entered final per-conductor values; it does not calculate NEC ampacity, continuous-load or motor-table multipliers, breaker/fuse sizing, installation derating, grounding, short-circuit withstand or terminal limits. Neither a passing voltage-drop result nor an external ampacity comparison proves a cable is safe or code-compliant.</div>
 </article>
 
 
 
 <aside class="card result-card" aria-live="polite">
-<h2 id="resultTitle">▥ &nbsp; Wire size recommendation</h2>
+<h2 id="resultTitle">▥ &nbsp; Voltage-drop planning result</h2>
+<div class="danger-note" id="resultSafetyNote" role="note">A result that meets the selected voltage-drop target is <strong>not</strong> an ampacity, installation, electrical-safety or code-compliance approval.</div>
 <div class="result-actions" aria-label="Result actions">
 <button id="copySummaryBtn" class="result-action" type="button">Copy result summary</button>
 <button id="printResultBtn" class="result-action" type="button">Print / Save PDF</button>
@@ -423,8 +425,8 @@ function setTask(v){
   task=v;setActive('[data-task]','task',v);
   $('selectedSizeField').classList.toggle('hidden',v==='find');
   $('lengthField').classList.toggle('hidden',v==='distance');
-  $('calculateBtn').textContent=v==='find'?'Find minimum wire size →':v==='check'?'Calculate voltage drop →':'Calculate maximum distance →';
-  $('resultTitle').textContent=v==='find'?'▥  Minimum wire size':v==='check'?'▥  Voltage drop for selected wire':'▥  Maximum cable distance';
+  $('calculateBtn').textContent=v==='find'?'Calculate voltage-drop size →':v==='check'?'Calculate voltage drop →':'Calculate maximum distance →';
+  $('resultTitle').textContent=v==='find'?'▥  Voltage-drop size estimate':v==='check'?'▥  Voltage-drop check':'▥  Maximum-distance estimate';
   $('resultLabel').textContent=v==='find'?'Selected conductor':'Conductor being evaluated';
   $('comparisonTitle').textContent=v==='find'?'Candidate comparison':'Selected conductor calculation';
   updateSelectedOptions();
@@ -608,8 +610,8 @@ function renderComparison(input,selected,list){
   $('comparisonRows').innerHTML='<div class="comparison-row"><strong>Conductor</strong><strong>Drop</strong><span>'+(input.hasAmpacityTable?'Supplied ampacity cross-check':'Voltage-drop target')+'</span></div>'+
     shown.map(function(r){
       let state;
-      if(input.hasAmpacityTable)state=r.ampacityPass===true?'Supplied value: Pass':r.ampacityPass===false?'Supplied value: Fail':'No supplied value';
-      else state=r.pass?'Pass':'Fail';
+      if(input.hasAmpacityTable)state=r.ampacityPass===true?'Supplied ampacity: Meets entered value':r.ampacityPass===false?'Supplied ampacity: Below entered value':'No supplied value';
+      else state=r.pass?'Meets drop target':'Does not meet target';
       return '<div class="comparison-row"><strong>'+r.conductor.name+'</strong><strong>'+fmt(r.dropPct,3)+'%</strong><span>'+state+'</span></div>';
     }).join('');
 }
@@ -625,7 +627,7 @@ function renderMaterialComparison(input,list){
   const materialsToCompare=[{key:'cu',label:'Copper'},{key:'al1350',label:'Aluminium EC 1350'}];
   const rows=materialsToCompare.map(function(m){
     const result=minimumForMaterial(input,m.key,list);
-    return '<div class="comparison-row"><strong>'+m.label+'</strong><strong>'+result.conductor.name+'</strong><span>'+fmt(result.dropPct,3)+'% · '+(result.pass?'Pass':'No size passes')+'</span></div>';
+    return '<div class="comparison-row"><strong>'+m.label+'</strong><strong>'+result.conductor.name+'</strong><span>'+fmt(result.dropPct,3)+'% · '+(result.pass?'Meets drop target':'Does not meet target')+'</span></div>';
   });
   $('materialComparisonRows').innerHTML='<div class="comparison-row"><strong>Material</strong><strong>Minimum size</strong><span>Drop / target</span></div>'+rows.join('');
   $('materialComparison').classList.remove('hidden');
@@ -635,7 +637,7 @@ function render(input,result,list,isNoPass,maxDistanceM){
   $('dropPctLabel').textContent=isVoltageRise?'Voltage Rise (%)':'Voltage Drop';
   $('dropVLabel').textContent=isVoltageRise?'Voltage Rise (V)':'Voltage Lost';
   $('recommended').textContent=result.conductor.name;
-  $('resultLabel').textContent=isVoltageRise?'Voltage-rise estimate only':isNoPass?'Largest supported conductor (does not pass)':task==='find'?'Minimum passing conductor':'Conductor being evaluated';
+  $('resultLabel').textContent=isVoltageRise?'Voltage-rise estimate only':isNoPass?'Largest supported conductor (does not pass)':task==='find'?'Minimum voltage-drop candidate':'Conductor being evaluated';
   $('recommendedSub').textContent=isVoltageRise?'The approximate model predicts voltage rise; this is not a minimum-size recommendation.':'Nominal size area: '+fmt(result.area,3)+' mm² · '+currentStandard();
   const manualTableSearch=input.method==='manual'&&input.manualInputMode==='table'&&task==='find';
   if(manualTableSearch&&!isVoltageRise){
