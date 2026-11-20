@@ -252,7 +252,7 @@ function setCircuit(v){
   else{
     $('pfField').classList.remove('hidden');
     if(loadMode==='amps'&&!finitePositive(num('pf')))$('pf').value='1.00';
-    $('pfHint').textContent=loadMode==='amps'?'Unity PF is prefilled as an explicit assumption. Edit it when known.':'Required for AC real-power mode; enter 0 < PF ≤ 1.';
+    $('pfHint').textContent=loadMode==='amps'?'Assumed unity PF (1.00) is prefilled as an explicit assumption. Edit it when known.':'Required for AC real-power mode; enter 0 < PF ≤ 1.';
   }
   updateReactanceVisibility();
   calculate();
@@ -265,7 +265,7 @@ function setLoad(v){
   if(circuit!=='dc'){
     if(v==='watts'&&$('pf').dataset.userEdited!=='true')$('pf').value='';
     if(v==='amps'&&!finitePositive(num('pf')))$('pf').value='1.00';
-    $('pfHint').textContent=v==='amps'?'Unity PF is prefilled as an explicit assumption. Edit it when known.':'Required for AC real-power mode; enter 0 < PF ≤ 1.';
+    $('pfHint').textContent=v==='amps'?'Assumed unity PF (1.00) is prefilled as an explicit assumption. Edit it when known.':'Required for AC real-power mode; enter 0 < PF ≤ 1.';
   }
   calculate();
 }
