@@ -546,7 +546,7 @@ try {
     const per1000ft = await run('per1000ft','8 AWG,0.778,0.052');
     const perKm = await run('perKm','8 AWG,2.55249343832021,0.170603674540682');
     assert.ok(Math.abs(per1000ft-perKm)<0.0001, 'Ω/km and Ω/1000 ft inputs must normalize to the same voltage drop');
-    assert.match(await value('resultAssumptions'),/Entered units: Ω \/ km/);
+    assert.ok((await value('resultAssumptions')).includes('Entered units: Ω / km'));
     assert.match(await page.locator('#manualResistanceLabel').innerText(),/Ω \/ km/);
     assert.match(await page.locator('#manualReactanceLabel').innerText(),/Ω \/ km/);
     await setFixture({
