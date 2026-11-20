@@ -322,6 +322,26 @@ try {
     assert.match(rows, /6 AWG/);
   });
 
+
+  await check('Copy result summary includes selected wire, voltage drop and assumptions', async () => {
+    await setFixture({ task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3 });
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.locator('#copySummaryBtn').click();
+    assert.match(await value('resultActionStatus'), /summary copied/i);
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    assert.match(copied, /8 AWG/);
+    assert.match(copied, /3\.117 V/);
+    assert.match(copied, /AC reactance: X = 0/);
+    assert.match(copied, /voltage-drop planning estimate only/i);
+  });
+
+  await check('Print and Save PDF action is available and print stylesheet isolates the result', async () => {
+    await page.locator('#printResultBtn').waitFor({ state: 'visible' });
+    const printCss = await page.locator('style').allTextContents();
+    assert.ok(printCss.some(css => css.includes('@media print') && css.includes('.result-card')));
+    assert.match(await page.locator('#printResultBtn').innerText(), /Print \/ Save PDF/);
+  });
+
 } finally {
   await browser.close();
 }
