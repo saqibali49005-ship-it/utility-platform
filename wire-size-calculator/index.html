@@ -120,8 +120,8 @@
 </div>
 <div id="manualImpedanceFields" class="hidden">
 <div class="field"><label for="manualInputMode">Manufacturer impedance input</label><select id="manualInputMode"><option value="single" selected>One selected conductor (single R/X pair)</option><option value="table">Multiple conductor sizes (R/X table)</option></select><div class="hint">Use a single pair to check one cable, or provide a per-size table to search only the conductor sizes listed in that manufacturer data.</div></div>
-<div id="manualSingleFields">
 <div class="field"><label for="manualImpedanceUnits">Manufacturer R/X input units</label><select id="manualImpedanceUnits"><option value="per1000ft">Ω / 1000 ft</option><option value="perKm">Ω / km</option></select><div class="hint">This unit applies to single-value entry, pasted rows and imported files. The calculator converts values internally to Ω / 1000 ft.</div></div>
+<div id="manualSingleFields">
 <div class="field"><label id="manualResistanceLabel" for="manualResistance">Manufacturer conductor resistance (Ω / 1000 ft)</label><input id="manualResistance" type="number" min="0.000001" step="any" value="" inputmode="decimal"><div class="hint">Enter DC resistance or AC effective resistance per conductor at the actual operating temperature, conductor size and installation arrangement.</div></div>
 <div class="field"><label id="manualReactanceLabel" for="manualReactance">Manufacturer AC reactance (Ω / 1000 ft)</label><input id="manualReactance" type="number" min="0" step="any" value="0" inputmode="decimal"><div class="hint">Enter per-conductor reactance at the actual system frequency. Use 0 only when reactance is unavailable or intentionally neglected.</div></div>
 </div>
