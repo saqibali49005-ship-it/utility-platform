@@ -2584,3 +2584,14 @@ This section supersedes the earlier in-progress notes above. It records the fina
 - Free web search also surfaced Southwire's current page explicitly describing its NEC-constrained AWG/KCMIL modes, Residential and Commercial 60/75/90°C profiles, parallel sets and three separate calculator operations.
 - Live form submissions and exact current Google US top-three/top-ten remain unverified. Competitor gate remains **BLOCKED / NOT PASSED**. No calculator code, page content/metadata, sitemap, main-branch update, merge, preview or production deployment occurred.
 - Report details: `docs/research/WIRE_SIZE_CALCULATOR_COMPETITOR_AUDIT_2026-11-20.md`, “Wire & Watts public methodology and 2026 competitor sample”.
+
+
+### 2026-11-20 — AmpSizer / Nextritech methodology and benchmark fixture refinement
+
+- Fresh public-source review: AmpSizer methodology documents load/design current, NEC Table 310.16 ampacity with ambient and conductor-count corrections, Chapter 9 Table 8 voltage drop, and final selection as the larger constraint. It identifies NEC 2023 data and exclusions (motors/AC, parallel conductors, free-air/direct burial and some reactance/PF cases). Its published 120V/20A/100ft/12AWG sample is about 7.9V / 6.6%, 112.1V at load, and 45ft maximum at 3%.
+- Nextritech's current published US sample confirms 240V/40A/100ft Cu continuous: 50A design current, 50A breaker, 8AWG and 6.11V / 2.55% at 75°C, 30°C ambient and up to three CCC. Its metric path is explicitly voltage-drop-only; US path includes ampacity. This is a published prefilled result, not an audit custom submission.
+- EleCalculator currently describes load basis → breaker review → ampacity → ambient correction → voltage-drop workflow and relevant inputs, but retrieved page content did not expose a numerical prefilled output.
+- Refined benchmark protocol: keep Test A (120V/20A/100ft Cu 3%); split Test B into B1 THHN/75°C qualifying terminals and B2 NM-B/60°C (both 240V/40A continuous/100ft/3%); retain Test C (12V DC/15A/20ft Cu 3%). This prevents installation assumptions from being hidden in an apples-to-apples claim.
+- Added strict evidence categories: live custom submission, published prefilled/worked example, formula reproduction, feature/method inspection. Only live custom submission satisfies interactive test gate.
+- Competitor gate remains **BLOCKED / NOT PASSED**: exact Google US top 3/top 10 and live custom form submissions remain outstanding. No calculator code or production change.
+- Report details: docs/research/WIRE_SIZE_CALCULATOR_COMPETITOR_AUDIT_2026-11-20.md, “AmpSizer, Nextritech and controlled benchmark fixture design”.
