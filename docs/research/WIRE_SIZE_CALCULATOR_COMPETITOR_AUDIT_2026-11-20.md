@@ -1043,3 +1043,118 @@ For the same 3% threshold, these published models imply:
 - The connected Firecrawl browser-research service's last verified balance was **-11 credits**. No paid credit purchase, alternate paid provider, or additional browser-interaction charge was initiated.
 - Therefore the actual competitor Calculate-button submissions remain unavailable in this environment. This is a tooling/access blocker, not a completed test. Do not convert the formula reproductions above into live result claims.
 - The seven-site method audit and the common Fixture A arithmetic remain the completed work for this pass. Resume direct submissions only when a permitted browser route with available quota exists.
+
+
+## Addendum — Audit of the current ZemTools Wire Size Calculator implementation (20 November 2026)
+
+### Scope and source snapshot
+
+This is a read-only review of the current `main` source and its existing browser regression file. The documentation branch's copy of the calculator page has the exact same blob SHA as `main`, confirming that this pass did not change calculator code.
+
+- Current page: `wire-size-calculator/index.html`, blob SHA `ceaf17b7a4898d3a9edde66a8ba2dbb5312ba05e`
+- Existing browser test: `tests/wire-size-calculator.browser.mjs`, blob SHA `c953211518a7d7824e70ea3748d95fbac9592314`
+- Existing browser test file contains 10 named checks.
+- The current page uses inline JavaScript in the same HTML file; there is no separate wire-size engine file in the checked paths.
+
+### What the current implementation already does well
+
+- Provides DC, AC single-phase and balanced AC three-phase modes.
+- Accepts current or watts; calculates current from watts using the circuit voltage and, for AC, a power-factor value.
+- Accepts one-way length in metres or feet and converts feet to metres.
+- Supports copper and aluminium using separate fixed resistivity constants.
+- Applies a 2× path factor to DC/single-phase and √3 to balanced three-phase.
+- Selects a listed metric cross-section from 1 to 240 mm², then calculates voltage drop, percentage, load-end voltage and estimated resistive cable loss.
+- Explicitly warns that the result does not check ampacity, protection, installation corrections, operating temperature, short-circuit withstand, or AC reactance.
+- Shows a comparison panel and rejects an oversized requirement rather than claiming the largest listed size passed.
+
+### Priority findings against the proposed U.S.-first Option A
+
+#### P0 — Power factor silently defaults/clamps instead of validating
+
+Current implementation at lines 152 and 159:
+- Reads `pf` using `Math.min(1, Math.max(.1, Number(value)||1))`.
+- Blank or zero therefore becomes PF = 1.
+- Values below 0.1 are silently clamped upward; values above 1 are silently clamped down.
+- The watts-to-current formula then uses that substituted value for AC.
+
+**Reproducible example:** 120 V single-phase, 1,200 W:
+- PF 0.8 → 12.5 A.
+- PF blank or 0 → current implementation silently uses PF 1 and reports 10 A.
+- This understates current by 20% relative to the PF 0.8 case.
+
+Recommended acceptance behavior: AC real-power input must either require a valid (0<PF\le1) value, or present an explicit, user-selected PF=1 assumption. Blank/zero/out-of-range values must produce visible validation, never silent substitution. Test PF 0.8, 1.0, blank, zero, negative, >1 and values near input boundaries for both single- and three-phase.
+
+#### P1 — Metric-first sizing is not a native AWG/KCMIL selector
+
+Current code lines 144–146 and 155–171:
+- Recommendation ladder is metric-only: 1, 1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185 and 240 mm².
+- A separate approximate AWG lookup covers 20 AWG through 4/0 only.
+- The selected metric area is then mapped to the first AWG area that is equal or larger.
+- Nothing in the current selected-size array covers KCMIL sizes above 4/0. Results beyond the metric list display a no-listed-size message; the approximate AWG lookup ends at `4/0+`.
+
+**Concrete Fixture A consequence:** 120 V, single-phase, 20 A, 100 ft one-way, copper, 3% target:
+- Fixed 20°C copper model calculates minimum area ≈ **5.839 mm²**.
+- Metric ladder selects **6 mm²** and reports ≈ **3.503 V / 2.919%**.
+- The label mapper displays **“Approx. 8 AWG”**, because 6 mm² is smaller than nominal 8 AWG (8.37 mm²) but larger than 10 AWG (5.26 mm²).
+- The next standard AWG size that meets the minimum is **8 AWG**, but the recommended result itself remains a metric 6 mm² cable rather than an AWG conductor.
+
+That is not a pure AWG selection. For a U.S.-first calculator, make AWG and KCMIL the native selectable/sizing ladder; keep metric sizes as a separate mode/conversion, not as the sizing engine with an approximate U.S. label. Show the exact nominal area for each AWG/KCMIL size.
+
+#### P1 — No conductor-temperature input or temperature correction
+
+Current code line 146 fixes copper and aluminium resistivity constants; no conductor-temperature control appears in the form (lines 56–64). Page copy at lines 116–118 admits fixed resistivity and no operating-temperature correction.
+
+The current fixed constants are approximately 20°C material resistivity baselines. Competitor methods in the audit expose higher conductor-temperature models (e.g. Omni's selected maximum temperature; WireSizeCalculator.net's stated 75°C basis; Paige's 127°F K-factor). Under the same conductor size and current, the calculated drop is therefore not directly comparable until the temperature/resistance basis is matched.
+
+Recommendation: expose a clearly named resistance/conductor temperature assumption, document the material coefficient and reference temperature, and apply a traceable correction. Keep actual cable-construction/manufacturer resistance as a limitation. Do not imply that a generic temperature-corrected physics model replaces manufacturer data.
+
+#### P1 — No “check my selected wire size” mode
+
+The form currently asks for voltage, current/watts, length, material and target, then automatically selects a minimum metric area. It does not ask the user to select an existing AWG/KCMIL conductor and calculate its drop.
+
+This differs from Southwire Re³'s separate selected-wire voltage-drop mode, Calculator.net's selected-size model, and WireSizeCalculator.net's separate Voltage Drop calculator. Add a second Option A task:
+- **Find minimum size by voltage-drop target**, and
+- **Check a selected conductor's voltage drop**.
+
+The second task should show selected AWG/KCMIL, actual area, voltage drop in volts and percent, estimated load-end voltage, resistance/temperature basis and pass/fail against the chosen target. Maximum circuit distance can remain a later candidate.
+
+#### P1 — “Watts” and “Power + PF” are not distinct calculation paths; DC PF display can be misleading
+
+Current code lines 150–152:
+- Both `watts` and `power` load modes enter the same current calculation path.
+- In AC, both modes use the PF field; they are not actually separate formulas.
+- Selecting `Power + PF` while already in DC can show the PF field because the visibility condition does not hide PF for that combination; the DC current formula ignores PF.
+- Changing circuit/load modes in different orders can therefore leave a visible but unused PF control in DC.
+
+Recommendation: consolidate into clearly defined **I know current (A)** and **I know real power (W)** choices. In DC, hide PF unconditionally. In AC real-power mode, show and validate PF. If apparent power (VA) is ever supported, make that a separate clearly labelled mode.
+
+#### P2 — AC voltage drop remains a disclosed resistance-only approximation
+
+Current code line 162 calculates `drop = I × R × L × pathFactor`; it has no conductor reactance term or power-factor-angle term. The page expressly says AC reactance is not modelled.
+
+This is acceptable only as an explicitly limited planning approximation. It is not equivalent to Calculator.net's NEC R/X or custom-impedance mode, or Southwire's more detailed AC capability. Keep the disclosure near the result and in the formula explanation. Do not describe it as full AC impedance voltage drop. An R/X or phase-angle model requires validated conductor/configuration data and its own acceptance fixtures.
+
+### Existing browser-test coverage and missing acceptance tests
+
+The current 10 checks cover: page/canonical loading; default DC result; feet-to-metre equivalence; copper/aluminium size ordering; single-phase preset; three-phase power-loss formula; three-phase watts with PF=1; oversized requirement; zero/negative run length; mobile no-overflow.
+
+The current checks do **not** exercise:
+- AC real-power PF=0.8, blank PF, zero PF, negative PF and PF>1 validation.
+- The action-order-dependent DC PF visibility case.
+- AWG/KCMIL standard-size selection and gauge/area label correctness (including 4/0 → kcmil and above-maximum behavior).
+- Temperature correction at 20°C, 53°C/75°C/90°C and selected conductor area.
+- Numerical single-phase/three-phase voltage-drop fixtures with known independent expected values.
+- Selected-existing-conductor voltage-drop mode (not currently implemented).
+- The relationship between a metric result and its corresponding AWG/KCMIL selection.
+- The resistance-only AC disclosure and mode-specific input visibility.
+
+### Recommended order before implementation approval
+
+1. Resolve PF validation and remove unused/duplicate input behaviour (safety-critical input correctness).
+2. Specify native AWG/KCMIL ladder, nominal-area mapping and high-end KCMIL coverage.
+3. Specify the resistance-temperature model and material assumptions.
+4. Add the selected-conductor voltage-drop task.
+5. Write exact expected-value fixtures and regression tests for DC, single-phase and three-phase; preserve existing tests.
+6. Keep AC reactance/R/X out of v1 unless reliable, licensed/traceable conductor data is available and a validated model is separately approved.
+
+**Status:** Current implementation audit complete; specific gaps documented. These are findings/recommendations only, not permission to edit the calculator. No source file, tests, page content/metadata, sitemap, main branch or production deployment has been changed. User approval is still required before implementation.
