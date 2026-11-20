@@ -325,11 +325,16 @@ try {
 
   await check('Copy result summary includes selected wire, voltage drop and assumptions', async () => {
     await setFixture({ task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3 });
-    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async text => { window.__wireSummaryCopied = text; } }
+      });
+    });
     await page.locator('#copySummaryBtn').click();
-    await page.waitForFunction(() => /summary copied/i.test(document.querySelector('#resultActionStatus')?.innerText || ''));
-    assert.match(await value('resultActionStatus'), /summary copied/i);
-    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    await page.waitForFunction(() => /summary copied/i.test(document.querySelector('#resultActionStatus')?.textContent || ''));
+    assert.match(await page.locator('#resultActionStatus').textContent(), /summary copied/i);
+    const copied = await page.evaluate(() => window.__wireSummaryCopied || '');
     assert.match(copied, /8 AWG/);
     assert.match(copied, /3\.117 V/);
     assert.match(copied, /AC reactance: X = 0/);
