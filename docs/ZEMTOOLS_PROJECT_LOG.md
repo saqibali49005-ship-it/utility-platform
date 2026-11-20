@@ -2594,3 +2594,13 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Latest rerun status is pending after these corrections. PR #122 remains draft, isolated preview only; no main-branch merge or production deployment.
 
 **Remaining limits:** competitor formula parity is not proven for all inputs/cable constructions; manufacturer-specific resistance/impedance values and exact electrical design review are not available in this generic model. NEC ampacity, AHJ edition handling and code compliance remain blocked by the separately documented licensed-data and qualified-review gate.
+
+### 2026-11-20 — Paige formula-normalised benchmark fixtures
+
+- Reviewed Paige's current official Wire Size Calculator instructions: single-phase circular mils = K × 2 × I × one-way feet / allowable volts; balanced three-phase uses an additional 0.866 factor; the published 127°F (53°C) constants are K=11.2 copper and K=17.4 aluminium. Source: https://paigeconnected.com/calculators/wiresize-calculator
+- **Copper single-phase fixture:** 120 V, 20 A, 100 ft, 3% (3.6 V) → Paige equation requires 12,444 cmil. The nominal 9 AWG conductor is approximately 13,093 cmil. ZemTools at 53°C and solid/reference factor 1.00 selects 9 AWG and calculates 3.579 V / 2.983%.
+- **Copper 3-phase fixture:** 400 V line-to-line, 25 A, 40 m, 3% (12 V) → Paige equation with 0.866 requires approximately 5,304 cmil. 14 AWG (~4,107 cmil) is below the computed area; 12 AWG (~6,530 cmil) is the next common standard passing conductor. ZemTools at 53°C and solid/reference factor 1.00 selects 12 AWG, 10.196 V / 2.549%.
+- **Aluminium fixture:** Paige's K=17.4 equation requires 19,333 cmil for 120 V / 20 A / 100 ft / 3%. This lies between 8 AWG and 7 AWG nominal areas, but the previously observed live Paige UI result was 6 AWG. That formula/UI difference remains explicitly unresolved. ZemTools at 53°C and solid/reference EC1350 settings selects 6 AWG / about 2.438%; this is a comparison, not proof of identical internal methods.
+- Added two formula-derived copper browser fixtures and a separate aluminium observation regression to keep these cases repeatable. These tests were added after Foundation Check #1425; a new CI run must confirm them.
+- The earlier #1425 dedicated Wire Size browser test passed before these two new fixtures were appended. The overall Foundation run later encountered the distinct GA4 preview-domain policy gate; the Wire Size step result remains separately green.
+
