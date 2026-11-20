@@ -28,7 +28,8 @@ async function setFixture(options) {
   await page.locator('#sizeStandard').selectOption(o.standard);
   if (o.method === 'manual') {
     await page.locator('#manualInputMode').selectOption(o.manualInputMode);
-    await fill('manualTable', o.manualTable || '');
+    if (o.manualInputMode === 'table') await fill('manualTable', o.manualTable || '');
+    else await page.locator('#manualTable').evaluate(el => { el.value = ''; });
   }
   await page.locator('#targetUnit').selectOption(o.targetUnit);
   await fill('parallelSets', o.parallelSets);
