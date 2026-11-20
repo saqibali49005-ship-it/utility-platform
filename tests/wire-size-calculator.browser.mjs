@@ -510,9 +510,9 @@ try {
       task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:5,
       ampacityMaterial:'cu', ampacitySource:'Source document, page 4', ampacityFinalConfirmed:true
     });
-    await fill('ampacityTable','7 AWG,25');
+    await fill('ampacityTable','21 AWG,25');
     await page.locator('#calculateBtn').click();
-    assert.match(await value('status'),/7 AWG is not a supported size/i);
+    assert.match(await value('status'),/21 AWG is not a supported size/i);
   });
 
   await check('Copied result summary discloses user-supplied ampacity and its unverified status', async () => {
