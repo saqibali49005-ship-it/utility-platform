@@ -572,7 +572,7 @@ try {
     const drop = parseFloat((await value('dropV')).replace(' V',''));
     const expected = 20*100*2*(0.778*0.9+0.052*Math.sqrt(1-0.9*0.9))/1000;
     assert.ok(Math.abs(drop-expected)<0.001, 'semicolon-separated decimal-comma values should parse and normalize correctly');
-    assert.match(await value('resultAssumptions'),/Entered units: Ω \\/ km/);
+    assert.ok((await value('resultAssumptions')).includes('Entered units: Ω / km'));
   });
 
   await check('Manufacturer R/X mode refuses unsupported minimum-size search from one fixed pair', async () => {
