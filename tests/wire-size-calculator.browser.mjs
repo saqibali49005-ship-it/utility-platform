@@ -60,7 +60,7 @@ try {
       'sizeStandard', 'calculationMethod', 'selectedSize', 'voltage', 'amps', 'watts', 'pf', 'length',
       'lengthUnit', 'target', 'targetUnit', 'material', 'construction', 'temperature',
       'parallelSets', 'useReactance', 'frequency', 'pfDirection', 'singleSpacing',
-      'spacingAB', 'spacingBC', 'spacingCA', 'manualResistance', 'manualReactance', 'manualPfDirection'
+      'spacingAB', 'spacingBC', 'spacingCA'
     ];
     for (const id of fieldIds) {
       assert.equal(await page.locator('#' + id).count(), 1, id + ' should exist once');
@@ -458,12 +458,14 @@ try {
     await setFixture({ method: 'paige', task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, material: 'cu', temperature: 90, construction: 'stranded' });
     assert.equal(await page.locator('#temperature').isDisabled(), true);
     assert.equal(await page.locator('#construction').isDisabled(), true);
-    assert.equal(await value('recommended'), '9 AWG');
-    const area = await page.evaluate(() => window.WireSizeCalculator.candidates('us').find(c => c.name === '9 AWG').area);
+    assert.equal(await value('recommended'), '8 AWG');
+    const area = await page.evaluate(() => window.WireSizeCalculator.candidates('us').find(c => c.name === '8 AWG').area);
     const expectedDrop = 2 * 11.2 * 20 * 100 / (area / 0.000506707479);
     assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - expectedDrop) < 0.0011);
     assert.match(await value('resultAssumptions'), /Paige published K-factor model/i);
     assert.match(await value('resultAssumptions'), /53°C/i);
+    await setFixture({ method: 'paige', task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, material: 'al1350' });
+    assert.equal(await value('recommended'), '6 AWG');
   });
 
   await check('Omni published copper profile reproduces its 3 AWG worked example', async () => {
@@ -479,6 +481,10 @@ try {
   await check('Manufacturer R/X mode checks a selected cable with the impedance voltage-drop equation', async () => {
     await setFixture({ method: 'manual', task: 'check', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, material: 'cu', pf: 0.9 });
     assert.equal(await page.locator('#manualImpedanceFields').isVisible(), true);
+    for (const id of ['manualResistance','manualReactance','manualPfDirection']) {
+      assert.equal(await page.locator('label[for="' + id + '"]').count(), 1, id + ' should have a label');
+      assert.ok((await page.locator('label[for="' + id + '"]').innerText()).trim().length > 0, id + ' label should be readable');
+    }
     assert.equal(await page.locator('#temperature').isDisabled(), true);
     await page.locator('#selectedSize').selectOption('8 AWG');
     await fill('manualResistance', 0.778);
