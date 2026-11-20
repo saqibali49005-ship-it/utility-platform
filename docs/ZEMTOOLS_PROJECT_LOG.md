@@ -2536,3 +2536,11 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Do not silently force ZemTools to Omni's gauge. Next investigation must normalize the exact resistivity basis, alpha coefficient, conductor construction/stranding factor, nominal AWG area, PF assumptions and formula/rounding. Do not adopt Omni's output or tune the model to match a single result without an independently traceable engineering basis.
 - The 20°C Omni output is **10 AWG** for the same other inputs; record it as a second observation, not as an endorsement of a particular source resistance.
 - The current voltage-drop module remains a transparent generic planning model, not a manufacturer resistance-table replacement.
+
+### 2026-11-20 — Omni published-formula vs live-UI discrepancy
+
+- Omni's published article states the single-phase/DC sizing relationship as A = I × ρ × 2L / ΔV, and gives copper reference resistivity 1.68 × 10⁻⁸ Ω·m at 20°C with α = 0.00404 /°C, then says it returns the next AWG size up.
+- Substituting the controlled live fixture (20 A, 30.48 m, 3.6 V allowable drop, 75°C) into that published formula gives required area approximately **6.95 mm²**. Standard nominal areas are approximately 6.63 mm² for 9 AWG and 8.37 mm² for 8 AWG, so the next standard size that meets the published equation is **8 AWG**.
+- However, a rendered-browser interaction with the Omni live UI showed **9 AWG** at 75°C for those displayed input values, and **10 AWG** at 20°C. The temperature response changes in the expected direction, but the 75°C gauge does not reconcile with the article's published formula and nominal AWG geometry under the same stated inputs.
+- Therefore retain 9 AWG as an **observed UI output only**, not as a validated correct engineering target. Do not change ZemTools to force a one-fixture match. The discrepancy requires a further independent manual/UI check and/or clarification from Omni before being used as a gold-standard result.
+- This illustrates why the competitor benchmark records both the UI observation and the competitor's published formula/assumptions rather than blindly copying its output.
