@@ -2443,3 +2443,52 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - PR workflow run #621 completed successfully. The `validate-config` and isolated `preview` jobs passed, including Playwright installation and the **Run browser regression tests against the isolated Preview** step. The PR `deploy` job was **skipped**; no production deployment occurred.
 - The Cloudflare Pages review preview for the feature-branch head completed successfully in the `zemtools-review` project and uses the isolated review alias.
 - No merge, main-branch change or production deployment was authorized or performed. PR #122 remains draft pending user review.
+
+
+### 2026-11-20 — Full competitor coverage phase (continued)
+
+**Current workstream**
+- User requested that the Wire Size Calculator be brought up to the practical feature level of the three benchmark tools. The detailed scope is saved in `docs/specs/WIRE_SIZE_CALCULATOR_FULL_FEATURE_PARITY_2026-11-20.md`.
+- Current isolated implementation branch: `feature/wire-size-calculator-option-a-2026-11-20`. Main branch and production domain remain untouched.
+- Draft review PR: https://github.com/saqibali49005-ship-it/utility-platform/pull/122
+- Isolated review preview: https://feature-wire-size-calculator.zemtools-review.pages.dev/wire-size-calculator/
+
+**Implemented in the current branch**
+- Three tasks: find minimum supported conductor, calculate voltage drop for a selected conductor, and calculate maximum one-way distance for a selected conductor.
+- Native discrete U.S. AWG/KCMIL list (including 9 AWG) and separate Metric mm² list.
+- Current or real-power entry for DC, single-phase AC and balanced three-phase AC; explicit AC PF and strict validation.
+- Target entered as either percent or absolute volts.
+- Copper and EC 1350 aluminium models, side-by-side minimum-size comparison, temperature correction, solid/reference and provisional Class B/C construction assumptions.
+- Parallel conductor-set calculation with an explicit equal-current-sharing assumption, per-set current and total nominal conductor area.
+- Optional advanced AC reactance estimate for 50/60 Hz using user-supplied single-phase spacing or three-phase AB/BC/CA spacing and GMD. Default remains resistance-only X=0; no spacing is guessed.
+- Results include selected conductor, nominal area, equivalent solid-round diameter (not actual stranded cable OD), voltage drop in volts/percent, load-end voltage, estimated I²R loss, per-set current, total parallel area and maximum distance as applicable.
+- Clear statements exclude ampacity/code-compliance, OCPD, installation derating, grounding, short-circuit and terminal-temperature determinations.
+
+**Live competitor benchmark — common case**
+- Inputs: 120 V single-phase, 20 A, 100 ft one-way, copper, 3% target.
+- Southwire Re³ returned 8 AWG and 2.41%; panel exposed PF 0.9, R 0.7780 Ω/1000 ft and X 0.0520 Ω/1000 ft.
+- Paige returned 8 AWG copper and 6 AWG aluminium; its published calculation reference uses 127°F (53°C).
+- Omni returned 9 AWG at a 3.6 V allowable drop and 75°C.
+- ZemTools baseline PF 1.00, 75°C, Class B/C model returns 8 AWG at about 2.60%. With advanced 60 Hz reactance enabled, PF 0.90 and user-entered 0.45-inch spacing, the preview returns about 2.41% and X about 0.0505 Ω/1000 ft. This is close to the observed Southwire panel but remains an approximate geometry model, not proof of exact internal-formula parity.
+
+**Preview verification completed**
+- Fixture A: 8 AWG, about 3.117 V / 2.597%.
+- Existing 10 AWG fails at about 4.13%; existing 8 AWG passes at about 2.60%.
+- Maximum distance for 8 AWG under the same 120 V / 20 A / 3% model: about 35.2 m / 115.5 ft.
+- Two equal parallel sets halve the modelled drop and total I²R loss; per-set current becomes 10 A.
+- Absolute 3.6 V target gives the same result as 3% at 120 V.
+- Advanced single-phase reactance example produces about 0.0505 Ω/1000 ft and displays the user-entered geometry/frequency assumptions.
+- Three-phase reactance preview uses GMD of the entered three spacings.
+- Copper/aluminium comparison displays 8 AWG copper and 6 AWG EC 1350 aluminium for the common benchmark.
+- Switching modes clears stale maximum-distance/reactance result rows.
+- 390 px mobile preview check: 390 px document width and no horizontal overflow after shared stylesheets load.
+
+**Automated test status and corrections**
+- Earlier Foundation Check #1394 reported 21 pass / 4 fail; #1395 reported 22 pass / 3 fail. The failures were in test expectations/setup: outdated PF/assumption wording, an assertion expecting the phrase “AC model”, the maximum-distance helper trying to fill a hidden length field, and attempting to click an invisible reactance checkbox in DC mode. The calculator’s manual preview cases themselves were observed working.
+- Corrected UI wording to explicitly say “Assumed unity PF (1.00)”, changed the assumption assertion to check the actual resistance-only/reactance wording, changed the maximum-distance test to enter the run while length is visible then switch task, and removed the redundant invisible-checkbox click. Clarified the parallel-set label so it applies to DC/single-phase as well as three-phase.
+- A new Foundation Check for the latest head is pending/running; do not label the expanded suite fully green until its dedicated wire-size step completes successfully. If it still fails, inspect its logs and fix before review.
+
+**Remaining competitor-specific gap**
+- True NEC ampacity, residential/commercial ampacity mode, installation-method/ambient/grouping derating, continuous-load and motor-table 125% calculations, OCPD and grounding remain intentionally excluded. Those require licensed/traceable standards data, edition/AHJ handling and qualified electrical review. Do not invent table values or describe voltage-drop sizing as code compliant.
+- Broader parity still requires additional same-input fixtures across DC, 3-phase, aluminium, temperature, conductor size and reactance, with each competitor's assumptions normalized and captured.
+- No merge, main-branch change or production deployment has been approved or performed.
