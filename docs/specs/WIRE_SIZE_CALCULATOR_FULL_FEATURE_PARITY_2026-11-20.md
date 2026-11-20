@@ -198,3 +198,10 @@ Controlled live browser run, keeping voltage, current, one-way length, copper an
 - Same inputs with maximum wire temperature 20°C → Omni **10 AWG**.
 
 This demonstrates that Omni's temperature input changes the selected gauge. ZemTools' current generic annealed-copper + Class B/C 1.02 model returns 8 AWG at 75°C. This is a real calculation-parity difference that remains open. Do not tune the model to one competitor answer without an independently traceable resistance/construction basis. Audit the underlying reference resistivity, temperature coefficient, stranding/construction correction, nominal AWG geometry, and any formula/rounding before altering the model.
+
+
+### Omni formula / UI discrepancy — open validation item
+
+Omni's published single-phase/DC formula is (A = I \rho (2L) / \Delta V). Its article gives copper (\rho_{20}=1.68\times10^{-8}\ \Omega\cdot m), with (\alpha=0.00404/^{\circ}C), and says it returns the next AWG size up. For the controlled case (I=20 A), (L=30.48 m), (\Delta V=3.6 V), (T=75^{\circ}C), direct substitution produces required area ≈ **6.95 mm²**. Standard nominal AWG areas are approximately 6.63 mm² (9 AWG) and 8.37 mm² (8 AWG), which points to 8 AWG as the next standard passing size.
+
+A rendered-browser interaction with Omni's UI showed 9 AWG at 75°C and 10 AWG at 20°C for those displayed inputs. Record 9 AWG as an observed UI output only; do not treat it as a validated engineering target until the apparent discrepancy between page formula, nominal AWG geometry and live UI output is resolved. ZemTools must not be tuned to match a competitor output without an independently defensible basis.
