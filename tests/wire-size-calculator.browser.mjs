@@ -14,14 +14,17 @@ async function value(id) { return page.locator('#' + id).innerText(); }
 async function fill(id, val) { await page.locator('#' + id).fill(String(val)); }
 async function setFixture(options) {
   const o = Object.assign({
-    task: 'find', standard: 'us', circuit: 'single', load: 'amps',
+    task: 'find', standard: 'us', circuit: 'single', load: 'amps', targetUnit: 'percent',
     voltage: 120, amps: 20, watts: 1200, pf: 1, length: 100, unit: 'ft',
-    material: 'cu', construction: 'stranded', temperature: 75, target: 3
+    material: 'cu', construction: 'stranded', temperature: 75, target: 3, parallelSets: 1
   }, options || {});
   await page.locator('[data-task="' + o.task + '"]').click();
   await page.locator('[data-circuit="' + o.circuit + '"]').click();
   await page.locator('[data-load="' + o.load + '"]').click();
   await page.locator('#sizeStandard').selectOption(o.standard);
+  await page.locator('#targetUnit').selectOption(o.targetUnit);
+  await fill('parallelSets', o.parallelSets);
+  if (await page.locator('#useReactance').isChecked()) await page.locator('#useReactance').uncheck();
   await fill('voltage', o.voltage);
   if (o.load === 'amps') await fill('amps', o.amps);
   else await fill('watts', o.watts);
@@ -200,6 +203,103 @@ try {
     assert.ok(dimensions.scroll <= dimensions.client + 1, JSON.stringify(dimensions));
     await page.locator('#calculateBtn').isVisible();
   });
+
+  await check('Maximum-distance mode calculates the longest run for an existing conductor', async () => {
+    await setFixture({ task: 'distance', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3 });
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await value('recommended'), '8 AWG');
+    assert.equal(await page.locator('#maxDistanceRow').isVisible(), true);
+    const distanceText = await value('maxDistance');
+    const feet = parseFloat(distanceText.split('/')[1].replace('ft','').trim());
+    assert.ok(feet > 100 && feet < 130, distanceText);
+    assert.match(await value('status'), /maximum one-way distance/i);
+  });
+
+  await check('Percent and absolute-voltage targets are equivalent', async () => {
+    await setFixture({ task: 'check', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', size: '8 AWG', target: 3, targetUnit: 'percent' });
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#calculateBtn').click();
+    const pctDrop = await value('dropV');
+    await page.locator('#targetUnit').selectOption('volts');
+    await fill('target', 3.6);
+    await page.locator('#calculateBtn').click();
+    assert.equal(await value('dropV'), pctDrop);
+    assert.match(await value('status'), /meets your voltage-drop target/i);
+  });
+
+  await check('Two equal parallel sets halve modeled voltage drop and I²R loss', async () => {
+    await setFixture({ task: 'check', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', size: '8 AWG', parallelSets: 1 });
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#calculateBtn').click();
+    const oneDrop = parseFloat((await value('dropV')).replace(' V',''));
+    const oneLoss = parseFloat((await value('lossW')).replace(' W',''));
+    await fill('parallelSets', 2);
+    await page.locator('#calculateBtn').click();
+    const twoDrop = parseFloat((await value('dropV')).replace(' V',''));
+    const twoLoss = parseFloat((await value('lossW')).replace(' W',''));
+    assert.ok(Math.abs(twoDrop - oneDrop/2) < 0.002);
+    assert.ok(Math.abs(twoLoss - oneLoss/2) < 0.02);
+    assert.equal(await value('currentPerSet'), '10 A');
+  });
+
+  await check('Advanced AC reactance requires frequency and real spacing', async () => {
+    await setFixture({ task: 'check', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', size: '8 AWG', pf: 0.9 });
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#useReactance').check();
+    await page.locator('#frequency').selectOption('');
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('status'), /actual AC frequency/i);
+    await page.locator('#frequency').selectOption('60');
+    await fill('singleSpacing', 0.45);
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#reactanceRow').isVisible(), true);
+    assert.ok(parseFloat((await value('reactanceValue')).split('Ω')[0]) > 0);
+  });
+
+  await check('Advanced reactance raises drop at lagging PF and AWG 9 is in the U.S. list', async () => {
+    await setFixture({ task: 'check', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', size: '8 AWG', pf: 0.9 });
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#calculateBtn').click();
+    const resistanceOnly = parseFloat((await value('dropV')).replace(' V',''));
+    await page.locator('#useReactance').check();
+    await page.locator('#frequency').selectOption('60');
+    await fill('singleSpacing', 0.45);
+    await page.locator('#calculateBtn').click();
+    const withReactance = parseFloat((await value('dropV')).replace(' V',''));
+    assert.ok(withReactance > resistanceOnly);
+    await page.locator('#sizeStandard').selectOption('us');
+    await page.locator('[data-task="check"]').click();
+    assert.ok(await page.locator('#selectedSize option[value="9 AWG"]').count() === 1);
+  });
+
+  await check('Three-phase reactance uses all three spacings; DC hides reactance control', async () => {
+    await setFixture({ task: 'check', circuit: 'three', load: 'amps', voltage: 400, amps: 25, length: 40, unit: 'm', size: '12 AWG', pf: 0.9 });
+    await page.locator('#selectedSize').selectOption('12 AWG');
+    await page.locator('#useReactance').check();
+    await page.locator('#frequency').selectOption('50');
+    await fill('spacingAB', 0.5);
+    await fill('spacingBC', 0.6);
+    await fill('spacingCA', 0.7);
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#reactanceRow').isVisible(), true);
+    assert.match(await value('resultAssumptions'), /spacing\/GMD/i);
+    await page.locator('[data-circuit="dc"]').click();
+    assert.equal(await page.locator('#reactanceToggleField').isVisible(), false);
+  });
+
+  await check('Parallel sets and absolute target reject invalid values', async () => {
+    await setFixture({ circuit: 'dc', load: 'amps', voltage: 48, amps: 60, length: 5, unit: 'm' });
+    await fill('parallelSets', 1.5);
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('status'), /parallel conductor sets/i);
+    await fill('parallelSets', 1);
+    await page.locator('#targetUnit').selectOption('volts');
+    await fill('target', 20);
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('status'), /between 0.1% and 10%/i);
+  });
+
 } finally {
   await browser.close();
 }
