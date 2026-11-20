@@ -692,7 +692,7 @@ function render(input,result,list,isNoPass,maxDistanceM){
   }else{
     $('status').className='status ok';
     $('status').textContent=input.hasAmpacityTable
-      ?'Smallest listed conductor meets the voltage-drop target and passes the user-supplied ampacity comparison.'
+      ?'Smallest listed conductor passes both the voltage-drop target and the supplied ampacity comparison.'
       :manualTableSearch?'Smallest listed manufacturer-table conductor that meets your voltage-drop target.':'Smallest supported conductor that meets your voltage-drop target.';
     $('whyText').textContent=input.hasAmpacityTable
       ?'Only sizes present in the user-supplied ampacity table (and the active impedance table, where applicable) were evaluated. Ampacity values were not independently verified by ZemTools.'
