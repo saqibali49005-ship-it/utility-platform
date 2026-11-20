@@ -666,3 +666,85 @@ A new general web-search pass surfaced current specialist results for Wirewright
 ### 6. Gate and implementation boundary
 
 **Competitor gate: BLOCKED / NOT PASSED.** The additional sources materially strengthen published-example and formula cross-check coverage, but live user-entered calculator submissions remain unperformed and the exact Google US organic top-ten remains unverified. No code, page content/metadata, sitemap, main-branch, merge or production change was made.
+
+
+## Addendum — Free-path direct formula reproductions from the supplied SERP competitors (20 November 2026)
+
+This pass used public page text, the user's supplied calculator-interface screenshots, and independent arithmetic only. It did not submit values through competitor Calculate buttons. All computed competitor figures below are **formula reproductions**, not live calculator outputs.
+
+### 1. Paige Electric — published K-factor method
+
+Paige publishes a circular-mil sizing method for single-phase and three-phase circuits, with copper K = 11.2 and aluminium K = 17.4 at 127°F (53°C). It documents motor-current handling separately: use NEC motor-table current and, for a single motor, apply 125% to the table current. It describes its use case as pumps for golf courses, landscaping and agriculture rather than a complete general-purpose NEC conductor selector.
+
+For a single-phase circuit, the published equation can be reproduced as:
+
+`CM_min = (K × 2 × I × L) / V_drop`
+
+where `L` is one-way feet and `V_drop` is the allowed voltage loss in volts. The 3-phase equation shown by Paige uses the corresponding 2 × 0.866 path factor.
+
+For both baseline tests below, the copper minimum works out to about **12,444 circular mils**, so the next standard AWG conductor above the minimum is **8 AWG** (16,510 circular mils). Using Paige's published K=11.2 again to calculate the selected 8 AWG drop gives approximately 2.714 V / 2.261% for Test A and 5.427 V / 2.261% for Test B. These are hand calculations using Paige's published constants and an AWG area lookup, not Paige form submissions.
+
+Source: https://paigeconnected.com/calculators/wiresize-calculator
+
+### 2. Omni Calculator — temperature-adjusted resistivity method
+
+Omni publishes the derivation from Ohm's law and Pouillet's law. For DC/single-phase it uses:
+
+`A = (2 × I × ρ × L) / V_drop`
+
+and for three-phase it replaces the 2 factor with `√3`. Its explanation states that resistivity is adjusted from a reference temperature using `ρ₂ = ρ₁ × [1 + α × (T₂ − T₁)]`. The inspected interface screenshot shows copper, a 75°C maximum-wire-temperature default, and a three-percent drop default.
+
+Using Omni's published copper reference `ρ20 = 1.68 × 10⁻⁸ Ω·m`, `α = 0.00404 /°C`, and 75°C gives `ρ75 = 2.053296 × 10⁻⁸ Ω·m`. The calculated minimum areas are:
+- Test A: **6.954 mm²**, which maps upward to the next standard AWG cross-section, **8 AWG**.
+- Test B: **6.954 mm²**, likewise **8 AWG**.
+- Test C: **10.431 mm²**, which maps upward to **6 AWG**.
+
+These are formula-derived area estimates with Omni's visible 75°C setting, not the site's actual live result panel. The calculator's documented method and temperature equation are available at https://www.omnicalculator.com/physics/wire-size.
+
+### 3. Common three-case comparison
+
+The ZemTools results below are calculated from the current source's fixed copper resistivity of 0.01724 Ω·mm²/m and its current metric size ladder. The AWG values are the page's existing approximate cross-reference; they are not equivalent conductor areas.
+
+| Test | Inputs | ZemTools current source model | Paige published-formula reproduction | Omni published-formula reproduction |
+|---|---|---|---|---|
+| A | 120 V, 1-phase, 20 A, 100 ft one-way, Cu, 3% | Minimum 5.8386 mm²; selects 6 mm²; 3.5032 V / 2.9193%. UI cross-reference says approx. 8 AWG, but actual 8 AWG area is 8.37 mm². | 12,444 CM minimum; next size 8 AWG. K-factor drop on selected 8 AWG ≈ 2.714 V / 2.261%. | Minimum area ≈ 6.954 mm² at 75°C; next standard AWG ≈ 8 AWG. |
+| B | 240 V, 1-phase, 40 A, 100 ft one-way, Cu, 3% | Minimum 5.8386 mm²; selects 6 mm²; 7.0063 V / 2.9193%. No continuous-load or ampacity check. | 12,444 CM minimum; next size 8 AWG. K-factor drop on selected 8 AWG ≈ 5.427 V / 2.261%. | Minimum area ≈ 6.954 mm² at 75°C; next standard AWG ≈ 8 AWG. |
+| C | 12 V DC, 15 A, 20 ft one-way, Cu, 3% | Minimum 8.7579 mm²; selects 10 mm²; 0.3153 V / 2.6274%. UI cross-reference says approx. 6 AWG, but actual 6 AWG area is 13.3 mm². | Not supported by Paige's fixed voltage presets (120/240/480 V); do not extrapolate its displayed tool to 12 V. | Minimum area ≈ 10.431 mm² at 75°C; next standard AWG ≈ 6 AWG. |
+
+### 4. Independent public 75°C NEC Chapter 9 Table 8 resistance check
+
+Public reproductions of NEC Chapter 9 Table 8 list stranded copper resistance at 75°C as approximately 0.781 Ω/kft for 8 AWG and 0.492 Ω/kft for 6 AWG. Applying `Vdrop = 2 × I × R × L / 1000` gives:
+- Test A, 8 AWG: **3.124 V / 2.603%**.
+- Test B, 8 AWG: **6.248 V / 2.603%**.
+- Test C, 6 AWG: **0.2952 V / 2.460%**.
+
+These are arithmetic checks using public table reproductions, not a claim of direct access to or reproduction rights for NFPA's copyrighted table. The public references inspected were:
+- https://jobvolt.app/tables/circular-mils/
+- https://zing2.app/tables/nec-ch9-table-8-properties
+
+The 75°C Table 8 values differ from Paige's K=11.2 at 127°F basis and from ZemTools' fixed 20°C metric resistance. A difference among these outputs is not, by itself, evidence of an arithmetic bug; the conductor cross-section and temperature/resistance basis must be held constant before comparing voltage-drop results.
+
+### 5. Remaining competitor-specific evidence and limitations
+
+- **WireSizeCalculator.net:** The user's screenshot shows voltage, amps, phase, 60/75/90°C insulation, copper/aluminium, installation type, drop target and one-way distance; its page text says to check ampacity after the voltage-drop calculation and cites NEC ampacity tables. The web reader timed out on a fresh direct retrieval. No calculation was submitted and its engine/formula was not independently confirmed.
+- **busybusy:** Its accessible page documents imperial/metric units, voltage, amperes, phase, 60/75/90°C insulation, conductor material, raceway/cable/buried/open-air installation, voltage-drop target and one-way distance. It explicitly recommends verifying ampacity after the drop calculation. Its actual returned size for the three tests was not obtained.
+- **Calculator.net:** Its page explicitly describes three modes: NEC resistance/reactance data, estimated resistance from selected wire size, and custom resistance/impedance. It asks the user to select a wire size and calculate voltage drop; it is therefore a useful voltage-drop cross-check, not an automatic minimum-size competitor for the same task. Its AC path also exposes conduit material and power factor. No live result was submitted.
+- **Encore Wire:** The page exposes a two-step flow: Step 1 conductor ampacity and fuse/breaker, Step 2 voltage-drop result for a selected conductor. It names 2017/2020 NEC ampacity table bases and discloses exclusions. It cannot be scored as a single automatically calculated final-size output from the supplied blank-state screenshot.
+- **Southwire Re³:** The current search-indexed page describes a voltage-drop tool constrained by voltage drop and current-carrying capacity; an indexed Southwire technical whitepaper describes minimum conductor size, maximum circuit distance and voltage-drop modes and says its report includes engineering parameters such as ampacity, AC resistance and power factor. Direct interactive output remains unavailable, so no exact value from Southwire is claimed.
+
+Sources:
+- https://www.busybusy.com/calculators/construction-calculators/wire-size/
+- https://www.calculator.net/voltage-drop-calculator.html
+- https://www.encorewire.com/products/tools-and-resources/calculators/wire-size-and-voltage-drop-calculator.html
+- https://www.southwire.com/calculator-vdrop
+- https://www.southwire.com/medias/2401-Re3-Ed28-Online-Calcs-HIGHRES.pdf
+
+### 6. Conclusions from this free-path pass
+
+1. A US-first mode should select directly from standard AWG/KCMIL conductors and matching resistance data. The present ZemTools metric-first selection with an approximate AWG label can imply equivalence between 6 mm² and 8 AWG, although 8 AWG has a larger 8.37 mm² area.
+2. A visible conductor-temperature assumption is important. Omni explicitly adjusts resistivity to its selected maximum temperature; ZemTools currently uses fixed 20°C resistivity. Results must be compared on the same temperature/resistance basis.
+3. Ampacity, continuous-load, installation, conductor-count, terminal-temperature and breaker checks are separate from a voltage-drop-only formula. Busybusy says verify ampacity separately; Encore and Southwire present combined or staged workflows.
+4. Calculator.net is valuable for selected-wire voltage-drop calculations and AC impedance comparison, but it is not directly comparable as a minimum-wire-size selector unless the same conductor size is first selected.
+5. Test C is a DC low-voltage case. Paige's preset voltages do not cover it; use Omni and dedicated DC/RV/solar specialists for that intent.
+
+**Verification status:** The free formula and table reproductions above improve the numerical evidence, but they do not satisfy the mandatory interactive live-form submission requirement. Exact current US Google top-three/top-ten order also remains unverified. The competitor gate therefore remains **BLOCKED / NOT PASSED**. No calculator source, content, metadata, sitemap, main branch, merge, preview or production deployment was changed in this pass.
