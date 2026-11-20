@@ -651,6 +651,34 @@ try {
     assert.doesNotMatch(await value('status'), /smallest listed manufacturer-table conductor/i);
   });
 
+  await check('Paige published K-factor profile reproduces its copper minimum-size benchmark', async () => {
+    await setFixture({method:'paige',task:'find',standard:'us',circuit:'single',load:'amps',voltage:120,amps:20,length:100,unit:'ft',target:3,material:'cu'});
+    assert.equal(await value('recommended'),'8 AWG');
+    assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V',''))-2.714)<0.003);
+    assert.match(await value('resultAssumptions'),/Paige published K-factor model.*53°C/);
+    assert.match(await value('resultAssumptions'),/PF is not used/);
+  });
+
+  await check('Paige published K-factor profile evaluates aluminium with its own constant', async () => {
+    await setFixture({method:'paige',task:'find',standard:'us',circuit:'single',load:'amps',voltage:120,amps:20,length:100,unit:'ft',target:3,material:'al1350'});
+    assert.equal(await value('recommended'),'6 AWG');
+    assert.ok(Math.abs(parseFloat((await value('dropPct')).replace('%',''))-2.212)<0.01);
+    assert.match(await value('resultAssumptions'),/Aluminium EC 1350/);
+  });
+
+  await check('Omni published copper profile reproduces its 120 V / 25 A / 100 m / 50°C worked size', async () => {
+    await setFixture({method:'omni',task:'find',standard:'us',circuit:'single',load:'amps',voltage:120,amps:25,length:100,unit:'m',target:3,temperature:50,material:'cu',construction:'solid'});
+    assert.equal(await value('recommended'),'3 AWG');
+    assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V',''))-3.531)<0.01);
+    assert.match(await value('resultAssumptions'),/Omni published copper model/);
+  });
+
+  await check('Omni published copper profile handles balanced three-phase path factor', async () => {
+    await setFixture({method:'omni',task:'find',standard:'us',circuit:'three',load:'amps',voltage:400,amps:25,length:40,unit:'m',target:3,temperature:50,material:'cu',construction:'solid'});
+    assert.equal(await value('recommended'),'12 AWG');
+    assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V',''))-9.860)<0.02);
+  });
+
   // Independent 20-case benchmark matrix. Each fixture holds a selected
   // conductor fixed and checks the UI result against a separately calculated
   // resistance/voltage-drop reference. Competitor references are published
