@@ -416,6 +416,115 @@ try {
     assert.match(await page.locator('#printResultBtn').innerText(), /Print \/ Save PDF/);
   });
 
+
+  // Independent 20-case benchmark matrix. Each fixture holds a selected
+  // conductor fixed and checks the UI result against a separately calculated
+  // resistance/voltage-drop reference. Competitor references are published
+  // equations/constants, not claims that their live UI returns identical data.
+  const benchmarkFixtures = [
+    {id:'PA-01', source:'Paige', circuit:'single', material:'cu', voltage:120, amps:20, length:100, unit:'ft', temperature:53, standard:'us', size:'8 AWG', pf:1},
+    {id:'PA-02', source:'Paige', circuit:'single', material:'cu', voltage:240, amps:40, length:200, unit:'ft', temperature:53, standard:'us', size:'6 AWG', pf:1},
+    {id:'PA-03', source:'Paige', circuit:'three', material:'cu', voltage:400, amps:25, length:40, unit:'m', temperature:53, standard:'us', size:'12 AWG', pf:1},
+    {id:'PA-04', source:'Paige', circuit:'three', material:'cu', voltage:480, amps:50, length:100, unit:'m', temperature:53, standard:'us', size:'4 AWG', pf:1},
+    {id:'PA-05', source:'Paige', circuit:'single', material:'al1350', voltage:120, amps:20, length:100, unit:'ft', temperature:53, standard:'us', size:'6 AWG', pf:1},
+    {id:'PA-06', source:'Paige', circuit:'single', material:'al1350', voltage:240, amps:35, length:150, unit:'ft', temperature:53, standard:'us', size:'4 AWG', pf:1},
+    {id:'PA-07', source:'Paige', circuit:'three', material:'al1350', voltage:480, amps:25, length:80, unit:'m', temperature:53, standard:'us', size:'2 AWG', pf:1},
+    {id:'OM-08', source:'Omni', circuit:'dc', material:'cu', voltage:48, amps:50, length:20, unit:'m', temperature:75, standard:'metric', size:'16 mm²', pf:1},
+    {id:'OM-09', source:'Omni', circuit:'single', material:'cu', voltage:120, amps:16, length:100, unit:'ft', temperature:75, standard:'us', size:'8 AWG', pf:1},
+    {id:'OM-10', source:'Omni', circuit:'three', material:'cu', voltage:400, amps:30, length:100, unit:'m', temperature:75, standard:'metric', size:'25 mm²', pf:1},
+    {id:'OM-11', source:'Omni', circuit:'single', material:'al1350', voltage:230, amps:25, length:100, unit:'m', temperature:75, standard:'metric', size:'25 mm²', pf:1},
+    {id:'OM-12', source:'Omni', circuit:'three', material:'al1350', voltage:480, amps:20, length:100, unit:'m', temperature:75, standard:'metric', size:'25 mm²', pf:1},
+    {id:'OM-13', source:'Omni', circuit:'single', material:'cu', voltage:230, amps:10, length:50, unit:'m', temperature:75, standard:'metric', size:'4 mm²', pf:1},
+    {id:'OM-14', source:'Omni', circuit:'dc', material:'al1350', voltage:48, amps:100, length:10, unit:'m', temperature:75, standard:'metric', size:'35 mm²', pf:1},
+    {id:'SW-15', source:'Southwire', circuit:'dc', material:'cu', voltage:12, amps:15, length:20, unit:'ft', temperature:75, standard:'us', size:'6 AWG', pf:1},
+    {id:'SW-16', source:'Southwire', circuit:'dc', material:'cu', voltage:24, amps:80, length:10, unit:'m', temperature:75, standard:'metric', size:'16 mm²', pf:1},
+    {id:'SW-17', source:'Southwire', circuit:'single', material:'cu', voltage:120, amps:20, length:100, unit:'ft', temperature:75, standard:'us', size:'8 AWG', pf:1},
+    {id:'SW-18', source:'Southwire', circuit:'single', material:'al1350', voltage:240, amps:40, length:60, unit:'m', temperature:75, standard:'metric', size:'25 mm²', pf:0.8},
+    {id:'SW-19', source:'Southwire', circuit:'three', material:'cu', voltage:400, amps:25, length:40, unit:'m', temperature:75, standard:'us', size:'12 AWG', pf:0.9},
+    {id:'SW-20', source:'Southwire', circuit:'three', material:'al1350', voltage:480, amps:100, length:150, unit:'m', temperature:75, standard:'metric', size:'95 mm²', pf:0.85}
+  ];
+  const benchmarkMaterialData = {
+    cu: { rho20: 0.017241, alpha20: 0.00393 },
+    al1350: { rho20: 0.028172, alpha20: 0.00403 }
+  };
+  const parseDisplayedNumber = text => {
+    const match = String(text).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    assert.ok(match, 'expected a numeric UI value, got: ' + text);
+    return Number(match[0]);
+  };
+  assert.equal(benchmarkFixtures.length, 20);
+  for (const f of benchmarkFixtures) {
+    await check('Benchmark ' + f.id + ': ' + f.source + ' normalized voltage-drop fixture', async () => {
+      await setFixture({
+        task: 'check', standard: f.standard, circuit: f.circuit, load: 'amps',
+        voltage: f.voltage, amps: f.amps, length: f.length, unit: f.unit,
+        material: f.material, construction: 'solid', temperature: f.temperature,
+        target: 3, targetUnit: 'percent', parallelSets: 1, pf: f.pf
+      });
+      await page.locator('#selectedSize').selectOption(f.size);
+      await page.locator('#calculateBtn').click();
+
+      const appArea = await page.evaluate(({standard, name}) => {
+        const item = window.WireSizeCalculator.candidates(standard).find(c => c.name === name);
+        return item ? item.area : null;
+      }, {standard: f.standard, name: f.size});
+      assert.ok(Number.isFinite(appArea), f.id + ': selected size is missing from the candidate ladder');
+
+      let independentlyDerivedArea;
+      if (f.standard === 'metric') {
+        independentlyDerivedArea = Number(f.size.split(' ')[0]);
+      } else {
+        const awg = Number(f.size.match(/^(\d+) AWG$/)[1]);
+        const diameterMm = 0.127 * Math.pow(92, (36 - awg) / 39);
+        independentlyDerivedArea = Math.PI * diameterMm * diameterMm / 4;
+      }
+      assert.ok(Math.abs(appArea - independentlyDerivedArea) < 0.0005, f.id + ': nominal conductor area drifted');
+
+      const material = benchmarkMaterialData[f.material];
+      const rhoAtTemp = material.rho20 * (1 + material.alpha20 * (f.temperature - 20));
+      const lengthM = f.unit === 'ft' ? f.length * 0.3048 : f.length;
+      const pathFactor = f.circuit === 'three' ? Math.sqrt(3) : 2;
+      const powerFactor = f.circuit === 'dc' ? 1 : f.pf;
+      const expectedDropV = f.amps * lengthM * pathFactor * rhoAtTemp / appArea * powerFactor;
+      const expectedDropPct = expectedDropV / f.voltage * 100;
+      const phaseConductors = f.circuit === 'three' ? 3 : 2;
+      const expectedLossW = f.amps * f.amps * rhoAtTemp / appArea * lengthM * phaseConductors;
+
+      const displayedDropV = parseDisplayedNumber(await value('dropV'));
+      const displayedDropPct = parseDisplayedNumber(await value('dropPct'));
+      const displayedLossW = parseDisplayedNumber(await value('lossW'));
+      assert.ok(Math.abs(displayedDropV - expectedDropV) < 0.0011,
+        f.id + ': voltage drop differs from independent model; got ' + displayedDropV + ', expected ' + expectedDropV.toFixed(4));
+      assert.ok(Math.abs(displayedDropPct - expectedDropPct) < 0.0011,
+        f.id + ': percentage drop differs from independent model; got ' + displayedDropPct + ', expected ' + expectedDropPct.toFixed(4));
+      assert.ok(Math.abs(displayedLossW - expectedLossW) < 0.015,
+        f.id + ': conductor I²R loss differs from independent model; got ' + displayedLossW + ', expected ' + expectedLossW.toFixed(3));
+
+      let publishedEquationDropV = null;
+      let equationDeltaPct = null;
+      if (f.source === 'Paige') {
+        const k = f.material === 'cu' ? 11.2 : 17.4;
+        const paigePathFactor = f.circuit === 'three' ? 2 * 0.866 : 2;
+        const circularMils = appArea * 1973.525;
+        const oneWayFeet = lengthM / 0.3048;
+        publishedEquationDropV = k * paigePathFactor * f.amps * oneWayFeet / circularMils;
+      } else if (f.source === 'Omni') {
+        const publishedRho = f.material === 'cu' ? 0.0214 : 0.0352;
+        publishedEquationDropV = pathFactor * publishedRho * f.amps * lengthM * powerFactor / appArea;
+      }
+      if (publishedEquationDropV !== null) {
+        equationDeltaPct = (expectedDropV - publishedEquationDropV) / publishedEquationDropV * 100;
+        assert.ok(Number.isFinite(equationDeltaPct), f.id + ': competitor formula delta must be finite');
+      }
+      console.log('WIRE_BENCHMARK ' + JSON.stringify({
+        id: f.id, source: f.source, wire: f.size,
+        zemToolsDropV: Number(expectedDropV.toFixed(4)),
+        publishedEquationDropV: publishedEquationDropV === null ? null : Number(publishedEquationDropV.toFixed(4)),
+        deltaPercent: equationDeltaPct === null ? null : Number(equationDeltaPct.toFixed(2))
+      }));
+    });
+  }
+
 } finally {
   await browser.close();
 }

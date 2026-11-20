@@ -2668,3 +2668,13 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Added a browser regression for a 48 V DC / 100 A / 100 m / Cu / 75°C / 3% case, which should select 300 mm² at about 2.97% in this disclosed voltage-drop model; the 240 mm² candidate fails that target.
 - Reference: Nexans, *Classification of conductors according to IEC 60228* (February 2021), nominal size range: https://www.nexans.be/en/dam/jcr%3A9b7c86ad-60c6-4f7f-adb1-6558590b3340/IEC60228_ENG.pdf
 - This expands candidate coverage only; it does not add IEC resistance/ampacity tables or imply compliance. The PR remains isolated and draft; no main-branch or production change.
+
+
+### 2026-11-20 — PR #122 controlled 20-case competitor benchmark
+
+- Re-checked the current PR #122 branch head `bea02d2`: Foundation Check #1438 completed successfully, including the Wire Size browser step #26. Cloudflare workflow #670 built the isolated preview and its wire browser test passed; the preview job then failed the unrelated Raised Bed Soil Calculator Lighthouse gate. Production deploy was skipped.
+- Added a reproducible 20-case benchmark suite: 7 Paige published-K fixtures, 7 Omni published-resistivity fixtures and 6 Southwire Power Cable Manual equation fixtures. Each test recomputes nominal conductor area, voltage drop, percent drop and conductor I²R loss independently of the page's calculation output.
+- Initial equation comparison: ZemTools model is +4.60% vs Paige's copper K equation and +10.30% vs Paige's aluminium K equation; versus Omni published resistivity, ZemTools is −2.00% copper and −2.20% aluminium for the normalized fixtures. The Southwire cases check the manual's DC/single-phase/three-phase equation structure with X=0 and the same generic R basis; they are not exact Re³ UI-output parity claims.
+- **No calculation constants changed** in this pass. The observed differences are systematic and consistent with different published resistance constants/temperature assumptions; forcing the page to match a competitor without resolving the material and temperature basis would reduce transparency.
+- Detailed cases, values, formulas and remaining gaps are recorded in `docs/specs/WIRE_SIZE_CALCULATOR_COMPETITOR_BENCHMARK_MATRIX_2026-11-20.md`. The 20 newly added browser fixtures require a fresh Foundation Check on this commit; CI is pending.
+- NEC ampacity and code-safety functions remain outside scope pending licensed/traceable data, written permission, AHJ edition scope and qualified engineering review. PR #122 remains open/draft; no merge, `main` update or production deployment.

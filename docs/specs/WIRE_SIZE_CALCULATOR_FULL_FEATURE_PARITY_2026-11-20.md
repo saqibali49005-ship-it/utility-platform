@@ -298,3 +298,14 @@ The Metric mm² option now includes the small nominal sections 0.5 mm² and 0.75
 A new browser fixture uses 48 V DC, 100 A, 100 m one-way, copper, 75°C, Class B/C estimate and a 3% target. The expected minimum in the current disclosed resistance model is 300 mm² (approximately 2.97% drop); 240 mm² exceeds the target. This validates candidate-list coverage and selection behavior, not ampacity or code compliance.
 
 Reference for the nominal cross-section series: Nexans, *Classification of conductors according to IEC 60228* (February 2021): https://www.nexans.be/en/dam/jcr%3A9b7c86ad-60c6-4f7f-adb1-6558590b3340/IEC60228_ENG.pdf
+
+
+## 20-case competitor benchmark matrix — 20 November 2026
+
+- Added a dedicated controlled matrix covering 7 Paige K-equation cases, 7 Omni published-resistivity cases and 6 Southwire Power Cable Manual equation cases. Matrix detail and per-case outputs: `docs/specs/WIRE_SIZE_CALCULATOR_COMPETITOR_BENCHMARK_MATRIX_2026-11-20.md`.
+- Each browser fixture holds a selected conductor fixed and independently verifies nominal area, voltage drop, percentage drop and conductor I²R loss. Paige and Omni published-equation outputs are calculated separately and logged with a signed percentage delta; Southwire manual cases validate the resistance-only equation structure with X=0 and the same declared conductor resistance model.
+- Initial comparison indicates ZemTools is +4.60% vs Paige's published K copper equation and +10.30% vs Paige's aluminium K equation; versus Omni's published resistivity constants, ZemTools is −2.00% copper and −2.20% aluminium. These systematic differences require resolving reference temperature/material data and are not being “fixed” by copying competitor results.
+- No model constants have changed in this benchmark pass. Do not claim exact live-UI parity from these equation comparisons; Paige's live aluminium/UI discrepancy and Omni's published-formula/live-UI rounding discrepancy remain open.
+- Foundation Check #1438 passed all steps on the preceding commit, including the existing Wire Size browser suite. The 20 new fixtures are **pending fresh CI** on this commit.
+- Cloudflare workflow #670 had a successful preview build and Wire Size browser regression; its preview job failed at the unrelated Raised Bed Soil Calculator Lighthouse threshold. The production deploy job was skipped.
+- PR #122 remains open/draft and isolated. No merge, `main` update or production deployment.
