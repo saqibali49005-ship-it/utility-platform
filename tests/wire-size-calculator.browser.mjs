@@ -136,7 +136,10 @@ try {
     assert.equal(twitterDescription, description, 'Twitter description must match the meta description');
     const gaugeFaq = page.locator('.faq').filter({ hasText: 'Is wire size the same as wire gauge?' });
     assert.equal(await gaugeFaq.count(), 1, 'the page should explain wire-gauge terminology once');
-    const explanation = await gaugeFaq.innerText();
+    const gaugeAnswer = gaugeFaq.locator('.faq-answer');
+    await gaugeFaq.locator('button').click();
+    await gaugeAnswer.waitFor({ state: 'visible' });
+    const explanation = await gaugeAnswer.innerText();
     assert.match(explanation, /lower AWG number means a larger conductor/i);
     assert.match(explanation, /cross-sectional area in mm²/i);
     assert.match(explanation, /separate size series/i);
