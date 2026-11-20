@@ -2528,3 +2528,11 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - The document defines the licensed-data, jurisdiction/adopted-edition, input-scope, engineering-review and acceptance-test requirements before any NEC ampacity, conductor derating, motor-load, OCPD, grounding or code-compliance logic is implemented.
 - NFPA identifies NFPA 70 (NEC) 2026 as the current edition and its official copyright guidance says standards tables/figures/content require permission for reproduction. Local AHJ adoption and amendments must be resolved rather than assuming the published edition is adopted everywhere.
 - Phase B remains blocked until the required licence/permission, exact edition/AHJ scope and qualified engineering review are available. The completed voltage-drop module is not blocked by this Phase B gate.
+
+### 2026-11-20 — Omni temperature sensitivity benchmark (controlled rerun)
+
+- Re-ran Omni Calculator with identical inputs: 120 V single-phase, 20 A, one-way 30.48 m, copper, allowable drop 3.6 V. At **75°C**, Omni returned **9 AWG**. Changing only maximum wire temperature to **20°C** changed Omni's result to **10 AWG**.
+- This confirms the temperature field changes Omni's conductor-size result. At the same 75°C fixture, ZemTools' current generic annealed-copper + Class B/C 1.02 model returns **8 AWG**. This is a remaining calculation-parity difference, not a missing temperature-control feature.
+- Do not silently force ZemTools to Omni's gauge. Next investigation must normalize the exact resistivity basis, alpha coefficient, conductor construction/stranding factor, nominal AWG area, PF assumptions and formula/rounding. Do not adopt Omni's output or tune the model to match a single result without an independently traceable engineering basis.
+- The 20°C Omni output is **10 AWG** for the same other inputs; record it as a second observation, not as an endorsement of a particular source resistance.
+- The current voltage-drop module remains a transparent generic planning model, not a manufacturer resistance-table replacement.
