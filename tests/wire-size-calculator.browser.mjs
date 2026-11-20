@@ -490,7 +490,24 @@ try {
     assert.match(await value('status'),/not a supported size/i);
   });
 
-  await check('External ampacity table downloads template and imports CSV rows', async () => {
+  await check('Check and maximum-distance tasks preserve the selected size and require its matching ampacity row', async () => {
+    await setFixture({ task:'check', circuit:'dc', load:'amps', voltage:48, amps:20, length:1, unit:'m', target:3 });
+    await page.locator('#selectedSize').selectOption('6 AWG');
+    await fill('ampacityTable','8 AWG,30');
+    assert.equal(await page.locator('#selectedSize').inputValue(),'6 AWG', 'adding a partial ampacity table must not silently change the selected conductor');
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('status'),/does not include the selected conductor size 6 AWG/i);
+    assert.equal(await page.locator('#selectedSize').inputValue(),'6 AWG');
+    await fill('ampacityTable','6 AWG,40');
+    await page.locator('#calculateBtn').click();
+    assert.match(await value('status'),/passes the supplied ampacity comparison/i);
+    assert.equal(await page.locator('#selectedSize').inputValue(),'6 AWG');
+    await page.locator('[data-task="distance"]').click();
+    assert.equal(await page.locator('#selectedSize').inputValue(),'6 AWG', 'switching to maximum-distance mode must preserve the selected conductor');
+    assert.match(await value('status'),/supplied ampacity comparison also passes/i);
+  });
+
+
     await setFixture({ task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:5 });
     const [download]=await Promise.all([
       page.waitForEvent('download'),
