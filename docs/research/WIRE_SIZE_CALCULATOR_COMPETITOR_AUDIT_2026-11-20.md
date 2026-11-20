@@ -748,3 +748,56 @@ Sources:
 5. Test C is a DC low-voltage case. Paige's preset voltages do not cover it; use Omni and dedicated DC/RV/solar specialists for that intent.
 
 **Verification status:** The free formula and table reproductions above improve the numerical evidence, but they do not satisfy the mandatory interactive live-form submission requirement. Exact current US Google top-three/top-ten order also remains unverified. The competitor gate therefore remains **BLOCKED / NOT PASSED**. No calculator source, content, metadata, sitemap, main branch, merge, preview or production deployment was changed in this pass.
+
+
+## Addendum — Wire & Watts public methodology and 2026 competitor sample (20 November 2026)
+
+A fresh free web-index result surfaced **Wire & Watts**, whose wire-size page was published/updated 11 November 2026 and whose methodology page explicitly exposes its reference tables and testing approach. This is a newly discovered specialist comparator, not evidence that it held a specific Google US organic rank for the user's screenshots.
+
+### Published workflow and assumptions
+
+Wire & Watts describes a U.S. sequence:
+1. Determine design current, applying 125% to continuous load.
+2. Select the standard breaker size.
+3. Select minimum conductor by NEC Table 310.16 ampacity in the temperature column permitted by the cable type and installation.
+4. Increase conductor size if voltage drop exceeds the target, using NEC Chapter 9 Table 8 resistance.
+
+Its published methodology declares:
+- Ampacity reference: NEC Table 310.16.
+- Base table assumptions: no more than three current-carrying conductors and 30°C ambient.
+- Voltage-drop resistance source: NEC Chapter 9 Table 8, Ω per 1,000 ft at 75°C.
+- NM-B and UF cable are limited to the 60°C ampacity column; THHN in conduit may use the 75°C column only where termination-temperature conditions allow.
+- It lists exclusions including more than three current-carrying conductors, ambient above 86°F without correction, and motor/service-specific rules.
+
+Sources:
+- https://wireandwatts.com/wire-size-calculator
+- https://wireandwatts.com/methodology
+
+### Public worked example (not a custom submission)
+
+The indexed calculator page publishes a prefilled example: 120 V, 20 A, copper NM-B, 50 ft; ampacity minimum 12 AWG, breaker 20 A, then voltage-drop check selects 10 AWG and reports 2.42 V / 2.02%. This is a publicly displayed worked/prefilled example, not a custom input submission performed during this audit.
+
+### Reproduction for the audit's longer baseline cases
+
+Using Wire & Watts' own published Cu resistance values and the single-phase relation `Vdrop = 2 × I × R × L` (with `R` in ohms per 1,000 ft and `L` in kft):
+
+- **Test A — 120 V, 20 A, 100 ft, Cu, 3%:** 10 AWG (1.21 Ω/kft) gives 4.84 V / 4.03%, which exceeds 3%; 8 AWG (0.764 Ω/kft) gives 3.056 V / 2.547%, which passes. Ampacity alone in NM-B requires at least 12 AWG for a 20 A circuit; the longer-run voltage-drop check therefore drives the final selection to 8 AWG under this method.
+- **Test B — 240 V, 40 A continuous, 100 ft, Cu, 3%:** design current is 50 A. With NM-B at the 60°C column, Wire & Watts' table lists 8 AWG at 40 A and 6 AWG at 55 A; therefore 6 AWG is required by ampacity. Its 75°C Table 8 resistance entry (0.491 Ω/kft) gives about 3.928 V / 1.637% at the original 40 A load. With THHN in conduit and permitted 75°C terminations, the same methodology lists 8 AWG at 50 A; the 8 AWG voltage-drop estimate using its 0.764 Ω/kft value is 6.112 V / 2.547%. Thus the outcome depends on the installation/cable and termination assumptions, which the earlier Test B inputs did not specify.
+- Test C is a 12 V DC use case and is not treated as a like-for-like Wire & Watts residential branch-circuit test.
+
+These are transparent calculations from the competitor's published table and stated sequence, not live Wire & Watts form outputs. The assumptions must be included in any apples-to-apples test; “40 A continuous” alone is not enough to determine a single NEC result without conductor construction, permitted temperature column and installation details.
+
+### Resistance-table cross-source variation
+
+Public third-party table reproductions do not all publish the same rounded 8 AWG copper Ω/kft value: JobVolt lists 0.781, Zing² lists 0.778, and Wire & Watts lists 0.764. Their pages do not provide identical conductor descriptions and source presentation. These values must not be averaged or mixed into a single benchmark. A controlled comparison should pin one documented conductor construction, resistance basis, operating temperature and table edition, and then calculate all tools against that same basis. Sources:
+- https://jobvolt.app/tables/circular-mils/
+- https://zing2.app/tables/nec-ch9-table-8-properties
+- https://wireandwatts.com/methodology
+
+### Product implications
+
+- Wire & Watts is a strong example of clear calculation transparency: it describes the decision sequence, table assumptions, standard-size selection, worked outputs and exclusions.
+- The earlier Test B needs to be split into at least two explicit fixtures: **NM-B / 60°C** and **THHN in conduit / permitted 75°C terminations**, retaining the 40 A continuous-load setting. Otherwise a difference in the recommended wire gauge may reflect different legal installation assumptions rather than a calculation error.
+- This specialist methodology reinforces that the current ZemTools resistance-only tool cannot be directly compared to a code-assisted final conductor selector without separately modeling ampacity and installation conditions.
+
+**Verification status:** This adds a published worked example and methodology-derived arithmetic. It is not an interactive live submission, and it does not complete the exact Google US SERP or top-ten gate. Competitor gate remains **BLOCKED / NOT PASSED**. No implementation or production changes.
