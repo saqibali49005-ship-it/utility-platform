@@ -269,10 +269,16 @@ try {
     const resistanceOnly = parseFloat((await value('dropV')).replace(' V',''));
     await page.locator('#useReactance').check();
     await page.locator('#frequency').selectOption('60');
+    await page.locator('#pfDirection').selectOption('lagging');
     await fill('singleSpacing', 0.45);
     await page.locator('#calculateBtn').click();
-    const withReactance = parseFloat((await value('dropV')).replace(' V',''));
-    assert.ok(withReactance > resistanceOnly);
+    const laggingDrop = parseFloat((await value('dropV')).replace(' V',''));
+    assert.ok(laggingDrop > resistanceOnly);
+    assert.match(await value('resultAssumptions'), /PF direction lagging/i);
+    await page.locator('#pfDirection').selectOption('leading');
+    await page.locator('#calculateBtn').click();
+    const leadingDrop = parseFloat((await value('dropV')).replace(' V',''));
+    assert.ok(leadingDrop < laggingDrop);
     await page.locator('#sizeStandard').selectOption('us');
     await page.locator('[data-task="check"]').click();
     assert.ok(await page.locator('#selectedSize option[value="9 AWG"]').count() === 1);
