@@ -155,6 +155,17 @@ try {
     await page.locator('[data-task="distance"]').waitFor();
   });
 
+  await check('Safety notices and result labels clearly identify voltage-drop planning limits', async () => {
+    const topNotice = await page.locator('#safetyNotice').innerText();
+    assert.match(topNotice, /planning estimate only/i);
+    assert.match(topNotice, /does not determine a safe or code-compliant conductor size/i);
+    assert.match(topNotice, /qualified electrical professional/i);
+    const resultNotice = await page.locator('#resultSafetyNote').innerText();
+    assert.match(resultNotice, /not an ampacity, installation, electrical-safety or code-compliance approval/i);
+    assert.match(await page.locator('#resultTitle').innerText(), /Voltage-drop size estimate/i);
+    assert.match(await page.locator('#calculateBtn').innerText(), /Calculate voltage-drop size/i);
+  });
+
   await check('Calculator form fields expose accessible names and result feedback is announced', async () => {
     const fieldIds = [
       'sizeStandard', 'calculationMethod', 'selectedSize', 'voltage', 'amps', 'watts', 'pf', 'length',
