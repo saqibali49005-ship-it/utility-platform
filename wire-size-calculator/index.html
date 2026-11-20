@@ -125,6 +125,7 @@
 <div class="stat stat-wide hidden" id="reactanceRow"><div class="stat-icon">X</div><strong>Estimated Reactance</strong><span id="reactanceValue">—</span></div>
 </div>
 <div class="comparison"><strong id="comparisonTitle">Candidate comparison</strong><div id="whyText" class="hint">The calculator will compare supported conductor sizes against your voltage-drop target.</div><div id="comparisonRows"></div></div>
+<div class="comparison hidden" id="materialComparison"><strong>Copper and aluminium comparison</strong><div class="hint">Both material results use the same circuit, target, temperature, construction, spacing and parallel-set assumptions. Voltage-drop sizing only.</div><div id="materialComparisonRows"></div></div>
 <div class="assumptions"><strong>Calculation assumptions</strong><p id="resultAssumptions" class="hint">Assumptions will appear with the result.</p></div>
 <div class="danger-note">This remains a planning estimate. Parallel installation permission, ampacity, NEC compliance and installation-specific correction factors are not checked. The optional AC reactance model is approximate and requires actual conductor geometry.</div>
 </aside>
@@ -348,6 +349,7 @@ function runCandidate(input,candidate,runLength){
 function clearOutputs(){
   ['recommended','recommendedSub','dropPct','dropV','loadV','lossW','resultCurrent','currentPerSet','areaPerConductor','totalArea','equivDiameter','maxDistance','reactanceValue','whyText','resultAssumptions','comparisonRows'].forEach(function(id){$(id).textContent='—';});
   $('maxDistanceRow').classList.add('hidden');$('reactanceRow').classList.add('hidden');
+  $('materialComparison').classList.add('hidden');$('materialComparisonRows').textContent='';
 }
 function showError(message){clearOutputs();$('status').className='status warn';$('status').textContent=message;}
 function renderComparison(input,selected,list){
@@ -361,6 +363,23 @@ function renderComparison(input,selected,list){
   }
   $('comparisonRows').innerHTML='<div class="comparison-row"><strong>Conductor</strong><strong>Drop</strong><span>Target result</span></div>'+
     shown.map(function(r){return '<div class="comparison-row"><strong>'+r.conductor.name+'</strong><strong>'+fmt(r.dropPct,3)+'%</strong><span>'+(r.pass?'Pass':'Fail')+'</span></div>';}).join('');
+}
+function minimumForMaterial(input,materialKey,list){
+  const alt=Object.assign({},input,{material:materials[materialKey],materialKey:materialKey});
+  for(let i=0;i<list.length;i++){
+    const result=runCandidate(alt,list[i]);
+    if(result.pass)return result;
+  }
+  return runCandidate(alt,list[list.length-1]);
+}
+function renderMaterialComparison(input,list){
+  const materialsToCompare=[{key:'cu',label:'Copper'},{key:'al1350',label:'Aluminium EC 1350'}];
+  const rows=materialsToCompare.map(function(m){
+    const result=minimumForMaterial(input,m.key,list);
+    return '<div class="comparison-row"><strong>'+m.label+'</strong><strong>'+result.conductor.name+'</strong><span>'+fmt(result.dropPct,3)+'% · '+(result.pass?'Pass':'No size passes')+'</span></div>';
+  });
+  $('materialComparisonRows').innerHTML='<div class="comparison-row"><strong>Material</strong><strong>Minimum size</strong><span>Drop / target</span></div>'+rows.join('');
+  $('materialComparison').classList.remove('hidden');
 }
 function render(input,result,list,isNoPass,maxDistanceM){
   $('recommended').textContent=result.conductor.name;
@@ -415,6 +434,7 @@ function render(input,result,list,isNoPass,maxDistanceM){
     '. Parallel sets: '+input.parallelSets+
     '. '+pfText+' '+xText;
   renderComparison(input,result,list);
+  if(task==='find')renderMaterialComparison(input,list);
 }
 function calculate(){
   clearOutputs();
