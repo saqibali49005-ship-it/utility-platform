@@ -151,6 +151,17 @@ try {
     }
   });
 
+  await check('Sitemap lists the canonical Wire Size URL with its verified significant-update date', async () => {
+    const response = await page.request.get(baseUrl + '/sitemap.xml');
+    assert.equal(response.status(), 200, 'sitemap must be accessible');
+    const xml = await response.text();
+    const entries = [...xml.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)]
+      .filter(match => match[1].includes('<loc>https://zemtools.com/wire-size-calculator/</loc>'));
+    assert.equal(entries.length, 1, 'canonical Wire Size URL must appear exactly once in sitemap');
+    assert.match(entries[0][1], /<lastmod>2026-11-21<\\/lastmod>/,
+      'Wire Size lastmod must match the significant page/link update date');
+  });
+
   await check('Unified header CSS is in the document head before shared UI initialization and reserves stable geometry', async () => {
     const structure = await page.evaluate(() => {
       const headerCss = document.querySelector('head link[rel="stylesheet"][href*="master-header.css?v=20261115-tap-highlight-1"]');
