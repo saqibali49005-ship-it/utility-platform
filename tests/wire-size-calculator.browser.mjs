@@ -488,7 +488,7 @@ try {
   await check('Manufacturer R/X mode checks a selected cable with the impedance voltage-drop equation', async () => {
     await setFixture({ method: 'manual', task: 'check', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, material: 'cu', pf: 0.9 });
     assert.equal(await page.locator('#manualImpedanceFields').isVisible(), true);
-    for (const id of ['manualResistance','manualReactance','manualPfDirection']) {
+    for (const id of ['manualResistance','manualReactance','manualPfDirection','manualFrequency']) {
       assert.equal(await page.locator('label[for="' + id + '"]').count(), 1, id + ' should have a label');
       assert.ok((await page.locator('label[for="' + id + '"]').innerText()).trim().length > 0, id + ' label should be readable');
     }
@@ -496,11 +496,13 @@ try {
     await page.locator('#selectedSize').selectOption('8 AWG');
     await fill('manualResistance', 0.778);
     await fill('manualReactance', 0.052);
+    await page.locator('#manualFrequency').selectOption('60');
     await page.locator('#manualPfDirection').selectOption('lagging');
     await page.locator('#calculateBtn').click();
     const expected = 20 * 2 * 100 / 1000 * (0.778 * 0.9 + 0.052 * Math.sqrt(1 - 0.9 * 0.9));
     assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - expected) < 0.0011);
     assert.match(await value('resultAssumptions'), /Manufacturer-entered R\/X model/i);
+    assert.match(await value('resultAssumptions'), /reference frequency 60 Hz/i);
   });
 
   await check('Manufacturer R/X mode refuses unsupported minimum-size search', async () => {
