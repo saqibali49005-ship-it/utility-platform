@@ -561,6 +561,20 @@ try {
     assert.ok(Math.abs(per1000ft-singlePairPerKm)<0.0001, 'single-pair Ω/km values must use the same conversion as table values');
   });
 
+  await check('Manufacturer R/X table parses semicolon-delimited decimal-comma exports', async () => {
+    await setFixture({
+      method:'manual', manualInputMode:'table', manualImpedanceUnits:'perKm',
+      manualTable:'8 AWG;2,55249343832021;0,170603674540682',
+      task:'check', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:3, pf:0.9
+    });
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#calculateBtn').click();
+    const drop = parseFloat((await value('dropV')).replace(' V',''));
+    const expected = 20*100*2*(0.778*0.9+0.052*Math.sqrt(1-0.9*0.9))/1000;
+    assert.ok(Math.abs(drop-expected)<0.001, 'semicolon-separated decimal-comma values should parse and normalize correctly');
+    assert.match(await value('resultAssumptions'),/Entered units: Ω \\/ km/);
+  });
+
   await check('Manufacturer R/X mode refuses unsupported minimum-size search from one fixed pair', async () => {
     await setFixture({ method: 'manual', manualInputMode: 'single', task: 'find', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, pf: 0.9 });
     assert.match(await value('status'), /single manufacturer R\/X pair checks one selected conductor/i);
