@@ -189,3 +189,12 @@ The detailed licence/review gate is saved separately at:
 `docs/specs/WIRE_SIZE_CALCULATOR_PHASE_B_AMPACITY_LICENSE_GATE_2026-11-20.md`.
 
 No NEC ampacity, continuous-load/motor, installation derating, OCPD or grounding logic is to be added until licensed data-use rights, an exact supported AHJ/edition scope and qualified electrical engineering review are available. This is an explicit external dependency, not an unfinished voltage-drop calculation.
+
+
+### Omni temperature-sensitivity benchmark — 20 November 2026
+
+Controlled live browser run, keeping voltage, current, one-way length, copper and allowable drop constant:
+- 120 V, single-phase, 20 A, 30.48 m, copper, allowable drop 3.6 V, maximum wire temperature 75°C → Omni **9 AWG**.
+- Same inputs with maximum wire temperature 20°C → Omni **10 AWG**.
+
+This demonstrates that Omni's temperature input changes the selected gauge. ZemTools' current generic annealed-copper + Class B/C 1.02 model returns 8 AWG at 75°C. This is a real calculation-parity difference that remains open. Do not tune the model to one competitor answer without an independently traceable resistance/construction basis. Audit the underlying reference resistivity, temperature coefficient, stranding/construction correction, nominal AWG geometry, and any formula/rounding before altering the model.
