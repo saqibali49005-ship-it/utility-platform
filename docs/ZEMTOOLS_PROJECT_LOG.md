@@ -2570,3 +2570,13 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Latest test commit: `83e791667a65e8418bb43132ec4a880add68103b`. Foundation Check #1420 is running; its dedicated wire-size test is pending at the time of this note. Do not mark this new copy/print test expansion green until that step succeeds.
 - Manual preview verification after page restoration: copy status **Result summary copied**, copied summary contained 8 AWG and the assumptions, print action invoked `window.print()`, and permanent print CSS was present after shared header initialization.
 - Latest 390 px mobile preview after page restoration: body content loaded, document/body width 390 px, no overflowing elements, and all new calculator/export controls were present.
+
+### 2026-11-20 — Copy/Print tests green and latest branch validation
+
+- Foundation Check **#1420** completed with **SUCCESS, 53/53 steps and zero failures**. Its dedicated **Run wire-size calculator browser regression tests** step #29 completed with `success`; this run includes the copy-summary and print/PDF test additions.
+- Foundation Check **#1421**, triggered by subsequent documentation/PR updates, has also completed the dedicated Wire Size Calculator browser regression step #29 with `success`. The full 52-step sitewide run was still progressing through unrelated calculator tests at the checkpoint.
+- The latest PR workflow has `validate-config` success; isolated preview job is still running unrelated Sourdough mobile Lighthouse at the checkpoint. Its production `deploy` job is **skipped**. Previous PR preview runs encountered unrelated Tea Outturn Lighthouse Best Practices 92/100 vs a required 95; no Wire Size regression was identified.
+- Latest preview alias is `https://feature-wire-size-calculator.zemtools-review.pages.dev/wire-size-calculator/`. The restored source has valid `<body>` and main calculator content, persistent print CSS, and JavaScript syntax validation passed.
+- Manual mobile rendered preview at 390 px: full body content loaded; document and body width 390 px; no overflowing elements; copy, print, calculate, target, parallel, PF direction and reactance controls are present.
+- Manual Copy/Print rendered preview: **Result summary copied** status; copied text includes selected 8 AWG and complete calculation assumptions; Print action invokes the browser print flow; persistent `@media print` CSS is present after header initialization.
+- The earlier #1414 26-pass/2-fail state is historical and superseded by #1420/#1421 dedicated wire test successes. The source HTML truncation caused by an intermediate CSS relocation was caught before release, and the page has been restored and reverified. No production deploy or merge has occurred.
