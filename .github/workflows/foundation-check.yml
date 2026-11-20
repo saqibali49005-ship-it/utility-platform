@@ -66,6 +66,7 @@ jobs:
       - name: Run mobile tap-highlight browser regression tests
         run: node tests/tap-highlight.browser.mjs
       - name: Run wire-size calculator browser regression tests
+        timeout-minutes: 15
         run: node tests/wire-size-calculator.browser.mjs
       - name: Run GA4 tool-usage tracking browser tests
         run: node tests/ga4-tool-tracking.browser.mjs

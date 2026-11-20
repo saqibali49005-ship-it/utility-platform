@@ -12,11 +12,25 @@ let baseUrl = process.env.BASE_URL || 'http://127.0.0.1:4173';
 while (baseUrl.endsWith('/')) baseUrl = baseUrl.slice(0, -1);
 
 async function resetTestPage() {
-  try { await page.close({ runBeforeUnload: false }); } catch {}
+  const previousPage = page;
+  let closeTimer;
+  try {
+    await Promise.race([
+      previousPage.close({ runBeforeUnload: false }),
+      new Promise(resolve => { closeTimer = setTimeout(resolve, 3000); })
+    ]);
+  } catch {}
+  finally {
+    if (closeTimer) clearTimeout(closeTimer);
+  }
+
   page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
   page.setDefaultTimeout(15000);
   page.setDefaultNavigationTimeout(20000);
-  await page.goto(baseUrl + '/wire-size-calculator/', { waitUntil: 'domcontentloaded' });
+  await page.goto(baseUrl + '/wire-size-calculator/', {
+    waitUntil: 'domcontentloaded',
+    timeout: 20000
+  });
 }
 
 async function check(name, fn) {
@@ -35,12 +49,23 @@ async function check(name, fn) {
     failures.push({ name, error: error.message });
     console.error('FAIL', name, error.message);
     if (/Test timed out after 30000 ms/.test(error.message)) {
+      let recoveryTimer;
       try {
-        await resetTestPage();
+        await Promise.race([
+          resetTestPage(),
+          new Promise((_, reject) => {
+            recoveryTimer = setTimeout(
+              () => reject(new Error('Browser recovery exceeded 25000 ms.')),
+              25000
+            );
+          })
+        ]);
         console.log('RECOVERED browser page after timeout in: ' + name);
       } catch (recoveryError) {
         failures.push({ name: 'browser recovery after ' + name, error: recoveryError.message });
         console.error('FAIL browser recovery after ' + name, recoveryError.message);
+      } finally {
+        if (recoveryTimer) clearTimeout(recoveryTimer);
       }
     }
   } finally {
@@ -1225,6 +1250,64 @@ try {
     assert.ok(zemtoolsRequiredArea > 26.67 && zemtoolsRequiredArea < 26.9);
     assert.match(await value('status'), /smallest supported conductor/i);
   });
+
+  // Ten independent cases exercise the Omni published copper constants and
+  // equations through the actual Omni reference profile in the UI.
+  const omniProfileFixtures = [
+    {id:'OMNI-01', circuit:'single', voltage:120, amps:25, length:100, unit:'m', temperature:50, target:3, standard:'us', size:'3 AWG', requiredArea:26.161, expectedDropPct:2.943},
+    {id:'OMNI-02', circuit:'single', voltage:120, amps:20, length:30.48, unit:'m', temperature:75, target:3, standard:'us', size:'8 AWG', requiredArea:6.954, expectedDropPct:2.494},
+    {id:'OMNI-03', circuit:'single', voltage:120, amps:20, length:30.48, unit:'m', temperature:20, target:3, standard:'us', size:'9 AWG', requiredArea:5.690, expectedDropPct:2.573},
+    {id:'OMNI-04', circuit:'dc', voltage:12, amps:15, length:20, unit:'ft', temperature:75, target:3, standard:'us', size:'7 AWG', requiredArea:10.431, expectedDropPct:2.966},
+    {id:'OMNI-05', circuit:'three', voltage:400, amps:30, length:100, unit:'m', temperature:75, target:3, standard:'metric', size:'10 mm²', requiredArea:8.891, expectedDropPct:2.667},
+    {id:'OMNI-06', circuit:'dc', voltage:48, amps:50, length:20, unit:'m', temperature:75, target:2, standard:'metric', size:'50 mm²', requiredArea:42.777, expectedDropPct:1.711},
+    {id:'OMNI-07', circuit:'single', voltage:230, amps:16, length:50, unit:'m', temperature:50, target:3, standard:'metric', size:'6 mm²', requiredArea:4.368, expectedDropPct:2.184},
+    {id:'OMNI-08', circuit:'three', voltage:480, amps:20, length:100, unit:'m', temperature:75, target:2, standard:'us', size:'8 AWG', requiredArea:7.409, expectedDropPct:1.771},
+    {id:'OMNI-09', circuit:'single', voltage:240, amps:20, length:80, unit:'m', temperature:50, target:3, standard:'us', size:'7 AWG', requiredArea:8.372, expectedDropPct:2.381},
+    {id:'OMNI-10', circuit:'three', voltage:480, amps:65, length:75, unit:'m', temperature:75, target:2, standard:'metric', size:'25 mm²', requiredArea:18.060, expectedDropPct:1.445}
+  ];
+  assert.equal(omniProfileFixtures.length, 10);
+  for (const f of omniProfileFixtures) {
+    await check('Omni published-profile ' + f.id + ' sizing fixture', async () => {
+      await setFixture({
+        task:'find', method:'omni', standard:f.standard, circuit:f.circuit, load:'amps',
+        voltage:f.voltage, amps:f.amps, length:f.length, unit:f.unit, material:'cu',
+        construction:'solid', temperature:f.temperature, target:f.target,
+        targetUnit:'percent', parallelSets:1, pf:1
+      });
+
+      const lengthM = f.unit === 'ft' ? f.length * 0.3048 : f.length;
+      const pathFactor = f.circuit === 'three' ? Math.sqrt(3) : 2;
+      const rhoAtTemp = 0.0168 * (1 + 0.00404 * (f.temperature - 20));
+      const allowedDropV = f.voltage * f.target / 100;
+      const independentlyRequiredArea = pathFactor * f.amps * rhoAtTemp * lengthM / allowedDropV;
+      assert.ok(Math.abs(independentlyRequiredArea - f.requiredArea) < 0.002,
+        f.id + ': independent published-formula area changed');
+
+      const candidates = await page.evaluate(
+        standard => window.WireSizeCalculator.candidates(standard),
+        f.standard
+      );
+      const independentlySelected = candidates.find(candidate =>
+        candidate.area + 1e-10 >= independentlyRequiredArea
+      );
+      assert.ok(independentlySelected, f.id + ': no listed size meets the published formula');
+      assert.equal(independentlySelected.name, f.size,
+        f.id + ': independent candidate selection changed');
+      assert.equal(await value('recommended'), f.size,
+        f.id + ': Omni profile did not select the independently derived candidate');
+
+      const selectedArea = candidates.find(candidate => candidate.name === f.size)?.area;
+      assert.ok(Number.isFinite(selectedArea) && selectedArea >= independentlyRequiredArea - 1e-10,
+        f.id + ': selected nominal area is below the independently required area');
+      const actualDropPct = parseDisplayedNumber(await value('dropPct'));
+      assert.ok(actualDropPct <= f.target + 0.01,
+        f.id + ': selected conductor does not meet the requested voltage-drop target');
+      assert.ok(Math.abs(actualDropPct - f.expectedDropPct) < 0.02,
+        f.id + ': displayed drop differs from the independent result');
+      assert.match(await value('resultAssumptions'), /Omni published copper model/i);
+    });
+  }
+
 
 } finally {
   await browser.close();

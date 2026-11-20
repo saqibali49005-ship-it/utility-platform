@@ -2831,3 +2831,24 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Regression-test commit: `7741b1f1da7ae884bc9a0efe0af5cca5f7da35a0`.
 - The scope is unchanged: no new calculation feature, no new engineering data, and no NEC/AHJ or proprietary manufacturer parity claim. Licensed ampacity tables and code-compliant conductor selection remain Phase B blockers pending the documented data-use licence, jurisdiction scope and qualified engineering review.
 - PR #122 remains open and draft. This update does not merge to `main`, publish to production, or authorize deployment. Only isolated preview validation is permitted.
+
+
+## Omni published-profile 10-case audit and browser-runner hardening — 21 November 2026
+
+- Recomputed ten distinct DC, single-phase and balanced three-phase copper cases from Omni's published constants and equations (`ρ20 = 0.0168 Ω·mm²/m`, `α = 0.00404/°C`; path factor 2 for DC/single-phase and `√3` for three-phase). The formulas and supported candidate-size selection were independently calculated outside the page.
+- Added ten browser fixtures that select the actual **Omni published copper** reference profile and assert required area, smallest candidate meeting the area, selected size, displayed voltage-drop percentage and profile disclosure. Expected candidates:
+  - 120 V / 25 A / 100 m / 50°C / 3%: 3 AWG.
+  - 120 V / 20 A / 30.48 m / 75°C / 3%: 8 AWG.
+  - Same at 20°C: 9 AWG.
+  - 12 V DC / 15 A / 20 ft / 75°C / 3%: 7 AWG.
+  - 400 V three-phase / 30 A / 100 m / 75°C / 3%: 10 mm².
+  - 48 V DC / 50 A / 20 m / 75°C / 2%: 50 mm².
+  - 230 V single-phase / 16 A / 50 m / 50°C / 3%: 6 mm².
+  - 480 V three-phase / 20 A / 100 m / 75°C / 2%: 8 AWG.
+  - 240 V single-phase / 20 A / 80 m / 50°C / 3%: 7 AWG.
+  - 480 V three-phase / 65 A / 75 m / 75°C / 2%: 25 mm².
+- The live Omni UI observations recorded earlier (9 AWG at 75°C and 10 AWG at 20°C for the 120 V / 20 A / 30.48 m / 3.6 V case) remain inconsistent with the article's equation plus upward-to-passing nominal area. The new tests deliberately validate the published mathematical model, not an unverified live-UI rounding behaviour. No calculation formula or production page source was changed.
+- The previous final-head Foundation Check #1538 reached Wire Size step #26 but remained in progress for several hours; logs were unavailable while the run was active, so no pass/fail conclusion was inferred. The test runner's timeout recovery previously awaited page close and reset without an independent bound. Recovery now bounds page close and the complete reset path; the Wire Size browser step also has a 15-minute workflow timeout to prevent indefinite blockage.
+- Files changed in this update: `tests/wire-size-calculator.browser.mjs`, `.github/workflows/foundation-check.yml`, and this project log. New-head validation is required before treating the added fixtures or runner recovery as passed.
+- PR #122 remains draft/open. No merge, main-branch update or production deployment.
+
