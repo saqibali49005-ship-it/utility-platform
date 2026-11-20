@@ -607,7 +607,7 @@ try {
     assert.equal(await page.locator('#manualTable').inputValue(),csv.replace(/\r\n/g,'\n'));
     await page.locator('#calculateBtn').click();
     assert.equal(await value('recommended'),'8 AWG');
-    assert.match(await value('resultAssumptions'),/Manufacturer R: 0\.778/);
+    assert.match(await value('resultAssumptions'),/normalized manufacturer R: 0\.778/);
   });
 
   await check('Manufacturer R/X table imports UTF-8 BOM and quoted tab-separated exports', async () => {
@@ -656,7 +656,7 @@ try {
     assert.match(await value('status'), /Smallest listed manufacturer-table conductor/i);
     const expectedDropV = 20 * 100 * 2 * (0.778 * 0.9 + 0.052 * Math.sqrt(1 - 0.9 * 0.9)) / 1000;
     assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V', '')) - expectedDropV) < 0.001);
-    assert.match(await value('resultAssumptions'), /Manufacturer R: 0\.778/);
+    assert.match(await value('resultAssumptions'), /normalized manufacturer R: 0\.778/);
     assert.match(await value('whyText'), /Sizes not listed in the table are not inferred/i);
     const options = await page.locator('#selectedSize option').allTextContents();
     assert.ok(!options.some(option => option.startsWith('6 AWG')), 'unprovided sizes must not appear as table-backed candidates');
