@@ -171,3 +171,13 @@ A regression assertion has been added for the leading/lagging directional relati
 - Southwire aluminium AC: 120 V, 20 A, 100 ft, aluminium, 3% target → 6 AWG / 2.50%.
 - ZemTools aluminium AC in PF 1.00, X=0 mode → 6 AWG / about 2.68%.
 - Southwire's panels displayed PF 0.9 and nonzero reactance for both cases; these vendor outputs are recorded as displayed, not used as exact parity references. The observed size choices match; the percentages do not.
+
+### Final validation checkpoint — 20 November 2026
+
+- Foundation Check **#1404: SUCCESS, 53/53 steps, zero failures**.
+- Dedicated Wire Size Calculator browser regression step #29: **SUCCESS**.
+- PR workflow #636: configuration validation and isolated preview succeeded; production `deploy` job was **skipped**.
+- Final mobile rendered-browser check: 390 px viewport, 390 px document/body width, no overflow; all new controls remain present.
+- Review preview: https://feature-wire-size-calculator.zemtools-review.pages.dev/wire-size-calculator/
+- PR #122 remains open/draft. No merge, main-branch update or production deployment has occurred.
+- Do not equate this with full NEC/Southwire ampacity parity. Ampacity, 60/75/90°C code tables, installation/ambient/grouping derating, continuous-load/motor-table/OCPD/grounding/short-circuit/terminal rules are still gated on licensed/traceable standards data, adoption/AHJ handling, written permission and qualified engineering review.
