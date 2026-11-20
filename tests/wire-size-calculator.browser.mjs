@@ -127,9 +127,13 @@ try {
     const description = await page.locator('meta[name="description"]').getAttribute('content');
     const socialTitle = await page.locator('meta[property="og:title"]').getAttribute('content');
     const socialDescription = await page.locator('meta[property="og:description"]').getAttribute('content');
+    const twitterTitle = await page.locator('meta[name="twitter:title"]').getAttribute('content');
+    const twitterDescription = await page.locator('meta[name="twitter:description"]').getAttribute('content');
     assert.match(description, /wire size or wire gauge/i);
     assert.equal(socialTitle, await page.title(), 'Open Graph title must match the page title');
     assert.equal(socialDescription, description, 'Open Graph description must match the meta description');
+    assert.equal(twitterTitle, await page.title(), 'Twitter title must match the page title');
+    assert.equal(twitterDescription, description, 'Twitter description must match the meta description');
     const gaugeFaq = page.locator('.faq').filter({ hasText: 'Is wire size the same as wire gauge?' });
     assert.equal(await gaugeFaq.count(), 1, 'the page should explain wire-gauge terminology once');
     const explanation = await gaugeFaq.innerText();
