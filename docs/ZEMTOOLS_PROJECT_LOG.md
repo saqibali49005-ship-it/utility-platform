@@ -2679,3 +2679,13 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Paige published-K fixtures remain approximately +4.61% copper and +10.34% aluminium. Southwire cases remain equation-structure checks against the manual's approximate formula with X=0, not exact Re³ data parity.
 - No calculation constants changed. This correction updates benchmark source attribution, fixture data and documentation only. Fresh Foundation Check is required; results are pending on the corrected head.
 - PR #122 remains open/draft. No merge, `main` update or production deployment.
+
+
+### 2026-11-20 — PR #122 independent formula and inverse-solve hardening
+
+- Re-audited the wire-size engine's AWG geometric-area conversion, KCMIL area conversion, separate metric nominal-size ladder, temperature-corrected resistance, DC/single-phase/two-wire and balanced three-phase path factors, real-power/PF current conversion, parallel-set current sharing and I²R loss scaling, signed leading/lagging reactance, and reverse maximum-distance solve.
+- Cross-checked the optional spacing/radius reactance equation against Okonite's *Electrical Handbook 2025*, Section 3 (reactance formula and three-phase geometric-mean spacing): https://www.okonite.com/media/catalog/product/files/EHB_2025.pdf?v=1744296190. Cross-checked the voltage-drop path factors, parallel conductors per phase, and (R\cos\varphi+X\sin\varphi) form against ABB's cable-installation/feeder-protection guide: https://library.e.abb.com/public/11db6655d251f310c1256e9000373092/1SDC010001D0202.pdf.
+- No arithmetic defect was confirmed in this source review, so the calculator's engineering constants and implementation were left unchanged.
+- Strengthened the isolated browser regression: maximum-distance mode must invert the selected conductor model back to the exact 3.6 V / 3% target; single-phase reactance and voltage drop are checked against an independently derived spacing/radius equation; balanced three-phase reactance is checked using GMD and its voltage drop against the independent \(\sqrt{3}\) path calculation.
+- The test changes are confined to `tests/wire-size-calculator.browser.mjs`; no calculator UI, calculation constants, unrelated tools, global thresholds, or production files were changed. Fresh Foundation and Cloudflare preview validation are required for this new head.
+- PR #122 remains open/draft. No merge, `main` update, or production deployment.
