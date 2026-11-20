@@ -490,7 +490,7 @@ try {
       page.locator('#downloadAmpacityTableTemplate').click()
     ]);
     assert.equal(download.suggestedFilename(),'zemtools-allowable-ampacity-template.csv');
-    assert.equal(await readFile(await download.path(),'utf8'),'Size,AllowableAmpacityA\\r\\n');
+    assert.equal(await readFile(await download.path(),'utf8'),'Size,AllowableAmpacityA\r\n');
     const csv='Size,AllowableAmpacityA\r\n10 AWG,15\r\n8 AWG,25\r\n';
     await page.locator('#ampacityTableFile').setInputFiles({
       name:'allowable-ampacity.csv',
@@ -505,7 +505,7 @@ try {
 
   await check('External ampacity import accepts quoted UTF-8 BOM TSV data and decimal commas', async () => {
     await setFixture({ task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:5 });
-    const tsv='\\uFEFF"Size"\\t"AllowableAmpacityA"\\r\\n"10 AWG"\\t15,5\\r\\n"8 AWG"\\t"25,5"\\r\\n';
+    const tsv='\uFEFF"Size"\t"AllowableAmpacityA"\r\n"10 AWG"\t15,5\r\n"8 AWG"\t"25,5"\r\n';
     await page.locator('#ampacityTableFile').setInputFiles({
       name:'allowable-ampacity.tsv',
       mimeType:'text/tab-separated-values',
