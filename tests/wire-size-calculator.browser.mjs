@@ -517,6 +517,38 @@ try {
     assert.match(await value('ampacityValue'),/25.5 A \/ conductor/);
   });
 
+  await check('External ampacity and manufacturer R/X tables combine for a dual-constraint size search', async () => {
+    await setFixture({
+      method:'manual', manualInputMode:'table',
+      manualTable:'10 AWG,1.24,0.062\n8 AWG,0.778,0.052',
+      task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:5, pf:0.9
+    });
+    await fill('ampacityTable','10 AWG,15\n8 AWG,25');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await value('recommended'),'8 AWG');
+    assert.match(await value('status'),/both the voltage-drop target and the supplied ampacity comparison/i);
+    assert.match(await value('resultAssumptions'),/Manufacturer-entered per-size R\/X table/i);
+    assert.match(await value('resultAssumptions'),/External ampacity screen/i);
+  });
+
+  await check('External ampacity import rejects unsupported workbooks and files larger than 256 KB', async () => {
+    await setFixture({ task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:5 });
+    await page.locator('#ampacityTableFile').setInputFiles({
+      name:'ampacity.xlsx',
+      mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      buffer:Buffer.from('not a supported table')
+    });
+    await page.waitForFunction(()=>/Unsupported file type/.test(document.querySelector('#ampacityTableImportStatus').textContent));
+    assert.equal(await page.locator('#ampacityTable').inputValue(),'');
+    await page.locator('#ampacityTableFile').setInputFiles({
+      name:'oversized-ampacity.csv',
+      mimeType:'text/csv',
+      buffer:Buffer.alloc(256*1024+1,65)
+    });
+    await page.waitForFunction(()=>/no larger than 256 KB/.test(document.querySelector('#ampacityTableImportStatus').textContent));
+    assert.equal(await page.locator('#ampacityTable').inputValue(),'');
+  });
+
   await check('Copied result summary discloses user-supplied ampacity and its unverified status', async () => {
     await setFixture({ task:'find', circuit:'single', load:'amps', voltage:120, amps:20, length:100, unit:'ft', target:5 });
     await fill('ampacityTable','8 AWG,25');
