@@ -2492,3 +2492,12 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - True NEC ampacity, residential/commercial ampacity mode, installation-method/ambient/grouping derating, continuous-load and motor-table 125% calculations, OCPD and grounding remain intentionally excluded. Those require licensed/traceable standards data, edition/AHJ handling and qualified electrical review. Do not invent table values or describe voltage-drop sizing as code compliant.
 - Broader parity still requires additional same-input fixtures across DC, 3-phase, aluminium, temperature, conductor size and reactance, with each competitor's assumptions normalized and captured.
 - No merge, main-branch change or production deployment has been approved or performed.
+
+
+### 2026-11-20 — Advanced reactance PF direction
+
+- Added a visible leading/lagging power-factor direction input when optional AC reactance is enabled. Lagging (inductive) is the default; leading (capacitive) subtracts the X × sinφ component in the simplified model.
+- Manual preview check on 8 AWG, 120 V, 20 A, 100 ft, PF 0.90, 60 Hz, entered conductor spacing 0.45 in: lagging 2.893 V / 2.411%; leading 2.717 V / 2.264%; estimated reactance 0.0505 Ω/1000 ft. Turning advanced reactance off hides/clears its result row.
+- Regression coverage now asserts the leading/lagging relationship.
+- Latest preview source commit `d759cd5165a9bbeb217f5db8ad81120c58230542` deployed successfully; latest test commit `bf86d129c05ef21f64bbe6f74e79d59c0a2c8b52` is also deployed to the isolated preview.
+- Foundation Check run #1404 is still in progress; its wire-size browser test is pending while Chromium installation runs. No final green status is claimed yet.
