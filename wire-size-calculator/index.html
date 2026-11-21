@@ -194,6 +194,18 @@
 <article class="card"><h2>Formula</h2><div class="formula">R(T) = K × ρ20 × [1 + α20(T − 20)] / A</div><p>DC and single-phase use a 2× path factor; balanced three-phase uses √3. AC drop can optionally include a geometry-based reactance estimate: ΔV ≈ I × L × path factor × (R × PF + X × sinφ), divided by parallel sets. With reactance off, X = 0.</p></article>
 </section>
 
+<section class="card source-notes" aria-labelledby="calculation-reference-title">
+<h2 id="calculation-reference-title">Calculation References &amp; Model Assumptions</h2>
+<p>The selectable reference profiles use published calculation methods and material references. Their constants are shown so you can compare assumptions; none of these references makes this page a cable approval or code-compliance tool.</p>
+<ul>
+<li><strong>Default annealed-copper reference:</strong> the NIST Copper Wire Tables list a 20°C volume resistivity of 0.017241 Ω·mm²/m and a resistance temperature coefficient of 0.00393/°C. <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular31e4.pdf" target="_blank" rel="noopener noreferrer">Read the NIST Copper Wire Tables (PDF)</a>.</li>
+<li><strong>Paige reference profile:</strong> Paige publishes K factors of 11.2 for copper and 17.4 for aluminium at 127°F (53°C). <a href="https://paigeconnected.com/calculators/wiresize-calculator" target="_blank" rel="noopener noreferrer">Read Paige’s wire-size instructions and equations</a>.</li>
+<li><strong>Omni published-copper profile:</strong> Omni publishes a 20°C copper resistivity of 0.0168 Ω·mm²/m and a temperature coefficient of 0.00404/°C. This profile is copper-only because that article does not provide a numerical aluminium reference. <a href="https://www.omnicalculator.com/physics/wire-size" target="_blank" rel="noopener noreferrer">Read Omni’s wire-size methodology</a>.</li>
+<li><strong>External product comparison:</strong> Southwire Re³ describes voltage-drop sizing constrained by NEC ampacity and installation options. ZemTools does not reproduce its product database, ampacity tables or installation selector. <a href="https://www.southwire.com/calculator-vdrop" target="_blank" rel="noopener noreferrer">View Southwire Re³ Voltage Drop Calculator</a>.</li>
+</ul>
+<p class="sub">The default EC 1350 aluminium value is a generic reference model, not a guarantee for every alloy, temper or cable product. For a specific cable, use its manufacturer’s resistance and reactance data at the actual operating conditions. The manual R/X option accepts user-supplied values; ZemTools does not independently verify them.</p>
+</section>
+
 <section class="card">
 <h2>How to use this wire size calculator</h2>
 <ol>
