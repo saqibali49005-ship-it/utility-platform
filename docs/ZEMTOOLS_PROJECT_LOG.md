@@ -2999,3 +2999,11 @@ Report a page's completion score as the percentage of **applicable, controllable
 - GitHub Actions Foundation Check #1562 (run `44841270443`) and Cloudflare Production Deploy #794 (run `44841270493`) both failed almost immediately. Their validate/preview/validate-config jobs had zero recorded steps, blank runner name and no step-level logs; the production deploy job was **skipped**. Re-running failed jobs to attempt 2 reproduced the same empty-step failure. This is not evidence that the changed source or tests failed; runner assignment/job initialization did not reach step execution.
 - At the time of checking, GitHub's official status page reported All Systems Operational. A broad platform outage is not confirmed; classify this as an observed per-run GitHub Actions runner-start/initialization failure and retry on a fresh PR revision when the runner path is available.
 - No live `zemtools.com` deployment or merge was authorized/performed. PR #122 remains open/draft. Do not request the bypass code until the new preview's Wire Size 106-check browser suite and fresh mobile/desktop Lighthouse threshold result are verified.
+
+
+## PR #122 — All Tools rendered CTA fix — 21 November 2026
+
+- Re-inspected the source after the preview's All Tools navigation assertion. Correction to the earlier interim diagnosis: the Wire Size record was **already present** in `tools-data.js`; the live directory renders its CTA from the optional `linkText` field, falling back to generic “Open tool”. Therefore the prior claim that the catalog entry was missing was inaccurate.
+- Updated the existing Wire Size catalog record with `linkText: "Open Wire Size Calculator"` (commit `017ebeef4750e9df31a7128301ef53ee22b6766e`). This uses the existing renderer contract and improves clarity without adding a special-case renderer or duplicating the tool entry.
+- The All Tools browser assertion already expects this exact descriptive CTA and canonical href. Re-run the latest preview/Foundation suite against the new head; only the result from that revision is authoritative.
+- Previous current-preview browser test run failed at this CTA assertion; its Lighthouse steps were skipped. No fresh Lighthouse result yet. Do not request bypass code or release approval until current browser regression and mobile/desktop Lighthouse gates pass.
