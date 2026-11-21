@@ -3121,3 +3121,11 @@ Report a page's completion score as the percentage of **applicable, controllable
 - The current PR head after the log-only update is `98dc35e5142757b03da471252eb3b6d8c4611bb9`. Foundation Check #1586 and Cloudflare Production Deploy #818 both failed before recording any job steps (`steps: null`); deploy and cleanup were skipped. The separate Cloudflare Pages deployment above succeeded. Do not report current-head GitHub CI as green.
 - The preview was generated from commit `3b20f75`, whose calculator HTML is identical to the current page-source commit `9c41af0`; the subsequent changes only updated regression tests and project documentation. No calculator source change occurred after the deployed source commit.
 - PR #122 remains open/draft. No merge, main-branch update or production deployment was performed.
+
+
+### PR #122 — verified 12V DC worked example — 21 November 2026
+
+- Added a compact visible 12 V DC / 15 A worked example below the existing 120 V example. It uses the pre-existing independent browser fixture: 20 ft one-way, copper, 75°C, Class B/C stranded estimate, 3% target → 6 AWG, approximately 2.45% drop.
+- The wording explicitly labels this voltage-drop-only and says the result does not select a fuse or establish battery fault-current, ampacity, terminal or installation suitability.
+- Extended the existing search-intent regression to assert the 12V worked example and its values. Source commit: 23a4ffb61f7d1b3a59bc31564f79f463e3f4847a; test commit: 9daf3041f6503bbca7a67145ec290e73c3ffe90c.
+- This is a real worked example from an already-existing passing fixture, not a new formula or an inferred motor/battery design recommendation. The new source/test head needs a refreshed preview and current-head checks before final review.
