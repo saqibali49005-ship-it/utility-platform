@@ -3112,3 +3112,12 @@ Report a page's completion score as the percentage of **applicable, controllable
 - Added browser regression assertions for the single visible source section, source constants, scope limitations and all four exact official reference URLs. Page source commit: 9c41af0df41d3b8fcb4cfeb841523b9e41cc2002; browser test commit: 3b20f756d9111a365a97d1e86ee1b86d6558e9f7.
 - The commit-specific Cloudflare Pages preview from the earlier SEO-copy update was successfully deployed, but it predates this new provenance section. A new preview build/deployment and current-head regression are required before the updated page is ready for final review.
 - No backlink count or referring-domain metrics were purchased or inferred. Page-specific backlinks remain unverified under the zero-paid-SEO-credit rule. No main-branch update, merge or production deployment was performed.
+
+
+### PR #122 provenance-section preview and latest workflow status — 21 November 2026
+
+- Cloudflare Pages review deployment completed successfully for commit `3b20f756d9111a365a97d1e86ee1b86d6558e9f7`: `https://fd8ad881.zemtools-review.pages.dev`. The refreshed calculator route is `https://fd8ad881.zemtools-review.pages.dev/wire-size-calculator/`. The deployed page includes the 158-character metadata description, low-voltage and compressor FAQ refinements, and the new calculation-source section.
+- A separate Cloudflare Browser Rendering content fetch confirmed the deployed HTML has the intended page title and meta description, the single visible calculation-reference section, and all four reference links (NIST, Paige, Omni and Southwire). This is rendered-page/source confirmation; it is not a complete Playwright interactive regression.
+- The current PR head after the log-only update is `98dc35e5142757b03da471252eb3b6d8c4611bb9`. Foundation Check #1586 and Cloudflare Production Deploy #818 both failed before recording any job steps (`steps: null`); deploy and cleanup were skipped. The separate Cloudflare Pages deployment above succeeded. Do not report current-head GitHub CI as green.
+- The preview was generated from commit `3b20f75`, whose calculator HTML is identical to the current page-source commit `9c41af0`; the subsequent changes only updated regression tests and project documentation. No calculator source change occurred after the deployed source commit.
+- PR #122 remains open/draft. No merge, main-branch update or production deployment was performed.
