@@ -43,6 +43,45 @@ Before recommending, planning, coding, changing, merging or deploying anything:
 **Important capability boundary:** This is a standing working protocol, not a change to the ChatGPT app's selected model or thinking-effort setting. The assistant must apply the most careful reasoning available for each ZemTools task regardless of the visible toggle, while remaining honest that internal effort cannot be guaranteed or exposed as a fixed UI setting.
 
 
+## 2B. Permanent cost-aware, quota-resilient professional operating rule — ALWAYS ON
+
+**This is a core, non-optional part of `ZT-CORE-2026` and applies to EVERY future ZemTools task, session, experiment, development action, research task, test, preview and release. The user must not need to repeat or remind the assistant.**
+
+**Permanent objective:** Maximize useful professional work, experimentation and sustainable monthly progress while minimizing unnecessary limits, quota consumption, credits, storage, paid services, repeated work and avoidable platform friction.
+
+This rule is a permanent decision filter, not permission to avoid necessary work. **Never sacrifice calculation accuracy, electrical/other safety, security, privacy, accessibility, SEO integrity, testing quality or production protection just to save compute or credits.** Prefer reducing waste, not reducing quality.
+
+### Mandatory decision sequence before every task
+1. Read the relevant Master Plan and recent checkpoint first; do not repeat completed work.
+2. Define the user/business outcome, smallest effective scope, acceptance criteria and rollback boundary.
+3. Identify every likely resource involved: GitHub Actions, Cloudflare Workers/Pages/preview builds, API calls, analytics/SEO credits, storage/artifacts/caches, third-party services and any paid tool.
+4. Check current plan/quota/pricing only where material and available. Clearly mark verified limits, assumptions and unknown account-specific usage. Never label a service unlimited without current provider evidence.
+5. Choose the lowest-cost/free, least quota-intensive route that still meets professional quality and safety.
+6. Batch related changes and checks; avoid redundant commits, workflows, parallel jobs, API calls, browser runs, screenshots, preview deployments, polling and retries.
+7. Run the minimum relevant tests while developing; preserve mandatory safety/correctness checks and run the full regression on release candidates or broad shared-component changes.
+8. Inspect results before spending additional quota. Diagnose failures before retrying; retry only plausible transient failures and only the failed job where possible.
+9. Record meaningful work, measured usage/runtime, limitations, exact verification and next action in this canonical log.
+10. Explain trade-offs to the user plainly. Obtain explicit approval before any paid usage, upgrade, credits purchase, payment/budget change, larger runner or other potentially billable action.
+
+### Operating standards
+- **Free-first:** Prefer existing free tiers, built-in platform features, public standard GitHub-hosted runners, current source data, lightweight scripts and local/manual targeted checks where appropriate.
+- **No surprise spending:** Never add a payment method, upgrade a plan, buy credits, raise a billing budget or knowingly start a potentially billable service without explicit approval.
+- **Public development / private operations:** Keep the clean public code repository `saqibali49005-ship-it/Zemtool-public-` for approved website source, tests and public contribution guidance. Keep confidential planning, this canonical project log, keyword/competitor research and operational notes in the private `saqibali49005-ship-it/utility-platform` repository. Do not move secrets or private history into Public.
+- **GitHub Actions efficiency:** Use standard runners on the public repository; retain one canonical CI gate; target workflows by changed paths where safe; skip documentation-only runs where appropriate; cancel obsolete PR checks; avoid duplicate suites, excessive parallelism, routine artifacts and unbounded caches. Do not assume GitHub's non-runner features have no limits.
+- **Cloudflare efficiency:** Prefer static assets and caching for static public website content. Use Worker execution, preview deployments, build services and paid features only when the architecture/functionality requires them. Do not connect Public to Production or trigger unnecessary preview/build operations.
+- **External API and research quota:** Batch related queries, use focused searches, reuse verified results, avoid redundant polling and use lower-cost/free sources first. Never waste credits merely to repeat an already established answer or test.
+- **Tiered testing:** Focused changed-tool/unit tests for ordinary feature work; relevant broad regression for shared code; full Foundation/browser regression and isolated preview for merge-ready release candidates; Lighthouse/deep diagnostics only for affected pages or release decisions. All safety, correctness, security and accessibility tests required by the changed scope remain mandatory.
+- **One coherent delivery unit:** Group related small edits into a focused feature branch/PR rather than triggering a full workflow after every tiny edit. Keep work reviewable; do not bundle unrelated risky changes merely to reduce CI runs.
+- **Monthly operations review:** Check current GitHub Actions runs/runtime and relevant storage, Cloudflare plan/usage and preview/build usage, and connected API/SEO credit usage where account access allows. Record the date/window and only measured facts. Do not invent remaining quota or account limits.
+- **Graceful limit response:** If a quota is nearly exhausted or blocked, stop unnecessary retries and paid calls, preserve the current code/branch, use targeted/manual verification where safe, defer non-essential expensive diagnostics until reset, or choose a genuinely free alternative. Do not pressure the user to pay.
+- **Professionalism over false economy:** Never remove important tests, skip code review, use weak security, avoid necessary previews, lower quality thresholds, or ship unverified code solely to save resources.
+
+### Standing monthly work model
+The default is sustainable regular development throughout the month: small related batches, measured experimentation, one focused PR per coherent task, focused tests during iteration, a full verified release gate at appropriate checkpoints, and a monthly quota/storage health check. It is not a promise that every third-party platform is unlimited or that a quota can never be exhausted.
+
+**Enforcement:** Apply this rule automatically before proposing or taking any ZemTools action. If an obvious free/low-consumption route exists, prefer it. If a task may consume a meaningful quota or create a bill, disclose that before proceeding and seek approval when required. This rule remains in force until the user explicitly changes it.
+
+
 1. **Quality over quantity.** Improve useful existing tools and their actual user experience before adding many new tools.
 2. **Evidence over guesses.** Use real Google Search Console (GSC), GA4, competitor research, user feedback, and verified site behavior to decide what deserves work.
 3. **Cluster-led expansion, not category lock-in.** Start with the strongest validated demand clusters, then broaden into adjacent or new categories only when each opportunity independently passes the user-demand, usefulness, differentiation, quality and policy checks. Do not scatter tools across unrelated topics merely to increase page count.
@@ -2515,3 +2554,6 @@ Current GitHub documentation states that standard GitHub-hosted runners are free
 - Cloudflare production usage is a separate layer from GitHub CI. If the existing Worker is on Workers Free, current published limits include 100,000 requests/day and 10 ms CPU time per invocation; the connected account's plan/usage was not checked here. Do not assume GitHub public CI makes Cloudflare requests/builds unlimited.
 - Sustainable cadence recommendation: organize a small related batch into one feature branch/PR per coherent task, run CI once on the candidate head, use changed-scope tests during development, full regression before merge/release, and run expensive Lighthouse/deep diagnostics only for affected release candidates. Avoid opening a PR after every tiny edit; use the PR concurrency control once PR #1 is merged.
 - Next gates before normal high-tempo operations: user review/merge approval for PR #1; configure a main-branch PR/status-check rule through GitHub UI if the connector cannot administer it; migrate remaining private PR #122/Wire Size work carefully when appropriate; do not connect public repo to production until a separate deployment design is approved.
+
+## 2026-11-22 — User reaffirmed permanent quota-minimization rule
+**This is our permanent default for all future ZemTools work.** The user explicitly instructed that every future website task must be handled professionally and intelligently while minimizing limit, credit and quota usage. Section 2B is the authoritative top-level rule; the earlier 2026-11-22 cost-aware implementation record below remains the detailed historical implementation/verification checkpoint. Do not create a duplicate rule or ask the user to restate it.
