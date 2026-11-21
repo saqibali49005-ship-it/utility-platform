@@ -3137,3 +3137,31 @@ Report a page's completion score as the percentage of **applicable, controllable
 - Cloudflare Browser Rendering fetched the commit-specific earlier deployment for source commit `23a4ffb` and confirmed the live HTML contains the 158-character meta description, canonical URL, 12 V DC / 15 A / 20 ft / 6 AWG / 2.45% worked example, the calculation-reference section and all four expected source links. This is served-HTML confirmation, not a full Playwright interaction suite.
 - Latest checked GitHub Actions on branch head `b64bc28c3e187524377ae50eda69aea7c1772c25`: Foundation Check #1590 failed with job `steps: null`; Cloudflare Production Deploy #822 failed with `preview` and `validate-config` jobs exposing `steps: null`; `deploy` and cleanup were skipped. No assertion failure or test pass can be inferred from a job that executed no steps. GitHub CI is not green.
 - No production deployment, merge or main-branch update occurred. PR #122 remains open/draft for review.
+
+
+## Wire Size Calculator — competitor-gap close-out pass — 21 November 2026
+
+### Current public competitor evidence
+
+A live feature scan checked Southwire Re³, AmpSizer, VoltDrop and WireGauge.app. The scan is a product-feature comparison, not proof of a stable Google Top 10 ordering, traffic level or backlink advantage. The corresponding source-linked feature matrix is in docs/specs/WIRE_SIZE_CALCULATOR_COMPETITOR_BENCHMARK_MATRIX_2026-11-20.md.
+
+The largest direct product gap remains integrated ampacity and installation-aware conductor selection. Southwire/AmpSizer/VoltDrop publicly describe more of the thermal/installation/code workflow than ZemTools' voltage-drop-only model. This cannot responsibly be replicated with guessed tables. Phase B remains blocked until licensed/traceable source data, supported edition/AHJ scope and qualified engineering review are available. Do not remove the planning-only disclaimer or claim NEC/IEC/BS/DIN compliance.
+
+### Safe user-facing gaps closed in PR #122
+
+- Added 12V battery/vehicle and 24V DC quick presets. Existing 48V inverter, PV string, home AC and 3-phase presets remain.
+- Added quick 3% and 5% editable target shortcuts. The visible helper text states these are planning inputs only, not universal legal/code requirements.
+- Added the page section "Why can wire-size calculators give different results?" It explains reference resistivity, material/construction, temperature, one-way/return path, AC power factor/reactance and the distinction between voltage-drop-only sizing and ampacity/installation checks.
+- Added the tested published-profile example: at 120 V, 25 A, 100 m one-way, copper, 50°C and 3% target, the Omni-published copper reference selects 3 AWG while ZemTools IACS selects 2 AWG. This is disclosed as a model-constant difference, not hidden or presented as a universal result.
+
+### Files and commits
+
+- Page source commit: e9046b83a9ba19f231479c4cbe004f8dd23af2f6 (wire-size-calculator/index.html).
+- Browser regression commit: bd7df7ce127bc61f3de7a36ecab0d38c4941ae20 (tests/wire-size-calculator.browser.mjs); three new checks cover 12V/24V preset calculations, target shortcuts and the model-difference explanation.
+- Competitor matrix update commit: 7df91e2f9cfade6ccd5d288d58cf4bb76c40d2b8.
+- The pre-update verified checkpoint had 102 passing Wire Size browser checks. The present PR head now has 3 additional assertions (105 expected). Do not describe the new head as test-passed until fresh current-head CI completes.
+- At the first status check for this new head, the workflow-runs query returned no run records. Recheck Actions and the dedicated Wire Size step before approval. The prior preview does not yet include this latest page-source change; create and inspect a fresh isolated preview before requesting user review.
+
+### Release and safety state
+
+PR #122 remains open/draft. All work remains on feature/wire-size-calculator-option-a-2026-11-20. No merge, main-branch change, production deployment, code ampacity data, installation selector, breaker/grounding output or formula constant change was made. The only release state is an updated feature branch awaiting fresh automated validation and fresh preview review.
