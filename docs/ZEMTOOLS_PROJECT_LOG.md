@@ -3266,3 +3266,16 @@ PR #122 remains open/draft. All work remains on feature/wire-size-calculator-opt
   - Minimum-size, existing-wire voltage-drop and maximum-distance task controls switched and exposed the selected-size control as appropriate. Copy-result interaction displayed `Result summary copied.`. No browser page errors were reported.
 - This is a focused manual review-preview check only. It does not establish that the full committed regression suite, benchmark matrix, GitHub Foundation Check or Lighthouse workflow passed on the latest PR head.
 - PR #122 remains open/draft. No merge, `main` update or production deployment was performed. Next release gate remains a full latest-head validation result and explicit user approval before any merge/deploy.
+
+
+## Current preview re-check and release status — 21 November 2026
+
+- Rechecked the current PR page through the successful Cloudflare preview deployment for source commit `57c70ee1796eddc58577c6a2c8f8c15c950f636c`: https://feature-wire-size-calculator-option-a-2026-11-utility-platform.saqibali49005.workers.dev/wire-size-calculator/ . The latest PR head is a later documentation/review-only commit `9e2e1f12d562b5f7679e0e444ccbc0c285f96ee7`; the calculator page source remained unchanged.
+- Live preview response loaded completely, page title/H1 were correct, global header was visible, and no failed page resources were reported.
+- Current-build interactive calculations rechecked:
+  - 12 V / 15 A / 20 ft / Cu / 75°C / Class B/C / 3% → 6 AWG, **2.450%** drop; 7 AWG is **3.09%** and fails.
+  - 24 V / 30 A / 5 m / Cu / 75°C / Class B/C / 3% → 7 AWG, **2.534%** drop; 8 AWG is **3.196%** and fails.
+- Mobile CSS viewport rechecked at 390×844: header visible at 65px; document/body width 375px (scrollbar allowance) with no horizontal overflow or elements extending outside the viewport. Desktop check on this preview showed the header visible at 77px.
+- The three task controls (minimum size, existing conductor drop and maximum distance) were interacted with on the preview; copy/print controls and broader manual edge cases are documented in the preceding review checkpoint.
+- Latest-head GitHub check lookup for `9e2e1f12d562b5f7679e0e444ccbc0c285f96ee7` returned no workflow runs and no commit status entries. This confirms no latest-head CI result is available; it does **not** indicate test assertions passed or failed. The last successful automated checkpoints remain historical and do not certify all latest-head assertions.
+- Release decision: PR #122 stays open/draft. The current preview is available for user review, but do not claim full latest-head automated validation is green. No merge, `main` update, production deploy, production Worker/DNS/route change or calculator formula change occurred. Before live release, resolve the Actions runner-startup issue or obtain a verifiable exact-head full regression result, then obtain explicit user approval.
