@@ -3295,3 +3295,12 @@ PR #122 remains open/draft. All work remains on feature/wire-size-calculator-opt
 - Latest preview checks already recorded above remain focused manual checks only: desktop/mobile header and layout, zero horizontal overflow at 390px, no failed page resources, 12V/24V preset results, three task-mode switching and copy confirmation. They are not a substitute for executing the current full browser suite.
 - Static review of the current exact-head page confirms the 3%/5% target buttons and model-difference guide are present; target buttons are wired to set the percent target and recalculate. This static check is not counted as an interactive test.
 - Release decision remains **no-go for production** until the current browser suite and required repository-wide validation execute successfully on a verifiable runner, the latest review preview gates are complete, and the user gives explicit release approval. No merge, `main` update, production Worker/DNS/route change or calculator source change occurred in this checkpoint.
+
+
+## Post-log-commit runner retry result — 21 November 2026
+
+- The new exact-head workflow runs triggered by the previous project-log commit also failed before runner allocation:
+  - Foundation Check **#1603**, run ID `44932072261`, job `validate` ID `136930663528`: failure, `steps: null`, `logs_url: null`.
+  - Cloudflare PR **#835**, run ID `44932072244`, jobs `preview` ID `136930663684` and `validate-config` ID `136930663985`: failure, `steps: null`, `logs_url: null`; production deploy and cleanup skipped.
+- No runner-side test steps executed, so this provides no new pass/fail evidence for calculator assertions. It confirms the latest-head CI startup blocker is still active after a fresh PR-head push.
+- No calculator source or test file changed in this retry. PR remains open/draft and no production deployment occurred.
