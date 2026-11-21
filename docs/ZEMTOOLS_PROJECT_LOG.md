@@ -2469,3 +2469,14 @@ Current GitHub documentation states that standard GitHub-hosted runners are free
 - Run #44941133239 (Foundation Check) and #44941133257 (Live Redirect Smoke Test) also failed with empty job-step lists. This matches the previously observed private hosted-runner allocation problem; it is not evidence that any test assertion failed.
 - Operational correction: future private-repository log-only commits must be made on an isolated documentation branch or use a verified `[skip ci]` commit message to avoid unnecessary private Actions dispatch. Do not push log-only updates to private `main` without an explicit reason.
 - Public repository `CONTRIBUTING.md` commit `d7c393bdc64ac9cc3bfb53992f0896215d345eea` triggered Foundation Check run #44941088295. At the latest inspection it was still in progress; do not mark that second run as passed until it completes. The previous full public run #44939849114 at `7be184671bbbd84ce81077a8638f58a5d5d98d4a` completed successfully with all 44 referenced test/validation scripts passing.
+
+## 2026-11-22 — Public CI efficiency PR #1 opened
+- Public repository: `saqibali49005-ship-it/Zemtool-public-`.
+- PR #1: https://github.com/saqibali49005-ship-it/Zemtool-public-/pull/1
+- Branch: `ops/cost-aware-foundation-ci-2026-11-22`; head commit: `593f26d5d32cacc8c2db0c2a145448822f04c238`.
+- One workflow file changed only: `.github/workflows/foundation-check.yml`.
+- Added `paths-ignore` for Markdown/docs-only changes, explicit `contents: read` permissions and a concurrency group that cancels superseded validation runs. This workflow contains tests only, no deployment; code and shared-site changes still trigger the existing full suite.
+- PR #1 is OPEN, not merged. Its Foundation Check run #44941332879 was in progress at the latest check; merge only after its exact-head CI passes and user approval.
+- Baseline full public CI run #44939849114 passed all 44 referenced test/validation scripts. The docs-only public main run #44941088295 was still in progress at the latest observation and is not counted as a pass.
+- The public main branch currently has no branch protection/ruleset confirmed. The GitHub app could not read branch-protection settings (403); API ruleset listing returned an empty array. A manual branch rule is still required to enforce PR review/status checks.
+- Private master log additions are documented with `[skip ci]` on log-only commits to avoid dispatching private Actions unnecessarily.
