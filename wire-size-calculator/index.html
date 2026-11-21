@@ -22,7 +22,7 @@
 .wire-tool .choice-grid.is-two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .wire-tool .assumptions{margin-top:14px;padding:12px 14px;border:1px solid #d8e5f3;border-radius:12px;background:#f8fbff}
 .wire-tool .assumptions p{margin:7px 0 0}
-.wire-tool .result-main{overflow-wrap:anywhere}
+.wire-tool .result-main{overflow-wrap:anywhere}.wire-tool #calculationDetails summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;cursor:pointer;color:#173b62}.wire-tool .calculation-breakdown{white-space:pre-line;overflow-wrap:anywhere;margin:10px 0 0;padding:12px;border:1px solid #d7e5f2;border-radius:10px;background:#f7fbff;color:#294765;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
 .wire-tool .field input:focus,.wire-tool .field select:focus{outline:none;border-color:#2778ea;box-shadow:0 0 0 3px rgba(39,120,234,.13)}
 @media(max-width:700px){.wire-tool .choice-grid.is-two{grid-template-columns:1fr}}
 .wire-tool .choice-grid.is-three{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -44,6 +44,8 @@
   body.wire-page .wire-tool .result-card{display:block!important;width:100%!important;max-width:none!important;box-shadow:none!important;border:0!important}
   body.wire-page .wire-tool .result-actions{display:none!important}
   body.wire-page .wire-tool .danger-note{break-inside:avoid}
+  body.wire-page .wire-tool #calculationDetails{display:block!important}
+  body.wire-page .wire-tool #calculationDetails #calculationBreakdown{display:block!important}
 }
 </style>
 </head>
@@ -180,6 +182,7 @@
 <div class="comparison"><strong id="comparisonTitle">Candidate comparison</strong><div id="whyText" class="hint">The calculator will compare supported conductor sizes against your voltage-drop target.</div><div id="comparisonRows"></div></div>
 <div class="comparison hidden" id="materialComparison"><strong>Copper and aluminium comparison</strong><div class="hint">Both material results use the same circuit, target, temperature, construction, spacing and parallel-set assumptions. Voltage-drop sizing only.</div><div id="materialComparisonRows"></div></div>
 <div class="assumptions"><strong>Calculation assumptions</strong><p id="resultAssumptions" class="hint">Assumptions will appear with the result.</p></div>
+<details class="comparison" id="calculationDetails"><summary><strong>Calculation breakdown</strong><span class="hint">See the actual values and equation used for this result.</span></summary><pre id="calculationBreakdown" class="calculation-breakdown">Calculate to see the values substituted into the selected model.</pre></details>
 <div class="danger-note">This remains a simplified planning estimate. AC calculations use a first-order steady-load approximation rather than a full phasor or network solution. Any external ampacity value is supplied by the user and is not validated by ZemTools. Parallel installation permission, NEC compliance and installation-specific correction factors are not checked. Optional AC reactance is approximate and requires actual conductor geometry.</div>
 </aside>
 
@@ -573,6 +576,8 @@ function runCandidate(input,candidate,runLength){
   const sinPhi=input.method==='paige'||input.method==='omni'?0:input.pfDirection==='leading'?-sinMagnitude:sinMagnitude;
   const impedanceDropPerMetre=resistancePerMetre*cosPhi+reactancePerMetre*sinPhi;
   const dropV=input.I*L*pathFactor*impedanceDropPerMetre/input.parallelSets;
+  const resistanceDropV=input.I*L*pathFactor*resistancePerMetre*cosPhi/input.parallelSets;
+  const reactanceDropV=input.I*L*pathFactor*reactancePerMetre*sinPhi/input.parallelSets;
   const dropPct=dropV/input.V*100;
   const loadVoltage=input.V-dropV;
   const lossW=input.I*input.I*runResistance*(circuit==='three'?3:2)/input.parallelSets;
@@ -583,6 +588,7 @@ function runCandidate(input,candidate,runLength){
     conductor:candidate,area:candidate.area,diameterMm,resistancePerMetre,runResistance,
     reactancePerMetre,reactanceOhmPer1000Ft,dropPerMetre:input.I*pathFactor*impedanceDropPerMetre/input.parallelSets,
     dropV,dropPct,loadVoltage,lossW,currentPerSet:input.I/input.parallelSets,
+    pathFactor,cosPhi,sinPhi,resistanceDropV,reactanceDropV,impedanceDropPerMetre,
     totalArea:candidate.area*input.parallelSets,
     pass:voltageDropPass,voltageDropPass:voltageDropPass,ampacityPass:ampacityPass,
     selectionPass:voltageDropPass,allowableAmpacityA:allowableAmpacityA,
@@ -592,7 +598,7 @@ function runCandidate(input,candidate,runLength){
   };
 }
 function clearOutputs(){
-  ['recommended','recommendedSub','dropPct','dropV','loadV','lossW','resultCurrent','currentPerSet','areaPerConductor','totalArea','equivDiameter','maxDistance','reactanceValue','whyText','resultAssumptions','comparisonRows'].forEach(function(id){$(id).textContent='—';});
+  ['recommended','recommendedSub','dropPct','dropV','loadV','lossW','resultCurrent','currentPerSet','areaPerConductor','totalArea','equivDiameter','maxDistance','reactanceValue','whyText','resultAssumptions','comparisonRows','calculationBreakdown'].forEach(function(id){$(id).textContent='—';});
   $('dropPctLabel').textContent='Voltage Drop';$('dropVLabel').textContent='Voltage Lost';
   $('maxDistanceRow').classList.add('hidden');$('reactanceRow').classList.add('hidden');$('ampacityRow').classList.add('hidden');
   $('ampacityValue').textContent='—';
@@ -632,6 +638,60 @@ function renderMaterialComparison(input,list){
   });
   $('materialComparisonRows').innerHTML='<div class="comparison-row"><strong>Material</strong><strong>Minimum size</strong><span>Drop / target</span></div>'+rows.join('');
   $('materialComparison').classList.remove('hidden');
+}
+function renderCalculationBreakdown(input,result,isNoPass,maxDistanceM){
+  const lines=[];
+  const method=input.method;
+  const pathLabel=circuit==='three'?'√3 (balanced three-phase)':'2 (DC / single-phase return path)';
+  const loadFormula=circuit==='dc'?'P ÷ V':circuit==='single'?'P ÷ (V × PF)':'P ÷ (√3 × V × PF)';
+  lines.push('1. Load current');
+  if(loadMode==='amps'){
+    lines.push('Entered design current = '+fmt(input.I,3)+' A.');
+  }else{
+    lines.push('I = '+loadFormula+' = '+fmt(input.I,3)+' A from '+fmt(num('watts'),2)+' W real power.');
+    if(circuit!=='dc')lines.push('Power factor used for current conversion = '+fmt(input.pf,3)+'.');
+  }
+  lines.push('2. Conductor and current sharing');
+  lines.push('Selected conductor = '+result.conductor.name+'; nominal area = '+fmt(result.area,4)+' mm².');
+  lines.push('Current per set = total current ÷ parallel sets = '+fmt(input.I,3)+' ÷ '+input.parallelSets+' = '+fmt(result.currentPerSet,3)+' A.');
+  lines.push('One-way run used = '+fmt(result.runLength,4)+' m; parallel sets = '+input.parallelSets+'.');
+  lines.push('3. Resistance / impedance basis');
+  if(method==='manual'){
+    lines.push('Manufacturer R input = '+fmt(result.manualResistanceOhmPer1000Ft,6)+' Ω / 1000 ft = '+fmt(result.resistancePerMetre,9)+' Ω/m per conductor.');
+    lines.push('Manufacturer X input = '+fmt(result.manualReactanceOhmPer1000Ft,6)+' Ω / 1000 ft = '+fmt(result.reactancePerMetre,9)+' Ω/m per conductor.');
+    lines.push('These supplied values are used as entered after unit normalization; ZemTools does not verify the cable, source, frequency or operating-condition applicability.');
+  }else if(method==='paige'){
+    lines.push('Paige published K factor = '+(input.materialKey==='cu'?'11.2 (copper)':'17.4 (aluminium)')+' at fixed 53°C; equivalent model resistance = '+fmt(result.resistancePerMetre,9)+' Ω/m per conductor.');
+    lines.push('This published profile does not add a separate power-factor or reactance correction.');
+  }else if(method==='omni'){
+    lines.push('Omni published copper model: ρ(T) = 0.0168 × [1 + 0.00404 × (T − 20)] = '+fmt(result.rhoAtTemp,9)+' Ω·mm²/m at '+fmt(input.temp,1)+'°C.');
+    lines.push('R per conductor = ρ(T) ÷ area = '+fmt(result.rhoAtTemp,9)+' ÷ '+fmt(result.area,4)+' = '+fmt(result.resistancePerMetre,9)+' Ω/m.');
+  }else{
+    lines.push('Temperature-adjusted resistivity = ρ20 × [1 + α20 × (T − 20)] = '+fmt(input.material.rho20,8)+' × [1 + '+fmt(input.material.alpha20,5)+' × ('+fmt(input.temp,1)+' − 20)] = '+fmt(result.rhoAtTemp,9)+' Ω·mm²/m.');
+    lines.push('R per conductor = ρ(T) × construction factor ÷ area = '+fmt(result.rhoAtTemp,9)+' × '+fmt(input.construction,3)+' ÷ '+fmt(result.area,4)+' = '+fmt(result.resistancePerMetre,9)+' Ω/m.');
+  }
+  lines.push('4. Voltage-change calculation');
+  lines.push('Path factor = '+pathLabel+'; PF angle terms: cosφ = '+fmt(result.cosPhi,5)+', signed sinφ = '+fmt(result.sinPhi,5)+'.');
+  lines.push('ΔV = I × L × path factor × (R cosφ + X sinφ) ÷ parallel sets.');
+  lines.push('Resistance contribution = '+fmt(result.resistanceDropV,5)+' V; reactance contribution = '+fmt(result.reactanceDropV,5)+' V.');
+  lines.push('Signed voltage change ΔV = '+fmt(result.dropV,4)+' V ('+fmt(result.dropPct,4)+'%). A negative value means estimated voltage rise, not a passing voltage drop.');
+  lines.push('Load-end voltage = source voltage − ΔV = '+fmt(input.V,3)+' − ('+fmt(result.dropV,4)+') = '+fmt(result.loadVoltage,4)+' V.');
+  lines.push('Voltage-drop target = '+fmt(input.targetDropV,4)+' V ('+fmt(input.target,4)+'%). Result '+(result.voltageDropPass?'meets':'does not meet')+' the voltage-drop target.');
+  if(task==='distance'){
+    lines.push('Maximum one-way distance = allowed voltage drop ÷ voltage change per metre = '+fmt(input.targetDropV,4)+' ÷ '+fmt(result.dropPerMetre,9)+' = '+fmt(maxDistanceM,4)+' m.');
+  }else if(task==='find'){
+    lines.push('Selection rule: candidates are checked from smallest to largest; '+(isNoPass?'no listed candidate meets the target, so the largest supported/listed size is shown without a pass claim.':'the first supported/listed candidate meeting the voltage-drop target is selected.')+(method==='manual'&&input.manualInputMode==='table'?' Only sizes present in the user-supplied manufacturer R/X table were evaluated.':''));
+  }else{
+    lines.push('Existing-conductor check: only '+result.conductor.name+' is evaluated. The chosen size is not silently substituted.');
+  }
+  const pathCount=circuit==='three'?3:2;
+  lines.push('Estimated conductor I²R loss = I² × one-way R × '+pathCount+' ÷ parallel sets = '+fmt(input.I,3)+'² × '+fmt(result.runResistance,8)+' × '+pathCount+' ÷ '+input.parallelSets+' = '+fmt(result.lossW,4)+' W.');
+  if(input.hasAmpacityTable){
+    lines.push('Separate user-supplied ampacity comparison: '+(Number.isFinite(result.allowableAmpacityA)?fmt(result.allowableAmpacityA,3)+' A per conductor vs '+fmt(result.currentPerSet,3)+' A per set — '+(result.ampacityPass?'passes':'fails')+'.':'no value is supplied for this conductor.'));
+    lines.push('This manual comparison is not generated or verified by ZemTools, does not filter candidates and does not automatically upsize the conductor.');
+  }
+  lines.push('Planning estimate only. This breakdown does not calculate code ampacity, installation derating, protective-device sizing, grounding or code compliance.');
+  $('calculationBreakdown').textContent=lines.join('\n');
 }
 function render(input,result,list,isNoPass,maxDistanceM){
   const isVoltageRise=result.dropV < -1e-9;
@@ -745,6 +805,7 @@ function render(input,result,list,isNoPass,maxDistanceM){
     (input.hasAmpacityTable?'. External ampacity screen: '+(input.ampacityMaterial==='cu'?'copper':'aluminium')+' table from '+input.ampacitySource+'; '+(Number.isFinite(result.allowableAmpacityA)?'user-supplied final allowable ampacity '+fmt(result.allowableAmpacityA,2)+' A per conductor, compared with '+fmt(result.currentPerSet,2)+' A per set ('+(result.ampacityPass?'passes':'fails')+')':'no value supplied for selected size '+result.conductor.name+'; no comparison possible')+'. This table is only compared against the displayed conductor; it never selects or upsizes a candidate and is not verified by ZemTools. Code tables, derating, installation and terminal corrections are not calculated.':'');
   renderComparison(input,result,list);
   if(task==='find'&&input.method!=='omni'&&input.method!=='manual'&&!input.hasAmpacityTable)renderMaterialComparison(input,list);
+  renderCalculationBreakdown(input,result,isNoPass,maxDistanceM);
 }
 function calculate(){
   clearOutputs();
@@ -904,6 +965,7 @@ function buildResultSummary(){
     'Maximum distance: '+$('maxDistance').textContent,
     'Status: '+$('status').textContent,
     'Assumptions: '+$('resultAssumptions').textContent,
+    'Calculation breakdown:\n'+$('calculationBreakdown').textContent,
     'Note: Voltage-drop planning estimate only. AC uses a simplified steady-load approximation, not full phasor/load-flow/transient analysis. Not an ampacity, code-compliance or installation-safety determination.'
   ];
   return rows.join('\n');
@@ -929,7 +991,7 @@ async function copyResultSummary(){
   }catch(error){status.textContent=error.message||'Could not copy the result summary.';}
 }
 $('copySummaryBtn').addEventListener('click',copyResultSummary);
-$('printResultBtn').addEventListener('click',function(){window.print();});
+$('printResultBtn').addEventListener('click',function(){$('calculationDetails').open=true;window.print();});
 $('clearBtn').addEventListener('click',function(){location.reload();});
 document.querySelectorAll('.faq button').forEach(function(b){
   b.addEventListener('click',function(){
