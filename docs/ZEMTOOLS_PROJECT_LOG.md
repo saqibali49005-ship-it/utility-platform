@@ -3380,3 +3380,23 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - Validation status: test-harness change is committed to the PR branch, but it is **not yet verified** until the exact-head Foundation Check completes. No local or CI pass is claimed. Recheck latest PR head/workflow and review the GA4 step result.
 - Calculator evidence remains the previously verified working-branch run only: Wire Size browser suite 110/110 and sitewide navigation 99/99 on working head `6a6b170afaa5596c4a58090d037d9b7037c99ab9`; those are not fresh exact-head results for this private PR commit.
 - Next gate: wait for/inspect exact-head Foundation Check (including the GA4 step), then isolated Cloudflare PR preview and current desktop/mobile regressions. PR stays draft; no merge, production Worker, route, DNS or live-page modification is authorized.
+
+
+## PR #122 current-commit preview and production-isolation verification — 22 November 2026 (PKT)
+
+- Rechecked PR #122 head: `92d4445a5210168e9423e9812976c4e9557ace49`; PR remains open, Draft, base `main`, not merged.
+- Cloudflare checks for this exact head completed successfully:
+  - `Cloudflare Pages: zemtools-review` — success; deployment environment `preview`, branch alias `https://feature-wire-size-calculator.zemtools-review.pages.dev`.
+  - `Cloudflare Pages: zemtools-live` — success; deployment environment `preview`, branch alias `https://feature-wire-size-calculator.zemtools-live.pages.dev`.
+  - `Cloudflare Pages: zemtools-pages-test` — success.
+  - `Workers Builds: utility-platform` — success. Cloudflare's Worker Preview record for this branch confirms `deploy_command: npx wrangler preview`; build UUID `8e0a8f21-f30e-4495-9c48-9495617d6bde`, outcome success, input commit `92d4445a5210168e9423e9812976c4e9557ace49`.
+- Production-isolation verification (read-only Cloudflare API):
+  - `zemtools-live` still has production branch `main`. Its canonical deployment remains commit `46e6686d19cb74d1b017aceb6d0e6653215c814d`, with production alias `https://zemtools.com`; the current PR commit is shown only as an `environment: preview` deployment.
+  - The separate `zemtools-review` project also shows the current PR commit only as a preview. Its production branch remains `preview-admin`; the canonical deployment remains commit `ec503188ef86abd0017ac0d6dbdbc153068354b0` and alias `https://preview.zemtools.com`.
+  - Worker `utility-platform` production build configuration has production branch `manual-deploy-only`, production command `npx wrangler deploy`, and preview command `npx wrangler preview`. The feature branch uses the Preview record, not the production branch. Its current preview build succeeded. The latest active Worker deployment is still version `4b691144-38a7-4240-b0f0-11cdac3455f2`, created `2026-11-19T02:43:05Z`; no newer production deployment/version was present in the read-only check.
+  - Conclusion: no current-PR merge or production Pages/Worker deployment was observed. Production isolation is verified from the deployment and active-version records at this checkpoint.
+- GitHub Actions caveat: no fresh `Foundation Check` run is registered against exact head `92d4445...`. The latest previously observed Foundation Check run (#1603, run ID `44932072261`) had a `validate` job that failed before starting a runner: blank `runner_name`, no steps, started/completed within one second. This is infrastructure/runner-startup evidence, not evidence that source tests failed. The connected GitHub tools available in this session expose read-only workflow inspection and do not provide a workflow-dispatch operation; therefore no fresh exact-head Foundation Check has been claimed.
+- The test-isolation patch remains **pending validation**. Do not mark the GA4 test fixed, do not count a fresh Foundation Check pass, and do not mark release ready until that test is run on the exact head.
+- Preview URLs are deployed, but the page itself has not yet been interactively inspected in this session. Build success is not a substitute for browser interaction/regression results.
+- PR remains Draft and unmerged; no production deploy/rollback, build configuration change, Worker deployment, DNS change or production route change was made or authorised.
+- Next gate: obtain a working Actions runner or another equivalent reproducible browser-test runner for the current exact source; run Foundation Check including the isolated GA4 test and Wire Size suite, inspect the deployed review preview on desktop/mobile, and only then prepare a user-facing preview/review checkpoint.
