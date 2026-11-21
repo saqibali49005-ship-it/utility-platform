@@ -2390,3 +2390,26 @@ This section supersedes the earlier in-progress notes above. It records the fina
 - **Phase 1 implementation and isolated-preview validation are complete.**
 - This is not production approval. No production merge or deployment has occurred.
 - Next release step is user review of the exact isolated preview and explicit approval. Until then leave PR #118 open and leave `main` and `zemtools.com` untouched.
+
+
+## 2026-11-21 — One-Dollar Operating Plan added for review
+
+- Added companion operating plan: `docs/ZEMTOOLS_ONE_DOLLAR_OPERATING_PLAN_2026-11-21.md`.
+- The canonical project log remains the source of truth for decisions and progress; the companion document defines the first-dollar strategy, free-only limits, US-only measurement baseline, Launch-Ready gate, regression protections, observation holds, cadence and release workflow.
+- Baseline checked with connected free/read-only GSC/GA4 reporting on 21 November 2026. GSC country filter: United States (USA); 18 Aug–18 Nov 2026. GA4 audience country: United States; 24 Oct–20 Nov 2026. Pakistan is excluded.
+- US GSC: 20 impression-bearing pages, 1,534 impressions, 0 clicks. Time Calculator: 643 impressions / 0 clicks / avg position 13.5; query `time calculator`: 497 impressions / 0 clicks / avg position 6.7. Wire Size page: 260 impressions / 0 clicks / avg position 70.3. Remove Line Breaks: 300 impressions / 0 clicks / avg position 86.3. Fence and Gravel remain protected from generic re-optimization per prior user instruction.
+- US GA4 organic: 8 sessions / 8 active users over 24 Oct–20 Nov 2026, 12.5% engagement rate, zero key events. GA4 and GSC use different date windows/timezones; numbers are not directly combined.
+- Monetization source audit: root `ads.txt` exists with the publisher record; Privacy Policy says Auto ads are off and no ad units are configured. Homepage HTML contains the AdSense loader in the sampled source, but nine sampled tool/directory pages did not. Actual AdSense account readiness, serving and earnings are not connected/verified.
+- Current Time Calculator observation hold from PR #114 (18 Nov 2026) remains in force. Do not edit snippet/page now; earliest mature 28-day review is around 19 Dec 2026.
+- Existing conflicting design docs (`MASTER-REFERENCE.md` vs `MASTER-DESIGN-REFERENCE.md`) are flagged for one documented visual-reference decision; no shared style code changed.
+- Created documentation branch from main SHA `e047c3b27971647f64131d5bb3f8fdc670fab576`: `docs/zemtools-one-dollar-operating-plan-2026-11-21`.
+- Documentation-only. No calculator/page code, sitemap, production Worker, `main` branch or live site setting changed. Await user review; no merge authorized.
+
+
+## 2026-11-21 — One-Dollar Operating Plan PR #123 opened
+
+- Draft review PR: https://github.com/saqibali49005-ship-it/utility-platform/pull/123
+- Branch: `docs/zemtools-one-dollar-operating-plan-2026-11-21`; head: `cabe004ab7eafb7de91e4ade110ad25018f95b81`.
+- PR contains exactly two documentation changes: the companion One-Dollar Operating Plan and this project-log entry. No site source files are changed.
+- Workflow lookup for the exact PR head returned no workflow runs at the time of verification; no tests are claimed. No preview is required for this documentation-only change.
+- PR is open/draft. No merge, main update or production deployment.
