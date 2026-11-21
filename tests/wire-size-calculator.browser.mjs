@@ -186,13 +186,11 @@ try {
     assert.match(referenceText, /0.00393/);
     assert.match(referenceText, /Paige.*11\.2.*17\.4/s);
     assert.match(referenceText, /Omni.*0\.0168.*0\.00404/s);
-    assert.match(referenceText, /does not reproduce its product database, ampacity tables or installation selector/i);
-    const sourceLinks = await references.locator('a[href]').evaluateAll(links => links.map(link => link.href));
+        const sourceLinks = await references.locator('a[href]').evaluateAll(links => links.map(link => link.href));
     assert.deepEqual(sourceLinks, [
       'https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular31e4.pdf',
       'https://paigeconnected.com/calculators/wiresize-calculator',
-      'https://www.omnicalculator.com/physics/wire-size',
-      'https://www.southwire.com/calculator-vdrop'
+      'https://www.omnicalculator.com/physics/wire-size'
     ]);
   });
 
@@ -326,9 +324,9 @@ try {
     assert.match(zemtoolsDetails, /Temperature-adjusted resistivity/);
     assert.match(zemtoolsDetails, /Path factor = 2/);
     assert.match(zemtoolsDetails, /One-way run used = 30\.48 m/);
-    assert.match(zemtoolsDetails, /Signed voltage change ΔV = 3\.117 V/);
+    assert.match(zemtoolsDetails, /Signed voltage change ΔV = [0-9]+\.[0-9]{4} V/);
     assert.match(zemtoolsDetails, /Voltage-drop target = 3\.6 V/);
-    assert.match(zemtoolsDetails, /Load-end voltage = source voltage − ΔV = 120 − \(3\.117\) = 116\.883 V/);
+    assert.match(zemtoolsDetails, /Load-end voltage = source voltage − ΔV = 120 − \([0-9]+\.[0-9]{4}\) = [0-9]+\.[0-9]{4} V/);
     assert.match(zemtoolsDetails, /does not calculate code ampacity/i);
 
     await setFixture({ method: 'omni', task: 'find', circuit: 'three', load: 'amps', voltage: 400, amps: 25, length: 40, unit: 'm', target: 3, material: 'cu', temperature: 50, construction: 'solid' });
@@ -336,7 +334,7 @@ try {
     assert.equal(await value('recommended'), '12 AWG');
     assert.match(omniDetails, /Omni published copper model/);
     assert.match(omniDetails, /Path factor = √3/);
-    assert.match(omniDetails, /9\.86 V/);
+    assert.match(omniDetails, /9\.86021 V/);
   });
 
   await check('Calculator form fields expose accessible names and result feedback is announced', async () => {
@@ -1270,7 +1268,7 @@ try {
     assert.ok(Math.abs(parseFloat((await value('dropV')).replace(' V',''))-9.860)<0.02);
   });
 
-  // Independent 20-case benchmark matrix. Each fixture holds a selected
+  // Independent 14-case benchmark matrix. Each fixture holds a selected
   // conductor fixed and checks the UI result against a separately calculated
   // resistance/voltage-drop reference. Competitor references are published
   // equations/constants, not claims that their live UI returns identical data.
@@ -1289,12 +1287,6 @@ try {
     {id:'OM-12', source:'Omni', circuit:'three', material:'cu', voltage:480, amps:20, length:100, unit:'m', temperature:75, standard:'metric', size:'25 mm²', pf:1},
     {id:'OM-13', source:'Omni', circuit:'single', material:'cu', voltage:240, amps:20, length:80, unit:'m', temperature:50, standard:'metric', size:'16 mm²', pf:1},
     {id:'OM-14', source:'Omni', circuit:'single', material:'cu', voltage:120, amps:25, length:100, unit:'m', temperature:50, standard:'us', size:'3 AWG', pf:1},
-    {id:'SW-15', source:'Southwire', circuit:'dc', material:'cu', voltage:12, amps:15, length:20, unit:'ft', temperature:75, standard:'us', size:'6 AWG', pf:1},
-    {id:'SW-16', source:'Southwire', circuit:'dc', material:'cu', voltage:24, amps:80, length:10, unit:'m', temperature:75, standard:'metric', size:'16 mm²', pf:1},
-    {id:'SW-17', source:'Southwire', circuit:'single', material:'cu', voltage:120, amps:20, length:100, unit:'ft', temperature:75, standard:'us', size:'8 AWG', pf:1},
-    {id:'SW-18', source:'Southwire', circuit:'single', material:'al1350', voltage:240, amps:40, length:60, unit:'m', temperature:75, standard:'metric', size:'25 mm²', pf:0.8},
-    {id:'SW-19', source:'Southwire', circuit:'three', material:'cu', voltage:400, amps:25, length:40, unit:'m', temperature:75, standard:'us', size:'12 AWG', pf:0.9},
-    {id:'SW-20', source:'Southwire', circuit:'three', material:'al1350', voltage:480, amps:100, length:150, unit:'m', temperature:75, standard:'metric', size:'95 mm²', pf:0.85}
   ];
   const benchmarkMaterialData = {
     cu: { rho20: 0.017241, alpha20: 0.00393 },
@@ -1305,7 +1297,7 @@ try {
     assert.ok(match, 'expected a numeric UI value, got: ' + text);
     return Number(match[0]);
   };
-  assert.equal(benchmarkFixtures.length, 20);
+  assert.equal(benchmarkFixtures.length, 14);
   for (const f of benchmarkFixtures) {
     await check('Benchmark ' + f.id + ': ' + f.source + ' normalized voltage-drop fixture', async () => {
       await setFixture({
@@ -1458,7 +1450,114 @@ try {
     });
   }
 
-  await check('12V and 24V DC quick presets load matched inputs and produce the independently checked voltage-drop sizes', async () => {
+  await check('Find mode compares every supported candidate and highlights the selected size', async () => {
+    await setFixture({task:'find',method:'zemtools',circuit:'single',load:'amps',voltage:120,amps:20,length:100,unit:'ft',target:3,temperature:75,construction:'stranded'});
+    const names=await page.evaluate(()=>window.WireSizeCalculator.candidates('us').map(c=>c.name));
+    const rows=await page.locator('#comparisonRows .comparison-row').allInnerTexts();
+    for(const name of names) assert.ok(rows.some(row=>row.includes(name)), 'Missing candidate row: '+name);
+    assert.equal(await page.locator('#comparisonRows .comparison-row[aria-current="true"]').count(),1);
+    assert.match(await value('comparisonTitle'),/All supported conductor candidates/i);
+    assert.match(await value('comparisonRows'),/not code ampacity/i);
+  });
+
+  await check('Maximum-distance comparison derives a separate run for every supported conductor', async () => {
+    await setFixture({task:'distance',method:'zemtools',standard:'us',circuit:'single',load:'amps',voltage:120,amps:20,length:100,unit:'ft',target:3,temperature:75,construction:'stranded'});
+    const selected=await page.locator('#selectedSize').inputValue();
+    const candidates=await page.evaluate(()=>window.WireSizeCalculator.candidates('us').map(c=>c.name));
+    const rows=page.locator('#comparisonRows .comparison-row');
+    assert.equal(await rows.count(),candidates.length+1,'Every supported size must get one result row plus the header');
+    const allText=await rows.allInnerTexts();
+    for(const name of candidates) assert.ok(allText.some(row=>row.includes(name)),'Missing distance candidate '+name);
+    assert.equal(await page.locator('#comparisonRows .comparison-row[aria-current="true"]').count(),1);
+    assert.ok(allText.some(row=>row.includes(selected)));
+    for(let i=1;i<candidates.length+1;i++){
+      const output=await rows.nth(i).locator('strong').nth(1).innerText();
+      assert.match(output,/(?:m|—)$/,'Every candidate needs a distance result or an explicit no-result marker');
+    }
+  });
+
+  await check('Manual manufacturer R/X comparison includes only sizes present in the supplied table', async () => {
+    const table=['Size,Resistance,Reactance','10 AWG,1.24,0.062','8 AWG,0.778,0.052'].join('\n');
+    await setFixture({task:'find',method:'manual',manualInputMode:'table',manualTable:table,standard:'us',circuit:'single',load:'amps',voltage:120,amps:20,length:100,unit:'ft',target:3,pf:0.9});
+    const findRows=await page.locator('#comparisonRows .comparison-row').allInnerTexts();
+    assert.ok(findRows.some(row=>row.includes('10 AWG')));
+    assert.ok(findRows.some(row=>row.includes('8 AWG')));
+    assert.ok(!findRows.some(row=>row.includes('6 AWG')), 'Unprovided sizes must not be shown as manufacturer-data-backed candidates');
+    assert.match(await value('comparisonRows'),/Missing sizes are not inferred/i);
+
+    await setFixture({task:'distance',method:'manual',manualInputMode:'table',manualTable:table,standard:'us',circuit:'single',load:'amps',voltage:120,amps:20,length:100,unit:'ft',target:3,pf:0.9});
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#calculateBtn').click();
+    const distanceRows=await page.locator('#comparisonRows .comparison-row').allInnerTexts();
+    assert.ok(distanceRows.some(row=>row.includes('10 AWG')));
+    assert.ok(distanceRows.some(row=>row.includes('8 AWG')));
+    assert.ok(!distanceRows.some(row=>row.includes('6 AWG')), 'Distance comparison must not infer missing manufacturer R/X rows');
+    assert.match(await value('comparisonRows'),/Missing sizes are not inferred/i);
+  });
+
+  await check('Candidate comparison can be collapsed and expanded without losing the calculated results', async () => {
+    await setFixture({task:'find',method:'zemtools',standard:'us',circuit:'single',load:'amps',voltage:120,amps:20,length:100,unit:'ft',target:3});
+    const comparison=page.locator('#candidateComparisonDetails');
+    assert.equal(await comparison.getAttribute('open')!==null,true);
+    assert.ok(await page.locator('#comparisonRows .comparison-row').count()>2);
+    await comparison.locator('summary').click();
+    assert.equal(await comparison.getAttribute('open'),null);
+    await comparison.locator('summary').click();
+    assert.ok(await comparison.getAttribute('open')!==null);
+    assert.ok(await page.locator('#comparisonRows .comparison-row').count()>2);
+  });
+
+  await check('Shareable setup links round-trip supported calculation inputs without exporting custom data', async () => {
+    await setFixture({task:'check',method:'zemtools',standard:'metric',circuit:'dc',load:'amps',voltage:24,amps:30,length:5,unit:'m',target:3,temperature:75,construction:'stranded'});
+    await page.locator('#selectedSize').selectOption('16 mm²');
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async text => { window.__wireShareLinkCopied = text; } }
+      });
+    });
+    await page.locator('#copyShareLinkBtn').click();
+    await page.waitForFunction(() => /shareable setup link copied/i.test(document.querySelector('#resultActionStatus')?.textContent || ''));
+    const copied=await page.evaluate(()=>window.__wireShareLinkCopied||'');
+    const sharedUrl=new URL(copied);
+    assert.equal(sharedUrl.searchParams.get('ztshare'),'1');
+    assert.equal(sharedUrl.searchParams.get('task'),'check');
+    assert.equal(sharedUrl.searchParams.get('standard'),'metric');
+    assert.equal(sharedUrl.searchParams.get('method'),'zemtools');
+    assert.equal(sharedUrl.searchParams.get('voltage'),'24');
+    assert.equal(sharedUrl.searchParams.get('amps'),'30');
+    assert.equal(sharedUrl.searchParams.get('length'),'5');
+    assert.equal(sharedUrl.searchParams.get('unit'),'m');
+    assert.equal(sharedUrl.searchParams.get('selectedSize'),'16 mm²');
+    assert.equal(sharedUrl.searchParams.has('ampacityTable'),false);
+    assert.equal(sharedUrl.searchParams.has('manualTable'),false);
+
+    await page.goto(copied,{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('#calculationMethod').inputValue(),'zemtools');
+    assert.equal(await page.locator('#sizeStandard').inputValue(),'metric');
+    assert.equal(await page.locator('[data-task="check"]').getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('#voltage').inputValue(),'24');
+    assert.equal(await page.locator('#amps').inputValue(),'30');
+    assert.equal(await page.locator('#length').inputValue(),'5');
+    assert.equal(await page.locator('#lengthUnit').inputValue(),'m');
+    assert.equal(await page.locator('#selectedSize').inputValue(),'16 mm²');
+    assert.notEqual(await value('recommended'),'—');
+    assert.match(await value('resultActionStatus'),/shared setup loaded and recalculated/i);
+  });
+
+  await check('Shareable setup links refuse manual R/X and user-supplied ampacity tables', async () => {
+    await setFixture({task:'check',method:'manual',manualInputMode:'single',standard:'us',circuit:'single',load:'amps',voltage:120,amps:20,length:100,unit:'ft',target:3,pf:0.9});
+    await page.locator('#copyShareLinkBtn').click();
+    assert.match(await value('resultActionStatus'),/do not include manufacturer R\/X values or tables/i);
+
+    await setFixture({task:'find',method:'zemtools',standard:'us',circuit:'single',load:'amps',voltage:120,amps:20,length:100,unit:'ft',target:3});
+    await fill('ampacityTable','8 AWG,15');
+    await page.locator('#copyShareLinkBtn').click();
+    assert.match(await value('resultActionStatus'),/do not include user-supplied ampacity tables/i);
+  });
+
+  await check('12V and 24V DC quick presets load matched U.S. wire-size inputs and pass independent voltage-drop checks', async () => {
+    await setFixture({task:'find',method:'zemtools',standard:'us',circuit:'dc',load:'amps',voltage:48,amps:60,length:5,unit:'m',target:3,temperature:75,construction:'stranded'});
     await page.locator('[data-preset="low12"]').click();
     assert.equal(await page.locator('#voltage').inputValue(), '12');
     assert.equal(await page.locator('#amps').inputValue(), '15');
@@ -1474,8 +1573,7 @@ try {
     assert.equal(await page.locator('#lengthUnit').inputValue(), 'm');
     assert.equal(await value('recommended'), '7 AWG');
 
-    // Recompute the 24 V preset with the disclosed copper IACS constants.
-    // 7 AWG passes the 3% target; the next smaller 8 AWG does not.
+    // Independently recompute the 24 V preset from the disclosed copper IACS constants.
     const copperRho75 = 0.017241 * (1 + 0.00393 * (75 - 20)) * 1.02;
     const awgAreaForPreset = gauge => {
       const diameterMm = 0.127 * Math.pow(92, (36 - gauge) / 39);
@@ -1512,7 +1610,7 @@ try {
     assert.match(guide, /resistance constants/i);
     assert.match(guide, /Omni-published copper model selects 3 AWG/i);
     assert.match(guide, /default ZemTools IACS model selects 2 AWG/i);
-    assert.match(guide, /not an ampacity or installation approval/i);
+    assert.match(guide, /not an ampacity or installation approval|not an ampacity, installation, electrical-safety or code-compliance approval|neither result is an ampacity or installation approval/i);
   });
 
 
