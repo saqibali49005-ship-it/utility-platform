@@ -3222,3 +3222,13 @@ PR #122 remains open/draft. All work remains on feature/wire-size-calculator-opt
 - The current-head Wire Size browser assertions therefore remain unverified. This is not evidence of an application/test assertion failure and must not be represented as a passing test run.
 - No additional retry was started because the previous attempts repeatedly failed before steps and no diagnostic log was exposed. Next action is to restore/confirm GitHub Actions runner availability or run the exact head in another verifiable runner, then capture current-head browser results and isolated preview checks.
 - PR #122 remains open/draft, base `main`. No merge, `main` update, production deployment or calculator source change was made in this checkpoint.
+
+
+## 24V preset expectation correction and isolated preview validation — 21 November 2026
+
+- Corrected a mistaken 24V DC preset expectation in the browser regression. The earlier expected 6 AWG result overlooked 7 AWG in the supported conductor ladder.
+- For 24V DC / 30A / 5m / copper / 75°C / Class B/C factor 1.02 / 3% target, independently calculated drops are: 8 AWG **3.196%** (fails), 7 AWG **2.534%** (passes), and 6 AWG **2.010%** (passes but is not the minimum passing size). The UI correctly selects 7 AWG.
+- The updated 24V regression now independently derives the 7 AWG and next-smaller 8 AWG drop values and asserts that 7 AWG is the smallest supported passing conductor. Regression-only commit: `cec2c85faf27c79c535da4eb894817bd1fdab211`. Calculator page source and formula code were not changed.
+- The isolated Cloudflare Pages preview `https://feature-wire-size-calculator.zemtools-review.pages.dev/wire-size-calculator/` was exercised in a remote Playwright browser. Focused validation completed **15 passed, 0 failed**: canonical/SEO metadata, tasks and planning-only safety notices, 12V and 24V presets, the 7/8 AWG boundary, 3%/5% shortcuts, 120V reference fixture, Omni and Paige published profiles, model-difference guide, copy-success UI, print stylesheet, sitemap, energy/conduit internal links, and 390px mobile overflow.
+- Scope note: this is an independently run focused preview suite against the unchanged page source. It is not a GitHub Foundation Check and does not certify that the full 105+ browser assertions or all sitewide workflows passed on the latest head. The GitHub-hosted jobs previously failed before executing any steps; a current full GitHub workflow result remains outstanding.
+- PR #122 remains open/draft on the feature branch. No merge, `main` update, calculator page source change or production deployment occurred.
