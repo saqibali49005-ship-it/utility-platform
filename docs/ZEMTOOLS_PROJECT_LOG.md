@@ -3249,3 +3249,20 @@ PR #122 remains open/draft. All work remains on feature/wire-size-calculator-opt
 - Therefore the PR job failures must not be attributed to a confirmed GitHub-wide outage. The exact failure remains specific to this repository/account/workflow job initialization and is unresolved: GitHub's job records expose `steps: null`, `logs_url: null`, and log retrieval returns `BlobNotFound`.
 - The two workflows use standard GitHub-hosted Ubuntu runners, not custom runner labels. Public service status does not identify why these individual jobs failed to start.
 - Next CI diagnosis requires repository/account-side Actions diagnostics not exposed by the current connected GitHub tool set, or a GitHub-hosted run that successfully allocates a runner. Do not claim full GitHub CI pass until then.
+
+
+
+## Isolated PR #122 review-preview header fix and browser check — 21 November 2026
+
+- Rechecked PR #122 on branch head `6b3dcc2a4f12ed762d0f856c9a64f3aa68269352`. PR remains open/draft; the current-head GitHub Actions lookup returned no workflow runs. The previously recorded hosted-runner initialization issue remains an unresolved CI blocker; this preview exercise is not a substitute for the full Foundation Check or the committed full browser suite.
+- Investigated the separate review-only Cloudflare Worker `pr-122-wire-size-review`. The page's styles and primary catalogue/UI scripts are already bundled inline in its HTML. The actual defect was that the inlined unified-header initializer dynamically requested `/master-header.css?v=20261115-tap-highlight-1`, while this isolated Worker did not serve `/master-header.css`; as a result, the header stayed hidden.
+- Retrieved the current branch's `master-header.css` (blob `46a4bdeee230390178192f69e367f5a0ca5ef45d`), embedded it in the isolated review Worker, and added a dedicated `/master-header.css` response route. The Worker upload succeeded and auto-deployed at `2026-11-21T15:30:22.046891Z` (Worker deployment ID `7b716bbe-14fb-4204-bbe6-4c73fc242c57`, version `5f6cfd4a-0075-4cd0-9ef3-7094ea770ab3`). Worker tags remain `zemtools`, `pr-122`, `review-only`; its response keeps `X-Robots-Tag: noindex, nofollow`.
+- Scope boundary: this patch changed only the dedicated `pr-122-wire-size-review` Worker. It did not change GitHub files, calculator formulas/page source, `main`, the production `utility-platform` Worker, production routes or DNS.
+- Post-fix browser verification on the review URL:
+  - Mobile 390×844 CSS-pixel viewport: header visible at 65px; `/master-header.css` request returned HTTP 200; document width 375px with no horizontal overflow and no elements extending beyond the 390px viewport.
+  - Desktop 1365×900 CSS-pixel viewport: header visible at 77px; desktop navigation displayed; document width 1350px (viewport scrollbar allowance), no horizontal overflow; print stylesheet present.
+  - 12V Battery/Vehicle preset: 12 V DC, 15 A, 20 ft, copper, 3% target -> 6 AWG, 2.45% voltage drop (7 AWG: 3.09%, fails).
+  - 24V DC preset: 24 V DC, 30 A, 5 m, copper, 3% target -> 7 AWG, 2.534% (8 AWG: 3.196%, fails).
+  - Minimum-size, existing-wire voltage-drop and maximum-distance task controls switched and exposed the selected-size control as appropriate. Copy-result interaction displayed `Result summary copied.`. No browser page errors were reported.
+- This is a focused manual review-preview check only. It does not establish that the full committed regression suite, benchmark matrix, GitHub Foundation Check or Lighthouse workflow passed on the latest PR head.
+- PR #122 remains open/draft. No merge, `main` update or production deployment was performed. Next release gate remains a full latest-head validation result and explicit user approval before any merge/deploy.
