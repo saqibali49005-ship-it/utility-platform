@@ -3007,3 +3007,10 @@ Report a page's completion score as the percentage of **applicable, controllable
 - Updated the existing Wire Size catalog record with `linkText: "Open Wire Size Calculator"` (commit `017ebeef4750e9df31a7128301ef53ee22b6766e`). This uses the existing renderer contract and improves clarity without adding a special-case renderer or duplicating the tool entry.
 - The All Tools browser assertion already expects this exact descriptive CTA and canonical href. Re-run the latest preview/Foundation suite against the new head; only the result from that revision is authoritative.
 - Previous current-preview browser test run failed at this CTA assertion; its Lighthouse steps were skipped. No fresh Lighthouse result yet. Do not request bypass code or release approval until current browser regression and mobile/desktop Lighthouse gates pass.
+
+
+### Follow-up correction — catalog contract preserved
+
+- The attempted optional `linkText` field in `tools-data.js` conflicted with the existing Foundation Check catalog parser, which expects its strict record shape. Reverted that field before release.
+- Implemented the descriptive All Tools CTA directly in the directory renderer for the existing `wire-size` slug; all other tools retain the default “Open tool” CTA. Final renderer commit: `7aa355927a2e83262c746f88f764c8e54c477c6b`. Catalog schema is restored to its prior shape.
+- Rerun Foundation and Cloudflare preview checks on the new head. Do not infer pass/fail from prior run results; those runs tested the interim schema change.
