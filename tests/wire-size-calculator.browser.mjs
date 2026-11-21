@@ -130,7 +130,7 @@ try {
     }
   });
 
-  await check('Wire gauge search intent is supported by accurate AWG and metric guidance', async () => {
+  await check('Wire gauge metadata and query-specific FAQs stay accurate about DC and motor scope', async () => {
     assert.equal(await page.title(), 'Wire Size & Wire Gauge Calculator | Voltage Drop');
     const description = await page.locator('meta[name="description"]').getAttribute('content');
     const socialTitle = await page.locator('meta[property="og:title"]').getAttribute('content');
@@ -138,6 +138,7 @@ try {
     const twitterTitle = await page.locator('meta[name="twitter:title"]').getAttribute('content');
     const twitterDescription = await page.locator('meta[name="twitter:description"]').getAttribute('content');
     assert.match(description, /wire size or wire gauge/i);
+    assert.ok(description.length <= 160, 'meta description should remain a concise search snippet');
     assert.equal(socialTitle, await page.title(), 'Open Graph title must match the page title');
     assert.equal(socialDescription, description, 'Open Graph description must match the meta description');
     assert.equal(twitterTitle, await page.title(), 'Twitter title must match the page title');
@@ -151,6 +152,22 @@ try {
     assert.match(explanation, /lower AWG number means a larger conductor/i);
     assert.match(explanation, /cross-sectional area in mm²/i);
     assert.match(explanation, /separate size series/i);
+
+    const dcFaq = page.locator('.faq').filter({ hasText: 'Can I use this as a 12V, 24V or 48V wire gauge calculator?' });
+    assert.equal(await dcFaq.count(), 1, 'the page should answer low-voltage DC wire-gauge intent once');
+    await dcFaq.locator('button').click();
+    const dcAnswer = await dcFaq.locator('.faq-answer').innerText();
+    assert.match(dcAnswer, /Select DC mode/i);
+    assert.match(dcAnswer, /one-way cable length/i);
+    assert.match(dcAnswer, /does not select fuses/i);
+
+    const compressorFaq = page.locator('.faq').filter({ hasText: 'Is this a dedicated air compressor wire size calculator?' });
+    assert.equal(await compressorFaq.count(), 1, 'motor-specific intent must be answered with a clear scope limit');
+    await compressorFaq.locator('button').click();
+    const compressorAnswer = await compressorFaq.locator('.faq-answer').innerText();
+    assert.match(compressorAnswer, /does not derive motor full-load current from horsepower/i);
+    assert.match(compressorAnswer, /locked-rotor voltage dip/i);
+    assert.match(compressorAnswer, /locally adopted electrical code/i);
   });
 
   await check('Wire Size internal navigation and related links resolve to site-root paths', async () => {
