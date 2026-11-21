@@ -3400,3 +3400,13 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - Preview URLs are deployed, but the page itself has not yet been interactively inspected in this session. Build success is not a substitute for browser interaction/regression results.
 - PR remains Draft and unmerged; no production deploy/rollback, build configuration change, Worker deployment, DNS change or production route change was made or authorised.
 - Next gate: obtain a working Actions runner or another equivalent reproducible browser-test runner for the current exact source; run Foundation Check including the isolated GA4 test and Wire Size suite, inspect the deployed review preview on desktop/mobile, and only then prepare a user-facing preview/review checkpoint.
+
+
+## Latest branch-head refresh after log checkpoint — 22 November 2026 (PKT)
+
+- The latest PR #122 branch head is now `3b32cad4d127d52103e1c0b4e0488ee1de473228` (documentation-only follow-up to the previous preview verification); PR #122 remains open, Draft and unmerged.
+- Cloudflare exact-head checks for `3b32cad...`: `zemtools-live` Pages preview, `zemtools-pages-test` and `zemtools-review` all completed successfully. The `utility-platform` Worker Build also completed successfully.
+- Cloudflare Worker Preview build record `2223192d-9c7a-41d5-80ae-eb2fe5d46374` confirms the exact commit `3b32cad...`, feature branch `feature/wire-size-calculator-option-a-2026-11-20`, command `npx wrangler preview` and `build_outcome: success`.
+- Re-read active production records after this latest build: Worker active deployment remains version `4b691144-38a7-4240-b0f0-11cdac3455f2` (deployment created `2026-11-19T02:43:05Z`); `zemtools-live` canonical production Pages deployment remains on `main` commit `46e6686d19cb74d1b017aceb6d0e6653215c814d`. Current branch remains preview-only.
+- GitHub Actions still has no fresh `Foundation Check` workflow run for exact head `3b32cad...`. Cloudflare build checks are green, but they do not execute the browser regression suite. Keep the GA4 isolation patch pending validation and do not mark release ready.
+- User-facing preview alias for manual review: `https://feature-wire-size-calculator.zemtools-review.pages.dev`. Page interaction and desktop/mobile browser regression have not been independently run in this session.
