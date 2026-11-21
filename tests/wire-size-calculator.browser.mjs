@@ -274,6 +274,28 @@ try {
     assert.match(await page.locator('#calculateBtn').innerText(), /Calculate voltage-drop size/i);
   });
 
+  await check('Calculation breakdown exposes substituted resistance, path factor and result for ZemTools and Omni profiles', async () => {
+    await setFixture({ task: 'check', method: 'zemtools', circuit: 'single', load: 'amps', voltage: 120, amps: 20, length: 100, unit: 'ft', target: 3, temperature: 75, construction: 'stranded' });
+    await page.locator('#selectedSize').selectOption('8 AWG');
+    await page.locator('#calculateBtn').click();
+    await page.locator('#calculationDetails summary').click();
+    const zemtoolsDetails = await value('calculationBreakdown');
+    assert.match(zemtoolsDetails, /Temperature-adjusted resistivity/);
+    assert.match(zemtoolsDetails, /Path factor = 2/);
+    assert.match(zemtoolsDetails, /One-way run used = 30\.48 m/);
+    assert.match(zemtoolsDetails, /Signed voltage change ΔV = 3\.117 V/);
+    assert.match(zemtoolsDetails, /Voltage-drop target = 3\.6 V/);
+    assert.match(zemtoolsDetails, /Load-end voltage = source voltage − ΔV = 120 − \(3\.117\) = 116\.883 V/);
+    assert.match(zemtoolsDetails, /does not calculate code ampacity/i);
+
+    await setFixture({ method: 'omni', task: 'find', circuit: 'three', load: 'amps', voltage: 400, amps: 25, length: 40, unit: 'm', target: 3, material: 'cu', temperature: 50, construction: 'solid' });
+    const omniDetails = await value('calculationBreakdown');
+    assert.equal(await value('recommended'), '12 AWG');
+    assert.match(omniDetails, /Omni published copper model/);
+    assert.match(omniDetails, /Path factor = √3/);
+    assert.match(omniDetails, /9\.86 V/);
+  });
+
   await check('Calculator form fields expose accessible names and result feedback is announced', async () => {
     const fieldIds = [
       'sizeStandard', 'calculationMethod', 'selectedSize', 'voltage', 'amps', 'watts', 'pf', 'length',
@@ -919,6 +941,8 @@ try {
     assert.match(copied, /8 AWG/);
     assert.match(copied, /3\.117 V/);
     assert.match(copied, /AC reactance: X = 0/);
+    assert.match(copied, /Calculation breakdown:/);
+    assert.match(copied, /Path factor = 2/);
     assert.match(copied, /voltage change \(a negative value means estimated voltage rise\)/i);
     assert.match(copied, /voltage-drop planning estimate only/i);
   });
