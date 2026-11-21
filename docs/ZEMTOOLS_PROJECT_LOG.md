@@ -3202,3 +3202,12 @@ PR #122 remains open/draft. All work remains on feature/wire-size-calculator-opt
 - The expected 105 Wire Size browser assertions remain unverified on this head. The earlier successful 102-check checkpoint and earlier Lighthouse results do not validate the three newer preset/target/model-guide assertions.
 - The Cloudflare production `deploy` job remained skipped. No merge, `main` update, production Worker/DNS/route change, or live-site deployment was performed.
 - Next gate: restore a GitHub runner allocation or execute the same exact-head browser suite in an independently verifiable runner; then capture interactive mobile/desktop preview review and current-head results before requesting approval. Keep PR #122 open/draft until those gates pass and the user approves.
+
+
+## Follow-up runner retry — 21 November 2026 (attempt 3)
+
+- Re-ran failed jobs for current PR #122 workflow runs Foundation Check #1600 (run ID 44916326615) and Cloudflare #832 (run ID 44916326643).
+- Attempt 3 again failed before runner startup for Foundation validate and Cloudflare preview/config jobs: runner ID 0, empty runner name, and zero steps. Cloudflare production deploy remains skipped.
+- Job-log retrieval returned GitHub/runner storage BlobNotFound, so no underlying runner diagnostic is available through the connected GitHub action.
+- This confirms the blocker is infrastructure/job initialization before project tests; it is not evidence that the calculator assertions passed or failed.
+- PR remains open/draft on the feature branch. No merge, main change, or production deployment. Browser suite and current-head interactive validation remain pending until a functioning runner is available.
