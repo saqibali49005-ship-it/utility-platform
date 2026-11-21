@@ -3009,8 +3009,15 @@ Report a page's completion score as the percentage of **applicable, controllable
 - Previous current-preview browser test run failed at this CTA assertion; its Lighthouse steps were skipped. No fresh Lighthouse result yet. Do not request bypass code or release approval until current browser regression and mobile/desktop Lighthouse gates pass.
 
 
-### Follow-up correction — catalog contract preserved
+### Follow-up correction — catalog contract actually restored
 
-- The attempted optional `linkText` field in `tools-data.js` conflicted with the existing Foundation Check catalog parser, which expects its strict record shape. Reverted that field before release.
-- Implemented the descriptive All Tools CTA directly in the directory renderer for the existing `wire-size` slug; all other tools retain the default “Open tool” CTA. Final renderer commit: `7aa355927a2e83262c746f88f764c8e54c477c6b`. Catalog schema is restored to its prior shape.
-- Rerun Foundation and Cloudflare preview checks on the new head. Do not infer pass/fail from prior run results; those runs tested the interim schema change.
+- The earlier note that the optional `linkText` field had been reverted was premature: a current-source audit found the unused field still present in the Wire Size registry row and the Foundation validator still accepted it.
+- The live All Tools renderer already supplies `Open Wire Size Calculator` directly for the existing `wire-size` slug (renderer commit `7aa355927a2e83262c746f88f764c8e54c477c6b`). The catalog override was redundant and ignored by that renderer.
+- Removed the unused `linkText` field and stale catalog comment from `tools-data.js` (commit `2773b715e87aacc00062754bd5e797f9c2b3cc34`). Restored strict record parsing in `scripts/validate-foundation.mjs` by removing the optional-field parser and validation path (commit `30d5718acd5012ef0c5769d066699d602be125e7`). The existing browser regression continues to require the exact descriptive CTA and canonical destination.
+- No wire calculation logic, conductor data, page UI or production configuration changed in this cleanup.
+
+### Latest PR validation state — 21 November 2026
+
+- Foundation Check #1568 (run `44842137100`) and Cloudflare Production Deploy #800 (run `44842137103`) both ended with failure on the latest pre-cleanup head. The recorded job step lists were empty and no usable step logs were exposed; this matches the previously documented runner/job-initialization incident and does not establish a source-level test failure.
+- The Cloudflare production deploy job was skipped. No merge, `main` update or production deployment occurred.
+- The catalog cleanup above requires a fresh Foundation Check and isolated preview regression. Do not infer a pass from historical results; keep PR #122 draft/open and the production boundary unchanged until current-head checks complete.
