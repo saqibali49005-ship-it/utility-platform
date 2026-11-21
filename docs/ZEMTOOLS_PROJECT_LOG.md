@@ -2502,3 +2502,16 @@ Current GitHub documentation states that standard GitHub-hosted runners are free
 - Do not recopy the private Master Plan, internal research, CNAME, Wrangler production config, Cloudflare production workflow, or private Git history into Public repo.
 - Do not reconnect the public repo to production without a separately reviewed deployment architecture and explicit user approval.
 - Continue from the existing PR #1 and current Public repo main state; next work should improve the workflow only after reviewing this checkpoint.
+
+### Recheck after user asked for a no-repeat monthly operating plan
+- Reopened the canonical project log before taking action. All migration, rules and PR #1 entries were already present; no repo re-creation or file re-transfer was repeated.
+- Latest public repository Actions results were rechecked:
+  - #44939849114: success, 53/53 job steps, about 177 seconds.
+  - #44941088295: success, 53/53 job steps, about 177 seconds.
+  - #44941332879 (PR #1 head `593f26d5d32cacc8c2db0c2a145448822f04c238`): success, 53/53 job steps, about 207 seconds.
+- PR #1 remains OPEN and UNMERGED; its change is validated but not active on `main` until approved/merged.
+- Reconfirmed the public standard GitHub-hosted runner billing policy and Free-tier constraints from current official documentation: standard runners are free/unlimited for public repositories; Free plan standard-runner concurrency is 20; artifact storage is 500 MB and per-repository cache storage is 10 GB. This does not remove all GitHub platform limits.
+- Monthly development expectation: one full workflow run/day would be roughly 1.5–1.75 hours of runner execution per month at the observed 2m57s–3m27s duration; two/day roughly 3–3.5 hours; three/day about 4.5–5.25 hours. Public standard-runner execution minutes are not charged, so this is capacity planning, not a monthly bill estimate. Actual time varies by tests, queue and platform.
+- Cloudflare production usage is a separate layer from GitHub CI. If the existing Worker is on Workers Free, current published limits include 100,000 requests/day and 10 ms CPU time per invocation; the connected account's plan/usage was not checked here. Do not assume GitHub public CI makes Cloudflare requests/builds unlimited.
+- Sustainable cadence recommendation: organize a small related batch into one feature branch/PR per coherent task, run CI once on the candidate head, use changed-scope tests during development, full regression before merge/release, and run expensive Lighthouse/deep diagnostics only for affected release candidates. Avoid opening a PR after every tiny edit; use the PR concurrency control once PR #1 is merged.
+- Next gates before normal high-tempo operations: user review/merge approval for PR #1; configure a main-branch PR/status-check rule through GitHub UI if the connector cannot administer it; migrate remaining private PR #122/Wire Size work carefully when appropriate; do not connect public repo to production until a separate deployment design is approved.
