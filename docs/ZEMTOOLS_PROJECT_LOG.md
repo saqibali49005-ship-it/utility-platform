@@ -3165,3 +3165,16 @@ The largest direct product gap remains integrated ampacity and installation-awar
 ### Release and safety state
 
 PR #122 remains open/draft. All work remains on feature/wire-size-calculator-option-a-2026-11-20. No merge, main-branch change, production deployment, code ampacity data, installation selector, breaker/grounding output or formula constant change was made. The only release state is an updated feature branch awaiting fresh automated validation and fresh preview review.
+
+
+## Current-head CI / preview retry — 21 November 2026
+
+- PR head at this checkpoint: f33f7797195f022021e3938a5686e350b53c13cf.
+- Foundation Check run 44852304947: failed on attempt 1 and again on attempt 2 after a failed-jobs retry. The validate job reports no step list (`steps: null`).
+- Cloudflare PR run 44852304956: failed on attempt 1 and again on attempt 2 after retry. Preview and validate-config jobs report no step list (`steps: null`); the production deploy job was skipped.
+- GitHub's job-log download returned BlobNotFound for these jobs. This does not establish a source-code assertion failure; no workflow step ran and no test result can be claimed.
+- A local clone attempt was unavailable because the runtime could not resolve github.com. No local browser test was run.
+- Therefore the 105 expected Wire Size browser assertions remain **not yet validated on this new source head**. The older #1540 / preview #770 results do not validate the two new UI changes.
+- The older review preview is stale relative to this page source. Do not present it as a preview of the current head. A fresh isolated Worker preview is still blocked by the same job-initialization issue.
+- Safety clarification: the current feature branch deliberately retains the existing user-supplied ampacity comparison as a separate manual cross-check. It does not use those values to auto-select or upsize a conductor. The Phase B licence/AHJ/engineering gate prohibits presenting an unverified user table as a safe-conductor selection engine. No code-based ampacity functionality has been added.
+- Production remains untouched; PR #122 stays open/draft with no merge or deployment.
