@@ -161,6 +161,15 @@ try {
     assert.match(dcAnswer, /one-way cable length/i);
     assert.match(dcAnswer, /does not select fuses/i);
 
+    const lowVoltageExample = page.locator('#low-voltage-example');
+    assert.equal(await lowVoltageExample.count(), 1, 'the page should include one worked 12V DC example');
+    const lowVoltageText = await lowVoltageExample.innerText();
+    assert.match(lowVoltageText, /12 V DC, 15 A/i);
+    assert.match(lowVoltageText, /20 ft one-way/i);
+    assert.match(lowVoltageText, /6 AWG/i);
+    assert.match(lowVoltageText, /2\.45% voltage drop/i);
+    assert.match(lowVoltageText, /does not select a fuse/i);
+
     const compressorFaq = page.locator('.faq').filter({ hasText: 'Is this a dedicated air compressor wire size calculator?' });
     assert.equal(await compressorFaq.count(), 1, 'motor-specific intent must be answered with a clear scope limit');
     await compressorFaq.locator('button').click();
