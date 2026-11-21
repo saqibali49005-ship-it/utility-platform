@@ -2480,3 +2480,25 @@ Current GitHub documentation states that standard GitHub-hosted runners are free
 - Baseline full public CI run #44939849114 passed all 44 referenced test/validation scripts. The docs-only public main run #44941088295 was still in progress at the latest observation and is not counted as a pass.
 - The public main branch currently has no branch protection/ruleset confirmed. The GitHub app could not read branch-protection settings (403); API ruleset listing returned an empty array. A manual branch rule is still required to enforce PR review/status checks.
 - Private master log additions are documented with `[skip ci]` on log-only commits to avoid dispatching private Actions unnecessarily.
+
+## 2026-11-22 — Public cost-aware CI verification confirmed
+- Rechecked Public repository `saqibali49005-ship-it/Zemtool-public-` and its latest workflow runs.
+- Public baseline push run #44939849114 at `7be184671bbbd84ce81077a8638f58a5d5d98d4a`: completed success; 53 total steps, 53 success, 0 failed; duration about 177 seconds.
+- Public docs/instructions push run #44941088295 at `d7c393bdc64ac9cc3bfb53992f0896215d345eea`: completed success; 53/53 steps; duration about 177 seconds.
+- Public CI efficiency PR #1 run #44941332879 at `593f26d5d32cacc8c2db0c2a145448822f04c238`: completed success; 53/53 steps; 0 failed; duration about 207 seconds. This is a workflow validation result; the PR remains OPEN and UNMERGED pending user approval.
+- PR #1 changes only `.github/workflows/foundation-check.yml` to skip Markdown/docs-only changes, grant `contents: read`, and cancel superseded validation for the same PR/ref. No tests were removed.
+- The first three public full runs each executed the complete Foundation workflow; observed runtime was approximately 2m57s to 3m27s. This is a small measured sample, not a guaranteed future runtime.
+- Public standard GitHub-hosted runner usage is free and unlimited under GitHub's current published policy, but the platform still has concurrency, artifact/cache, job-time and other policy limits. Public standard runner use removes private included-compute minute consumption; it does not remove all GitHub or Cloudflare limits.
+- Monthly planning estimate from the observed 3–3.5 minute full run: one full run/day is around 1.5–1.75 hours of runner execution/month; two/day around 3–3.5 hours; three/day around 4.5–5.25 hours. For public standard runners these minutes are not billed. The practical focus remains avoiding duplicate runs, excessive parallelism and unnecessary artifacts.
+- Current state: Public repo is ready for regular development using feature branches/PRs. CI efficiency changes are verified but not active on main until PR #1 is reviewed and merged. Production remains disconnected; no live deployment has occurred.
+- User requested that today's completed migration, operating policy, security separation, and CI verification not be repeated. Treat this section and the preceding 2026-11-22 cost-aware sections as completed checkpoints; always inspect them before proposing work.
+
+### Next-session do-not-repeat checklist
+- Do not recreate `Zemtool-public-`; it exists and is Public.
+- Do not re-transfer the 123-file clean source snapshot; it is already present.
+- Do not recreate `CONTRIBUTING.md`; it already exists.
+- Do not rerun baseline checks #44939849114 / #44941088295 / #44941332879 merely to rediscover their results; all are recorded successful.
+- Do not recreate PR #1 or its branch; inspect the existing PR and its approval/merge state.
+- Do not recopy the private Master Plan, internal research, CNAME, Wrangler production config, Cloudflare production workflow, or private Git history into Public repo.
+- Do not reconnect the public repo to production without a separately reviewed deployment architecture and explicit user approval.
+- Continue from the existing PR #1 and current Public repo main state; next work should improve the workflow only after reviewing this checkpoint.
