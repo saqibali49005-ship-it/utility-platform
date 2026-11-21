@@ -168,6 +168,23 @@ try {
     assert.match(compressorAnswer, /does not derive motor full-load current from horsepower/i);
     assert.match(compressorAnswer, /locked-rotor voltage dip/i);
     assert.match(compressorAnswer, /locally adopted electrical code/i);
+
+    const references = page.locator('.source-notes');
+    assert.equal(await references.count(), 1, 'calculation references should appear once');
+    const referenceText = await references.innerText();
+    assert.match(referenceText, /NIST Copper Wire Tables/i);
+    assert.match(referenceText, /0.017241/);
+    assert.match(referenceText, /0.00393/);
+    assert.match(referenceText, /Paige.*11\.2.*17\.4/s);
+    assert.match(referenceText, /Omni.*0\.0168.*0\.00404/s);
+    assert.match(referenceText, /does not reproduce its product database, ampacity tables or installation selector/i);
+    const sourceLinks = await references.locator('a[href]').evaluateAll(links => links.map(link => link.href));
+    assert.deepEqual(sourceLinks, [
+      'https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular31e4.pdf',
+      'https://paigeconnected.com/calculators/wiresize-calculator',
+      'https://www.omnicalculator.com/physics/wire-size',
+      'https://www.southwire.com/calculator-vdrop'
+    ]);
   });
 
   await check('Wire Size internal navigation and related links resolve to site-root paths', async () => {
