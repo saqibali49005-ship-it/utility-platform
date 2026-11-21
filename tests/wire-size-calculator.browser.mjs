@@ -1458,6 +1458,50 @@ try {
     });
   }
 
+  await check('12V and 24V DC quick presets load matched inputs and produce the independently checked voltage-drop sizes', async () => {
+    await page.locator('[data-preset="low12"]').click();
+    assert.equal(await page.locator('#voltage').inputValue(), '12');
+    assert.equal(await page.locator('#amps').inputValue(), '15');
+    assert.equal(await page.locator('#length').inputValue(), '20');
+    assert.equal(await page.locator('#lengthUnit').inputValue(), 'ft');
+    assert.equal(await value('recommended'), '6 AWG');
+    assert.ok(Math.abs(parseDisplayedNumber(await value('dropPct')) - 2.45) < 0.02);
+
+    await page.locator('[data-preset="low24"]').click();
+    assert.equal(await page.locator('#voltage').inputValue(), '24');
+    assert.equal(await page.locator('#amps').inputValue(), '30');
+    assert.equal(await page.locator('#length').inputValue(), '5');
+    assert.equal(await page.locator('#lengthUnit').inputValue(), 'm');
+    assert.equal(await value('recommended'), '6 AWG');
+    assert.ok(Math.abs(parseDisplayedNumber(await value('dropPct')) - 2.01) < 0.02);
+    assert.match(await value('status'), /smallest supported conductor/i);
+  });
+
+  await check('3% and 5% target shortcuts set percent mode without changing the circuit inputs', async () => {
+    await setFixture({
+      task:'find', circuit:'dc', load:'amps', voltage:48, amps:60,
+      length:5, unit:'m', target:1.2, targetUnit:'volts', material:'cu'
+    });
+    const originalVoltage = await page.locator('#voltage').inputValue();
+    const originalCurrent = await page.locator('#amps').inputValue();
+    await page.locator('[data-target-preset="5"]').click();
+    assert.equal(await page.locator('#target').inputValue(), '5');
+    assert.equal(await page.locator('#targetUnit').inputValue(), 'percent');
+    assert.equal(await page.locator('#voltage').inputValue(), originalVoltage);
+    assert.equal(await page.locator('#amps').inputValue(), originalCurrent);
+    await page.locator('[data-target-preset="3"]').click();
+    assert.equal(await page.locator('#target').inputValue(), '3');
+    assert.equal(await page.locator('#targetUnit').inputValue(), 'percent');
+  });
+
+  await check('Model-difference guide explains the verified Omni 3 AWG versus ZemTools 2 AWG example', async () => {
+    const guide = await page.locator('#model-difference-guide').innerText();
+    assert.match(guide, /resistance constants/i);
+    assert.match(guide, /Omni-published copper model selects 3 AWG/i);
+    assert.match(guide, /default ZemTools IACS model selects 2 AWG/i);
+    assert.match(guide, /not an ampacity or installation approval/i);
+  });
+
 
 } finally {
   await browser.close();
