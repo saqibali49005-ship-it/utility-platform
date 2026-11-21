@@ -2390,3 +2390,75 @@ This section supersedes the earlier in-progress notes above. It records the fina
 - **Phase 1 implementation and isolated-preview validation are complete.**
 - This is not production approval. No production merge or deployment has occurred.
 - Next release step is user review of the exact isolated preview and explicit approval. Until then leave PR #118 open and leave `main` and `zemtools.com` untouched.
+
+## 2026-11-22 — Cost-aware development and quota-resilience rule adopted
+
+### Permanent user direction — cost-efficient professional development
+
+The user has directed ZemTools to operate in a way that maximizes useful development, testing and experimentation while minimizing avoidable limits, quota exhaustion, credits, paid tools and repeated work. This is a permanent operating rule under `ZT-CORE-2026`.
+
+**Mission:** Maximum useful progress with minimum avoidable spend and compute. Do not promise that all third-party platform limits can be eliminated. Never reduce calculation correctness, user safety, privacy/security, release quality or production protection just to save quota.
+
+### 1. Free-first and no-unapproved-spend
+- Prefer currently verified free tiers, public standard GitHub-hosted runners, built-in browser capabilities, existing data and lightweight scripts before paid tools or services.
+- No paid plan upgrade, payment method, credit purchase, larger runner, paid API, paid SEO/backlink tool, advertising spend, paid Cloudflare add-on or raised billing budget without the user's explicit approval.
+- Never assume that one free plan makes all services free. Check each provider's current quota, usage scope and billing policy before relying on it.
+- Where budgets/alerts are available, configure or recommend alerts before usage approaches the included allowance. Never silently enable paid overage.
+
+### 2. Public/private repository separation
+- Public development source: `saqibali49005-ship-it/Zemtool-public-` (Public). It contains the approved clean website source and public validation tests.
+- Private operations/source-of-truth repository: `saqibali49005-ship-it/utility-platform` (Private). Keep this canonical project log, business strategy, competitor/keyword research, private operational notes and sensitive project history here.
+- Do not copy confidential planning, private logs, private research, secrets, credentials, account-specific data or historical branch/commit history into the public repository.
+- The public repository is currently a development source snapshot only; it is not connected to Cloudflare production deployment. A public CI success is not deployment approval.
+- Public source code can be copied and inspected by anyone. Every new file and every material change must be screened for credentials, personal data, internal strategy, unsafe debug output and sensitive URLs before it is committed.
+
+### 3. GitHub Actions: use public standard runners without wasting execution capacity
+Current GitHub documentation states that standard GitHub-hosted runners are free for public repositories and self-hosted runners. This is a verified advantage of the public repo, not a promise that every GitHub service or limit is unlimited.
+- Use standard Linux runners only unless the user explicitly approves a different cost model. Larger runners can be billed even for public repositories.
+- Respect remaining product limits: GitHub Free has finite artifact storage (currently 500 MB, shared with Packages), repository cache storage (currently 10 GB), and a standard-runner concurrency cap (currently 20 concurrent jobs). Recheck current documentation when plan/policy may have changed.
+- Do not use Codespaces, larger runners, paid Actions, custom images or additional metered services as an assumed free workaround.
+- Prefer focused single-job workflows; avoid parallel job fan-out where it does not shorten a critical release path.
+- Use workflow path filters so documentation-only changes do not run website browser/performance suites; shared foundation changes must still trigger the appropriate broad suite.
+- Use concurrency groups to avoid duplicate/stale PR runs. Cancel superseded PR checks only; do not cancel production deployment/release jobs.
+- Avoid two workflows running the same test suite against the same commit. Keep one canonical CI gate.
+- Do not blindly rerun failed runs. First inspect run/job status, runner assignment, steps, logs and cause. Retry only a plausible transient infrastructure failure; retry only failed jobs when possible.
+- Pin runtime/browser/tool versions. Add dependency or browser caches only when measured savings justify cache complexity and storage usage; bound cache keys and retention.
+- Upload artifacts only when required for debugging/review. Do not routinely store screenshots, videos, logs, browser binaries or build folders. Keep artifact retention short and storage bounded.
+
+### 4. Tiered testing policy — save compute without weakening quality
+- **Tier 0 — every PR:** required syntax/static/contract checks, changed-file validation, core engine/unit tests and a focused test for the changed tool.
+- **Tier 1 — shared component changes:** run relevant expanded regression for catalog, routing, shared header/footer, common UI, global CSS, accessibility, tool engine contracts, or SEO template changes.
+- **Tier 2 — release candidate / merge-ready PR:** run the full Foundation/browser regression suite on the exact candidate head and inspect the isolated preview on relevant desktop/mobile viewports.
+- **Tier 3 — expensive diagnostics:** run Lighthouse, multi-device/profile tests, and deep performance diagnostics when a release candidate or a materially affected page justifies them; do not repeat them on unrelated documentation or minor code-only changes.
+- Schedule one controlled periodic full regression when useful; do not run heavy scheduled jobs more frequently than the evidence requires.
+- Electrical, safety-sensitive, formula correctness, accessibility, security and production-release tests remain mandatory for affected changes. Never mark a test as passed unless it actually ran and passed.
+- The current public Foundation workflow is initially broad: it references 44 test/validation scripts. Revisit path-based targeting and job structure after reviewing actual runtime and test coverage; do not remove tests merely to reduce workflow count.
+
+### 5. Experimentation and prioritization
+- Every experiment must state the user/business hypothesis, affected files, expected value, cost/quota exposure, risks, success signal, rollback and timebox.
+- Prefer small isolated experiments on feature branches and PRs; combine related small changes where safe to avoid repeated CI.
+- Prioritize actual search/user evidence, technical defects and validated opportunities over speculative tool count or repeated redesign.
+- Use free data sources first; do not purchase links or low-quality backlinks as a substitute for useful product differentiation, original content and legitimate references.
+- Keep a lightweight monthly operations check: GitHub Actions run health/usage, artifact/cache storage, Cloudflare service usage, connected API quotas, analytics/SEO tool credits and any budget alerts. Record exact date/window and do not invent remaining quota.
+- If a quota/credit limit is reached, stop avoidable repeated retries, preserve the current branch/commit, switch to available targeted/manual validation where practical, and wait for reset or choose a genuinely free alternative. Do not pressure the user to pay.
+
+### 6. Release and source-control safeguards remain mandatory
+- Continue the existing protected workflow: audit first, work on a feature branch, focused changes, targeted tests, full regression when required, isolated preview, user review and explicit production approval.
+- Never modify the live production branch/site directly or connect the public development repository to production automatically.
+- Keep deploy secrets out of source and out of public PR workflows. Use least-privilege permissions, protected environments and explicit approvals if a deployment workflow is deliberately designed later.
+- Any migration between public/private repositories requires a file/history/security review first. Switching a public repository back to private does not recall existing forks, clones or copies; do not promise complete recall.
+
+### 7. Current implementation checkpoint — 2026-11-22
+- Public repository: `https://github.com/saqibali49005-ship-it/Zemtool-public-`; visibility Public.
+- Clean snapshot transfer from the private `main` branch completed with a single new initial history (no private historical branches/commit history).
+- Transferred public source and tests; kept private master log/research/docs, CNAME, Wrangler production config and Cloudflare production-deploy workflow out of the public repo. No production deployment connection was added.
+- Public Foundation Check run **#44939849114** at commit `7be184671bbbd84ce81077a8638f58a5d5d98d4a` completed with conclusion `success`. Its job executed all 44 referenced test/validation scripts successfully, including Wire Size Calculator browser regression. This verifies that exact run/commit only; it does not verify later changes or production.
+- Public `CONTRIBUTING.md` added at commit `d7c393bdc64ac9cc3bfb53992f0896215d345eea`, recording public contribution, cost-aware validation, security and release rules. Its subsequent CI run must be checked separately.
+- Existing private PR #122 (Wire Size Calculator) remains open/draft and unmerged. No production change/deployment was made.
+- Next steps: check CI for the latest public commit; review public repository branch protection/rules and ensure PR review is required before merging; then evaluate workflow path filters/concurrency/caching based on real runtime. Do not connect Cloudflare production deployment yet.
+
+### Official policy references reviewed for this rule
+- GitHub Actions billing and usage: https://docs.github.com/en/actions/concepts/billing-and-usage
+- GitHub Actions limits and concurrency: https://docs.github.com/en/actions/reference/limits
+- GitHub Actions concurrency controls: https://docs.github.com/en/actions/concepts/workflows-and-actions/concurrency
+- Cloudflare Workers previews and CI/CD: https://developers.cloudflare.com/workers/previews/ and https://developers.cloudflare.com/workers/ci-cd/
