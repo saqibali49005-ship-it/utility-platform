@@ -71,7 +71,7 @@
 <article class="card tool-card">
 <div class="card-head"><h2>Size Your Cable</h2><button id="clearBtn" class="secondary" type="button">↻ Clear</button></div>
 <div class="preset-row" aria-label="Quick presets">
-<button class="preset" data-preset="solar">☀ Solar DC</button><button class="preset" data-preset="battery">🔋 48V Inverter</button><button class="preset" data-preset="home">🏠 230V Home</button><button class="preset" data-preset="three">⚡ 400V 3-Phase</button>
+<button class="preset" data-preset="low12">🔋 12V Battery / Vehicle</button><button class="preset" data-preset="low24">🔌 24V DC System</button><button class="preset" data-preset="battery">🔋 48V Inverter</button><button class="preset" data-preset="solar">☀ PV String DC</button><button class="preset" data-preset="home">🏠 230V Home</button><button class="preset" data-preset="three">⚡ 400V 3-Phase</button>
 </div>
 
 
@@ -102,7 +102,7 @@
 
 <div class="section-label">4. Cable run and target</div>
 <div class="field" id="lengthField"><label for="length">One-way cable length</label><div class="input-row"><input id="length" type="number" min="0.001" step="any" value="5" inputmode="decimal"><select id="lengthUnit" aria-label="Length unit"><option value="m">metres</option><option value="ft">feet</option></select></div><div class="hint">Enter physical one-way source-to-load distance. The circuit model handles the electrical path factor.</div></div>
-<div class="field"><label for="target">Maximum voltage-drop target</label><div class="input-row"><input id="target" type="number" min="0.001" step="any" value="3" inputmode="decimal"><select id="targetUnit" aria-label="Voltage-drop target unit"><option value="percent" selected>percent (%)</option><option value="volts">volts (V)</option></select></div><div class="hint">Use either a percentage or an absolute voltage drop. The equivalent percentage must be between 0.1% and 10%. This is a planning target, not a universal code limit.</div></div>
+<div class="field"><label for="target">Maximum voltage-drop target</label><div class="input-row"><input id="target" type="number" min="0.001" step="any" value="3" inputmode="decimal"><select id="targetUnit" aria-label="Voltage-drop target unit"><option value="percent" selected>percent (%)</option><option value="volts">volts (V)</option></select></div><div class="hint">Use either a percentage or an absolute voltage drop. The equivalent percentage must be between 0.1% and 10%. This is a planning target, not a universal code limit.</div><div class="preset-row target-quick-actions" aria-label="Quick voltage-drop target choices"><button class="preset" type="button" data-target-preset="3">Quick target: 3%</button><button class="preset" type="button" data-target-preset="5">Quick target: 5%</button></div><div class="hint">These buttons set an editable planning target only. They do not establish a code requirement or confirm that a cable is suitable.</div></div>
 
 <div class="section-label">5. Conductor properties</div>
 <div class="field"><label for="material">Conductor material</label><select id="material"><option value="cu">Copper (annealed reference)</option><option value="al1350">Aluminium EC 1350 reference (61.2% IACS average)</option></select><div class="hint">These are generic resistivity references, not a specific cable product. Alloy/temper, stranding, manufacturing tolerances and actual conductor temperature can change resistance; use the selected cable manufacturer data for detailed design.</div></div>
@@ -204,6 +204,20 @@
 <li><strong>External product comparison:</strong> Southwire Re³ describes voltage-drop sizing constrained by NEC ampacity and installation options. ZemTools does not reproduce its product database, ampacity tables or installation selector. <a href="https://www.southwire.com/calculator-vdrop" target="_blank" rel="noopener noreferrer">View Southwire Re³ Voltage Drop Calculator</a>.</li>
 </ul>
 <p class="sub">The default EC 1350 aluminium value is a generic reference model, not a guarantee for every alloy, temper or cable product. For a specific cable, use its manufacturer’s resistance and reactance data at the actual operating conditions. The manual R/X option accepts user-supplied values; ZemTools does not independently verify them.</p>
+</section>
+
+<section class="card" id="model-difference-guide">
+<h2>Why can wire-size calculators give different results?</h2>
+<p>Two calculators can show different voltage drops or minimum conductor sizes even when the visible inputs look identical. Compare the calculation basis before treating a different result as an error.</p>
+<ul>
+<li><strong>Conductor reference:</strong> copper and aluminium resistance values vary by material specification, alloy, temper, stranding and the source's reference temperature. A generic resistivity model may not match a particular cable datasheet.</li>
+<li><strong>Temperature and construction:</strong> resistance rises with conductor temperature. Solid-wire assumptions, stranded-conductor factors and the temperature used by the source can change the result.</li>
+<li><strong>Length and circuit path:</strong> some tools ask for one-way distance while others ask for total conductor length. DC and single-phase models include the outgoing and return path; balanced three-phase uses a different path relationship.</li>
+<li><strong>AC impedance:</strong> power factor and conductor reactance can matter on larger or longer AC runs. A resistance-only estimate may differ from a cable-specific R/X calculation.</li>
+<li><strong>What the tool is selecting:</strong> a voltage-drop-only candidate is not the same as a conductor selected after ampacity, installation, terminal and locally adopted code checks.</li>
+</ul>
+<p>For a reproducible comparison, match the circuit type, source voltage, design current, one-way length, material, conductor temperature, voltage-drop target and calculation reference. ZemTools keeps its IACS reference, Paige's published K-factor profile, Omni's published copper profile and user-entered manufacturer R/X data separate rather than blending their assumptions.</p>
+<p>One published-profile example illustrates why that matters: for 120 V single-phase, 25 A, 100 m one-way, copper at 50°C and a 3% target, the Omni-published copper model selects 3 AWG, while the default ZemTools IACS model selects 2 AWG. The difference follows their published resistance constants at this borderline size. Check the actual cable data and model assumptions for the project; neither result is an ampacity or installation approval.</p>
 </section>
 
 <section class="card">
@@ -867,6 +881,8 @@ document.querySelectorAll('[data-load]').forEach(function(b){b.addEventListener(
 document.querySelectorAll('[data-preset]').forEach(function(b){
   b.addEventListener('click',function(){
     const presets={
+      low12:{c:'dc',l:'amps',v:12,a:15,w:'',len:20,unit:'ft',mat:'cu',target:3,temp:75},
+      low24:{c:'dc',l:'amps',v:24,a:30,w:'',len:5,unit:'m',mat:'cu',target:3,temp:75},
       solar:{c:'dc',l:'amps',v:400,a:12,w:'',len:30,unit:'m',mat:'cu',target:2,temp:75},
       battery:{c:'dc',l:'watts',v:48,a:'',w:3000,len:2,unit:'m',mat:'cu',target:2,temp:75},
       home:{c:'single',l:'amps',v:230,a:16,w:'',len:25,unit:'m',mat:'cu',target:3,temp:75,pf:1},
@@ -879,6 +895,13 @@ document.querySelectorAll('[data-preset]').forEach(function(b){
     $('material').value=p.mat;$('target').value=p.target;$('targetUnit').value='percent';$('temperature').value=p.temp;
     $('parallelSets').value=1;$('useReactance').checked=false;updateReactanceVisibility();
     if(p.pf!==undefined){$('pf').value=String(p.pf);$('pf').dataset.userEdited='true';}
+    calculate();
+  });
+});
+document.querySelectorAll('[data-target-preset]').forEach(function(b){
+  b.addEventListener('click',function(){
+    $('targetUnit').value='percent';
+    $('target').value=String(b.dataset.targetPreset);
     calculate();
   });
 });
