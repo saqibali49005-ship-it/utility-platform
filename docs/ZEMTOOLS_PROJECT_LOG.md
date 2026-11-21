@@ -3279,3 +3279,19 @@ PR #122 remains open/draft. All work remains on feature/wire-size-calculator-opt
 - The three task controls (minimum size, existing conductor drop and maximum distance) were interacted with on the preview; copy/print controls and broader manual edge cases are documented in the preceding review checkpoint.
 - Latest-head GitHub check lookup for `9e2e1f12d562b5f7679e0e444ccbc0c285f96ee7` returned no workflow runs and no commit status entries. This confirms no latest-head CI result is available; it does **not** indicate test assertions passed or failed. The last successful automated checkpoints remain historical and do not certify all latest-head assertions.
 - Release decision: PR #122 stays open/draft. The current preview is available for user review, but do not claim full latest-head automated validation is green. No merge, `main` update, production deploy, production Worker/DNS/route change or calculator formula change occurred. Before live release, resolve the Actions runner-startup issue or obtain a verifiable exact-head full regression result, then obtain explicit user approval.
+
+
+## Exact-head validation retry — 21 November 2026
+
+- Current PR #122 head: `4116d79d7d8a878735e0d282d52265e056ee7985`; PR remains open/draft, base `main`, not merged.
+- Retried the latest-head Foundation Check **#1602** (run ID `44931542688`) and Cloudflare PR validation/preview **#834** (run ID `44931542564`). Both retry requests were accepted, but the jobs again completed as failure before any runner steps were allocated:
+  - Foundation `validate`: job ID `136929038037`, `steps: null`, `logs_url: null`.
+  - Cloudflare `validate-config`: job ID `136929038005`; `preview`: job ID `136929038229`; both `steps: null`, `logs_url: null`. Production deploy and cleanup were skipped.
+- This is not a reported calculator assertion failure: no project test step ran. The underlying account/repository runner-startup cause remains unconfirmed and unavailable in the connected job logs.
+- Exact source comparison:
+  - Current PR branch `wire-size-calculator/index.html` blob: `0f047cf86bb94ca28b9699d34912bb44443db06a`.
+  - The same page path at successful Cloudflare preview source commit `57c70ee1796eddc58577c6a2c8f8c15c950f636c` has the identical blob SHA. Therefore the available preview contains the current calculator page source.
+  - Current branch browser suite `tests/wire-size-calculator.browser.mjs` blob: `a9c156bac15a8fecb45f25d77c6ccf2126a6c4ac`; its blob at preview commit `57c70ee` is `b77d0e15cd6097a15e272a607f46dad0ea24dd4c`. The test harness changed after that preview commit, so the older successful CI/preview test report does not validate the current suite.
+- Latest preview checks already recorded above remain focused manual checks only: desktop/mobile header and layout, zero horizontal overflow at 390px, no failed page resources, 12V/24V preset results, three task-mode switching and copy confirmation. They are not a substitute for executing the current full browser suite.
+- Static review of the current exact-head page confirms the 3%/5% target buttons and model-difference guide are present; target buttons are wired to set the percent target and recalculate. This static check is not counted as an interactive test.
+- Release decision remains **no-go for production** until the current browser suite and required repository-wide validation execute successfully on a verifiable runner, the latest review preview gates are complete, and the user gives explicit release approval. No merge, `main` update, production Worker/DNS/route change or calculator source change occurred in this checkpoint.
