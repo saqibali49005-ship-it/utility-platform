@@ -141,3 +141,32 @@ The principal competitive gaps are therefore not “add another voltage-drop for
 - Nails & Numbers voltage-drop calculator: https://nailsandnumbers.com/electrical/voltage-drop-calculator/
 
 **Research limitation:** competitor fields above are based on publicly indexed page descriptions and the page content retrievable during this scan. Not every interactive calculator could be fully exercised in a live browser in this pass; no claim of a universal SERP rank or full UI parity is made.
+
+
+## Live competitor feature re-check — 21 November 2026
+
+**Scope and caution:** this is a feature/content inspection of current public pages returned by query research, not a verified fixed Google Top 10 ranking for every country, device or exact query. No competitor traffic, backlink or ranking estimate is inferred.
+
+| Product | Current publicly described capability checked | ZemTools comparison / decision |
+|---|---|---|
+| **Southwire Re³ Voltage Drop Calculator** — https://www.southwire.com/calculator-vdrop | Three tasks (minimum size, maximum circuit distance, selected-conductor voltage drop); AWG/KCMIL; circuit phase and conductor; residential and commercial 60/75/90°C modes; installation choices and parallel sets; sizing constrained by voltage drop and NEC ampacity. | Core voltage-drop tasks and parallel support already exist. Integrated NEC ampacity and installation rules remain the largest gap and are blocked by the licence/AHJ/engineering gate below. |
+| **AmpSizer Voltage Drop / Wire Size** — https://ampsizer.com/ and https://ampsizer.app/tools/wire-size/ | Shows ampacity and voltage-drop constraints separately and selects against both; describes NEC 2023 table data, terminal/insulation temperature, ambient and bundling correction, continuous-load treatment, breaker/ground/conduit outputs in its wire-size product. | Do not imitate code tables or issue breaker/ground outputs without licensed source data and qualified review. Keep ZemTools' voltage-drop estimate separate; the user-supplied final-ampacity comparison is not a substitute for an independently verified code engine. |
+| **VoltDrop** — https://voltdrop.app/wire-size-calculator/ | DC, single-phase and three-phase; copper/aluminium; one-way distance; 3%/5%/custom targets; insulation and termination ratings; ambient temperature; current-carrying conductor count; continuous-load input; U.S./Canada country choice. | ZemTools already supports the circuit/material/one-way-length workflows and editable target. The 12V/24V quick presets and 3%/5% target shortcuts close small usability friction; country selection alone would not establish local code compliance. |
+| **WireGauge.app** — https://wiregauge.app/voltage-drop-calculator | Existing-conductor drop, load voltage, longest run, DC/single/three-phase, feet/metres, copper/aluminium, and dated statements about source checks for resistance/ampacity references. | ZemTools already offers these three calculation tasks and both unit families; current page now explains why reference values can differ. The published source-check date and cited code drafts are the competitor's claims, not independent proof of code adoption. |
+| **Southwire calculators directory** — https://www.southwire.com/calculators | The wider product ecosystem also lists cable-pulling and conduit-fill calculators alongside Re³. | Keep the dedicated Related Tools link to the existing Conduit Fill Calculator because it is a genuine next step. Cable pulling is a separate engineering task and should not be added to this page merely for breadth. |
+
+### Safe gaps closed in the present PR update
+
+- Added direct 12V battery/vehicle and 24V DC quick presets alongside the existing 48V inverter, PV, home and three-phase presets.
+- Added one-click 3% and 5% editable voltage-drop target shortcuts. The page explicitly says these are planning inputs, not universal code requirements.
+- Added a methodology section explaining why two wire calculators can differ: conductor reference constants, temperature/construction, one-way vs return path, AC PF/reactance and the distinction between voltage-drop-only sizing and ampacity/installation selection.
+- Published an independently regression-tested example where the Omni-published copper profile selects 3 AWG while the default ZemTools IACS profile selects 2 AWG under the same borderline inputs. The page explains the model-constant difference rather than pretending universal numerical parity.
+
+### Gaps deliberately not claimed as closed
+
+1. **Integrated code-based ampacity / installation selection:** needs the licence, edition and jurisdiction/AHJ scope, complete source tables, traceable correction/adjustment data and qualified engineering review listed in WIRE_SIZE_CALCULATOR_PHASE_B_AMPACITY_LICENSE_GATE_2026-11-20.md.
+2. **Bundled cable-maker product library:** needs actual product-specific resistance/reactance, construction, temperature basis, product identifiers and data-use permission. User-entered R/X is a supported workflow, not a bundled library.
+3. **Breaker, grounding, motor, continuous-load and conductor-installation outputs:** these depend on additional licensed rules and must remain outside the current voltage-drop estimate.
+4. **Fixed SERP position:** this scan does not prove a stable top-ten placement or a guaranteed ranking opportunity.
+
+No new formula, ampacity table, code-selection rule or installation selector was introduced in this update.
