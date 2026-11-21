@@ -3178,3 +3178,16 @@ PR #122 remains open/draft. All work remains on feature/wire-size-calculator-opt
 - The older review preview is stale relative to this page source. Do not present it as a preview of the current head. A fresh isolated Worker preview is still blocked by the same job-initialization issue.
 - Safety clarification: the current feature branch deliberately retains the existing user-supplied ampacity comparison as a separate manual cross-check. It does not use those values to auto-select or upsize a conductor. The Phase B licence/AHJ/engineering gate prohibits presenting an unverified user table as a safe-conductor selection engine. No code-based ampacity functionality has been added.
 - Production remains untouched; PR #122 stays open/draft with no merge or deployment.
+
+
+## Latest PR-head runner retry and independent preset arithmetic — 21 November 2026
+
+- Current PR head: `b3dc87454541a5fbffd0aac026b7240991d31fc1`.
+- New current-head Foundation Check run **#1596** (run ID `44852550222`) and Cloudflare preview/config run **#828** (run ID `44852550323`) both failed before execution. The second attempt of each was also retried; Foundation job `validate`, Cloudflare `preview` and `validate-config` all show `runner_id: 0`, empty runner name, zero executed steps and no job logs.
+- For comparison, the last verified successful checkpoint Foundation Check #1540 and Cloudflare run #772 on `a2c48ee57932eb86eaae319bb5e5ca6ba58fda93` used GitHub-hosted runner IDs `1000004976`, `1000004977`, and `1000004978`, executed 53 / 7 / 36 steps, and completed successfully. This isolates the present failure to runner allocation/startup before any new browser assertion runs; it does not prove a specific GitHub root cause.
+- New preset calculations were independently hand-recomputed from the existing disclosed 75°C, Class B/C (1.02), copper IACS model:
+  - 12 V DC / 15 A / 20 ft: 6 AWG ≈ 0.2940 V / **2.4503%**; 8 AWG ≈ 3.895% and fails the 3% target.
+  - 24 V DC / 30 A / 5 m: 6 AWG ≈ 0.4823 V / **2.0098%**; 8 AWG ≈ 3.1957% and fails the 3% target.
+- These manual arithmetic checks support the fixture expectations but are not a substitute for the unexecuted Playwright browser suite. The 105 expected browser checks remain unverified on this new UI/test head.
+- No current-head isolated preview exists. The previously successful preview is stale and must not be used as review evidence for the new presets, target shortcuts or model guide.
+- No changes were made to production, main, calculator formula constants, ampacity rules or code/installation claims. PR remains open/draft.
