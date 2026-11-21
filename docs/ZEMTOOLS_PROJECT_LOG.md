@@ -2462,3 +2462,10 @@ Current GitHub documentation states that standard GitHub-hosted runners are free
 - GitHub Actions limits and concurrency: https://docs.github.com/en/actions/reference/limits
 - GitHub Actions concurrency controls: https://docs.github.com/en/actions/concepts/workflows-and-actions/concurrency
 - Cloudflare Workers previews and CI/CD: https://developers.cloudflare.com/workers/previews/ and https://developers.cloudflare.com/workers/ci-cd/
+
+### CI follow-up after the new cost-aware policy commit
+- Updating the canonical private project log on the private `main` branch created commit `0cbf0e4a46a55d05076c3537f5dfd5fc110900e3`. This documentation-only commit triggered the private repository's three push workflows.
+- Run #44941133247 (Cloudflare Production Deploy): `deploy` job failed before any step ran; `cleanup-preview`, `validate-config` and `preview` were skipped. The job-step API returned an empty step list. **No production deployment command ran.**
+- Run #44941133239 (Foundation Check) and #44941133257 (Live Redirect Smoke Test) also failed with empty job-step lists. This matches the previously observed private hosted-runner allocation problem; it is not evidence that any test assertion failed.
+- Operational correction: future private-repository log-only commits must be made on an isolated documentation branch or use a verified `[skip ci]` commit message to avoid unnecessary private Actions dispatch. Do not push log-only updates to private `main` without an explicit reason.
+- Public repository `CONTRIBUTING.md` commit `d7c393bdc64ac9cc3bfb53992f0896215d345eea` triggered Foundation Check run #44941088295. At the latest inspection it was still in progress; do not mark that second run as passed until it completes. The previous full public run #44939849114 at `7be184671bbbd84ce81077a8638f58a5d5d98d4a` completed successfully with all 44 referenced test/validation scripts passing.
