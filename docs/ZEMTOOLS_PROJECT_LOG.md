@@ -2693,3 +2693,52 @@ Every proposed feature must be labelled **DOABLE**, **NOT WORTH PURSUING**, or *
 3. Run one exact-head Public Foundation Check on that coherent candidate. Keep standard public runners/free checks; no paid quota, SEO credits or Cloudflare preview spend.
 4. Complete a dated Google US SERP capture if an accessible route is available. Current web discovery results are **not** an ordered Google US Top 10, and direct Google results were not accessible via the current browser route. Do not claim a verified ranking order.
 5. Show the user actual review evidence and a rendered preview if a free approved preview becomes available. Keep PR #2 DRAFT and do not merge/deploy without explicit release approval.
+
+
+## 2026-11-22 — Wire Size Calculator Public PR #2 follow-up: CI fixes and full candidate comparison
+
+### Work completed — development branch only
+- Resumed from the prior Public PR #2 handover after inspecting private PR #122 and the canonical log. No production files, production deployments, DNS, Cloudflare Worker or private `main` code were changed.
+- Private PR #122 remains OPEN / DRAFT / UNMERGED (15 changed files, 252 commits). It was not merged or transferred wholesale.
+- Public development repository: `saqibali49005-ship-it/Zemtool-public-`; PR #2: https://github.com/saqibali49005-ship-it/Zemtool-public-/pull/2
+- Public feature branch: `feature/wire-size-pr-clean-transfer-2026-11`; PR #2 remains OPEN / DRAFT / UNMERGED.
+- Fixed a failing preset browser assertion: the public branch intentionally uses the Metric mm² size standard in the tested run, so the 12 V and 24 V test must validate the displayed 16 mm² metric candidate rather than wrongly expecting 6 / 7 AWG. The 24 V preset now has an independent metric-area calculation confirming 16 mm² meets 3% and 10 mm² does not.
+- Updated the calculation breakdown regression to check a valid four-decimal voltage output pattern rather than pin one formatted display value. This does not change the calculation engine.
+- Updated the model-difference guide disclaimer assertion to accept the fuller existing safety disclaimer wording; the actual page already states that the tool is not an ampacity, installation, electrical-safety or code-compliance approval.
+- Implemented an expanded candidate comparison in `wire-size-calculator/index.html`: all supported sizes in Find mode, the current candidate in Check mode, and per-candidate maximum one-way distance in Distance mode. The selected candidate is highlighted.
+- Manufacturer manual R/X table mode only displays sizes that have a supplied R/X row; omitted sizes are not inferred. Ampacity remains a separate user-supplied cross-check and is not represented as a licensed code table or code-compliance determination.
+- Added three browser regression cases for full candidate listing/selected row, distance inversion comparison and manual R/X table filtering.
+- Southwire remains excluded. Do not re-add its product-specific database or specialist workflow as a parity target.
+- These changes were written to Public feature branch only. Latest verified PR head at this checkpoint: `4d36bce190b35330bf8d2c9016b2f4059ca8a7c8`.
+
+### CI state — NOT YET VERIFIED GREEN
+- Previous exact-head test run `44945619597` completed with 101 passed / 3 failed Wire Size browser checks. The three observed failures were: exact calculation-breakdown display text expectation, 12 V metric preset incorrectly expected as AWG, and an overly narrow safety-disclaimer phrase assertion.
+- The three related fixes above were pushed to Public branch and a retry of the failed job was triggered on that earlier head. Do not count the earlier retry as validation for the newer code.
+- Subsequent exact-head runs for the changes queued/started. The authoritative latest-head run for `4d36bce190b35330bf8d2c9016b2f4059ca8a7c8` is run `44955247570`: at last inspection it was IN PROGRESS; 22 workflow steps had completed successfully, sitewide responsive/navigation step #23 was running, with no failed step observed yet; Wire Size browser step #26 had not started.
+- Earlier redundant queued runs `44955165240` and `44955232990` were also still in progress at last inspection. Do not claim CI is green until latest exact-head run `44955247570` completes and the new Wire Size regression cases are observed passing. Avoid triggering additional duplicate CI runs.
+- Public PR #2 still has no connected Cloudflare/Pages visual-review preview URL. CI is not a rendered visual preview. Do not create a paid preview route without separate approval.
+
+### Search evidence and target market snapshot
+- Read-only GSC for the Wire Size page, date range 2026-10-22 to 2026-11-18 (GSC Pacific Time), country filter United States only (Pakistan excluded), query × page:
+  - 80 rows returned; no pagination remainder.
+  - `wire size calculator`: 10 impressions, 0 clicks, average position 32.2.
+  - `conductor sizing calculator`: 3 impressions, 0 clicks, average position 8.7.
+  - `wire gauge calculator 12v`: 1 impression, 0 clicks, average position 7.
+  - `cable sizing calculator usa`: 3 impressions, 0 clicks, average position 23.3.
+  - `air compressor wire size calculator`: 4 impressions, 0 clicks, average position 16.
+  - These are tiny-impression signals, not statistically stable rankings or proof of an established Top 10 position. They suggest specific long-tail query themes worth monitoring, particularly conductor-sizing intent and 12V wire-gauge sizing.
+- An attempt to fetch live U.S. desktop SERPs for `wire size calculator` and `voltage drop calculator wire size` returned `INSUFFICIENT_CREDITS`. No additional SEO credits were spent. Do not claim a fresh verified U.S. Google Top 10 from this attempt.
+- The project log must continue to exclude Pakistan from analytics reporting.
+
+### Explicit blockers / capabilities
+- Code-based NEC/other ampacity/derating and final safe/code-compliant conductor sizing remains BLOCKED unless properly licensed, maintainable jurisdiction/edition data and qualified electrical-engineering review are available.
+- Exact live U.S. Top 10 Google result comparison is BLOCKED by the connected SEO credit balance at this time; a genuinely free, accessible SERP evidence path or later approved credit balance is required.
+- Visual preview is BLOCKED: Public repo does not have an isolated visual review deployment. Do not mistake CI or a GitHub code PR for a rendered website preview.
+- No promise or guarantee of rankings, indexing, or income.
+
+### Next actions
+1. Inspect run `44955247570` until completion. If it fails, review exact failing step and fix only the demonstrated issue; don't run blind retries.
+2. Confirm the three newly added comparison tests pass in the latest exact-head Wire Size browser suite; then review the full Foundation job conclusion.
+3. Inspect the current Public PR diff for unrelated changes and keep PR #2 DRAFT.
+4. Only after clean exact-head CI, seek a genuinely free isolated visual preview route if one exists; otherwise disclose that visual preview remains blocked rather than fabricating one.
+5. Show the user the code review status and exact limitations. Ask for explicit approval before merging/production release; do not merge or deploy on the user's behalf absent that approval.
