@@ -2987,3 +2987,15 @@ Report a page's completion score as the percentage of **applicable, controllable
 - Added a hostname guard so the shared loader only injects AdSense on zemtools.com and www.zemtools.com. Local/staging/preview hosts do not load the production ad script. This preserves existing live-domain ad behavior; it does not disable or remove AdSense from the live site.
 - Added a browser regression asserting that non-canonical Wire Size preview hosts do not contain the production AdSense script, plus a Foundation source-contract check to prevent removing the canonical-host boundary. New expected Wire Size browser suite: **106 checks**.
 - Re-run Foundation Check, refreshed Cloudflare preview, Wire Size 106-check preview suite, and mobile/desktop Lighthouse threshold gates on the new head. Do not request bypass code until the latest preview run verifies the outcome. Do not call an ad-free staging score a production Lighthouse score; the canonical live domain continues to use AdSense.
+
+
+## PR #122 — GitHub Actions runner-start incident and Cloudflare preview deployment — 21 November 2026
+
+- AdSense canonical-host guard source, browser regression and validator guard are present on commit `c2c2582d810db03422a51453f5cb44c01f28f4cf`. The source guard allows the production publisher script only on `zemtools.com` and `www.zemtools.com`; the page-level regression and Foundation static guard are added. Expected Wire Size browser suite: **106 checks**.
+- Cloudflare Pages independently reported successful preview builds/deployments for the same commit:
+  - `zemtools-review`: `https://00ee71e7.zemtools-review.pages.dev`
+  - `zemtools-pages-test`: `https://f5af744e.zemtools-pages-test.pages.dev`
+  - Worker build and branch review Pages checks also reported success.
+- GitHub Actions Foundation Check #1562 (run `44841270443`) and Cloudflare Production Deploy #794 (run `44841270493`) both failed almost immediately. Their validate/preview/validate-config jobs had zero recorded steps, blank runner name and no step-level logs; the production deploy job was **skipped**. Re-running failed jobs to attempt 2 reproduced the same empty-step failure. This is not evidence that the changed source or tests failed; runner assignment/job initialization did not reach step execution.
+- At the time of checking, GitHub's official status page reported All Systems Operational. A broad platform outage is not confirmed; classify this as an observed per-run GitHub Actions runner-start/initialization failure and retry on a fresh PR revision when the runner path is available.
+- No live `zemtools.com` deployment or merge was authorized/performed. PR #122 remains open/draft. Do not request the bypass code until the new preview's Wire Size 106-check browser suite and fresh mobile/desktop Lighthouse threshold result are verified.
