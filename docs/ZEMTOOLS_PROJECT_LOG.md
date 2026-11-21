@@ -3410,3 +3410,27 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - Re-read active production records after this latest build: Worker active deployment remains version `4b691144-38a7-4240-b0f0-11cdac3455f2` (deployment created `2026-11-19T02:43:05Z`); `zemtools-live` canonical production Pages deployment remains on `main` commit `46e6686d19cb74d1b017aceb6d0e6653215c814d`. Current branch remains preview-only.
 - GitHub Actions still has no fresh `Foundation Check` workflow run for exact head `3b32cad...`. Cloudflare build checks are green, but they do not execute the browser regression suite. Keep the GA4 isolation patch pending validation and do not mark release ready.
 - User-facing preview alias for manual review: `https://feature-wire-size-calculator.zemtools-review.pages.dev`. Page interaction and desktop/mobile browser regression have not been independently run in this session.
+
+
+## User preview acceptance and exact-head release gate — 22 November 2026 (PKT)
+
+- User reviewed the PR #122 preview and confirmed **“Sab theek hai”**. Record this as acceptance of the review preview only. It is **not** approval to merge or deploy to production; the separate release gate remains locked.
+- PR #122 was rechecked at head `7975a625bc65613786ec15b84f08c4f3ea91f4dc`: still open, Draft, targeting `main`, and not merged.
+- Exact-head GitHub check-runs show successful Cloudflare preview builds:
+  - `Cloudflare Pages: zemtools-review` — success; review branch alias: https://feature-wire-size-calculator.zemtools-review.pages.dev
+  - `Cloudflare Pages: zemtools-live` — success; this PR commit is an `environment: preview` deployment, branch alias: https://feature-wire-size-calculator.zemtools-live.pages.dev
+  - `Cloudflare Pages: zemtools-pages-test` — success.
+  - `Workers Builds: utility-platform` — success; the preview build record identifies the exact PR commit.
+- Read-only production-isolation recheck:
+  - The `zemtools-live` Pages project still uses `main` as its production branch. Its canonical production deployment remains commit `46e6686d19cb74d1b017aceb6d0e6653215c814d`, created 2026-11-21 22:10 UTC, with `https://zemtools.com` as production alias.
+  - The latest `zemtools-live` deployment for PR head `7975a625bc65613786ec15b84f08c4f3ea91f4dc` is explicitly `environment: preview`, not production.
+  - The active `utility-platform` Worker production deployment remains version `4b691144-38a7-4240-b0f0-11cdac3455f2`, created 2026-11-19 02:43 UTC. No newer active production Worker version was present.
+  - No PR merge, `main` update, production Pages deployment, production Worker deployment, DNS or route change was performed.
+- Exact-head Foundation Check limitation:
+  - The current commit check-runs endpoint contains the four successful Cloudflare checks only; no Foundation Check is registered for `7975a625bc65613786ec15b84f08c4f3ea91f4dc`.
+  - The Actions runs query for this exact head returned zero workflow runs.
+  - The latest previously observed Foundation Check #1603 (run ID `44932072261`, older head `c7cf107c101ff9db76398da3c04ae4b477077a83`) failed before runner allocation; its `validate` job had `steps: null`. No test step ran, so this is not a calculator test failure and does not establish a pass.
+- Local independent browser-runner attempt:
+  - The available container has Chromium installed but does not have the Node Playwright package.
+  - The review preview hostname could not be resolved from the container network, so no local live-browser test was completed. Do not count this as a test pass.
+- **Current gate:** user preview review accepted; Cloudflare preview builds verified; production remains untouched; exact-head Foundation Check and current-head browser regressions remain unverified. Obtain a working Actions runner or a networked equivalent Playwright runner, run the Wire Size suite plus GA4 and required sitewide checks on the exact source, and recheck the preview. Keep PR Draft/open until those gates pass and the user separately authorizes release.
