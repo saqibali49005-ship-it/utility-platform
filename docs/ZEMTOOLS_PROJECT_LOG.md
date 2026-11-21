@@ -3211,3 +3211,14 @@ PR #122 remains open/draft. All work remains on feature/wire-size-calculator-opt
 - Job-log retrieval returned GitHub/runner storage BlobNotFound, so no underlying runner diagnostic is available through the connected GitHub action.
 - This confirms the blocker is infrastructure/job initialization before project tests; it is not evidence that the calculator assertions passed or failed.
 - PR remains open/draft on the feature branch. No merge, main change, or production deployment. Browser suite and current-head interactive validation remain pending until a functioning runner is available.
+
+
+## Latest GitHub Actions runner-startup checkpoint — 21 November 2026
+
+- Current PR #122 head before this log-only commit: `57c70ee1796eddc58577c6a2c8f8c15c950f636c`.
+- Foundation Check run #1601 (`44916479145`) completed as failure. Its `validate` job had `steps: null` and `logs_url: null`; no project validation or browser assertions are recorded as having executed.
+- Cloudflare Production Deploy PR run #833 (`44916479133`) also failed before job steps: `validate-config` and `preview` had `steps: null` and `logs_url: null`; production `deploy` and preview cleanup were skipped.
+- GitHub job-log retrieval returned `BlobNotFound`. The workflow YAML uses standard `ubuntu-24.04` / `ubuntu-latest` GitHub-hosted runners; no custom runner label or repo-specific runner setup is evident in those workflow files. The exact GitHub-side cause remains unconfirmed.
+- The current-head Wire Size browser assertions therefore remain unverified. This is not evidence of an application/test assertion failure and must not be represented as a passing test run.
+- No additional retry was started because the previous attempts repeatedly failed before steps and no diagnostic log was exposed. Next action is to restore/confirm GitHub Actions runner availability or run the exact head in another verifiable runner, then capture current-head browser results and isolated preview checks.
+- PR #122 remains open/draft, base `main`. No merge, `main` update, production deployment or calculator source change was made in this checkpoint.
