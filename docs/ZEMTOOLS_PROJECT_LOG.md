@@ -3129,3 +3129,11 @@ Report a page's completion score as the percentage of **applicable, controllable
 - The wording explicitly labels this voltage-drop-only and says the result does not select a fuse or establish battery fault-current, ampacity, terminal or installation suitability.
 - Extended the existing search-intent regression to assert the 12V worked example and its values. Source commit: 23a4ffb61f7d1b3a59bc31564f79f463e3f4847a; test commit: 9daf3041f6503bbca7a67145ec290e73c3ffe90c.
 - This is a real worked example from an already-existing passing fixture, not a new formula or an inferred motor/battery design recommendation. The new source/test head needs a refreshed preview and current-head checks before final review.
+
+
+### PR #122 — 12V example preview and latest-head status — 21 November 2026
+
+- Cloudflare Pages preview build/deployment succeeded for commit `9daf3041f6503bbca7a67145ec290e73c3ffe90c`: `https://7f36c781.zemtools-review.pages.dev/wire-size-calculator/`. The page HTML is the same source blob as the page-source commit `23a4ffb61f7d1b3a59bc31564f79f463e3f4847a`; the later commit changes the browser regression file only.
+- Cloudflare Browser Rendering fetched the commit-specific earlier deployment for source commit `23a4ffb` and confirmed the live HTML contains the 158-character meta description, canonical URL, 12 V DC / 15 A / 20 ft / 6 AWG / 2.45% worked example, the calculation-reference section and all four expected source links. This is served-HTML confirmation, not a full Playwright interaction suite.
+- Latest checked GitHub Actions on branch head `b64bc28c3e187524377ae50eda69aea7c1772c25`: Foundation Check #1590 failed with job `steps: null`; Cloudflare Production Deploy #822 failed with `preview` and `validate-config` jobs exposing `steps: null`; `deploy` and cleanup were skipped. No assertion failure or test pass can be inferred from a job that executed no steps. GitHub CI is not green.
+- No production deployment, merge or main-branch update occurred. PR #122 remains open/draft for review.
