@@ -3191,3 +3191,14 @@ PR #122 remains open/draft. All work remains on feature/wire-size-calculator-opt
 - These manual arithmetic checks support the fixture expectations but are not a substitute for the unexecuted Playwright browser suite. The 105 expected browser checks remain unverified on this new UI/test head.
 - No current-head isolated preview exists. The previously successful preview is stale and must not be used as review evidence for the new presets, target shortcuts or model guide.
 - No changes were made to production, main, calculator formula constants, ampacity rules or code/installation claims. PR remains open/draft.
+
+
+## Latest review-preview and runner retry checkpoint — 21 November 2026
+
+- Current PR #122 head at the start of this checkpoint: `4b33e8ddb39445300916c92f162f3915857380f9` (feature branch only; base remains `main`).
+- Cloudflare Pages bot confirmed a successful review deployment for this exact commit. Branch review URL: https://feature-wire-size-calculator.zemtools-review.pages.dev/wire-size-calculator/ . Immutable deployment URL: https://6931e4bf.zemtools-review.pages.dev/wire-size-calculator/ .
+- A fresh live-page fetch of the branch review URL succeeded and confirmed that the current page content includes the 12V Battery/Vehicle and 24V DC presets, 3%/5% target shortcuts, task and reference-model selectors, external manual ampacity cross-check workflow, manufacturer R/X file/table inputs, and prominent planning-only safety notices. This is a content/availability review only; it does not prove interactive controls, browser calculations, mobile overflow, or full regression results.
+- Retried failed jobs on Foundation Check run 44853459944 (#1597) and Cloudflare run 44853459949 (#829). Retry attempt 2 again terminated before runner allocation: the Foundation `validate`, Cloudflare `preview` and `validate-config` jobs all reported `runner_id: 0`, empty runner name, and zero executed steps. This is not a reported Playwright assertion failure; no current-head browser assertions ran.
+- The expected 105 Wire Size browser assertions remain unverified on this head. The earlier successful 102-check checkpoint and earlier Lighthouse results do not validate the three newer preset/target/model-guide assertions.
+- The Cloudflare production `deploy` job remained skipped. No merge, `main` update, production Worker/DNS/route change, or live-site deployment was performed.
+- Next gate: restore a GitHub runner allocation or execute the same exact-head browser suite in an independently verifiable runner; then capture interactive mobile/desktop preview review and current-head results before requesting approval. Keep PR #122 open/draft until those gates pass and the user approves.
