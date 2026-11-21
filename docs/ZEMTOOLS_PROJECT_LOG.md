@@ -3241,3 +3241,11 @@ PR #122 remains open/draft. All work remains on feature/wire-size-calculator-opt
 - Two exploratory assertions used incorrect assumptions/control IDs and are not product failures: a 5% test target allowed the listed 10 AWG row to pass (as expected); the actual manufacturer R/X template download control is `#downloadManualTableTemplate`. A subsequent combined CSV rerun hit the isolated remote browser session timeout before a final result. These checks are not being counted as passes.
 - Earlier focused review pass remains **15/15 passed**. Together with the additional independent passes above, no confirmed calculator defect was found in these preview checks. These are focused remote-browser tests, not a full execution of the committed 82 named checks / looped benchmark matrix or GitHub Foundation Check.
 - PR #122 remains open/draft; no calculator page source modification, merge, `main` update or production deploy occurred.
+
+
+## GitHub public status cross-check — 21 November 2026
+
+- Checked GitHub's official public status history after PR #122 runner-startup failures. It reports **All Systems Operational**, Actions component **Operational**, and **no incidents reported on November 21, 2026**.
+- Therefore the PR job failures must not be attributed to a confirmed GitHub-wide outage. The exact failure remains specific to this repository/account/workflow job initialization and is unresolved: GitHub's job records expose `steps: null`, `logs_url: null`, and log retrieval returns `BlobNotFound`.
+- The two workflows use standard GitHub-hosted Ubuntu runners, not custom runner labels. Public service status does not identify why these individual jobs failed to start.
+- Next CI diagnosis requires repository/account-side Actions diagnostics not exposed by the current connected GitHub tool set, or a GitHub-hosted run that successfully allocates a runner. Do not claim full GitHub CI pass until then.
