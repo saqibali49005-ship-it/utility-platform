@@ -2976,3 +2976,14 @@ Report a page's completion score as the percentage of **applicable, controllable
 ### Live catalog rendering regression strengthened — 21 November 2026
 - The All Tools browser check now also verifies that the Wire Size card is the dynamically rendered central-registry card (no static fallback data-category attribute). It must display the explicit CTA and resolve through the page's base URL to the canonical Wire Size page.
 - This guards against a false pass where JavaScript fails and only the no-JavaScript fallback card remains visible.
+
+
+## PR #122 — Lighthouse mobile Best Practices and canonical AdSense host guard — 21 November 2026
+
+- Current-source Wire Size browser suite passed **105/105**. Foundation Check #1561 passed **53/53 steps**. GA4 tracking regression and SEO metadata/internal-link regression both passed.
+- Isolated preview Lighthouse result on page-source commit 96aee37 (same Wire Size HTML/data source as current PR head 7b4d8c8): Mobile Performance 97, Accessibility 96, Best Practices **77**, SEO 100; Desktop Performance 100, Accessibility 96, Best Practices 100, SEO 100.
+- Mobile Best Practices failed its 95 minimum because Lighthouse found one third-party cookie and Chrome DevTools Issues. Other category thresholds passed. Lab metrics: mobile FCP 1.1 s, LCP 1.1 s, CLS 0, TBT 190 ms; desktop FCP 0.4 s, LCP 0.4 s, CLS 0.002, TBT 0 ms.
+- Source investigation found the Wire Size HTML has no AdSense slot or static ad script, but imports the shared tools-data.js. That shared file injected the production AdSense publisher script unconditionally, even on the PR preview hostname. The publisher loader's comment already described canonical site pages, so the implementation lacked its intended environment boundary.
+- Added a hostname guard so the shared loader only injects AdSense on zemtools.com and www.zemtools.com. Local/staging/preview hosts do not load the production ad script. This preserves existing live-domain ad behavior; it does not disable or remove AdSense from the live site.
+- Added a browser regression asserting that non-canonical Wire Size preview hosts do not contain the production AdSense script, plus a Foundation source-contract check to prevent removing the canonical-host boundary. New expected Wire Size browser suite: **106 checks**.
+- Re-run Foundation Check, refreshed Cloudflare preview, Wire Size 106-check preview suite, and mobile/desktop Lighthouse threshold gates on the new head. Do not request bypass code until the latest preview run verifies the outcome. Do not call an ad-free staging score a production Lighthouse score; the canonical live domain continues to use AdSense.

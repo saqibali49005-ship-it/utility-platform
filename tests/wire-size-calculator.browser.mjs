@@ -122,6 +122,14 @@ async function setFixture(options) {
 try {
   await page.goto(baseUrl + '/wire-size-calculator/', { waitUntil: 'domcontentloaded' });
 
+  await check('Non-canonical preview hosts do not load the production AdSense script', async () => {
+    const hostname = new URL(page.url()).hostname.toLowerCase();
+    if (hostname !== 'zemtools.com' && hostname !== 'www.zemtools.com') {
+      const adScript = page.locator('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]');
+      assert.equal(await adScript.count(), 0, 'staging and local previews must not load the production AdSense tag');
+    }
+  });
+
   await check('Wire gauge search intent is supported by accurate AWG and metric guidance', async () => {
     assert.equal(await page.title(), 'Wire Size & Wire Gauge Calculator | Voltage Drop');
     const description = await page.locator('meta[name="description"]').getAttribute('content');
