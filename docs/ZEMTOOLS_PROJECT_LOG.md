@@ -2654,3 +2654,42 @@ Every proposed feature must be labelled **DOABLE**, **NOT WORTH PURSUING**, or *
 6. Production stays untouched until the user reviews the preview and explicitly approves that specific release.
 
 **User instruction:** Clearly report what is doable, what is not worth time, what is blocked, and what the assistant itself cannot do. Do not hide or overstate blockers.
+
+## 2026-11-22 — Wire Size Calculator clean Public transfer / PR #2
+
+### Transfer completed (development only)
+- Created Public development branch: `feature/wire-size-pr-clean-transfer-2026-11`.
+- Public PR #2: https://github.com/saqibali49005-ship-it/Zemtool-public-/pull/2
+- Initial transfer commit: `ce58b8248538a3fef61d4d722c402c38ca3ce826`; contract-test harness fix commit: `e489975f2118cd4bdeab35d064c1fe5c1de2ed25`.
+- Current PR head at this checkpoint: `e489975f2118cd4bdeab35d064c1fe5c1de2ed25`; PR is OPEN / DRAFT / UNMERGED, base `main`. It is not a release or production change.
+- Ten relevant paths only: calculator page, its browser regression, tools catalogue, Foundation and platform-contract validators, Energy category page, Conduit Fill related-tool page, tools directory, sitemap, and public Foundation workflow. No private research/specs/operations docs, private history or Cloudflare production-deploy workflow were copied.
+- Public feature branch is one coherent two-commit change from current Public `main` at creation; unlike private PR #122, it does not import the 252-commit private feature history.
+- Public source/test pre-transfer scan returned zero common secret-pattern matches and zero private Cloudflare preview URLs. AdSense publisher ID is already public client-side configuration, not a secret; canonical-host guard now ensures non-canonical local/staging preview hosts do not inject the production AdSense script.
+- Removed Southwire-specific calculator comparison text, URL, impedance hint and six Southwire-labelled test fixtures. Retained Paige and Omni published-reference checks plus independent material/formula tests; retained benchmark fixture count is 14. The calculator/test file no longer contains Southwire references. Do not reinstate Southwire as a target competitor.
+- Current Wire Size browser script has 82 top-level named `check()` blocks plus repeated fixture loops (including 14 retained normalized fixtures and 10 Omni published-profile fixtures); do not describe the 82 source-level blocks as the total number of individual runtime assertions.
+
+### CI diagnosis / status (do not overstate)
+- First Public PR run #44945526795 on `ce58b82` allocated a standard runner. Foundation structural validation passed, then platform-contract validation failed because its Node VM sandbox supplied `window: {}` while the new AdSense guard reads `window.location.hostname`. This was a test-harness defect; the Wire Size browser suite was skipped. Exact error: `TypeError: Cannot read properties of undefined (reading 'hostname')`.
+- Fixed `scripts/validate-platform-contract.mjs` to emulate `window.location.hostname = "localhost"` and assert that this non-canonical host injects no production AdSense script. This improves preview safety coverage rather than weakening it.
+- Second exact-head Public run #44945619597: https://github.com/saqibali49005-ship-it/Zemtool-public-/actions/runs/44945619597
+  - Exact tested head: `e489975f2118cd4bdeab35d064c1fe5c1de2ed25`.
+  - Last inspected: runner allocated, Foundation structural check, platform-contract check, 8 engine/unit checks, site-name check, Playwright/Chromium installation, local server start, Report-a-problem, aspect-ratio, time, Math & Science, Home & Construction, sitewide responsive/navigation, homepage search suggestions and mobile tap-highlight checks completed successfully (25 steps observed successful).
+  - Wire Size Calculator browser regression step #26 (15-minute step timeout) remained `in_progress`; no failed steps were reported at the latest poll. GA4 step #27 and later sitewide checks had not executed yet. **Do not call this exact-head run green or the Wire Size suite passed until the run completes.**
+  - Job-log download while the test step was active returned BlobNotFound; no test failure was exposed by that log retrieval. Continue to inspect actual job status after the running step completes; do not rerun blindly.
+- Public PR #2 remains draft/open and unmerged. There is no Cloudflare/Pages review-preview pipeline attached to the Public development repo, so this transfer has no public visual preview URL. Do not create an unapproved paid/Cloudflare deployment workaround. A code PR is not a visual preview.
+- No merge, production deploy, main-branch website change, DNS or production Worker change occurred.
+
+### Remaining competitor-led opportunity assessment (Southwire excluded)
+- Latest web discovery shows useful non-Southwire tool patterns: adjacent/all-candidate size comparisons and resistance/loss/voltage-at-load outputs (WireGauge, FigureSure, NathanTools, Utiltab); searchable AWG/diameter/area/resistance/reference charts (Refmanual, FieldCharts and similar chart resources); AWG-to-mm² conversion (Calibr/CalcEngines).
+- Source refs for the current discovery snapshot: WireGauge `https://wiregauge.app/voltage-drop-calculator`; FigureSure `https://figuresure.com/voltage-drop-calculator/`; NathanTools `https://nathantools.com/wire-size-calculator/`; Utiltab `https://utiltab.com/wire-size-calculator/`; Refmanual `https://refmanual.com/charts/wire-gauge-awg/`; Calibr `https://calibr.pro/tables/awg-to-mm2-chart/`. Search-result snippets were accessible; direct open of several pages returned cache/access errors, so do **not** claim their interactive controls were manually tested.
+- The current calculator already has live auto-recalculation, copy/print, three calculation modes, AWG/KCMIL + metric sizes, copper/aluminium, IACS/EC1350, Paige/Omni reference profiles, user-supplied manufacturer R/X, parallel-set handling, optional estimated reactance, assumptions and a calculation breakdown. Do not reopen these as missing features.
+- Concrete DOABLE gap found in current source: `renderComparison()` shows only the previous / selected / next candidate in minimum-size mode (and only the selected conductor in other modes). A collapsed, full candidate-by-candidate table can be built from existing `candidates()` + `runCandidate()` without code ampacity data or paid services. It must handle distance mode by deriving one-way distance per candidate, user-provided R/X tables by showing only sizes actually supplied, and a single manually supplied R/X pair by showing only the selected size with a clear limitation. Any ampacity value remains a separate user-entered comparison, never a code/safety pass.
+- A second DOABLE result improvement is to display calculated per-conductor resistance with an explicit one-conductor / one-way basis and units, rather than implying loop or cable-pair resistance. Verify formulas and labels before implementing.
+- Preview limitation: no connected Public preview host currently exists; do not mistake PR code or CI for a rendered visual review. Any future preview system must be free-first, isolated/noindex and explicitly approved without exposing production assets or secret credentials.
+
+### Next exact actions
+1. Wait for run #44945619597 to finish and inspect the dedicated Wire Size step #26, its actual result/logs, and remaining Foundation checks.
+2. If the Wire Size suite passes, implement one focused improvement on the same Public feature branch: a collapsible full candidate table built from existing calculation functions, with distance/manual-table edge cases and browser regressions; add per-conductor resistance only if it remains a coherent, independently tested result improvement.
+3. Run one exact-head Public Foundation Check on that coherent candidate. Keep standard public runners/free checks; no paid quota, SEO credits or Cloudflare preview spend.
+4. Complete a dated Google US SERP capture if an accessible route is available. Current web discovery results are **not** an ordered Google US Top 10, and direct Google results were not accessible via the current browser route. Do not claim a verified ranking order.
+5. Show the user actual review evidence and a rendered preview if a free approved preview becomes available. Keep PR #2 DRAFT and do not merge/deploy without explicit release approval.
