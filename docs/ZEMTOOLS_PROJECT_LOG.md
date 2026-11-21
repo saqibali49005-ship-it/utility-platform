@@ -3327,3 +3327,44 @@ PR #122 remains open/draft. All work remains on feature/wire-size-calculator-opt
 - Remaining blocking Foundation Check: GA4 tool-usage test assertion: `informational pages on *.pages.dev must never request the Google tag library`. Fix/audit this on the private PR branch only; preserve the rule that preview Pages URLs must not load Google tag. Re-run Foundation Check against the exact updated private PR head.
 - Current private PR #122 head after source sync + this checkpoint: `d8cab52f8251cd0d00b3d9c26115c873d9886ae5`. PR remains open/draft, target `main`, 16 changed files. No merge or production deployment authorized.
 - Master-plan log updated with this confirmed outcome. Continue by locating the GA4 regression test and its relevant page-tag condition, correcting the narrowest safe mismatch, running exact-head checks, then deploy/inspect an isolated noindex preview and obtain user review. Do not call the tool release-ready until the full required checks and preview are green.
+
+
+## Permanent checkpoint and truthful progress-reporting protocol — 22 November 2026
+
+This is a permanent operating rule for all ZemTools work under `ZT-CORE-2026`. It is intended to prevent repeated work, lost context and invented progress figures.
+
+### A. Master-plan checkpoint cadence
+1. Read the current canonical log and the current branch/PR state before starting or resuming a task.
+2. Save a checkpoint after each meaningful completed milestone or independently verifiable subtask. Aim to keep active work between durable checkpoints to roughly two minutes or less where the available tools permit; do not wait for a full feature to finish before saving.
+3. Save immediately before changing task/scope, after a test or preview result, when a blocker is discovered, and before ending/handing over a session.
+4. Never claim a save/commit succeeded until GitHub confirms it. If an update fails, say so and retain the last confirmed checkpoint; do not imply that unsaved work is durable.
+5. Append evidence to this same canonical file. Do not create a competing progress file or rewrite/delete previous history. Keep production safety boundaries unchanged.
+
+### B. Truthful percentage reporting
+1. At task start, define the task's fixed scope, acceptance criteria and work breakdown. Assign weights to work packages whose total is 100%; keep that denominator fixed while reporting progress.
+2. Calculate the percentage only from work packages that are completed and verified. Planned, drafted, coded-but-untested, blocked, awaiting CI, awaiting preview, and awaiting user approval must remain visibly separate and must not be counted as verified completion.
+3. Use the same scope and weights for every subsequent percentage report. Do not inflate, round up, reset, or retroactively reinterpret a previously reported percentage.
+4. If genuinely new scope is approved or an acceptance criterion changes, preserve the old baseline and percentage, explain exactly what changed, and publish a separately labelled revised baseline. Never silently replace the denominator.
+5. Every percentage update must include a short evidence note: what passed, what remains, and the concrete blocker/next gate. A task can be 100% complete only when all of its stated acceptance criteria are verified; release/deployment approval is a separate gate where applicable.
+6. Where meaningful, report separate percentages for implementation, verification, preview/review and release rather than blending them into one optimistic headline number.
+
+### C. User-facing update cadence and tool limitation
+- During an active multi-step task, provide a progress update approximately once per minute when a useful milestone/evidence change is available, and more often after major milestones. Include the current verified percentage and the evidence behind it.
+- Make a durable log checkpoint after each meaningful milestone, aiming for roughly two minutes or less between saves during active implementation.
+- ChatGPT cannot reliably trigger an exact wall-clock timer or send autonomous timed messages while no response is being produced. Therefore do not promise an exact every-60-second notification or claim a background timer is running. Use progress updates between active work batches and immediately surface any meaningful change; never fill an interval with a fabricated percentage.
+- If no verified change has occurred, say "no verified percentage change" rather than inventing movement.
+
+### D. Required checkpoint fields
+Each active-task checkpoint should record, where applicable:
+- Date/time and timezone (PKT when reporting to the user).
+- Task name, goal, fixed scope and acceptance criteria/work-package weights.
+- Verified completed work and exact test/preview evidence.
+- Current percentage by phase (implementation, verification, preview/review, release) and what is excluded from that figure.
+- Remaining work, blockers, dependencies and next action.
+- Repository, branch, PR number, current commit/head SHA and project-log commit SHA.
+- Explicit production/live status: untouched, preview-only, or changed with separate approval evidence.
+
+### E. Percentage integrity rule
+Percentages describe verified completion of the defined task—not elapsed time, effort, number of messages, lines of code or how close the task feels. The percentage must be reproducible from the recorded work breakdown. If evidence later invalidates a previously counted item, report the correction transparently with the affected test/result and reason; do not quietly pretend the earlier figure was accurate.
+
+**Current application:** For the active Wire Size Calculator PR #122, the latest recorded 110/110 browser result and 99/99 navigation audit remain verified results on the recorded working-branch head. The full Foundation Check is not green because of the separate GA4 preview-domain assertion. Keep that blocker outside the calculator's completed test count, do not call the overall release complete, and continue to preserve PR draft/no-merge/no-production-deploy status until the complete exact-head gates and explicit user approval are obtained.
