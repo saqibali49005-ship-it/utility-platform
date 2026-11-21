@@ -1472,8 +1472,21 @@ try {
     assert.equal(await page.locator('#amps').inputValue(), '30');
     assert.equal(await page.locator('#length').inputValue(), '5');
     assert.equal(await page.locator('#lengthUnit').inputValue(), 'm');
-    assert.equal(await value('recommended'), '6 AWG');
-    assert.ok(Math.abs(parseDisplayedNumber(await value('dropPct')) - 2.01) < 0.02);
+    assert.equal(await value('recommended'), '7 AWG');
+
+    // Recompute the 24 V preset with the disclosed copper IACS constants.
+    // 7 AWG passes the 3% target; the next smaller 8 AWG does not.
+    const copperRho75 = 0.017241 * (1 + 0.00393 * (75 - 20)) * 1.02;
+    const awgAreaForPreset = gauge => {
+      const diameterMm = 0.127 * Math.pow(92, (36 - gauge) / 39);
+      return Math.PI * diameterMm * diameterMm / 4;
+    };
+    const presetDropPct = gauge => 30 * 2 * 5 * copperRho75 / awgAreaForPreset(gauge) / 24 * 100;
+    const expected7AwgDropPct = presetDropPct(7);
+    const smaller8AwgDropPct = presetDropPct(8);
+    assert.ok(Math.abs(parseDisplayedNumber(await value('dropPct')) - expected7AwgDropPct) < 0.01);
+    assert.ok(expected7AwgDropPct <= 3 && smaller8AwgDropPct > 3,
+      '7 AWG must be the smallest supported conductor that meets the 3% target');
     assert.match(await value('status'), /smallest supported conductor/i);
   });
 
