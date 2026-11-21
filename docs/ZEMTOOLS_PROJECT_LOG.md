@@ -3101,3 +3101,14 @@ Report a page's completion score as the percentage of **applicable, controllable
 - Existing discovery paths remain in place: Energy & Electrical category, All Tools directory, Conduit Fill cross-link, breadcrumb/navigation, related-tools block and sitemap. No extra unrelated links or duplicate keyword landing pages were added.
 - **Backlink status remains unverified.** No backlink count, referring-domain total or authority score is claimed. The available page-level backlink overview is credit-metered; it was intentionally not called under the project's zero-paid-SEO-credit rule. No link buying or spam outreach was performed.
 - These edits are isolated to PR #122 and are not live on `zemtools.com`. Require a fresh current-head preview and browser regression before the bypass/release-code checkpoint. No production deployment, merge or `main` update was performed.
+
+
+## PR #122 — calculation provenance and reference links — 21 November 2026
+
+- Added an on-page **Calculation References & Model Assumptions** section beneath the formula overview. It links directly to the official NIST Copper Wire Tables, Paige Electric’s published wire-size equations, Omni Calculator’s published copper methodology and Southwire Re³.
+- The source notes state the NIST annealed-copper references used by the default copper model (ρ20 = 0.017241 Ω·mm²/m; α20 = 0.00393/°C), Paige’s published K factors (11.2 Cu / 17.4 Al at 127°F / 53°C), and Omni’s published copper values (ρ20 = 0.0168 Ω·mm²/m; α = 0.00404/°C). The page explains that the Omni profile is copper-only because its cited article does not provide a numerical aluminium reference.
+- The Southwire link explains the product-level comparator; the page explicitly states ZemTools does not reproduce Southwire's product database, NEC ampacity tables or installation selector. This prevents the source link from implying code/ampacity parity.
+- The note also clarifies that the generic EC 1350 aluminium reference is not universal for every alloy, temper or cable product, and that manual manufacturer R/X values are user-supplied and not independently verified.
+- Added browser regression assertions for the single visible source section, source constants, scope limitations and all four exact official reference URLs. Page source commit: 9c41af0df41d3b8fcb4cfeb841523b9e41cc2002; browser test commit: 3b20f756d9111a365a97d1e86ee1b86d6558e9f7.
+- The commit-specific Cloudflare Pages preview from the earlier SEO-copy update was successfully deployed, but it predates this new provenance section. A new preview build/deployment and current-head regression are required before the updated page is ready for final review.
+- No backlink count or referring-domain metrics were purchased or inferred. Page-specific backlinks remain unverified under the zero-paid-SEO-credit rule. No main-branch update, merge or production deployment was performed.
