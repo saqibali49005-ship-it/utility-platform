@@ -83,3 +83,61 @@ The page now includes three voltage-drop reference profiles alongside its defaul
 The manual impedance reference now accepts a per-conductor-size user table in addition to the original single selected-wire R/X pair. Each row supplies an exact AWG/KCMIL or metric nominal size plus per-conductor R and X (Ω/1000 ft). Browser regressions cover the smallest passing size among the supplied entries, fixed-size drop using the corresponding row, maximum-distance inverse closure, and invalid table rejection.
 
 This is a **workflow** parity improvement, not product-data parity: ZemTools does not ship Southwire/Re³ cable records, verify the user's entries, infer omitted conductor sizes or apply NEC ampacity/installation constraints. The UI labels the result as the smallest passing size in the supplied table, not the global minimum across the complete conductor standard. The R/X values must match the actual cable configuration and operating conditions.
+
+
+## Broader market feature scan — 21 November 2026
+
+**Important scope note:** this is a relevance-selected set of ten search-discovered calculators/pages, not a verified statement of Google's fixed top-ten ranking for every country, device or query. The search positions are volatile. Recheck the target country, query and device at the start of each future benchmark.
+
+| Competitor / page | Publicly described strengths | Benchmark implication for ZemTools |
+|---|---|---|
+| **Southwire Re³** — https://www.southwire.com/calculator-vdrop | Minimum size, maximum circuit distance and selected-conductor voltage drop; AWG/KCMIL; AC phase/conductor/installation choices; parallel sets; residential and commercial 60/75/90°C modes; voltage-drop selection constrained by NEC ampacity. | Strong industrial/code-workflow benchmark. Largest functional gap is a genuine licensed ampacity/installation data engine, not another voltage-drop formula. |
+| **DIYdigits** — https://diydigits.com/wire-size-calculator | Combines ampacity and voltage-drop limits; continuous-load 125% sizing; 60°C ampacity table and small-conductor limits; 75°C THHN guidance; quick breaker presets, examples and detailed FAQs. | Demonstrates that results should explain which independent constraint governs. Current ZemTools intentionally does not infer code ampacity or automatically upsize from a manually supplied value. |
+| **PuidaTools** — https://tools.puida.com/industrial/manufacturing/wire-sizing-calculator/ | DC/1φ/3φ, copper/aluminium, AWG and IEC mm², 12/24/48 V DC presets, 60/75/90°C ampacity, temperature correction, conductor bundling, 125% continuous-load factor, conduit fill, browser-only/offline positioning. | Broadest all-in-one feature set in this sample. Potential product gaps include separate conduit-fill workflow integration and a standards-based installation/derating module; both need correct scope and data provenance. |
+| **Specled** — https://specled.com/en/knowledge/electrical-and-solar/wire-size-voltage-drop-calculator/ | Describes simultaneous sizing against DIN VDE 0298-4 current-carrying capacity and HD 60364-5-52 Annex G voltage drop; mm²/AWG/SWG; correction factors; AC/DC/3φ; ampacity, heat and conductor-temperature outputs. | Strong international standards benchmark. Do not label a generic metric calculation as IEC/DIN compliant without verified standard datasets and edition/jurisdiction scope. |
+| **ElectroCalculators** — https://www.electrocalculators.com/wire-gauge | AWG diameter, area, resistance and current rating; distinct free-air and in-conduit ampacity; copper/aluminium, optional load current/run and conductor temperature; reviewer attribution. | Useful reference-tool benchmark for a clear conductor-properties panel and explicit separation of thermal installation cases. |
+| **WireGauge.app** — https://wiregauge.app/voltage-drop-calculator | Existing-wire voltage drop, voltage at load and longest run; DC/single-phase and three-phase; feet/metres; copper/aluminium; publishes a dated source-check statement for resistance/ampacity references. | Useful benchmark for selected-conductor and maximum-distance tasks plus visible source dates/provenance. |
+| **Neutron STEM Lab** — https://neutronstemlab.com/calculators/electrical/wire-size-calculator/ | Voltage-drop and current-density limits together; copper/aluminium, temperature, parallel conductors, PF and user-entered reactance; describes the current-density check as preliminary rather than code ampacity. | A transparent, optional current-density screening mode is a research candidate. It must remain distinct from code ampacity and must not be presented as a universal safe-current threshold. |
+| **NathanTools** — https://nathantools.com/calculators/voltage-drop-calculator | Selected conductor and system; DC/single/three-phase; voltage, current and one-way run; drop, load voltage, resistance and conductor power loss; minimum size to a stated drop target. | Useful for a compact result panel and straightforward one-way-length workflow. |
+| **Galco engineering calculator** — https://cms.galco.com/engineering-calculators/voltage-drop-calculator | Publishes DC-resistance method equations, 2× and √3 path factors, percent-drop calculation and maximum-distance relationship using NEC Chapter 9 Table 8 resistance. | Useful formula-transparency benchmark; compare resistance-table basis and units, not only the final gauge. |
+| **ElectricalToolbox** — https://electricaltoolbox.com/voltage-drop-calculator/ | Explains K-factor and NEC table-based resistance methods, three-phase √3, worked examples, and why larger conductors may need AC Table 9 resistance rather than the small-wire K approximation. | Highlights the need to explain where a simplified DC-resistance model is no longer adequate for larger AC conductors. |
+| **Nails & Numbers** — https://nailsandnumbers.com/electrical/voltage-drop-calculator/ | Shows a traceable derivation of K from a public-domain NBS source, one-way length, conductor-area table and worked result breakdown; explicitly says it does not calculate ampacity. | Excellent benchmark for reproducible numerical explanations and source derivation without pretending a voltage-drop-only result is a safe cable specification. |
+
+### What the sample means for the present product
+
+The Wire Size page already covers more voltage-drop workflow depth than a basic one-task calculator: minimum candidate, existing conductor check, maximum run, DC/single/three-phase, current or real-power input, AWG/KCMIL and separate metric series, copper/EC1350 references, temperature/construction assumptions, parallel sets, optional geometry reactance, manual manufacturer R/X data, source-labelled published calculation profiles, copy/print result and a user-supplied final-ampacity comparison.
+
+The principal competitive gaps are therefore not “add another voltage-drop formula”:
+
+1. **Integrated ampacity and installation sizing:** Southwire, DIYdigits, Puida and Specled describe automatic ampacity/derating/continuous-load functionality. ZemTools currently does not calculate those values. A genuine equivalent needs a licensed, traceable standards dataset, supported jurisdiction/edition resolution and qualified electrical review. Until then, retain the explicit manual comparison only and do not claim NEC/IEC/DIN/BS compliance.
+2. **Product-specific conductor library:** exact cable construction resistance/reactance, temperature rating and manufacturer product selection cannot be reconstructed from generic resistivity constants or a screenshot. Manual R/X table import is an expert-supplied-data pathway, not a proprietary library.
+3. **More explicit model and data provenance:** publish resistance basis, reference temperature, conductor construction, source revision, excluded cases and worked calculation steps close to results. Retain separate published-reference presets where they are independently sourced and labelled.
+4. **AC model boundaries:** keep resistance-only vs approximate geometry-reactance modes explicit; for larger AC feeder use cases, investigate sourced effective-resistance/reactance data rather than extending a simplified approximation beyond its evidence.
+5. **International standardization:** metric output alone is not standards compliance. IEC/BS/DIN editions, national adoption and installation conditions require a separately verified data model.
+6. **Optional current-density screening:** evaluate only as a user-configured preliminary screen with an explicit warning; it cannot replace ampacity, cable temperature or installation checks.
+7. **Usability and trust:** compare result explanations, accessible input labels, task switching, error states, printable summary, mobile overflow and source notes—not merely how many input boxes each page has.
+
+### Delivery priorities
+
+- **P0 — preserve correctness:** retain independently derived benchmark fixtures, validation/error cases, responsive functional tests and explicit safety boundary. Never weaken an assertion to make a workflow green.
+- **P1 — complete voltage-drop product polish:** audit all task transitions and mode-specific results; make assumptions/source provenance consistent in page, copied summary and print view; check all common presets and units; ensure internal links point to genuinely useful related tools.
+- **P1 — model parity decisions:** keep the Paige and Omni reference profiles visibly distinct from the default ZemTools IACS model; preserve the known Omni borderline 3 AWG vs 2 AWG selection difference rather than hiding it.
+- **P2 — licensed engineering module only:** scope NEC/IEC/BS/DIN ampacity, derating, terminal constraints, OCPD and grounding only when the data licence, edition/AHJ scope and professional review requirements have been met.
+- **P2 — manufacturer-data phase:** consider exact product selector and catalogue integration only with authorized manufacturer data and maintainable update provenance.
+- **Not a delivery gate:** third-party paid/credit-metered Lighthouse/reporting services or external daily quotas. Functional, mathematical, structural, accessibility and responsive QA must remain independently runnable; performance observations may be kept separately as non-blocking diagnostics.
+
+## References used for this scan
+
+- Southwire official calculator description: https://www.southwire.com/calculator-vdrop
+- DIYdigits calculator and methodology: https://diydigits.com/wire-size-calculator
+- PuidaTools calculator description: https://tools.puida.com/industrial/manufacturing/wire-sizing-calculator/
+- Specled calculator: https://specled.com/en/knowledge/electrical-and-solar/wire-size-voltage-drop-calculator/
+- ElectroCalculators AWG reference: https://www.electrocalculators.com/wire-gauge
+- WireGauge.app voltage-drop calculator: https://wiregauge.app/voltage-drop-calculator
+- Neutron STEM Lab calculator: https://neutronstemlab.com/calculators/electrical/wire-size-calculator/
+- NathanTools voltage-drop calculator: https://nathantools.com/calculators/voltage-drop-calculator
+- Galco engineering voltage-drop calculator: https://cms.galco.com/engineering-calculators/voltage-drop-calculator
+- ElectricalToolbox voltage-drop calculator: https://electricaltoolbox.com/voltage-drop-calculator/
+- Nails & Numbers voltage-drop calculator: https://nailsandnumbers.com/electrical/voltage-drop-calculator/
+
+**Research limitation:** competitor fields above are based on publicly indexed page descriptions and the page content retrievable during this scan. Not every interactive calculator could be fully exercised in a live browser in this pass; no claim of a universal SERP rank or full UI parity is made.
