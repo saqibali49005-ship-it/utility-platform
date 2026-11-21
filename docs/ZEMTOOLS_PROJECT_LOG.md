@@ -2594,3 +2594,63 @@ Current GitHub documentation states that standard GitHub-hosted runners are free
 - Assessment: **a genuinely capable, differentiated voltage-drop planning calculator and a strong step beyond a cosmetic page**. Its task breadth, transparent selectable reference models, metric + AWG support, custom R/X input, result breakdown and safety disclosures are real advantages. However, it is not full functional parity with the strongest broad “wire size calculator” intent because it does not calculate code/installation-based ampacity or return a complete safe conductor selection. It should not be positioned as code sizing.
 - SEO opportunity is more defensible around the narrower task intent (wire-size / wire-gauge voltage-drop calculator, DC/AC/three-phase voltage-drop sizing and maximum cable distance) than a promise to beat all incumbents for the broad head term. The page is not yet merged/released, so there is no post-launch GSC evidence for this implementation and no Top 10 ranking can be claimed or predicted as a certainty.
 - Before release, the next work is: reconcile the branch with current `main`; isolate/justify unrelated workflow and shared-page changes; get the current exact-head 82-block browser suite and required sitewide validation to execute through the free public-runner route or another verifiable free method after a security/scope review; complete a genuinely Google U.S. SERP capture for desktop/mobile; then show the reviewed preview and obtain explicit release approval. Do not purchase a standards licence or use paid CI/SEO/Cloudflare services without separate explicit approval.
+
+## 2026-11-22 — Permanent Wire Size Calculator competitor-scope decision (user-directed)
+
+### Strategic decision
+- The user explicitly directs us to **exclude Southwire as a target for parity/ranking work**. Do not spend further development time trying to reproduce Southwire Re³ or close its specialist feature gaps.
+- Southwire must not be used as the benchmark that holds this calculator hostage. The project may refer to general public electrical principles where helpful, but do not undertake Southwire-specific feature matching, reverse engineering or workflow imitation.
+- Continue toward a credible Top-10 organic-search opportunity by benchmarking the remaining realistic competitors and selecting only features that ZemTools can implement independently, safely and without paid services/licensing dependencies.
+- Do not claim this is a verified Google US Top 10 ordering. The current search results are a non-ranked discovery shortlist; a true location/device/date-specific Google US SERP capture remains a separate verification task.
+
+### Remaining competitor discovery shortlist (NOT an ordered Google ranking)
+1. GaugeCalc — wire size and voltage drop workflows; separate code-oriented ampacity sizing and a detailed voltage-drop tool.
+2. WireGauge — combined size/ampacity workflow, next-size comparison and dedicated voltage-drop calculator.
+3. Omni Calculator — wire-size modelling, temperature/material assumptions, methodology and worked examples.
+4. Paige Electric — voltage-drop sizing for single/three-phase, copper/aluminium and explanatory equation/content.
+5. openWorkstand — browser-local AWG/mm², temperature/material, candidate comparison, copy/CSV and offline claim.
+6. OfficeCalculator.Net — browser-only sizing, multiple units, temperature, parallel runs, copy/share/save output.
+7. NathanTools — voltage drop, load voltage, conductor resistance/loss and minimum-size output.
+8. FieldCharts — AC/DC and single/three-phase voltage drop, wire charts and AWG-to-mm² conversion with cited resistance bases.
+9. MechFaber — DC/AC/three-phase, current/length/drop, gauge and metric output, result table.
+10. Engyna — voltage-drop sizing and published claim of current-capacity checking.
+11. WireSizer — DC-oriented app with marine/automotive standards and installation-specific features (adjacent intent, not a direct website-only comparator).
+12. Additional relevant results may be added after an actual SERP review; do not pad the list or assume every site ranks in the same query.
+
+### Work classification — mandatory blocker register
+Every proposed feature must be labelled **DOABLE**, **NOT WORTH PURSUING**, or **BLOCKED**, with its reason, user value, time/cost, dependency and next action. Tell the user explicitly before work whenever an item is blocked or outside assistant capability. Never silently spend time on an item that cannot be delivered.
+
+**DOABLE now (free-first; subject to exact source review and regression):**
+- Improve the voltage-drop calculator's input clarity, progressive disclosure, presets, result explanation, comparison of adjacent candidate sizes, transparent assumptions, examples and mobile/accessibility handling.
+- Strengthen openly documented formula/source provenance using sources whose reuse terms permit the intended use; independently derive calculations and test boundary/inverse/unit cases.
+- Add optional useful outputs that do not require licensed code tables: conductor resistance/impedance disclosure, load-end voltage, loss, distance inversion, result export/copy/print, user-supplied manufacturer R/X, and candidate comparisons. Reuse existing implemented features; do not rebuild them.
+- Improve the focused task-intent page, title/snippet, internal links, FAQs and query ownership using actual search intent and non-Pakistan/US-focused data. Measure outcomes after crawl rather than promising ranking.
+- Benchmark the remaining shortlist's actual user-facing workflows and reproduce only independent generic functionality, not proprietary code, databases or protected content.
+
+**NOT WORTH PURSUING (do not chase):**
+- Southwire Re³-specific parity, its product database, installation selectors or specialist workflow reproduction. User has explicitly excluded Southwire as a target.
+- Features that exist only to imitate competitor branding/layout or copy their wording/data.
+- Unrelated features, feature-count inflation and repeated redesigns with no proven user/search value.
+- Exact-match output tuning to a competitor when assumptions/data differ or the other tool's equation/result is internally unclear. Preserve the transparent ZemTools model and document legitimate differences.
+- Paid SEO credits, subscriptions, API calls, paid runner minutes, upgrades or expensive diagnostics merely to imitate a competitor or chase a score.
+
+**BLOCKED unless explicit conditions are met (do not implement/advertise now):**
+- NEC/other code-based ampacity, installation derating, conductor count/ambient/terminal caps, continuous-load/motor sizing, breaker/fuse/OCPD, grounding/bonding, short-circuit and "safe/code-compliant wire size" decisions. These need licensed/traceable data with written reuse rights, exact jurisdiction/adopted edition and amendments, authoritative source maintenance and qualified electrical engineering review. A public snippet or another competitor's displayed table is not a licence.
+- Reproduction of specific manufacturers' cable R/X/ampacity datasets without the manufacturer's permission or a lawful licence. User-provided datasheet values may be entered by the user into the manual-input tool, but the site must not imply it validates those values or has general redistribution rights.
+- Any paid or metered service when the user has not separately approved it. If free quotas prevent a step, stop and propose a free alternative/manual check or mark it blocked; do not spend.
+- Exact current Google US top-ten ordering where the available search evidence does not establish it. Label web results as discovery only; use a clearly dated, location/device-specific Google SERP capture (or user-supplied Search Console/Google results evidence) before calling them the Top 10.
+
+**Assistant capability limits — state plainly:**
+- The assistant can research public competitor pages, inspect accessible features and source claims, implement code changes in the connected repositories, write tests, review CI/preview evidence, and compare non-Pakistan GSC data when a connected source is available.
+- The assistant cannot guarantee Google rankings, compel Google crawling/indexing, grant or purchase data licences, certify electrical installations, replace a qualified electrical professional, or prove exact real-world safety from generic web-calculator inputs.
+- The assistant must not claim it has manually tested a competitor control if only snippets/source text were inspected, or claim a current exact-head test passed if the run did not execute.
+
+### Next delivery sequence
+1. Continue from PR #122; do not recreate the calculator or completed features.
+2. Audit the non-Southwire competitor gap against the exact current page/test implementation and separate genuinely useful doable gaps from blocked code-data features.
+3. Reconcile PR #122 with current private `main`; isolate/justify unrelated shared files and workflows before adopting the code into the free public-development route.
+4. Run the current exact-head focused suite and necessary sitewide checks using the approved free route. If a runner/preview quota blocks this, record it as an infrastructure blocker and switch to a free local/manual alternative where it can genuinely validate the required property.
+5. Obtain a dated Google US SERP review for the selected query cluster; then show the preview, evidence, known limitations and explicit release approval gate.
+6. Production stays untouched until the user reviews the preview and explicitly approves that specific release.
+
+**User instruction:** Clearly report what is doable, what is not worth time, what is blocked, and what the assistant itself cannot do. Do not hide or overstate blockers.
