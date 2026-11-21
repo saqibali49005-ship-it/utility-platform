@@ -3304,3 +3304,17 @@ PR #122 remains open/draft. All work remains on feature/wire-size-calculator-opt
   - Cloudflare PR **#835**, run ID `44932072244`, jobs `preview` ID `136930663684` and `validate-config` ID `136930663985`: failure, `steps: null`, `logs_url: null`; production deploy and cleanup skipped.
 - No runner-side test steps executed, so this provides no new pass/fail evidence for calculator assertions. It confirms the latest-head CI startup blocker is still active after a fresh PR-head push.
 - No calculator source or test file changed in this retry. PR remains open/draft and no production deployment occurred.
+
+## Wire Size Calculator latest transfer checkpoint — 22 November 2026
+
+- User instruction: save the current state in the master plan and continue. This checkpoint is recorded on the existing private PR #122 branch; no duplicate PR was opened.
+- PR #122 remains **open and draft**, targeting `main`. Merge/live release is still locked pending explicit user approval. Do not modify `main`, production Worker, production routes or DNS.
+- Synced the latest reviewed calculator work from the public working branch `feature/wire-size-pr-clean-transfer-2026-11` into the private PR #122 branch `feature/wire-size-calculator-option-a-2026-11-20` (sequential, SHA-checked updates):
+  - `wire-size-calculator/index.html`: source blob `0ab0ed4ba97aa532ecdd53536dee64c19be508c4` (private branch now matches the working branch).
+  - `tests/wire-size-calculator.browser.mjs`: source blob `e21974910b7852465470d40ad48d1c8ce727a639`.
+  - `scripts/validate-platform-contract.mjs`: source blob `77e6dcc56e58a87bb4403fc76117e768d235b7e4`.
+  - Competitor benchmark matrix remains in the private PR branch; the public working branch does not contain that path, so it was intentionally preserved rather than deleted or replaced.
+- Current working-snapshot features/tests retained: task-mode calculations (minimum conductor, existing-wire voltage drop, maximum distance), candidate comparison and collapse/expand, URL share/restore for safe ordinary inputs, numeric/input allowlists, and exclusion of custom manufacturer R/X and user-defined ampacity tables from share URLs. The low-voltage presets use the established U.S. AWG baseline and independent benchmark checks (12V preset 6 AWG; 24V preset 7 AWG), rather than forcing a metric-standard fixture.
+- Last observed public working-branch GitHub run before this private sync: Foundation Check run `44959318930`, head `6a6b170afaa5596c4a58090d037d9b7037c99ab9`, was still in progress at the Wire Size browser-regression step (workflow job reported 25/52 steps complete; no failed step had been reported at that observation). This is **not** a final pass. The latest private-branch sync will trigger/require its own exact-head checks; confirm their final status after the sync.
+- Prior manual review-preview checks documented above remain useful but do not replace current full CI: mobile 390px and desktop layout/header, no horizontal overflow, 12V/24V results, task-mode controls and copy-result confirmation. Earlier successful preview does not automatically certify the newly synced browser suite.
+- Next steps: check the new private PR #122 head and its exact-head Actions; inspect any test failure and fix only the relevant code/test; verify preview deploy and fresh mobile/desktop regression; complete the competitor benchmark/accuracy and limitations audit; keep PR draft until user reviews and explicitly approves release. No production action was taken in this checkpoint.
