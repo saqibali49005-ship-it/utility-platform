@@ -2557,3 +2557,12 @@ Current GitHub documentation states that standard GitHub-hosted runners are free
 
 ## 2026-11-22 — User reaffirmed permanent quota-minimization rule
 **This is our permanent default for all future ZemTools work.** The user explicitly instructed that every future website task must be handled professionally and intelligently while minimizing limit, credit and quota usage. Section 2B is the authoritative top-level rule; the earlier 2026-11-22 cost-aware implementation record below remains the detailed historical implementation/verification checkpoint. Do not create a duplicate rule or ask the user to restate it.
+
+## 2026-11-22 — User confirmation: continue under a zero-paid-spend operating model
+
+- The user confirmed that ZemTools development may continue using the permanent cost-aware operating rule, with the explicit business target of **no paid spend until the website earns revenue**.
+- Do not purchase SEO credits, subscriptions, APIs, paid runner minutes, Cloudflare upgrades, or other metered services for routine development, research, testing, previews or release. Do not add a payment method, increase a spend budget or enable paid usage without separate explicit approval.
+- Use genuinely free sources and tiers first, batch work, avoid redundant searches/workflows/previews, and substitute focused local/manual checks when a free-tier quota blocks optional diagnostics. Stop rather than trigger paid usage.
+- This is a **zero-paid-spend policy**, not a promise that free services have no quotas or that every task can continue uninterrupted. If a free service limit is reached, preserve work and choose a free alternative or defer non-essential work; never weaken accuracy, electrical safety, security, privacy, accessibility, required regression or production safeguards to bypass a limit.
+- Continue the Wire Size Calculator work from its existing PR #122 and latest recorded checkpoint; do not recreate prior features or tests. No merge, production deployment, or paid Phase B standards/data licence is authorized by this confirmation.
+- This entry records the user's approval of the operating model only; it does not certify the calculator as release-ready or Top 10 capable.
