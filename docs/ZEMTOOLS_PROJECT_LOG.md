@@ -4088,3 +4088,9 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - CI-only mirror PR #5 is closed without merge. Public mirror main is unchanged.
 - Latest verified Cloudflare Pages review preview: https://a0159904.zemtools-review.pages.dev/business-hours-calculator/ (deployment a0159904-dfdb-4389-ad9b-ae00017fe6f1, deploy stage success, branch head 7a56013b4bdfaf289aa3dfecaf188864b1ffc0be).
 - Private feature PR #125 remains open/draft and unmerged. Production domain, production branch, DNS and live deployments remain untouched. User review and explicit release approval are still required.
+
+## Business Hours Calculator — native timezone dropdown UX — 22 November 2026
+- Follow-up user feedback clarified that the timezone text field opened the mobile keyboard instead of a visible selectable list. Replaced the free-text + datalist control with a native HTML select so phones show a proper platform picker/list and users can scroll and choose a time zone without typing.
+- Options are grouped by region (Africa, America, Asia, Australia, Europe, Pacific, etc.) and populated from browser-supported IANA zones where available, with a fallback list containing Asia/Karachi and other common zones. Removed the duplicate initial option. The device-time-zone button remains and can add the device zone if the browser reports an alias not in the canonical list.
+- Active zone selection still refreshes the current calculator mode. The helper now explicitly says tap, scroll and select. Added browser checks for native select semantics, regional grouping, Asia/Karachi, device-zone action, immediate recalculation, and mobile-width selector behavior. Suite remains 24 checks; exact CI run pending.
+- Changes are isolated on feature/business-hours-topic-domination-2026-11-22. Production remains untouched.
