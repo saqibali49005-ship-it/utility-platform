@@ -43,6 +43,45 @@ Before recommending, planning, coding, changing, merging or deploying anything:
 **Important capability boundary:** This is a standing working protocol, not a change to the ChatGPT app's selected model or thinking-effort setting. The assistant must apply the most careful reasoning available for each ZemTools task regardless of the visible toggle, while remaining honest that internal effort cannot be guaranteed or exposed as a fixed UI setting.
 
 
+## 2B. Permanent cost-aware, quota-resilient professional operating rule — ALWAYS ON
+
+**This is a core, non-optional part of `ZT-CORE-2026` and applies to EVERY future ZemTools task, session, experiment, development action, research task, test, preview and release. The user must not need to repeat or remind the assistant.**
+
+**Permanent objective:** Maximize useful professional work, experimentation and sustainable monthly progress while minimizing unnecessary limits, quota consumption, credits, storage, paid services, repeated work and avoidable platform friction.
+
+This rule is a permanent decision filter, not permission to avoid necessary work. **Never sacrifice calculation accuracy, electrical/other safety, security, privacy, accessibility, SEO integrity, testing quality or production protection just to save compute or credits.** Prefer reducing waste, not reducing quality.
+
+### Mandatory decision sequence before every task
+1. Read the relevant Master Plan and recent checkpoint first; do not repeat completed work.
+2. Define the user/business outcome, smallest effective scope, acceptance criteria and rollback boundary.
+3. Identify every likely resource involved: GitHub Actions, Cloudflare Workers/Pages/preview builds, API calls, analytics/SEO credits, storage/artifacts/caches, third-party services and any paid tool.
+4. Check current plan/quota/pricing only where material and available. Clearly mark verified limits, assumptions and unknown account-specific usage. Never label a service unlimited without current provider evidence.
+5. Choose the lowest-cost/free, least quota-intensive route that still meets professional quality and safety.
+6. Batch related changes and checks; avoid redundant commits, workflows, parallel jobs, API calls, browser runs, screenshots, preview deployments, polling and retries.
+7. Run the minimum relevant tests while developing; preserve mandatory safety/correctness checks and run the full regression on release candidates or broad shared-component changes.
+8. Inspect results before spending additional quota. Diagnose failures before retrying; retry only plausible transient failures and only the failed job where possible.
+9. Record meaningful work, measured usage/runtime, limitations, exact verification and next action in this canonical log.
+10. Explain trade-offs to the user plainly. Obtain explicit approval before any paid usage, upgrade, credits purchase, payment/budget change, larger runner or other potentially billable action.
+
+### Operating standards
+- **Free-first:** Prefer existing free tiers, built-in platform features, public standard GitHub-hosted runners, current source data, lightweight scripts and local/manual targeted checks where appropriate.
+- **No surprise spending:** Never add a payment method, upgrade a plan, buy credits, raise a billing budget or knowingly start a potentially billable service without explicit approval.
+- **Public development / private operations:** Keep the clean public code repository `saqibali49005-ship-it/Zemtool-public-` for approved website source, tests and public contribution guidance. Keep confidential planning, this canonical project log, keyword/competitor research and operational notes in the private `saqibali49005-ship-it/utility-platform` repository. Do not move secrets or private history into Public.
+- **GitHub Actions efficiency:** Use standard runners on the public repository; retain one canonical CI gate; target workflows by changed paths where safe; skip documentation-only runs where appropriate; cancel obsolete PR checks; avoid duplicate suites, excessive parallelism, routine artifacts and unbounded caches. Do not assume GitHub's non-runner features have no limits.
+- **Cloudflare efficiency:** Prefer static assets and caching for static public website content. Use Worker execution, preview deployments, build services and paid features only when the architecture/functionality requires them. Do not connect Public to Production or trigger unnecessary preview/build operations.
+- **External API and research quota:** Batch related queries, use focused searches, reuse verified results, avoid redundant polling and use lower-cost/free sources first. Never waste credits merely to repeat an already established answer or test.
+- **Tiered testing:** Focused changed-tool/unit tests for ordinary feature work; relevant broad regression for shared code; full Foundation/browser regression and isolated preview for merge-ready release candidates; Lighthouse/deep diagnostics only for affected pages or release decisions. All safety, correctness, security and accessibility tests required by the changed scope remain mandatory.
+- **One coherent delivery unit:** Group related small edits into a focused feature branch/PR rather than triggering a full workflow after every tiny edit. Keep work reviewable; do not bundle unrelated risky changes merely to reduce CI runs.
+- **Monthly operations review:** Check current GitHub Actions runs/runtime and relevant storage, Cloudflare plan/usage and preview/build usage, and connected API/SEO credit usage where account access allows. Record the date/window and only measured facts. Do not invent remaining quota or account limits.
+- **Graceful limit response:** If a quota is nearly exhausted or blocked, stop unnecessary retries and paid calls, preserve the current code/branch, use targeted/manual verification where safe, defer non-essential expensive diagnostics until reset, or choose a genuinely free alternative. Do not pressure the user to pay.
+- **Professionalism over false economy:** Never remove important tests, skip code review, use weak security, avoid necessary previews, lower quality thresholds, or ship unverified code solely to save resources.
+
+### Standing monthly work model
+The default is sustainable regular development throughout the month: small related batches, measured experimentation, one focused PR per coherent task, focused tests during iteration, a full verified release gate at appropriate checkpoints, and a monthly quota/storage health check. It is not a promise that every third-party platform is unlimited or that a quota can never be exhausted.
+
+**Enforcement:** Apply this rule automatically before proposing or taking any ZemTools action. If an obvious free/low-consumption route exists, prefer it. If a task may consume a meaningful quota or create a bill, disclose that before proceeding and seek approval when required. This rule remains in force until the user explicitly changes it.
+
+
 1. **Quality over quantity.** Improve useful existing tools and their actual user experience before adding many new tools.
 2. **Evidence over guesses.** Use real Google Search Console (GSC), GA4, competitor research, user feedback, and verified site behavior to decide what deserves work.
 3. **Cluster-led expansion, not category lock-in.** Start with the strongest validated demand clusters, then broaden into adjacent or new categories only when each opportunity independently passes the user-demand, usefulness, differentiation, quality and policy checks. Do not scatter tools across unrelated topics merely to increase page count.
@@ -2390,6 +2429,392 @@ This section supersedes the earlier in-progress notes above. It records the fina
 - **Phase 1 implementation and isolated-preview validation are complete.**
 - This is not production approval. No production merge or deployment has occurred.
 - Next release step is user review of the exact isolated preview and explicit approval. Until then leave PR #118 open and leave `main` and `zemtools.com` untouched.
+
+## 2026-11-22 — Cost-aware development and quota-resilience rule adopted
+
+### Permanent user direction — cost-efficient professional development
+
+The user has directed ZemTools to operate in a way that maximizes useful development, testing and experimentation while minimizing avoidable limits, quota exhaustion, credits, paid tools and repeated work. This is a permanent operating rule under `ZT-CORE-2026`.
+
+**Mission:** Maximum useful progress with minimum avoidable spend and compute. Do not promise that all third-party platform limits can be eliminated. Never reduce calculation correctness, user safety, privacy/security, release quality or production protection just to save quota.
+
+### 1. Free-first and no-unapproved-spend
+- Prefer currently verified free tiers, public standard GitHub-hosted runners, built-in browser capabilities, existing data and lightweight scripts before paid tools or services.
+- No paid plan upgrade, payment method, credit purchase, larger runner, paid API, paid SEO/backlink tool, advertising spend, paid Cloudflare add-on or raised billing budget without the user's explicit approval.
+- Never assume that one free plan makes all services free. Check each provider's current quota, usage scope and billing policy before relying on it.
+- Where budgets/alerts are available, configure or recommend alerts before usage approaches the included allowance. Never silently enable paid overage.
+
+### 2. Public/private repository separation
+- Public development source: `saqibali49005-ship-it/Zemtool-public-` (Public). It contains the approved clean website source and public validation tests.
+- Private operations/source-of-truth repository: `saqibali49005-ship-it/utility-platform` (Private). Keep this canonical project log, business strategy, competitor/keyword research, private operational notes and sensitive project history here.
+- Do not copy confidential planning, private logs, private research, secrets, credentials, account-specific data or historical branch/commit history into the public repository.
+- The public repository is currently a development source snapshot only; it is not connected to Cloudflare production deployment. A public CI success is not deployment approval.
+- Public source code can be copied and inspected by anyone. Every new file and every material change must be screened for credentials, personal data, internal strategy, unsafe debug output and sensitive URLs before it is committed.
+
+### 3. GitHub Actions: use public standard runners without wasting execution capacity
+Current GitHub documentation states that standard GitHub-hosted runners are free for public repositories and self-hosted runners. This is a verified advantage of the public repo, not a promise that every GitHub service or limit is unlimited.
+- Use standard Linux runners only unless the user explicitly approves a different cost model. Larger runners can be billed even for public repositories.
+- Respect remaining product limits: GitHub Free has finite artifact storage (currently 500 MB, shared with Packages), repository cache storage (currently 10 GB), and a standard-runner concurrency cap (currently 20 concurrent jobs). Recheck current documentation when plan/policy may have changed.
+- Do not use Codespaces, larger runners, paid Actions, custom images or additional metered services as an assumed free workaround.
+- Prefer focused single-job workflows; avoid parallel job fan-out where it does not shorten a critical release path.
+- Use workflow path filters so documentation-only changes do not run website browser/performance suites; shared foundation changes must still trigger the appropriate broad suite.
+- Use concurrency groups to avoid duplicate/stale PR runs. Cancel superseded PR checks only; do not cancel production deployment/release jobs.
+- Avoid two workflows running the same test suite against the same commit. Keep one canonical CI gate.
+- Do not blindly rerun failed runs. First inspect run/job status, runner assignment, steps, logs and cause. Retry only a plausible transient infrastructure failure; retry only failed jobs when possible.
+- Pin runtime/browser/tool versions. Add dependency or browser caches only when measured savings justify cache complexity and storage usage; bound cache keys and retention.
+- Upload artifacts only when required for debugging/review. Do not routinely store screenshots, videos, logs, browser binaries or build folders. Keep artifact retention short and storage bounded.
+
+### 4. Tiered testing policy — save compute without weakening quality
+- **Tier 0 — every PR:** required syntax/static/contract checks, changed-file validation, core engine/unit tests and a focused test for the changed tool.
+- **Tier 1 — shared component changes:** run relevant expanded regression for catalog, routing, shared header/footer, common UI, global CSS, accessibility, tool engine contracts, or SEO template changes.
+- **Tier 2 — release candidate / merge-ready PR:** run the full Foundation/browser regression suite on the exact candidate head and inspect the isolated preview on relevant desktop/mobile viewports.
+- **Tier 3 — expensive diagnostics:** run Lighthouse, multi-device/profile tests, and deep performance diagnostics when a release candidate or a materially affected page justifies them; do not repeat them on unrelated documentation or minor code-only changes.
+- Schedule one controlled periodic full regression when useful; do not run heavy scheduled jobs more frequently than the evidence requires.
+- Electrical, safety-sensitive, formula correctness, accessibility, security and production-release tests remain mandatory for affected changes. Never mark a test as passed unless it actually ran and passed.
+- The current public Foundation workflow is initially broad: it references 44 test/validation scripts. Revisit path-based targeting and job structure after reviewing actual runtime and test coverage; do not remove tests merely to reduce workflow count.
+
+### 5. Experimentation and prioritization
+- Every experiment must state the user/business hypothesis, affected files, expected value, cost/quota exposure, risks, success signal, rollback and timebox.
+- Prefer small isolated experiments on feature branches and PRs; combine related small changes where safe to avoid repeated CI.
+- Prioritize actual search/user evidence, technical defects and validated opportunities over speculative tool count or repeated redesign.
+- Use free data sources first; do not purchase links or low-quality backlinks as a substitute for useful product differentiation, original content and legitimate references.
+- Keep a lightweight monthly operations check: GitHub Actions run health/usage, artifact/cache storage, Cloudflare service usage, connected API quotas, analytics/SEO tool credits and any budget alerts. Record exact date/window and do not invent remaining quota.
+- If a quota/credit limit is reached, stop avoidable repeated retries, preserve the current branch/commit, switch to available targeted/manual validation where practical, and wait for reset or choose a genuinely free alternative. Do not pressure the user to pay.
+
+### 6. Release and source-control safeguards remain mandatory
+- Continue the existing protected workflow: audit first, work on a feature branch, focused changes, targeted tests, full regression when required, isolated preview, user review and explicit production approval.
+- Never modify the live production branch/site directly or connect the public development repository to production automatically.
+- Keep deploy secrets out of source and out of public PR workflows. Use least-privilege permissions, protected environments and explicit approvals if a deployment workflow is deliberately designed later.
+- Any migration between public/private repositories requires a file/history/security review first. Switching a public repository back to private does not recall existing forks, clones or copies; do not promise complete recall.
+
+### 7. Current implementation checkpoint — 2026-11-22
+- Public repository: `https://github.com/saqibali49005-ship-it/Zemtool-public-`; visibility Public.
+- Clean snapshot transfer from the private `main` branch completed with a single new initial history (no private historical branches/commit history).
+- Transferred public source and tests; kept private master log/research/docs, CNAME, Wrangler production config and Cloudflare production-deploy workflow out of the public repo. No production deployment connection was added.
+- Public Foundation Check run **#44939849114** at commit `7be184671bbbd84ce81077a8638f58a5d5d98d4a` completed with conclusion `success`. Its job executed all 44 referenced test/validation scripts successfully, including Wire Size Calculator browser regression. This verifies that exact run/commit only; it does not verify later changes or production.
+- Public `CONTRIBUTING.md` added at commit `d7c393bdc64ac9cc3bfb53992f0896215d345eea`, recording public contribution, cost-aware validation, security and release rules. Its subsequent CI run must be checked separately.
+- Existing private PR #122 (Wire Size Calculator) remains open/draft and unmerged. No production change/deployment was made.
+- Next steps: check CI for the latest public commit; review public repository branch protection/rules and ensure PR review is required before merging; then evaluate workflow path filters/concurrency/caching based on real runtime. Do not connect Cloudflare production deployment yet.
+
+### Official policy references reviewed for this rule
+- GitHub Actions billing and usage: https://docs.github.com/en/actions/concepts/billing-and-usage
+- GitHub Actions limits and concurrency: https://docs.github.com/en/actions/reference/limits
+- GitHub Actions concurrency controls: https://docs.github.com/en/actions/concepts/workflows-and-actions/concurrency
+- Cloudflare Workers previews and CI/CD: https://developers.cloudflare.com/workers/previews/ and https://developers.cloudflare.com/workers/ci-cd/
+
+### CI follow-up after the new cost-aware policy commit
+- Updating the canonical private project log on the private `main` branch created commit `0cbf0e4a46a55d05076c3537f5dfd5fc110900e3`. This documentation-only commit triggered the private repository's three push workflows.
+- Run #44941133247 (Cloudflare Production Deploy): `deploy` job failed before any step ran; `cleanup-preview`, `validate-config` and `preview` were skipped. The job-step API returned an empty step list. **No production deployment command ran.**
+- Run #44941133239 (Foundation Check) and #44941133257 (Live Redirect Smoke Test) also failed with empty job-step lists. This matches the previously observed private hosted-runner allocation problem; it is not evidence that any test assertion failed.
+- Operational correction: future private-repository log-only commits must be made on an isolated documentation branch or use a verified `[skip ci]` commit message to avoid unnecessary private Actions dispatch. Do not push log-only updates to private `main` without an explicit reason.
+- Public repository `CONTRIBUTING.md` commit `d7c393bdc64ac9cc3bfb53992f0896215d345eea` triggered Foundation Check run #44941088295. At the latest inspection it was still in progress; do not mark that second run as passed until it completes. The previous full public run #44939849114 at `7be184671bbbd84ce81077a8638f58a5d5d98d4a` completed successfully with all 44 referenced test/validation scripts passing.
+
+## 2026-11-22 — Public CI efficiency PR #1 opened
+- Public repository: `saqibali49005-ship-it/Zemtool-public-`.
+- PR #1: https://github.com/saqibali49005-ship-it/Zemtool-public-/pull/1
+- Branch: `ops/cost-aware-foundation-ci-2026-11-22`; head commit: `593f26d5d32cacc8c2db0c2a145448822f04c238`.
+- One workflow file changed only: `.github/workflows/foundation-check.yml`.
+- Added `paths-ignore` for Markdown/docs-only changes, explicit `contents: read` permissions and a concurrency group that cancels superseded validation runs. This workflow contains tests only, no deployment; code and shared-site changes still trigger the existing full suite.
+- PR #1 is OPEN, not merged. Its Foundation Check run #44941332879 was in progress at the latest check; merge only after its exact-head CI passes and user approval.
+- Baseline full public CI run #44939849114 passed all 44 referenced test/validation scripts. The docs-only public main run #44941088295 was still in progress at the latest observation and is not counted as a pass.
+- The public main branch currently has no branch protection/ruleset confirmed. The GitHub app could not read branch-protection settings (403); API ruleset listing returned an empty array. A manual branch rule is still required to enforce PR review/status checks.
+- Private master log additions are documented with `[skip ci]` on log-only commits to avoid dispatching private Actions unnecessarily.
+
+## 2026-11-22 — Public cost-aware CI verification confirmed
+- Rechecked Public repository `saqibali49005-ship-it/Zemtool-public-` and its latest workflow runs.
+- Public baseline push run #44939849114 at `7be184671bbbd84ce81077a8638f58a5d5d98d4a`: completed success; 53 total steps, 53 success, 0 failed; duration about 177 seconds.
+- Public docs/instructions push run #44941088295 at `d7c393bdc64ac9cc3bfb53992f0896215d345eea`: completed success; 53/53 steps; duration about 177 seconds.
+- Public CI efficiency PR #1 run #44941332879 at `593f26d5d32cacc8c2db0c2a145448822f04c238`: completed success; 53/53 steps; 0 failed; duration about 207 seconds. This is a workflow validation result; the PR remains OPEN and UNMERGED pending user approval.
+- PR #1 changes only `.github/workflows/foundation-check.yml` to skip Markdown/docs-only changes, grant `contents: read`, and cancel superseded validation for the same PR/ref. No tests were removed.
+- The first three public full runs each executed the complete Foundation workflow; observed runtime was approximately 2m57s to 3m27s. This is a small measured sample, not a guaranteed future runtime.
+- Public standard GitHub-hosted runner usage is free and unlimited under GitHub's current published policy, but the platform still has concurrency, artifact/cache, job-time and other policy limits. Public standard runner use removes private included-compute minute consumption; it does not remove all GitHub or Cloudflare limits.
+- Monthly planning estimate from the observed 3–3.5 minute full run: one full run/day is around 1.5–1.75 hours of runner execution/month; two/day around 3–3.5 hours; three/day around 4.5–5.25 hours. For public standard runners these minutes are not billed. The practical focus remains avoiding duplicate runs, excessive parallelism and unnecessary artifacts.
+- Current state: Public repo is ready for regular development using feature branches/PRs. CI efficiency changes are verified but not active on main until PR #1 is reviewed and merged. Production remains disconnected; no live deployment has occurred.
+- User requested that today's completed migration, operating policy, security separation, and CI verification not be repeated. Treat this section and the preceding 2026-11-22 cost-aware sections as completed checkpoints; always inspect them before proposing work.
+
+### Next-session do-not-repeat checklist
+- Do not recreate `Zemtool-public-`; it exists and is Public.
+- Do not re-transfer the 123-file clean source snapshot; it is already present.
+- Do not recreate `CONTRIBUTING.md`; it already exists.
+- Do not rerun baseline checks #44939849114 / #44941088295 / #44941332879 merely to rediscover their results; all are recorded successful.
+- Do not recreate PR #1 or its branch; inspect the existing PR and its approval/merge state.
+- Do not recopy the private Master Plan, internal research, CNAME, Wrangler production config, Cloudflare production workflow, or private Git history into Public repo.
+- Do not reconnect the public repo to production without a separately reviewed deployment architecture and explicit user approval.
+- Continue from the existing PR #1 and current Public repo main state; next work should improve the workflow only after reviewing this checkpoint.
+
+### Recheck after user asked for a no-repeat monthly operating plan
+- Reopened the canonical project log before taking action. All migration, rules and PR #1 entries were already present; no repo re-creation or file re-transfer was repeated.
+- Latest public repository Actions results were rechecked:
+  - #44939849114: success, 53/53 job steps, about 177 seconds.
+  - #44941088295: success, 53/53 job steps, about 177 seconds.
+  - #44941332879 (PR #1 head `593f26d5d32cacc8c2db0c2a145448822f04c238`): success, 53/53 job steps, about 207 seconds.
+- PR #1 remains OPEN and UNMERGED; its change is validated but not active on `main` until approved/merged.
+- Reconfirmed the public standard GitHub-hosted runner billing policy and Free-tier constraints from current official documentation: standard runners are free/unlimited for public repositories; Free plan standard-runner concurrency is 20; artifact storage is 500 MB and per-repository cache storage is 10 GB. This does not remove all GitHub platform limits.
+- Monthly development expectation: one full workflow run/day would be roughly 1.5–1.75 hours of runner execution per month at the observed 2m57s–3m27s duration; two/day roughly 3–3.5 hours; three/day about 4.5–5.25 hours. Public standard-runner execution minutes are not charged, so this is capacity planning, not a monthly bill estimate. Actual time varies by tests, queue and platform.
+- Cloudflare production usage is a separate layer from GitHub CI. If the existing Worker is on Workers Free, current published limits include 100,000 requests/day and 10 ms CPU time per invocation; the connected account's plan/usage was not checked here. Do not assume GitHub public CI makes Cloudflare requests/builds unlimited.
+- Sustainable cadence recommendation: organize a small related batch into one feature branch/PR per coherent task, run CI once on the candidate head, use changed-scope tests during development, full regression before merge/release, and run expensive Lighthouse/deep diagnostics only for affected release candidates. Avoid opening a PR after every tiny edit; use the PR concurrency control once PR #1 is merged.
+- Next gates before normal high-tempo operations: user review/merge approval for PR #1; configure a main-branch PR/status-check rule through GitHub UI if the connector cannot administer it; migrate remaining private PR #122/Wire Size work carefully when appropriate; do not connect public repo to production until a separate deployment design is approved.
+
+## 2026-11-22 — User reaffirmed permanent quota-minimization rule
+**This is our permanent default for all future ZemTools work.** The user explicitly instructed that every future website task must be handled professionally and intelligently while minimizing limit, credit and quota usage. Section 2B is the authoritative top-level rule; the earlier 2026-11-22 cost-aware implementation record below remains the detailed historical implementation/verification checkpoint. Do not create a duplicate rule or ask the user to restate it.
+
+## 2026-11-22 — User confirmation: continue under a zero-paid-spend operating model
+
+- The user confirmed that ZemTools development may continue using the permanent cost-aware operating rule, with the explicit business target of **no paid spend until the website earns revenue**.
+- Do not purchase SEO credits, subscriptions, APIs, paid runner minutes, Cloudflare upgrades, or other metered services for routine development, research, testing, previews or release. Do not add a payment method, increase a spend budget or enable paid usage without separate explicit approval.
+- Use genuinely free sources and tiers first, batch work, avoid redundant searches/workflows/previews, and substitute focused local/manual checks when a free-tier quota blocks optional diagnostics. Stop rather than trigger paid usage.
+- This is a **zero-paid-spend policy**, not a promise that free services have no quotas or that every task can continue uninterrupted. If a free service limit is reached, preserve work and choose a free alternative or defer non-essential work; never weaken accuracy, electrical safety, security, privacy, accessibility, required regression or production safeguards to bypass a limit.
+- Continue the Wire Size Calculator work from its existing PR #122 and latest recorded checkpoint; do not recreate prior features or tests. No merge, production deployment, or paid Phase B standards/data licence is authorized by this confirmation.
+- This entry records the user's approval of the operating model only; it does not certify the calculator as release-ready or Top 10 capable.
+
+## 2026-11-22 — Wire Size Calculator PR #122 current-state and competitiveness review
+
+### Exact repository state
+- Private PR #122: https://github.com/saqibali49005-ship-it/utility-platform/pull/122
+- Current head at review: `189d12b59d09bd2205965d15af8bff57a9f431e5`; branch `feature/wire-size-calculator-option-a-2026-11-20`; PR remains **OPEN / DRAFT / UNMERGED**.
+- PR contains 15 changed files, 4,204 additions and 346 deletions; its changes include the calculator, browser tests, shared catalogue/category/sitemap updates, Conduit Fill/header links, and two workflow files. This is broader than a calculator-only change and must be reviewed/split or justified before release.
+- Compared with latest private `main` (after the zero-paid-spend log commit), the feature branch is **252 commits ahead and 7 commits behind**; GitHub reports `mergeable=false`. Reconcile and inspect the branch before any merge attempt; do not merge.
+- Current-head Actions lookup for `189d12b` returned no workflow runs. The latest logged private Actions attempts on the preceding exact head (Foundation #1603 / Cloudflare PR #835) failed before runner steps were assigned (`steps: null`, no logs); this is not a calculator assertion failure and not a green CI result.
+- Current PR page source blob is `0f047cf86bb94ca28b9699d34912bb44443db06a`, identical to the page source at successful isolated preview commit `57c70ee1796eddc58577c6a2c8f8c15c950f636c`. The nine commits after that preview contain only changes to `docs/ZEMTOOLS_PROJECT_LOG.md` and `tests/wire-size-calculator.browser.mjs`; the current test file differs from the preview commit. Its present script has 82 top-level `check` blocks (1524 lines), and it has not been executed on the current exact head.
+- Previous independent preview evidence remains useful but bounded: focused remote browser pass 15/15; additional pass 11/11; five further manual R/X/ampacity/table-import checks; plus desktop/mobile header, 390px no-overflow, three task-mode controls, 12V and 24V examples and copy feedback. These do not substitute for executing the current full suite and sitewide gate.
+- Do not treat the historical Lighthouse scores, previous CI runs or earlier preview passes as a current exact-head release validation.
+
+### Verified functional scope and boundary
+- The page implements three tasks: find the minimum **voltage-drop** candidate, calculate drop for a selected conductor, and calculate maximum one-way distance.
+- Inputs include DC / single-phase AC / balanced three-phase AC; current or real-power input; U.S. AWG/KCMIL or metric mm²; copper and EC 1350 aluminium; conductor temperature and reference profile; percent or absolute voltage target; parallel sets; optional geometry-based approximate reactance; and user-entered manufacturer R/X data.
+- Results expose drop V/%, load-end voltage, nominal area / equivalent solid-round diameter, estimated I²R loss, selected size, distance, assumptions, calculation breakdown, copy summary and print/PDF. User-entered ampacity is a separate comparison only; it does not filter candidates or auto-upsize.
+- Safety boundary remains deliberate: this is a voltage-drop / impedance planning tool, **not** NEC ampacity selection, motor/continuous-load sizing, installation derating, protective-device sizing, grounding, or a code-compliant conductor recommendation. Phase B remains blocked until licensed/traceable standards data, applicable AHJ/edition scope, written data-use permission and qualified electrical review are satisfied.
+
+### Competitor and search-intent assessment — 22 November 2026
+- A current broad web-search sample for wire-size / voltage-drop tools surfaced Southwire Re³, Omni Calculator, Paige Electric, WireGauge, GaugeCalc and other specialist calculators. This is a discovery sample, **not** a verified, ordered Google U.S. top-ten SERP capture; never label it as such.
+- Southwire publicly describes minimum-size, maximum-distance and voltage-drop modes, with size selection constrained by voltage drop and NEC ampacity, plus residential/commercial, phase, AC/DC, material, installation and parallel options.
+- Paige has a simpler input/output workflow but supplies published motor-table / 125% guidance and explains its conductor-resistivity basis.
+- Omni exposes DC/single-phase and three-phase, temperature, copper/aluminium, area, AWG/diameter, worked calculations and detailed method content.
+- WireGauge's current public page describes combined ampacity and voltage-drop sizing, with neighbouring candidate comparison, one-way distance, AC/DC/three-phase, copper/aluminium, and traceable reference notes.
+- Assessment: **a genuinely capable, differentiated voltage-drop planning calculator and a strong step beyond a cosmetic page**. Its task breadth, transparent selectable reference models, metric + AWG support, custom R/X input, result breakdown and safety disclosures are real advantages. However, it is not full functional parity with the strongest broad “wire size calculator” intent because it does not calculate code/installation-based ampacity or return a complete safe conductor selection. It should not be positioned as code sizing.
+- SEO opportunity is more defensible around the narrower task intent (wire-size / wire-gauge voltage-drop calculator, DC/AC/three-phase voltage-drop sizing and maximum cable distance) than a promise to beat all incumbents for the broad head term. The page is not yet merged/released, so there is no post-launch GSC evidence for this implementation and no Top 10 ranking can be claimed or predicted as a certainty.
+- Before release, the next work is: reconcile the branch with current `main`; isolate/justify unrelated workflow and shared-page changes; get the current exact-head 82-block browser suite and required sitewide validation to execute through the free public-runner route or another verifiable free method after a security/scope review; complete a genuinely Google U.S. SERP capture for desktop/mobile; then show the reviewed preview and obtain explicit release approval. Do not purchase a standards licence or use paid CI/SEO/Cloudflare services without separate explicit approval.
+
+## 2026-11-22 — Permanent Wire Size Calculator competitor-scope decision (user-directed)
+
+### Strategic decision
+- The user explicitly directs us to **exclude Southwire as a target for parity/ranking work**. Do not spend further development time trying to reproduce Southwire Re³ or close its specialist feature gaps.
+- Southwire must not be used as the benchmark that holds this calculator hostage. The project may refer to general public electrical principles where helpful, but do not undertake Southwire-specific feature matching, reverse engineering or workflow imitation.
+- Continue toward a credible Top-10 organic-search opportunity by benchmarking the remaining realistic competitors and selecting only features that ZemTools can implement independently, safely and without paid services/licensing dependencies.
+- Do not claim this is a verified Google US Top 10 ordering. The current search results are a non-ranked discovery shortlist; a true location/device/date-specific Google US SERP capture remains a separate verification task.
+
+### Remaining competitor discovery shortlist (NOT an ordered Google ranking)
+1. GaugeCalc — wire size and voltage drop workflows; separate code-oriented ampacity sizing and a detailed voltage-drop tool.
+2. WireGauge — combined size/ampacity workflow, next-size comparison and dedicated voltage-drop calculator.
+3. Omni Calculator — wire-size modelling, temperature/material assumptions, methodology and worked examples.
+4. Paige Electric — voltage-drop sizing for single/three-phase, copper/aluminium and explanatory equation/content.
+5. openWorkstand — browser-local AWG/mm², temperature/material, candidate comparison, copy/CSV and offline claim.
+6. OfficeCalculator.Net — browser-only sizing, multiple units, temperature, parallel runs, copy/share/save output.
+7. NathanTools — voltage drop, load voltage, conductor resistance/loss and minimum-size output.
+8. FieldCharts — AC/DC and single/three-phase voltage drop, wire charts and AWG-to-mm² conversion with cited resistance bases.
+9. MechFaber — DC/AC/three-phase, current/length/drop, gauge and metric output, result table.
+10. Engyna — voltage-drop sizing and published claim of current-capacity checking.
+11. WireSizer — DC-oriented app with marine/automotive standards and installation-specific features (adjacent intent, not a direct website-only comparator).
+12. Additional relevant results may be added after an actual SERP review; do not pad the list or assume every site ranks in the same query.
+
+### Work classification — mandatory blocker register
+Every proposed feature must be labelled **DOABLE**, **NOT WORTH PURSUING**, or **BLOCKED**, with its reason, user value, time/cost, dependency and next action. Tell the user explicitly before work whenever an item is blocked or outside assistant capability. Never silently spend time on an item that cannot be delivered.
+
+**DOABLE now (free-first; subject to exact source review and regression):**
+- Improve the voltage-drop calculator's input clarity, progressive disclosure, presets, result explanation, comparison of adjacent candidate sizes, transparent assumptions, examples and mobile/accessibility handling.
+- Strengthen openly documented formula/source provenance using sources whose reuse terms permit the intended use; independently derive calculations and test boundary/inverse/unit cases.
+- Add optional useful outputs that do not require licensed code tables: conductor resistance/impedance disclosure, load-end voltage, loss, distance inversion, result export/copy/print, user-supplied manufacturer R/X, and candidate comparisons. Reuse existing implemented features; do not rebuild them.
+- Improve the focused task-intent page, title/snippet, internal links, FAQs and query ownership using actual search intent and non-Pakistan/US-focused data. Measure outcomes after crawl rather than promising ranking.
+- Benchmark the remaining shortlist's actual user-facing workflows and reproduce only independent generic functionality, not proprietary code, databases or protected content.
+
+**NOT WORTH PURSUING (do not chase):**
+- Southwire Re³-specific parity, its product database, installation selectors or specialist workflow reproduction. User has explicitly excluded Southwire as a target.
+- Features that exist only to imitate competitor branding/layout or copy their wording/data.
+- Unrelated features, feature-count inflation and repeated redesigns with no proven user/search value.
+- Exact-match output tuning to a competitor when assumptions/data differ or the other tool's equation/result is internally unclear. Preserve the transparent ZemTools model and document legitimate differences.
+- Paid SEO credits, subscriptions, API calls, paid runner minutes, upgrades or expensive diagnostics merely to imitate a competitor or chase a score.
+
+**BLOCKED unless explicit conditions are met (do not implement/advertise now):**
+- NEC/other code-based ampacity, installation derating, conductor count/ambient/terminal caps, continuous-load/motor sizing, breaker/fuse/OCPD, grounding/bonding, short-circuit and "safe/code-compliant wire size" decisions. These need licensed/traceable data with written reuse rights, exact jurisdiction/adopted edition and amendments, authoritative source maintenance and qualified electrical engineering review. A public snippet or another competitor's displayed table is not a licence.
+- Reproduction of specific manufacturers' cable R/X/ampacity datasets without the manufacturer's permission or a lawful licence. User-provided datasheet values may be entered by the user into the manual-input tool, but the site must not imply it validates those values or has general redistribution rights.
+- Any paid or metered service when the user has not separately approved it. If free quotas prevent a step, stop and propose a free alternative/manual check or mark it blocked; do not spend.
+- Exact current Google US top-ten ordering where the available search evidence does not establish it. Label web results as discovery only; use a clearly dated, location/device-specific Google SERP capture (or user-supplied Search Console/Google results evidence) before calling them the Top 10.
+
+**Assistant capability limits — state plainly:**
+- The assistant can research public competitor pages, inspect accessible features and source claims, implement code changes in the connected repositories, write tests, review CI/preview evidence, and compare non-Pakistan GSC data when a connected source is available.
+- The assistant cannot guarantee Google rankings, compel Google crawling/indexing, grant or purchase data licences, certify electrical installations, replace a qualified electrical professional, or prove exact real-world safety from generic web-calculator inputs.
+- The assistant must not claim it has manually tested a competitor control if only snippets/source text were inspected, or claim a current exact-head test passed if the run did not execute.
+
+### Next delivery sequence
+1. Continue from PR #122; do not recreate the calculator or completed features.
+2. Audit the non-Southwire competitor gap against the exact current page/test implementation and separate genuinely useful doable gaps from blocked code-data features.
+3. Reconcile PR #122 with current private `main`; isolate/justify unrelated shared files and workflows before adopting the code into the free public-development route.
+4. Run the current exact-head focused suite and necessary sitewide checks using the approved free route. If a runner/preview quota blocks this, record it as an infrastructure blocker and switch to a free local/manual alternative where it can genuinely validate the required property.
+5. Obtain a dated Google US SERP review for the selected query cluster; then show the preview, evidence, known limitations and explicit release approval gate.
+6. Production stays untouched until the user reviews the preview and explicitly approves that specific release.
+
+**User instruction:** Clearly report what is doable, what is not worth time, what is blocked, and what the assistant itself cannot do. Do not hide or overstate blockers.
+
+## 2026-11-22 — Wire Size Calculator clean Public transfer / PR #2
+
+### Transfer completed (development only)
+- Created Public development branch: `feature/wire-size-pr-clean-transfer-2026-11`.
+- Public PR #2: https://github.com/saqibali49005-ship-it/Zemtool-public-/pull/2
+- Initial transfer commit: `ce58b8248538a3fef61d4d722c402c38ca3ce826`; contract-test harness fix commit: `e489975f2118cd4bdeab35d064c1fe5c1de2ed25`.
+- Current PR head at this checkpoint: `e489975f2118cd4bdeab35d064c1fe5c1de2ed25`; PR is OPEN / DRAFT / UNMERGED, base `main`. It is not a release or production change.
+- Ten relevant paths only: calculator page, its browser regression, tools catalogue, Foundation and platform-contract validators, Energy category page, Conduit Fill related-tool page, tools directory, sitemap, and public Foundation workflow. No private research/specs/operations docs, private history or Cloudflare production-deploy workflow were copied.
+- Public feature branch is one coherent two-commit change from current Public `main` at creation; unlike private PR #122, it does not import the 252-commit private feature history.
+- Public source/test pre-transfer scan returned zero common secret-pattern matches and zero private Cloudflare preview URLs. AdSense publisher ID is already public client-side configuration, not a secret; canonical-host guard now ensures non-canonical local/staging preview hosts do not inject the production AdSense script.
+- Removed Southwire-specific calculator comparison text, URL, impedance hint and six Southwire-labelled test fixtures. Retained Paige and Omni published-reference checks plus independent material/formula tests; retained benchmark fixture count is 14. The calculator/test file no longer contains Southwire references. Do not reinstate Southwire as a target competitor.
+- Current Wire Size browser script has 82 top-level named `check()` blocks plus repeated fixture loops (including 14 retained normalized fixtures and 10 Omni published-profile fixtures); do not describe the 82 source-level blocks as the total number of individual runtime assertions.
+
+### CI diagnosis / status (do not overstate)
+- First Public PR run #44945526795 on `ce58b82` allocated a standard runner. Foundation structural validation passed, then platform-contract validation failed because its Node VM sandbox supplied `window: {}` while the new AdSense guard reads `window.location.hostname`. This was a test-harness defect; the Wire Size browser suite was skipped. Exact error: `TypeError: Cannot read properties of undefined (reading 'hostname')`.
+- Fixed `scripts/validate-platform-contract.mjs` to emulate `window.location.hostname = "localhost"` and assert that this non-canonical host injects no production AdSense script. This improves preview safety coverage rather than weakening it.
+- Second exact-head Public run #44945619597: https://github.com/saqibali49005-ship-it/Zemtool-public-/actions/runs/44945619597
+  - Exact tested head: `e489975f2118cd4bdeab35d064c1fe5c1de2ed25`.
+  - Last inspected: runner allocated, Foundation structural check, platform-contract check, 8 engine/unit checks, site-name check, Playwright/Chromium installation, local server start, Report-a-problem, aspect-ratio, time, Math & Science, Home & Construction, sitewide responsive/navigation, homepage search suggestions and mobile tap-highlight checks completed successfully (25 steps observed successful).
+  - Wire Size Calculator browser regression step #26 (15-minute step timeout) remained `in_progress`; no failed steps were reported at the latest poll. GA4 step #27 and later sitewide checks had not executed yet. **Do not call this exact-head run green or the Wire Size suite passed until the run completes.**
+  - Job-log download while the test step was active returned BlobNotFound; no test failure was exposed by that log retrieval. Continue to inspect actual job status after the running step completes; do not rerun blindly.
+- Public PR #2 remains draft/open and unmerged. There is no Cloudflare/Pages review-preview pipeline attached to the Public development repo, so this transfer has no public visual preview URL. Do not create an unapproved paid/Cloudflare deployment workaround. A code PR is not a visual preview.
+- No merge, production deploy, main-branch website change, DNS or production Worker change occurred.
+
+### Remaining competitor-led opportunity assessment (Southwire excluded)
+- Latest web discovery shows useful non-Southwire tool patterns: adjacent/all-candidate size comparisons and resistance/loss/voltage-at-load outputs (WireGauge, FigureSure, NathanTools, Utiltab); searchable AWG/diameter/area/resistance/reference charts (Refmanual, FieldCharts and similar chart resources); AWG-to-mm² conversion (Calibr/CalcEngines).
+- Source refs for the current discovery snapshot: WireGauge `https://wiregauge.app/voltage-drop-calculator`; FigureSure `https://figuresure.com/voltage-drop-calculator/`; NathanTools `https://nathantools.com/wire-size-calculator/`; Utiltab `https://utiltab.com/wire-size-calculator/`; Refmanual `https://refmanual.com/charts/wire-gauge-awg/`; Calibr `https://calibr.pro/tables/awg-to-mm2-chart/`. Search-result snippets were accessible; direct open of several pages returned cache/access errors, so do **not** claim their interactive controls were manually tested.
+- The current calculator already has live auto-recalculation, copy/print, three calculation modes, AWG/KCMIL + metric sizes, copper/aluminium, IACS/EC1350, Paige/Omni reference profiles, user-supplied manufacturer R/X, parallel-set handling, optional estimated reactance, assumptions and a calculation breakdown. Do not reopen these as missing features.
+- Concrete DOABLE gap found in current source: `renderComparison()` shows only the previous / selected / next candidate in minimum-size mode (and only the selected conductor in other modes). A collapsed, full candidate-by-candidate table can be built from existing `candidates()` + `runCandidate()` without code ampacity data or paid services. It must handle distance mode by deriving one-way distance per candidate, user-provided R/X tables by showing only sizes actually supplied, and a single manually supplied R/X pair by showing only the selected size with a clear limitation. Any ampacity value remains a separate user-entered comparison, never a code/safety pass.
+- A second DOABLE result improvement is to display calculated per-conductor resistance with an explicit one-conductor / one-way basis and units, rather than implying loop or cable-pair resistance. Verify formulas and labels before implementing.
+- Preview limitation: no connected Public preview host currently exists; do not mistake PR code or CI for a rendered visual review. Any future preview system must be free-first, isolated/noindex and explicitly approved without exposing production assets or secret credentials.
+
+### Next exact actions
+1. Wait for run #44945619597 to finish and inspect the dedicated Wire Size step #26, its actual result/logs, and remaining Foundation checks.
+2. If the Wire Size suite passes, implement one focused improvement on the same Public feature branch: a collapsible full candidate table built from existing calculation functions, with distance/manual-table edge cases and browser regressions; add per-conductor resistance only if it remains a coherent, independently tested result improvement.
+3. Run one exact-head Public Foundation Check on that coherent candidate. Keep standard public runners/free checks; no paid quota, SEO credits or Cloudflare preview spend.
+4. Complete a dated Google US SERP capture if an accessible route is available. Current web discovery results are **not** an ordered Google US Top 10, and direct Google results were not accessible via the current browser route. Do not claim a verified ranking order.
+5. Show the user actual review evidence and a rendered preview if a free approved preview becomes available. Keep PR #2 DRAFT and do not merge/deploy without explicit release approval.
+
+
+## 2026-11-22 — Wire Size Calculator Public PR #2 follow-up: CI fixes and full candidate comparison
+
+### Work completed — development branch only
+- Resumed from the prior Public PR #2 handover after inspecting private PR #122 and the canonical log. No production files, production deployments, DNS, Cloudflare Worker or private `main` code were changed.
+- Private PR #122 remains OPEN / DRAFT / UNMERGED (15 changed files, 252 commits). It was not merged or transferred wholesale.
+- Public development repository: `saqibali49005-ship-it/Zemtool-public-`; PR #2: https://github.com/saqibali49005-ship-it/Zemtool-public-/pull/2
+- Public feature branch: `feature/wire-size-pr-clean-transfer-2026-11`; PR #2 remains OPEN / DRAFT / UNMERGED.
+- Fixed a failing preset browser assertion: the public branch intentionally uses the Metric mm² size standard in the tested run, so the 12 V and 24 V test must validate the displayed 16 mm² metric candidate rather than wrongly expecting 6 / 7 AWG. The 24 V preset now has an independent metric-area calculation confirming 16 mm² meets 3% and 10 mm² does not.
+- Updated the calculation breakdown regression to check a valid four-decimal voltage output pattern rather than pin one formatted display value. This does not change the calculation engine.
+- Updated the model-difference guide disclaimer assertion to accept the fuller existing safety disclaimer wording; the actual page already states that the tool is not an ampacity, installation, electrical-safety or code-compliance approval.
+- Implemented an expanded candidate comparison in `wire-size-calculator/index.html`: all supported sizes in Find mode, the current candidate in Check mode, and per-candidate maximum one-way distance in Distance mode. The selected candidate is highlighted.
+- Manufacturer manual R/X table mode only displays sizes that have a supplied R/X row; omitted sizes are not inferred. Ampacity remains a separate user-supplied cross-check and is not represented as a licensed code table or code-compliance determination.
+- Added three browser regression cases for full candidate listing/selected row, distance inversion comparison and manual R/X table filtering.
+- Southwire remains excluded. Do not re-add its product-specific database or specialist workflow as a parity target.
+- These changes were written to Public feature branch only. Latest verified PR head at this checkpoint: `4d36bce190b35330bf8d2c9016b2f4059ca8a7c8`.
+
+### CI state — NOT YET VERIFIED GREEN
+- Previous exact-head test run `44945619597` completed with 101 passed / 3 failed Wire Size browser checks. The three observed failures were: exact calculation-breakdown display text expectation, 12 V metric preset incorrectly expected as AWG, and an overly narrow safety-disclaimer phrase assertion.
+- The three related fixes above were pushed to Public branch and a retry of the failed job was triggered on that earlier head. Do not count the earlier retry as validation for the newer code.
+- Subsequent exact-head runs for the changes queued/started. The authoritative latest-head run for `4d36bce190b35330bf8d2c9016b2f4059ca8a7c8` is run `44955247570`: at last inspection it was IN PROGRESS; 22 workflow steps had completed successfully, sitewide responsive/navigation step #23 was running, with no failed step observed yet; Wire Size browser step #26 had not started.
+- Earlier redundant queued runs `44955165240` and `44955232990` were also still in progress at last inspection. Do not claim CI is green until latest exact-head run `44955247570` completes and the new Wire Size regression cases are observed passing. Avoid triggering additional duplicate CI runs.
+- Public PR #2 still has no connected Cloudflare/Pages visual-review preview URL. CI is not a rendered visual preview. Do not create a paid preview route without separate approval.
+
+### Search evidence and target market snapshot
+- Read-only GSC for the Wire Size page, date range 2026-10-22 to 2026-11-18 (GSC Pacific Time), country filter United States only (Pakistan excluded), query × page:
+  - 80 rows returned; no pagination remainder.
+  - `wire size calculator`: 10 impressions, 0 clicks, average position 32.2.
+  - `conductor sizing calculator`: 3 impressions, 0 clicks, average position 8.7.
+  - `wire gauge calculator 12v`: 1 impression, 0 clicks, average position 7.
+  - `cable sizing calculator usa`: 3 impressions, 0 clicks, average position 23.3.
+  - `air compressor wire size calculator`: 4 impressions, 0 clicks, average position 16.
+  - These are tiny-impression signals, not statistically stable rankings or proof of an established Top 10 position. They suggest specific long-tail query themes worth monitoring, particularly conductor-sizing intent and 12V wire-gauge sizing.
+- An attempt to fetch live U.S. desktop SERPs for `wire size calculator` and `voltage drop calculator wire size` returned `INSUFFICIENT_CREDITS`. No additional SEO credits were spent. Do not claim a fresh verified U.S. Google Top 10 from this attempt.
+- The project log must continue to exclude Pakistan from analytics reporting.
+
+### Explicit blockers / capabilities
+- Code-based NEC/other ampacity/derating and final safe/code-compliant conductor sizing remains BLOCKED unless properly licensed, maintainable jurisdiction/edition data and qualified electrical-engineering review are available.
+- Exact live U.S. Top 10 Google result comparison is BLOCKED by the connected SEO credit balance at this time; a genuinely free, accessible SERP evidence path or later approved credit balance is required.
+- Visual preview is BLOCKED: Public repo does not have an isolated visual review deployment. Do not mistake CI or a GitHub code PR for a rendered website preview.
+- No promise or guarantee of rankings, indexing, or income.
+
+### Next actions
+1. Inspect run `44955247570` until completion. If it fails, review exact failing step and fix only the demonstrated issue; don't run blind retries.
+2. Confirm the three newly added comparison tests pass in the latest exact-head Wire Size browser suite; then review the full Foundation job conclusion.
+3. Inspect the current Public PR diff for unrelated changes and keep PR #2 DRAFT.
+4. Only after clean exact-head CI, seek a genuinely free isolated visual preview route if one exists; otherwise disclose that visual preview remains blocked rather than fabricating one.
+5. Show the user the code review status and exact limitations. Ask for explicit approval before merging/production release; do not merge or deploy on the user's behalf absent that approval.
+
+## 2026-11-22 — Canonical private Master Plan confirmed; Wire Size CI checkpoint
+
+- User clarified the canonical Master Plan is the PRIVATE repository `saqibali49005-ship-it/utility-platform`, file `docs/ZEMTOOLS_PROJECT_LOG.md`, branch `main`. Public `Zemtool-public-` is only the clean development/code-transfer repository, not the master-plan home.
+- Latest Public Wire Size CI run inspected in this session: `44965444783`, exact PR #2 head `a17125bfa871a7d8cd9c02b3ee53d282246a32b1`, branch `feature/wire-size-pr-clean-transfer-2026-11`. PR #2 remains OPEN / DRAFT / UNMERGED; no production deployment or main-branch website change was performed.
+- At latest status poll, 25 workflow steps had succeeded, no failed step was reported, and the dedicated Wire Size browser regression step was still `in_progress`. Its source has 88 named top-level `check()` groups. GA4 and later SEO/internal-link checks were pending. This is NOT a green CI result and does not mark A complete.
+- This run is newer/different from prior run IDs already documented. Continue from `44965444783`; do not use older runs as evidence for this exact commit. Inspect its final conclusion before claiming completion.
+- User scope remains: close C at the agreed boundary and stop adding calculator features. No merge/live action without explicit user approval.
+
+## 2026-11-22 — PR #2 A/CI ongoing verification checkpoint
+
+- Canonical plan remains this private repository's `main` branch; this entry is saved here, not in the public development repository.
+- Public development PR: [Zemtool-public- PR #2](https://github.com/saqibali49005-ship-it/Zemtool-public-/pull/2).
+- Exact PR head under validation: `a17125bfa871a7d8cd9c02b3ee53d282246a32b1`.
+- Exact GitHub Actions run: [Foundation Check #16](https://github.com/saqibali49005-ship-it/Zemtool-public-/actions/runs/44965444783).
+- Latest observed run state: job still `in_progress`; 25 of 52 workflow steps completed successfully; zero failures reported. The active step is `Run wire-size calculator browser regression tests`. GA4, SEO/internal-link checks, and the remaining sitewide browser suites have not run yet.
+- Read-only verification of the exact PR-head test source confirms 88 named top-level Wire Size browser regression checks. Each check has a 30-second guard; the workflow step has a 15-minute timeout.
+- PR file list verified: 11 changed files. No additional calculator features were added during this checkpoint.
+- A/CI is **not complete** until this exact-head workflow reaches a final conclusion. If green, record A as complete. If it fails, inspect the exact failing step/log and fix only the demonstrated CI blocker; rerun the exact-head workflow.
+- C remains closed at the user-approved scope boundary. No Southwire parity work, no new calculator features, and no electrical-code/safety certification claims.
+- PR #2 remains open and draft. No merge, production deployment, or live-site changes are authorized.
+
+## 2026-11-22 — Wire Size test-source identity confirmed against last completed CI
+
+- Compared the exact PR #2 current head `a17125bfa871a7d8cd9c02b3ee53d282246a32b1` with prior CI run #15's tested head `6a6b170afaa5596c4a58090d037d9b7037c99ab9`.
+- `tests/wire-size-calculator.browser.mjs` is byte-identical by Git blob SHA on both heads: `e21974910b7852465470d40ad48d1c8ce727a639`.
+- `wire-size-calculator/index.html` is byte-identical by Git blob SHA on both heads: `0ab0ed4ba97aa532ecdd53536dee64c19be508c4`.
+- Prior completed CI #15 log proves `Wire-size browser checks: 110 passed, 0 failed`; the same run failed only at GA4 assertion `informational pages on *.pages.dev must never request the Google tag library` (actual 1, expected 0).
+- Current exact-head CI #16 includes a test-only GA4 attribution correction. At the latest poll it remained `in_progress` with 25 successful steps, zero failures, and the Wire Size browser step still active. No conclusion can yet be drawn about the GA4 correction or the remaining sitewide checks.
+- Do not alter the calculator or browser suite on this evidence; no Wire Size change is indicated. Continue waiting for the exact-head run to complete or expose a specific failure. A remains pending until the full run is green.
+
+## 2026-11-22 — PR #2 Foundation CI fully green; awaiting explicit live authorization
+
+- **A/CI complete:** Foundation Check run #16, run ID `44965444783`, exact head `a17125bfa871a7d8cd9c02b3ee53d282246a32b1`, completed successfully. All 53 workflow steps succeeded; zero failures and zero skipped steps.
+- Exact run: https://github.com/saqibali49005-ship-it/Zemtool-public-/actions/runs/44965444783
+- PR #2 is still open and draft, not merged. Current GitHub API reports mergeable/clean; production deployment has not occurred.
+- User expressed frustration and asked whether this page will go live. Respond plainly: implementation/CI work is done; remaining deployment gate is merge into the connected production source and deploy. Existing user rule requires explicit approval before merge/live. Ask for a clear one-word authorization (e.g. “LIVE”) before performing irreversible production action.
+- Do not claim the page is live until deployment is actually completed and verified at the canonical production URL.
+
+
+
+## 2026-11-22 — Wire Size primary SEO target and uniform card CTA
+
+- User requested that Wire Size Calculator cards display the same generic **“Open tool”** CTA as other tools, while the dedicated calculator page remains the primary intended landing page for the query **“wire size calculator.”**
+- Implemented in both development branches, keeping file contents/Blob SHAs synchronized:
+  - Public development PR #2, branch `feature/wire-size-pr-clean-transfer-2026-11`, head `3776cc8be6206990190708fa188eabc0bd0e5c5f`.
+  - Private source PR #122, branch `feature/wire-size-calculator-option-a-2026-11-20`, head `80f9553be5370ae5fd60157c2c3507506796380a`.
+- Card presentation:
+  - All Tools static card and dynamic renderer now display **“Open tool”**. Wire Size card title is a separate descriptive link directly to `/wire-size-calculator/`; its CTA retains an accessible label **“Open Wire Size Calculator”**.
+  - Energy & Electrical Wire Size card heading is a descriptive link to the calculator page; visible CTA is **“Open tool”**. The Conduit Fill CTA was also normalized to “Open tool” for consistency within this category. Styling limits button styling to the direct card CTA, preserving the title typography.
+  - Homepage's broad search hint now includes a subtle descriptive internal link to the calculator page, without changing the homepage title, H1, or canonical.
+- Dedicated calculator page:
+  - Title and social titles: `Wire Size Calculator | Voltage Drop & Wire Gauge`.
+  - Primary H1: `Wire Size Calculator`.
+  - Description explicitly covers wire size and voltage drop for DC, single-phase AC and three-phase circuits.
+  - WebApplication structured-data name and BreadcrumbList final item now say `Wire Size Calculator`.
+  - Self-canonical remains `https://zemtools.com/wire-size-calculator/`; robots remains `index,follow`.
+- Listing pages remain broad:
+  - Homepage title/H1/canonical remain homepage-wide.
+  - All Tools title/H1/canonical remain directory-wide.
+  - Energy & Electrical title/H1/canonical remain category-wide.
+  - No category, homepage, terms or privacy page was given the Wire Size Calculator canonical. No unnecessary noindex rule was added.
+- Sitemap already included the dedicated calculator URL; lastmod updated to `2026-11-22`.
+- Extended existing `tests/seo-metadata-and-links.browser.mjs` to verify the homepage direct link and broad intent, All Tools and Energy category canonical/title intent and generic CTA, the dedicated calculator H1/title/canonical/indexability, and WebApplication/Breadcrumb schema. The same test file is synced to the private source branch.
+- Cloudflare review previews for private commit `80f9553` deployed successfully:
+  - Pages review branch preview: https://feature-wire-size-calculator.zemtools-review.pages.dev
+  - Pages live-project branch preview: https://feature-wire-size-calculator.zemtools-live.pages.dev
+  - Both are branch preview deployments, not a production custom-domain release. The production deploy workflow on `main` only runs for a push to `main` or an explicit workflow-dispatch confirmation on `main`; the feature PR remains draft/unmerged.
+  - Preview URLs are publicly reachable unless separately protected; share only as intended for review.
+- Exact Public Foundation Check for PR #2 head `3776cc8be6206990190708fa188eabc0bd0e5c5f`, run #44967201024, was in progress at this checkpoint. Foundation validators, sitewide responsive/home navigation, homepage search suggestions and tap-highlight checks had succeeded; Wire Size browser regression step was still running, and the new SEO metadata/internal-link test had not yet been reached. **Do not mark CI green until the full exact-head run completes successfully.**
+- Private PR #122 remains OPEN / DRAFT / UNMERGED; Public PR #2 remains OPEN / DRAFT / UNMERGED. No change to `main`, no merge, and no production deployment was performed or authorized.
+- SEO is strengthened but not guaranteed: Google ultimately selects canonical URLs and rankings. Verify Search Console after approval/live deployment; do not promise that only one URL can appear for every query.
+
 
 
 ### 2026-11-20 — Wire Size Calculator Option A implementation
