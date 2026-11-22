@@ -4240,3 +4240,83 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - Release state: private PR #125 remains open/draft/unmerged; public CI-only PR #7 remains open/unmerged and must never be merged. The user has not authorized production release. Keep `main`, live page, DNS, and production deployment untouched.
 - Remaining verification: PageSpeed/Lighthouse/Core Web Vitals and Google indexing/ranking response remain unverified. No Top-3 ranking guarantee is claimed.
 - Next gate: user review of the updated isolated preview; retain the private Actions runner blocker as an explicit infrastructure note. Do not merge/deploy production without the user's explicit approval.
+
+
+## 2026-11-23 — Top-10 and Top-3 evaluation protocol + three calculator opportunity assessment
+
+### Permanent ranking-readiness standard — agreed with the user
+
+The user does **not** ask for a Google ranking guarantee. The user wants a candid engineering/product judgment about whether a page has a realistic opportunity to compete for Top 10 and whether its product quality is genuinely Top-3-competitive. Apply this standard to every future existing-tool rebuild and new calculator without asking the user to repeat it.
+
+Before calling a page complete:
+1. Identify the actual primary query and its intent; inspect a current sample of the leading 3–5 competing pages for that intent. Separate a broad head term from defensible supporting/long-tail queries. A general web discovery sample is not an ordered or personalized Google SERP; label it accordingly.
+2. Compare the competitor products on practical task coverage, calculation accuracy, assumptions, inputs, result explanations, edge cases, trust/source transparency, accessibility, mobile use, exports/copy, privacy and user workflow. Do not copy features that are unsafe, unsupported, legally constrained or not useful.
+3. Review technical SEO: canonical/indexability, page/query ownership, metadata/snippet, crawlability, internal links, structured data, mobile rendering, and real user value. Avoid keyword stuffing, duplicated filler, scaled low-value pages or unsupported claims.
+4. Verify the actual code and calculation logic; test normal, boundary, invalid and high-risk inputs; inspect desktop and mobile preview; run the exact relevant automated suite and regression checks.
+5. Check PageSpeed/Core Web Vitals where available. A good score is a quality diagnostic, not a ranking guarantee. Clearly mark metrics that could not be measured.
+6. Separate **implemented**, **tested**, **previewed**, **released**, **indexed**, **ranking evidence** and **business outcome**. A green test, successful deployment, index status or one average position must never be mislabeled as another.
+7. Use free/read-only data and tools first. No paid audit credits, new subscriptions or billable upgrades without explicit user approval.
+8. Preserve the strict release gate: do not modify production/main, live URL, DNS or production deployment without the user's explicit approval. Preview and approval first.
+9. End each review with clear, separate verdicts:
+   - **Top-10 potential:** Yes / Conditional / Not yet, and the query cluster this applies to.
+   - **Top-3 competitive readiness:** Yes / No / Not verified, with concrete blockers.
+   - **Current Google evidence:** exact country filter, dates, clicks, impressions, CTR, average position and index/crawl state.
+   - **Next worthwhile action:** one specific high-value step, or “No change now”.
+10. Rankings, traffic, indexing, clicks, AdSense approval and revenue remain Google/user-market outcomes; no position or timeframe is guaranteed.
+
+### Evidence scope for this review
+
+- GSC property: `sc-domain:zemtools.com`; Search type: Web; country filter **United States only** (Pakistan excluded as permanently instructed); date range **2026-08-19 to 2026-11-19** (Pacific Time, completed data).
+- This is first-party Google Search Console reporting. The last approximately three days may be incomplete; this snapshot must not be represented as today's live rank.
+- Page-level rows:
+  - `/wire-size-calculator/`: **260 impressions, 0 clicks, 0% CTR, average position 70.3**. The legacy `/wire-size-calculator.html` also appeared separately with 7 impressions and average position 80.6; retain the clean canonical URL and verify any historical alias is redirected, but do not count this as meaningful traffic.
+  - `/time-calculator/`: **708 impressions, 0 clicks, 0% CTR, average position 12.7**.
+  - `/business-hours-calculator/`: **6 impressions, 0 clicks, 0% CTR, average position 32.2**.
+- Exact/supporting query rows for their corresponding page filters:
+  - Wire: exact **“wire size calculator”** — 10 impressions, 0 clicks, average position **32.2**. Small long-tail sightings included **“conductor sizing calculator”** — 3 impressions, average position **8.7**; **“wire gauge calculator 12v”** — 1 impression, average position **7**; **“air compressor wire size calculator”** — 4 impressions, average position **16**; **“wire amp calculator”** — 1 impression, average position **19**. These are early signals, not stable positions.
+  - Time: exact **“time calculator”** — **549 impressions**, 0 clicks, average position **6.5**. Other very small supporting sightings include “clock times calculator” and “add time to date” around position 1, “time calculator divide” around position 3, and “multiply time calculator” around position 4. Treat low-volume rows as weak signals. The zero-click result across this window is a CTR/snippet observation to monitor, not a reason to repeat the previous metadata experiment automatically.
+  - Business Hours: exact **“business hours calculator”** — 4 impressions, 0 clicks, average position **37**; “workday calculator” — 1 impression, average position **5**; “how long is 2 business hours” — 1 impression, average position **40**. These are too few observations for a stable ranking conclusion.
+- Google URL Inspection on 2026-11-23 returned PASS / Submitted and indexed, robots allowed, successful page fetch and matching Google/user canonicals for all three:
+  - Wire last crawl: **2026-11-22 01:58:54 UTC**.
+  - Time last crawl: **2026-11-22 13:50:13 UTC**.
+  - Business Hours last crawl: **2026-11-09 15:12:04 UTC**. This predates the new November 22–23 feature-branch work; the latest enhanced version is not yet confirmed crawled/indexed.
+  - Breadcrumb rich-result verdict is PASS, but Search Console reported an unnamed breadcrumb item. Mobile usability verdict was unspecified; do not claim a mobile-usability pass from this inspection.
+- No fresh PageSpeed/Lighthouse/Core Web Vitals values were verified in this review. Do not infer scores from code or from prior historical runs.
+
+### Calculator-by-calculator opportunity verdict — 23 November 2026
+
+#### 1. Time Calculator — strongest current Top-10 evidence
+
+- Current live page is indexed and recently crawled. Its source has six primary modes: time between clock times; add/subtract clock time; multiple duration totals; work-hour totals with break/rounding options; date-time difference; date offset; and safe duration-expression arithmetic (date difference and date offset share the Date & Time tab). Browser-test source contains 30 named checks. The previously recorded release verification for the multi-duration launch was 14/14 browser checks; do not state that all 30 currently present checks passed in this review without a matching exact-source run.
+- The exact primary query “time calculator” already has a US GSC average position of **6.5** with 549 impressions across this reporting period. This is direct evidence that Google has placed the page in the first page on average for the broad query during the window—not merely a theoretical opportunity. Whole-page average position is 12.7 across 708 impressions, so query mix matters.
+- Public competitor discovery includes TimeCalculator.ca (multi-row add/subtract, between-times/dates, date offsets, unit conversion and decimal payroll hours), TimeCalculator.app (keyboard expression entry, broad unit coverage and selectable output format), plus Calculator.net / Timeanddate references already in the older review. This discovery list is not an exact ordered US top-three capture.
+- **Top-10 potential: YES — strongest of the three; the head query itself already has first-page average-position evidence.**
+- **Top-3 competitive readiness: NOT YET VERIFIED.** Main unresolved evidence is the zero-click GSC result despite 549 impressions at average position 6.5, plus the need to confirm that the broader modes are discoverable and that current source/test state has a fresh exact-head full regression. Do not repeat the earlier title/description experiment or add unrelated features without new evidence; keep the observation hold and inspect query/device/date CTR after a fuller post-crawl period.
+- No page edits are authorized by this evaluation.
+
+#### 2. Wire Size Calculator — credible Top-10 path for narrower queries, not yet the head term
+
+- The live indexed canonical page has 260 US impressions but a page-wide average position of 70.3; the exact “wire size calculator” query has only 10 impressions at average position 32.2. A few long-tail queries appeared on page one, but each has only 1–3 impressions. This proves early relevance, not durable page-one coverage.
+- The advanced PR #122 source inspected in the project log includes DC, single-phase AC and balanced three-phase voltage-drop models; U.S. AWG/KCMIL and metric mm²; copper and aluminium; current or real-power inputs; temperature/reference profiles; voltage-drop and maximum-distance tasks; an existing-conductor check; parallel sets; optional geometry-based AC reactance; manufacturer R/X input; detailed calculation breakdowns and explicit safety limits. The latest code review and browser test file show a large 88-check source suite, but the project log states that the latest exact PR head had not yet completed the full Foundation/release validation. Do not present the 88 checks as a green run.
+- Public competitor discovery includes WireandWatts (NEC Table 310.16 ampacity-first selection, continuous-load/breaker and voltage-drop checks), WireGauge.app (ampacity references, charts, converter ecosystem and individual breaker-size pages), and Omni Calculator (AC/DC, phase, material, temperature, area and method notes). This is a competitor discovery sample, not a verified ordered live top-ten capture.
+- Deliberate safety/product boundary: ZemTools' current proposal is a **voltage-drop/impedance planning tool**, not a code-compliant conductor selector. It does not independently calculate NEC ampacity, installation derating, breaker/fuse sizing, grounding, short-circuit withstand or terminal limitations. Do not invent standards tables or market it as a safe/code-compliant wire recommendation. A genuine ampacity phase requires traceable licensed/authorized standards data, explicit edition/jurisdiction, qualified electrical review and permission to use the data.
+- **Top-10 potential: YES, conditionally for focused DC/AC voltage-drop, cable-distance and wire-sizing support queries; not yet evidenced for the broad “wire size calculator” head query.**
+- **Top-3 competitive readiness: NO for broad code/ampacity-led intent; NOT YET VERIFIED for the narrower voltage-drop/DC query cluster.** Current blockers are weak current head-query visibility, very small long-tail samples and the exact PR-head validation/release gate. Avoid spending time chasing a full Southwire replica where data access or professional review makes it infeasible; compete on the precise supported task and transparent assumptions.
+- Live GSC metrics reflect the older deployed page, not the PR #122 source. No claim that proposed branch changes improved ranking is permitted until released, recrawled and measured.
+
+#### 3. Business Hours Calculator — strong specialist product potential, but early search evidence
+
+- Current GSC/index state is for the older deployed page, not the November 22–23 enhanced draft. The old live page has 6 US impressions at average position 32.2; the exact “business hours calculator” query has 4 impressions at average position 37. This sample is too small to establish a stable position.
+- The enhanced isolated feature branch adds country/region holiday calendars, IANA timezone selection, daylight-saving validation, custom and split schedules, overnight shifts, forward/backward SLA deadlines, multiple on-hold pauses deducted only where they overlap working time, and special-date closures/openings that apply consistently to date calculations, SLA deadlines, results and exports.
+- Exact-source Business Hours browser regression passed **38/38** and the validation-only public Foundation workflow passed **53/53 steps** in the latest recorded CI run. These are implementation/test results, not evidence of Google ranking or live release. Private PR #125 remains open/draft/unmerged in the last recorded state; its latest private Actions attempts failed before any runner step executed (runner ID 0 / zero steps), an infrastructure blocker rather than a calculator assertion failure. The latest version exists on an isolated review preview and remains subject to user preview approval. Production main/live/DNS were not touched.
+- Public competitor discovery includes FreeToolCabin (custom weekly schedule, holidays, unpaid breaks, result copy), DueCraft (timezone-aware SLA lifecycle with richer status/milestone functions) and other simple work-time calculators. This is not an exact ordered US SERP capture.
+- **Top-10 potential: YES, but early/conditional — most plausible around specialist SLA, timezone-aware, pause-excluded and exception-date business-time queries after the enhanced version is released and Google recrawls it.**
+- **Top-3 competitive readiness: NOT YET VERIFIED.** Product differentiation and 38/38 regression are positive; blockers are no live deployment of the enhanced version, tiny old-page GSC sample, competition from DueCraft's richer SLA workflow, private runner infrastructure, and unverified PageSpeed/Core Web Vitals. Do not confuse the old indexed page with the new preview.
+- No production release is authorized; wait for user review and explicit approval.
+
+### Shared interpretation and next actions
+
+- Overall, all three tools have a plausible path to some Top-10 visibility, but **they are not equally close**: Time Calculator has the strongest direct evidence; Wire Size has a realistic narrower-intent route but not a proven head-term route; Business Hours has specialist feature potential that must first pass preview approval and live release.
+- The most important current product improvement is not automatically “more content” or another round of polish. Preserve accurate tool behavior, query intent alignment, clear differentiation, strong snippets and a reliable experience. For Time, monitor zero-click/high-impression queries rather than re-running a metadata rewrite; for Wire, finish exact-source validation and keep the product's safety boundary; for Business Hours, get the enhanced preview approved and release only with permission.
+- Do not label any tool “Top-3-ready” or say it “will rank Top 10” based on these averages. GSC average position is historical/aggregated, very low-impression queries are volatile, and ranking varies. Continue using exact query × page × country × device/date windows and compare like-for-like periods.
+- No production deployment, merge, DNS change, indexing request, paid credit use or code edit was performed as part of this assessment.
