@@ -140,44 +140,47 @@ try {
     await page.unroute('https://nagerholidays.com/api/v4/Holidays/US/2026');
   });
 
-  await check('IANA time-zone suggestions include Pakistan and the device time-zone action works', async () => {
+  await check('Timezone control is a scrollable native selector with Pakistan and regional choices', async () => {
     await fresh();
-    const values = await page.locator('#commonTimeZones option').evaluateAll(options => options.map(option => option.value));
+    assert.equal(await page.locator('#timezoneId').evaluate(el => el.tagName), 'SELECT');
+    const values = await page.locator('#timezoneId option').evaluateAll(options => options.map(option => option.value));
     assert.ok(values.includes('Asia/Karachi'));
     assert.ok(values.includes('America/New_York'));
     assert.ok(values.includes('Europe/London'));
+    assert.ok(await page.locator('#timezoneId optgroup').count() > 0);
+    await page.locator('#timezoneId').click();
+    await page.locator('#timezoneId').selectOption('Asia/Karachi');
+    assert.equal(await page.locator('#timezoneId').inputValue(), 'Asia/Karachi');
+    assert.ok((await page.locator('#resultArea').innerText()).includes('Asia/Karachi'));
+  });
+
+  await check('Device time-zone button selects a real option and recalculates', async () => {
+    await fresh();
     const deviceZone = await page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone);
     await page.locator('#useDeviceTimezone').click();
     assert.equal(await page.locator('#timezoneId').inputValue(), deviceZone);
     assert.ok((await page.locator('#resultArea').innerText()).includes(deviceZone));
+    assert.ok((await page.locator('#timezoneStatus').innerText()).includes(deviceZone));
   });
 
-  await check('Changing the time zone immediately recalculates and labels the new zone', async () => {
+  await check('Selecting a different time zone immediately recalculates and updates status', async () => {
     await fresh();
-    await page.locator('#timezoneId').fill('Asia/Karachi');
-    await page.locator('#timezoneId').dispatchEvent('change');
+    await page.locator('#timezoneId').selectOption('Asia/Karachi');
     assert.equal(await resultValue(), '40 hours');
     assert.ok((await page.locator('#resultArea').innerText()).includes('Asia/Karachi'));
     assert.ok((await page.locator('#timezoneStatus').innerText()).includes('Asia/Karachi'));
   });
 
-  await check('Invalid time-zone change clears stale results and a valid zone recovers', async () => {
+  await check('Mobile-width time-zone selector opens as a select control, not a text field', async () => {
     await fresh();
-    assert.equal(await resultValue(), '40 hours');
-    await page.locator('#timezoneId').fill('Not/A_Real_Zone');
-    await page.locator('#timezoneId').dispatchEvent('change');
-    assert.match(await resultValue(), /not recognized/i);
-    await page.locator('#timezoneId').fill('UTC');
-    await page.locator('#timezoneId').dispatchEvent('change');
-    assert.equal(await resultValue(), '40 hours');
-    assert.match(await page.locator('#resultArea').innerText(), /UTC/);
-  });
-
-  await check('Invalid IANA time zone is rejected clearly', async () => {
-    await fresh();
-    await page.locator('#timezoneId').fill('Not/A_Real_Zone');
-    await between('2026-11-23T09:00','2026-11-23T17:00');
-    assert.match(await resultValue(), /not recognized/i);
+    await page.setViewportSize({width:390,height:844});
+    const selector = page.locator('#timezoneId');
+    assert.equal(await selector.evaluate(el => el.tagName), 'SELECT');
+    await selector.click();
+    await selector.selectOption('Europe/London');
+    assert.equal(await selector.inputValue(), 'Europe/London');
+    assert.ok((await page.locator('#resultArea').innerText()).includes('Europe/London'));
+    await page.setViewportSize({width:1365,height:900});
   });
 
   await check('Spring-forward non-existent local clock time is rejected', async () => {
