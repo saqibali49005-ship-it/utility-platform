@@ -162,8 +162,12 @@
   function parseLocalDateTime(value) {
     const match = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/);
     if (!match) return null;
-    const parts = match.slice(1).map(Number);
-    const [year, month, day, hours, minutes, seconds = 0] = parts;
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const hours = Number(match[4]);
+    const minutes = Number(match[5]);
+    const seconds = match[6] ? Number(match[6]) : 0;
     if (year < 100 || month < 1 || month > 12 || day < 1 || day > 31 ||
         hours > 23 || minutes > 59 || seconds > 59) return null;
     const date = new Date(year, month - 1, day, hours, minutes, seconds, 0);
