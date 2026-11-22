@@ -5121,3 +5121,25 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - RULE GREEN is **not granted for deleting these pages or releasing PR #126** at this checkpoint. The competitor overlap supports stopping investment and conducting retirement planning, but route-level link/host handling and the catalog PR's CI/visual QA gates remain unresolved.
 
 **Checkpoint saved:** competitor and first-party evidence recorded; investment freeze recommended for commodity candidates; no tool/page/catalog/URL was deleted or deployed.
+
+## 2026-11-23 — Text-cleanup retirement route impact map
+
+### Read-only internal-link inventory
+- `digital-developer/index.html` includes the three text-cleanup pages in its static category cards and category ItemList structure (2 source references per slug).
+- `tools/index.html` includes each of the three pages in its static directory card and CollectionPage ItemList structure (2 source references per slug).
+- `_redirects` contains legacy `.html` → clean-slash rules for all three pages.
+- The Foundation workflow currently runs browser tests for all three pages: `tests/text-cleaner.browser.mjs`, `tests/remove-line-breaks.browser.mjs`, `tests/duplicate-line-remover.browser.mjs`.
+- Related-tool links to the cluster are also embedded in other text utility pages: Find & Replace links to all three; Word Counter links to Text Cleaner and Remove Line Breaks; Case Converter links to Text Cleaner and Remove Line Breaks. Aspect Ratio and UUID pages did not show links to the cluster in the inspected related-tool sections.
+- These are direct dependencies of a future retirement, not incidental cleanup. Deleting only the HTML folder would leave dead directory/category/schema links, `.html` redirects, related-tool links and CI jobs.
+
+### Future retirement PR acceptance requirements (not executed)
+- Determine the final retired set one page at a time; preserve distinct functionality only if the user intent and evidence justify it.
+- Remove each retired slug from the central `tools-data.js` registry, All Tools static fallback and JSON-LD, Digital & Developer category content/JSON-LD, relevant related-tool cards, sitemap and homepage/category counts derived from the catalog.
+- Remove the related `.html` redirects and the retired page source only after selecting the proper terminal HTTP response supported by Cloudflare Pages (do not invent a 301 to All Tools). Check inbound links and any known external links before deleting.
+- Remove or replace only the browser tests that are explicitly for a retired page; ensure the Foundation workflow continues to run all remaining tests and the public tool registry/engine manifest counts remain consistent.
+- Validate no internal references remain, every remaining public tool has one directory entry and sitemap route, structured data counts reconcile, old URLs receive the intended not-found/gone behavior, and preview works on desktop/mobile.
+- No new workspace, no new tool, and no bulk feature parity work is approved by this research checkpoint.
+
+### Current gate
+- No text utility was deleted, hidden, noindexed, redirected or changed. The user has authorized the general principle of retiring tools that cannot offer distinct value, but the route-specific removal scope will be implemented as an isolated PR after PR #126's catalog baseline has passed its CI and preview gates.
+- RULE GREEN remains withheld for deletion and catalog PR release until the automated validation runner and browser preview inspection blockers are resolved.
