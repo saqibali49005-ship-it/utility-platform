@@ -91,46 +91,46 @@ const categoryNames = {
   "Digital & Developer": "digital-developer",
   "Energy & Electrical": "energy-electrical"
 };
-const homepageGridMatch = homepageHtml.match(/<div class="category-grid" id="category-grid">([\\s\\S]*?)<\\/div>\\s*<\\/section>/);
+const homepageGridMatch = homepageHtml.match(/<div class="category-grid" id="category-grid">([\s\S]*?)<\/div>\s*<\/section>/);
 assert.ok(homepageGridMatch, "Homepage must provide a crawlable static category-grid fallback");
-const homepageCategoryCards = [...homepageGridMatch[1].matchAll(/<a class="category-card"([\\s\\S]*?)<\\/a>/g)];
+const homepageCategoryCards = [...homepageGridMatch[1].matchAll(/<a class="category-card"([\s\S]*?)<\/a>/g)];
 assert.equal(homepageCategoryCards.length, expectedCategoryCounts.size, "Homepage static category fallback must list every active catalog category exactly once");
 const seenHomepageCategories = new Set();
 for (const match of homepageCategoryCards) {
   const card = match[0];
-  const label = (card.match(/<h3>([\\s\\S]*?)<\\/h3>/) || [])[1]?.replace(/&amp;/g, "&").trim();
-  const countText = (card.match(/<div class="category-meta">([\\s\\S]*?)<\\/div>/) || [])[1] || "";
-  const count = Number((countText.match(/(\\d+)\\s+tools?/) || [])[1]);
+  const label = (card.match(/<h3>([\s\S]*?)<\/h3>/) || [])[1]?.replace(/&amp;/g, "&").trim();
+  const countText = (card.match(/<div class="category-meta">([\s\S]*?)<\/div>/) || [])[1] || "";
+  const count = Number((countText.match(/(\d+)\s+tools?/) || [])[1]);
   const category = categoryNames[label];
-  assert.ok(category, `Unknown homepage category fallback: ${label}`);
-  assert.ok(!seenHomepageCategories.has(category), `Duplicate homepage category fallback: ${category}`);
+  assert.ok(category, "Unknown homepage category fallback: " + label);
+  assert.ok(!seenHomepageCategories.has(category), "Duplicate homepage category fallback: " + category);
   seenHomepageCategories.add(category);
-  assert.equal(count, expectedCategoryCounts.get(category), `Homepage fallback count for ${label} must match tools-data.js`);
+  assert.equal(count, expectedCategoryCounts.get(category), "Homepage fallback count for " + label + " must match tools-data.js");
 }
 for (const category of expectedCategoryCounts.keys()) {
-  assert.ok(seenHomepageCategories.has(category), `Homepage static fallback is missing active category: ${category}`);
+  assert.ok(seenHomepageCategories.has(category), "Homepage static fallback is missing active category: " + category);
 }
 
-const directoryGridMatch = directoryHtml.match(/<section class="directory-grid" id="directory-grid"[^>]*>([\\s\\S]*?)<\\/section>/);
+const directoryGridMatch = directoryHtml.match(/<section class="directory-grid" id="directory-grid"[^>]*>([\s\S]*?)<\/section>/);
 assert.ok(directoryGridMatch, "All Tools must provide a crawlable static directory fallback");
-const fallbackCards = [...directoryGridMatch[1].matchAll(/<article class="dir-card"([\\s\\S]*?)<\\/article>/g)];
+const fallbackCards = [...directoryGridMatch[1].matchAll(/<article class="dir-card"([\s\S]*?)<\/article>/g)];
 assert.equal(fallbackCards.length, publicTools.length, "All Tools static fallback must contain one card per public catalog tool");
-const expectedToolHrefs = new Set(publicTools.map(tool => `/${tool.href}`));
+const expectedToolHrefs = new Set(publicTools.map(tool => "/" + tool.href));
 const actualToolHrefs = new Set();
 for (const match of fallbackCards) {
   const hrefs = [...match[0].matchAll(/href="([^"]+)"/g)].map(link => link[1]);
   const catalogHrefs = [...new Set(hrefs.filter(href => expectedToolHrefs.has(href)))];
   assert.equal(catalogHrefs.length, 1, "Each static directory card must point to exactly one public catalog tool");
   const href = catalogHrefs[0];
-  assert.ok(!actualToolHrefs.has(href), `Duplicate static directory card: ${href}`);
+  assert.ok(!actualToolHrefs.has(href), "Duplicate static directory card: " + href);
   actualToolHrefs.add(href);
 }
 for (const href of expectedToolHrefs) {
-  assert.ok(actualToolHrefs.has(href), `All Tools static fallback is missing catalog route: ${href}`);
+  assert.ok(actualToolHrefs.has(href), "All Tools static fallback is missing catalog route: " + href);
 }
-assert.match(directoryHtml, new RegExp(`All ${publicTools.length} tools are linked directly above\\.`), "All Tools fallback note must match the public catalog count");
+assert.match(directoryHtml, new RegExp("All " + publicTools.length + " tools are linked directly above\\."), "All Tools fallback note must match the public catalog count");
 
-const collectionPageRaw = [...directoryHtml.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g)]
+const collectionPageRaw = [...directoryHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .map(match => match[1])
   .find(raw => {
     try { return JSON.parse(raw)["@type"] === "CollectionPage"; }
@@ -143,7 +143,7 @@ assert.equal(collectionPage.mainEntity?.numberOfItems, publicTools.length, "Coll
 assert.equal(schemaItems.length, publicTools.length, "CollectionPage ItemList must contain every public catalog tool");
 assert.deepEqual(
   new Set(schemaItems.map(item => item.url)),
-  new Set(publicTools.map(tool => `https://zemtools.com/${tool.href}`)),
+  new Set(publicTools.map(tool => "https://zemtools.com/" + tool.href)),
   "CollectionPage ItemList URLs must match the public catalog exactly"
 );
 assert.deepEqual(
@@ -152,11 +152,11 @@ assert.deepEqual(
   "CollectionPage ItemList positions must be sequential"
 );
 
-const sitemapRoutes = new Set([...sitemapXml.matchAll(/<loc>https:\\/\\/zemtools\\.com([^<]*)<\\/loc>/g)].map(match => match[1]));
+const sitemapRoutes = new Set([...sitemapXml.matchAll(/<loc>https:\/\/zemtools\.com([^<]*)<\/loc>/g)].map(match => match[1]));
 for (const tool of publicTools) {
-  assert.ok(sitemapRoutes.has(`/${tool.href}`), `Sitemap is missing public catalog route: /${tool.href}`);
+  assert.ok(sitemapRoutes.has("/" + tool.href), "Sitemap is missing public catalog route: /" + tool.href);
 }
 
-console.log(`PASS: homepage category fallback counts match the ${publicTools.length}-tool central catalog.`);
-console.log(`PASS: All Tools fallback and CollectionPage schema contain all ${publicTools.length} public tools.`);
+console.log("PASS: homepage category fallback counts match the " + publicTools.length + "-tool central catalog.");
+console.log("PASS: All Tools fallback and CollectionPage schema contain all " + publicTools.length + " public tools.");
 console.log("PASS: every public catalog URL appears in the sitemap.");
