@@ -4357,3 +4357,31 @@ Reasoning:
 6. Revisit advanced SLA features later only if real search demand, user feedback or product strategy justifies a distinct scope/URL. Avoid scope creep and avoid duplicating competing products feature-for-feature.
 
 **User approval status:** The user asked for a recommendation; no “live kar do” approval has been given in this turn. Production main, live URL, DNS and deployment remain untouched.
+
+
+## 2026-11-23 — Three-page benchmark lock and Business Hours v1 release authorization
+
+### User instruction — LOCKED UNTIL NEXT BENCHMARK
+The user explicitly instructed that the three recently optimized calculator pages must not be modified again until the next agreed benchmark/result review:
+
+1. Time Calculator — `/time-calculator/`
+2. Wire Size Calculator — `/wire-size-calculator/`
+3. Business Hours Calculator — `/business-hours-calculator/`
+
+**Freeze rule:** no further feature work, redesign, copy/metadata rewrites, schema/internal-link changes, or speculative SEO adjustments to these three pages before the benchmark review. Do not reopen completed work or repeat optimization. Exceptions are limited to a confirmed critical functional defect, calculation/safety issue, security/privacy problem, broken canonical/indexability/robots configuration, or production outage; record the evidence and smallest necessary fix before acting.
+
+### Minimum post-change measurement window
+- One complete 7-day period is the **first minimum directional checkpoint**, not a final ranking verdict. Use comparable full calendar windows (same weekday mix) and report impressions, clicks, CTR and average position by exact query × canonical page × country, primarily United States; continue excluding Pakistan under the standing global analytics rule.
+- For Business Hours, start the post-release measurement clock only after the production deployment succeeds and Google has recrawled the enhanced canonical page. For pages already released, note the last verified deployment/change date and last crawl before interpreting the comparison.
+- GSC data can be delayed and low-volume pages/queries can fluctuate sharply. If the post-change window has too few impressions or recrawl has not happened, label the result **inconclusive** and extend to 14–28 days or until a meaningful sample exists. Do not claim improvement from one or two impressions or a noisy average-position swing.
+- Compare against the immediately preceding comparable 7-day baseline and, where useful, the prior 28-day context. Record exact date range, country, device/query/page filters, counts, last crawl date and any known release date. Do not promise ranking growth or make an edit solely because one week is flat.
+
+### Business Hours Calculator — explicit production release approval
+- On 2026-11-23 the user explicitly instructed: **“is calculator ko live kar do”**. This supersedes the prior log's no-approval state and authorizes release of the reviewed Business Hours Calculator v1 only.
+- Approved source is PR #125, branch `feature/business-hours-topic-domination-2026-11-22`, head at time of approval `4caf8c2e89653bdc704f858d6173f14464d589a8`. Only page source, canonical project log and its browser regression file are in the PR.
+- Independent exact-source validation already recorded: browser regression 38/38; validation-only public Foundation workflow 53/53. Private repo Actions failed before steps executed (runner ID 0 / no job logs); this remains an infrastructure failure, not a calculator test failure. Never relabel those private runs green.
+- Production host is Cloudflare Pages project `zemtools-live`, custom domain `zemtools.com`, connected to this repository with `main` as its production branch. Review-only project `zemtools-review` remains separate and must keep its noindex protections. Do not change DNS or production build configuration for this release.
+- Release must use the authorized PR-to-main path and the connected Cloudflare production build. Verify the actual successful production deployment and live canonical URL before marking this released. If merge/deployment is blocked, stop and log the exact blocker; do not use an unverified alternate deployment path.
+- Post-release: verify live calculator route, core flows, mobile rendering, canonical/indexability and response headers; then track Google recrawl. Do not submit repeated indexing requests.
+
+**State at checkpoint write:** user approval is granted; production merge/deployment is pending verification. Three-page benchmark lock is active.
