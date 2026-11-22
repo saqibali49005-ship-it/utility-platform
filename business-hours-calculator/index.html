@@ -58,6 +58,7 @@
 .business-tool .weekly-summary span{font-size:12px;color:#657b95}
 .business-tool .weekly-summary strong{font-size:20px;color:#194b79}
 .business-tool .weekly-summary p{grid-column:1/-1;margin:0}
+.pause-card{margin-top:18px}.pause-card details{padding:2px 0}.pause-card summary{cursor:pointer;color:#164b82;font-weight:800;font-size:16px}.pause-card .pause-intro{margin:10px 0 14px;color:#5e7188;font-size:13px;line-height:1.55}.pause-list{display:grid;gap:10px}.pause-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;padding:12px;border:1px solid #dbe5ef;border-radius:12px;background:#f8fbff}.pause-row .field{margin:0;min-width:0}.pause-row input{width:100%;min-width:0}.pause-row .remove-pause{min-height:42px;padding:8px 12px}.pause-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.pause-zone-note{font-size:12px;color:#647b94;margin:8px 0 0}@media(max-width:760px){.pause-row{grid-template-columns:1fr 1fr}.pause-row .pause-reason-field{grid-column:1/-1}.pause-row .remove-pause{grid-column:1/-1;width:100%}}@media(max-width:430px){.pause-row{grid-template-columns:1fr}.pause-row .pause-reason-field,.pause-row .remove-pause{grid-column:auto}}
 </style>
 </head>
 <body class="tool-page business-tool">
@@ -192,6 +193,16 @@
   <div class="holiday-meta"><span id="holidayStatus">0 manual dates</span><span>Use YYYY-MM-DD dates, one per line or comma-separated.</span></div>
 </section>
 
+<section class="card pause-card" aria-labelledby="pause-title">
+  <details id="pauseDetails">
+    <summary id="pause-title">Advanced: pause / on-hold periods (optional)</summary>
+    <p class="pause-intro">Add one or more ticket on-hold, customer-waiting or approved pause windows. The calculator removes only the overlap between these windows and your configured working schedule. Overlapping pause windows are merged so minutes are never deducted twice.</p>
+    <div id="pauseList" class="pause-list" aria-live="polite"></div>
+    <div class="pause-actions"><button class="secondary" id="addPause" type="button">+ Add pause period</button><span class="tiny-note">Use the selected calculator time zone for every pause.</span></div>
+    <p class="pause-zone-note">Pause periods affect both Business Hours Between Dates and SLA / Add / subtract calculations. They do not change your weekly schedule or holiday calendar.</p>
+  </details>
+</section>
+
 <section class="support-grid">
   <section class="card"><h2>What this calculator does</h2><p>It measures the actual overlap between your selected date range and weekly work schedule. It skips disabled weekdays and loaded or manual public holidays, and uses the selected IANA time zone for daylight-saving-aware elapsed time.</p></section>
   <section class="card"><h2>Useful for</h2><ul><li>SLA response and resolution windows</li><li>Support-ticket and service deadlines</li><li>Project, contractor and billable hours</li><li>Business hours between timestamps</li></ul></section>
@@ -200,7 +211,7 @@
 
 <section class="card" aria-labelledby="business-hours-between-title">
   <h2 id="business-hours-between-title">Business Hours Between Two Dates</h2>
-  <p>To calculate business hours between two date-and-time values, the calculator checks each local calendar day in the selected time zone. It counts only the minutes that overlap an enabled work period, then excludes public holidays and custom closure dates. Partial first and last days are clipped to the exact times you enter.</p>
+  <p>To calculate business hours between two date-and-time values, the calculator checks each local calendar day in the selected time zone. It counts only the minutes that overlap an enabled work period, then excludes public holidays, custom closure dates and any configured pause or on-hold windows. Partial first and last days are clipped to the exact times you enter.</p>
   <h3>How working hours are calculated</h3>
   <p>Each work period is measured as a real time interval in the selected IANA time zone. This matters for overnight shifts and daylight-saving changes: a shift crossing a clock change can contain a different number of elapsed minutes than its wall-clock labels suggest. Repeated or non-existent local clock times are rejected so the result is not based on a silent guess.</p>
   <div class="examples"><div class="example">Tuesday 13:00 → Wednesday 12:00, with 09:00–17:00 hours = 7 business hours</div><div class="example">Friday 16:00 → Monday 10:00, with 09:00–17:00 hours = 2 business hours</div></div>
@@ -208,7 +219,7 @@
 
 <section class="card" aria-labelledby="sla-business-hours-title">
   <h2 id="sla-business-hours-title">SLA Business Hours Calculator and Deadline Examples</h2>
-  <p>Service-level agreements often measure response or resolution targets in business hours rather than continuous calendar time. Enter when a ticket or task starts, select the SLA target, and the calculator advances only through enabled work periods. Nights, non-working weekdays and excluded holidays pause the clock.</p>
+  <p>Service-level agreements often measure response or resolution targets in business hours rather than continuous calendar time. Enter when a ticket or task starts, select the SLA target, and the calculator advances only through enabled work periods. Nights, non-working weekdays, excluded holidays and any configured ticket on-hold periods pause the clock.</p>
   <h3>Example: an 8-business-hour response target</h3>
   <p>If a ticket arrives on Friday at 16:00 and your calendar runs Monday–Friday from 09:00 to 17:00, one business hour is used on Friday. The remaining seven hours continue from Monday at 09:00, so the deadline is Monday at 16:00. If your schedule or holidays differ, the result changes to match your calendar.</p>
   <p>The same calendar supports adding or subtracting business hours for contractor deadlines, project turnaround times and other work-time calculations.</p>
@@ -239,6 +250,8 @@
   <div class="faq"><button type="button"><span>Does this account for time zones or daylight saving time?</span><span class="faq-icon">+</span></button><div class="faq-answer">Yes. Choose an IANA time zone such as America/New_York or Europe/London. The calculator converts schedule boundaries to real instants. If a local clock time does not exist during a spring-forward gap or occurs twice during a fall-back hour, it asks you to choose a different time instead of guessing.</div></div>
   <div class="faq"><button type="button"><span>Can I load public holidays automatically?</span><span class="faq-icon">+</span></button><div class="faq-answer">Choose a supported country and, where available, enter a first-level state or province code such as US-CA or CA-ON. National and matching regional dates are loaded from Nager.Date. Municipal, employer-specific and last-minute closures should be added manually and verified with the relevant authority.</div></div>
   <div class="faq"><button type="button"><span>Can I calculate an SLA response or resolution deadline?</span><span class="faq-icon">+</span></button><div class="faq-answer">Yes. Use the SLA / Add / subtract mode, enter the ticket start date and time, choose the business-hour target, and calculate the due time using the same working calendar, time zone and holiday rules.</div></div>
+  <div class="faq"><button type="button"><span>Can I exclude ticket on-hold or pause periods?</span><span class="faq-icon">+</span></button><div class="faq-answer">Yes. Open the optional pause / on-hold section and add each pause start and end in the selected time zone. Only the overlap with scheduled business hours is deducted. Overlapping pause windows are merged, and the excluded time is included in the result and exports.</div></div>
+  <div class="faq"><button type="button"><span>Are pause periods deducted outside working hours?</span><span class="faq-icon">+</span></button><div class="faq-answer">No. A pause during a night, weekend, holiday or other closed period does not reduce business time because those minutes were not counted in the first place.</div></div>
   <div class="faq"><button type="button"><span>Can a shift continue overnight?</span><span class="faq-icon">+</span></button><div class="faq-answer">Yes. Set a shift end earlier than its start to finish on the next local calendar day. For example, 22:00–06:00 counts eight scheduled hours. Use 00:00–00:00 only when the business is open for the full 24 hours of that day.</div></div>
 </section>
 
@@ -395,63 +408,102 @@
   }
   function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
   function showError(message){$('resultArea').innerHTML='<div class="result-main error"><div class="result-label">Check the inputs</div><div class="result-value" style="font-size:22px;color:#9b2c2c">'+escapeHtml(message)+'</div></div>';$('downloadGrid').hidden=true;$('breakdownDetails').hidden=true;state.lastExport=null;}
-  function renderBreakdown(rows){const shown=rows.slice(0,80),body=shown.map(row=>'<tr><td>'+escapeHtml(row.date)+'</td><td>'+escapeHtml(row.day)+'</td><td>'+escapeHtml(row.hours)+'</td><td>'+escapeHtml(row.note)+'</td></tr>').join('');$('breakdownArea').innerHTML='<div class="breakdown-wrap"><table class="breakdown-table"><thead><tr><th>Local date</th><th>Day</th><th>Business time</th><th>Calculation note</th></tr></thead><tbody>'+body+'</tbody></table></div>'+(rows.length>shown.length?'<p class="breakdown-note">Showing the first 80 days here. The CSV export includes all '+rows.length+' days.</p>':'');$('breakdownDetails').hidden=!rows.length;}
-  function calculateBetween(){
+  function renderBreakdown(rows){
+    const shown=rows.slice(0,80),body=shown.map(row=>'<tr><td>'+escapeHtml(row.date)+'</td><td>'+escapeHtml(row.day)+'</td><td>'+escapeHtml(row.hours)+'</td><td>'+escapeHtml(minutesPretty(row.pauseMinutes||0))+'</td><td>'+escapeHtml(row.note)+'</td></tr>').join('');
+    $('breakdownArea').innerHTML='<div class="breakdown-wrap"><table class="breakdown-table"><thead><tr><th>Local date</th><th>Day</th><th>Business time</th><th>Pause excluded</th><th>Calculation note</th></tr></thead><tbody>'+body+'</tbody></table></div>'+(rows.length>shown.length?'<p class="breakdown-note">Showing the first 80 days here. The CSV export includes all '+rows.length+' days.</p>':'');
+    $('breakdownDetails').hidden=!rows.length;
+  }
+    function calculateBetween(){
     try{
       const zone=timezone(),a=parseDateTime($('betweenStart').value),b=parseDateTime($('betweenEnd').value);if(!a||!b){showError('Enter valid start and end date-time values.');return;}
       const startEpoch=localToEpoch(a,zone,'Start date and time'),endEpoch=localToEpoch(b,zone,'End date and time');if(endEpoch<startEpoch){showError('End date and time must be on or after the start.');return;}
-      const schedule=scheduleData(),hv=holidayData(),errors=validateSchedule(schedule);if(errors.length){showError(errors.join(' '));return;}
+      const schedule=scheduleData(),hv=holidayData(),pauses=readPauseWindows(zone),errors=validateSchedule(schedule);if(errors.length){showError(errors.join(' '));return;}
       const averageWorkdayMinutes=weeklyScheduleStats(schedule).averageMinutesPerOpenDay;
       const startN=dayNumber(a),endN=dayNumber(b);if(endN-startN>3650){showError('Choose a date range of ten years or less so the daily breakdown remains useful.');return;}
-      let business=0,businessDays=0,holidayCount=0;const rows=[];
+      let business=0,businessDays=0,holidayCount=0,pauseMinutes=0;const rows=[];
       for(let n=startN;n<=endN;n++){
         const p=fromDayNumber(n),iso=isoDate(p.y,p.m,p.d),isHoliday=hv.set.has(iso);if(isHoliday)holidayCount++;
-        const intervals=workIntervalsForDay(p,schedule,hv.set,zone),dayStart=localDayStart(p,zone),dayEnd=localDayStart(addDays(p,1),zone),left=Math.max(startEpoch,dayStart),right=Math.min(endEpoch,dayEnd);let dayBusiness=0;
-        intervals.forEach(pair=>{dayBusiness+=Math.round(Math.max(0,Math.min(right,pair[1])-Math.max(left,pair[0]))/60000);});
-        business+=dayBusiness;if(dayBusiness>0)businessDays++;
-        const note=isHoliday?(hv.names.get(iso)||'Holiday excluded'):(dayBusiness>0?'Scheduled work time counted':(intervals.length?'No work-period overlap in this range':(schedule[weekdayIndex(p)].enabled?'No enabled interval overlaps':'Non-working day')));
-        rows.push({date:iso,day:DAYS[weekdayIndex(p)],minutes:dayBusiness,hours:minutesPretty(dayBusiness),note});
+        const intervals=workIntervalsForDay(p,schedule,hv.set,zone),dayStart=localDayStart(p,zone),dayEnd=localDayStart(addDays(p,1),zone),left=Math.max(startEpoch,dayStart),right=Math.min(endEpoch,dayEnd);let dayBusiness=0,dayPause=0;
+        intervals.forEach(pair=>{
+          const clipStart=Math.max(left,pair[0]),clipEnd=Math.min(right,pair[1]);
+          if(clipEnd<=clipStart)return;
+          const counted=withoutPauses(clipStart,clipEnd,pauses),countedMs=segmentMilliseconds(counted);
+          dayBusiness+=Math.round(countedMs/60000);dayPause+=Math.round(((clipEnd-clipStart)-countedMs)/60000);
+        });
+        business+=dayBusiness;pauseMinutes+=dayPause;if(dayBusiness>0)businessDays++;
+        let note=isHoliday?(hv.names.get(iso)||'Holiday excluded'):(dayBusiness>0?'Scheduled work time counted':(intervals.length?'No work-period overlap in this range':(schedule[weekdayIndex(p)].enabled?'No enabled interval overlaps':'Non-working day')));
+        if(dayPause>0)note+=(note?' · ':'')+'Pause overlap excluded: '+minutesPretty(dayPause);
+        rows.push({date:iso,day:DAYS[weekdayIndex(p)],minutes:dayBusiness,hours:minutesPretty(dayBusiness),pauseMinutes:dayPause,note});
       }
       const elapsed=Math.round((endEpoch-startEpoch)/60000),nonWorking=Math.max(0,elapsed-business),pct=elapsed?business/elapsed*100:0,equivalentWorkdays=averageWorkdayMinutes>0?business/averageWorkdayMinutes:null;
       const equivalentText=equivalentWorkdays===null?'—':equivalentWorkdays.toFixed(2)+' days';
-      $('resultArea').innerHTML='<div class="result-main"><div class="result-label">Business time</div><div class="result-value">'+minutesPretty(business)+'</div><div class="result-sub">'+(business/60).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+' decimal hours · '+escapeHtml(zone)+'</div></div><div class="result-grid"><div class="result-stat"><span>Actual elapsed time</span><strong>'+elapsedText(elapsed)+'</strong></div><div class="result-stat"><span>Non-working time</span><strong>'+elapsedText(nonWorking)+'</strong></div><div class="result-stat"><span>Equivalent workdays</span><strong>'+equivalentText+'</strong></div><div class="result-stat"><span>Holiday dates excluded</span><strong>'+holidayCount+'</strong></div></div><p class="add-summary">'+(pct===0?'No configured business minutes overlap the selected range.':business+' business minutes counted across the selected range.')+' '+(averageWorkdayMinutes>0?'Equivalent workdays use an average of '+minutesPretty(Math.round(averageWorkdayMinutes))+' per open workday. ':'Enable at least one scheduled workday to calculate equivalents. ')+businessDays+' business dates touched.</p>';
-      renderBreakdown(rows);state.lastExport={mode:'between',start:$('betweenStart').value,end:$('betweenEnd').value,timezone:zone,business,decimal:(business/60).toFixed(2),elapsed,nonWorking,businessDays,equivalentWorkdays,averageWorkdayMinutes,holidayCount,rows};$('downloadGrid').hidden=false;
+      $('resultArea').innerHTML='<div class="result-main"><div class="result-label">Business time</div><div class="result-value">'+minutesPretty(business)+'</div><div class="result-sub">'+(business/60).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+' decimal hours · '+escapeHtml(zone)+'</div></div><div class="result-grid"><div class="result-stat"><span>Actual elapsed time</span><strong>'+elapsedText(elapsed)+'</strong></div><div class="result-stat"><span>Non-working time</span><strong>'+elapsedText(nonWorking)+'</strong></div><div class="result-stat"><span>Equivalent workdays</span><strong>'+equivalentText+'</strong></div><div class="result-stat"><span>Holiday dates excluded</span><strong>'+holidayCount+'</strong></div><div class="result-stat"><span>Pause time excluded</span><strong>'+elapsedText(pauseMinutes)+'</strong></div></div><p class="add-summary">'+(pct===0?'No configured business minutes overlap the selected range.':business+' business minutes counted across the selected range.')+' '+(averageWorkdayMinutes>0?'Equivalent workdays use an average of '+minutesPretty(Math.round(averageWorkdayMinutes))+' per open workday. ':'Enable at least one scheduled workday to calculate equivalents. ')+businessDays+' business dates touched. '+pauses.length+' merged pause windows applied.</p>';
+      renderBreakdown(rows);state.lastExport={mode:'between',start:$('betweenStart').value,end:$('betweenEnd').value,timezone:zone,business,decimal:(business/60).toFixed(2),elapsed,nonWorking,businessDays,equivalentWorkdays,averageWorkdayMinutes,holidayCount,pauseMinutes,pauses:pauses.map(p=>({start:p.startText,end:p.endText,reason:p.reasons.join('; ')})),rows};$('downloadGrid').hidden=false;
     }catch(e){showError(e.message||'Unable to complete that business-hours calculation.');}
   }
-  function findForward(p,cursor,remaining,schedule,holidaySet,zone){
-    for(let guard=0;guard<4000;guard++){const intervals=workIntervalsForDay(p,schedule,holidaySet,zone);for(const pair of intervals){if(cursor<pair[1]){const current=Math.max(cursor,pair[0]),available=Math.floor((pair[1]-current)/60000);if(remaining<=available)return current+remaining*60000;remaining-=available;}}p=addDays(p,1);cursor=localDayStart(p,zone);}
+    function findForward(p,cursor,remaining,schedule,holidaySet,zone,pauses){
+    for(let guard=0;guard<4000;guard++){
+      const intervals=workIntervalsForDay(p,schedule,holidaySet,zone);
+      for(const pair of intervals){
+        const segments=withoutPauses(pair[0],pair[1],pauses);
+        for(const segment of segments){
+          if(cursor<segment[1]){
+            const current=Math.max(cursor,segment[0]),available=Math.floor((segment[1]-current)/60000);
+            if(remaining<=available)return current+remaining*60000;
+            remaining-=available;
+          }
+        }
+      }
+      p=addDays(p,1);cursor=localDayStart(p,zone);
+    }
     throw new Error('The requested business-time range is too large for this calculator.');
   }
-  function findBackward(p,cursor,remaining,schedule,holidaySet,zone){
-    for(let guard=0;guard<4000;guard++){const intervals=workIntervalsForDay(p,schedule,holidaySet,zone).slice().reverse();for(const pair of intervals){if(cursor>pair[0]){const current=Math.min(cursor,pair[1]),available=Math.floor((current-pair[0])/60000);if(remaining<=available)return current-remaining*60000;remaining-=available;}}p=addDays(p,-1);cursor=localDayStart(addDays(p,1),zone);}
+    function findBackward(p,cursor,remaining,schedule,holidaySet,zone,pauses){
+    for(let guard=0;guard<4000;guard++){
+      const intervals=workIntervalsForDay(p,schedule,holidaySet,zone).slice().reverse();
+      for(const pair of intervals){
+        const segments=withoutPauses(pair[0],pair[1],pauses).reverse();
+        for(const segment of segments){
+          if(cursor>segment[0]){
+            const current=Math.min(cursor,segment[1]),available=Math.floor((current-segment[0])/60000);
+            if(remaining<=available)return current-remaining*60000;
+            remaining-=available;
+          }
+        }
+      }
+      p=addDays(p,-1);cursor=localDayStart(addDays(p,1),zone);
+    }
     throw new Error('The requested business-time range is too large for this calculator.');
   }
-  function calculateDeadline(){
+    function calculateDeadline(){
     try{
-      const zone=timezone(),base=parseDateTime($('deadlineBase').value),h=Number($('deadlineHours').value),m=Number($('deadlineMinutes').value);if(!base||!Number.isSafeInteger(h)||!Number.isSafeInteger(m)||h<0||m<0||m>59){showError('Enter a valid starting date-time and whole-number hours/minutes.');return;}
+      const zone=timezone(),base=parseDateTime($('deadlineBase').value),h=Number($('deadlineHours').value),m=Number($('deadlineMinutes').value);
+      if(!base||!Number.isSafeInteger(h)||!Number.isSafeInteger(m)||h<0||m<0||m>59){showError('Enter a valid starting date-time and whole-number hours/minutes.');return;}
       const amount=h*60+m;if(!Number.isSafeInteger(amount)||amount>5000000){showError('Enter an SLA target below 5,000,000 business minutes.');return;}
       if(amount===0){$('resultArea').innerHTML='<div class="result-main"><div class="result-label">Business-time result</div><div class="result-value" style="font-size:24px">No change — 0 business minutes.</div></div>';$('breakdownDetails').hidden=true;$('downloadGrid').hidden=true;state.lastExport=null;return;}
-      const schedule=scheduleData(),hv=holidayData(),errors=validateSchedule(schedule);if(errors.length){showError(errors.join(' '));return;}
+      const schedule=scheduleData(),hv=holidayData(),pauses=readPauseWindows(zone),errors=validateSchedule(schedule);if(errors.length){showError(errors.join(' '));return;}
       if(!schedule.some(x=>x.enabled&&x.intervals.length)){showError('Enable at least one working day with a valid time period.');return;}
-      const baseEpoch=localToEpoch(base,zone,'Starting date and time'),resultEpoch=$('deadlineOperation').value==='add'?findForward({y:base.y,m:base.m,d:base.d},baseEpoch,amount,schedule,hv.set,zone):findBackward({y:base.y,m:base.m,d:base.d},baseEpoch,amount,schedule,hv.set,zone),operation=$('deadlineOperation').value==='add'?'Added':'Subtracted',resultText=dateTimeText(resultEpoch,zone);
-      $('resultArea').innerHTML='<div class="result-main"><div class="result-label">Business-time deadline</div><div class="result-value">'+escapeHtml(resultText)+'</div><div class="result-sub">'+operation+' '+minutesPretty(amount)+' of scheduled business time · '+escapeHtml(zone)+'</div></div><div class="result-grid"><div class="result-stat"><span>Starting point</span><strong>'+escapeHtml(dateTimeText(baseEpoch,zone))+'</strong></div><div class="result-stat"><span>Business time moved</span><strong>'+minutesPretty(amount)+'</strong></div><div class="result-stat"><span>Operation</span><strong>'+operation+'</strong></div><div class="result-stat"><span>Holiday dates loaded</span><strong>'+hv.set.size+'</strong></div></div><p class="add-summary">The SLA clock pauses outside enabled work periods and on excluded holiday dates.</p>';
-      $('breakdownDetails').hidden=true;state.lastExport={mode:'deadline',base:$('deadlineBase').value,timezone:zone,operation,hours:h,minutes:m,result:dateTimeInputText(resultEpoch,zone),resultText,holidayCount:hv.set.size};$('downloadGrid').hidden=false;
+      const baseEpoch=localToEpoch(base,zone,'Starting date and time'),resultEpoch=$('deadlineOperation').value==='add'?findForward({y:base.y,m:base.m,d:base.d},baseEpoch,amount,schedule,hv.set,zone,pauses):findBackward({y:base.y,m:base.m,d:base.d},baseEpoch,amount,schedule,hv.set,zone,pauses),operation=$('deadlineOperation').value==='add'?'Added':'Subtracted',resultText=dateTimeText(resultEpoch,zone),pauseMinutes=pausedBusinessMinutesBetween(baseEpoch,resultEpoch,schedule,hv.set,zone,pauses);
+      $('resultArea').innerHTML='<div class="result-main"><div class="result-label">Business-time deadline</div><div class="result-value">'+escapeHtml(resultText)+'</div><div class="result-sub">'+operation+' '+minutesPretty(amount)+' of scheduled business time · '+escapeHtml(zone)+'</div></div><div class="result-grid"><div class="result-stat"><span>Starting point</span><strong>'+escapeHtml(dateTimeText(baseEpoch,zone))+'</strong></div><div class="result-stat"><span>Business time moved</span><strong>'+minutesPretty(amount)+'</strong></div><div class="result-stat"><span>Operation</span><strong>'+operation+'</strong></div><div class="result-stat"><span>Holiday dates loaded</span><strong>'+hv.set.size+'</strong></div><div class="result-stat"><span>Pause time excluded</span><strong>'+elapsedText(pauseMinutes)+'</strong></div></div><p class="add-summary">The SLA clock pauses outside enabled work periods, on excluded holiday dates and during configured on-hold windows. '+pauses.length+' merged pause windows applied.</p>';
+      $('breakdownDetails').hidden=true;state.lastExport={mode:'deadline',base:$('deadlineBase').value,timezone:zone,operation,hours:h,minutes:m,result:dateTimeInputText(resultEpoch,zone),resultText,holidayCount:hv.set.size,pauseMinutes,pauses:pauses.map(p=>({start:p.startText,end:p.endText,reason:p.reasons.join('; ')}))};$('downloadGrid').hidden=false;
     }catch(e){showError(e.message||'Unable to complete that business-time deadline.');}
   }
-  function csvCell(value){return '"'+String(value??'').replace(/"/g,'""')+'"';}
+    function csvCell(value){return '"'+String(value??'').replace(/"/g,'""')+'"';}
   function exportText(){
     const x=state.lastExport;if(!x)return;let textOut='ZemTools — Business Hours Calculator\n\nMode: '+(x.mode==='between'?'Business hours between dates':'SLA / add or subtract business time')+'\nTime zone: '+x.timezone+'\n';
-    if(x.mode==='between'){textOut+='Start: '+x.start+'\nEnd: '+x.end+'\nBusiness time: '+x.business+' minutes ('+x.decimal+' hours)\nEquivalent workdays: '+(x.equivalentWorkdays===null?'Not available':x.equivalentWorkdays.toFixed(2))+'\nAverage scheduled minutes per open day: '+Math.round(x.averageWorkdayMinutes||0)+'\nElapsed: '+x.elapsed+' minutes\nNon-working time: '+x.nonWorking+' minutes\nBusiness days touched: '+x.businessDays+'\nHoliday dates excluded: '+x.holidayCount+'\n\nDaily breakdown:\nDate,Day,Business minutes,Note\n';x.rows.forEach(r=>{textOut+=[r.date,r.day,r.minutes,r.note].map(csvCell).join(',')+'\n';});}
-    else{textOut+='Start: '+x.base+'\nOperation: '+x.operation+'\nBusiness time: '+x.hours+' hours '+x.minutes+' minutes\nResult: '+x.resultText+'\nHoliday dates loaded: '+x.holidayCount+'\n';}
+    if(x.mode==='between'){textOut+='Start: '+x.start+'\nEnd: '+x.end+'\nBusiness time: '+x.business+' minutes ('+x.decimal+' hours)\nEquivalent workdays: '+(x.equivalentWorkdays===null?'Not available':x.equivalentWorkdays.toFixed(2))+'\nAverage scheduled minutes per open day: '+Math.round(x.averageWorkdayMinutes||0)+'\nElapsed: '+x.elapsed+' minutes\nNon-working time: '+x.nonWorking+' minutes\nEquivalent workdays: '+(x.equivalentWorkdays===null?'Not available':x.equivalentWorkdays.toFixed(2))+'\nBusiness days touched: '+x.businessDays+'\nHoliday dates excluded: '+x.holidayCount+'\nPause time excluded: '+x.pauseMinutes+' minutes\n\n';}
+    else{textOut+='Start: '+x.base+'\nOperation: '+x.operation+'\nBusiness time: '+x.hours+' hours '+x.minutes+' minutes\nResult: '+x.resultText+'\nHoliday dates loaded: '+x.holidayCount+'\nPause time excluded: '+x.pauseMinutes+' minutes\n\n';}
+    textOut+='Pause windows (selected time zone):\n';(x.pauses||[]).forEach(p=>{textOut+=p.start+' → '+p.end+(p.reason?' — '+p.reason:'')+'\n';});
+    if(x.mode==='between'){textOut+='\nDaily breakdown:\nDate,Day,Business minutes,Pause minutes,Note\n';x.rows.forEach(r=>{textOut+=[r.date,r.day,r.minutes,r.pauseMinutes||0,r.note].map(csvCell).join(',')+'\n';});}
     const blob=new Blob([textOut],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='business-hours-calculation.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
   }
-  function exportCsv(){
+    function exportCsv(){
     const x=state.lastExport;if(!x)return;let rows;
-    if(x.mode==='between'){rows=[['Field','Value'],['Mode','Business hours between dates'],['Time zone',x.timezone],['Start',x.start],['End',x.end],['Business minutes',x.business],['Business hours',x.decimal],['Actual elapsed minutes',x.elapsed],['Non-working minutes',x.nonWorking],['Equivalent workdays',x.equivalentWorkdays===null?'Not available':x.equivalentWorkdays.toFixed(2)],['Average scheduled minutes per open day',Math.round(x.averageWorkdayMinutes||0)],['Business days touched',x.businessDays],['Holiday dates excluded',x.holidayCount],[],['Date','Day','Business minutes','Calculation note']];x.rows.forEach(r=>rows.push([r.date,r.day,r.minutes,r.note]));}
-    else rows=[['Field','Value'],['Mode','SLA / add or subtract business time'],['Time zone',x.timezone],['Start',x.base],['Operation',x.operation],['Business hours',x.hours],['Business minutes',x.minutes],['Result',x.resultText],['Holiday dates loaded',x.holidayCount]];
+    if(x.mode==='between'){rows=[['Field','Value'],['Mode','Business hours between dates'],['Time zone',x.timezone],['Start',x.start],['End',x.end],['Business minutes',x.business],['Business hours',x.decimal],['Actual elapsed minutes',x.elapsed],['Non-working minutes',x.nonWorking],['Equivalent workdays',x.equivalentWorkdays===null?'Not available':x.equivalentWorkdays.toFixed(2)],['Average scheduled minutes per open day',Math.round(x.averageWorkdayMinutes||0)],['Business days touched',x.businessDays],['Holiday dates excluded',x.holidayCount],['Pause time excluded (minutes)',x.pauseMinutes],[],['Pause start','Pause end','Reason']];(x.pauses||[]).forEach(p=>rows.push([p.start,p.end,p.reason]));rows.push([],['Date','Day','Business minutes','Pause minutes','Calculation note']);x.rows.forEach(r=>rows.push([r.date,r.day,r.minutes,r.pauseMinutes||0,r.note]));}
+    else{rows=[['Field','Value'],['Mode','SLA / add or subtract business time'],['Time zone',x.timezone],['Start',x.base],['Operation',x.operation],['Business hours',x.hours],['Business minutes',x.minutes],['Result',x.resultText],['Holiday dates loaded',x.holidayCount],['Pause time excluded (minutes)',x.pauseMinutes],[],['Pause start','Pause end','Reason']];(x.pauses||[]).forEach(p=>rows.push([p.start,p.end,p.reason]));}
     const csv=rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='business-hours-calculation.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
   }
-  function resetSchedule(){DAYS.forEach((_,i)=>{$('day-'+i+'-enabled').checked=i<5;$('day-'+i+'-start1').value='09:00';$('day-'+i+'-end1').value='17:00';$('day-'+i+'-start2').value='';$('day-'+i+'-end2').value='';});}
+    function resetSchedule(){DAYS.forEach((_,i)=>{$('day-'+i+'-enabled').checked=i<5;$('day-'+i+'-start1').value='09:00';$('day-'+i+'-end1').value='17:00';$('day-'+i+'-start2').value='';$('day-'+i+'-end2').value='';});}
   function applySchedulePreset(name){
     resetSchedule();
     if(name==='lunch'){for(let i=0;i<5;i++){$('day-'+i+'-start1').value='08:30';$('day-'+i+'-end1').value='12:30';$('day-'+i+'-start2').value='13:30';$('day-'+i+'-end2').value='17:30';}}
@@ -485,10 +537,71 @@
       if(!$('betweenPanel').classList.contains('hidden')&&state.lastExport)calculateBetween();
     }catch(e){if(request!==state.holidayRequest)return;$('countryHolidayStatus').textContent='Could not load the country calendar. Manual holiday dates still work. '+(e.name==='AbortError'?'The request timed out.':'Check your connection and try again.');holidaysStatus();}
   }
+  function addPauseRow(){
+    const row=document.createElement('div');row.className='pause-row';
+    row.innerHTML='<div class="field"><label>Pause starts</label><input class="pause-start" type="datetime-local" step="60" aria-label="Pause start date and time"></div><div class="field"><label>Pause ends</label><input class="pause-end" type="datetime-local" step="60" aria-label="Pause end date and time"></div><div class="field pause-reason-field"><label>Reason (optional)</label><input class="pause-reason" type="text" maxlength="80" placeholder="Waiting for customer"></div><button class="secondary remove-pause" type="button">Remove</button>';
+    row.querySelector('.remove-pause').addEventListener('click',()=>row.remove());
+    $('pauseList').appendChild(row);
+  }
+  function readPauseWindows(zone){
+    const windows=[];
+    Array.from($('pauseList').querySelectorAll('.pause-row')).forEach((row,index)=>{
+      const startValue=row.querySelector('.pause-start').value,endValue=row.querySelector('.pause-end').value,reason=row.querySelector('.pause-reason').value.trim();
+      if(!startValue&&!endValue)return;
+      if(!startValue||!endValue)throw new Error('Pause period '+(index+1)+' needs both a start and end date and time.');
+      const start=parseDateTime(startValue),end=parseDateTime(endValue);
+      if(!start||!end)throw new Error('Pause period '+(index+1)+' has an invalid date or time.');
+      const startEpoch=localToEpoch(start,zone,'Pause period '+(index+1)+' start'),endEpoch=localToEpoch(end,zone,'Pause period '+(index+1)+' end');
+      if(endEpoch<=startEpoch)throw new Error('Pause period '+(index+1)+' must end after it starts.');
+      windows.push({start:startEpoch,end:endEpoch,startText:startValue,endText:endValue,reason});
+    });
+    windows.sort((a,b)=>a.start-b.start||a.end-b.end);
+    const merged=[];
+    windows.forEach(window=>{
+      const previous=merged[merged.length-1];
+      if(previous&&window.start<=previous.end){
+        if(window.end>previous.end){previous.end=window.end;previous.endText=window.endText;}
+        if(window.reason&&!previous.reasons.includes(window.reason))previous.reasons.push(window.reason);
+        previous.startText=previous.startText;
+      }else merged.push({...window,reasons:window.reason?[window.reason]:[]});
+    });
+    return merged;
+  }
+  function withoutPauses(start,end,pauses){
+    if(end<=start)return [];
+    const segments=[];let cursor=start;
+    for(const pause of pauses){
+      if(pause.end<=cursor)continue;
+      if(pause.start>=end)break;
+      if(pause.start>cursor)segments.push([cursor,Math.min(end,pause.start)]);
+      cursor=Math.max(cursor,Math.min(end,pause.end));
+      if(cursor>=end)break;
+    }
+    if(cursor<end)segments.push([cursor,end]);
+    return segments.filter(segment=>segment[1]>segment[0]);
+  }
+  function segmentMilliseconds(segments){return segments.reduce((total,segment)=>total+segment[1]-segment[0],0);}
+  function pausedBusinessMinutesBetween(startEpoch,endEpoch,schedule,holidaySet,zone,pauses){
+    const low=Math.min(startEpoch,endEpoch),high=Math.max(startEpoch,endEpoch);
+    if(high<=low||!pauses.length)return 0;
+    const first=partsAt(low,zone),last=partsAt(high,zone),firstDay=dayNumber(first),lastDay=dayNumber(last);
+    let paused=0;
+    for(let n=firstDay;n<=lastDay;n++){
+      const p=fromDayNumber(n),intervals=workIntervalsForDay(p,schedule,holidaySet,zone);
+      intervals.forEach(pair=>{
+        const left=Math.max(low,pair[0]),right=Math.min(high,pair[1]);
+        if(right>left){
+          const counted=segmentMilliseconds(withoutPauses(left,right,pauses));
+          paused+=Math.max(0,(right-left)-counted);
+        }
+      });
+    }
+    return Math.round(paused/60000);
+  }
   function holidaysStatus(){const data=holidayData();$('holidayStatus').textContent=data.manual.size+' manual date'+(data.manual.size===1?'':'s')+' · '+state.autoHolidays.size+' automatic date'+(state.autoHolidays.size===1?'':'s')+(data.invalid.length?' · '+data.invalid.length+' invalid entr'+(data.invalid.length===1?'y':'ies'):'');}
   function queueHolidayLoad(){state.holidayRequest++;clearTimeout(state.holidayTimer);state.holidayTimer=setTimeout(()=>loadCountryHolidays(),350);}
   function resetAll(){
-    $('betweenStart').value='2026-11-30T09:00';$('betweenEnd').value='2026-12-04T17:00';$('deadlineBase').value='2026-12-04T15:00';$('deadlineOperation').value='add';$('deadlineHours').value='10';$('deadlineMinutes').value='0';$('timezoneId').value='America/New_York';updateTimezoneStatus('America/New_York');$('holidayDates').value='';
+    $('betweenStart').value='2026-11-30T09:00';$('betweenEnd').value='2026-12-04T17:00';$('deadlineBase').value='2026-12-04T15:00';$('deadlineOperation').value='add';$('deadlineHours').value='10';$('deadlineMinutes').value='0';$('timezoneId').value='America/New_York';updateTimezoneStatus('America/New_York');$('holidayDates').value='';$('pauseList').replaceChildren();
     resetSchedule();updateWeeklySummary();$('betweenTab').click();$('resultArea').className='result-empty';$('resultArea').textContent='Enter your dates and schedule, then calculate.';$('breakdownDetails').hidden=true;$('downloadGrid').hidden=true;state.lastExport=null;state.localTimeCache.clear();state.dayBoundaryCache.clear();queueHolidayLoad();
   }
   $('betweenTab').addEventListener('click',()=>{$('betweenTab').classList.add('active');$('deadlineTab').classList.remove('active');$('betweenTab').setAttribute('aria-selected','true');$('deadlineTab').setAttribute('aria-selected','false');$('betweenPanel').classList.remove('hidden');$('deadlinePanel').classList.add('hidden');queueHolidayLoad();});
@@ -496,7 +609,7 @@
   document.querySelectorAll('[data-schedule-preset]').forEach(btn=>btn.addEventListener('click',()=>applySchedulePreset(btn.dataset.schedulePreset)));
   document.querySelectorAll('[data-sla-hours]').forEach(btn=>btn.addEventListener('click',()=>{$('deadlineHours').value=btn.dataset.slaHours;$('deadlineMinutes').value=btn.dataset.slaMinutes||'0';$('deadlineTab').click();}));
   $('calculateBetween').addEventListener('click',calculateBetween);$('calculateDeadline').addEventListener('click',calculateDeadline);
-  $('holidayDates').addEventListener('input',holidaysStatus);
+  $('holidayDates').addEventListener('input',holidaysStatus);$('addPause').addEventListener('click',addPauseRow);
   $('holidayCountry').addEventListener('change',()=>{state.autoHolidays.clear();state.holidayNames.clear();holidaysStatus();queueHolidayLoad();});
   $('holidayRegion').addEventListener('change',queueHolidayLoad);
   $('betweenStart').addEventListener('change',queueHolidayLoad);$('betweenEnd').addEventListener('change',queueHolidayLoad);$('deadlineBase').addEventListener('change',queueHolidayLoad);
