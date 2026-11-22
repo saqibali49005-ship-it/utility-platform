@@ -140,7 +140,7 @@ try {
     await page.unroute('https://nagerholidays.com/api/v4/Holidays/US/2026');
   });
 
-  await check('IANA time-zone suggestions include Pakistan and broad browser-supported zones', async () => {
+  await check('IANA time-zone suggestions include Pakistan and the device time-zone action works', async () => {
     await fresh();
     const values = await page.locator('#commonTimeZones option').evaluateAll(options => options.map(option => option.value));
     assert.ok(values.includes('Asia/Karachi'));
@@ -149,12 +149,7 @@ try {
     const deviceZone = await page.evaluate(() => Intl.DateTimeFormat().resolvedOptions().timeZone);
     await page.locator('#useDeviceTimezone').click();
     assert.equal(await page.locator('#timezoneId').inputValue(), deviceZone);
-    assert.match(await page.locator('#resultArea').innerText(), new RegExp(deviceZone.replace(/[.*+?^${}()|[\]\\]/g, '\\  await check('Invalid IANA time zone is rejected clearly', async () => {
-    await fresh();
-    await page.locator('#timezoneId').fill('Not/A_Real_Zone');
-    await between('2026-11-23T09:00','2026-11-23T17:00');
-    assert.match(await resultValue(), /not recognized/i);
-  });')));
+    assert.ok((await page.locator('#resultArea').innerText()).includes(deviceZone));
   });
 
   await check('Changing the time zone immediately recalculates and labels the new zone', async () => {
@@ -162,8 +157,8 @@ try {
     await page.locator('#timezoneId').fill('Asia/Karachi');
     await page.locator('#timezoneId').dispatchEvent('change');
     assert.equal(await resultValue(), '40 hours');
-    assert.match(await page.locator('#resultArea').innerText(), /Asia\\/Karachi/);
-    assert.match(await page.locator('#timezoneStatus').innerText(), /Asia\\/Karachi/);
+    assert.ok((await page.locator('#resultArea').innerText()).includes('Asia/Karachi'));
+    assert.ok((await page.locator('#timezoneStatus').innerText()).includes('Asia/Karachi'));
   });
 
   await check('Invalid time-zone change clears stale results and a valid zone recovers', async () => {
