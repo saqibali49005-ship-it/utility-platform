@@ -4469,3 +4469,89 @@ The user explicitly instructed that the three recently optimized calculator page
 - No guarantee of AdSense approval or ranking outcome. Promise rigorous execution and honest reporting only.
 
 **Checkpoint state:** Recovery workflow and screenshot interpretation are recorded. No website files, production pages, AdSense settings or review submission were changed in this log update.
+
+
+## 2026-11-23 — Initial monetized calculator-site benchmark: Numora + Child Support Calculator AU
+
+### Scope and reliability rule
+- User requested comparison of the two previously discussed sites, their daily/active users, number of calculators, earnings and launch/age.
+- Important correction: do **not** report third-party estimates as actual analytics. Daily/active users and actual AdSense earnings are private site-owner data unless the owner discloses them. No verified public revenue figures or GA4 active-user figures were found for either site.
+- Search/traffic vendors estimate different metrics. Ahrefs organic traffic numbers are estimates, not actual total traffic; Semrush says small/new sites may not have enough public signal to return reliable estimates. Keep estimate vs owner-disclosed GSC data distinct.
+- No live site edits, monetization changes, or production actions were taken during this research.
+
+### 1. Numora Calculators — https://www.numoracalculators.com/
+**Monetization evidence**
+- The user's supplied mobile screenshot (1000097463.jpg, 2026-11-23 session) visibly shows an **“Ads by Google”** ad unit on the Numora calculator listing page.
+- Numora's published Privacy Policy explicitly states that Google AdSense may use cookies to serve ads on Numora and that the site uses cookies to serve and measure advertising.
+- Therefore, Google ad serving is supported by the user's live screenshot and the site's own policy. This is stronger evidence than merely seeing an ad script; however, this does not disclose earnings or approval date.
+
+**Calculator inventory / positioning**
+- The user's current screenshot shows **20 calculators**, grouped as Income & Taxes (11), Housing (6), Tools (2) and Education (1).
+- An older indexed search snapshot displayed 18 calculators (10 income/tax, 5 housing, 2 tools, 1 education). Treat the user's later 20-tool screenshot as the newer visual inventory; explain that the web-indexed listing can lag.
+- The site positions itself around Canadian financial calculators: salary/payroll, income/sales tax, RRSP/FHSA, mortgages, rent vs buy, CMHC, compound interest and borrowing capacity.
+- Search-indexed individual pages show detailed provincial tax assumptions, example calculations, formula explanation, included/excluded items and source references (e.g. CRA and Revenu Québec). These are examples to inspect further, not a sitewide audit of all 20 tools.
+
+**Launch / domain age**
+- Cloudflare Radar certificate-transparency history shows a certificate for numoracalculators.com valid from **2025-12-23**. This is evidence the domain was configured for HTTPS by that date, not proof of exact registration date or first public launch. No exact launch date or RDAP registration date was verified.
+- At the 2026-11-23 research date, the earliest verified certificate evidence is approximately 11 months old.
+- Search-indexed homepage snapshot was available from roughly nine months before this research, but crawler dates are not an exact launch date.
+
+**Traffic / users / earnings**
+- No reliable public figure was available for current monthly visits, daily users, daily/monthly active users, organic visits, or AdSense earnings.
+- Similarweb/Semrush domain-level figures did not surface as a verifiable report for this domain in this research. Do not substitute guesses or confuse the calculator count with traffic.
+- Actual earnings are not published in the reviewed sources. No RPM, pageview or AdSense report disclosed; income cannot be calculated.
+
+### 2. Child Support Calculator AU — https://childsupportcalculator.au/
+**AdSense outcome — public owner report**
+- The owner posted in the Google AdSense Community on **2026-07-06** that the site had been rejected twice for AdSense, despite receiving search traffic.
+- The same owner publicly updated on **2026-07-19**: “Site approved for AdSense as of today!” This is an owner-reported approval, not an independently retrieved AdSense account screenshot or earnings statement.
+- The owner stated that after the rejections they did **not** solve the issue by simply publishing more articles. They changed the way the site presented itself:
+  1. Homepage shows four main services.
+  2. About page explains calculators, financial analysis, personal-finance guides and glossary.
+  3. Clearer navigation to those services/sections.
+  4. A dedicated calculators (plural) landing page.
+  5. Footer revised so the site does not present as only a one-calculator site.
+  6. Added a voluntary contribution option.
+- The owner concluded from personal experience that site purpose, homepage presentation, About page and navigation mattered. Record this as an owner's self-reported case study; it is not proof of Google's exact internal reason for approval.
+- The public post and current About page are unusually relevant for ZemTools because the rejection followed by approval is dated and the owner documents the changes.
+
+**Traffic data publicly disclosed by the owner (historical, at rejection stage)**
+- On 2026-07-06 the owner reported Google Search Console for the previous 28 days: approximately **3,150 clicks**, **39,900 impressions**, mainly to the homepage calculator, and around **30 indexed pages**.
+- Arithmetic from the owner's figures: ~**112.5 Google Search clicks/day** and ~**1,425 impressions/day** over that 28-day reporting period; clicks/impressions ratio ~**7.9%**. These are averages calculated from user-disclosed GSC values, not observed daily traffic.
+- Crucial distinction: Search clicks are not unique visitors, sessions, GA4 active users or total visits. These figures are historical (July 2026), not current November 2026 stats.
+- The owner has not publicly disclosed daily active users, monthly active users, current GA4 users, or actual AdSense earnings.
+
+**Calculator count / site scope**
+- Current site navigation lists **5 calculator tools**: Child Support Calculator, Care Percentage Calculator, Dependent Child Calculator, Multi-Case Calculator and Non-Parent Calculator.
+- The site is more than five tool pages: it also has methodology/formula explanations, financial-analysis questions, personal-finance guides, and a child-support glossary. Its homepage organizes four main service areas: calculators, financial analysis, personal finance and glossary.
+- At the July 6 rejection time, the owner reported around **30 indexed pages**. This is indexed URL count at that historical moment, not the number of calculators or total current site pages.
+
+**Launch / business context**
+- The site's own About page says the dedicated website launched in **2026**, but the underlying calculator work was developed/refined since **2017**.
+- The About page says the calculator was developed collaboratively by Unicurve staff, Canberra family lawyers and a software developer, with tests against official Services Australia methods/examples.
+- The operator is Unicurve Pty Ltd. Unicurve's own About page says it launched in 2013. Therefore, do not describe Child Support Calculator AU as simply a brand-new solo hobby project with no prior expertise: the dedicated domain is new, but it sits on older work and an established operator/team.
+- Exact domain registration date / exact website launch day was not verified. The owner states the dedicated launch year is 2026.
+
+**Revenue**
+- The About page describes the free service as funded by “site revenue and voluntary contributions”. This does not disclose the portion from AdSense, amount, RPM or monthly earnings.
+- AdSense approval is not proof of substantial revenue. Do not estimate revenue without traffic/pageview data and ad RPM evidence.
+
+### Cross-site lessons for ZemTools
+1. **Traffic is not sufficient by itself.** Child Support Calculator AU owner reported ~3,150 Google search clicks in 28 days and ~30 indexed pages at the time it was rejected twice. It later reported approval after clarifying the overall service identity and navigation.
+2. **A coherent product/service identity may matter.** The case study supports testing whether ZemTools homepage, category pages, About, navigation and footer make the platform's purpose and distinct services obvious—not merely a large tool library.
+3. **More articles were not the reported fix in this owner's case.** Avoid bulk publishing; inspect service presentation, product architecture and supporting sections.
+4. **Real expertise and testing matter.** Child Support AU says its formula work involved legal practitioners and software development and dates back to 2017. ZemTools must not imitate authority claims it cannot substantiate; instead document our actual formula sources, testing methods, assumptions and limitations.
+5. **Numora offers a 20-tool niche-cluster example.** Its visual grouping and Canada-specific financial focus can inform tool discovery and category coherence. Individual calculators show the value of jurisdiction-specific assumptions and citations; inspect a few pages deeply before generalizing.
+6. **Daily active users and actual ad revenue remain unknown for both sites.** Keep these as “not publicly disclosed / not verified”. For Child Support AU only, preserve the historical owner-disclosed GSC click/impression snapshot with date and correct metric labels.
+7. **Do not infer that either site's DA/DR or traffic is low.** No defensible current authority or traffic metric was verified for these domains. Avoid calling either one a “low-authority” example without data.
+
+### Evidence references reviewed in this session
+- Numora homepage and inventory: search snapshot listing 18 older calculator entries; user screenshot shows later 20-tool grouping.
+- Numora Privacy Policy: explicit Google AdSense/cookie disclosure.
+- Cloudflare Radar certificate history: numoracalculators.com certificate not-before date 2025-12-23.
+- Google AdSense Community thread for Child Support Calculator AU: 2026-07-06 rejection and historical GSC data; 2026-07-19 owner-reported approval and stated site-presentation changes.
+- Child Support AU About, homepage, Contact and Methodology pages: 2026 launch, work since 2017, four service areas, five calculator nav entries, methods/testing and Unicurve operator.
+- Unicurve About page: operator history dates to 2013.
+- Semrush/Ahrefs documentation: competitor traffic is estimated and may be unavailable or unreliable for small/new sites.
+
+**Checkpoint state:** Initial two-site benchmark findings saved. More research is needed to find genuinely comparable small utility websites with public traffic and authority estimates. Current active-user and earnings figures remain undisclosed; no numbers should be invented.
