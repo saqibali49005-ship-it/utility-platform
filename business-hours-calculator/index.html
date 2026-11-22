@@ -37,7 +37,7 @@
 
 
 .business-tool .timezone-field{margin:14px 0 8px;padding:12px;border:1px solid #dbe5ef;border-radius:12px;background:#f8fbff}
-.business-tool .timezone-field input{max-width:100%}
+.business-tool .timezone-field input{max-width:100%}.business-tool .timezone-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.business-tool .timezone-heading label{margin:0}.business-tool #useDeviceTimezone{min-height:34px;padding:6px 10px;font-size:12px}.business-tool #timezoneStatus{margin:8px 0 0;color:#245b88;font-weight:700}
 .business-tool .schedule-presets,.business-tool .quick-sla{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0 12px}
 .business-tool .schedule-presets button,.business-tool .quick-sla button{min-height:34px;padding:7px 10px;border:1px solid #cfdae8;border-radius:9px;background:#fff;color:#24415f;font:700 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
 .business-tool .schedule-presets button:hover,.business-tool .quick-sla button:hover{border-color:#6d9bd1;background:#eff6ff}
@@ -101,12 +101,19 @@
     <button class="mode-btn" id="deadlineTab" type="button" role="tab" aria-selected="false">SLA / Add / subtract</button>
   </div>
   <div class="field timezone-field">
-    <label for="timezoneId">Calculator time zone (IANA)</label>
-    <input id="timezoneId" type="text" list="commonTimeZones" value="America/New_York" autocomplete="off" spellcheck="false">
+    <div class="timezone-heading">
+      <label for="timezoneId">Calculator time zone (IANA)</label>
+      <button class="secondary" id="useDeviceTimezone" type="button">Use device time zone</button>
+    </div>
+    <input id="timezoneId" type="text" list="commonTimeZones" value="America/New_York" autocomplete="off" spellcheck="false" placeholder="Search or enter a time zone, e.g. Asia/Karachi" aria-describedby="timezoneHelp timezoneStatus">
     <datalist id="commonTimeZones">
-      <option value="America/New_York"></option><option value="America/Chicago"></option><option value="America/Denver"></option><option value="America/Los_Angeles"></option><option value="America/Phoenix"></option><option value="America/Anchorage"></option><option value="Pacific/Honolulu"></option><option value="Europe/London"></option><option value="Europe/Paris"></option><option value="Europe/Berlin"></option><option value="Australia/Sydney"></option><option value="Australia/Perth"></option><option value="UTC"></option>
+      <option value="Asia/Karachi"></option><option value="Asia/Dubai"></option><option value="Asia/Kolkata"></option><option value="Asia/Dhaka"></option><option value="Asia/Singapore"></option><option value="Asia/Tokyo"></option><option value="Asia/Seoul"></option><option value="Asia/Bangkok"></option><option value="Asia/Hong_Kong"></option>
+      <option value="America/New_York"></option><option value="America/Toronto"></option><option value="America/Chicago"></option><option value="America/Denver"></option><option value="America/Los_Angeles"></option><option value="America/Phoenix"></option><option value="America/Anchorage"></option><option value="America/Vancouver"></option><option value="Pacific/Honolulu"></option>
+      <option value="Europe/London"></option><option value="Europe/Paris"></option><option value="Europe/Berlin"></option><option value="Europe/Amsterdam"></option><option value="Europe/Rome"></option><option value="Europe/Zurich"></option>
+      <option value="Africa/Cairo"></option><option value="Africa/Johannesburg"></option><option value="Australia/Sydney"></option><option value="Australia/Melbourne"></option><option value="Australia/Perth"></option><option value="Pacific/Auckland"></option><option value="UTC"></option>
     </datalist>
-    <p class="tiny-note">Enter dates and schedule times in this time zone. Non-existent or repeated local clock times during daylight-saving changes are rejected instead of silently guessed.</p>
+    <p class="tiny-note" id="timezoneHelp">Search a city/region or enter any valid IANA name. Your date, time and work schedule entries are interpreted in the selected zone; changing zones does not convert the entered clock values.</p>
+    <p class="tiny-note" id="timezoneStatus" role="status" aria-live="polite">Active time zone: America/New_York.</p>
   </div>
 
   <div id="betweenPanel" role="tabpanel">
@@ -277,6 +284,25 @@
   function weekdayIndex(p){return (new Date(Date.UTC(p.y,p.m-1,p.d)).getUTCDay()+6)%7;}
   function addDays(p,n){return fromDayNumber(dayNumber(p)+n);}
   function timezone(){const zone=String($('timezoneId').value||'').trim();if(!zone)throw new Error('Enter an IANA time zone such as America/New_York or Europe/London.');try{new Intl.DateTimeFormat('en-US',{timeZone:zone});}catch(_){throw new Error('The time zone "'+zone+'" is not recognized. Choose a valid IANA time-zone name.');}return zone;}
+  function populateTimezoneSuggestions(){
+    const common=['Africa/Cairo','Africa/Johannesburg','Africa/Lagos','Africa/Nairobi','America/Anchorage','America/Chicago','America/Denver','America/Los_Angeles','America/Mexico_City','America/New_York','America/Phoenix','America/Sao_Paulo','America/Toronto','America/Vancouver','Asia/Baghdad','Asia/Bangkok','Asia/Dhaka','Asia/Dubai','Asia/Hong_Kong','Asia/Jakarta','Asia/Karachi','Asia/Kolkata','Asia/Riyadh','Asia/Seoul','Asia/Shanghai','Asia/Singapore','Asia/Tokyo','Australia/Melbourne','Australia/Perth','Australia/Sydney','Europe/Amsterdam','Europe/Berlin','Europe/London','Europe/Moscow','Europe/Paris','Europe/Rome','Europe/Zurich','Pacific/Auckland','Pacific/Honolulu','UTC'];
+    let supported=[];
+    try{if(typeof Intl.supportedValuesOf==='function')supported=Intl.supportedValuesOf('timeZone');}catch(_){}
+    const zones=[...new Set([...common,...supported])].sort((a,b)=>a.localeCompare(b));
+    $('commonTimeZones').innerHTML=zones.map(zone=>'<option value="'+escapeHtml(zone)+'"></option>').join('');
+  }
+  function updateTimezoneStatus(zone){$('timezoneStatus').textContent='Active time zone: '+zone+'. Date, time and schedule entries are interpreted in this zone; switching zones does not convert the entered clock values.';}
+  function applyTimezoneChange(){
+    state.localTimeCache.clear();state.dayBoundaryCache.clear();
+    let zone;
+    try{zone=timezone();updateTimezoneStatus(zone);}
+    catch(e){$('timezoneStatus').textContent='Invalid time zone. '+e.message;showError(e.message);return;}
+    if($('deadlinePanel').classList.contains('hidden'))calculateBetween();else calculateDeadline();
+  }
+  function useDeviceTimezone(){
+    try{const zone=Intl.DateTimeFormat().resolvedOptions().timeZone;if(!zone)throw new Error('Your browser did not report a device time zone. Enter an IANA zone manually.');$('timezoneId').value=zone;applyTimezoneChange();}
+    catch(e){showError(e.message||'Unable to detect the device time zone.');}
+  }
   function zoneFormatter(zone){if(!state.formatterCache.has(zone))state.formatterCache.set(zone,new Intl.DateTimeFormat('en-US',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}));return state.formatterCache.get(zone);}
   function partsAt(epoch,zone){const p=Object.fromEntries(zoneFormatter(zone).formatToParts(new Date(epoch)).map(x=>[x.type,x.value]));return {y:+p.year,m:+p.month,d:+p.day,h:+p.hour,mi:+p.minute,s:+p.second};}
   function sameWallTime(a,b){return a.y===b.y&&a.m===b.m&&a.d===b.d&&a.h===b.h&&a.mi===b.mi&&a.s===0;}
@@ -454,7 +480,9 @@
   $('holidayRegion').addEventListener('change',queueHolidayLoad);
   $('betweenStart').addEventListener('change',queueHolidayLoad);$('betweenEnd').addEventListener('change',queueHolidayLoad);$('deadlineBase').addEventListener('change',queueHolidayLoad);
   $('deadlineHours').addEventListener('change',queueHolidayLoad);$('deadlineMinutes').addEventListener('change',queueHolidayLoad);$('deadlineOperation').addEventListener('change',queueHolidayLoad);
-  $('timezoneId').addEventListener('change',()=>{state.localTimeCache.clear();state.dayBoundaryCache.clear();});
+  $('timezoneId').addEventListener('change',applyTimezoneChange);
+  $('timezoneId').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();applyTimezoneChange();}});
+  $('useDeviceTimezone').addEventListener('click',useDeviceTimezone);
   $('resetAll').addEventListener('click',resetAll);$('downloadTxt').addEventListener('click',exportText);$('downloadCsv').addEventListener('click',exportCsv);
   document.querySelectorAll('.faq button').forEach(btn=>btn.addEventListener('click',()=>{const box=btn.parentElement,open=box.classList.toggle('open');btn.querySelector('.faq-icon').textContent=open?'−':'+';}));
   function buildSchedule(){
@@ -463,6 +491,7 @@
   }
   $('scheduleBody').addEventListener('input',updateWeeklySummary);
   $('scheduleBody').addEventListener('change',updateWeeklySummary);
+  populateTimezoneSuggestions();updateTimezoneStatus(timezone());
   buildSchedule();updateWeeklySummary();calculateBetween();holidaysStatus();queueHolidayLoad();
 })();
 
