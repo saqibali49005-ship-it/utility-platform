@@ -406,8 +406,10 @@
     schedule.forEach((previous,i)=>{const next=schedule[(i+1)%7];if(!previous.enabled||!next.enabled)return;previous.intervals.forEach(pair=>{const s=pair[0],e=pair[1];if(e>=s||s===0&&e===0||e===0)return;const carry=[0,e];next.intervals.forEach(nextPair=>{if(intervalSegments(nextPair).some(segment=>overlaps(carry,segment)))errors.push(next.name+' overlaps the overnight shift from '+previous.name+'. Adjust one of the two schedules.');});});});
     return [...new Set(errors)];
   }
-  function workIntervalsForDay(p,schedule,holidaySet,zone){
-    const iso=isoDate(p.y,p.m,p.d);if(holidaySet.has(iso))return [];
+  function workIntervalsForDay(p,schedule,holidaySet,zone,exceptions){
+    const iso=isoDate(p.y,p.m,p.d),exception=exceptions&&exceptions.get(iso);
+    if(exception){if(exception.type==='closed')return [];return [[exception.startEpoch,exception.endEpoch]];}
+    if(holidaySet.has(iso))return [];
     const nextDate=addDays(p,1),dayStart=localDayStart(p,zone),dayEnd=localDayStart(nextDate,zone),out=[],current=schedule[weekdayIndex(p)];
     if(current.enabled)current.intervals.forEach(pair=>{
       const s=pair[0],e=pair[1];if(s===0&&e===0){out.push([dayStart,dayEnd]);return;}
@@ -415,7 +417,11 @@
       if(e>s){const end=localToEpoch({y:p.y,m:p.m,d:p.d,h:Math.floor(e/60),mi:e%60},zone,current.name+' work-period end');if(end>start)out.push([start,end]);}
       else if(e<s)out.push([start,dayEnd]);
     });
-    const previousDate=addDays(p,-1);if(!holidaySet.has(isoDate(previousDate.y,previousDate.m,previousDate.d))){const previous=schedule[weekdayIndex(previousDate)];if(previous.enabled)previous.intervals.forEach(pair=>{const s=pair[0],e=pair[1];if(e<s&&!(s===0&&e===0)&&e>0){const end=localToEpoch({y:p.y,m:p.m,d:p.d,h:Math.floor(e/60),mi:e%60},zone,previous.name+' overnight-shift end');if(end>dayStart)out.push([dayStart,Math.min(dayEnd,end)]);}});}
+    const previousDate=addDays(p,-1),previousIso=isoDate(previousDate.y,previousDate.m,previousDate.d);
+    if(!(exceptions&&exceptions.has(previousIso))&&!holidaySet.has(previousIso)){
+      const previous=schedule[weekdayIndex(previousDate)];
+      if(previous.enabled)previous.intervals.forEach(pair=>{const s=pair[0],e=pair[1];if(e<s&&!(s===0&&e===0)&&e>0){const end=localToEpoch({y:p.y,m:p.m,d:p.d,h:Math.floor(e/60),mi:e%60},zone,previous.name+' overnight-shift end');if(end>dayStart)out.push([dayStart,Math.min(dayEnd,end)]);}});
+    }
     out.sort((a,b)=>a[0]-b[0]);return out.filter(x=>x[1]>x[0]);
   }
   function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
@@ -613,6 +619,36 @@
       });
     }
     return Math.round(paused/60000);
+  }
+  function addExceptionRow(){
+    const row=document.createElement('div');row.className='exception-row';
+    row.innerHTML='<div class="field"><label>Local date</label><input class="exception-date" type="date" aria-label="Exception local date"></div><div class="field"><label>Exception type</label><select class="exception-type" aria-label="Exception type"><option value="closed">Closed all day</option><option value="special">Special opening</option></select></div><div class="field exception-hours" hidden><label>Open from</label><input class="exception-start" type="time" aria-label="Special opening start"></div><div class="field exception-hours" hidden><label>Open until</label><input class="exception-end" type="time" aria-label="Special opening end"></div><div class="field exception-reason-field"><label>Reason (optional)</label><input class="exception-reason" type="text" maxlength="80" placeholder="Early close / special opening"></div><button class="secondary remove-exception" type="button">Remove</button>';
+    const type=row.querySelector('.exception-type'),hours=row.querySelectorAll('.exception-hours');
+    const update=()=>hours.forEach(el=>{el.hidden=type.value!=='special';});
+    type.addEventListener('change',update);update();
+    row.querySelector('.remove-exception').addEventListener('click',()=>row.remove());
+    $('exceptionList').appendChild(row);
+  }
+  function readCalendarExceptions(zone){
+    const map=new Map(),list=[];
+    Array.from($('exceptionList').querySelectorAll('.exception-row')).forEach((row,index)=>{
+      const dateValue=row.querySelector('.exception-date').value,type=row.querySelector('.exception-type').value,reason=row.querySelector('.exception-reason').value.trim();
+      const startValue=row.querySelector('.exception-start').value,endValue=row.querySelector('.exception-end').value;
+      if(!dateValue){if(reason||startValue||endValue)throw new Error('Date exception '+(index+1)+' needs a local date.');return;}
+      const date=parseDateOnly(dateValue);if(!date)throw new Error('Date exception '+(index+1)+' has an invalid date.');
+      if(map.has(dateValue))throw new Error('Only one date exception can be set for '+dateValue+'. Combine the hours in one exception.');
+      if(type==='closed'){
+        const item={date:dateValue,type:'closed',reason,startText:'',endText:''};map.set(dateValue,item);list.push(item);return;
+      }
+      const start=timeMinutes(startValue),end=timeMinutes(endValue);
+      if(start===null||end===null)throw new Error('Special opening '+dateValue+' needs both an opening and closing time.');
+      if(end<=start)throw new Error('Special opening '+dateValue+' must end later on the same date. Overnight shifts belong in the weekly schedule.');
+      const startEpoch=localToEpoch({y:date.y,m:date.m,d:date.d,h:Math.floor(start/60),mi:start%60},zone,'Special opening '+dateValue+' start');
+      const endEpoch=localToEpoch({y:date.y,m:date.m,d:date.d,h:Math.floor(end/60),mi:end%60},zone,'Special opening '+dateValue+' end');
+      if(endEpoch<=startEpoch)throw new Error('Special opening '+dateValue+' must have a positive duration.');
+      const item={date:dateValue,type:'special',reason,startText:startValue,endText:endValue,startEpoch,endEpoch};map.set(dateValue,item);list.push(item);
+    });
+    return {map,list};
   }
   function holidaysStatus(){const data=holidayData();$('holidayStatus').textContent=data.manual.size+' manual date'+(data.manual.size===1?'':'s')+' · '+state.autoHolidays.size+' automatic date'+(state.autoHolidays.size===1?'':'s')+(data.invalid.length?' · '+data.invalid.length+' invalid entr'+(data.invalid.length===1?'y':'ies'):'');}
   function queueHolidayLoad(){state.holidayRequest++;clearTimeout(state.holidayTimer);state.holidayTimer=setTimeout(()=>loadCountryHolidays(),350);}
