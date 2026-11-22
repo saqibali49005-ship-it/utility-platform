@@ -298,6 +298,29 @@ try {
     assert.match(await page.locator('#dateOffsetResult').innerText(), /2026-03-08 13:00:00/);
   });
 
+  await check('Date and Time handles the fall daylight-saving transition as 25 elapsed hours', async () => {
+    await fresh();
+    await page.locator('#dateTimeTab').click();
+    await page.locator('#rangeStartDateTime').fill('2026-10-31T12:00');
+    await page.locator('#rangeEndDateTime').fill('2026-11-01T12:00');
+    await page.locator('#calcDateRange').click();
+    const result = await page.locator('#dateRangeResult').innerText();
+    assert.match(result, /1 day 1 hour/);
+    assert.match(result, /90,000 seconds/);
+  });
+
+  await check('Date and Time reset buttons keep the two date calculators independent', async () => {
+    await fresh();
+    await page.locator('#dateTimeTab').click();
+    await page.locator('#rangeStartDateTime').fill('2026-11-20T08:30');
+    await page.locator('#offsetBaseDateTime').fill('2026-11-21T14:45');
+    await page.locator('#resetDateRange').click();
+    assert.equal(await page.locator('#offsetBaseDateTime').inputValue(), '2026-11-21T14:45');
+    const rangeValue = await page.locator('#rangeStartDateTime').inputValue();
+    await page.locator('#resetDateOffset').click();
+    assert.equal(await page.locator('#rangeStartDateTime').inputValue(), rangeValue);
+  });
+
   await check('Date and Time rejects an end date earlier than the start date', async () => {
     await fresh();
     await page.locator('#dateTimeTab').click();
