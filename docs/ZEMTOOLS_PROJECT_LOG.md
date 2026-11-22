@@ -2781,3 +2781,37 @@ Every proposed feature must be labelled **DOABLE**, **NOT WORTH PURSUING**, or *
 - User expressed frustration and asked whether this page will go live. Respond plainly: implementation/CI work is done; remaining deployment gate is merge into the connected production source and deploy. Existing user rule requires explicit approval before merge/live. Ask for a clear one-word authorization (e.g. “LIVE”) before performing irreversible production action.
 - Do not claim the page is live until deployment is actually completed and verified at the canonical production URL.
 
+
+
+## 2026-11-22 — Wire Size primary SEO target and uniform card CTA
+
+- User requested that Wire Size Calculator cards display the same generic **“Open tool”** CTA as other tools, while the dedicated calculator page remains the primary intended landing page for the query **“wire size calculator.”**
+- Implemented in both development branches, keeping file contents/Blob SHAs synchronized:
+  - Public development PR #2, branch `feature/wire-size-pr-clean-transfer-2026-11`, head `3776cc8be6206990190708fa188eabc0bd0e5c5f`.
+  - Private source PR #122, branch `feature/wire-size-calculator-option-a-2026-11-20`, head `80f9553be5370ae5fd60157c2c3507506796380a`.
+- Card presentation:
+  - All Tools static card and dynamic renderer now display **“Open tool”**. Wire Size card title is a separate descriptive link directly to `/wire-size-calculator/`; its CTA retains an accessible label **“Open Wire Size Calculator”**.
+  - Energy & Electrical Wire Size card heading is a descriptive link to the calculator page; visible CTA is **“Open tool”**. The Conduit Fill CTA was also normalized to “Open tool” for consistency within this category. Styling limits button styling to the direct card CTA, preserving the title typography.
+  - Homepage's broad search hint now includes a subtle descriptive internal link to the calculator page, without changing the homepage title, H1, or canonical.
+- Dedicated calculator page:
+  - Title and social titles: `Wire Size Calculator | Voltage Drop & Wire Gauge`.
+  - Primary H1: `Wire Size Calculator`.
+  - Description explicitly covers wire size and voltage drop for DC, single-phase AC and three-phase circuits.
+  - WebApplication structured-data name and BreadcrumbList final item now say `Wire Size Calculator`.
+  - Self-canonical remains `https://zemtools.com/wire-size-calculator/`; robots remains `index,follow`.
+- Listing pages remain broad:
+  - Homepage title/H1/canonical remain homepage-wide.
+  - All Tools title/H1/canonical remain directory-wide.
+  - Energy & Electrical title/H1/canonical remain category-wide.
+  - No category, homepage, terms or privacy page was given the Wire Size Calculator canonical. No unnecessary noindex rule was added.
+- Sitemap already included the dedicated calculator URL; lastmod updated to `2026-11-22`.
+- Extended existing `tests/seo-metadata-and-links.browser.mjs` to verify the homepage direct link and broad intent, All Tools and Energy category canonical/title intent and generic CTA, the dedicated calculator H1/title/canonical/indexability, and WebApplication/Breadcrumb schema. The same test file is synced to the private source branch.
+- Cloudflare review previews for private commit `80f9553` deployed successfully:
+  - Pages review branch preview: https://feature-wire-size-calculator.zemtools-review.pages.dev
+  - Pages live-project branch preview: https://feature-wire-size-calculator.zemtools-live.pages.dev
+  - Both are branch preview deployments, not a production custom-domain release. The production deploy workflow on `main` only runs for a push to `main` or an explicit workflow-dispatch confirmation on `main`; the feature PR remains draft/unmerged.
+  - Preview URLs are publicly reachable unless separately protected; share only as intended for review.
+- Exact Public Foundation Check for PR #2 head `3776cc8be6206990190708fa188eabc0bd0e5c5f`, run #44967201024, was in progress at this checkpoint. Foundation validators, sitewide responsive/home navigation, homepage search suggestions and tap-highlight checks had succeeded; Wire Size browser regression step was still running, and the new SEO metadata/internal-link test had not yet been reached. **Do not mark CI green until the full exact-head run completes successfully.**
+- Private PR #122 remains OPEN / DRAFT / UNMERGED; Public PR #2 remains OPEN / DRAFT / UNMERGED. No change to `main`, no merge, and no production deployment was performed or authorized.
+- SEO is strengthened but not guaranteed: Google ultimately selects canonical URLs and rankings. Verify Search Console after approval/live deployment; do not promise that only one URL can appear for every query.
+
