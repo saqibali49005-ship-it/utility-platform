@@ -19,6 +19,8 @@ async function between(start, end) {
 async function fresh() {
   await page.goto('http://127.0.0.1:4173/business-hours-calculator/', { waitUntil: 'domcontentloaded' });
   await page.locator('#calculateBetween').waitFor();
+  await page.locator('#holidayCountry').selectOption('');
+  await page.waitForFunction(() => document.getElementById('countryHolidayStatus').textContent.includes('off'));
 }
 const resultValue = () => page.locator('#resultArea .result-value').innerText();
 
@@ -36,6 +38,27 @@ try {
     await between('2026-11-23T09:00', '2026-11-27T17:00');
     assert.equal(await resultValue(), '40 hours');
     assert.equal(await page.locator('#breakdownArea tbody tr').count(), 5);
+  });
+
+
+  await check('Weekly operating-hours summary starts at 40 hours and five open days', async () => {
+    await fresh();
+    assert.equal(await page.locator('#weeklyTotalHours').innerText(), '40 hours');
+    assert.equal(await page.locator('#weeklyOpenDays').innerText(), '5 of 7');
+  });
+
+  await check('Weekly operating-hours summary updates for a 24/7 schedule', async () => {
+    await fresh();
+    await page.locator('[data-schedule-preset="247"]').click();
+    assert.equal(await page.locator('#weeklyTotalHours').innerText(), '168 hours');
+    assert.equal(await page.locator('#weeklyOpenDays').innerText(), '7 of 7');
+  });
+
+  await check('Weekly operating-hours summary counts overnight shifts correctly', async () => {
+    await fresh();
+    await page.locator('#day-0-start1').fill('22:00');
+    await page.locator('#day-0-end1').fill('06:00');
+    assert.equal(await page.locator('#weeklyTotalHours').innerText(), '40 hours');
   });
 
   await check('Partial first and last dates are clipped to exact entered times', async () => {
@@ -86,7 +109,7 @@ try {
   await check('Country API national holiday is automatically excluded', async () => {
     await page.route('https://nagerholidays.com/api/v4/Holidays/US/2026', route => route.fulfill({
       status: 200, contentType: 'application/json',
-      body: JSON.stringify([{date:'2026-11-23',name:'Test Federal Holiday',countryCode:'US',nationalHoliday:true,subdivisionCodes:[],types:['Public']}])
+      body: JSON.stringify([{date:'2026-11-23',name:'Test Federal Holiday',countryCode:'US',nationalHoliday:true,subdivisionCodes:[],holidayTypes:['Public']}])
     }));
     await fresh();
     await page.locator('#holidayCountry').selectOption('US');
@@ -102,7 +125,7 @@ try {
   await check('Regional holiday is included when the selected region code matches', async () => {
     await page.route('https://nagerholidays.com/api/v4/Holidays/US/2026', route => route.fulfill({
       status: 200, contentType: 'application/json',
-      body: JSON.stringify([{date:'2026-11-24',name:'California State Holiday',countryCode:'US',nationalHoliday:false,subdivisionCodes:['US-CA'],types:['Public']}])
+      body: JSON.stringify([{date:'2026-11-24',name:'California State Holiday',countryCode:'US',nationalHoliday:false,subdivisionCodes:['US-CA'],holidayTypes:['Public']}])
     }));
     await fresh();
     await page.locator('#holidayCountry').selectOption('US');

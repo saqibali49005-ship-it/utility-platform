@@ -4047,3 +4047,13 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - Direct browser screenshot/HTTP inspection of the production URL was unavailable in this session (web viewer returned a cache miss). Production confirmation is based on the successful Cloudflare deployment record, production alias and deployed asset manifest; the separately verified automated browser suites were run on the tested preview/CI mirror.
 - Exact current US desktop/mobile Top-10 SERP ordering remains unverified; no Google Top-3 ranking guarantee is claimed.
 - The previous preview-review gate is superseded by the user's explicit release approval and the successful production deployment above.
+## Business Hours Calculator — topic-cluster parity implementation checkpoint — 22 November 2026
+
+- User approved implementation with the goal of improving one canonical Business Hours Calculator page across its related search cluster. No new URLs or duplicate tools are created.
+- Isolated branch: feature/business-hours-topic-domination-2026-11-22. Base private main SHA: f393821eaca567028ba4f296994253c0daad350e.
+- Initial feature commit: bfeee229d083939765d865a6f0e6907216bc494d.
+- Current scope: IANA timezone-aware time conversion; explicit rejection of daylight-saving gaps and repeated local times; overnight and full-day schedules; schedule presets and live weekly operating-hours total; public holiday selection by country and first-level region; manual closures; date-by-date result breakdown; SLA quick targets; TXT/CSV exports; topical content aligned to date-range, workday and SLA intents.
+- Nager.Date REST API v4 verified against official documentation. The correct response field is holidayTypes (not types); filtering is limited to Public and Bank categories. The source covers national and first-level subdivision calendars, not cities or districts. Verify local/employer closures and tentative dates separately.
+- Browser suite expands the prior 8 checks to cover time zones/DST, overnight, 24/7, manual/national/regional holidays, weekly hours, SLA, daily breakdown, overlapping schedules and exports. The default test fixture disables live holiday requests; mocked responses use the v4 schema.
+- Zero-business-time display standardized to 0 minutes. JavaScript syntax parsed after the change. Exact-head browser/CI execution and preview inspection still outstanding; no test pass or Top-3 result is claimed.
+- No production main, DNS, production Pages deployment, Worker or public main changes. No paid SEO credits used. The user must review the isolated preview before any live release.

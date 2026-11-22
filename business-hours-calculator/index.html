@@ -52,6 +52,12 @@
 .business-tool .breakdown-table td:last-child{color:#657a92}
 .business-tool .breakdown-note{font-size:12px;color:#657a92;margin:8px 0 0}
 @media(max-width:650px){.business-tool .holiday-controls{grid-template-columns:1fr}.business-tool .schedule-presets button,.business-tool .quick-sla button{flex:1 1 auto}.business-tool .timezone-field{padding:10px}}
+
+.business-tool .weekly-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px;padding:12px;border:1px solid #d8e6f4;border-radius:12px;background:#f5f9ff}
+.business-tool .weekly-summary>div{display:grid;gap:4px}
+.business-tool .weekly-summary span{font-size:12px;color:#657b95}
+.business-tool .weekly-summary strong{font-size:20px;color:#194b79}
+.business-tool .weekly-summary p{grid-column:1/-1;margin:0}
 </style>
 </head>
 <body class="tool-page business-tool">
@@ -105,8 +111,8 @@
 
   <div id="betweenPanel" role="tabpanel">
     <div class="grid">
-      <div class="field"><label for="betweenStart">Start date &amp; time</label><input id="betweenStart" type="datetime-local" step="60" value="2026-11-23T09:00"></div>
-      <div class="field"><label for="betweenEnd">End date &amp; time</label><input id="betweenEnd" type="datetime-local" step="60" value="2026-11-27T17:00"></div>
+      <div class="field"><label for="betweenStart">Start date &amp; time</label><input id="betweenStart" type="datetime-local" step="60" value="2026-11-30T09:00"></div>
+      <div class="field"><label for="betweenEnd">End date &amp; time</label><input id="betweenEnd" type="datetime-local" step="60" value="2026-12-04T17:00"></div>
     </div>
     <div class="actions"><button class="primary" id="calculateBetween" type="button">Calculate business hours</button></div>
   </div>
@@ -158,7 +164,12 @@
     <tbody id="scheduleBody"></tbody>
   </table>
   </div>
-  <p class="schedule-help tiny-note">Example split shift: 09:00–13:00 and 14:00–17:00. Keep the end after the start.</p>
+  <div class="weekly-summary" aria-live="polite">
+    <div><span>Weekly scheduled hours</span><strong id="weeklyTotalHours">40 hours</strong></div>
+    <div><span>Days open</span><strong id="weeklyOpenDays">5 of 7</strong></div>
+    <p class="tiny-note">Recurring weekly schedule total, before public-holiday closures. Overnight shifts count by their full scheduled duration.</p>
+  </div>
+  <p class="schedule-help tiny-note">Example split shift: 09:00–13:00 and 14:00–17:00. A closing time earlier than its start continues into the next day.</p>
 </aside>
 </div>
 
@@ -250,6 +261,7 @@
 
 <script>
 
+
 (function(){
   'use strict';
   const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
@@ -290,9 +302,25 @@
   }
   function dateTimeText(epoch,zone){return new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short',timeZone:zone}).format(new Date(epoch));}
   function dateTimeInputText(epoch,zone){const p=partsAt(epoch,zone);return isoDate(p.y,p.m,p.d)+'T'+pad(p.h)+':'+pad(p.mi);}
-  function minutesPretty(total){const h=Math.floor(total/60),m=total%60;return h+' hour'+(h===1?'':'s')+(m?' '+m+' minute'+(m===1?'':'s'):'');}
+  function minutesPretty(total){if(total===0)return '0 minutes';const h=Math.floor(total/60),m=total%60;return h+' hour'+(h===1?'':'s')+(m?' '+m+' minute'+(m===1?'':'s'):'');}
   function elapsedText(total){const mins=Math.max(0,Math.round(total)),days=Math.floor(mins/1440),rem=mins%1440,h=Math.floor(rem/60),m=rem%60,bits=[];if(days)bits.push(days+' day'+(days===1?'':'s'));if(h)bits.push(h+' hour'+(h===1?'':'s'));if(m||!bits.length)bits.push(m+' minute'+(m===1?'':'s'));return bits.join(' ');}
   function scheduleData(){return DAYS.map((name,i)=>{const enabled=$('day-'+i+'-enabled').checked,fields=[[$('day-'+i+'-start1').value,$('day-'+i+'-end1').value],[$('day-'+i+'-start2').value,$('day-'+i+'-end2').value]],incomplete=fields.some(pair=>Boolean(pair[0])!==Boolean(pair[1])),intervals=fields.map(pair=>[timeMinutes(pair[0]),timeMinutes(pair[1])]).filter(pair=>pair[0]!==null&&pair[1]!==null);return {name,enabled,incomplete,intervals};});}
+  function updateWeeklySummary(){
+    let total=0,openDays=0;
+    scheduleData().forEach(day=>{
+      if(!day.enabled)return;
+      let minutes=0;
+      day.intervals.forEach(([start,end])=>{
+        if(start===0&&end===0)minutes+=1440;
+        else if(end>start)minutes+=end-start;
+        else if(end<start)minutes+=(1440-start)+end;
+      });
+      if(minutes>0)openDays++;
+      total+=minutes;
+    });
+    $('weeklyTotalHours').textContent=minutesPretty(total);
+    $('weeklyOpenDays').textContent=openDays+' of 7';
+  }
   function holidayData(){const tokens=$('holidayDates').value.split(/[\s,;]+/).map(s=>s.trim()).filter(Boolean),manual=new Set(),invalid=[];tokens.forEach(s=>{const p=parseDateOnly(s);if(p)manual.add(isoDate(p.y,p.m,p.d));else invalid.push(s);});return {set:new Set([...manual,...state.autoHolidays.keys()]),manual,invalid,names:state.holidayNames};}
   function intervalSegments(pair){const s=pair[0],e=pair[1];if(s===0&&e===0)return [[0,1440]];if(e>s)return [[s,e]];if(e<s)return [[s,1440],[0,e]];return [];}
   function overlaps(a,b){return Math.max(a[0],b[0])<Math.min(a[1],b[1]);}
@@ -403,14 +431,14 @@
     const years=holidayYears();if(!years){$('countryHolidayStatus').textContent='This selection spans more than ten calendar years. Add closure dates manually or narrow the date range.';holidaysStatus();return;}
     try{
       const all=await Promise.all(years.map(year=>fetchHolidayYear(country,year)));if(request!==state.holidayRequest)return;
-      all.flat().forEach(item=>{const date=String(item.date||'');if(!parseDateOnly(date))return;const national=item.nationalHoliday===true,regional=region&&region.startsWith(country+'-')&&Array.isArray(item.subdivisionCodes)&&item.subdivisionCodes.map(x=>String(x).toUpperCase()).includes(region),types=Array.isArray(item.types)?item.types:[],relevantType=!types.length||types.includes('Public')||types.includes('Bank');if((national||regional)&&relevantType){state.autoHolidays.set(date,item.name||item.localName||'Public holiday');state.holidayNames.set(date,(item.name||item.localName||'Public holiday')+' (public holiday)');}});
+      all.flat().forEach(item=>{const date=String(item.date||'');if(!parseDateOnly(date))return;const national=item.nationalHoliday===true,regional=region&&region.startsWith(country+'-')&&Array.isArray(item.subdivisionCodes)&&item.subdivisionCodes.map(x=>String(x).toUpperCase()).includes(region),types=Array.isArray(item.holidayTypes)?item.holidayTypes:[],relevantType=types.includes('Public')||types.includes('Bank');if((national||regional)&&relevantType){state.autoHolidays.set(date,item.name||item.localName||'Public holiday');state.holidayNames.set(date,(item.name||item.localName||'Public holiday')+' (public holiday)');}});
       $('countryHolidayStatus').textContent=state.autoHolidays.size+' national'+(region&&region.startsWith(country+'-')?' / selected regional':'')+' public holidays loaded for '+country+' ('+years.join(', ')+') via Nager.Date.';
       holidaysStatus();
       if(!$('betweenPanel').classList.contains('hidden')&&state.lastExport)calculateBetween();
     }catch(e){if(request!==state.holidayRequest)return;$('countryHolidayStatus').textContent='Could not load the country calendar. Manual holiday dates still work. '+(e.name==='AbortError'?'The request timed out.':'Check your connection and try again.');holidaysStatus();}
   }
   function holidaysStatus(){const data=holidayData();$('holidayStatus').textContent=data.manual.size+' manual date'+(data.manual.size===1?'':'s')+' · '+state.autoHolidays.size+' automatic date'+(state.autoHolidays.size===1?'':'s')+(data.invalid.length?' · '+data.invalid.length+' invalid entr'+(data.invalid.length===1?'y':'ies'):'');}
-  function queueHolidayLoad(){clearTimeout(state.holidayTimer);state.holidayTimer=setTimeout(()=>loadCountryHolidays(),350);}
+  function queueHolidayLoad(){state.holidayRequest++;clearTimeout(state.holidayTimer);state.holidayTimer=setTimeout(()=>loadCountryHolidays(),350);}
   function resetAll(){
     $('betweenStart').value='2026-11-23T09:00';$('betweenEnd').value='2026-11-27T17:00';$('deadlineBase').value='2026-11-27T15:00';$('deadlineOperation').value='add';$('deadlineHours').value='10';$('deadlineMinutes').value='0';$('timezoneId').value='America/New_York';$('holidayDates').value='';
     resetSchedule();$('betweenTab').click();$('resultArea').className='result-empty';$('resultArea').textContent='Enter your dates and schedule, then calculate.';$('breakdownDetails').hidden=true;$('downloadGrid').hidden=true;state.lastExport=null;state.localTimeCache.clear();state.dayBoundaryCache.clear();queueHolidayLoad();
@@ -432,8 +460,11 @@
     const body=$('scheduleBody');
     body.innerHTML=DAYS.map((name,i)=>'<tr><td><label class="day-cell"><input id="day-'+i+'-enabled" type="checkbox" '+(i<5?'checked':'')+'><span>'+name+'</span></label></td><td><div class="range-wrap"><div><span>Start</span><input id="day-'+i+'-start1" type="time" value="09:00" aria-label="'+name+' period 1 start"></div><div><span>End</span><input id="day-'+i+'-end1" type="time" value="17:00" aria-label="'+name+' period 1 end"></div></div></td><td><div class="range-wrap"><div><span>Start</span><input id="day-'+i+'-start2" type="time" aria-label="'+name+' period 2 start"></div><div><span>End</span><input id="day-'+i+'-end2" type="time" aria-label="'+name+' period 2 end"></div></div></td></tr>').join('');
   }
-  buildSchedule();calculateBetween();holidaysStatus();queueHolidayLoad();
+  $('scheduleBody').addEventListener('input',updateWeeklySummary);
+  $('scheduleBody').addEventListener('change',updateWeeklySummary);
+  buildSchedule();updateWeeklySummary();calculateBetween();holidaysStatus();queueHolidayLoad();
 })();
+
 </script>
 
 <style id="tool-header-search-style">.tool-header-empty{padding:8px 10px;color:#687b92;font-size:13px}
