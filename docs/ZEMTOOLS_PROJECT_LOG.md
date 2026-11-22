@@ -3986,3 +3986,35 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - Public CI mirror branch ci/time-calculator-parity-2026-11-22 has now been synced to the above four files. New CI run should cover Days support, updated mobile grid, DST fall-back and independent date panel reset tests. The previous Foundation run #27 succeeded completely; run #28 on the earlier CSS/DST test head was still finishing when this update was made. Do not infer final validation for these newest day-field changes until the new run finishes.
 - Latest private feature preview deployment is queued for source SHA 8b8748198f3dceedd2b91b2fe23f1360251c9c32; final deployment status must be confirmed before sharing its URL as the final current preview.
 - Keep private PR #124 open/draft; public mirror PR #3 is CI-only and must not be merged into public main. No production main change or production deployment has been made.
+
+
+## Time Calculator parity implementation — final verified checkpoint (22 November 2026)
+
+### Implemented on isolated feature branch
+- Added **Work Hours**: 12/24-hour clock input, overnight shift option, break-minute deduction, optional nearest 5/6/15-minute rounding, and gross/break/net/decimal-hour outputs.
+- Added **Date & Time**: elapsed duration between local date-time values and adding/subtracting duration from a local date-time. Device/browser local time zone is used; invalid local DST-gap times are rejected; fall-back repeated times follow browser Date resolution; one day in offsets means 24 elapsed hours. No cross-zone conversion or workday/holiday counting.
+- Added **Time Expression**: safe non-eval parser with day/week/hour/minute/second duration units; addition/subtraction; scalar multiplication/division; selectable seconds/minutes/hours/days output. Weeks are 7 days; calendar months/years are excluded.
+- Extended the original clock-only **Add/Subtract** mode with an explicit Days input and clear multi-day earlier/later labels. Preserved Hours, Minutes and Seconds and the original result-object shape for compatibility.
+- Preserved the original three modes: clock-duration/overnight, clock add/subtract and multiple-duration add/subtract.
+- Updated mobile layouts, explanations, worked examples and FAQs. Preserved title, meta description, canonical, social metadata and PR #114 snippet observation hold.
+
+### Final automated validation
+- Public mirror Foundation Check run **#33 / 44977128618**: **success**.
+- Dedicated Time Calculator Playwright browser suite: **30 passed, 0 failed**.
+- Sitewide responsive/navigation audit: **99/99 passed** across mobile, tablet and desktop.
+- All other Foundation Check unit/browser steps completed successfully.
+- Coverage includes: original mode regressions, day-based clock offsets, overnight Work Hours, break validation, rounding, 12/24-hour switching, spring-forward and fall-back DST intervals, nonexistent local times, date-range reset isolation, expression precedence and scalar math, division-by-zero rejection, code-like input rejection, six-tab mobile fit and no horizontal overflow in new panels.
+- First validation attempts exposed compatibility/test-harness issues (optional days result property changed an exact legacy result shape; the new browser regex was over-escaped). Both were corrected, and the final complete Foundation run passed. No calculation logic was changed to hide those test failures.
+
+### Preview and production safety
+- Latest confirmed Cloudflare Pages preview at this checkpoint: https://4a9ac6df.zemtools-live.pages.dev/time-calculator/
+- Preview deployment ID: 4a9ac6df-5e7f-481a-8324-914e185cb93f; source commit: 3ce0c1cb2c2311fdd304ecce7b396062fc10bbd0; stage deploy/success; environment preview.
+- Private implementation PR **#124** remains open and draft: https://github.com/saqibali49005-ship-it/utility-platform/pull/124. It is not merged.
+- Public mirror CI-only PR **#3** is closed without merging after successful Foundation run #33. Public main was not changed by the CI mirror.
+- Verified Cloudflare Pages production branch is main; production remains on the prior main deployment SHA ae31816825e7033e9382125d78737d6cb0e6edee. Main Time Calculator source blobs remain unchanged at HTML 99cb4fe63c487925d94c40c4373cbe3ca99fa3e6 and engine 57eb672ec841eea776f7a6ddb2b5c6c03fbe69c1.
+- No production merge, canonical site modification or production deployment has been performed.
+
+### Remaining verification limits / approval gate
+- User-provided screenshots verify only the visible mobile first-five result set. Exact current US desktop/mobile Top-10 SERP order remains unverified; no paid SERP credits were purchased. Google Top-3 ranking cannot be guaranteed by feature parity alone.
+- A separate manual screenshot inspection of the Cloudflare preview could not be completed because the connected page-screenshot service had no remaining credits and the web viewer could not access the preview URL. Automated mobile/tablet/desktop browser checks did pass; the user must review the provided preview visually.
+- **Next gate:** user reviews the exact isolated preview on their phone and desktop and explicitly approves before PR #124 can be merged or production can be deployed.
