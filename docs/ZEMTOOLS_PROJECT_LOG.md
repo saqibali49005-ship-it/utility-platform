@@ -4931,3 +4931,41 @@ Before any material recommendation or implementation, explicitly assess:
 - No AdSense approval or timing promise. The goal is to reduce controllable low-value-content risks and build a genuinely useful publisher product.
 
 **Checkpoint:** Original screenshot re-opened and exact wording cross-checked; mandatory pre-decision gate appended to the canonical master log. No website code, page, monetization setting, review submission or deployment changed.
+
+## 2026-11-23 — RULE GREEN: mandatory research-alignment checkpoint and user-approval protocol
+
+### User's explicit standing instruction
+- The command **`RULE GREEN`** is the short name for the complete ZemTools decision framework established through the AdSense rejection review and subsequent research.
+- Apply it to **every new task, continuation, old/in-progress task, recommendation, implementation, review and release checkpoint**. This is a standing rule; the user must not need to repeat it.
+- Before granting a task the go-ahead or recommending the next action, read this canonical log and apply the complete evidence base already recorded here: the exact AdSense rejection screenshot, Google's stated quality expectations and relevant policy guidance, positive/monetized or recovered website case studies, rejected/pending website case studies, ZemTools source review, and verified first-party GSC/GA4 evidence.
+- The user does not need to resend the same AdSense rejection screenshot for every task. Reopen the stored original when required; ask for a fresh screenshot only if the site status/reason has changed or the original is no longer accessible.
+
+### What RULE GREEN means
+A checkpoint is aligned with RULE GREEN only when the assistant has considered and documented, as relevant to the task:
+
+1. **Google's exact rejection reason and criteria:** The site-level reason is **Low-value content**. Evaluate all three stated expectations together:
+   - authentic, high-quality information, tools or services;
+   - ongoing curation and structure;
+   - genuine user interest that supports a commercial advertising partnership.
+   Do not invent a page-count, word-count, traffic, domain-authority or other numeric threshold that the screenshot does not state.
+2. **Research and case-study evidence:** Use the monetized/recovered and rejected/pending website analyses as comparative case studies and hypotheses, not proof of Google's private reasoning or a guarantee that copying a reported change will work. Distinguish owners' claims, observed website features, verified facts and unknowns.
+3. **ZemTools' own evidence:** Consult relevant site/source state, current non-Pakistan GSC and canonical-domain GA4 data, competitor/search-intent evidence, tests and user feedback. Respect the standing analytics exclusion of Pakistan and exclude preview/review hosts from canonical audience reporting. State time windows and sample-size limits; call weak or missing data inconclusive rather than inventing demand or user interest.
+4. **Authentic user and publisher value:** Confirm the work solves a real, distinct task, provides correct and testable utility, fits ZemTools' coherent purpose, can be maintained, and gives users a genuine reason to visit or return. Do not add generic tools, filler text, FAQs, pages, features or category clusters merely to increase quantity.
+5. **Alternatives and risk:** Compare the smallest useful action with other viable choices, including merge, reposition, retain, retire or no action where relevant. Identify policy, SEO, UX, technical, privacy, safety, maintenance, measurement and opportunity-cost risks. Keep verified facts, hypotheses and unknowns separate.
+6. **Execution discipline:** Define the scope and acceptance criteria; avoid repeating completed work; preserve benchmark freezes; audit before coding; use an isolated branch/PR or preview; test and inspect desktop/mobile as relevant; record blockers and rollback considerations. **Never change Production or submit an AdSense review without the user's explicit approval.** Do not imply approval or deployment is guaranteed.
+
+### Checkpoint reporting — mandatory use of the exact phrase
+- At the end of **every meaningful task/checkpoint message**, write the exact marker **`RULE GREEN`** only when the available evidence supports that the work/recommendation remains aligned with this framework.
+- The marker means: “The relevant AdSense screenshot criteria, accumulated research, first-party evidence, user-value test and safe-work rules were considered for this checkpoint; no known unresolved blocker currently makes the proposed next step misaligned.”
+- The marker is **not** a guarantee of AdSense approval, rankings, traffic, revenue, correctness beyond tests actually run, or completion of work not yet verified.
+- If any material criterion fails, evidence is missing, a decision remains uncertain, or a blocker exists, **do not write RULE GREEN**. Clearly state what failed or remains unknown and what evidence/action is needed before permission can be recommended.
+- Do not append the marker mechanically to casual conversation or unrelated topics; it is required for ZemTools work and its meaningful checkpoints. Never use it to disguise uncertainty or to suggest the entire website is policy-approved.
+- When the user asks whether a proposed next task is permitted, the assistant must make the evidence-based decision itself: recommend proceeding only when the relevant gate passes; otherwise pause, explain the blocker and suggest the smallest responsible next step. A user saying “Go” does not waive the preview/approval and production safety rules.
+
+### Relationship to existing instructions
+- RULE GREEN supplements and reinforces `ZT-CORE-2026`, DEEP-THINK ALWAYS, the mandatory AdSense rejection screenshot gate, analytics exclusions, evidence-led tool triage, benchmark freezes, and the PR/preview/user-approval workflow. It does not replace or weaken any of them.
+- Continue maintaining this same canonical master log. Do not create a competing project-memory file.
+- The master log and original screenshot remain the durable sources of truth; conversational repetition alone is not a substitute for recording meaningful new evidence and completed work.
+
+**Checkpoint:** RULE GREEN protocol recorded in the canonical project log. This documentation-only change does not modify website source, live pages, analytics settings, AdSense settings, DNS or Production deployment.
+
