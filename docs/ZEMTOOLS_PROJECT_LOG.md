@@ -5004,3 +5004,42 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 
 ### RULE GREEN checkpoint status
 - Not issued for this audit. The portfolio decisions are recommendations rather than approved changes; the text-cluster migration is not yet designed/validated; and complete crawl, Lighthouse and sitewide rendered QA evidence is unavailable. Reassess RULE GREEN only after the relevant gates are closed.
+
+## 2026-11-23 — RULE GREEN reinspection and immediate catalog-integrity decision
+
+### Mandatory decision lens rechecked
+- Re-read the canonical ZT-CORE-2026 master instructions, RULE GREEN protocol, mandatory AdSense screenshot gate, positive/recovered and rejected/pending case-study cohort, latest portfolio audit and current source decisions.
+- Re-opened the stored original AdSense review screenshot (1000097453.jpg). It still shows ownership verified; site not ready; policy violation Low-value content; and the three expectations together: authentic, high-quality information/tools/services; ongoing curation and structure; genuine user interest supporting a commercial advertising partnership. It names no offending URL or numeric traffic, page-count, word-count or authority threshold.
+- Case studies remain directional hypotheses only: high tool/page counts and owner-reported traffic did not guarantee approval (ToollyX, ToolNJoy, AI Metadata Cleaner); Numora and Child Support Calculator AU reported eventual approval after rejection, but exact causal fixes are not independently established; Eri-Tech's reported re-review was pending.
+
+### Fresh source and live-site verification
+- Private main-branch tools-data.js contains 25 public browser-based tools: Math & Science 5, Home & Construction 10, Digital & Developer 8, Energy & Electrical 2. Sitemap contains those 25 tool routes plus the Sod Staple Spacing Guide.
+- Homepage static fallback still says Math & Science has 3 tools although its category page lists 5 and includes Sourdough.
+- All Tools fallback still says 24 tools; CollectionPage JSON-LD numberOfItems is 24 and its fallback list omits Sourdough. Central registry and sitemap contain 25. This is a confirmed curation/discovery/schema consistency defect. JavaScript runtime and no-JavaScript behavior still need preview regression; do not assume every interactive visitor sees the fallback discrepancy.
+- About-purpose statement remains broad across everyday, study, work, home and technical tasks. Digital & Developer category describes a sequence of text-cleaning tasks, but that alone does not prove three separate SEO pages are justified.
+- Legacy .html aliases have existing 301 rules in _redirects to clean slash URLs. GSC alias impressions are a verify-only item unless a live HTTP test reveals a broken redirect.
+
+### First-party data and limitations
+- GSC property sc-domain:zemtools.com; United States final data, 2026-08-21 through 2026-11-19: 4 clicks, 2,197 impressions, 0.18% CTR and average position 33.0 in the country aggregate.
+- US query/page detail returned 274 rows, 1,618 impressions and 0 clicks. It does not reconcile to the country aggregate; do not assign the four aggregate clicks to individual URLs.
+- Directional query/page examples: Time Calculator 708 page impressions, with exact query time calculator 549 impressions at average position 6.5 and zero clicks in the detail report; Wire Size 260 impressions, mostly low rankings; Remove Line Breaks 300 impressions, of which 284 were the ambiguous query line removal at position 87.8; Duplicate Line Remover 12 impressions; Text Cleaner no US query/page row; Gravel and Fence had small near-page-one signals but no query/page clicks in this detail. These samples do not establish no global demand or a deletion reason.
+- GA4 organic landing pages, 2026-11-11 through 2026-11-20: canonical host zemtools.com had 6 sessions (home 4, Deck Joist Blocking 1, All Tools 1), including 4 engaged sessions. Six additional sessions were on preview/review hosts and are excluded from canonical audience reporting. GA4 stream was created 2026-11-11; audience evidence is immature.
+- GA4 measurement health reports one web stream and no setup issues, but its configured default URI is https://www.zemtools.com while the site's canonical URLs use https://zemtools.com. Verify this host configuration before relying on subsequent audience reports. A purchase key event exists; successful tool-task completion tracking has not been verified.
+- Fresh read-only URL Inspection of 10 representative URLs showed Submitted and indexed with Google-selected canonical matching the declared canonical. Mobile usability was VERDICT_UNSPECIFIED, not a pass. Text-cleaning pages' last crawl dates were 2026-09-22.
+- Latest recorded crawl reached only 10 of 63 discovered URLs; 14 Lighthouse attempts returned no completed result. No sitewide performance, accessibility or full-page formula/regression pass is claimed.
+
+### Decision and next action
+- Immediate next task: a narrow Catalog Integrity Fix in an isolated branch/PR. Use tools-data.js as the only source of truth. Synchronize homepage fallback category counts, All Tools fallback list/count and CollectionPage JSON-LD. Expected values: 25 total; Math & Science 5; Home & Construction 10; Digital & Developer 8; Energy & Electrical 2; include Sourdough in All Tools fallback and schema.
+- Acceptance: no missing/duplicate catalog routes; fallback HTML, JS catalog, category counts, schema and sitemap agree; search/filter and no-JavaScript fallbacks work; regression assertion prevents count/list drift; relevant Foundation checks pass; desktop and mobile preview are inspected.
+- Keep scope limited to homepage, All Tools directory and the smallest necessary test. Do not bundle branding, About-page repositioning, new tools, text-cluster migration, visual header/footer changes or generic SEO content.
+- Do not touch the three benchmark-locked pages (Time Calculator, Wire Size Calculator, Business Hours Calculator), title/meta/snippet tests, DNS, analytics settings or AdSense settings. No production edit, merge/deploy, deletion, noindex, redirect or AdSense resubmission is authorized.
+- After the catalog fix, decide the text-cleaning cluster (Text Cleaner, Remove Line Breaks, Duplicate Line Remover) with a product/URL decision brief; it remains a low-priority consolidation/retirement candidate, not a growth priority. Preserve separate functions unless a tested replacement genuinely serves each task. Then cleanly verify GA4 www/non-www behavior and implement privacy-conscious successful-task measurement and authentic feedback only after scope, consent and storage are defined.
+- Do not add tools, generic articles, filler FAQs, or mass-delete pages. No existing tool is newly approved for deletion.
+- The earlier assistant's blanket 'Core' classification was too confident: formula, UX, tests and distinctive value have not all been independently certified across all 25 tools. Keep the wider portfolio under triage; do not claim a full tool-by-tool quality pass.
+- This first action fixes a confirmed curation/discovery defect and is small, testable and reversible. It supports the screenshot's ongoing curation/structure criterion, but does not resolve the still-uncertain genuine US user-interest criterion or the full unique-value assessment.
+
+### RULE GREEN checkpoint
+- RULE GREEN applies to recommending this one narrow catalog-integrity task because the mismatch is confirmed, the user benefit is direct, the scope can be isolated and tested, and no unresolved blocker makes this specific next step misaligned.
+- This does not mean the whole site is AdSense-ready, all tools are quality-certified, or that approval, rankings, traffic or revenue are assured. Production release and any AdSense review still require separate evidence and the user's explicit approval.
+
+**RULE GREEN**
