@@ -2750,3 +2750,17 @@ Every proposed feature must be labelled **DOABLE**, **NOT WORTH PURSUING**, or *
 - At latest status poll, 25 workflow steps had succeeded, no failed step was reported, and the dedicated Wire Size browser regression step was still `in_progress`. Its source has 88 named top-level `check()` groups. GA4 and later SEO/internal-link checks were pending. This is NOT a green CI result and does not mark A complete.
 - This run is newer/different from prior run IDs already documented. Continue from `44965444783`; do not use older runs as evidence for this exact commit. Inspect its final conclusion before claiming completion.
 - User scope remains: close C at the agreed boundary and stop adding calculator features. No merge/live action without explicit user approval.
+
+## 2026-11-22 — PR #2 A/CI ongoing verification checkpoint
+
+- Canonical plan remains this private repository's `main` branch; this entry is saved here, not in the public development repository.
+- Public development PR: [Zemtool-public- PR #2](https://github.com/saqibali49005-ship-it/Zemtool-public-/pull/2).
+- Exact PR head under validation: `a17125bfa871a7d8cd9c02b3ee53d282246a32b1`.
+- Exact GitHub Actions run: [Foundation Check #16](https://github.com/saqibali49005-ship-it/Zemtool-public-/actions/runs/44965444783).
+- Latest observed run state: job still `in_progress`; 25 of 52 workflow steps completed successfully; zero failures reported. The active step is `Run wire-size calculator browser regression tests`. GA4, SEO/internal-link checks, and the remaining sitewide browser suites have not run yet.
+- Read-only verification of the exact PR-head test source confirms 88 named top-level Wire Size browser regression checks. Each check has a 30-second guard; the workflow step has a 15-minute timeout.
+- PR file list verified: 11 changed files. No additional calculator features were added during this checkpoint.
+- A/CI is **not complete** until this exact-head workflow reaches a final conclusion. If green, record A as complete. If it fails, inspect the exact failing step/log and fix only the demonstrated CI blocker; rerun the exact-head workflow.
+- C remains closed at the user-approved scope boundary. No Southwire parity work, no new calculator features, and no electrical-code/safety certification claims.
+- PR #2 remains open and draft. No merge, production deployment, or live-site changes are authorized.
+
