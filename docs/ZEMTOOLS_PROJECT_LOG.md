@@ -4080,3 +4080,11 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - On zone change or Enter, clear timezone-specific caches, validate the IANA name, and immediately recalculate the currently active Between Dates or SLA mode. Invalid zone input now replaces any stale result with an explicit error. Reset also restores the matching timezone status.
 - Added three timezone interaction regression checks (device zone, immediate recalculate/label, invalid-zone stale-result clearing and valid-zone recovery). The expanded browser suite now has 24 checks; rerun and staging deployment verification are pending.
 - Changes remain isolated on `feature/business-hours-topic-domination-2026-11-22`; production has not been modified or deployed.
+
+### Timezone fix verification — 22 November 2026
+- Exact Business Hours Calculator page and browser test files from the private feature branch were mirrored to a CI-only public branch (PR #5; not merged).
+- Foundation Check run #36 completed successfully: all 53/53 workflow steps passed. The dedicated Business Hours Calculator browser regression step (#42) completed successfully after the expanded 24-check suite ran; no failures were reported. Timezone interaction cases (Asia/Karachi suggestions, device zone action, immediate recalculate, invalid-zone stale-result clearing and recovery) are included in that suite.
+- Sitewide responsive/navigation, SEO metadata/internal links, and the remaining sitewide browser checks in this run also completed successfully.
+- CI-only mirror PR #5 is closed without merge. Public mirror main is unchanged.
+- Latest verified Cloudflare Pages review preview: https://a0159904.zemtools-review.pages.dev/business-hours-calculator/ (deployment a0159904-dfdb-4389-ad9b-ae00017fe6f1, deploy stage success, branch head 7a56013b4bdfaf289aa3dfecaf188864b1ffc0be).
+- Private feature PR #125 remains open/draft and unmerged. Production domain, production branch, DNS and live deployments remain untouched. User review and explicit release approval are still required.
