@@ -4094,3 +4094,14 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - Options are grouped by region (Africa, America, Asia, Australia, Europe, Pacific, etc.) and populated from browser-supported IANA zones where available, with a fallback list containing Asia/Karachi and other common zones. Removed the duplicate initial option. The device-time-zone button remains and can add the device zone if the browser reports an alias not in the canonical list.
 - Active zone selection still refreshes the current calculator mode. The helper now explicitly says tap, scroll and select. Added browser checks for native select semantics, regional grouping, Asia/Karachi, device-zone action, immediate recalculation, and mobile-width selector behavior. Suite remains 24 checks; exact CI run pending.
 - Changes are isolated on feature/business-hours-topic-domination-2026-11-22. Production remains untouched.
+
+## Business Hours Calculator — native timezone picker test repair — 22 November 2026
+
+- Retrieved the complete GitHub Actions job log for public CI mirror run #37 (run ID 45051280531). The feature/calculator checks themselves passed through 21/24; exactly three checks failed because the DST tests still called Playwright `.fill('America/New_York')` against the new native `<select id="timezoneId">`. Playwright correctly rejected the fill operation; this was a stale test interaction, not an observed DST calculation failure.
+- Corrected all three DST test setup calls to use `.selectOption('America/New_York')` in both the isolated private feature branch and the temporary public CI-only mirror branch.
+- Private test-fix commit: `b29d595738fe39ea6bbf998b88e676ddaef7c020`.
+- CI mirror test-fix commit: `7cbc15edd86228495a40d88c1caf509eb7cfe3c9`.
+- The native-select tests for region grouping, Asia/Karachi, device time zone, immediate recalculation and mobile-width selection had already passed in run #37. The three DST checks have not yet been rerun after this repair; no new green result is claimed until the next exact-source CI run completes.
+- Production remains untouched. Private PR #125 is still isolated and unmerged. Public CI-only PR #6 is validation-only and must remain unmerged; close it after successful validation.
+- Search Console baseline (last 3 complete-ish months, 2026-08-19 to 2026-11-19): page indexed; Google-selected canonical matches the declared canonical; Google last crawled 2026-11-09; page has 7 impressions, 0 clicks, with query averages including “business hours calculator” position 37 and “workday calculator” position 5. These data reflect the existing live page before this staged update and must not be described as post-release results.
+- Remaining gates: rerun exact-source business-hours browser suite and full Foundation workflow; perform mobile/desktop Lighthouse/Core Web Vitals and current SERP comparison. No Top-3 outcome is claimed; production release requires the user's explicit approval.
