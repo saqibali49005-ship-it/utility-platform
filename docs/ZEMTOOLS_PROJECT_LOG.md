@@ -4032,3 +4032,18 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - Production branch `main`, canonical ZemTools site and production deployment remain unchanged.
 - Visual review limitation: automated mobile/tablet/desktop browser regressions passed, but a separate manual preview screenshot could not be retrieved because the connected screenshot service ran out of credits and the web viewer could not access the preview host. The user should inspect the preview visually on their phone and desktop.
 - **Release gate:** wait for the user to review this exact isolated preview and explicitly approve before merging PR #124 or deploying to production. Google Top-3 ranking is not guaranteed; exact US desktop/mobile Top-10 order is still not independently verified.
+
+
+## Time Calculator production release — 22 November 2026
+
+- User gave explicit production release approval. Private PR #124 was marked ready for review and squash-merged into `main`.
+- Release PR: https://github.com/saqibali49005-ship-it/utility-platform/pull/124
+- Merge commit: `a8ae729e46b6a4d8ba9886602dc31aa00f7c7d35`.
+- Cloudflare Pages project `zemtools-live` completed production deployment `6be48129-f8ca-4df1-80ad-999d9d3246f5` (short ID `6be48129`), source branch `main`, source commit above, final deploy stage `success`, alias `https://zemtools.com`.
+- Deployment manifest confirms `/time-calculator/index.html` and `/time-calculator-engine.js` are present in production.
+- Preview-vs-production asset integrity check: Time Calculator HTML hash `edbd027c49031476ce2fa09277c81a5c` and engine hash `5840b8ce6f1bc197f308699f4c11a66b` are identical in the latest successful preview deployment and production deployment.
+- Successful independent validation remains Public Mirror Foundation Check #33 (`44977128618`): overall success, 53 workflow steps; Time Calculator browser suite 30/30 and sitewide responsive/navigation audit 99/99.
+- **CI caveat:** GitHub Actions runs on the private repository for the latest PR/head and subsequent main push reported failures in Foundation Check, Cloudflare Production Deploy and Live Redirect Smoke Test. The available job records exposed no steps or logs, so the root cause could not be established from this session. The public-mirror Foundation Check #33 did pass, and the Cloudflare Pages production deployment independently completed successfully with matching preview/production asset hashes. Do not describe the private GitHub workflow runs as passing.
+- Direct browser screenshot/HTTP inspection of the production URL was unavailable in this session (web viewer returned a cache miss). Production confirmation is based on the successful Cloudflare deployment record, production alias and deployed asset manifest; the separately verified automated browser suites were run on the tested preview/CI mirror.
+- Exact current US desktop/mobile Top-10 SERP ordering remains unverified; no Google Top-3 ranking guarantee is claimed.
+- The previous preview-review gate is superseded by the user's explicit release approval and the successful production deployment above.
