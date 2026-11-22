@@ -3974,3 +3974,15 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - Isolated Cloudflare Pages preview deployment `dc3e7b54-67ca-4605-8900-01d3e03ed22a` succeeded for exact private feature-branch commit `de6f6db5598da7bcb1ca1ae962e3e7d1f389305d`. URL: https://dc3e7b54.zemtools-live.pages.dev/time-calculator/ ; stable branch alias: https://feature-time-calculator-pari.zemtools-live.pages.dev/time-calculator/ . Environment is preview. Canonical production still points to the prior main deployment; no main branch or live production deployment was changed.
 - Exact current US desktop/mobile Top-10 ranking is still unverified. User screenshots provide the visible mobile first-five result set only. No SERP credits were purchased.
 - Next gate: complete the full Foundation run, inspect final isolated preview and mobile/desktop experience, correct any proven defects, and show the exact preview for user review. Keep PR #124 open/draft and do not merge or deploy to production until user explicitly approves.
+
+ 
+## Time Calculator add/subtract day-unit parity gap — 22 November 2026
+
+- Final competitor parity recheck found one additional Calculator.net capability not previously represented in the simple clock Add/Subtract panel: an explicit Days input. Date & Time offset already accepted days, but the original clock-only Add/Subtract mode did not expose a separate day field.
+- Added a Days field (default 0) to the existing Add/Subtract mode while preserving Hours, Minutes and Seconds. The engine validates days/hours/minutes/seconds as non-negative safe integers and guards total/result overflow. Existing callers remain compatible because the new argument is optional.
+- Clock offset results now report a clear multi-day direction: next day / previous day for one day, and N days later / earlier for larger offsets.
+- Added engine unit tests and browser test for adding 1 day + 2 hours and subtracting 2 days + 1 hour. Existing tests for the original three modes remain in place.
+- Latest private source commits: engine 735d45775f639d8471e1f4ae10f7f6b40f095ddc; HTML 364c3687b6a1f03e913804acfee7202789261b3d; engine tests 3cc40576b029d8f6e3ba35886a1df24e277bc5e9; browser tests 8b8748198f3dceedd2b91b2fe23f1360251c9c32.
+- Public CI mirror branch ci/time-calculator-parity-2026-11-22 has now been synced to the above four files. New CI run should cover Days support, updated mobile grid, DST fall-back and independent date panel reset tests. The previous Foundation run #27 succeeded completely; run #28 on the earlier CSS/DST test head was still finishing when this update was made. Do not infer final validation for these newest day-field changes until the new run finishes.
+- Latest private feature preview deployment is queued for source SHA 8b8748198f3dceedd2b91b2fe23f1360251c9c32; final deployment status must be confirmed before sharing its URL as the final current preview.
+- Keep private PR #124 open/draft; public mirror PR #3 is CI-only and must not be merged into public main. No production main change or production deployment has been made.
