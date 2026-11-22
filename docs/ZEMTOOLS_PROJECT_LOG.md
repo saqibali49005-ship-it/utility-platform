@@ -3949,3 +3949,86 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - Read-back of the `zemtools-live` build config confirms production branch `main` and explicit exclusions for `docs`, `tests`, and `scripts`.
 - A direct external browser/HTTP request was unavailable in this session (web viewer could not open the site; the local container could not resolve the public hostname; Firecrawl browser credits were exhausted). This does not alter Cloudflare's successful production deployment record, but do not claim a manual page-render/browser smoke test beyond the executed Playwright CI and Cloudflare asset manifest.
 - Release checkpoint closed: PR #122 merged; main includes the live release and this verification entry.
+
+
+## Time Calculator competitor-parity build — 22 November 2026
+
+- User supplied two mobile Google screenshots for `time calculator` and mobile interface screenshots for Calculator.net Time Calculator, Calculator.net Time Duration Calculator and CalculatorSoup Hours Calculator. Visible first-five organic pages are Calculator.net Time Calculator, Calculator.net Time Duration Calculator, CalculatorSoup Hours Calculator, Redcort Software Free Timecard Calculator and timeanddate Time Calculator, with the middle result order varying across captures. These captures establish the visible mobile results only; not a fixed rank or exact US desktop Top 10.
+- Additional current competitor pages were inspected live. Calculator.net confirms d/h/m/s addition/subtraction, date-time offsets, and a +/− time expression. CalculatorSoup confirms 12/24-hour mode, break deduction, decimal hour/minute outputs and optional nearest 5/6/15-minute rounding. Omni's supporting benchmark confirms multiply/divide, mixed units, date duration and selectable result units. timeanddate confirms calendar date/time duration and optional timezone/workday controls. Full feature matrix and source URLs: `docs/research/TIME_CALCULATOR_COMPETITOR_PARITY_AUDIT_2026-11-22.md`.
+- Current production baseline was read from `main`: existing clock-duration/overnight, clock add/subtract and multiple duration add/subtract are already implemented and covered by the existing engine and Playwright tests. These features are protected from rebuild.
+- Phase 1 scope is now frozen: (1) Work Hours with explicit 12/24-hour input, optional next-day, total break minutes, optional 5/6/15-minute rounding and gross/break/net/decimal outputs; (2) Date & Time elapsed duration and date-time offset, using device local timezone with explicit DST limitations; (3) safe time expression math with d/w/h/m/s terms, +/− and scalar multiply/divide, output-unit selection. Cross-time-zone/workday counting and full payroll/week scheduling are explicitly out of scope.
+- OpenSEO paid SERP retrieval has not been repeated and no credits have been purchased/charged. Supplied screenshots plus public competitor pages are sufficient for feature planning, but exact live US desktop/mobile Top 10 ordering remains unverified.
+- New isolated branch: `feature/time-calculator-parity-2026-11-22`, created from `main`. No production branch, canonical site, snippet metadata or deployment changed.
+- CTR observation hold from PR #114 remains active: keep title, meta description, canonical and social metadata stable through the current observation period. Preserve the existing calculator modes and test suite. User approval is still required after an isolated preview before merge/deployment.
+- **Status at this log point: scope frozen; isolated implementation next. No calculator source code or deployment changed yet.**
+
+
+## Time Calculator Phase 1 parity implementation checkpoint — 22 November 2026
+
+- Implemented three new isolated modes on `feature/time-calculator-parity-2026-11-22`: (1) Work Hours with 12/24-hour clock input, next-day option, total break-minute deduction, optional nearest 5/6/15-minute start/end rounding and gross/break/net/decimal-hour outputs; (2) Date & Time with elapsed duration between local date-time values and date-time add/subtract using 24 elapsed hours per day; (3) Time Expression with a safe non-eval parser for d/w/h/m/s terms, addition/subtraction, scalar multiply/divide and selectable seconds/minutes/hours/days output.
+- Preserved existing clock-duration/overnight, clock add/subtract and multiple-duration add/subtract modes. Updated help text, examples, FAQs, method notes and mobile tab layout. Page title, meta description, canonical, social metadata and snippet observation hold are unchanged.
+- Date/time semantics are explicit: browser/device local time zone; invalid/nonexistent local times in daylight-saving gaps rejected; repeated fall-back times use the browser's Date resolution; no cross-zone conversion or workday/holiday counting. Work-hour rounding is not presented as payroll/legal compliance advice.
+- Added unit and Playwright browser coverage. First Foundation run `44976294614` passed foundation validation, catalog contract, all engine suites including the new Time Calculator engine suite, and prior browser suite cases, then failed the Time Calculator browser step due to test-only input/regex formatting. Corrected browser test values (datetime-local string format and decimal regex); did not change calculation logic for those harness failures.
+- Second public-mirror Foundation run `44976462659` is in progress. At this checkpoint, Foundation validation, catalog contract, all engine suites, report-problem layout, aspect-ratio browser, Time Calculator browser (step 20), Math & Science category browser and Home & Construction search-intent routing browser steps have passed. Remaining site-wide and tool browser checks are still running; no full Foundation pass is claimed yet.
+- Private review PR #124: https://github.com/saqibali49005-ship-it/utility-platform/pull/124 (open/draft; no merge/deployment authorization). Public mirror CI-only PR #3: https://github.com/saqibali49005-ship-it/Zemtool-public-/pull/3 (not a production release PR).
+- Isolated Cloudflare Pages preview deployment `dc3e7b54-67ca-4605-8900-01d3e03ed22a` succeeded for exact private feature-branch commit `de6f6db5598da7bcb1ca1ae962e3e7d1f389305d`. URL: https://dc3e7b54.zemtools-live.pages.dev/time-calculator/ ; stable branch alias: https://feature-time-calculator-pari.zemtools-live.pages.dev/time-calculator/ . Environment is preview. Canonical production still points to the prior main deployment; no main branch or live production deployment was changed.
+- Exact current US desktop/mobile Top-10 ranking is still unverified. User screenshots provide the visible mobile first-five result set only. No SERP credits were purchased.
+- Next gate: complete the full Foundation run, inspect final isolated preview and mobile/desktop experience, correct any proven defects, and show the exact preview for user review. Keep PR #124 open/draft and do not merge or deploy to production until user explicitly approves.
+
+ 
+## Time Calculator add/subtract day-unit parity gap — 22 November 2026
+
+- Final competitor parity recheck found one additional Calculator.net capability not previously represented in the simple clock Add/Subtract panel: an explicit Days input. Date & Time offset already accepted days, but the original clock-only Add/Subtract mode did not expose a separate day field.
+- Added a Days field (default 0) to the existing Add/Subtract mode while preserving Hours, Minutes and Seconds. The engine validates days/hours/minutes/seconds as non-negative safe integers and guards total/result overflow. Existing callers remain compatible because the new argument is optional.
+- Clock offset results now report a clear multi-day direction: next day / previous day for one day, and N days later / earlier for larger offsets.
+- Added engine unit tests and browser test for adding 1 day + 2 hours and subtracting 2 days + 1 hour. Existing tests for the original three modes remain in place.
+- Latest private source commits: engine 735d45775f639d8471e1f4ae10f7f6b40f095ddc; HTML 364c3687b6a1f03e913804acfee7202789261b3d; engine tests 3cc40576b029d8f6e3ba35886a1df24e277bc5e9; browser tests 8b8748198f3dceedd2b91b2fe23f1360251c9c32.
+- Public CI mirror branch ci/time-calculator-parity-2026-11-22 has now been synced to the above four files. New CI run should cover Days support, updated mobile grid, DST fall-back and independent date panel reset tests. The previous Foundation run #27 succeeded completely; run #28 on the earlier CSS/DST test head was still finishing when this update was made. Do not infer final validation for these newest day-field changes until the new run finishes.
+- Latest private feature preview deployment is queued for source SHA 8b8748198f3dceedd2b91b2fe23f1360251c9c32; final deployment status must be confirmed before sharing its URL as the final current preview.
+- Keep private PR #124 open/draft; public mirror PR #3 is CI-only and must not be merged into public main. No production main change or production deployment has been made.
+
+
+## Time Calculator parity implementation — final verified checkpoint (22 November 2026)
+
+### Implemented on isolated feature branch
+- Added **Work Hours**: 12/24-hour clock input, overnight shift option, break-minute deduction, optional nearest 5/6/15-minute rounding, and gross/break/net/decimal-hour outputs.
+- Added **Date & Time**: elapsed duration between local date-time values and adding/subtracting duration from a local date-time. Device/browser local time zone is used; invalid local DST-gap times are rejected; fall-back repeated times follow browser Date resolution; one day in offsets means 24 elapsed hours. No cross-zone conversion or workday/holiday counting.
+- Added **Time Expression**: safe non-eval parser with day/week/hour/minute/second duration units; addition/subtraction; scalar multiplication/division; selectable seconds/minutes/hours/days output. Weeks are 7 days; calendar months/years are excluded.
+- Extended the original clock-only **Add/Subtract** mode with an explicit Days input and clear multi-day earlier/later labels. Preserved Hours, Minutes and Seconds and the original result-object shape for compatibility.
+- Preserved the original three modes: clock-duration/overnight, clock add/subtract and multiple-duration add/subtract.
+- Updated mobile layouts, explanations, worked examples and FAQs. Preserved title, meta description, canonical, social metadata and PR #114 snippet observation hold.
+
+### Final automated validation
+- Public mirror Foundation Check run **#33 / 44977128618**: **success**.
+- Dedicated Time Calculator Playwright browser suite: **30 passed, 0 failed**.
+- Sitewide responsive/navigation audit: **99/99 passed** across mobile, tablet and desktop.
+- All other Foundation Check unit/browser steps completed successfully.
+- Coverage includes: original mode regressions, day-based clock offsets, overnight Work Hours, break validation, rounding, 12/24-hour switching, spring-forward and fall-back DST intervals, nonexistent local times, date-range reset isolation, expression precedence and scalar math, division-by-zero rejection, code-like input rejection, six-tab mobile fit and no horizontal overflow in new panels.
+- First validation attempts exposed compatibility/test-harness issues (optional days result property changed an exact legacy result shape; the new browser regex was over-escaped). Both were corrected, and the final complete Foundation run passed. No calculation logic was changed to hide those test failures.
+
+### Preview and production safety
+- Latest confirmed Cloudflare Pages preview at this checkpoint: https://4a9ac6df.zemtools-live.pages.dev/time-calculator/
+- Preview deployment ID: 4a9ac6df-5e7f-481a-8324-914e185cb93f; source commit: 3ce0c1cb2c2311fdd304ecce7b396062fc10bbd0; stage deploy/success; environment preview.
+- Private implementation PR **#124** remains open and draft: https://github.com/saqibali49005-ship-it/utility-platform/pull/124. It is not merged.
+- Public mirror CI-only PR **#3** is closed without merging after successful Foundation run #33. Public main was not changed by the CI mirror.
+- Verified Cloudflare Pages production branch is main; production remains on the prior main deployment SHA ae31816825e7033e9382125d78737d6cb0e6edee. Main Time Calculator source blobs remain unchanged at HTML 99cb4fe63c487925d94c40c4373cbe3ca99fa3e6 and engine 57eb672ec841eea776f7a6ddb2b5c6c03fbe69c1.
+- No production merge, canonical site modification or production deployment has been performed.
+
+### Remaining verification limits / approval gate
+- User-provided screenshots verify only the visible mobile first-five result set. Exact current US desktop/mobile Top-10 SERP order remains unverified; no paid SERP credits were purchased. Google Top-3 ranking cannot be guaranteed by feature parity alone.
+- A separate manual screenshot inspection of the Cloudflare preview could not be completed because the connected page-screenshot service had no remaining credits and the web viewer could not access the preview URL. Automated mobile/tablet/desktop browser checks did pass; the user must review the provided preview visually.
+- **Next gate:** user reviews the exact isolated preview on their phone and desktop and explicitly approves before PR #124 can be merged or production can be deployed.
+
+
+## Time Calculator preview handoff — 22 November 2026
+
+- Final run **Foundation Check #33 / 44977128618** completed with overall conclusion **SUCCESS**. All 53 workflow steps completed successfully, including Time Calculator engine and browser tests and the full suite of other tool/sitewide regression tests.
+- Final Time Calculator Playwright suite: **30/30 passed**. Sitewide responsive/navigation audit: **99/99 passed** across 33 routes and mobile/tablet/desktop viewports.
+- The latest app source in the feature branch includes Days in clock Add/Subtract, Work Hours, Date & Time and Time Expression. Title/meta/canonical/social metadata and the PR #114 CTR observation hold remain unchanged.
+- Current stable isolated preview alias: https://feature-time-calculator-pari.zemtools-live.pages.dev/time-calculator/
+- Latest confirmed Cloudflare Pages preview deployment before this log-only checkpoint: ID `5c7c162a-442d-40e4-ba30-fcd4c79faafd`, status deploy/success, environment preview, branch `feature/time-calculator-parity-2026-11-22`, source commit `c3a57175e6be68806163db59b711cdffa513f3e2`. The stable branch alias points to this preview. A subsequent docs-only commit may cause Cloudflare to create another preview deployment; application source files remain unchanged.
+- Private PR #124 description updated with the complete feature summary and final test evidence. It remains open and draft. No merge or production release has occurred.
+- Public mirror CI-only PR #3 remains closed without merge; public `main` has not been changed by the mirror workflow.
+- Production branch `main`, canonical ZemTools site and production deployment remain unchanged.
+- Visual review limitation: automated mobile/tablet/desktop browser regressions passed, but a separate manual preview screenshot could not be retrieved because the connected screenshot service ran out of credits and the web viewer could not access the preview host. The user should inspect the preview visually on their phone and desktop.
+- **Release gate:** wait for the user to review this exact isolated preview and explicitly approve before merging PR #124 or deploying to production. Google Top-3 ranking is not guaranteed; exact US desktop/mobile Top-10 order is still not independently verified.
