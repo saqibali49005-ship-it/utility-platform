@@ -4320,3 +4320,40 @@ Before calling a page complete:
 - The most important current product improvement is not automatically “more content” or another round of polish. Preserve accurate tool behavior, query intent alignment, clear differentiation, strong snippets and a reliable experience. For Time, monitor zero-click/high-impression queries rather than re-running a metadata rewrite; for Wire, finish exact-source validation and keep the product's safety boundary; for Business Hours, get the enhanced preview approved and release only with permission.
 - Do not label any tool “Top-3-ready” or say it “will rank Top 10” based on these averages. GSC average position is historical/aggregated, very low-impression queries are volatile, and ranking varies. Continue using exact query × page × country × device/date windows and compare like-for-like periods.
 - No production deployment, merge, DNS change, indexing request, paid credit use or code edit was performed as part of this assessment.
+
+
+## 2026-11-23 — User confirms ranking strategy; Business Hours Calculator v1 release recommendation
+
+### Strategy confirmation
+- User explicitly confirmed that the ranking-readiness strategy saved in the previous checkpoint is the strategy ZemTools will follow going forward. Apply it to all future tools/pages: judge Top-10 potential separately from Top-3 competitive readiness; ground claims in actual query × page × country data and competitor task parity; distinguish implemented, tested, previewed, released, indexed and ranking outcomes; prioritize genuine user value and safety; use free evidence first; no ranking promises; no production release without explicit approval.
+- Do not re-open or repeat completed work unless a concrete new issue, regression, fresh data, competitor gap or user instruction justifies it.
+
+### Business Hours Calculator — release recommendation
+**Decision recommendation: feature-freeze the current enhanced version and prepare for v1 release; do not add another feature batch before launch.** This is a recommendation only. It is not user authorization to merge or deploy.
+
+Reasoning:
+- The enhanced calculator already addresses a substantial specialist business-time task: custom/split/overnight schedules, configurable time zone and daylight-saving validation, regional/national holidays, date-specific closures and special openings, forward/backward business-hour deadlines, multiple on-hold pauses with overlap-only deduction, daily breakdown and TXT/CSV exports.
+- Exact recorded browser regression for the enhanced feature source is **38/38 passed**. The corresponding validation-only public CI Foundation workflow recorded **53/53 successful steps**. These are strong implementation checks, not a guarantee of zero defects or proof of ranking.
+- Fresh competitor review on 2026-11-23: FreeToolCabin's business-hours calculator covers custom weekday schedules, a lunch break, holidays and decimal/workday outputs (https://freetoolcabin.com/business-hours-calculator/). DueCraft's business-hours/SLA tools additionally expose SLA breach status, response/resolution milestones, timeline/audit views, rounding policies, separate SLA workflows and signed sharing (https://duecrafttools.com/tools/business-hours-calculator/ and https://duecrafttools.com/tools/sla-business-hours-calculator/).
+- These DueCraft workflows are genuine future differentiation opportunities, but they represent a broader SLA operations product, not essential missing pieces for the current promised “business hours between dates + business-hours deadline” calculator. Adding all of them now would expand scope, increase validation burden and risk delaying a useful v1. Do not try to replicate every DueCraft module before launch.
+- Keep the current accurate scope statement and avoid marketing the tool as a complete ticketing/SLA management platform. Do not claim automated breach decisions, response/resolution chains, milestone plans, authoritative contract interpretation or an audit-grade signed report when those features are not implemented.
+
+### Current release gates and limitations
+- Last recorded private feature PR is **#125, draft/open/unmerged** on `feature/business-hours-topic-domination-2026-11-22`; changed files are page source, this canonical log and browser regression tests.
+- Latest feature-branch page source blob: `8522cbb41628d7d0ca9f1b0554132ff7979a60b8`; browser-test blob: `c3d175706e3b480934c0b62edf83eeb5319de894`; 38 browser checks present.
+- The latest logged private Actions attempts, Foundation run `45060131080` and Cloudflare workflow run `45060131022`, failed before any job steps were exposed/executed (jobs returned `steps: null`, no logs; deployment jobs skipped). Treat this as an unresolved private runner/workflow infrastructure blocker; do not call it a calculator test failure and do not represent those private runs as green.
+- The exact page/test source had already been mirrored to the separate public validation-only PR #7 and its Foundation Check #52 passed **53/53 workflow steps** and the Business Hours suite passed **38/38**. Public PR #7 is CI-only and must never be merged; preserve exact-source parity if using this evidence.
+- Last recorded isolated review preview for the then-current page source was `https://bae7d83a.zemtools-review.pages.dev/business-hours-calculator/` (preview only). The source page blob is unchanged by this log-only checkpoint; nevertheless, confirm/reopen the latest available isolated preview at the user-review gate. The public web fetch was not accessible in the independent web reader during this assessment, so do not claim a fresh visual browser inspection from that fetch.
+- GSC still describes the prior live version: 2026-08-19 to 2026-11-19 US-only data showed 6 page impressions, average position 32.2, and only 4 exact-query impressions for “business hours calculator” at average position 37. The current enhanced feature branch is not live and those rankings must not be attributed to it.
+- Google URL Inspection previously reported the live page indexed, but its last crawl was 2026-11-09, before the enhanced feature work. New version crawl/indexing is unverified until it is deployed and Google recrawls it.
+- Lighthouse/PageSpeed/Core Web Vitals remain unverified in this review. Do not invent or infer a score.
+
+### Next sequence
+1. Keep the feature scope frozen. Do not add breach status, milestone chains, timeline audit, signed sharing, or separate SLA modes before v1.
+2. Reconfirm the latest preview visually and ask the user to approve the content/functionality.
+3. Resolve the private Actions runner blocker or document a safe, explicit release validation route using the exact-source independent CI result. Never mark private CI green when it did not execute.
+4. After the user explicitly authorizes release, re-check exact branch/PR head, source/test parity and release configuration; then release through the approved path only.
+5. Post-release, verify the canonical live page, headers/robots, selected Google canonical, key calculator flows and mobile layout; only then consider one recrawl/indexing request. Measure post-crawl US-only GSC performance after sufficient data accumulates.
+6. Revisit advanced SLA features later only if real search demand, user feedback or product strategy justifies a distinct scope/URL. Avoid scope creep and avoid duplicating competing products feature-for-feature.
+
+**User approval status:** The user asked for a recommendation; no “live kar do” approval has been given in this turn. Production main, live URL, DNS and deployment remain untouched.
