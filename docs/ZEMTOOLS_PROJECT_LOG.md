@@ -4969,3 +4969,38 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 
 **Checkpoint:** RULE GREEN protocol recorded in the canonical project log. This documentation-only change does not modify website source, live pages, analytics settings, AdSense settings, DNS or Production deployment.
 
+
+## 2026-11-23 — Read-only sitewide portfolio and AdSense-quality audit
+
+### Scope, source and limits
+- Re-read this canonical master log and reviewed the private main-branch tools-data.js, sitemap, homepage, All Tools directory, all four category pages, About/Contact/Privacy/Terms, the text-cleanup cluster, Sod Staple guide, and all 25 tool-page HTML sources. This is a source-level portfolio/content review, not a full independent formula or rendered visual QA of every control.
+- Read-only Google Search Console URL Inspection checked all 25 catalog tool URLs: 25/25 Submitted and indexed, robots allowed, fetch successful, and Google-selected canonical matched the declared canonical. The mobile usability verdict was VERDICT_UNSPECIFIED for all; do not describe this as a mobile-usability pass.
+- Pakistan-excluded GSC, 2026-08-23 to 2026-11-20: USA query × page report returned 282 rows, 1,642 impressions and 0 clicks. USA page report for 2026-10-24 to 2026-11-20 returned 1,192 impressions and 0 clicks. Time Calculator was the largest USA visibility cluster; exact time calculator had 549 impressions at average position 6.5 in the three-month query/page report, but no clicks. These are search visibility figures, not users or completed tool tasks. Small samples and absent rows do not prove no demand.
+- GA4 organic data is immature (stream created Nov 11). The Nov 17–20 organic overview returned 4 sessions / 2 active users / 2 engaged sessions, with production-host landing rows only for homepage in that short window. Do not treat this as proof of retention or as a mature audience study.
+- Latest crawl ded7c2bb-908f-47f8-87d8-4370c86cf969 crawled only 10 of 63 discovered URLs; 53 were not crawled. Fourteen Lighthouse checks failed to produce results (0 completed); no sitewide performance/accessibility score is available. No paid SEO/crawl credits were used.
+
+### Confirmed source findings
+- Main-branch catalog contains 25 public tools: Math & Science 5, Home & Construction 10, Digital & Developer 8, Energy & Electrical 2. Sitemap includes 25 tool routes plus the Sod Staple Spacing Guide.
+- All Tools static fallback and CollectionPage JSON-LD say 24 tools and omit Sourdough; the central registry and Math & Science category include Sourdough. Homepage static fallback says Math & Science has 3 tools instead of 5 (other category counts match). JavaScript runtime uses the central catalog, but fallback HTML and schema have drifted.
+- The Digital & Developer category already explains overlapping work between Text Cleaner, Remove Line Breaks and Duplicate Line Remover. Text Cleaner overlaps the line-cleanup and duplicate-removal capabilities; Remove Line Breaks and Duplicate Line Remover also have distinct modes users may still need. This supports investigating one Text Cleanup Workspace, not deleting capabilities before the consolidated workflow replaces them.
+- The About page gives a baseline purpose, privacy and limitation statement, but does not yet describe a verifiable calculation-source, test, correction or update process in a sufficiently concrete way.
+- Search on homepage/directory uses a substring match against title, description, category and keyword array, then shows the first six catalog matches. Relevance ranking is not implemented at this matching stage.
+- Sourdough meta description measured 165 characters in the latest 10-page crawl; minor snippet tidy-up only, not an AdSense diagnosis. Search Console detected breadcrumb rich results but at least inspected examples contained an Unnamed item; inspect shared breadcrumb item naming rather than assuming a ranking issue.
+
+### Portfolio decision — recommendations, not executed changes
+- Keep the distinct task-focused tools: Sourdough, Tea Outturn, Raised Bed Soil, Mulch, Spreader Calibration, Aspect Ratio, Business Hours, Paver Edge Restraint, Deck Joist Blocking, Sod Staple, Find & Replace, Word Counter, Case Converter, Conduit Fill, Wire Size, Paint, Fence, Gravel, UUID, Pilot Hole, Time and Significant Figures.
+- Keep the Sod Staple Spacing Guide as a directly useful companion to the Sod Staple Calculator. Keep Time vs Business Hours and Wire Size vs Conduit Fill separate: each pair solves different stages/intents.
+- Treat Aspect Ratio, UUID, Word Counter, Case Converter, Find & Replace and Paint as low-investment maintenance utilities unless stronger user evidence appears; commodity status or low impressions alone is not deletion evidence.
+- Preferred consolidation candidate: investigate Text Cleaner, Remove Line Breaks and Duplicate Line Remover as one Text Cleanup Workspace with separate modes and an actual ordered cleanup workflow. Preserve every distinct function; evaluate query intent and route migration before selecting a canonical URL. No merge, deletion, redirect, noindex or URL change is authorized or performed.
+- No other tool is approved for deletion from this audit. In particular, do not mass-delete low-impression pages or reopen benchmark-locked pages for generic optimization.
+
+### Priority order and release gate
+1. Synchronize homepage and All Tools static fallbacks, category counts and directory JSON-LD from the single central catalog.
+2. Prepare a Text Cleanup Workspace product brief and feature/URL migration plan; only build it in an isolated branch after the replacement scope is approved.
+3. Improve search suggestion relevance; separately instrument genuine successful task completion (not button-click intent) without transmitting form values.
+4. Document the real methodology, source selection, formula assumptions, tests, known limits and correction process; do not invent expert credentials or unperformed reviews.
+5. Complete a free, representative desktop/mobile rendered QA and formula/regression pass before any AdSense resubmission. Full crawl/Lighthouse evidence remains unavailable in this checkpoint.
+- No production code, pages, ads configuration, analytics configuration, redirects, index directives or AdSense review submission were changed. These are audit recommendations only; explicit user approval remains required for implementation/release.
+
+### RULE GREEN checkpoint status
+- Not issued for this audit. The portfolio decisions are recommendations rather than approved changes; the text-cluster migration is not yet designed/validated; and complete crawl, Lighthouse and sitewide rendered QA evidence is unavailable. Reassess RULE GREEN only after the relevant gates are closed.
