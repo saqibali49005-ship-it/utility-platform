@@ -2764,3 +2764,12 @@ Every proposed feature must be labelled **DOABLE**, **NOT WORTH PURSUING**, or *
 - C remains closed at the user-approved scope boundary. No Southwire parity work, no new calculator features, and no electrical-code/safety certification claims.
 - PR #2 remains open and draft. No merge, production deployment, or live-site changes are authorized.
 
+## 2026-11-22 — Wire Size test-source identity confirmed against last completed CI
+
+- Compared the exact PR #2 current head `a17125bfa871a7d8cd9c02b3ee53d282246a32b1` with prior CI run #15's tested head `6a6b170afaa5596c4a58090d037d9b7037c99ab9`.
+- `tests/wire-size-calculator.browser.mjs` is byte-identical by Git blob SHA on both heads: `e21974910b7852465470d40ad48d1c8ce727a639`.
+- `wire-size-calculator/index.html` is byte-identical by Git blob SHA on both heads: `0ab0ed4ba97aa532ecdd53536dee64c19be508c4`.
+- Prior completed CI #15 log proves `Wire-size browser checks: 110 passed, 0 failed`; the same run failed only at GA4 assertion `informational pages on *.pages.dev must never request the Google tag library` (actual 1, expected 0).
+- Current exact-head CI #16 includes a test-only GA4 attribution correction. At the latest poll it remained `in_progress` with 25 successful steps, zero failures, and the Wire Size browser step still active. No conclusion can yet be drawn about the GA4 correction or the remaining sitewide checks.
+- Do not alter the calculator or browser suite on this evidence; no Wire Size change is indicated. Continue waiting for the exact-head run to complete or expose a specific failure. A remains pending until the full run is green.
+
