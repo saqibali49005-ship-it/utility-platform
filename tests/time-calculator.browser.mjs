@@ -272,7 +272,7 @@ try {
     await fresh();
     await page.locator('#dateTimeTab').click();
     await page.locator('#rangeStartDateTime').fill('2026-03-07T12:00');
-    await page.locator('#rangeEndDateTime').fill('2026-03-08T12:00:00');
+    await page.locator('#rangeEndDateTime').fill('2026-03-08T12:00');
     await page.locator('#calcDateRange').click();
     const result = await page.locator('#dateRangeResult').innerText();
     assert.match(result, /23 hours/);
@@ -315,7 +315,7 @@ try {
     await page.locator('#calcExpression').click();
     const result = await page.locator('#expressionResult').innerText();
     assert.match(result, /2 days 9 hours 29 minutes 19 seconds/);
-    assert.match(result, /2\\.39536 days/);
+    assert.match(result, /2\.395359 days/);
   });
 
   await check('Expression mode supports duration multiplication and division by a scalar', async () => {
