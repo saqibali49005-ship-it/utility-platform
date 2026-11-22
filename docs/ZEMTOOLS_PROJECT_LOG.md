@@ -5072,3 +5072,52 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - **RULE GREEN is withheld for PR release** because automated Foundation tests did not execute and rendered mobile/desktop preview inspection is incomplete. These are material release gates, not cosmetic checks. No Production release is approved by this checkpoint.
 
 **Checkpoint saved:** implementation is isolated; source-level parity is verified; CI runner and visual QA blockers remain open.
+
+## 2026-11-23 — Digital utility originality and competitor triage (read-only)
+
+### Standing direction confirmed
+- The user has frozen new-tool creation. Do not create additional tools or retain a page solely to increase catalog/category count.
+- Where a current tool has no distinct task value or defendable reason to choose ZemTools, stop further investment and evaluate retirement. This remains a page-by-page decision; no mass deletion.
+
+### First-party use and search evidence
+- GSC query/page detail, property `sc-domain:zemtools.com`, Pakistan excluded, **2026-08-21 through 2026-11-19**, final data:
+  - Text Cleaner: 1 impression, 0 clicks (`online text format remover`, 1 impression, avg position 3).
+  - Remove Line Breaks: 330 impressions, 0 clicks; 289 were the ambiguous query `line removal` (avg position 87.7). Direct intent queries were much smaller: `remove line breaks` 10 impressions (avg 43.7), `line break remover` 4 (avg 62), `remove breaklines` 4 (avg 56.5), `remove line breaks online` 4 (avg 53).
+  - Duplicate Line Remover: 27 impressions, 0 clicks; exact-task queries include `remove duplicate lines online` 12 impressions (avg 9.6), `duplicate line remover online` 4 (avg 7), and `duplicate line remover tool` 3 (avg 11.7). Some early ranking visibility exists but not a click signal.
+  - Case Converter, Find & Replace, Word Counter and UUID Generator: no query/page rows returned in this non-Pakistan window. This is not proof of zero global demand, but does not currently support more investment.
+  - Aspect Ratio Calculator: 12 impressions, 0 clicks; queries include `calculate aspect ratio` 3 (avg 70.3) and `image ratio calculator` 3 (avg 65.7).
+- GA4 all-channel page performance, canonical host only, **2026-11-11 through 2026-11-20** (the stream began 2026-11-11; short observation window, page-level users are not deduplicated across URLs):
+  - Text Cleaner: 2 views, 2 active users, 2 sec total engagement.
+  - Remove Line Breaks: 9 views, 6 active users, 25 sec total engagement.
+  - Duplicate Line Remover: 5 views, 3 active users, 8 sec total engagement.
+  - Case Converter: 7 views, 4 active users, 19 sec total engagement.
+  - Find & Replace: 9 views, 2 active users, 24 sec total engagement.
+  - Word Counter: 5 views, 2 active users, 9 sec total engagement.
+  - UUID Generator: 3 views, 2 active users, 6 sec total engagement.
+  - Aspect Ratio Calculator: 23 views, 6 active users, 90 sec total engagement — the strongest early engagement among this commodity utility set, though still a small/new sample.
+- GA4 is all channels for the metrics above. GSC is US-excluded? No: this report is all countries except Pakistan. Do not conflate this with the separate US-only view or claim all-country total traffic.
+
+### Competitor review and product-value findings
+- Text Cleaner currently combines trimming, extra spaces, blank-line cleanup, duplicate removal and line-ending normalization. These overlap the two task-specific pages. It does not currently define one sufficiently distinct user task of its own.
+- Remove Line Breaks currently joins wrapped lines, can preserve paragraph gaps and can replace breaks with space, nothing, comma, semicolon or a custom separator. This is a real task, but the reviewed alternatives offer comparable or broader options. Examples: `https://removelinebreaksonline.com/tools/preserve-paragraphs/` offers paragraph preservation, Smart PDF mode, custom separators, batch mode, tabs, Unicode whitespace and quote handling; `https://mosankit.com/remove-line-breaks/` offers paragraph-preserving joins and space cleanup.
+- Duplicate Line Remover supports remove/duplicates-only/unique-only result modes, keep-first/keep-last, case and whitespace matching. Those are useful controls, but they are common in reviewed competitors: Brekzy, UtilsWorld, DiffCheck, Utillery and others offer substantially similar controls, often with sorting, file input, downloads, counts or larger batch workflows. References: `https://brekzy.com/tools/duplicate-line-remover/`, `https://utilsworld.com/dedupe/`, `https://diffcheck.org/en/tools/duplicate-line-remover/`, `https://www.utillery.com/tools/duplicate-line-remover`.
+- **Decision:** Do not build a fourth combined text workspace or add filler content to protect these pages. Mark Text Cleaner, Remove Line Breaks and Duplicate Line Remover as a **retirement cluster candidate**. A future retirement proposal should assess whether to retire all three, or preserve only a page if new evidence shows a distinct, meaningful audience/use case. Do not mass redirect the three URLs to All Tools or an unrelated page. If retirement is selected, remove the pages from catalog/directory/category/schema/sitemap and all internal/related links; remove stale `.html` aliases; return a genuine gone/not-found response supported by the hosting architecture; preserve external link equity only with a semantically correct replacement, if one exists. No deletion is implemented in this read-only checkpoint.
+
+### Other digital/developer utilities — freeze investment, not yet approved for deletion
+- Case Converter has nine common forms (upper/lower/title/sentence/camel/Pascal/snake/kebab/constant); reviewed competitors support similar or broader formats and conveniences (e.g. line-wise multi-output, acronym preservation, file processing, more than a dozen formats). No non-Pakistan GSC query rows; 7 views / 4 page-level active users / 19 seconds total engagement in the short GA4 window. Stop feature expansion for now.
+- Find & Replace supports plain-text matching, optional case matching, whole-word matching, replace-all/first and a match count; it does not currently provide regex/multi-rule editing. Competitors reviewed offer regex, capture groups, match previews, multiple rule steps, undo or first/all options. No non-Pakistan GSC query rows; 9 views / 2 page-level active users / 24 seconds total engagement. Stop feature expansion for now.
+- Word Counter measures words, chars, chars without spaces, sentences, paragraphs, lines, reading/speaking time and a custom character limit. Competitors increasingly offer file upload, language-aware tokenization, platform presets, keyword/phrase density, readability and user-selectable rates. No non-Pakistan GSC query rows; 5 views / 2 page-level active users / 9 seconds total engagement. Stop feature expansion for now.
+- UUID Generator supports v4/v7 generation, batches, TXT/CSV export, validation, version/variant inspection and v7 timestamp decoding. Reviewed competitors cover similar v4/v7 functions and some offer broader v1/v5/v6/v8 versions, conversions and larger batches. No non-Pakistan GSC query rows; 3 views / 2 page-level active users / 6 seconds total engagement. Stop feature expansion for now.
+- These four are **freeze-investment / retirement-review candidates**, not deletion decisions. Before any URL removal, compare the task's value, exact competitor gap, GSC and GA4 after a longer clean measurement window, existing internal/external links and a safe URL response. Do not invest in feature parity alone.
+- Aspect Ratio Calculator is also a common product, but in this short window it had 23 page views / 6 active users / 90 seconds total engagement versus lower activity for the other reviewed utilities. Keep it temporarily; do not call it a differentiated asset yet. Reassess if a narrow, user-tested creator/video workflow (platform dimensions, crop/fit preview) can offer genuine task value without an open-ended feature race. Its 12 GSC impressions and 0 clicks mean organic demand is not yet established.
+
+### Rule application and next sequence
+- The above supports reducing investment in generic utilities, but low data volume and unreviewed links/redirect consequences remain material for irreversible removals. This checkpoint does **not** authorize deletion, noindex, redirect or deployment.
+- Current PR #126 catalog-fix release gates remain open: Cloudflare preview builds pass; local source-level parity passes; Foundation Check did not execute because GitHub assigned no runner; branch visual desktop/mobile inspection could not be completed because Firecrawl daily connected-app credits were exhausted and the execution environment cannot resolve the preview hostname. Production remains untouched.
+- Next: keep PR #126 Draft. Resolve/obtain a real Foundation Check run and desktop/mobile preview review before release. In parallel, complete link/route inventory for the three-page text cluster and prepare one bounded retirement PR only after catalog PR's baseline is stable. Preserve locked Time, Wire Size and Business Hours pages.
+- The previous suggestion to combine the text-cleanup cluster into a new workspace is withdrawn: competitor parity review did not establish an original product proposition, and the user's new-tool freeze means we should not build it just to consolidate page count.
+
+### RULE GREEN status
+- RULE GREEN is **not granted for deleting these pages or releasing PR #126** at this checkpoint. The competitor overlap supports stopping investment and conducting retirement planning, but route-level link/host handling and the catalog PR's CI/visual QA gates remain unresolved.
+
+**Checkpoint saved:** competitor and first-party evidence recorded; investment freeze recommended for commodity candidates; no tool/page/catalog/URL was deleted or deployed.
