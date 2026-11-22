@@ -5043,3 +5043,32 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - This does not mean the whole site is AdSense-ready, all tools are quality-certified, or that approval, rankings, traffic or revenue are assured. Production release and any AdSense review still require separate evidence and the user's explicit approval.
 
 **RULE GREEN**
+
+## 2026-11-23 — Catalog Integrity Fix PR #126: implementation and validation checkpoint
+
+### Implementation (isolated; not released)
+- Created draft PR #126: https://github.com/saqibali49005-ship-it/utility-platform/pull/126
+- Branch: `feature/catalog-integrity-2026-11-23`; head at checkpoint: `a6c19215ce412cfd8a7172c655f2dac22a72f290`.
+- Changed only `index.html`, `tools/index.html`, and `scripts/validate-platform-contract.mjs`.
+- Homepage Math & Science static fallback count corrected from 3 to 5.
+- Added the already-existing Sourdough Calculator to the All Tools static fallback; updated the fallback note and CollectionPage JSON-LD from 24 to 25; schema positions are sequential.
+- Extended the existing platform-contract validator to compare catalog entries with homepage category counts, All Tools static cards, CollectionPage ItemList/count, and sitemap routes.
+- No tool was added to the catalog, no existing tool was deleted/noindexed/redirected, and no benchmark-locked calculator or header/footer/analytics/DNS/AdSense setting was touched.
+
+### Verification and blockers
+- Independent source-level validation against the branch files passed: 25 public catalog entries; category counts Math & Science 5, Home & Construction 10, Digital & Developer 8, Energy & Electrical 2; 25 static All Tools cards; 25 structured-data items with exact catalog URL coverage and sequential positions; every catalog route present in sitemap.
+- Cloudflare Pages builds succeeded for `zemtools-live`, `zemtools-pages-test`, and `zemtools-review`. Branch preview URLs returned by the build: `https://feature-catalog-integrity-20.zemtools-live.pages.dev`, `https://feature-catalog-integrity-20.zemtools-pages-test.pages.dev`, and `https://feature-catalog-integrity-20.zemtools-review.pages.dev`. Workers preview build also reported success.
+- Production deployment job was skipped. No Production source/deployment change occurred.
+- GitHub Actions Foundation Check and the related preview/config jobs failed before any steps ran: GitHub reported `runner_id: 0`, empty `steps`, and no job logs. Foundation Check was retried once; the second attempt again failed with no runner assigned and no steps executed. Treat this as an Actions runner/infrastructure blocker, **not** as a source/test failure and **not** as a passing test result. Do not keep retrying or weaken checks without new evidence.
+- The browser viewer and local container could not access the Pages preview hostname from this session, so assistant-side rendered desktop/mobile inspection remains outstanding. Build success alone is not a visual/interaction QA pass.
+
+### Release state and next action
+- PR #126 remains Draft and unmerged. Do not merge/deploy until the exact preview is reviewed on desktop and mobile, the Foundation Check actually executes and passes, and the user explicitly authorizes production release.
+- The user has reconfirmed a freeze on new tool creation. Future tool retention decisions must assess distinct user value and real defensible differentiation; where originality cannot be achieved, stop investing and evaluate retirement. Do not mass-delete: each route still requires intent/overlap/history review, a suitable replacement or correct retirement handling, and explicit release approval.
+- After catalog QA is complete, next product decision is the Text Cleaner / Remove Line Breaks / Duplicate Line Remover portfolio brief (consolidate one workflow or retire pages that have no defensible distinct value); use existing GSC/GA4 evidence and competitor comparison. No route removal is included in PR #126.
+
+### RULE GREEN status
+- The implemented direction is aligned with the quality/curation and no-new-tools requirements, and source-level consistency checks pass.
+- **RULE GREEN is withheld for PR release** because automated Foundation tests did not execute and rendered mobile/desktop preview inspection is incomplete. These are material release gates, not cosmetic checks. No Production release is approved by this checkpoint.
+
+**Checkpoint saved:** implementation is isolated; source-level parity is verified; CI runner and visual QA blockers remain open.
