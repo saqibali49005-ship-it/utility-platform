@@ -312,14 +312,21 @@ function localDateTimeValue(date, hour, minute){
   const pad=value=>String(value).padStart(2,'0');
   return date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate())+'T'+pad(hour)+':'+pad(minute)+':00';
 }
-function setDateTimeDefaults(){
+function setDateRangeDefaults(){
   const today=new Date();
   const start=new Date(today.getFullYear(),today.getMonth(),today.getDate(),9,0,0);
   const end=new Date(today.getFullYear(),today.getMonth(),today.getDate(),17,0,0);
-  const offset=new Date(today.getFullYear(),today.getMonth(),today.getDate(),10,0,0);
   $('rangeStartDateTime').value=localDateTimeValue(start,9,0);
   $('rangeEndDateTime').value=localDateTimeValue(end,17,0);
+}
+function setDateOffsetDefaults(){
+  const today=new Date();
+  const offset=new Date(today.getFullYear(),today.getMonth(),today.getDate(),10,0,0);
   $('offsetBaseDateTime').value=localDateTimeValue(offset,10,0);
+}
+function setDateTimeDefaults(){
+  setDateRangeDefaults();
+  setDateOffsetDefaults();
 }
 function formatWorkTimeFields(){
   const format=$('workClockFormat').value;
@@ -370,7 +377,7 @@ $('calcDateRange').addEventListener('click',()=>{
   setMessage($('dateRangeResult'),'<div class="big">'+result.pretty+'</div><div class="result-grid"><div><span class="small">Days</span><strong>'+p.days+'</strong></div><div><span class="small">Hours</span><strong>'+p.hours+'</strong></div><div><span class="small">Minutes</span><strong>'+p.mins+'</strong></div><div><span class="small">Seconds</span><strong>'+p.secs+'</strong></div></div><div class="small" style="margin-top:12px">Elapsed: '+result.totalMinutes.toLocaleString(undefined,{maximumFractionDigits:2})+' minutes · '+result.seconds.toLocaleString()+' seconds · '+result.decimalHours+' decimal hours.</div>');
 });
 $('resetDateRange').addEventListener('click',()=>{
-  setDateTimeDefaults();$('dateRangeResult').innerHTML='';
+  setDateRangeDefaults();$('dateRangeResult').innerHTML='';
 });
 $('calcDateOffset').addEventListener('click',()=>{
   const result=engine.calculateDateTimeOffset(
@@ -385,7 +392,7 @@ $('calcDateOffset').addEventListener('click',()=>{
   setMessage($('dateOffsetResult'),'<div class="big">'+date.toLocaleString()+'</div><div class="small">'+result.action+' '+result.prettyAmount+' '+(result.action==='add'?'to':'from')+' the starting date and time.</div><div class="small">Local date-time value: '+result.resultDateTime.replace('T',' ')+'</div>');
 });
 $('resetDateOffset').addEventListener('click',()=>{
-  setDateTimeDefaults();$('offsetOperation').value='add';$('offsetDays').value='0';
+  setDateOffsetDefaults();$('offsetOperation').value='add';$('offsetDays').value='0';
   $('offsetHours').value='1';$('offsetMinutes').value='0';$('offsetSeconds').value='0';
   $('dateOffsetResult').innerHTML='';
 });
