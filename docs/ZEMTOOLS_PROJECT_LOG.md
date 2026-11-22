@@ -4057,3 +4057,8 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - Browser suite expands the prior 8 checks to cover time zones/DST, overnight, 24/7, manual/national/regional holidays, weekly hours, SLA, daily breakdown, overlapping schedules and exports. The default test fixture disables live holiday requests; mocked responses use the v4 schema.
 - Zero-business-time display standardized to 0 minutes. JavaScript syntax parsed after the change. Exact-head browser/CI execution and preview inspection still outstanding; no test pass or Top-3 result is claimed.
 - No production main, DNS, production Pages deployment, Worker or public main changes. No paid SEO credits used. The user must review the isolated preview before any live release.
+### Browser-suite triage — 22 November 2026
+
+- Public CI-only PR #4 executed the exact current page/test source in Foundation Check. Overall foundation validation, catalog contract, all listed engine suites, sitewide responsive/navigation (99/99), SEO metadata/internal links, and the other tool browser checks passed.
+- Business Hours Calculator suite result: 18 passed, 3 failed. Log review confirmed all three are test-only issues, not calculator computation failures: (1) the daily breakdown is inside a collapsed details element and the test must open it before checking the row text; (2) DST non-working elapsed time is intentionally formatted as 2 days 15 hours, equivalent to 63 hours; (3) the SLA quick-target buttons are in the hidden deadline panel, so the test must open that tab before clicking.
+- Updated the browser test assertions/setup only. No calculator implementation change was required from these three failures. Rerun exact tests before marking the browser suite complete.
