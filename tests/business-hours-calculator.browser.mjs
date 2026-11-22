@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
@@ -296,6 +297,51 @@ try {
     await page.locator('.remove-pause').click();
     await between('2026-11-23T09:00','2026-11-23T17:00');
     assert.equal(await resultValue(), '8 hours');
+  });
+
+
+  await check('Pauses outside scheduled hours do not reduce business time', async () => {
+    await fresh();
+    await page.locator('#addPause').click();
+    await page.locator('.pause-start').fill('2026-11-23T19:00');
+    await page.locator('.pause-end').fill('2026-11-23T21:00');
+    await between('2026-11-23T09:00','2026-11-23T17:00');
+    assert.equal(await resultValue(), '8 hours');
+    assert.match(await page.locator('#resultArea').innerText(), /Pause time excluded\s+0 minutes/i);
+  });
+
+  await check('Subtracting SLA business time also skips configured pauses', async () => {
+    await fresh();
+    await page.locator('#addPause').click();
+    await page.locator('.pause-start').fill('2026-11-23T11:00');
+    await page.locator('.pause-end').fill('2026-11-23T13:00');
+    await page.locator('#deadlineTab').click();
+    await page.locator('#deadlineBase').fill('2026-11-24T11:00');
+    await page.locator('#deadlineOperation').selectOption('subtract');
+    await page.locator('#deadlineHours').fill('8');
+    await page.locator('#deadlineMinutes').fill('0');
+    await page.locator('#calculateDeadline').click();
+    assert.match(await resultValue(), /Nov 23, 2026/i);
+    assert.match(await resultValue(), /9:00 AM/i);
+    assert.match(await page.locator('#resultArea').innerText(), /Pause time excluded\s+2 hours/i);
+  });
+
+  await check('CSV export includes pause details and excluded business minutes', async () => {
+    await fresh();
+    await page.locator('#addPause').click();
+    await page.locator('.pause-start').fill('2026-11-23T11:00');
+    await page.locator('.pause-end').fill('2026-11-23T13:00');
+    await page.locator('.pause-reason').fill('Waiting for customer');
+    await between('2026-11-23T09:00','2026-11-23T17:00');
+    const downloadPromise = page.waitForEvent('download');
+    await page.locator('#downloadCsv').click();
+    const download = await downloadPromise;
+    const filePath = await download.path();
+    assert.ok(filePath);
+    const csv = await readFile(filePath, 'utf8');
+    assert.match(csv, /Pause time excluded \(minutes\),120/);
+    assert.match(csv, /Waiting for customer/);
+    assert.match(csv, /Pause minutes/);
   });
 
   await check('Schedule validation rejects overlapping periods', async () => {
