@@ -3939,3 +3939,13 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - Safety/model scope is unchanged: Wire Size is a voltage-drop planning calculator, not NEC/AHJ ampacity or electrical-installation compliance certification. Licensed manufacturer libraries, jurisdictional code tables and engineering sign-off remain outside this release.
 - The user requested the live release and the merge/deployment are complete. Future production changes must continue through private `main` and Cloudflare Pages `zemtools-live`; do not use the separate Worker manual-deploy branch for the domain.
 - This log-only checkpoint itself is excluded from Pages output by the verified `docs/` build exclusion. A new Pages production build may run from the updated `main`; recheck its canonical deployment SHA/stage before marking the final checkpoint complete.
+
+
+## Post-log Pages production recheck — 22 November 2026
+
+- The log-only main commit `cfe96da968ce5fd60c281cd5a297ed7fd2d4dd45` triggered a final Cloudflare Pages production build.
+- Final canonical deployment: `14fbdbf1-c892-4ff9-b233-44a669b3d6a9`, environment `production`, canonical URL `https://14fbdbf1.zemtools-live.pages.dev`, custom alias `https://zemtools.com`, deploy stage `success`.
+- Manifest: 74 public assets; `/wire-size-calculator/index.html`, `/robots.txt`, and `/sitemap.xml` present; no `/docs/`, `/tests/`, or `/scripts/` paths.
+- Read-back of the `zemtools-live` build config confirms production branch `main` and explicit exclusions for `docs`, `tests`, and `scripts`.
+- A direct external browser/HTTP request was unavailable in this session (web viewer could not open the site; the local container could not resolve the public hostname; Firecrawl browser credits were exhausted). This does not alter Cloudflare's successful production deployment record, but do not claim a manual page-render/browser smoke test beyond the executed Playwright CI and Cloudflare asset manifest.
+- Release checkpoint closed: PR #122 merged; main includes the live release and this verification entry.
