@@ -4406,3 +4406,9 @@ The user explicitly instructed that the three recently optimized calculator page
 - Revisit Time, Wire and Business Hours only at this benchmark checkpoint, or earlier only under the critical-exception rule. No routine optimization in the meantime.
 
 **Release state:** Business Hours Calculator v1 is production-deployed by Cloudflare and attached to the `zemtools.com` custom-domain alias. Independent public browser/HTTP verification is pending due to runtime connectivity limitations. Benchmark lock remains active.
+
+
+### Post-release Google URL Inspection — checked 2026-11-23
+- Connected Search Console URL Inspection currently reports the canonical Business Hours URL as **Submitted and indexed**; robots.txt allowed, indexing allowed, page fetch successful, and Google-selected canonical matches the user-declared canonical.
+- The reported `lastCrawlTime` is still **2026-11-09 15:12:04 UTC**, which predates the v1 deployment. Therefore the current PASS/indexed status is for the prior Google crawl and does **not** prove Google has crawled the newly deployed v1 yet.
+- The current result is not a reason to request repeated indexing immediately. Wait for the normal recrawl window; at the 7-day checkpoint inspect lastCrawlTime again. Request a single recrawl only if the substantial update still has not been noticed and the page is technically accessible/indexable; repeat requests do not make Google crawl faster.
