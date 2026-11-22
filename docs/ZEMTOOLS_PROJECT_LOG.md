@@ -4071,3 +4071,12 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - Mobile-width browser-render snapshot of the current preview returned the correct title, canonical route, default 40 business hours, 40 weekly scheduled hours, 5 of 7 days open, 11 national US public holidays loaded for 2026, and the expected tool sections. This is a rendered smoke check, not a Lighthouse, Core Web Vitals field measurement, or Google ranking result.
 - Nager.Date live feed test succeeded in the rendered browser; city/district/employer closure coverage remains limited as documented. Manual closure input remains available.
 - Release gate remains user visual review of the current preview. Do not merge PR #125 or deploy production without the user's explicit approval.
+
+## Business Hours Calculator — timezone interaction fix — 22 November 2026
+
+- User reported that the calculator time-zone section was not working correctly. Code inspection identified a stale-result defect: changing the IANA input cleared conversion caches but did not recalculate the active mode, leaving the previous zone's result visible.
+- The original datalist exposed only a small fixed group of time zones and gave no one-tap way to select the browser/device zone.
+- Updated the existing control (same canonical page and same IANA timezone calculation engine): dynamically populate suggestions from `Intl.supportedValuesOf('timeZone')` when supported, retain a broad fallback list including `Asia/Karachi`, add a “Use device time zone” action, and state explicitly that entered clock values are interpreted in the selected zone rather than automatically converted.
+- On zone change or Enter, clear timezone-specific caches, validate the IANA name, and immediately recalculate the currently active Between Dates or SLA mode. Invalid zone input now replaces any stale result with an explicit error. Reset also restores the matching timezone status.
+- Added three timezone interaction regression checks (device zone, immediate recalculate/label, invalid-zone stale-result clearing and valid-zone recovery). The expanded browser suite now has 24 checks; rerun and staging deployment verification are pending.
+- Changes remain isolated on `feature/business-hours-topic-domination-2026-11-22`; production has not been modified or deployed.
