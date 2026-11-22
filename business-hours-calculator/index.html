@@ -286,6 +286,7 @@
     try{if(typeof Intl.supportedValuesOf==='function')supported=Intl.supportedValuesOf('timeZone');}catch(_){}
     const zones=[...new Set([...common,...supported])].sort((a,b)=>a.localeCompare(b));
     const select=$('timezoneId'),groups=new Map();
+    select.replaceChildren();
     zones.forEach(zone=>{
       const region=zone.includes('/')?zone.split('/')[0]:'Other';
       if(!groups.has(region)){const group=document.createElement('optgroup');group.label=region;groups.set(region,group);select.appendChild(group);}
