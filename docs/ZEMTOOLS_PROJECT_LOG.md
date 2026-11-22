@@ -4047,3 +4047,341 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - Direct browser screenshot/HTTP inspection of the production URL was unavailable in this session (web viewer returned a cache miss). Production confirmation is based on the successful Cloudflare deployment record, production alias and deployed asset manifest; the separately verified automated browser suites were run on the tested preview/CI mirror.
 - Exact current US desktop/mobile Top-10 SERP ordering remains unverified; no Google Top-3 ranking guarantee is claimed.
 - The previous preview-review gate is superseded by the user's explicit release approval and the successful production deployment above.
+## Business Hours Calculator — topic-cluster parity implementation checkpoint — 22 November 2026
+
+- User approved implementation with the goal of improving one canonical Business Hours Calculator page across its related search cluster. No new URLs or duplicate tools are created.
+- Isolated branch: feature/business-hours-topic-domination-2026-11-22. Base private main SHA: f393821eaca567028ba4f296994253c0daad350e.
+- Initial feature commit: bfeee229d083939765d865a6f0e6907216bc494d.
+- Current scope: IANA timezone-aware time conversion; explicit rejection of daylight-saving gaps and repeated local times; overnight and full-day schedules; schedule presets and live weekly operating-hours total; public holiday selection by country and first-level region; manual closures; date-by-date result breakdown; SLA quick targets; TXT/CSV exports; topical content aligned to date-range, workday and SLA intents.
+- Nager.Date REST API v4 verified against official documentation. The correct response field is holidayTypes (not types); filtering is limited to Public and Bank categories. The source covers national and first-level subdivision calendars, not cities or districts. Verify local/employer closures and tentative dates separately.
+- Browser suite expands the prior 8 checks to cover time zones/DST, overnight, 24/7, manual/national/regional holidays, weekly hours, SLA, daily breakdown, overlapping schedules and exports. The default test fixture disables live holiday requests; mocked responses use the v4 schema.
+- Zero-business-time display standardized to 0 minutes. JavaScript syntax parsed after the change. Exact-head browser/CI execution and preview inspection still outstanding; no test pass or Top-3 result is claimed.
+- No production main, DNS, production Pages deployment, Worker or public main changes. No paid SEO credits used. The user must review the isolated preview before any live release.
+### Browser-suite triage — 22 November 2026
+
+- Public CI-only PR #4 executed the exact current page/test source in Foundation Check. Overall foundation validation, catalog contract, all listed engine suites, sitewide responsive/navigation (99/99), SEO metadata/internal links, and the other tool browser checks passed.
+- Business Hours Calculator suite result: 18 passed, 3 failed. Log review confirmed all three are test-only issues, not calculator computation failures: (1) the daily breakdown is inside a collapsed details element and the test must open it before checking the row text; (2) DST non-working elapsed time is intentionally formatted as 2 days 15 hours, equivalent to 63 hours; (3) the SLA quick-target buttons are in the hidden deadline panel, so the test must open that tab before clicking.
+- Updated the browser test assertions/setup only. No calculator implementation change was required from these three failures. Rerun exact tests before marking the browser suite complete.
+## Business Hours Calculator — staging and Foundation verification — 22 November 2026
+
+- Exact feature source is on the isolated branch feature/business-hours-topic-domination-2026-11-22; latest implementation/test head before this docs-only checkpoint: 558fd9d1141ea3eb95a2f2ceb2ac2fa047196e3b.
+- Private draft PR #125 remains open and unmerged. Private GitHub Foundation/preview workflow runner allocation failed before steps on this head, so it is not described as a passing private CI run.
+- Equivalent exact page and test files were executed on the public CI-only mirror PR #4 (not merged; public main unchanged). Foundation run 45048869448 completed successfully with all 53 workflow steps successful. Business Hours browser suite: 21 passed, 0 failed. Sitewide responsive/navigation audit: 99/99 passed. SEO metadata/internal-link checks: 11 passed, 0 failed. Other site calculator browser suites completed without failures.
+- Current Cloudflare Pages staging preview for the private PR is https://751c27d5.zemtools-review.pages.dev/business-hours-calculator/ (deployment status success). Cloudflare Pages PR preview checks for zemtools-review, zemtools-live preview and zemtools-pages-test are successful. Production deployment job was skipped; main and the live production domain were not changed.
+- Mobile-width browser-render snapshot of the current preview returned the correct title, canonical route, default 40 business hours, 40 weekly scheduled hours, 5 of 7 days open, 11 national US public holidays loaded for 2026, and the expected tool sections. This is a rendered smoke check, not a Lighthouse, Core Web Vitals field measurement, or Google ranking result.
+- Nager.Date live feed test succeeded in the rendered browser; city/district/employer closure coverage remains limited as documented. Manual closure input remains available.
+- Release gate remains user visual review of the current preview. Do not merge PR #125 or deploy production without the user's explicit approval.
+
+## Business Hours Calculator — timezone interaction fix — 22 November 2026
+
+- User reported that the calculator time-zone section was not working correctly. Code inspection identified a stale-result defect: changing the IANA input cleared conversion caches but did not recalculate the active mode, leaving the previous zone's result visible.
+- The original datalist exposed only a small fixed group of time zones and gave no one-tap way to select the browser/device zone.
+- Updated the existing control (same canonical page and same IANA timezone calculation engine): dynamically populate suggestions from `Intl.supportedValuesOf('timeZone')` when supported, retain a broad fallback list including `Asia/Karachi`, add a “Use device time zone” action, and state explicitly that entered clock values are interpreted in the selected zone rather than automatically converted.
+- On zone change or Enter, clear timezone-specific caches, validate the IANA name, and immediately recalculate the currently active Between Dates or SLA mode. Invalid zone input now replaces any stale result with an explicit error. Reset also restores the matching timezone status.
+- Added three timezone interaction regression checks (device zone, immediate recalculate/label, invalid-zone stale-result clearing and valid-zone recovery). The expanded browser suite now has 24 checks; rerun and staging deployment verification are pending.
+- Changes remain isolated on `feature/business-hours-topic-domination-2026-11-22`; production has not been modified or deployed.
+
+### Timezone fix verification — 22 November 2026
+- Exact Business Hours Calculator page and browser test files from the private feature branch were mirrored to a CI-only public branch (PR #5; not merged).
+- Foundation Check run #36 completed successfully: all 53/53 workflow steps passed. The dedicated Business Hours Calculator browser regression step (#42) completed successfully after the expanded 24-check suite ran; no failures were reported. Timezone interaction cases (Asia/Karachi suggestions, device zone action, immediate recalculate, invalid-zone stale-result clearing and recovery) are included in that suite.
+- Sitewide responsive/navigation, SEO metadata/internal links, and the remaining sitewide browser checks in this run also completed successfully.
+- CI-only mirror PR #5 is closed without merge. Public mirror main is unchanged.
+- Latest verified Cloudflare Pages review preview: https://a0159904.zemtools-review.pages.dev/business-hours-calculator/ (deployment a0159904-dfdb-4389-ad9b-ae00017fe6f1, deploy stage success, branch head 7a56013b4bdfaf289aa3dfecaf188864b1ffc0be).
+- Private feature PR #125 remains open/draft and unmerged. Production domain, production branch, DNS and live deployments remain untouched. User review and explicit release approval are still required.
+
+## Business Hours Calculator — native timezone dropdown UX — 22 November 2026
+- Follow-up user feedback clarified that the timezone text field opened the mobile keyboard instead of a visible selectable list. Replaced the free-text + datalist control with a native HTML select so phones show a proper platform picker/list and users can scroll and choose a time zone without typing.
+- Options are grouped by region (Africa, America, Asia, Australia, Europe, Pacific, etc.) and populated from browser-supported IANA zones where available, with a fallback list containing Asia/Karachi and other common zones. Removed the duplicate initial option. The device-time-zone button remains and can add the device zone if the browser reports an alias not in the canonical list.
+- Active zone selection still refreshes the current calculator mode. The helper now explicitly says tap, scroll and select. Added browser checks for native select semantics, regional grouping, Asia/Karachi, device-zone action, immediate recalculation, and mobile-width selector behavior. Suite remains 24 checks; exact CI run pending.
+- Changes are isolated on feature/business-hours-topic-domination-2026-11-22. Production remains untouched.
+
+## Business Hours Calculator — native timezone picker test repair — 22 November 2026
+
+- Retrieved the complete GitHub Actions job log for public CI mirror run #37 (run ID 45051280531). The feature/calculator checks themselves passed through 21/24; exactly three checks failed because the DST tests still called Playwright `.fill('America/New_York')` against the new native `<select id="timezoneId">`. Playwright correctly rejected the fill operation; this was a stale test interaction, not an observed DST calculation failure.
+- Corrected all three DST test setup calls to use `.selectOption('America/New_York')` in both the isolated private feature branch and the temporary public CI-only mirror branch.
+- Private test-fix commit: `b29d595738fe39ea6bbf998b88e676ddaef7c020`.
+- CI mirror test-fix commit: `7cbc15edd86228495a40d88c1caf509eb7cfe3c9`.
+- The native-select tests for region grouping, Asia/Karachi, device time zone, immediate recalculation and mobile-width selection had already passed in run #37. The three DST checks have not yet been rerun after this repair; no new green result is claimed until the next exact-source CI run completes.
+- Production remains untouched. Private PR #125 is still isolated and unmerged. Public CI-only PR #6 is validation-only and must remain unmerged; close it after successful validation.
+- Search Console baseline (last 3 complete-ish months, 2026-08-19 to 2026-11-19): page indexed; Google-selected canonical matches the declared canonical; Google last crawled 2026-11-09; page has 7 impressions, 0 clicks, with query averages including “business hours calculator” position 37 and “workday calculator” position 5. These data reflect the existing live page before this staged update and must not be described as post-release results.
+- Remaining gates: rerun exact-source business-hours browser suite and full Foundation workflow; perform mobile/desktop Lighthouse/Core Web Vitals and current SERP comparison. No Top-3 outcome is claimed; production release requires the user's explicit approval.
+
+## Business Hours Calculator — successful exact-source regression rerun — 22 November 2026
+
+- Public CI mirror Foundation Check **run #38 / 45051872437** completed with **SUCCESS**. All **53/53 workflow steps** completed successfully; no failed steps.
+- Dedicated Business Hours Calculator browser suite: **24 passed, 0 failed**. This rerun used the native timezone dropdown source and the repaired DST test calls (`.selectOption('America/New_York')`).
+- The first four timezone UX checks and the repaired DST checks all now pass alongside schedule, holiday, SLA, export and page metadata checks. The previous three failures were only stale test harness calls against a SELECT element; the correct test interactions have been updated.
+- Sitewide SEO metadata/internal-link browser checks: **11 passed, 0 failed**. Sitewide responsive/navigation check and all other Foundation checks also completed in the 53-step passing workflow.
+- Public CI-only PR #6 is being closed without merging after validation; public mirror `main` remains unchanged.
+- Private PR #125 remains draft, isolated and unmerged. Current feature branch includes the timezone selector and the corrected browser test file. Latest Pages preview deployment is on the feature branch; production main and deployment are not changed by this work.
+- Lighthouse limitation remains: the connected audit account reported `INSUFFICIENT_CREDITS` for all 14 mobile/desktop Lighthouse attempts; no performance score or Core Web Vitals result is available. The preview-host audit did not crawl because the preview hostname is outside the connected Search Console/project domain. Do not claim a verified Lighthouse score.
+- Search Console pre-release baseline remains: indexed canonical URL; last crawl 2026-11-09; date window 2026-08-19–2026-11-19 yielded 7 page impressions and 0 clicks, with “business hours calculator” average position 37. This describes the existing live version, not the staged update.
+- Competitor research (current web result sample, not a verified ordered Google Top-10): competing calculators emphasize lunch/break configuration, day-by-day rows, decimal-hour and workday equivalents, explicit holiday/time-zone assumptions, and deeper SLA workflows. ZemTools already exposes decimal hours, touched days, non-working elapsed time, configurable split shifts, regional holiday dates, timezone/DST handling and daily CSV/TXT breakdown. Remaining differentiation opportunity is broader country calendars and richer SLA state/pause/breach workflows; treat these as future product decisions, not blockers to the tested core calculator.
+- No Top-3 ranking or post-release ranking improvement is claimed. Production release remains gated on the user's visual approval and explicit production-release instruction.
+
+## Business Hours Calculator — equivalent workday parity update — 22 November 2026
+
+- Competitor review found a useful result distinction common in current business-hours tools: show equivalent full workdays separately from calendar dates touched. The page now includes an **Equivalent workdays** result calculated as counted business minutes divided by the average scheduled minutes per open day in the user's configured weekly schedule. The existing number of business dates touched remains visible in the result note, so partial days are not confused with full-day equivalents.
+- The Workday Calculator guide and FAQ now explain the difference and the averaging method. The title/social title now include the secondary Workday intent while retaining the primary Business Hours Calculator phrase. Meta, Open Graph and Twitter descriptions are aligned and shortened to 156 characters.
+- Added one dedicated browser regression check for the default 40-hour week => 5.00 equivalent workdays and the distinct 5 dates touched. The dedicated suite now has 25 checks; this new test has not yet run in CI.
+- Private feature page commit: `7bb4eb4d8f3470869ac4a81b185b68801417246a`; test commit: `9c1ea350ad5d1f3cb3f94eb11fd97c5339590896`.
+- Exact same page and test changes mirrored to the temporary public CI branch: page commit `5e725ed58b629cbc09aee27d159241de8cdf6986`; test commit `69ebfd435d196d0770b28a7599045fed55fa39e9`. Temporary CI PR #6 has been reopened to run the next Foundation check; it remains CI-only and must not be merged.
+- Prior successful validation remains Foundation Check #38: 53/53 steps, Business Hours browser suite 24/24, Sitewide navigation 99/99, SEO metadata/internal-link checks 11/11. The new 25th test and latest title/result changes are pending fresh validation.
+- Lighthouse remains unavailable because the connected account returned `INSUFFICIENT_CREDITS`; no Lighthouse score or Core Web Vitals result is claimed. Production remains untouched.
+
+## Business Hours Calculator — final workday metric and validation checkpoint — 22 November 2026
+
+- Added an **Equivalent workdays** result for the Between Dates mode. Formula: counted business minutes divided by the average scheduled minutes per enabled open day in the user's current weekly schedule. This is shown separately from **business dates touched**, which counts partial dates containing any overlap. Default 9–5 Monday–Friday example: 40 business hours => 5.00 equivalent workdays and 5 business dates touched.
+- The metric is also included in TXT and CSV exports. The Workday Calculator guide and FAQ explain how equivalent full workdays differ from calendar dates touched.
+- SEO metadata aligned: title now “Business Hours Calculator | Workday & SLA Deadlines”; one H1 retained; meta description 156 characters; canonical URL unchanged; WebApplication and BreadcrumbList JSON-LD retained. Page source now contains approx. 1,521 words, 13 H2s, and the topic sections for date ranges, SLA deadlines and workday equivalence.
+- Internal discovery verified on the feature branch: one catalog item in `tools-data.js`, links in Math & Science and All Tools, and one canonical sitemap entry. No duplicate page/catalog entry created.
+- Current preview deployment: https://388ff653.zemtools-live.pages.dev/business-hours-calculator/ (deployment short ID `388ff653`, successful, environment preview; feature branch commit `d3ac713b35c916284491fe82078060a6b9ad3ccc`). Preview was fetched on mobile emulation; HTTP 200, native timezone SELECT and Asia/Karachi option present; default result 40 hours / 5.00 equivalent days / 5 dates touched; canonical and robots metadata present.
+- Exact-source public CI mirror Foundation Check **#43 / 45053393214**: **SUCCESS, 53/53 steps, zero failed steps**. Business Hours browser suite: **25/25 passed**. Sitewide navigation/responsive audit: **99/99 passed**. SEO metadata and internal-link checks: **11/11 passed**.
+- Previous successful check #42 also validated 25/25 Business Hours checks. The latest check #43 used simplified output assertions and passed as well.
+- Temporary public CI-only PR #6 is closed without merging after successful validation; public mirror `main` remains unchanged. Private implementation PR #125 remains draft, open and unmerged.
+- Search Console existing-live baseline (2026-08-19 to 2026-11-19): URL indexed, Google canonical equals declared canonical, last crawl 2026-11-09; page received 7 impressions and 0 clicks. “business hours calculator” averaged position 37; “workday calculator” averaged position 5. US filter showed 6 impressions total across three queries; desktop impressions only in the returned rows. This is pre-release production data, not performance data for the staged update.
+- Competitive feature sample: ByteTools and FreeToolCabin expose equivalent full workdays and a daily breakdown, with break/holiday options; DueCraft exposes deeper SLA lifecycle states such as pause and milestone/breach workflows. ZemTools now has the equivalent-workday output and already supports split shifts, IANA/DST, regional holidays, SLA deadlines and TXT/CSV breakdown. Rich pause/breach automation is a future product opportunity, not included in this release scope.
+- Lighthouse/Core Web Vitals remain unverified: OpenSEO Lighthouse returned `INSUFFICIENT_CREDITS` for all 14 tests. Google PageSpeed report could not be retrieved from the available web viewer. No performance score or Top-3 ranking is claimed.
+- Preview crawler note: the preview `robots.txt` currently allows crawling and the page canonical points to production. No production robots/canonical directives were changed. Preview-host noindex handling remains a separate deployment-level safeguard to verify before broader preview sharing.
+- Production branch `main`, live canonical URL and production deployment remain unchanged. Do not merge PR #125 or deploy until user visually reviews the exact preview and explicitly approves release.
+
+
+## Master-plan handover — user checkpoint — 22 November 2026
+
+- User requested the canonical master plan be updated through the current Business Hours Calculator checkpoint. This entry confirms the existing detailed checkpoint above and records the handover state; it does not imply a production release.
+- **Current reviewed staging preview:** https://388ff653.zemtools-live.pages.dev/business-hours-calculator/ — HTTP 200 and rendered feature state verified. The tested app-code deployment is from feature commit `d3ac713b35c916284491fe82078060a6b9ad3ccc`; later log-only commit does not alter calculator code.
+- **Verified regression:** exact-source Foundation Check #43 (run `45053393214`) successful, 53/53 workflow steps; Business Hours suite 25/25; sitewide responsive/navigation 99/99; SEO metadata/internal-link checks 11/11.
+- **Git/release state:** private PR #125 remains draft/open/unmerged on `feature/business-hours-topic-domination-2026-11-22`. Public CI-only PR #6 closed unmerged; public main unchanged. Production main, canonical live page, DNS and production deployment have not been changed. User review and explicit “live kar do” approval are required before release.
+- **Known unresolved/blocked items:** Lighthouse and Core Web Vitals not verified because audit provider returned `INSUFFICIENT_CREDITS`; no PageSpeed score or Top-3 ranking claim. Preview robots.txt allows crawling while preview page canonical points to production; safe preview-only noindex handling is a separate deployment configuration check, and production robots/canonical were deliberately not modified. Google Search Console numbers remain pre-release baseline only.
+- **Next action:** wait for user's preview review. If feedback arrives, change only the isolated feature branch, update this log, retest and issue a fresh staging preview. If the user explicitly authorizes release, perform a fresh PR/CI/deployment status check first and then follow the approved release path.
+
+
+## Business Hours Calculator — competitor-parity pause / on-hold support — 22 November 2026
+
+- Competitive review compared the live FreeToolCabin Business Hours Calculator and DueCraft Business Hours Calculator. The most relevant missing capability for the existing canonical Business Hours page was the ability to exclude ticket on-hold / pause windows from otherwise scheduled business time. DueCraft also exposes richer SLA lifecycle and special-calendar exceptions; those remain separate future scope, not claims of current parity.
+- Implemented optional multiple pause / on-hold windows on the existing canonical page. Each window is interpreted in the selected IANA time zone and validated for complete, ordered date-time values. Overlapping/touching windows are merged before calculation so elapsed minutes are never deducted twice.
+- Pause windows now affect both Business Hours Between Dates and SLA / Add / subtract. Forward and backward SLA deadline calculation skip paused portions of scheduled intervals. Only the overlap between a pause and scheduled work minutes is deducted; pauses entirely outside working hours do not reduce the result.
+- Result card displays pause time excluded. The daily breakdown includes a pause-excluded column. TXT and CSV exports include pause totals, the merged pause windows and optional reasons. Added explanatory on-page copy and FAQs.
+- Feature source commit: `d32ceb498550101719c74ef078157e02ae1df316`; regression-test commit: `75693dd11b084f917c3a1946da8d667d1e77bd28`. Browser test source now contains 33 checks (previous verified suite: 25 checks; new pause-specific coverage added). Latest exact-source tests are pending a passing Foundation Check; no green run is claimed yet.
+- Cloudflare Pages successfully deployed an earlier pause-feature source commit `da96a60` to review preview `https://4bc48980.zemtools-review.pages.dev/business-hours-calculator/`. That preview confirms the pause section renders on mobile, but it predates the latest result-copy and extended regression-test commits. A new exact-latest preview/deployment check is still pending.
+- Private PR #125 remains open, draft and unmerged. Production `main`, the canonical live URL, DNS and production deployment remain untouched.
+- Private repository Foundation Check runs for the latest commits reported a failed job with no exposed job steps or logs through the connected GitHub action; therefore that status is not treated as a code-test result. Exact page and test files were mirrored to public CI-only PR #7 in `saqibali49005-ship-it/Zemtool-public-` (branch `ci/business-hours-pause-parity-2026-11-22`) to run the project's 53-step Foundation workflow. PR #7 is validation-only, must not be merged, and public `main` must remain unchanged.
+- Remaining competitor-parity opportunities identified for prioritization: date-specific partial closures / special openings; richer SLA status, pause-policy and milestone workflows; broader automatic holiday-country selection beyond the eight currently listed. No paid audit spend is authorized. Lighthouse/Core Web Vitals and post-release ranking response remain unverified.
+- Release gate remains exact-latest-source validation, preview review and the user's explicit production-release instruction. Do not merge PR #125 or deploy production before that approval.
+
+
+### Business Hours pause export test hardening — 22 November 2026
+
+- The initial exact-source public CI Foundation run #44 reached the dedicated Business Hours browser suite but remained in progress at the CSV-download assertion. The export regression was made deterministic: the test now captures the generated CSV Blob text directly, rather than waiting on a browser download event or filesystem path. The CSV assertion also respects the calculator's quoted-cell format.
+- Latest browser-test commit: `c7a6ed28fe526f21cb974894d0027f6838259a6a`; suite remains **33 checks**. No green result is claimed for the new test set yet.
+- Exact updated test file was mirrored to the validation-only public branch `ci/business-hours-pause-parity-2026-11-22`; public CI-only PR #7 head is `f3954d3b0d49ff418bae445953f3228aaa85c708`. Foundation Check **run #45 / 45056284391** has started; 22 workflow steps are green at the latest check, with sitewide responsive/navigation still in progress and the Business Hours suite pending.
+- PR #7 remains validation-only, open and unmerged. It must not be merged. Private PR #125 remains draft/open/unmerged. Production `main`, canonical URL, DNS and deployment remain untouched.
+
+
+## Business Hours Calculator — special-date closure and opening overrides — 22 November 2026
+
+- Added an optional **Advanced: special-date exceptions** section to the existing canonical Business Hours Calculator. Users can define a full-day closure or a one-off special opening window for a selected local date, with an optional reason.
+- A special opening replaces the recurring weekly schedule for that date and takes precedence over a holiday closure. A full-day closure suppresses the whole date, including any overnight shift tail from the previous day. Date exceptions are interpreted in the selected IANA time zone; special opening times must be ordered and stay within the selected local date. Duplicate exception dates are rejected rather than overwritten.
+- Exceptions are included in Between Dates calculations, forward and backward SLA deadlines, pause-overlap calculations, daily result notes, and TXT/CSV exports. A deadline can use a special opening even when that date is normally a closed weekend day.
+- Page commits: `6af0d1326ef9825efedf741d2ae6f574583e338d` (UI and content), `19c7b154573c3105323fe28a00dfe0e0aaa98e73` (exception validation and calendar engine), `4b4bb6f437f0fc52017d866598de43c67d814c7b` (between-date, SLA and export integration). Test commit: `29cec1a444847ec2c2b806b4d33a326cf90c9fc2`. Business Hours browser suite now contains **38 checks** (33 previous checks plus 5 special-date cases); latest exact-source Foundation validation is pending, so no green result is claimed yet.
+- The latest exact page and test files were mirrored to validation-only public branch `ci/business-hours-pause-parity-2026-11-22`; public CI-only PR #7 head is `97c3e23aac72819005c3b35bcf0d6c694db9aaef`. Foundation Check **run #46 / 45056650216** has started. It is currently in the environment setup phase; dedicated Business Hours browser checks have not run yet.
+- The earlier private PR remains **#125, open/draft/unmerged**. CI-only public PR #7 remains open and unmerged and must not be merged. Public `main`, private production `main`, live canonical URL, DNS and production deployment remain untouched.
+- Next gate: exact-source Foundation Check #46 must complete without failures; then review the newest Pages preview and verify mobile layout. Any preview-only indexing safeguard must be confirmed. No production release is authorized by this work.
+
+## Business Hours Calculator — validation and preview indexing checkpoint — 23 November 2026
+
+- **Core calculator regression passed:** Foundation Check #47 (45058434221) completed successfully with all 53 workflow steps green. Its dedicated Business Hours browser suite passed **38/38 checks**, covering normal and split schedules, overnight shifts, time-zone/DST behaviour, holiday calendars, on-hold pause overlap, forward/backward SLA deadlines, special-date closures/openings, exports and responsive interaction.
+- **Pause-test setup correction:** the earlier run #46 failures were caused by the optional pause accordion being collapsed in eight tests. The tests now explicitly open the pause panel before interacting with its controls. Run #47 confirms that correction.
+- **Preview indexing safeguard:** added a hostname-scoped script in the Business Hours page. Hosts ending in .zemtools-review.pages.dev or .workers.dev receive noindex,nofollow; production hosts such as zemtools.com and www.zemtools.com are left unchanged and retain the existing index,follow meta. The canonical URL remains https://zemtools.com/business-hours-calculator/.
+- **Safeguard test correction:** Foundation Check #48 (45058564682) ran 37 of 38 Business Hours checks successfully; the lone failure was the new assertion using Playwright's hasText filter against a non-rendered script element. The page source was verified to contain the guard. The assertion has now been rewritten to read the actual page source and execute the guard in isolated Node VM contexts for a review host, the apex production host, and the www production host.
+- **Latest source commits:** preview guard page commit a8992c5c32e4948e0af9f8deb656dd181cb63849; isolated host-context regression test commit 00be4b7918de094981c680bffe7e0d232476a7e8. Updated source and test were mirrored to the validation-only public CI branch ci/business-hours-pause-parity-2026-11-22; current public CI PR #7 head is b6878b6f6432da03451e94017dacb91f8fb1d6a6. A fresh Foundation run for this head had not yet appeared at the time of this checkpoint; do not claim the safeguard test or full latest-source workflow is green until it completes.
+- **Review preview:** Cloudflare Pages reported a successful review deployment at https://a3f41578.zemtools-review.pages.dev/business-hours-calculator/ after the guard was added. The deployment contains the guard and special-date work. This is a review preview, not production.
+- **Release state unchanged:** private PR #125 remains open/draft/unmerged; public CI-only PR #7 remains open/unmerged and must never be merged. Production main, public main, the live canonical URL, DNS and production deployment remain untouched. Do not release before the user reviews the preview and explicitly authorizes it.
+- **Next gate:** complete the fresh Foundation run for public mirror head b6878b6f6432da03451e94017dacb91f8fb1d6a6; confirm 38/38 Business Hours checks and 53/53 workflow stages; then verify the deployed review preview. After that, present the preview for user review. Lighthouse/Core Web Vitals, actual Google indexing effects, and search rankings remain unverified; no Top-3 ranking guarantee is made.
+
+
+### Preview-indexing test follow-up — 23 November 2026
+
+- The first source-reading test revision still had an over-escaped regular expression. This was a test-code issue, not a page or calculation defect. The test was simplified to locate the opening/closing script tags with direct string positions, extract the guard script, and execute it with Node's VM against a review preview hostname plus both production hostnames.
+- Corrected private feature-branch browser test commit: 41fed2cb557e7bd698f0f9dea934dbc136ec875e. Exact test source mirrored to public validation branch at d1e69a270881e1ecf8bd99bc5fc0671f1af4a0e8. Foundation Check #51 (run 45059358155) is now in progress; wait for its dedicated Business Hours step and overall workflow result before declaring latest-source validation complete.
+- Cloudflare Pages reported the newest branch preview deployment successful for commit 41fed2c: https://e158ebc9.zemtools-review.pages.dev/business-hours-calculator/. This review preview includes the existing preview-only robots guard; it is not production.
+- Confirmed directly from GitHub file contents that the robots guard is absent from both private production main and public main, and present only on the private feature branch. Canonical remains https://zemtools.com/business-hours-calculator/.
+- Private PR #125 remains draft/open/unmerged; public CI-only PR #7 remains open/unmerged and is validation-only. Production main, the live page, public main, DNS and production deployment remain untouched.
+
+
+### Latest test harness correction and CI rerun — 23 November 2026
+
+- Foundation Check #51 (45059358155) completed 41 preceding stages successfully with no failures; the Business Hours suite ran all functional cases successfully (37 passed), while the new preview-host guard test failed because the extracted script string was mistakenly indexed as if it were a regex match array.
+- Fixed the invocation to execute the extracted string directly. Latest private feature-branch test commit: 7eaef213ca7615458370a25dc9c4f790870b8845. Exact updated test mirrored to the validation-only public branch at 0b15b073ee4002424e477c9165286f8f693b67d0.
+- Foundation Check #52 (45059737626) is the current latest-source validation run. At the time of this note it is in progress; do not claim the host-guard check or full 53-stage workflow green until confirmed.
+- Cloudflare Pages reported a successful newest review deployment for commit 7eaef21 at https://96c3bd3a.zemtools-review.pages.dev/business-hours-calculator/. Page code is unchanged from the previously reviewed special-date and preview-guard implementation; this is not production.
+- Earlier exact-source Foundation Check #47 remains a verified successful run with 53/53 workflow steps and the Business Hours suite explicitly logged 38 passed, 0 failed. This verifies the calculator features and the special-date/pause regression suite before the newer preview-only guard assertion was added.
+- Private PR #125 remains draft/open/unmerged; public CI-only PR #7 remains open/unmerged and must not be merged. Production/private main and public main were both checked: preview guard absent there and present only on the feature branch. Canonical live URL, DNS and production deployment remain untouched.
+
+
+## Business Hours Calculator — latest-source validation passed — 23 November 2026
+
+- **Final validation passed:** public CI-only Foundation Check #52 (run ID 45059737626) completed with **53/53 workflow steps successful, 0 failed**. The exact-source Business Hours Calculator browser suite completed with **38 passed, 0 failed**.
+- This exact-source run includes recurring/split/overnight schedules, time-zone and daylight-saving edge handling, country/region holiday calendars, manual closures, overlapping on-hold pauses, forward/backward SLA deadlines, special-date full closures and one-off special openings, duplicate-date validation, daily breakdowns, TXT/CSV export and the preview-host robots guard.
+- The preview guard host-simulation assertions passed: a .zemtools-review.pages.dev host is changed to noindex,nofollow; zemtools.com and www.zemtools.com remain index,follow. The guard is present only on the feature branch; private production main and public main were checked and do not contain it.
+- Latest source test commits: private feature branch 7eaef213ca7615458370a25dc9c4f790870b8845; public validation mirror 0b15b073ee4002424e477c9165286f8f693b67d0. Public CI-only PR #7 remains an unmerged validation mirror; never merge it.
+- Latest Cloudflare Pages review deployment reported successful for private feature branch log commit bf906bb: https://61a24604.zemtools-review.pages.dev/business-hours-calculator/. This is a preview URL only.
+- **Release state:** private PR #125 remains open/draft/unmerged; public CI-only PR #7 remains open/unmerged. Production/private main, public main, canonical live page, DNS and production deployments remain untouched. User review and explicit release approval are still required before any live deployment.
+- **Remaining verification limits:** Lighthouse / PageSpeed / Core Web Vitals and post-release Google indexing/ranking response are not verified. No Top-3 ranking guarantee is claimed; ranking remains an external search-engine outcome.
+- Next action: present the verified preview to the user for review. Apply only requested feedback on the feature branch, save a checkpoint, and repeat the relevant regression tests. Do not merge or deploy production without explicit user authorization.
+
+## Business Hours Calculator — preview indexing correction and private Actions runner checkpoint — 23 November 2026
+
+- **Preview crawlability correction applied only to the isolated Cloudflare Pages project `zemtools-review`:** its project build command now writes `User-agent: *\nAllow: /\n` to `robots.txt`. The existing generated `X-Robots-Tag: noindex, nofollow` response header remains intact for all preview assets, and the page's review-host robots meta guard remains in the page source. This lets a crawler fetch the preview response and observe noindex rather than being blocked before it can read the directive.
+- This was a Cloudflare Pages project build-config change to `zemtools-review` only. The separate `zemtools-live` project, production branch `main`, canonical live URL, DNS and production deployment were not modified. No production deployment was initiated for either project.
+- **Latest isolated preview redeployed successfully:** `https://c91fb392.zemtools-review.pages.dev/business-hours-calculator/`, Cloudflare deployment `c91fb392-7224-4016-b4e5-d1af28c75178`, environment `preview`, private feature branch `feature/business-hours-topic-domination-2026-11-22`, source commit `9378a0738448932aa77744c3954ac189b8769a3b`. All five Pages stages (queued, initialize, clone, build, deploy) succeeded.
+- **Exact-source parity reconfirmed:** private feature-branch `business-hours-calculator/index.html` and `tests/business-hours-calculator.browser.mjs` have the same Git blob SHAs as the corresponding files on the public CI-only mirror branch `ci/business-hours-pause-parity-2026-11-22`. Public CI-only PR #7 Foundation Check run `45059737626` completed successfully; all 53 workflow steps passed, including the Business Hours Calculator browser regression step. The recorded latest suite result remains 38 passed, 0 failed.
+- **Private repository runner status:** private PR #125 runs `45060131080` (Foundation Check) and `45060131022` (Cloudflare Production Deploy) failed before any workflow step executed. Both first attempts and manual reruns (attempt 2) report runner ID `0`, zero executed steps, and no job logs. The Cloudflare workflow's production deploy job remained skipped. This is not evidence of a calculator assertion failure; an underlying GitHub Actions runner/account-side cause is not confirmed and remains a separate infrastructure blocker.
+- Release state: private PR #125 remains open/draft/unmerged; public CI-only PR #7 remains open/unmerged and must never be merged. The user has not authorized production release. Keep `main`, live page, DNS, and production deployment untouched.
+- Remaining verification: PageSpeed/Lighthouse/Core Web Vitals and Google indexing/ranking response remain unverified. No Top-3 ranking guarantee is claimed.
+- Next gate: user review of the updated isolated preview; retain the private Actions runner blocker as an explicit infrastructure note. Do not merge/deploy production without the user's explicit approval.
+
+
+## 2026-11-23 — Top-10 and Top-3 evaluation protocol + three calculator opportunity assessment
+
+### Permanent ranking-readiness standard — agreed with the user
+
+The user does **not** ask for a Google ranking guarantee. The user wants a candid engineering/product judgment about whether a page has a realistic opportunity to compete for Top 10 and whether its product quality is genuinely Top-3-competitive. Apply this standard to every future existing-tool rebuild and new calculator without asking the user to repeat it.
+
+Before calling a page complete:
+1. Identify the actual primary query and its intent; inspect a current sample of the leading 3–5 competing pages for that intent. Separate a broad head term from defensible supporting/long-tail queries. A general web discovery sample is not an ordered or personalized Google SERP; label it accordingly.
+2. Compare the competitor products on practical task coverage, calculation accuracy, assumptions, inputs, result explanations, edge cases, trust/source transparency, accessibility, mobile use, exports/copy, privacy and user workflow. Do not copy features that are unsafe, unsupported, legally constrained or not useful.
+3. Review technical SEO: canonical/indexability, page/query ownership, metadata/snippet, crawlability, internal links, structured data, mobile rendering, and real user value. Avoid keyword stuffing, duplicated filler, scaled low-value pages or unsupported claims.
+4. Verify the actual code and calculation logic; test normal, boundary, invalid and high-risk inputs; inspect desktop and mobile preview; run the exact relevant automated suite and regression checks.
+5. Check PageSpeed/Core Web Vitals where available. A good score is a quality diagnostic, not a ranking guarantee. Clearly mark metrics that could not be measured.
+6. Separate **implemented**, **tested**, **previewed**, **released**, **indexed**, **ranking evidence** and **business outcome**. A green test, successful deployment, index status or one average position must never be mislabeled as another.
+7. Use free/read-only data and tools first. No paid audit credits, new subscriptions or billable upgrades without explicit user approval.
+8. Preserve the strict release gate: do not modify production/main, live URL, DNS or production deployment without the user's explicit approval. Preview and approval first.
+9. End each review with clear, separate verdicts:
+   - **Top-10 potential:** Yes / Conditional / Not yet, and the query cluster this applies to.
+   - **Top-3 competitive readiness:** Yes / No / Not verified, with concrete blockers.
+   - **Current Google evidence:** exact country filter, dates, clicks, impressions, CTR, average position and index/crawl state.
+   - **Next worthwhile action:** one specific high-value step, or “No change now”.
+10. Rankings, traffic, indexing, clicks, AdSense approval and revenue remain Google/user-market outcomes; no position or timeframe is guaranteed.
+
+### Evidence scope for this review
+
+- GSC property: `sc-domain:zemtools.com`; Search type: Web; country filter **United States only** (Pakistan excluded as permanently instructed); date range **2026-08-19 to 2026-11-19** (Pacific Time, completed data).
+- This is first-party Google Search Console reporting. The last approximately three days may be incomplete; this snapshot must not be represented as today's live rank.
+- Page-level rows:
+  - `/wire-size-calculator/`: **260 impressions, 0 clicks, 0% CTR, average position 70.3**. The legacy `/wire-size-calculator.html` also appeared separately with 7 impressions and average position 80.6; retain the clean canonical URL and verify any historical alias is redirected, but do not count this as meaningful traffic.
+  - `/time-calculator/`: **708 impressions, 0 clicks, 0% CTR, average position 12.7**.
+  - `/business-hours-calculator/`: **6 impressions, 0 clicks, 0% CTR, average position 32.2**.
+- Exact/supporting query rows for their corresponding page filters:
+  - Wire: exact **“wire size calculator”** — 10 impressions, 0 clicks, average position **32.2**. Small long-tail sightings included **“conductor sizing calculator”** — 3 impressions, average position **8.7**; **“wire gauge calculator 12v”** — 1 impression, average position **7**; **“air compressor wire size calculator”** — 4 impressions, average position **16**; **“wire amp calculator”** — 1 impression, average position **19**. These are early signals, not stable positions.
+  - Time: exact **“time calculator”** — **549 impressions**, 0 clicks, average position **6.5**. Other very small supporting sightings include “clock times calculator” and “add time to date” around position 1, “time calculator divide” around position 3, and “multiply time calculator” around position 4. Treat low-volume rows as weak signals. The zero-click result across this window is a CTR/snippet observation to monitor, not a reason to repeat the previous metadata experiment automatically.
+  - Business Hours: exact **“business hours calculator”** — 4 impressions, 0 clicks, average position **37**; “workday calculator” — 1 impression, average position **5**; “how long is 2 business hours” — 1 impression, average position **40**. These are too few observations for a stable ranking conclusion.
+- Google URL Inspection on 2026-11-23 returned PASS / Submitted and indexed, robots allowed, successful page fetch and matching Google/user canonicals for all three:
+  - Wire last crawl: **2026-11-22 01:58:54 UTC**.
+  - Time last crawl: **2026-11-22 13:50:13 UTC**.
+  - Business Hours last crawl: **2026-11-09 15:12:04 UTC**. This predates the new November 22–23 feature-branch work; the latest enhanced version is not yet confirmed crawled/indexed.
+  - Breadcrumb rich-result verdict is PASS, but Search Console reported an unnamed breadcrumb item. Mobile usability verdict was unspecified; do not claim a mobile-usability pass from this inspection.
+- No fresh PageSpeed/Lighthouse/Core Web Vitals values were verified in this review. Do not infer scores from code or from prior historical runs.
+
+### Calculator-by-calculator opportunity verdict — 23 November 2026
+
+#### 1. Time Calculator — strongest current Top-10 evidence
+
+- Current live page is indexed and recently crawled. Its source has six primary modes: time between clock times; add/subtract clock time; multiple duration totals; work-hour totals with break/rounding options; date-time difference; date offset; and safe duration-expression arithmetic (date difference and date offset share the Date & Time tab). Browser-test source contains 30 named checks. The previously recorded release verification for the multi-duration launch was 14/14 browser checks; do not state that all 30 currently present checks passed in this review without a matching exact-source run.
+- The exact primary query “time calculator” already has a US GSC average position of **6.5** with 549 impressions across this reporting period. This is direct evidence that Google has placed the page in the first page on average for the broad query during the window—not merely a theoretical opportunity. Whole-page average position is 12.7 across 708 impressions, so query mix matters.
+- Public competitor discovery includes TimeCalculator.ca (multi-row add/subtract, between-times/dates, date offsets, unit conversion and decimal payroll hours), TimeCalculator.app (keyboard expression entry, broad unit coverage and selectable output format), plus Calculator.net / Timeanddate references already in the older review. This discovery list is not an exact ordered US top-three capture.
+- **Top-10 potential: YES — strongest of the three; the head query itself already has first-page average-position evidence.**
+- **Top-3 competitive readiness: NOT YET VERIFIED.** Main unresolved evidence is the zero-click GSC result despite 549 impressions at average position 6.5, plus the need to confirm that the broader modes are discoverable and that current source/test state has a fresh exact-head full regression. Do not repeat the earlier title/description experiment or add unrelated features without new evidence; keep the observation hold and inspect query/device/date CTR after a fuller post-crawl period.
+- No page edits are authorized by this evaluation.
+
+#### 2. Wire Size Calculator — credible Top-10 path for narrower queries, not yet the head term
+
+- The live indexed canonical page has 260 US impressions but a page-wide average position of 70.3; the exact “wire size calculator” query has only 10 impressions at average position 32.2. A few long-tail queries appeared on page one, but each has only 1–3 impressions. This proves early relevance, not durable page-one coverage.
+- The advanced PR #122 source inspected in the project log includes DC, single-phase AC and balanced three-phase voltage-drop models; U.S. AWG/KCMIL and metric mm²; copper and aluminium; current or real-power inputs; temperature/reference profiles; voltage-drop and maximum-distance tasks; an existing-conductor check; parallel sets; optional geometry-based AC reactance; manufacturer R/X input; detailed calculation breakdowns and explicit safety limits. The latest code review and browser test file show a large 88-check source suite, but the project log states that the latest exact PR head had not yet completed the full Foundation/release validation. Do not present the 88 checks as a green run.
+- Public competitor discovery includes WireandWatts (NEC Table 310.16 ampacity-first selection, continuous-load/breaker and voltage-drop checks), WireGauge.app (ampacity references, charts, converter ecosystem and individual breaker-size pages), and Omni Calculator (AC/DC, phase, material, temperature, area and method notes). This is a competitor discovery sample, not a verified ordered live top-ten capture.
+- Deliberate safety/product boundary: ZemTools' current proposal is a **voltage-drop/impedance planning tool**, not a code-compliant conductor selector. It does not independently calculate NEC ampacity, installation derating, breaker/fuse sizing, grounding, short-circuit withstand or terminal limitations. Do not invent standards tables or market it as a safe/code-compliant wire recommendation. A genuine ampacity phase requires traceable licensed/authorized standards data, explicit edition/jurisdiction, qualified electrical review and permission to use the data.
+- **Top-10 potential: YES, conditionally for focused DC/AC voltage-drop, cable-distance and wire-sizing support queries; not yet evidenced for the broad “wire size calculator” head query.**
+- **Top-3 competitive readiness: NO for broad code/ampacity-led intent; NOT YET VERIFIED for the narrower voltage-drop/DC query cluster.** Current blockers are weak current head-query visibility, very small long-tail samples and the exact PR-head validation/release gate. Avoid spending time chasing a full Southwire replica where data access or professional review makes it infeasible; compete on the precise supported task and transparent assumptions.
+- Live GSC metrics reflect the older deployed page, not the PR #122 source. No claim that proposed branch changes improved ranking is permitted until released, recrawled and measured.
+
+#### 3. Business Hours Calculator — strong specialist product potential, but early search evidence
+
+- Current GSC/index state is for the older deployed page, not the November 22–23 enhanced draft. The old live page has 6 US impressions at average position 32.2; the exact “business hours calculator” query has 4 impressions at average position 37. This sample is too small to establish a stable position.
+- The enhanced isolated feature branch adds country/region holiday calendars, IANA timezone selection, daylight-saving validation, custom and split schedules, overnight shifts, forward/backward SLA deadlines, multiple on-hold pauses deducted only where they overlap working time, and special-date closures/openings that apply consistently to date calculations, SLA deadlines, results and exports.
+- Exact-source Business Hours browser regression passed **38/38** and the validation-only public Foundation workflow passed **53/53 steps** in the latest recorded CI run. These are implementation/test results, not evidence of Google ranking or live release. Private PR #125 remains open/draft/unmerged in the last recorded state; its latest private Actions attempts failed before any runner step executed (runner ID 0 / zero steps), an infrastructure blocker rather than a calculator assertion failure. The latest version exists on an isolated review preview and remains subject to user preview approval. Production main/live/DNS were not touched.
+- Public competitor discovery includes FreeToolCabin (custom weekly schedule, holidays, unpaid breaks, result copy), DueCraft (timezone-aware SLA lifecycle with richer status/milestone functions) and other simple work-time calculators. This is not an exact ordered US SERP capture.
+- **Top-10 potential: YES, but early/conditional — most plausible around specialist SLA, timezone-aware, pause-excluded and exception-date business-time queries after the enhanced version is released and Google recrawls it.**
+- **Top-3 competitive readiness: NOT YET VERIFIED.** Product differentiation and 38/38 regression are positive; blockers are no live deployment of the enhanced version, tiny old-page GSC sample, competition from DueCraft's richer SLA workflow, private runner infrastructure, and unverified PageSpeed/Core Web Vitals. Do not confuse the old indexed page with the new preview.
+- No production release is authorized; wait for user review and explicit approval.
+
+### Shared interpretation and next actions
+
+- Overall, all three tools have a plausible path to some Top-10 visibility, but **they are not equally close**: Time Calculator has the strongest direct evidence; Wire Size has a realistic narrower-intent route but not a proven head-term route; Business Hours has specialist feature potential that must first pass preview approval and live release.
+- The most important current product improvement is not automatically “more content” or another round of polish. Preserve accurate tool behavior, query intent alignment, clear differentiation, strong snippets and a reliable experience. For Time, monitor zero-click/high-impression queries rather than re-running a metadata rewrite; for Wire, finish exact-source validation and keep the product's safety boundary; for Business Hours, get the enhanced preview approved and release only with permission.
+- Do not label any tool “Top-3-ready” or say it “will rank Top 10” based on these averages. GSC average position is historical/aggregated, very low-impression queries are volatile, and ranking varies. Continue using exact query × page × country × device/date windows and compare like-for-like periods.
+- No production deployment, merge, DNS change, indexing request, paid credit use or code edit was performed as part of this assessment.
+
+
+## 2026-11-23 — User confirms ranking strategy; Business Hours Calculator v1 release recommendation
+
+### Strategy confirmation
+- User explicitly confirmed that the ranking-readiness strategy saved in the previous checkpoint is the strategy ZemTools will follow going forward. Apply it to all future tools/pages: judge Top-10 potential separately from Top-3 competitive readiness; ground claims in actual query × page × country data and competitor task parity; distinguish implemented, tested, previewed, released, indexed and ranking outcomes; prioritize genuine user value and safety; use free evidence first; no ranking promises; no production release without explicit approval.
+- Do not re-open or repeat completed work unless a concrete new issue, regression, fresh data, competitor gap or user instruction justifies it.
+
+### Business Hours Calculator — release recommendation
+**Decision recommendation: feature-freeze the current enhanced version and prepare for v1 release; do not add another feature batch before launch.** This is a recommendation only. It is not user authorization to merge or deploy.
+
+Reasoning:
+- The enhanced calculator already addresses a substantial specialist business-time task: custom/split/overnight schedules, configurable time zone and daylight-saving validation, regional/national holidays, date-specific closures and special openings, forward/backward business-hour deadlines, multiple on-hold pauses with overlap-only deduction, daily breakdown and TXT/CSV exports.
+- Exact recorded browser regression for the enhanced feature source is **38/38 passed**. The corresponding validation-only public CI Foundation workflow recorded **53/53 successful steps**. These are strong implementation checks, not a guarantee of zero defects or proof of ranking.
+- Fresh competitor review on 2026-11-23: FreeToolCabin's business-hours calculator covers custom weekday schedules, a lunch break, holidays and decimal/workday outputs (https://freetoolcabin.com/business-hours-calculator/). DueCraft's business-hours/SLA tools additionally expose SLA breach status, response/resolution milestones, timeline/audit views, rounding policies, separate SLA workflows and signed sharing (https://duecrafttools.com/tools/business-hours-calculator/ and https://duecrafttools.com/tools/sla-business-hours-calculator/).
+- These DueCraft workflows are genuine future differentiation opportunities, but they represent a broader SLA operations product, not essential missing pieces for the current promised “business hours between dates + business-hours deadline” calculator. Adding all of them now would expand scope, increase validation burden and risk delaying a useful v1. Do not try to replicate every DueCraft module before launch.
+- Keep the current accurate scope statement and avoid marketing the tool as a complete ticketing/SLA management platform. Do not claim automated breach decisions, response/resolution chains, milestone plans, authoritative contract interpretation or an audit-grade signed report when those features are not implemented.
+
+### Current release gates and limitations
+- Last recorded private feature PR is **#125, draft/open/unmerged** on `feature/business-hours-topic-domination-2026-11-22`; changed files are page source, this canonical log and browser regression tests.
+- Latest feature-branch page source blob: `8522cbb41628d7d0ca9f1b0554132ff7979a60b8`; browser-test blob: `c3d175706e3b480934c0b62edf83eeb5319de894`; 38 browser checks present.
+- The latest logged private Actions attempts, Foundation run `45060131080` and Cloudflare workflow run `45060131022`, failed before any job steps were exposed/executed (jobs returned `steps: null`, no logs; deployment jobs skipped). Treat this as an unresolved private runner/workflow infrastructure blocker; do not call it a calculator test failure and do not represent those private runs as green.
+- The exact page/test source had already been mirrored to the separate public validation-only PR #7 and its Foundation Check #52 passed **53/53 workflow steps** and the Business Hours suite passed **38/38**. Public PR #7 is CI-only and must never be merged; preserve exact-source parity if using this evidence.
+- Last recorded isolated review preview for the then-current page source was `https://bae7d83a.zemtools-review.pages.dev/business-hours-calculator/` (preview only). The source page blob is unchanged by this log-only checkpoint; nevertheless, confirm/reopen the latest available isolated preview at the user-review gate. The public web fetch was not accessible in the independent web reader during this assessment, so do not claim a fresh visual browser inspection from that fetch.
+- GSC still describes the prior live version: 2026-08-19 to 2026-11-19 US-only data showed 6 page impressions, average position 32.2, and only 4 exact-query impressions for “business hours calculator” at average position 37. The current enhanced feature branch is not live and those rankings must not be attributed to it.
+- Google URL Inspection previously reported the live page indexed, but its last crawl was 2026-11-09, before the enhanced feature work. New version crawl/indexing is unverified until it is deployed and Google recrawls it.
+- Lighthouse/PageSpeed/Core Web Vitals remain unverified in this review. Do not invent or infer a score.
+
+### Next sequence
+1. Keep the feature scope frozen. Do not add breach status, milestone chains, timeline audit, signed sharing, or separate SLA modes before v1.
+2. Reconfirm the latest preview visually and ask the user to approve the content/functionality.
+3. Resolve the private Actions runner blocker or document a safe, explicit release validation route using the exact-source independent CI result. Never mark private CI green when it did not execute.
+4. After the user explicitly authorizes release, re-check exact branch/PR head, source/test parity and release configuration; then release through the approved path only.
+5. Post-release, verify the canonical live page, headers/robots, selected Google canonical, key calculator flows and mobile layout; only then consider one recrawl/indexing request. Measure post-crawl US-only GSC performance after sufficient data accumulates.
+6. Revisit advanced SLA features later only if real search demand, user feedback or product strategy justifies a distinct scope/URL. Avoid scope creep and avoid duplicating competing products feature-for-feature.
+
+**User approval status:** The user asked for a recommendation; no “live kar do” approval has been given in this turn. Production main, live URL, DNS and deployment remain untouched.
+
+
+## 2026-11-23 — Three-page benchmark lock and Business Hours v1 release authorization
+
+### User instruction — LOCKED UNTIL NEXT BENCHMARK
+The user explicitly instructed that the three recently optimized calculator pages must not be modified again until the next agreed benchmark/result review:
+
+1. Time Calculator — `/time-calculator/`
+2. Wire Size Calculator — `/wire-size-calculator/`
+3. Business Hours Calculator — `/business-hours-calculator/`
+
+**Freeze rule:** no further feature work, redesign, copy/metadata rewrites, schema/internal-link changes, or speculative SEO adjustments to these three pages before the benchmark review. Do not reopen completed work or repeat optimization. Exceptions are limited to a confirmed critical functional defect, calculation/safety issue, security/privacy problem, broken canonical/indexability/robots configuration, or production outage; record the evidence and smallest necessary fix before acting.
+
+### Minimum post-change measurement window
+- One complete 7-day period is the **first minimum directional checkpoint**, not a final ranking verdict. Use comparable full calendar windows (same weekday mix) and report impressions, clicks, CTR and average position by exact query × canonical page × country, primarily United States; continue excluding Pakistan under the standing global analytics rule.
+- For Business Hours, start the post-release measurement clock only after the production deployment succeeds and Google has recrawled the enhanced canonical page. For pages already released, note the last verified deployment/change date and last crawl before interpreting the comparison.
+- GSC data can be delayed and low-volume pages/queries can fluctuate sharply. If the post-change window has too few impressions or recrawl has not happened, label the result **inconclusive** and extend to 14–28 days or until a meaningful sample exists. Do not claim improvement from one or two impressions or a noisy average-position swing.
+- Compare against the immediately preceding comparable 7-day baseline and, where useful, the prior 28-day context. Record exact date range, country, device/query/page filters, counts, last crawl date and any known release date. Do not promise ranking growth or make an edit solely because one week is flat.
+
+### Business Hours Calculator — explicit production release approval
+- On 2026-11-23 the user explicitly instructed: **“is calculator ko live kar do”**. This supersedes the prior log's no-approval state and authorizes release of the reviewed Business Hours Calculator v1 only.
+- Approved source is PR #125, branch `feature/business-hours-topic-domination-2026-11-22`, head at time of approval `4caf8c2e89653bdc704f858d6173f14464d589a8`. Only page source, canonical project log and its browser regression file are in the PR.
+- Independent exact-source validation already recorded: browser regression 38/38; validation-only public Foundation workflow 53/53. Private repo Actions failed before steps executed (runner ID 0 / no job logs); this remains an infrastructure failure, not a calculator test failure. Never relabel those private runs green.
+- Production host is Cloudflare Pages project `zemtools-live`, custom domain `zemtools.com`, connected to this repository with `main` as its production branch. Review-only project `zemtools-review` remains separate and must keep its noindex protections. Do not change DNS or production build configuration for this release.
+- Release must use the authorized PR-to-main path and the connected Cloudflare production build. Verify the actual successful production deployment and live canonical URL before marking this released. If merge/deployment is blocked, stop and log the exact blocker; do not use an unverified alternate deployment path.
+- Post-release: verify live calculator route, core flows, mobile rendering, canonical/indexability and response headers; then track Google recrawl. Do not submit repeated indexing requests.
+
+**State at checkpoint write:** user approval is granted; production merge/deployment is pending verification. Three-page benchmark lock is active.
