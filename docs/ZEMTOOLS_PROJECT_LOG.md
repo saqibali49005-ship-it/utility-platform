@@ -2742,3 +2742,11 @@ Every proposed feature must be labelled **DOABLE**, **NOT WORTH PURSUING**, or *
 3. Inspect the current Public PR diff for unrelated changes and keep PR #2 DRAFT.
 4. Only after clean exact-head CI, seek a genuinely free isolated visual preview route if one exists; otherwise disclose that visual preview remains blocked rather than fabricating one.
 5. Show the user the code review status and exact limitations. Ask for explicit approval before merging/production release; do not merge or deploy on the user's behalf absent that approval.
+
+## 2026-11-22 — Canonical private Master Plan confirmed; Wire Size CI checkpoint
+
+- User clarified the canonical Master Plan is the PRIVATE repository `saqibali49005-ship-it/utility-platform`, file `docs/ZEMTOOLS_PROJECT_LOG.md`, branch `main`. Public `Zemtool-public-` is only the clean development/code-transfer repository, not the master-plan home.
+- Latest Public Wire Size CI run inspected in this session: `44965444783`, exact PR #2 head `a17125bfa871a7d8cd9c02b3ee53d282246a32b1`, branch `feature/wire-size-pr-clean-transfer-2026-11`. PR #2 remains OPEN / DRAFT / UNMERGED; no production deployment or main-branch website change was performed.
+- At latest status poll, 25 workflow steps had succeeded, no failed step was reported, and the dedicated Wire Size browser regression step was still `in_progress`. Its source has 88 named top-level `check()` groups. GA4 and later SEO/internal-link checks were pending. This is NOT a green CI result and does not mark A complete.
+- This run is newer/different from prior run IDs already documented. Continue from `44965444783`; do not use older runs as evidence for this exact commit. Inspect its final conclusion before claiming completion.
+- User scope remains: close C at the agreed boundary and stop adding calculator features. No merge/live action without explicit user approval.
