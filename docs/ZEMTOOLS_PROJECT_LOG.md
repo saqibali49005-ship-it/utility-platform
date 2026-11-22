@@ -4207,3 +4207,13 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - Cloudflare Pages reported the newest branch preview deployment successful for commit 41fed2c: https://e158ebc9.zemtools-review.pages.dev/business-hours-calculator/. This review preview includes the existing preview-only robots guard; it is not production.
 - Confirmed directly from GitHub file contents that the robots guard is absent from both private production main and public main, and present only on the private feature branch. Canonical remains https://zemtools.com/business-hours-calculator/.
 - Private PR #125 remains draft/open/unmerged; public CI-only PR #7 remains open/unmerged and is validation-only. Production main, the live page, public main, DNS and production deployment remain untouched.
+
+
+### Latest test harness correction and CI rerun — 23 November 2026
+
+- Foundation Check #51 (45059358155) completed 41 preceding stages successfully with no failures; the Business Hours suite ran all functional cases successfully (37 passed), while the new preview-host guard test failed because the extracted script string was mistakenly indexed as if it were a regex match array.
+- Fixed the invocation to execute the extracted string directly. Latest private feature-branch test commit: 7eaef213ca7615458370a25dc9c4f790870b8845. Exact updated test mirrored to the validation-only public branch at 0b15b073ee4002424e477c9165286f8f693b67d0.
+- Foundation Check #52 (45059737626) is the current latest-source validation run. At the time of this note it is in progress; do not claim the host-guard check or full 53-stage workflow green until confirmed.
+- Cloudflare Pages reported a successful newest review deployment for commit 7eaef21 at https://96c3bd3a.zemtools-review.pages.dev/business-hours-calculator/. Page code is unchanged from the previously reviewed special-date and preview-guard implementation; this is not production.
+- Earlier exact-source Foundation Check #47 remains a verified successful run with 53/53 workflow steps and the Business Hours suite explicitly logged 38 passed, 0 failed. This verifies the calculator features and the special-date/pause regression suite before the newer preview-only guard assertion was added.
+- Private PR #125 remains draft/open/unmerged; public CI-only PR #7 remains open/unmerged and must not be merged. Production/private main and public main were both checked: preview guard absent there and present only on the feature branch. Canonical live URL, DNS and production deployment remain untouched.
