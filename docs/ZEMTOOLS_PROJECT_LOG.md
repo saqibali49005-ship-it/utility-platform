@@ -4385,3 +4385,24 @@ The user explicitly instructed that the three recently optimized calculator page
 - Post-release: verify live calculator route, core flows, mobile rendering, canonical/indexability and response headers; then track Google recrawl. Do not submit repeated indexing requests.
 
 **State at checkpoint write:** user approval is granted; production merge/deployment is pending verification. Three-page benchmark lock is active.
+
+
+## 2026-11-23 — Business Hours Calculator v1 production release confirmed; benchmark clock starts
+
+### Production release — VERIFIED IN CLOUDFLARE
+- PR #125 was squash-merged to `main`; merge/release commit: `d7c4e030a63622c2bd693fbde5eba5d56e0d6285`.
+- Cloudflare Pages production deployment ID: `315203ab-d161-4119-9799-c0788e649c7b`, project `zemtools-live`.
+- Cloudflare API reports all production stages successful: queued, initialize, clone_repo, build and deploy. Latest stage: `deploy / success`.
+- Cloudflare identifies the deployment as the project's **canonical production deployment**, environment `production`, with alias `https://zemtools.com`. Production branch is `main`.
+- Deployment became active at 2026-11-22 20:02:43 UTC (2026-11-23 01:02:43 PKT). No DNS or build configuration changes were made.
+- Independent HTTP/browser fetch of the canonical URL could not be completed from this runtime: direct curl could not resolve the host in the container; the web reader could not access the URL; the connected Firecrawl request was not run because its credits were exhausted. Therefore the Cloudflare production deployment and custom-domain alias are confirmed by the provider API, but an independent external HTTP/browser rendering check remains **not verified**. Do not overstate this as a visual QA pass.
+- Continue with no code changes under the three-page benchmark lock unless a narrowly defined critical defect / safety / security / outage exception applies.
+
+### Benchmark schedule and method
+- Post-change 7-day directional review target: **2026-11-30** (Pakistan time), subject to Google having recrawled the enhanced Business Hours canonical page.
+- First post-release reporting window: 2026-11-23 through 2026-11-29; compare with the immediately preceding comparable window 2026-11-16 through 2026-11-22, and include 28-day context when useful.
+- Apply the same exact canonical page × query × country filters and US focus; exclude Pakistan. Report impressions, clicks, CTR and average position; segment meaningful head queries separately from page totals. Include GSC last crawl / URL indexing status where available.
+- **Decision rule:** 7 days is enough for a first directional signal only if the page has been recrawled and the report contains a meaningful number of impressions. It is not enough to declare a stable ranking improvement on tiny samples. If recrawl is pending or volume is sparse, mark the result inconclusive, keep the pages locked, and extend observation to 14–28 days. No speculative edits during this wait.
+- Revisit Time, Wire and Business Hours only at this benchmark checkpoint, or earlier only under the critical-exception rule. No routine optimization in the meantime.
+
+**Release state:** Business Hours Calculator v1 is production-deployed by Cloudflare and attached to the `zemtools.com` custom-domain alias. Independent public browser/HTTP verification is pending due to runtime connectivity limitations. Benchmark lock remains active.
