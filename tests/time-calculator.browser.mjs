@@ -341,6 +341,42 @@ try {
     assert.match(await page.locator('#expressionResult').innerText(), /cannot be divided by zero/i);
   });
 
+
+  await check('All six modes and new calculator fields fit the mobile viewport', async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    try {
+      await fresh();
+      const tabs = await page.evaluate(() => {
+        const el = document.querySelector('.mode-tabs');
+        return { count: el.querySelectorAll('[role="tab"]').length, width: el.clientWidth, scroll: el.scrollWidth };
+      });
+      assert.equal(tabs.count, 6);
+      assert.ok(tabs.scroll <= tabs.width + 1, JSON.stringify(tabs));
+
+      await page.locator('#workTab').click();
+      const workGrid = await page.locator('#workPanel > .grid').evaluate(el => ({ width: el.clientWidth, scroll: el.scrollWidth }));
+      assert.ok(workGrid.scroll <= workGrid.width + 1, JSON.stringify(workGrid));
+
+      await page.locator('#dateTimeTab').click();
+      const dateGrids = await page.locator('#dateTimePanel').evaluate(el => {
+        const selectors = ['.datetime-grid', '.datetime-offset-grid'];
+        return selectors.map(selector => {
+          const item = el.querySelector(selector);
+          return { selector, width: item.clientWidth, scroll: item.scrollWidth };
+        });
+      });
+      for (const item of dateGrids) assert.ok(item.scroll <= item.width + 1, JSON.stringify(item));
+
+      await page.locator('#expressionTab').click();
+      const expression = await page.locator('#timeExpression').evaluate(el => ({
+        width: el.clientWidth, scroll: el.scrollWidth, parent: el.parentElement.clientWidth
+      }));
+      assert.ok(expression.width <= expression.parent + 1, JSON.stringify(expression));
+    } finally {
+      await page.setViewportSize({ width: 1365, height: 900 });
+    }
+  });
+
 } finally {
   await browser.close();
 }
