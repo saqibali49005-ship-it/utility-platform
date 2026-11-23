@@ -5288,3 +5288,16 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - No billing, payment, limit, subscription, Actions settings, workflow, code, PR, or Production setting was changed. PR #126 remains Draft/unmerged; no AdSense resubmission.
   
 **Checkpoint:** Billing overview screenshot interpreted; apparent $35.02 gross usage is fully covered by displayed included usage, but the Actions billing/spending gate remains unresolved until Actions-specific details or account warning are inspected.
+
+
+## 2026-11-23 — Actions product usage confirms included compute exhausted
+
+- User supplied GitHub Billing → Metered usage screenshot with the **Actions** product tab selected.
+- Actions billable usage displayed **$0**; consumed usage **$35.02** minus discounts **$35.02**. This confirms the screenshot period currently shows no billable Actions spend.
+- Included usage shows **Compute: $12.00 used / $12.00 included** (fully consumed); **Actions storage: 0 GB used / 0.5 GB included**. Included limits reset in **8 days** according to the screenshot.
+- This is consistent with GitHub's actual workflow annotation that jobs cannot start because a recent payment may have failed or the spending limit needs to be increased. Since there is no displayed amount due and Actions billable usage is $0, the included compute allowance being exhausted plus a restrictive spending/overage limit is now the leading explanation; however, the screenshot alone does not prove the configured spending limit or exclude a payment-account restriction.
+- Safe next step: inspect the **Manage budgets** link / Actions budget or spending controls read-only and capture any current budget/limit or alert. Do not raise a budget/limit, enable paid overage, add/update payment details, retry a payment, upgrade, or knowingly incur charges without explicit user approval. If there is no actionable account alert and the owner does not wish to authorize spend, pause CI until the included quota reset (8 days per screenshot) and/or ask GitHub Support to clarify the billing gate.
+- Permanent project cost rule applies: do not create repeated Actions runs while blocked; preserve code/PR and prefer free included quota, targeted local checks, and batch the eventual CI rerun after the gate is resolved.
+- No payment, budget, spending limit, subscription, workflow, Actions setting, code, PR state, or Production setting was changed. PR #126 remains Draft/open/unmerged; Production untouched; no AdSense resubmission.
+  
+**Checkpoint:** Actions usage reviewed. Included compute allowance is fully consumed; billable spend shown is zero after discounts. Billing gate still requires owner decision/support or quota reset, not an assistant-made paid change.
