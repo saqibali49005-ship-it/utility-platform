@@ -5673,3 +5673,9 @@ Canonical-host, all-channel page performance:
 - Preview gate: no PR preview deployment URL or separate preview validation evidence was found in accessible PR/check metadata. CI success is not a substitute for rendered preview review.
 - Production remains untouched. Do not merge/release until an actual preview can be validated and user explicitly approves; deployment requires separate approval.
 - Rule Green: NOT GREEN (preview/review gate outstanding).
+
+
+### PR #9 preview connectivity check — 2026-11-24
+- Read-only Cloudflare account inspection found the Pages preview project `zemtools-pages-test` is GitHub-connected to the private repository `saqibali49005-ship-it/utility-platform` (production branch `main`), not the public source repository `Zemtool-public-` containing PR #9.
+- Available Cloudflare preview deployments were triggered by other private-repo feature branches; none references PR #9 head `5740700af65c579f651f372926baa380f128a47c`. They cannot validate this public PR's code.
+- Therefore preview validation remains blocked by the current preview-source wiring. Do not change Cloudflare project/repository connections or push a duplicate code patch into the private repo without explicit architectural approval. No deployment or merge performed.
