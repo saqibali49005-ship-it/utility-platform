@@ -5664,3 +5664,12 @@ Canonical-host, all-channel page performance:
 3. Update public/private paired checkpoints after validation.
 4. User approval is still required before merge/release; production deployment requires separate explicit approval.
 5. Rule Green remains NOT GREEN until CI, preview, sync and required release gates are verified.
+
+
+### Navigation regression PR #9 — CI recheck (2026-11-24, latest)
+- Foundation Check run #61 / run ID 45267525409 completed SUCCESS on PR head 5740700af65c579f651f372926baa380f128a47c.
+- Job validate: 54/54 steps completed; no failed steps. Root-relative navigation regression passed, along with the full configured browser/unit regression suite.
+- PR remains draft/open/unmerged: https://github.com/saqibali49005-ship-it/Zemtool-public-/pull/9
+- Preview gate: no PR preview deployment URL or separate preview validation evidence was found in accessible PR/check metadata. CI success is not a substitute for rendered preview review.
+- Production remains untouched. Do not merge/release until an actual preview can be validated and user explicitly approves; deployment requires separate approval.
+- Rule Green: NOT GREEN (preview/review gate outstanding).
