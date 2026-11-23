@@ -5687,3 +5687,47 @@ Canonical-host, all-channel page performance:
 - Cloudflare project config shows only the `zemtools-pages-test.pages.dev` domain and its build writes `robots.txt` Disallow all plus `_headers` X-Robots-Tag noindex/nofollow. This is a test project, not the public ZemTools production domain.
 - This successful test-project deployment contains the private repo `main` commit `07340f363f1805bbcd6f93f50380085bccbcea64`; it does NOT contain public PR #9 source code and is not preview validation for PR #9.
 - Public `zemtools.com` production was not deployed or changed. PR #9 remains draft/open/unmerged; preview wiring remains the blocking gate.
+
+## AdSense Low-Value Content + Whole-Site Audit — evidence checkpoint (2026-11-24)
+
+### Review context
+- AdSense ownership verification passed; screenshot rejection reason is Low-value content. No review request submitted.
+- Official AdSense Help says all site pages may be reviewed; content-quality concerns include insufficient original/rich content and navigation issues including broken links. Readiness guidance emphasizes unique, relevant content and easy navigation. Sources: https://support.google.com/adsense/answer/81904 and https://support.google.com/adsense/answer/7299563.
+
+### Technical crawl (OpenSEO audit 0493d698-2ade-435a-8fc8-9693a02e71ea)
+- Completed 50-page crawl; stopped at configured limit while 233 discovered URLs remained uncrawled. Sample only, not full site.
+- 14 critical broken internal links and 14 corresponding nested 404 destinations. Examples: Business Hours links resolve below /business-hours-calculator/ and Time Calculator links below /time-calculator/ (e.g. /business-hours-calculator/tools/, /time-calculator/about/). Shared root-relative navigation PR #9 addresses root cause but is draft/open/unmerged; not live-fixed.
+- 2 info-level meta descriptions exceed audit limit: /home-construction/ 163 chars and /sourdough-calculator/ 165 chars.
+- No broad missing title, meta description, H1 or alt-text cluster in issue summary. No duplicate-title issue reported in this run.
+- Lighthouse was requested for 20 pages; 0 completed and 20 failed with INSUFFICIENT_CREDITS. No valid performance or Core Web Vitals conclusion from this audit.
+
+### Content inventory (existing Firecrawl crawl: 36 readable public content pages)
+- Specialist calculators generally have task-specific sections: worked examples, formulas, assumptions, limitations, FAQs or planning guidance. Examples: Wire Size ~3,290 extracted words; Business Hours ~1,876; Spreader Calibration ~1,871; Deck Joist ~1,484; Gravel ~1,407. Word count is descriptive, not an AdSense approval threshold.
+- Lowest content inventory page is /math-science/ at ~158 extracted words, with a link list and little category-specific decision guidance. Highest-priority content-quality candidate: make this hub a useful subject-specific guide, not generic word padding.
+- Other hubs: Digital & Developer ~486 words; Energy & Electrical ~467; Home & Construction ~685; All Tools ~753. Check for genuinely useful tool grouping, selection workflows and accurate cross-links; avoid duplicated boilerplate.
+- Common utilities (Aspect Ratio ~406, UUID ~423, Find/Replace ~430, Case Converter ~455, Word Counter ~503) contain use/format/example headings in crawl, but their original value depends on actual unique capability/output, not word count. Improve only with useful edge cases, examples, safe processing/privacy clarity and limitations that match implementation.
+- Trust pages exist with substantive sections: About ~444, Contact ~264, Privacy ~620, Terms ~368. Keep accurate and reachable; never invent credentials, testimonials or authorship.
+
+### Search and measurement evidence (GSC through 2026-11-20; predated Nov 22 releases)
+- Time Calculator: 1,479 impressions, 4 clicks, CTR 0.27%, average position 12.3; query “time calculator” 1,068 impressions, 2 clicks, average position 7.4. Important snippet/intent opportunity; no post-release data yet.
+- Business Hours: 181 impressions, 0 clicks, average position 9.0; pre-release baseline only.
+- Wire Size: 563 impressions, 0 clicks, average position 70.7; pre-release baseline only, not evidence about latest version.
+- Deck Joist Blocking: joined GSC/GA4 report 184 impressions, 3 clicks, avg position 6.7, CTR 1.63%; retain as validated demand and improve against exact queries.
+- /math-science/: 170 impressions, 0 clicks, average position 19.6; supports prioritizing this weak hub.
+- GSC shows legacy .html variants alongside slash URLs (e.g. calculator.html 77 impressions vs /calculator/ 421; tools.html 17 vs /tools/ 76; math-science.html 11 vs /math-science/ 170). Verify live redirects, canonicals and sitemap consistency before assuming duplicates are resolved.
+- GA4 organic landing-page results include several pages.dev review/live preview hostnames. This contaminates canonical production-only reporting. Filter reporting to zemtools.com or prevent preview hosts sending production events. Key events are 0 in the sampled report; calculator completion measurement is not proven.
+
+### Prioritized action plan
+1. P0: Complete PR #9 preview wiring and rendered preview validation; then obtain explicit user approval before merge. Production deployment requires separate approval.
+2. P1: Audit legacy .html vs slash redirects, canonicals, sitemap entries and internal links; verify exact live behavior before editing.
+3. P1: Improve /math-science/ with distinct practical selection/help content and useful navigation; assess category hubs for duplicated boilerplate.
+4. P1: Strengthen low-differentiation utility pages through genuine capabilities/examples and transparent limitations, not word-count inflation or AI-rewritten filler.
+5. P1: Correct GA4 preview-host contamination and define meaningful calculator interaction/completion events.
+6. P2: Trim the two long meta descriptions; run broader crawl after nav release (current 50-page cap leaves 233 discovered URLs).
+7. P2: Re-run Lighthouse when credits are available or use the approved performance workflow; do not infer CWV from the failed audit.
+
+### AdSense re-review gate
+- Do not request review until critical navigation is live and verified, URL/canonical consistency checked, low-differentiation pages specifically improved, trust pages and sitemap reachable, and a fresh crawl has no critical broken internal links.
+- Wait for a meaningful post-release GSC window for Nov 22 Time/Business Hours/Wire changes; current figures are pre-release.
+- Approval is Google's decision; audit cannot guarantee acceptance.
+- Production, AdSense review and Cloudflare repository/project wiring remain untouched/unsubmitted.
