@@ -5165,3 +5165,23 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - RULE GREEN is NOT granted for release. Keep PR #126 Draft and unmerged until GitHub assigns a real runner and Foundation plus browser regression tests execute successfully; then complete review and explicit production approval.
 - No main website source, production deployment, URL, sitemap, analytics, or DNS was changed. No tool was added, removed, noindexed or redirected. The commodity-tool investment freeze and retirement-review sequence remain unchanged.
 - Checkpoint comment recorded on PR #126.
+
+## 2026-11-23 — Session handover: GitHub runner provisioning blocker re-confirmed
+
+### Current state re-verified
+- Re-read the canonical log on the private main branch; its current blob SHA before this update was `8a9d16fe615916b493390cf177a36865930b3fc1`.
+- Confirmed PR #126 remains open, Draft and unmerged: [Fix catalog counts and All Tools static fallback](https://github.com/saqibali49005-ship-it/utility-platform/pull/126). Its head is `a6c19215ce412cfd8a7172c655f2dac22a72f290` on `feature/catalog-integrity-2026-11-23`.
+- Confirmed the current main branch is `5739c80895726b897cc6ebd01b48dbe0bb3283ff`. The PR's source parity work is isolated from Production.
+- The Foundation Check run #1691 (run ID `45084685963`, attempt 3) failed in the `validate` job with `runner_id: 0`, empty runner name and zero executed steps. Its CI failure is therefore a runner assignment/provisioning failure, not a reported failed assertion.
+- The same zero-runner/zero-step failure signature is present on recent main-branch workflow runs: Foundation Check #1690 (run ID `45079862798`), Live Redirect Smoke Test #216 (run ID `45079862800`), and Cloudflare Production Deploy attempts #923/#924 (run IDs `45079172535` / `45079574074`). This broadens the diagnosis beyond PR #126. Exact account/repository runner cause remains unconfirmed.
+- PR #126 preview and validate-config jobs also have runner_id 0 and no steps; deploy and cleanup jobs were skipped. No production deploy occurred as part of these PR checks.
+- Reconfirmed Foundation Check workflow uses standard `ubuntu-24.04`, while the Cloudflare workflow uses `ubuntu-latest` / `ubuntu-24.04`; different labels still show the same zero-runner signature. Do not keep retrying jobs until a meaningful change in runner availability/configuration is identified.
+
+### Decision and next action
+- RULE GREEN remains **NOT GRANTED** for PR #126 release, text-tool retirement, or Production deployment. Keep PR #126 Draft and unmerged.
+- Next highest-value task is operational diagnosis of GitHub Actions runner provisioning at repository/account level using available GitHub settings/support visibility. Inspect repository Actions settings, selected-runner availability, account limits/billing only if those can be read without spending money. Do not change billing, add payment methods, change runner classes or buy credits without explicit user approval.
+- In parallel, keep the already completed source-parity result as valid evidence; do not rewrite or re-run source changes solely to work around unavailable runners. Browser/desktop/mobile acceptance on the PR head is still a required release gate and must be completed via a working isolated preview path.
+- After runner assignment is restored, run Foundation Check and the PR preview gates once, inspect actual executed steps/results, then complete the review and request explicit production approval. Do not merge/deploy merely because a runner becomes available.
+- No website code, production files, URLs, catalog entries, sitemap, analytics, DNS, secrets, billing or workflow configuration was modified in this session. Only this private project log checkpoint was updated.
+
+**Session status:** Read-only verification completed; diagnostic checkpoint recorded. Production remains untouched.
