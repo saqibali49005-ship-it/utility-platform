@@ -5643,3 +5643,24 @@ Canonical-host, all-channel page performance:
 - Latest Business Hours audit (`ded7c2bb-908f-47f8-87d8-4370c86cf969`) crawled only 10 of 63 discovered URLs due its configured page limit; one 165-character meta description was flagged on Sourdough Calculator. Keep this limited-scope result separate from a sitewide audit.
 
 **Checkpoint status:** Research confirms a genuine defect; implementation has not yet been committed. Next work is the P0 shared-link fix, followed by tests/preview and paired repository synchronization. Do not label this checkpoint Rule Green.
+
+
+## 2026-11-24 — Superpowers workflow: root navigation regression PR opened
+
+### Source inspection correction
+- Read-only GitHub source inspection confirmed the shared master-ui.js already generates root-relative hrefs in its rebuilt header and footer, but calculator HTML still ships legacy relative hrefs in the original header/footer and breadcrumbs (verified in business-hours-calculator/index.html). The shared runtime replaces header/footer; breadcrumb navigation was not covered.
+- Therefore, the safe common-layer remedy is to normalize relative links within site navigation landmarks (header, footer, breadcrumbs) to origin-root paths during the shared UI initialization. This avoids page-by-page patches and also covers breadcrumb links.
+
+### Implementation state
+- Public branch: fix/root-relative-navigation-links
+- Draft PR: https://github.com/saqibali49005-ship-it/Zemtool-public-/pull/9
+- Changes: master-ui.js adds normalizeRootNavigationLinks() and calls it at the start of initAll(); new Playwright browser regression test tests/root-relative-navigation.browser.mjs covers Aspect Ratio, Business Hours, Deck Joist and Wire Size routes; Foundation Check workflow invokes the test.
+- CI run #61 (workflow run ID 45267525409) was queued at checkpoint. No test result or preview result is yet verified.
+- This is a draft PR on the public source repo only. It is not merged or deployed. Production remains untouched.
+
+### Acceptance gates / next
+1. Verify Foundation Check run #61 and review any failures; correct only task-related issues.
+2. Obtain preview deployment and test rendered header/footer/breadcrumb destinations on representative routes; confirm expected root paths and no nested hrefs.
+3. Update public/private paired checkpoints after validation.
+4. User approval is still required before merge/release; production deployment requires separate explicit approval.
+5. Rule Green remains NOT GREEN until CI, preview, sync and required release gates are verified.
