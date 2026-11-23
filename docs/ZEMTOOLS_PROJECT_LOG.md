@@ -5368,3 +5368,15 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - At the latest read, setup, checkout, Node setup, both foundation/platform contract validators, all listed engine unit checks, Playwright/Chromium installation, local server startup, Report-a-problem browser checks and Aspect Ratio browser checks had completed successfully.
 - The Time Calculator browser regression was the active step; remaining browser checks were queued. **This is partial progress, not a passing Foundation result.**
 - PR #8 remains Draft/open; no merge or production release was made.
+
+## 2026-11-23 — Public sync PR #8 Foundation passed and marked ready for review
+
+- Public Foundation Check run #53 / ID `45184840611` completed with conclusion **success**. The job's foundation/platform contract validation, engine unit checks and full configured Playwright browser regression sequence all completed successfully.
+- The final PR #8 file list contains exactly six modified files: Business Hours page + browser test; Time Calculator page + engine + unit test + browser test.
+- Re-fetched Git trees for public PR head `535151dae9823885fccfceebb0391be5097f0e13` and private source snapshot `73a453ba32ca7b58a3d86e75f736a053997cf4a5`; all **6/6** PR file blob hashes exactly match private `main`.
+- PR #8 changed-file scope and exclusion boundaries were reviewed. The open Public Wire Size PR #2 is kept separate; its files are not in PR #8. Private docs/research, deployment workflows, Wrangler configuration, DNS/custom-domain files and secrets remain excluded.
+- PR #8 was converted from Draft to **ready for review** and its description updated with successful CI/hash evidence and limitations. PR remains open and unmerged.
+- Public repository is verified to have `has_pages: false` and its README states it is not connected to production deployment. Therefore there is no configured public visual preview for PR #8; successful CI and source-hash comparison are code/automated-validation evidence, not visual preview approval.
+- No merge, production deployment, DNS/billing/Actions setting or live website change occurred. The separate explicit user release-approval gate remains in force.
+
+**Checkpoint:** The selected Time Calculator and Business Hours source synchronization is review-ready, Foundation Check passed, and six files are identical to the private source snapshot. Public `main` remains unchanged until explicit release approval and merge.
