@@ -89,3 +89,45 @@ Treat each as a source artifact until inspected. Do not delete, force-update, or
 6. Update both public-safe and private records with exact commit SHAs, artifact names, checksums and completion status.
 
 **No archive, cloud upload, repo merge, source rewiring, production deployment, DNS change, or branch deletion has occurred in this phase.**
+
+
+## Early PR source-level reconstruction — PR #1–27 (patches inspected 2026-11-24)
+
+The following findings are based on actual PR patch/file lists, not title-only inference. Merge status remains as recorded in GitHub metadata.
+
+| PR | State | Verified source-level scope |
+|---|---|---|
+| #1 | Closed, not merged | Temporary master-header workflow on `.github/workflows/apply-master-header.yml`; early one-time header automation |
+| #2 | Closed, merged | Header sync trigger marker `_apply_master_header.txt` |
+| #3 | Closed, not merged | Draft rebuild of Time, Pilot Hole, Gravel and UUID calculator pages from locked master |
+| #4 | Closed, merged | Rebuild payload/workflow, Master Reference and four tool pages/styles/shared UI; retain original calculator logic/SEO while aligning visual master |
+| #6 | Open, unmerged | SEO redirect/canonical audit and legacy Gravel `.html` browser fallback; PR explicitly says fallback is not HTTP 301 |
+| #7 | Closed, not merged | Fence audit/content and Foundation validation; duplicate/competing fence branch, not a merge/release |
+| #8 | Closed, merged | Shared header controls/accessibility, root base-path handling, mobile/desktop controls across selected calculators, Foundation validation |
+| #9 | Closed, merged | Tool metadata refresh across 13 pages (titles/descriptions), canonical preservation |
+| #10 | Closed, merged | Fence material-planning content and FAQ; content-only, formulas/logic unchanged |
+| #11 | Closed, merged | Gravel base/tons content; PR body includes non-Pakistan GSC window 2026-08-07–2026-11-07 and keyword/page evidence |
+| #12 | Closed, merged | Duplicate Line Remover intent content; order, first/last, case, whitespace and blank-line behavior explained |
+| #13 | Closed, merged | Significant Figures guide/FAQs: significant-digit rules, notation, zeros and precision distinctions |
+| #14 | Closed, merged | Business Hours HTML structure correction and duplicate catalog script removal |
+| #15 | Closed, merged | Sitewide brand normalization to ZemTools across 32 HTML pages; no calculator logic or URL/canonical/sitemap changes |
+| #16 | Closed, merged | Fence multi-run material calculation and input validation, audit, and browser suite |
+| #17 | Closed, merged | Wire Size three-phase power-loss formula correction, out-of-range maximum-size warning, accessible toggle state and browser regression |
+| #18 | Closed, merged | Conduit Fill actual/allowable area separation, conductor reference area corrections, whole-number validation and browser QA |
+| #19 | Closed, merged | GA4 install/shared script, policy pages and privacy disclosure; PR records supplied measurement ID, treat as sensitive/never expose in public archive summary |
+| #20 | Closed, merged | Gravel density unit correction (US short ton vs metric tonne) and significant-figure scientific-notation rounding; regression coverage |
+| #21 | Closed, merged | Construction input validation across Deck Joist Blocking, Paver Edge Restraint and Sod Staple; tests reject invalid/fractional inputs |
+| #22 | Closed, merged | Paint input/formula validation, inline error/stale output handling and browser regression |
+| #23 | Closed, merged | Business Hours partial-period validation and browser tests for shifts, holidays, ranges and deadline addition |
+| #24 | Closed, merged | Additional Paint walls-only/multiple-room/remove-all/reset browser tests |
+| #25 | Open, unmerged | Time Calculator multi-day add/subtract display correction and regression coverage; preserve as an unmerged source, do not assume release |
+| #26 | Open, unmerged | Pilot Hole measurement validation and browser tests; preserve open state and do not claim merge/release |
+| #27 | Closed, merged | Homepage WebSite structured-data site name/alternate names and matching Open Graph site name, plus Foundation check |
+
+### Early conversation-history corroboration (personal conversation summaries; not GitHub artifact evidence)
+- 2026-09-25 conversation summary: site described as online/indexing, 20 tools, clean slash URLs, sitemap/robots and homepage latest-six catalog; user requested no major changes while Google collected data and preferred productive, evidence-led fixes over repeated architecture/design work. This is conversation-derived context and should be treated as a dated user/assistant summary, not a raw source file.
+- 2026-09-19 conversation summary: sitewide ZemTools branding approved/applied; user had requested a Z+T icon concept and wanted to inspect an image before adopting it.
+- 2026-11-12 conversation summary: user explicitly constrained Fence Calculator burger-menu fix to that page, requiring mobile, desktop and mobile “Desktop Site” verification before deployment; a prior assistant summary references commit `b56f72e`, but its full SHA and final deployment proof still need repository verification.
+- 2026-11-14 conversation summary: user approved a favicon-only production change after staging and instructed not to disturb header, calculators, content/layout or AdSense.
+
+These conversational anchors supplement—but do not replace—the raw commit, PR, file and deployment evidence. Earlier conversation records and all Superpowers session traces remain only partially recovered.
