@@ -5260,3 +5260,17 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - Recovery roadmap remains: (1) resolve runner + finish PR #126; (2) trust/methodology/curation content audit; (3) existing-tool quality KEEP/IMPROVE/MERGE/RETIRE decisions; (4) clean US-oriented analytics and genuine-use evidence; (5) sitewide final QA; (6) only then discuss AdSense resubmission. No resubmission has been made.
 
 **Checkpoint:** Step 1 resumed and runner failure reproduced with current evidence; the only remaining immediate blocker is owner-visible Actions availability/settings. No unverified source change made.
+
+
+## 2026-11-23 — Definitive GitHub Actions billing/spending gate identified from owner screenshot
+
+- User opened Live Redirect Smoke Test run #219 in the repository Actions UI and shared the actual failed-job annotation.
+- Exact GitHub message shown: **“The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings.”**
+- This is the first direct, authoritative account-level explanation for the repeated runner_id 0 / blank runner / zero-step failures. Correct the earlier uncertainty: the immediate Actions job-start blocker is GitHub account billing status or the configured spending limit, as GitHub itself reports. The screenshot does not distinguish which of those two conditions applies.
+- The error is not evidence of faulty workflow YAML, insufficient repository GITHUB_TOKEN permissions, or a failed code test. Jobs are rejected before any workflow steps execute.
+- Owner next step: open GitHub **Settings → Billing & plans** and inspect payment status / spending limit. Review only; do not add a payment method, retry a charge, raise the limit, upgrade, or authorize spend without explicit user decision and approval. If the billing page shows no actionable issue, preserve the screenshot and contact GitHub Support with the run link/error text.
+- Relevant run: Live Redirect Smoke Test #219, commit `5a9ba8c`, main. The earlier linked run #220 did not resolve to the intended page; use the repository Actions list and open the actual run/annotation.
+- RULE GREEN: runner/billing blocker diagnosis is now **confirmed at the account billing/spending gate**, but remediation is **owner-controlled and not yet performed**. Keep PR #126 Draft/open/unmerged, do not rerun until account issue is resolved, do not change Actions permissions/workflows, and keep Production untouched.
+- No billing, payment, spending-limit, workflow, code, PR, or Production setting was changed by the assistant. No AdSense resubmission occurred.
+
+**Checkpoint:** Diagnosis confirmed from GitHub's own error annotation; next action is user review of Billing & plans, with any payment/limit change requiring explicit approval.
