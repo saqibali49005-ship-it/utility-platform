@@ -5362,3 +5362,9 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - Next gate: inspect run #53 to completion; if it fails, diagnose exact failing step and patch only with cause evidence. If it passes, inspect PR #8 exact diff and browser preview, then wait for user's explicit release approval before merging. Do not merge automatically.
 
 **Checkpoint:** Sync PR #8 is open and the combined Foundation Check has started. Synchronization is staged for review, not yet merged into public `main`; production is untouched.
+
+### Live CI progress — Public PR #8 (read-only check)
+- Foundation Check run #53 / ID `45184840611` is still `in_progress`.
+- At the latest read, setup, checkout, Node setup, both foundation/platform contract validators, all listed engine unit checks, Playwright/Chromium installation, local server startup, Report-a-problem browser checks and Aspect Ratio browser checks had completed successfully.
+- The Time Calculator browser regression was the active step; remaining browser checks were queued. **This is partial progress, not a passing Foundation result.**
+- PR #8 remains Draft/open; no merge or production release was made.
