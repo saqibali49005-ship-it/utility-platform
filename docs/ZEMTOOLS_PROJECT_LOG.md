@@ -5454,3 +5454,24 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - Existing owner-controlled gate remains: user must inspect GitHub Settings → Billing & plans for failed payment/spending limit. Do not alter payment method, retry charge, raise spending cap, upgrade, or authorize spend without explicit approval. Once owner resolves it, rerun relevant gates, inspect exact executed tests/preview, then continue PR #126 review and release approval workflow.
 - AdSense recovery is also still in progress/not ready to resubmit per current roadmap checkpoint; keep its evidence and sitewide QA tasks open.
 - No code, PR state, Actions settings, billing, production, DNS, or AdSense account changes were made during this status check. This entry records latest read-only workflow evidence.
+
+## 2026-11-23 — Repository operating boundary: public-first development, private-only sensitive records
+
+**User-approved permanent direction. Apply this from now on under `ZT-CORE-2026`.**
+
+### Public repository is the active development workspace
+- Resume ordinary ZemTools website work in the clean public repository `saqibali49005-ship-it/Zemtool-public-` by default: approved source changes, tests, issue/PR review, validation, non-sensitive project progress, and routine development coordination.
+- Keep public development and private operational oversight balanced. Sync only the relevant, approved source and non-sensitive records; avoid duplicate or unnecessary work.
+- Record routine platform usage, workflow/runtime consumption, quota or free-tier limitations, build/preview limitations, and non-sensitive cost/payment-status observations in public project documentation when useful for planning. Never publish payment credentials, card/bank details, invoices containing personal data, billing account identifiers, secrets, tokens, or sensitive account/security evidence.
+- Public repository remains a development/validation workspace and is **not** automatically authorized to deploy production. Existing review, tests, preview/evidence, and explicit release-approval rules remain unchanged.
+
+### Private repository is restricted to sensitive/essential material
+- Keep `utility-platform` private for the canonical Master Plan/project memory and genuinely sensitive security, access-control, deployment, confidential operational, and account-specific records that must not be public.
+- Do not use the private repository for routine coding, ordinary source synchronization, public-safe research, generic progress notes, or other unnecessary duplicate work. Use it only when the information's sensitivity or canonical governance role requires it.
+- The canonical Master Plan remains at `docs/ZEMTOOLS_PROJECT_LOG.md` in private. Update it when a material decision changes the rules, security boundary, release authorization, or canonical handover; do not mirror the full private plan into public.
+- Share only a sanitized, actionable summary of relevant non-sensitive rules in the public repository. Review every public change for accidental secrets or private data before commit.
+
+### Operating rule
+**Public-first for all normal work and routine usage/limitations; private-only for the Master Plan and sensitive/security matters.** This is a repository/data-classification rule—not permission to expose confidential payment data, weaken security, bypass review, or deploy without approval. It supersedes any earlier wording that implied routine project work should be carried out in private by default.
+
+**Checkpoint:** Direction recorded in the canonical private Master Plan. No repository visibility, production deployment, billing setting, credential, or security configuration was changed by this documentation update.
