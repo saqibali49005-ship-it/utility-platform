@@ -5815,3 +5815,15 @@ User approved continuing the previously agreed full-history consolidation with �
 - No repository was deleted or archived.
 - Public PR #10 remains pending review; public/private/cloud checkpoint is **NOT IN SYNC** until the public-safe ledger is reviewed/merged as appropriate and the private/cloud archive steps are verified.
 - Continue from this exact checkpoint; do not repeat the already completed first-pass GitHub counts.
+
+## Superpowers continuation — second historical evidence pass (2026-11-24)
+- Continued after the first-pass inventory; no repository code or live-site change.
+- Private branch pagination: 168 branch names. The verified branch inventory includes many preservation snapshots and grouped work on shared UI/navigation, calculator QA/logic, SEO/indexing, analytics/AdSense/privacy, research/experiments, and governance/handover. Exact source files and commit ancestry still require per-branch comparison.
+- Private PR pagination: 126 PR records (number range #1–127 with gaps); public PR pagination: 9 records (#1–9).
+- Public docs inventory PR #10 is open/draft and contains only the public-safe inventory. Private source map PR #128 is open/draft and contains only the private historical map. Neither has been merged; archive documentation changes are isolated from main.
+- Private source map added at `docs/ARCHIVE_SOURCE_MAP.md`, branch `docs/historical-source-map-2026-11-24`, head `258ec8f99500fe45f7bb805e06474e67765a562f`, PR #128: https://github.com/saqibali49005-ship-it/utility-platform/pull/128.
+- The source map identifies chronological anchors and evidence clusters but explicitly separates branch/PR names from verified implementation/release evidence. It is not a replacement for the canonical Master Plan.
+- Updated public-safe inventory branch with second-pass counts and safe status. No public main change; PR #10 remains draft/unmerged.
+- Remaining work is source-level: retrieve PR bodies/files/commit/check data, inspect relevant backup branch trees and unique diffs, inventory issue records/workflows where supported, reconstruct accessible prior chats/Superpowers records, then create immutable archive exports and verify checksums.
+- Dropbox remains connected but root/search returned no project backup. No folder/file mutation or upload was performed; exact backup folder plan needs explicit confirmation and archive size/security scan first.
+- **NOT IN SYNC** remains the truthful project state until both documentation PRs are reviewed/merged as appropriate and the private/cloud archive is verified.
