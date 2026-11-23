@@ -5327,3 +5327,25 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - No repository settings, branches, PR states, workflow files, source files, DNS, billing or production settings were changed during the audit. No new Actions run was triggered. No AdSense resubmission occurred.
 
 **Checkpoint:** Public repo and past successful CI validated read-only. Development can continue there with current gates; future CI availability remains subject to account usage/spending controls, and production stays separately protected.
+
+## 2026-11-23 — Public source synchronization staged and hash-verified
+
+### Source-of-truth and transfer boundary
+- Private repository `saqibali49005-ship-it/utility-platform` remains the canonical project-memory, research, operational and production-source repository.
+- Public repository `saqibali49005-ship-it/Zemtool-public-` remains the sanitized public development and validation mirror.
+- Public sync source snapshot: private `main` commit `73a453ba32ca7b58a3d86e75f736a053997cf4a5`.
+- Public sync target base: public `main` commit `d7c393bdc64ac9cc3bfb53992f0896215d345eea`.
+- Created public branch `sync/approved-private-main-2026-11-23`; sync commit: `c6b24db3fc36fa3fec0f5ae5fe6e81ed0bca8dba`.
+- The branch copies exactly these 18 current, approved-source files from private `main`: `business-hours-calculator/index.html`, `conduit-fill-calculator/index.html`, `energy-electrical/index.html`, `index.html`, `scripts/validate-foundation.mjs`, `scripts/validate-platform-contract.mjs`, `sitemap.xml`, `tests/business-hours-calculator.browser.mjs`, `tests/ga4-tool-tracking.browser.mjs`, `tests/seo-metadata-and-links.browser.mjs`, `tests/time-calculator-engine.test.mjs`, `tests/time-calculator.browser.mjs`, `tests/wire-size-calculator.browser.mjs`, `time-calculator-engine.js`, `time-calculator/index.html`, `tools-data.js`, `tools/index.html`, and `wire-size-calculator/index.html`.
+- Post-write Git tree verification: **18/18 files have exact matching Git blob hashes** against the private source commit.
+- Independent confirmation: the existing Public validation branches for Time Calculator, Business Hours and Wire Size carry byte-for-byte identical versions of the corresponding merged private `main` source/test files. Their earlier successful validation records remain evidence for those exact scoped branches, not a blanket pass for this wider combined sync.
+
+### Intentionally retained / excluded
+- Public `README.md`, `CONTRIBUTING.md`, and public-only `.github/workflows/foundation-check.yml` are retained unchanged; the public workflow remains validation-only.
+- Private-only project memory and research, `docs/ZEMTOOLS_PROJECT_LOG.md`, `wrangler.jsonc`, `CNAME`, `.pages-production-bootstrap`, and private Cloudflare production/redirect/backup workflows were not copied.
+- The separate draft private PR #126 catalog-count/static-fallback changes were **not** copied: the sync was sourced from private `main`, not its unmerged feature branch.
+- The public `main` branch remains unchanged. No PR has been opened yet, because opening a PR triggers the public Foundation Check. The latest account-level Actions evidence in this log shows the included compute allowance exhausted and the spending/billing gate unresolved. Do not trigger another Actions run or authorize paid overage before that account condition is resolved or the included quota resets.
+- No merge, production deployment, DNS, billing or repository settings change occurred.
+- Next gate: after Actions capacity is safely available, open a Draft PR from `sync/approved-private-main-2026-11-23` to public `main`; run the existing full public Foundation Check; review the exact diff and preview; then obtain explicit user release approval before merging. Do not directly move public `main` or deploy production as part of this staged sync.
+
+**Checkpoint:** Public sync branch is prepared and verified at the file-hash level. It is not yet merged or CI-validated as one combined change set; public `main` and private `main` therefore remain intentionally distinct pending the cost-safe PR/validation/review gate.
