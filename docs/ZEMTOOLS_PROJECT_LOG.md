@@ -5143,3 +5143,25 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 ### Current gate
 - No text utility was deleted, hidden, noindexed, redirected or changed. The user has authorized the general principle of retiring tools that cannot offer distinct value, but the route-specific removal scope will be implemented as an isolated PR after PR #126's catalog baseline has passed its CI and preview gates.
 - RULE GREEN remains withheld for deletion and catalog PR release until the automated validation runner and browser preview inspection blockers are resolved.
+## 2026-11-23 — PR #126 source parity and preview visual QA checkpoint
+
+### Verified source parity on the PR head
+- Inspected private repository saqibali49005-ship-it/utility-platform, PR #126, branch feature/catalog-integrity-2026-11-23, exact head a6c19215ce412cfd8a7172c655f2dac22a72f290.
+- Independent checks against the fetched branch files passed: 25 public catalog entries; homepage category counts are Math & Science 5, Home & Construction 10, Energy & Electrical 2, Digital & Developer 8; All Tools has 25 unique static cards covering every public catalog route; the fallback note says 25; CollectionPage JSON-LD has 25 matching URLs with sequential positions; sitemap includes every public catalog URL.
+- PR remains Draft/open/unmerged. No code change was made during this checkpoint because the independent source parity checks did not reveal a catalog defect.
+
+### Cloudflare preview and visual review
+- Cloudflare Pages project zemtools-review deployment 0fa298fe-9020-4fae-9b1e-bb0d48031a4f serves the exact PR head. Queued, initialize, clone, build and deploy stages all succeeded; build logs confirm 74/74 assets uploaded/published.
+- Inspected homepage and All Tools directory screenshots at desktop and mobile viewports. The desktop homepage, mobile header/hero/search, All Tools directory introduction and catalog presentation rendered without an obvious clipping/overflow issue in the captured viewports.
+- Preview deployment adds X-Robots-Tag: noindex, nofollow for preview only. Production configuration and live deployment were not changed.
+- Pages build logs reported an existing invalid-Wrangler-config warning and skipped that config; the explicit Pages build command nevertheless completed and deployed successfully. Do not modify config based only on this non-blocking warning.
+
+### GitHub Actions runner diagnosis
+- Foundation Check run #1691, latest attempt 3, failed before running any workflow step. Latest job metadata reports runner_id: 0, empty runner name, and steps: []; job logs were unavailable.
+- The PR preview/Cloudflare workflow's failed preview and validate-config jobs showed the same zero-step/no-runner pattern after retry; deploy/cleanup jobs were skipped. This provides no evidence that a code assertion or browser test failed.
+- Public GitHub status page showed Actions operational and no reported incident on 2026-11-22. The precise repository/account runner provisioning cause remains unknown and must not be misreported as a global outage.
+
+### RULE GREEN decision and next gate
+- RULE GREEN is NOT granted for release. Keep PR #126 Draft and unmerged until GitHub assigns a real runner and Foundation plus browser regression tests execute successfully; then complete review and explicit production approval.
+- No main website source, production deployment, URL, sitemap, analytics, or DNS was changed. No tool was added, removed, noindexed or redirected. The commodity-tool investment freeze and retirement-review sequence remain unchanged.
+- Checkpoint comment recorded on PR #126.
