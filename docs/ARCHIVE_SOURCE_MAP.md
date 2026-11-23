@@ -61,7 +61,7 @@ Statuses are point-in-time and should be refreshed before any release or archive
 
 ## Backup branches: preservation requirement
 
-Private branch inventory includes numerous explicit backup/restore/final-audit branches, e.g. `backup/final-audit-archive-2026-09-17` (if exact branch exists, verify exact spelling), `backup/final-audit-2026-09-17`, `backup/pre-visual-polish-2026-09-17`, `backup-before-utility-platform-restore`, `backup-homepage-foundation-2026-09-18`, `checkpoint-after-deep-audit-20260919`, `final-audit-archive`, `final-audit-lock*`, and `restore-point-2026-09-20-category-header`.
+Private branch inventory includes numerous explicit backup/restore/final-audit branches, e.g. `backup/final-audit-2026-09-17`, `backup/pre-visual-polish-2026-09-17`, `backup-before-utility-platform-restore`, `backup-homepage-foundation-2026-09-18`, `checkpoint-after-deep-audit-20260919`, `final-audit-archive`, `final-audit-lock*`, and `restore-point-2026-09-20-category-header`.
 Treat each as a source artifact until inspected. Do not delete, force-update, or prune these branches during consolidation.
 
 ## Completeness matrix
