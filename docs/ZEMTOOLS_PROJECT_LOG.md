@@ -5976,3 +5976,20 @@ User approved continuing the previously agreed full-history consolidation with �
 - `docs/specs/WIRE_SIZE_CALCULATOR_COMPETITOR_BENCHMARK_MATRIX_2026-11-20.md` (26,628 chars; SHA `d44a613b2043a05d1eedfe48d9c7df7ba5953c71`), `WIRE_SIZE_CALCULATOR_FULL_FEATURE_PARITY_2026-11-20.md` (42,410 chars; SHA `368d7e72ed3557191e8af15aa06df7768f219016`) and `WIRE_SIZE_CALCULATOR_PHASE_B_AMPACITY_LICENSE_GATE_2026-11-20.md` (6,622 chars; SHA `d37c39b70917cef57539d8a648a5b8aa28f0c993`) — keep benchmark, parity and licensing decisions separate; NEC/ampacity implementation was not authorized.
 - These research sources include private strategy, market targeting, user screenshots, detailed competitor analysis, and electrical specification/licensing context. Do not put them into a public repository or public issue without separate screening and explicit approval.
 - No source file was altered by this inventory read. `utility-platform` remains the only full research source presently verified.
+## CI failure forensic checkpoint — 2026-11-24
+
+### Latest main push (private main SHA `ba9162195efa5d0229da609a1dae7172b536ca09`)
+- GitHub Actions ran Foundation Check #1739 (run ID `45289673288`), Cloudflare Production Deploy #974 (run ID `45289673347`) and Live Redirect Smoke Test #257 (run ID `45289673440`) on this docs-only Master Plan commit. All three completed with `failure`.
+- Foundation job `validate` failed; Cloudflare deploy job failed with config/preview skipped; Live smoke job failed. All earlier main docs commits also triggered the same pattern. This supports a recurring CI/runtime/integration issue, but exact root cause is **unknown**.
+- Private PR #129 exact head `69ab675bd016a8fa3cfb8b8c44c9a6636c4ec79c` also triggered Foundation #1738 (job failed), and Cloudflare #973 (`validate-config` and `preview` jobs failed; deploy skipped). PR stays draft/unmerged.
+- GitHub workflow job-step API returns empty steps; job log API returns `BlobNotFound`; authenticated GitHub web UI browser gets 404 due inaccessible private Actions page. No workflow logs/artifacts were accessible for these runs.
+- Cloudflare Pages Git integration separately completed `zemtools-live` production deployment successfully on the exact current `main` SHA, and `zemtools-pages-test` similarly succeeded. Therefore GitHub Actions failure is not proof that current live website failed deployment; two delivery paths exist and need architecture review.
+- The live redirect smoke script tests HTTP apex→HTTPS, WWW→apex, legacy `.html` redirect with query preservation, canonical Pilot Hole page, robots and sitemap. Any one failure can mark the workflow failed. It was inspected but not executed from a local runner in this environment. Do not infer which of the 6 checks failed.
+- `main` currently has no branch protection or required checks (`protected=false`, required contexts empty). That means GitHub does not technically prevent unvalidated main changes; internal release approval must be enforced until protection is restored and runner issue is resolved.
+- No workflow was retried, no CI settings changed, and no production deploy was attempted by this audit.
+
+### Updated recommendation
+- Treat private GitHub Actions as currently **not reliable for release gating** until the exact runner failure can be inspected in GitHub's authenticated UI/logs. Do not buy credits or change subscription without user approval.
+- Preserve current Cloudflare Pages Git source on private repo. Do not disconnect any production binding. Before consolidating repository architecture, define one authoritative deploy mechanism (Cloudflare Git integration OR GitHub Actions/Wrangler) and test it on a non-production project so two independent main-push deploy systems do not become ambiguous.
+- Keep PR #129 draft; the code change is scoped but lacks green Foundation and preview. The live bug remains documented and is not fixed in production.
+- Do not merge PR #10/#128 or change main source until full historical/source reconciliation and a reliable preview gate are available.
