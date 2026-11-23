@@ -5405,3 +5405,10 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - 27 of 52 workflow steps have completed successfully. The Time Calculator, Math & Science category, Home & Construction search-intent routing, sitewide responsive/navigation, homepage search suggestions, tap-highlight, GA4 tracking, and SEO metadata/internal-link browser checks are all explicitly recorded as successful.
 - Fence Calculator browser regression is the current active step; zero failed steps are reported at this checkpoint.
 - Public PR #8 remains merged; Public `main` contains the six hash-matched files. This progress record does not represent final Foundation success.
+
+### Post-merge Foundation Check #54 progress update — expanded browser regression
+- Latest read-only poll: run #54 / ID `45186063066` remains `in_progress`; no final conclusion yet.
+- 37 of 52 workflow steps have completed successfully, with **zero failed steps**.
+- Newly completed calculator browser regressions include Fence, Wire Size, Conduit Fill, Gravel, Significant Figures, Paver Edge Restraint, Deck Joist Blocking, Sod Staple, Spreader Calibration and Mulch; all show `success`.
+- Raised Bed Soil Calculator browser regression is currently active. Remaining suites and post-job cleanup are pending.
+- Do not describe the post-merge Foundation run as passed until GitHub records the final run conclusion as `success`.
