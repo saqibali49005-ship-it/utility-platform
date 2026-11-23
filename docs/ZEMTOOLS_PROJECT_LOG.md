@@ -5185,3 +5185,25 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - No website code, production files, URLs, catalog entries, sitemap, analytics, DNS, secrets, billing or workflow configuration was modified in this session. Only this private project log checkpoint was updated.
 
 **Session status:** Read-only verification completed; diagnostic checkpoint recorded. Production remains untouched.
+
+
+## 2026-11-23 — Latest post-checkpoint Actions recheck and next-work decision
+
+### New evidence after the previous checkpoint
+- The previous project-log update commit `0ad37531ee0c75f1e47dfe1485a8ca3b9d50a910` triggered fresh main-branch workflows at 2026-11-23 01:15:57Z.
+- Fresh run #1692 Foundation Check (run ID `45093580775`) failed in `validate` with runner_id 0, blank runner name and zero steps.
+- Fresh run #217 Live Redirect Smoke Test (run ID `45093580783`) failed in `smoke-test` with runner_id 0, blank runner name and zero steps.
+- Fresh run #927 Cloudflare Production Deploy (run ID `45093580713`) failed in `deploy` with runner_id 0, blank runner name and zero steps; validate-config, preview and cleanup jobs were skipped.
+- This repeats the same zero-runner signature on the newest main commit. No workflow step ran, so these failures do not establish a code/test defect. No Production deployment took place.
+- PR #126 remains open, Draft and unmerged at the same head commit `a6c19215ce412cfd8a7172c655f2dac22a72f290`.
+
+### RULE GREEN decision for the next session
+- **Immediate priority is GitHub Actions runner provisioning diagnosis**, not further website feature work. New runner failures confirm that repeated reruns and new code commits are not a useful workaround.
+- The next investigation should remain read-only where possible: obtain accessible evidence on repository/account Actions runner availability and plan/usage or service restrictions; use GitHub support/owner-visible settings if connector permissions do not expose them. Do not assume account billing/quota is the cause without evidence.
+- Do not upgrade, pay, buy credits, add payment methods, alter billing, switch to paid/self-hosted runners, or change account-level Actions policy without explicit approval.
+- Keep PR #126 Draft/unmerged. Its already-verified catalog parity is intact; do not rewrite it merely to trigger more workflows. After a runner actually starts jobs, execute Foundation and isolated preview browser regression gates, then inspect the branch preview desktop/mobile and obtain explicit Production approval before release.
+- Do not begin the text-utility retirement PR until the catalog baseline is stable. Do not delete/noindex/redirect any existing URLs.
+- Time Calculator was crawled successfully on 2026-11-22 13:50:13Z UTC and Wire Size Calculator on 2026-11-22 01:58:54Z UTC; both are indexed with correct matching Google/user canonicals. Recent non-Pakistan GSC data is too sparse/incomplete for new edits: Time showed a small sample after its Nov 17–19 visibility burst; Wire Size regained only 8 impressions on Nov 22 (US subset 4 impressions at avg position 67.5). Leave both locked pages unchanged and observe rather than submitting another indexing request or making speculative SEO edits.
+- Therefore, no fresh website-code task is Rule Green today. Preserve the site, diagnose the runner blocker, and resume the catalog release gate when CI can execute.
+
+**No code, PR state, site files, URLs, sitemap, analytics, DNS, secrets or billing settings were changed in this recheck. This entry records evidence and next-step direction only.**
