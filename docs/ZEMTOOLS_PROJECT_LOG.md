@@ -5614,3 +5614,32 @@ Canonical-host, all-channel page performance:
 - Do not claim these releases caused the sitewide increase: the comparison period is before their production release. Do not promise ranking, traffic, AdSense approval or revenue.
 
 **Checkpoint:** Three PRs and their production deployments verified; all three URLs re-crawled and indexed after release; GSC/GA4 baseline and limitations recorded. Overall post-release SEO verdict remains **PENDING DATA**, not Green and not a failure.
+
+
+## 2026-11-24 — Immediate next priority: verified nested internal-link defect
+
+**User direction:** Save the Master Plan and continue with the most necessary website work. Do not start another calculator until critical site integrity and measurable growth blockers are handled.
+
+### Fresh evidence (read-only audit + live rendered link extraction)
+- OpenSEO latest 50-page production crawl (audit `480124c3-ed90-4c5f-a240-4e792c3d12f0`, completed 2026-11-22) reported 14 critical broken internal links and 14 404 paths. Crawl reached its 50-page cap, so the issue count is a partial sample, not a full-site total.
+- TinyFish live-rendered extraction with fresh fetch (`ttl=0`) confirmed these are **real hrefs, not merely an audit false positive**. On `/aspect-ratio-calculator/`, nav/footer links resolve to nested paths such as `/aspect-ratio-calculator/tools/`, `/aspect-ratio-calculator/math-science/`, `/aspect-ratio-calculator/about/`, and other category/legal pages. On `/business-hours-calculator/`, the same pattern creates `/business-hours-calculator/tools/`, `/business-hours-calculator/about/`, `/business-hours-calculator/contact/`, `/business-hours-calculator/privacy/`, etc. The links are relative (missing leading slash) and break on nested calculator routes.
+- This is a shared navigation/footer URL-resolution defect with likely broad impact. Exact scope and source files must be located in Public repo before coding; don't patch pages one by one without checking shared components/templates.
+- The audit also found 14 nested 404s; some count may be repeated destinations from multiple pages. Treat the exact count as crawl observations, not unique total URLs.
+
+### Priority and acceptance criteria
+**P0 — Shared header/footer internal-link root resolution** (next active task; code only in Public repo):
+1. Inspect the common header/footer and affected page templates/source; identify all relative site-root links that resolve incorrectly from nested routes.
+2. Change only relevant shared source(s), using stable root-relative internal URLs (e.g. `/tools/`, `/about/`, `/contact/`, `/privacy/`, `/terms/`, category paths) or the project's correct URL helper.
+3. Search the repo for remaining vulnerable relative links; verify representative root, one-level and nested calculator pages, including both pages confirmed by live extraction.
+4. Add/adjust regression test(s) for link destinations where existing test architecture permits; run Foundation Check and relevant link/route checks. Use TinyFish to re-fetch affected live/preview pages and confirm each href resolves to the intended canonical path with no nested duplication.
+5. Work in branch/PR and preview only. Production stays untouched pending explicit approval. If preview/runner limitations prevent full verification, record the blocker; do not declare Rule Green.
+6. After approved deployment, rerun a targeted crawl and confirm these paths no longer produce nested 404/broken-link findings; then use GSC/GA4 for effects rather than assuming SEO lift.
+
+### Next growth task after P0
+- Use the no-credit GSC+GA4 opportunity data: Deck Joist Blocking Calculator showed 100 impressions, 3 clicks, average position 6.33 in the recent window; inspect query/page/country breakdown and perform focused SERP intent analysis before deciding a small improvement. Do not redesign it without evidence.
+- Hold Time, Business Hours and Wire Size pages steady until a complete post-release GSC window exists. Their release impact is still pending; do not repeat index requests without a crawl/status reason.
+
+### Other audit note
+- Latest Business Hours audit (`ded7c2bb-908f-47f8-87d8-4370c86cf969`) crawled only 10 of 63 discovered URLs due its configured page limit; one 165-character meta description was flagged on Sourdough Calculator. Keep this limited-scope result separate from a sitewide audit.
+
+**Checkpoint status:** Research confirms a genuine defect; implementation has not yet been committed. Next work is the P0 shared-link fix, followed by tests/preview and paired repository synchronization. Do not label this checkpoint Rule Green.
