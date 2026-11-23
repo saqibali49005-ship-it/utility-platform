@@ -5731,3 +5731,13 @@ Canonical-host, all-channel page performance:
 - Wait for a meaningful post-release GSC window for Nov 22 Time/Business Hours/Wire changes; current figures are pre-release.
 - Approval is Google's decision; audit cannot guarantee acceptance.
 - Production, AdSense review and Cloudflare repository/project wiring remain untouched/unsubmitted.
+
+
+
+### Audit follow-up verification — sitemap, redirects, category page and preview routing (2026-11-24)
+- Live sitemap.xml returned exactly 36 canonical slash-form content URLs; it contains no legacy .html URLs. robots.txt allows crawling and points to this sitemap.
+- Live fetches of calculator.html, tools.html, math-science.html, wire-size-calculator.html and deck-joist-blocking-calculator.html resolved to their canonical trailing-slash pages (final URL/status 200). Thus GSC legacy .html impressions appear to be historical/redirect-source rows; no duplicate-content defect is confirmed. Keep canonical/sitemap monitoring, but do not make unnecessary redirect changes.
+- Fresh live scrape refined the Math & Science finding: /math-science/ currently has distinct one-sentence descriptions for five tools and a category summary, not a bare link dump; its extracted page text is still short (~158 words) and GSC pre-release baseline was 170 impressions/0 clicks/avg position 19.6. Recommendation is add concise, genuinely useful tool-selection/workflow guidance or example—not a word-count target.
+- Digital & Developer page contains a specific text-cleanup workflow; Energy & Electrical explains how wire sizing and conduit fill complement one another and includes code/safety caveats; Home & Construction gives measurement and material-ordering guidance. These hubs are not blanket low-value findings.
+- Live UUID tool has local browser cryptographic generation, v4/v7, batch, validation/inspection, v7 timestamp, format/copy/download and RFC reference. Aspect Ratio tool has ratio simplification, missing-dimension calculation, proportional resize, visual preview and presets. These are functional differentiation signals; do not label short/common utility pages low value based on word count alone.
+- Cloudflare read-only project mapping: production Pages project zemtools-live and review project zemtools-review are both connected to private utility-platform. Review project deploys all branches; PR #9 lives in public Zemtool-public-. Public and private main master-ui.js blobs currently share SHA a90453a62356e6ce9ad246cb6f93571c54db8e8b. Safe preview path is a matching draft PR/branch in the connected private repo, using its branch Pages preview; this was not created in this audit. No repo wiring or deployment changes made.
