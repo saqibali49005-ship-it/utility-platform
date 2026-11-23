@@ -5771,3 +5771,13 @@ User explicitly asked to save the complete audit conclusion at this exact point 
 6. Reassess AdSense readiness only after all gates; never submit review automatically.
 
 Guardrails: production/live, AdSense review, Cloudflare repo wiring, paid audit spend and broad rewrites remain untouched. Preserve completed work and continue from this checkpoint.
+
+
+### Navigation checkpoint execution update — 2026-11-24 (PR #127; Rule Green pending)
+- Created private draft PR #127: https://github.com/saqibali49005-ship-it/utility-platform/pull/127, branch `fix/root-relative-navigation-checkpoint-2026-11-24`, base `main`. It mirrors only the scoped root-relative navigation fix, one Playwright browser regression, and Foundation Check registration from public draft PR #9. No merge or production release.
+- Exact preview-tested source commit: `1d62916b6e759084a5943379d8dc2971565db170`. The initial mirrored ordering ran normalization before shared header/footer initialization; live preview inspection exposed that it missed dynamically rendered links. Corrected the order so header/footer initialize first, then normalization runs.
+- Cloudflare `zemtools-review` preview deployment for that exact commit: `d260f16f-c04e-444d-ac3d-b3d0dffd2ca6`, URL https://d260f16f.zemtools-review.pages.dev/ . All deployment stages (queue, initialize, clone, build, deploy) reported success.
+- Browser DOM verification on exact-head preview covered Aspect Ratio, Business Hours, Deck Joist Blocking and Wire Size. Header/footer/breadcrumb hrefs were root-relative; all reported link targets returned 200; no 404/navigation errors observed.
+- CI is **not green yet**: Foundation Check run #1725 failed; Cloudflare Production Deploy workflow run #960 failed in preview/config-validation jobs and production deploy job was skipped. Connector did not expose usable failed-job logs (log download returned BlobNotFound), so exact failing step remains unconfirmed. Do not claim regression suite passed from the preview DOM check alone.
+- Production branch `main`, live site, DNS, AdSense settings/review, locked calculators and analytics remain untouched. Cloudflare preview is not production deployment.
+- Next exact action: retrieve the failure detail from GitHub Actions UI/logs or another reliable read-only source, identify the failing Foundation/preview validation step, make only an evidence-based correction, then rerun against the latest PR head. Keep PR #127 draft/open/unmerged. Rule Green requires successful CI plus verified exact-head preview/regression evidence; merge and production deployment each require separate explicit approval.
