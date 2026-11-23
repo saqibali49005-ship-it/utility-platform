@@ -5301,3 +5301,29 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - No payment, budget, spending limit, subscription, workflow, Actions setting, code, PR state, or Production setting was changed. PR #126 remains Draft/open/unmerged; Production untouched; no AdSense resubmission.
   
 **Checkpoint:** Actions usage reviewed. Included compute allowance is fully consumed; billable spend shown is zero after discounts. Billing gate still requires owner decision/support or quota reset, not an assistant-made paid change.
+
+
+## 2026-11-23 — Public repository recovery route audited and verified
+
+### Repository state
+- Read-only audit of public development repository `saqibali49005-ship-it/Zemtool-public-`.
+- Repository is public, enabled, default branch `main`, and latest main SHA is `d7c393bdc64ac9cc3bfb53992f0896215d345eea` (commit message: document cost-aware public development and release rules).
+- Repository currently has one Actions workflow: `.github/workflows/foundation-check.yml`. It runs source/catalog contracts, unit checks and Playwright browser regressions. No production deploy workflow was found in the workflow directory.
+- Repository API reports GitHub Pages disabled (`has_pages: false`). README explicitly says the repository is not connected to production deployment; changes here do not publish the live site. No production deployment occurred in this audit.
+- Public repo tree contains website source snapshot and automated tests; operational/private project log is kept in the private repository as intended.
+
+### Current public Foundation evidence
+- Main branch Foundation Check run #2 (run ID `44941088295`) on main SHA `d7c393bdc64ac9cc3bfb53992f0896215d345eea` completed successfully.
+- Public Wire Size PR #2 head is `fe01f26a4bd1139418bc88d8a6d3838fe7fd87d2`. Its exact-head Foundation run (run ID `44970853045`) completed successfully. Downloaded job log confirms **Wire-size browser checks: 110 passed, 0 failed**. The same workflow log records all listed foundation, unit, sitewide and browser steps as successful.
+- PR #2 remains open and Draft. It is the clean public development transfer of the previously approved Wire Size scope. It is not merged and does not authorize production release. Do not add features beyond its recorded scope closure.
+- Public CI efficiency PR #1 remains open, non-Draft, unmerged. Its Foundation check (run ID `44941332879`) succeeded across the full listed validation suite. The workflow optimization (docs-only skip and cancel superseded runs) is still not on main; do not assume it is active until approved/merged.
+- Business Hours validation-only PR #7 remains open. Its exact-head run #52 (run ID `45059737626`, head `0b15b073ee4002424e477c9165286f8f693b67d0`) completed successfully, including the Business Hours browser regression (8 checks) and the full Foundation job. PR body explicitly says validation-only: do not merge it; private implementation PR #125 remains source of truth.
+- Other historical PRs #3–#6 are closed. Do not reopen or repeat their work without a specific new need.
+  
+### Operational interpretation and next gate
+- This confirms the new Public repository has had real GitHub-hosted runner assignments and successful end-to-end CI runs, unlike the currently blocked private `utility-platform` runs. This is timestamped evidence from Nov 21–22, 2026; it does **not** guarantee another run will start after the current account Actions compute allowance reached $12/$12 in the billing screenshot. Avoid firing unnecessary runs; use the existing passing evidence until a genuinely new check is needed.
+- Public repo is the correct development/validation route for approved website source changes; keep private repo for master plan, research and operational records. The public repo remains disconnected from production. Never add deploy credentials or connect production as a workaround.
+- Immediate next decision: review PR #2 as the existing Wire Size development handoff, preserve its final scope, and obtain the user's explicit approval before any merge. Keep PR #7 validation-only (never merge); review PR #1 separately before merging workflow optimization. No unrelated tool work is started by this checkpoint.
+- No repository settings, branches, PR states, workflow files, source files, DNS, billing or production settings were changed during the audit. No new Actions run was triggered. No AdSense resubmission occurred.
+
+**Checkpoint:** Public repo and past successful CI validated read-only. Development can continue there with current gates; future CI availability remains subject to account usage/spending controls, and production stays separately protected.
