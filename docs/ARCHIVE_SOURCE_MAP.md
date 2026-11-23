@@ -131,3 +131,109 @@ The following findings are based on actual PR patch/file lists, not title-only i
 - 2026-11-14 conversation summary: user approved a favicon-only production change after staging and instructed not to disturb header, calculators, content/layout or AdSense.
 
 These conversational anchors supplement—but do not replace—the raw commit, PR, file and deployment evidence. Earlier conversation records and all Superpowers session traces remain only partially recovered.
+
+
+## Source-level patch review — private PR #28–127 (reviewed in batches, 2026-11-24)
+
+Patch/file lists were fetched for the PRs listed below. This is implementation evidence; a PR's merged state still does not prove a production release unless deployment evidence is recorded.
+
+### PR #28–45: technical foundation, SEO, analytics, deployment and QA
+- #28 accurate homepage sitemap `lastmod` plus Foundation validator.
+- #29 category/info page shell and alignment work.
+- #30 Math & Science category layout.
+- #31 privacy-conscious Mixpanel event tracking.
+- #32 Cloudflare production deployment workflow and Wrangler config.
+- #33 initial calculator action tracking.
+- #34 GA4 tool-usage event tests and preview navigation/base handling.
+- #35 production deploy workflow automation after main push/approved PR path.
+- #36 SEO metadata/internal-link regression, root navigation and metadata changes.
+- #37 Deck Joist/Fence snippet changes.
+- #38 defer GA4 script until browser idle.
+- #39 homepage catalog pre-render/defer.
+- #40 Fence snippet/content test.
+- #41 Fence menu toggle behavior.
+- #42 Fence desktop menu visibility.
+- #43 informational-page header/footer parity.
+- #44 audit baseline + project status documents (fixed 100-criteria checklist).
+- #45 broad sitewide sitemap/metadata/internal-link tests and deployment/Worker validation guards.
+
+### PR #46–69: content, design system, release and monetization
+- #46 Paint coverage/brand-specific limitation FAQ.
+- #47 homepage-only premium visual preview.
+- #48 Pages redirects and shared navigation stabilization; redirects/canonical behavior.
+- #49 differentiated guidance across case conversion, conduit fill, electrical planning, find/replace, text cleaner, wire size and word counter.
+- #50 reusable calculation engines/platform contract and SaaS-ready architecture.
+- #51 shared header/footer/navigation architecture plus sitewide browser checks; later UI evolution must be traced across follow-on PRs.
+- #52 footer-only color update preserving live header.
+- #53 professional shared-header system and category/mobile tests; review state was open in the PR inventory.
+- #54–57 repeated header/footer/page-shell preview and deployment work; distinguish merged deployment record from preview-only branch.
+- #58 Organization/WebSite structured data and ZemTools logo asset.
+- #59 Wire Size guidance; #60 Time examples/FAQs; #61 Gravel conversion guide; #62 Paint metric worked example; #63 Business Hours workday guide.
+- #64 privacy/ad disclosure; #65 AdSense site-connection snippet; #66 shared AdSense loader; #67 genuinely relevant related-tool links; #68 Fence snippet; #69 favicon/logo adoption.
+
+### PR #70–89: project memory, browser CI, privacy and production records
+- #70 homepage header CSS request/cache behavior.
+- #71 catalog loading/static contract and validation workflow.
+- #72 created canonical `docs/ZEMTOOLS_PROJECT_LOG.md` / ZT-CORE-2026.
+- #73 comprehensive audit baseline record (open at inventory).
+- #74 browser CI restoration, shared UI and platform-contract validation, report-problem overlap regression.
+- #75–77 social preview production handover records (PR #76 merged; #77 records release).
+- #78 ads.txt publisher authorization.
+- #79 privacy policy aligned to current AdSense behavior.
+- #80 dedicated browser regression suites for eight utility tools.
+- #81 indexing/redirect/non-Pakistan SEO checkpoint (open at inventory).
+- #82 Duplicate Line Remover modes, browser tests and deploy preview workflow.
+- #83 superseded release-record PR (not merged); #85 later release record merged.
+- #84 homepage search-suggestions overflow regression.
+- #86 tap-highlight suppression with keyboard focus retained; #87 production handover; #88 cache-bust.
+- #89 Time Calculator multi-duration mode; release/preview state is separately recorded in the Master Plan.
+
+### PR #90–110: new-tool experiments, analytics and research
+- #90 Spreader Calibration preview, engine/tests, category/sitemap/registry.
+- #91 Mulch opportunity research; #92 Mulch Calculator preview implementation.
+- #93 privacy-safe search analytics and public issue-reporting behavior.
+- #94 research no-candidate decision record.
+- #95 GA4 preview-host collection cleanup.
+- #96 post-release click/analytics checkpoint.
+- #97 junction-box-fill no-build decision.
+- #98 22-tool keyword-to-page ownership audit.
+- #99 user-directed zero-paid operating policy.
+- #100 free GA4 measurement-health + free Google index inspection for 22 tools.
+- #101 index-audit closeout verification record.
+- #102 Seobility/GSC homepage review checkpoint.
+- #103 low-competition keyword research batch.
+- #104 social/Windsor handover.
+- #105 Top-10-first strategy/brick-calculator research record.
+- #106 privacy-preserving successful tool-action events.
+- #107 ranking-reference keyword research.
+- #108 Firefox header diagnosis (read-only).
+- #109 Firefox header visibility fix and Chromium/Firefox regression.
+- #110 follow-up Firefox header CSS readiness fix.
+
+### PR #111–127: late research, calculators, parity and public-first handover
+- #111 Google ranking framework/keyword hunt (open at inventory).
+- #112 Raised Bed Soil Calculator preview; engine, browser checks, category/registry/sitemap.
+- #113 Tea Outturn Calculator preview/experiment; research and category/test changes.
+- #114 Time Calculator snippet experiment (preview; no guaranteed ranking outcome).
+- #115 Deck Joist Blocking search-intent routing.
+- #116 Deck Joist benchmark + narrow-intent strategy research.
+- #117 free metric reconstruction/matched keyword follow-up.
+- #118 Sourdough Phase 1 research + competitor audit and preview build.
+- #119 Sourdough workbench implementation (open at inventory); #120 release/indexing handover record (open).
+- #121 competitor-gate/stop-work rule and Wire Size research/spec (open).
+- #122 Wire Size Option A implementation, benchmark/feature parity docs and tests (merged).
+- #123 One-Dollar Operating Plan (open review).
+- #124 Time Calculator parity build, competitor audit and tests (merged).
+- #125 Business Hours topic-cluster parity, holidays/time-zone/shift behavior and browser tests (merged).
+- #126 catalog count/static fallback integrity (open).
+- #127 root-relative navigation fix and regression/preview handover (open).
+
+### Interpretation rules
+- This patch review does not imply that every merged PR went live, every open PR was deployed, or all tests passed. Release state must be joined to commit-specific CI, deployment logs and user approval.
+- Historical branches and PRs sometimes contain preview-only implementations, temporary workflows, duplicated/superseded proposals or handover-only documentation. Preserve these rather than flattening them into “completed features.”
+- Private files include potentially sensitive operational identifiers, analytics/advertising configuration and deployment details. The private archive remains access-controlled; public history gets only reviewed summaries.
+
+## Superpowers and conversation provenance
+- Superpowers skills available and invoked for this continuation: using-superpowers, executing-plans, verification-before-completion, writing-plans, test-driven-development, using-git-worktrees and requesting-code-review.
+- No local git worktree/subagent execution tool is exposed in this connector session. The archive documentation work was isolated in remote GitHub branches; no production/source-code edit was performed. Documentation changes are not calculator behavior changes, so TDD code tests were not applicable; file writes were verified by fetching the exact branch files and PR metadata.
+- Personal conversation-context retrieval yielded dated summaries for Sep 19, Sep 25 and Nov 12–14, plus a Nov 16 social/Windsor handover. These are summary-derived records, not complete raw chat transcripts. Complete historical Superpowers tool-call traces remain unavailable unless surfaced by a source connector.
