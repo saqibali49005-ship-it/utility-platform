@@ -5475,3 +5475,31 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 **Public-first for all normal work and routine usage/limitations; private-only for the Master Plan and sensitive/security matters.** This is a repository/data-classification rule—not permission to expose confidential payment data, weaken security, bypass review, or deploy without approval. It supersedes any earlier wording that implied routine project work should be carried out in private by default.
 
 **Checkpoint:** Direction recorded in the canonical private Master Plan. No repository visibility, production deployment, billing setting, credential, or security configuration was changed by this documentation update.
+
+
+## 2026-11-23 — Paired-repository synchronization and AdSense evidence continuity
+
+**User-confirmed operating rule:** Treat Public and Private as one synchronized ZemTools project, not separate timelines.
+
+### Required paired checkpoint
+- Public `Zemtool-public-` is the default execution workspace for normal website implementation, tests, PRs, safe research outputs, validation and routine operational observations.
+- Private `utility-platform` remains the canonical Master Plan and restricted-record store. It must not become a development bottleneck or require routine code work to be duplicated there.
+- After every material public milestone (scope/decision, implementation checkpoint, test/CI result, PR merge, blocker, or next strategic action), update this private log in the same work session or immediately at the checkpoint. Record the public commit/PR/run link or exact reference, what changed, what passed/failed, Rule Green status, unresolved blockers, and next action.
+- Before beginning a new task, read this Master Plan and inspect the latest public checkpoint. Never assume the private log is current merely because it is canonical; reconcile both timelines first.
+- Keep a small, non-sensitive public sync ledger/checkpoint document so the public repository also points to the current paired status. Do not copy the full private Master Plan or confidential/security/account data into public.
+- If one repository cannot be updated, explicitly mark the sync as **PENDING / NOT IN SYNC**, state which side is stale, and complete the reconciliation before declaring the checkpoint closed. Do not silently let one side fall behind.
+- Routine usage/quota/runner/free-tier/build/preview constraints and sanitized billing/payment-status observations belong in public when useful. Private is only for sensitive details; never place credentials, card/bank details, invoices with personal data, account identifiers, tokens, or private security evidence in public.
+
+### AdSense rejection and research continuity
+- Preserve the confirmed AdSense site-level rejection wording: **“Low-value content.”** No single page or isolated factor has been confirmed by Google as the cause; do not invent a diagnosis.
+- The recovery strategy remains evidence-led: genuine original user value, useful and accurate tools/content, clear site structure/navigation, ongoing editorial curation, quality and policy compliance, and sitewide QA. More pages, word count, traffic, functionality, or copying competitors alone do not guarantee approval.
+- Carry forward lessons from the policy/competitor website reviews and site visits as dated, source-linked observations—not vague claims. For each useful observation, record the website/source, what was actually inspected, what user-value or quality lesson was learned, whether it applies to ZemTools, and the safe action or reason not to imitate. If exact source/visit evidence is unavailable in the current checkpoint, label it **needs source revalidation** rather than fabricating names or findings.
+- AdSense resubmission is **NOT GREEN / not ready** until the evidence-based sitewide improvements, QA and compliance review are complete. Do not resubmit or claim approval readiness without the established gate.
+
+### Current paired status snapshot — 2026-11-23
+- **Public sync milestone:** PR #8 merged; public-main Foundation Check #54 passed 53/53; six approved Time Calculator/Business Hours files have exact Git blob matches with the private snapshot. Public merge remains development-only; production was not deployed.
+- **Overall Rule Green / production release:** **NOT GREEN.** Private GitHub Actions runs #1710 (Foundation), #235 (Redirect Smoke), and #945 (Cloudflare Deploy) failed before any runner steps due to the owner-confirmed GitHub billing/spending-limit runner restriction (runner_id 0). This is an account/runner start blocker, not a code test result; no deploy occurred.
+- **AdSense:** rejection recovery remains open; confirmed reason “Low-value content”; not ready to resubmit.
+- **Next gate:** user-controlled billing/spending-limit review only if they choose; no payment, cap increase, plan upgrade or billing action without explicit approval. After runners become available, rerun and inspect executed gates. Continue approved public work while maintaining this private/public checkpoint pair. Production approval remains separate and explicit.
+
+**Checkpoint:** This section binds both repositories to one synchronized timeline. Public-first execution does not mean private Master Plan can be neglected; private logging does not mean routine development must move back to private.
