@@ -5380,3 +5380,17 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - No merge, production deployment, DNS/billing/Actions setting or live website change occurred. The separate explicit user release-approval gate remains in force.
 
 **Checkpoint:** The selected Time Calculator and Business Hours source synchronization is review-ready, Foundation Check passed, and six files are identical to the private source snapshot. Public `main` remains unchanged until explicit release approval and merge.
+
+## 2026-11-23 — Public sync PR #8 merged into public main
+
+- User explicitly instructed to proceed after the prior Master Plan checkpoint, passing Foundation Check and exact six-file review.
+- Re-verified immediately before merge: PR #8 was open, non-Draft, `mergeable_state=clean`, exact head `535151dae9823885fccfceebb0391be5097f0e13`, base public main `d7c393bdc64ac9cc3bfb53992f0896215d345eea`; exact-head Foundation Check #53 / run ID `45184840611` was `success`.
+- Merged Public PR #8 using squash. Merge commit: `e8bbab2ab7b7556f9d116076b1c92f625f35aa02`. GitHub confirms PR #8 is closed/merged at `2026-11-23T13:39:17Z`.
+- Read-after-write verification: Public `main` now points to exactly `e8bbab2ab7b7556f9d116076b1c92f625f35aa02`.
+- Post-merge tree comparison confirms all six synchronized files still have exact Git blob hash matches with private source snapshot `utility-platform@73a453ba32ca7b58a3d86e75f736a053997cf4a5`.
+- Public `main` push automatically started Foundation Check run #54 / ID `45186063066`. Latest observed state at this entry: `in_progress`; 16 steps had completed, including setup, validators/unit tests, Playwright install, Chromium install and local server startup; no failed step reported yet. This post-merge main run is pending final conclusion.
+- Public repository remains an isolated development/validation repository with GitHub Pages disabled and no production deployment workflow. No live-site, Cloudflare, DNS, private production source, billing or account settings were changed by this merge.
+- PR #2 Wire Size, PR #1 CI efficiency and PR #7 validation-only remain separate; none was merged or changed by PR #8.
+- Next: inspect post-merge run #54 to completion and record its final outcome. If it fails, diagnose the exact failed step. Do not infer a production deployment from a public main merge.
+
+**Checkpoint:** Public PR #8 is merged and the six source files are synchronized. Pre-merge exact-head Foundation passed; the post-merge public-main Foundation run #54 is still being checked. Private Master Plan remains canonical, and production is untouched.
