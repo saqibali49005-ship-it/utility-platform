@@ -237,3 +237,32 @@ Patch/file lists were fetched for the PRs listed below. This is implementation e
 - Superpowers skills available and invoked for this continuation: using-superpowers, executing-plans, verification-before-completion, writing-plans, test-driven-development, using-git-worktrees and requesting-code-review.
 - No local git worktree/subagent execution tool is exposed in this connector session. The archive documentation work was isolated in remote GitHub branches; no production/source-code edit was performed. Documentation changes are not calculator behavior changes, so TDD code tests were not applicable; file writes were verified by fetching the exact branch files and PR metadata.
 - Personal conversation-context retrieval yielded dated summaries for Sep 19, Sep 25 and Nov 12–14, plus a Nov 16 social/Windsor handover. These are summary-derived records, not complete raw chat transcripts. Complete historical Superpowers tool-call traces remain unavailable unless surfaced by a source connector.
+
+
+## Preserved early master-reference snapshots (direct file retrieval)
+
+### `MASTER-REFERENCE.md` — backup checkpoint, 2026-09-19/20
+Fetched from `backup-before-utility-platform-restore`, `checkpoint-after-deep-audit-20260919`, and `restore-point-2026-09-20-category-header`; all three returned the same blob SHA `219cfae58acce3e9fc9a918ba9c420af8e05ba66` (898 bytes).
+The text states:
+- **Current Master — LOCKED**; Significant Figures Calculator `calculator.html` is the official visual reference for all tool pages.
+- Blue/white desktop/mobile visual system includes header/navigation, search/menu, breadcrumbs, hero/title, cards, controls, buttons, results, educational sections, FAQ, responsive behavior and centered footer.
+- `master-tool-design.css` is the shared visual foundation; page-specific CSS must be scoped; broad emergency overrides are disallowed.
+- Related Tools must be genuinely related; empty space is preferable to unrelated links.
+- Rebuilds preserve original calculator logic, URLs, SEO metadata and core functionality.
+
+This is an exact recovered design reference and must be preserved as a historical immutable source, not silently replaced by current design rules.
+
+### `docs/zemtools-project-memory-2026-11-15/docs/ZEMTOOLS_PROJECT_LOG.md`
+Fetched directly from branch `docs/zemtools-project-memory-2026-11-15`; blob SHA `faafe7c0b4e9b598b3cb9a262262372babcbd937`, 23,889 characters.
+This is the initial ZT-CORE project memory version and predates the current expanded Master Plan. It contains:
+- Initial business principles and user-facing collaboration rules.
+- Pakistan-exclusion analytics rule.
+- Focused SEO/content direction and no-repeat constraints.
+- PWA/offline postponed pending usage evidence.
+- Initial roadmap and acceptance criteria.
+- The then-current 20-tool/site foundation assumptions from the conversation and code state.
+Preserve this exact branch/file in the source archive and compare it against the current 5,774-line canonical log; do not overwrite it.
+
+### Recovery notes
+- Three early backup branches did not contain `MASTER-REFERENCE.md` at the queried path; record as “not present at that path” rather than assuming the whole branch is empty.
+- Some branch refs are slash-containing names and the connector's branch metadata endpoint rejected their encoded path. Exact branch-name search confirmed existence, but commit/tree SHA was not recovered for every selected branch. Continue via commit/file refs or the supported GitHub branch search APIs.
