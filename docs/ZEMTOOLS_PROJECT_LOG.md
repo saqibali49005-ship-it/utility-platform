@@ -5993,3 +5993,16 @@ User approved continuing the previously agreed full-history consolidation with â
 - Preserve current Cloudflare Pages Git source on private repo. Do not disconnect any production binding. Before consolidating repository architecture, define one authoritative deploy mechanism (Cloudflare Git integration OR GitHub Actions/Wrangler) and test it on a non-production project so two independent main-push deploy systems do not become ambiguous.
 - Keep PR #129 draft; the code change is scoped but lacks green Foundation and preview. The live bug remains documented and is not fixed in production.
 - Do not merge PR #10/#128 or change main source until full historical/source reconciliation and a reliable preview gate are available.
+
+## Selective public reconciliation candidate â€” 2026-11-24
+
+- Created isolated private branch `reconcile/selective-public-improvements-2026-11-24` and draft PR #130: https://github.com/saqibali49005-ship-it/utility-platform/pull/130.
+- PR #130 contains exactly five files: `.github/workflows/foundation-check.yml` (registers the Digital & Developer regression), `digital-developer/index.html` (8 root-relative CTA fixes), `math-science/index.html` (selectively adopted useful public task-chooser/FAQ copy), `tests/digital-developer-navigation.browser.mjs` (new regression), and `tests/math-science-category.browser.mjs` (aligned with richer Math & Science functionality).
+- Exact compare at checkpoint: five commits ahead, zero behind; PR open/draft/unmerged, currently mergeable by GitHub metadata but no passing checks. PR head SHA `4d098f0f563014a5dd2fbe64c489f2b5970cf1a2`, base SHA `6cd95bbb16786d27b198c30e5e9aeb552e21b61d`.
+- All other previously identified private/public-different files were intentionally left byte-identical to private `main` on this branch: homepage, directory, AdSense host guard, validators, Conduit Fill, Energy & Electrical, Wire Size calculator, sitemap, GA4 tracking tests and SEO link tests. No Wire Size/Time/Business Hours locked page logic changed.
+- Exact-head PR #130 Cloudflare workflow #976 (run ID `45290756821`) failed both `validate-config` and `preview`; production deploy skipped. This matches the recurring inaccessible private Actions environment.
+- Live browser re-check of the candidate preview could not start because TinyFish browser-runner reports wallet balance -$0.18. No top-up was initiated and no billing/account change was made.
+- PR #130 is a **candidate package**, not a verified release. Keep it draft/unmerged until the branch can be validated using a reliable runner and a real isolated preview; do not merge or deploy based solely on GitHub's `mergeable=true` metadata.
+- Main branch and live production were not modified by PR #130.
+
+**Architecture remains: private `utility-platform` is the canonical repository; public `Zemtool-public-` is not yet safe to disconnect/archive, but it is not a production dependency.**
