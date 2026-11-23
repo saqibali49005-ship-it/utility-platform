@@ -5274,3 +5274,17 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - No billing, payment, spending-limit, workflow, code, PR, or Production setting was changed by the assistant. No AdSense resubmission occurred.
 
 **Checkpoint:** Diagnosis confirmed from GitHub's own error annotation; next action is user review of Billing & plans, with any payment/limit change requiring explicit approval.
+
+
+## 2026-11-23 — Billing dashboard reviewed after Actions billing gate error
+
+- User shared GitHub account Billing overview and Metered Usage screenshots for November 1–30, 2026.
+- Account subscription shown: GitHub Free ($0.00/month); Copilot Free ($0.00/month).
+- Current gross metered usage: **$35.02**; current included usage/discounts: **$35.02**. The overview shows **Next payment due: —**. Therefore these screenshots do not show a $35.02 payable balance; the displayed gross usage is fully matched by included usage for this period.
+- Repository usage breakdown shown: private `utility-platform` gross amount **$32.84**; `Zemtool-public-` **$2.18**. Copilot usage and additional AI usage each show $0 in the visible selected tab; the usage-by-products panel was on Copilot, with Actions tab available but not opened in the supplied screenshot.
+- Important distinction: the actual Actions run annotation still explicitly states jobs cannot start because recent account payments may have failed **or** the spending limit needs to be increased. The Billing overview alone does not identify which condition applies, and it does not display an amount due. Do not infer a failed payment or a specific spending-limit value from these screenshots.
+- Next safe diagnostic: user open the **Actions** product tab / its **View details** and inspect the account's Actions usage/limits or spending-limit control (and payment history/status if available). Read-only inspection only. Do not alter a spending limit, add/update payment methods, retry payment, upgrade, or authorize any charge without explicit user approval.
+- If Billing shows no actionable payment/limit alert, retain the exact run annotation and seek GitHub Support clarification rather than changing repository workflow permissions or code.
+- No billing, payment, limit, subscription, Actions settings, workflow, code, PR, or Production setting was changed. PR #126 remains Draft/unmerged; no AdSense resubmission.
+  
+**Checkpoint:** Billing overview screenshot interpreted; apparent $35.02 gross usage is fully covered by displayed included usage, but the Actions billing/spending gate remains unresolved until Actions-specific details or account warning are inspected.
