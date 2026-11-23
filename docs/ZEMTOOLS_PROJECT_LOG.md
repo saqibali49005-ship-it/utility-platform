@@ -5561,3 +5561,56 @@ GitHub remains the execution and control plane for source changes, branches, PRs
 A task is complete only when its user problem and acceptance criteria are explicit, evidence is source-linked, the change is scoped, relevant tests and browser checks pass, the before/after result is recorded, production approval rules are respected, and both repository checkpoints are synchronized. “Top-three capable” means evidence-backed competitive quality—not a ranking guarantee.
 
 **Checkpoint:** Toolchain added to the canonical Master Plan by user instruction. This records the operating method; it does not claim that every integration has been connected to its external data sources or used in this task.
+
+
+## 2026-11-23 — Post-release SEO and analytics audit: latest three calculators
+
+**Question:** Are the latest three calculator improvements producing measurable ranking gains?
+
+### What shipped and production verification
+- The three most recent calculator releases are:
+  1. **Wire Size Calculator** — PR #122, merge commit `eadcef3d1442ca11216cade3e5e988ef81bd4f82`; Cloudflare Pages production deployment `b5c80ac3` succeeded at 2026-11-22 01:32:10Z.
+  2. **Time Calculator** — PR #124, merge commit `a8ae729e46b6a4d8ba9886602dc31aa00f7c7d35`; production deployment `6be48129` succeeded at 2026-11-22 03:43:59Z.
+  3. **Business Hours Calculator** — PR #125, merge commit `d7c4e030a63622c2bd693fbde5eba5d56e0d6285`; production deployment `315203ab` succeeded at 2026-11-22 20:01:45Z.
+- These are confirmed production releases, not preview-only branches. No additional tool/page was created in this audit.
+- Read-only Search Console URL inspections confirm all three canonical URLs remain **Submitted and indexed**, robots allowed, successful page fetch, mobile crawl, Google canonical exactly matches the user-declared canonical, and Breadcrumb rich results verdict PASS:
+  - Time Calculator last crawled 2026-11-22 13:50:13Z.
+  - Business Hours last crawled 2026-11-22 20:13:49Z.
+  - Wire Size Calculator last crawled 2026-11-23 02:38:18Z.
+- These are indexing/crawl wins, not proof of ranking uplift. Mobile usability inspection verdict was unspecified; do not call that a mobile-usability pass.
+
+### First-party GSC performance baseline (US is the priority market)
+The latest complete Search Console report available in this audit covers **2026-10-24 through 2026-11-20**. It predates the three production releases on 2026-11-22, so it cannot measure the new versions' post-release effect.
+
+| Page | All-country impressions | All-country clicks | All-country avg position | US impressions | US avg position | Interpretation |
+|---|---:|---:|---:|---:|---:|---|
+| Time Calculator | 1,479 | 4 | 12.3 | 710 | 12.7 | Best current search visibility of the three; main query cluster has meaningful demand, but CTR remains low. |
+| Business Hours Calculator | 181 | 0 | 9.0 | 6 | 32.2 | All-country page average is misleading for the target market; exact US head query `business hours calculator` had 4 impressions at avg position 37. |
+| Wire Size Calculator | 563 | 0 | 70.7 | 260 | 70.3 | Visibility exists but the target-page ranking is weak; exact `wire size calculator` query had 10 impressions at avg position 32.2. |
+
+- For Time Calculator, the all-country query `time calculator` contributed 1,068 impressions at average position 7.4 in the same GSC window. This shows page-one visibility for that term, but does not establish top-three placement or strong clicks.
+- The US-targeted page-level averages above are more relevant than all-country averages for the project's US growth strategy.
+- For comparison, sitewide GSC page totals rose from **819 impressions / 3 clicks / 22 pages** in 2026-09-26–2026-10-23 to **3,335 impressions / 12 clicks / 39 pages** in 2026-10-24–2026-11-20: impressions **+307.2%**, clicks **+300%**. Sitewide CTR remained essentially flat at about **0.36%**. This is a meaningful visibility expansion, not evidence that every page's average rank improved; new URLs/pages and query coverage contribute to the increase.
+- No persistent OpenSEO rank tracker is configured for this project as of this check. Use first-party GSC as the baseline until a low-cost tracking method is explicitly selected.
+
+### GA4 page activity (2026-10-26 through 2026-11-22)
+Canonical-host, all-channel page performance:
+- Business Hours Calculator: **30 views, 14 active users, 177 seconds** total user-engagement duration.
+- Time Calculator: **24 views, 7 active users, 81 seconds**.
+- Wire Size Calculator: **13 views, 5 active users, 120 seconds**.
+- These are all-channel page views, not organic visits and not unique tool completions. GA4 showed zero key events in these page rows.
+- The organic landing-page report showed no canonical-host organic landing sessions for these three calculators in this window; the canonical-host organic landing rows were Home (4 sessions), Deck Joist Blocking (1), Tea Outturn (1), and Tools (1). Several sessions in the report belonged to preview hosts and must not be counted as production site traffic.
+- GSC clicks and GA4 organic landing attribution do not currently line up for the Time Calculator. Treat that as an analytics attribution/measurement gap to inspect, not as a reason to discard GSC evidence or assume traffic is higher.
+
+### Additional nearby page: `/calculator/`
+- `https://zemtools.com/calculator/` recorded 421 all-country impressions, 0 clicks, average position 28.7; US subset 143 impressions, 0 clicks, avg position 40.4; last Google crawl 2026-11-11.
+- This is not one of the three latest production release PRs above. Keep its status distinct and do not conflate it with Time, Business Hours or Wire Size.
+
+### Honest conclusion and next action
+- **Sitewide visibility is improving:** GSC impressions and clicks are materially higher than the preceding 28-day window, and the indexed page footprint increased.
+- **Post-release ranking impact of the last three calculator upgrades is NOT YET MEASURABLE.** All three shipped on 2026-11-22, whereas the latest complete GSC performance data ends on 2026-11-20. The fresh Google crawls confirm discovery/indexing after release, but rankings/CTR have not yet had a post-release reporting window.
+- Current page-readiness ranking: Time Calculator has the strongest head-term visibility; Business Hours needs US intent/ranking growth; Wire Size needs the biggest ranking lift. None of the three has verified Top-3 performance. Business Hours and Wire Size had zero clicks in the pre-release window; Time had four all-country clicks but zero US clicks.
+- Hold these three recently changed pages steady—no speculative rewrite or repeated indexing requests—while post-release data accumulates. Recheck GSC page/query/country impressions, average position, CTR and clicks after a complete reporting window, and reconcile GA4 organic landing attribution / tool-action events. Use US as the primary decision market and exclude preview-host traffic.
+- Do not claim these releases caused the sitewide increase: the comparison period is before their production release. Do not promise ranking, traffic, AdSense approval or revenue.
+
+**Checkpoint:** Three PRs and their production deployments verified; all three URLs re-crawled and indexed after release; GSC/GA4 baseline and limitations recorded. Overall post-release SEO verdict remains **PENDING DATA**, not Green and not a failure.
