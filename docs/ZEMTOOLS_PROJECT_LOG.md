@@ -5412,3 +5412,10 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - Newly completed calculator browser regressions include Fence, Wire Size, Conduit Fill, Gravel, Significant Figures, Paver Edge Restraint, Deck Joist Blocking, Sod Staple, Spreader Calibration and Mulch; all show `success`.
 - Raised Bed Soil Calculator browser regression is currently active. Remaining suites and post-job cleanup are pending.
 - Do not describe the post-merge Foundation run as passed until GitHub records the final run conclusion as `success`.
+
+### Post-merge Foundation Check #54 progress update — 40/52 steps
+- Run #54 remains `in_progress`, no final conclusion yet.
+- 40/52 steps completed, zero failed steps.
+- Raised Bed Soil, Tea Outturn and Sourdough calculator browser regressions are recorded successful.
+- Paint Calculator browser regression is active; 11 steps remain, including final post-job cleanup.
+- Continue to wait for GitHub's final run conclusion; no other changes are authorized by this checkpoint.
