@@ -5679,3 +5679,11 @@ Canonical-host, all-channel page performance:
 - Read-only Cloudflare account inspection found the Pages preview project `zemtools-pages-test` is GitHub-connected to the private repository `saqibali49005-ship-it/utility-platform` (production branch `main`), not the public source repository `Zemtool-public-` containing PR #9.
 - Available Cloudflare preview deployments were triggered by other private-repo feature branches; none references PR #9 head `5740700af65c579f651f372926baa380f128a47c`. They cannot validate this public PR's code.
 - Therefore preview validation remains blocked by the current preview-source wiring. Do not change Cloudflare project/repository connections or push a duplicate code patch into the private repo without explicit architectural approval. No deployment or merge performed.
+
+
+### Cloudflare Pages test-project deployment after checkpoint sync — 2026-11-24
+- Updating the private canonical project log on `utility-platform/main` triggered its connected Pages project `zemtools-pages-test` (this is not `zemtools.com`).
+- Deployment `12e76074-8673-4a68-a2c8-6fdaeb169e3d` completed SUCCESS at stage deploy; URL: https://12e76074.zemtools-pages-test.pages.dev
+- Cloudflare project config shows only the `zemtools-pages-test.pages.dev` domain and its build writes `robots.txt` Disallow all plus `_headers` X-Robots-Tag noindex/nofollow. This is a test project, not the public ZemTools production domain.
+- This successful test-project deployment contains the private repo `main` commit `07340f363f1805bbcd6f93f50380085bccbcea64`; it does NOT contain public PR #9 source code and is not preview validation for PR #9.
+- Public `zemtools.com` production was not deployed or changed. PR #9 remains draft/open/unmerged; preview wiring remains the blocking gate.
