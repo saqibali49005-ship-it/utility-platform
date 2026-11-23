@@ -5419,3 +5419,10 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - Raised Bed Soil, Tea Outturn and Sourdough calculator browser regressions are recorded successful.
 - Paint Calculator browser regression is active; 11 steps remain, including final post-job cleanup.
 - Continue to wait for GitHub's final run conclusion; no other changes are authorized by this checkpoint.
+
+### Post-merge Foundation Check #54 progress update — 41/52 steps
+- Latest public-main run #54 status: `in_progress`; GitHub has not provided a final conclusion.
+- 41/52 workflow steps completed; zero failed steps.
+- Paint Calculator browser regression completed successfully.
+- Business Hours Calculator browser regression is now active. Ten remaining steps include the active business-hours suite, subsequent browser suites, and post-job cleanup.
+- No source, PR, settings or production changes were made during this check. Do not claim final post-merge Foundation success until run #54 ends with `success`.
