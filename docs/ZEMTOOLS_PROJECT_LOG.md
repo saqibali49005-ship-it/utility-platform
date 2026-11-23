@@ -5924,3 +5924,30 @@ User approved continuing the previously agreed full-history consolidation with �
 8. Choose final one-repo visibility architecture and approve exact changes only after evidence; then export, validate, switch Pages to replacement project if necessary, verify live smoke, and only then disconnect/archive other repo. Delete only with separate explicit approval.
 
 **Status at this checkpoint: IN PROGRESS — no `Glass Clean` sign-off, no Rule Green, no repo disconnection/deletion, no Cloudflare/DNS or production changes.**
+
+## Consolidation audit update — source-level code, CI and live navigation (2026-11-24)
+
+### Main-branch comparison follow-up
+- Retrieved actual current source files for the 17 differing shared paths in the main-tree inventory. Confirmed the differences include meaningful functional changes, not only docs.
+- `master-ui.js`: public main adds `normalizeRootNavigationLinks()`, absent from private main. Public function rewrites relative URLs on header/footer/breadcrumb links to origin-root paths. This is the same class of fix in private draft PR #127.
+- `math-science/index.html`: public main has richer task-specific chooser content, five tool-specific workflows and FAQPage schema; private main contains a short generic category summary. This is a useful content improvement to port selectively once test/preview gates pass.
+- `tools-data.js`: private main correctly guards AdSense script injection to `zemtools.com` / `www.zemtools.com`; public main variant lacks this hostname guard and may load the production advertising script on local/preview hosts. Preserve private host guard when reconciling.
+- `privacy/index.html` is byte-identical in public and private main but says GitHub Pages is the origin while current Cloudflare Pages project setup attaches `zemtools.com` to `zemtools-live`. Treat hosting disclosure as stale/inconsistent and request review of origin/processing details before any Privacy/AdSense release. No legal text modified.
+- Public/private `index.html`, `tools/index.html`, validators, Conduit Fill, Energy & Electrical, tests, sitemap, Wire Size and GA4 test still need detailed diff disposition; no bulk copy or overwrite performed.
+
+### Live category crawl cross-check
+- A DOM-level browser inspection of live `/math-science/` ran all scripts and extracted visible links using browser URL resolution against `document.baseURI`. It found 20 unique targets; all were in sitemap and returned 200. No 404 or missing-sitemap destination found on that page.
+- This proves the Firecrawl link extractor's nested paths for this category can be a parsing artifact from ignoring `<base href="/">` / static pre-runtime markup. It does not prove every category/trust page is clear; those still need the same browser check. Retain status as partially verified sitewide, not a confirmed sitewide bug.
+
+### CI and history endpoints
+- Latest private `main` documentation checkpoint commit `5608b3f906bda8fd759098598d0f06f06ef62e38` triggered private Cloudflare Production Deploy workflow #970; deploy job failed and validation/preview jobs were skipped. GitHub job-log download returns `BlobNotFound` from the connector, so exact failure reason remains unknown. A separate Cloudflare Pages deployment previously succeeded for the production commit. Do not conflate GitHub workflow failure with current live-site HTTP outage.
+- Latest successful public Foundation Check run #79 is tied to SHA `3ec53639cf30656f8bf0f1a04d3d58eeeaeefd09`, not current public `main` head `281477e9cc5a0b956a82b397df72c72393a72e2d`. Treat as prior commit test evidence only.
+- Read-only issues/PR collection pagination shows no separate user issues beyond PRs in the examined first page (up to 100); private releases list empty. Tags endpoints were rejected by connector policy; no tags/release archive conclusion.
+
+### Live site verification refinement
+- `/math-science/` is now directly browser-verified: all visible header, category, tool card, guide and footer URLs resolved to 20 canonical sitemap URLs; all returned 200. Do not report nested 404 defect for that page based solely on earlier crawler URL parsing.
+- Time Calculator, Business Hours and Digital & Developer normal navigation were previously browser-tested. Remaining category/trust-page DOM checks still open.
+
+### Current state unchanged
+- No website source, PR, repository main code, Cloudflare settings, DNS, analytics config, AdSense, or repo visibility changed. Only this private canonical Master Plan entry was appended to `docs/ZEMTOOLS_PROJECT_LOG.md`.
+- **IN PROGRESS / NOT GLASS CLEAN** remains the honest status. Preserve both repositories, keep Cloudflare attached to private repo, and do not delete/disconnect until full diff reconciliation, privacy screening, backup verification, CI, preview, and an approved architecture are complete.
