@@ -5207,3 +5207,41 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - Therefore, no fresh website-code task is Rule Green today. Preserve the site, diagnose the runner blocker, and resume the catalog release gate when CI can execute.
 
 **No code, PR state, site files, URLs, sitemap, analytics, DNS, secrets or billing settings were changed in this recheck. This entry records evidence and next-step direction only.**
+
+
+## 2026-11-23 — Next improvement research: US Search Console and Gravel/Fence candidates
+
+### Runner gate rechecked
+- Latest main-branch workflows on commit `e00ca09497e721a9b376515684097cc93d3bd9fa`, created 2026-11-23 01:32:23Z:
+  - Foundation Check #1693, run ID `45095126207`: `validate` failed, runner_id 0, blank runner name, no steps; requested label `ubuntu-24.04`.
+  - Live Redirect Smoke Test #218, run ID `45095126216`: `smoke-test` failed, runner_id 0, blank runner name, no steps; requested label `ubuntu-latest`.
+  - Cloudflare Production Deploy #928, run ID `45095126184`: `deploy` failed with runner_id 0, blank runner name and no steps; validate-config, preview and cleanup-preview were skipped.
+- The latest Foundation/Smoke jobs and the deploy job still show the same runner-assignment failure across standard hosted labels. No workflow step ran, so these runs provide no evidence of a code/test failure and no Production deployment took place.
+- Read-only requests for the repository Actions runners collection and Actions permissions endpoint were rejected by the GitHub connector allowlist. Account/repository runner inventory, Actions settings, and account-level usage/quota remain unobservable from this connection. Do not infer a billing or quota cause; no billing/settings changes were made.
+
+### First-party US search evidence
+- Read-only OpenSEO/GSC checks used the connected Search Console property, United States country code `usa`, Web search type, and final data for 2026-08-20 through 2026-11-20.
+- Time Calculator: 710 US impressions, average page position 12.7. The query `time calculator` generated 549 impressions at average position 6.5. This page is locked for observation after the recent content changes and 2026-11-22 crawl; do not make another speculative edit or indexing request while the fresh crawl/data settles.
+- Gravel Calculator: 55 US impressions, average page position 15.4. `gravel calculator tons`: 20 impressions at position 10.5; `gravel base calculator`: 10 impressions at position 5.3. Zero clicks in this window.
+- Fence Calculator: 25 US impressions, average page position 9.6. `wood fence material calculator`: 8 impressions at position 5.5; `fence material and post calculator`: 6 impressions at position 7.8. Zero clicks in this window. Small sample; do not over-read these query-level averages.
+- GSC suggestions for the next seed research were mainly Time Calculator variants (`calculate for time`, `multiply time calculator`, `calculator time`, `elapsed time calculator`) and `significant digit calculator`. Time is already in the observation window; the calculator page was recently a focus, so do not repeat those edits without fresh evidence.
+
+### Existing Gravel page audit
+- Main-branch source `gravel-calculator/index.html` was inspected read-only. Existing capabilities include US/metric inputs; multiple rectangle/circle/triangle areas; material presets and custom density; order allowance; price per US ton; delivery fee; supplier minimum load; bag size and bag price; volume/weight/order estimates; copy/print; coverage reference; formulas and FAQs.
+- A specific implementation mismatch is confirmed in the inline calculator logic: `cost = price > 0 ? orderTons * price + delivery : (bagPrice > 0 ? bags * bagPrice : null)`. When a bulk price is supplied, the page does not also show the bag-cost total, even when a bag price is entered. The hint says bag pricing is useful for comparing retail bags with bulk, but the result currently chooses one path rather than comparing both.
+- Competitor review (research, not a full market census): CalculatorEver and CubicYardTools surface more conversion/coverage or truckload functions; GravelMatter emphasizes sourced density and separate waste/compaction; TallyMaterials includes bulk price, delivery, minimum load, compaction/waste and bag price; EstimatorPad includes bulk selling unit, minimum/increment, delivery, bag price and bag delivery. Therefore a dual bulk-vs-bag estimate would close a real functional gap but is not, by itself, a defensible unique selling proposition.
+- Search evidence reviewed: https://www.calculatorever.com/gravel-calculator ; https://cubicyardtools.com/gravel-calculator/ ; https://gravelmatter.com/gravel-calculator/ ; https://tallymaterials.com/gravel-calculator ; https://www.estimatorpad.com/calculators/gravel-calculator
+- Do not invest in broad parity features or claim a top-three outcome. If later approved as a bounded existing-tool fix, show bulk and bag delivered estimates side by side with clear quantity, minimum-order and fee assumptions; add focused browser regression tests for both prices supplied, bulk only, bags only, missing prices and supplier minimum. Decide whether an additional genuinely useful differentiator exists before expanding scope.
+
+### Fence candidate and priority decision
+- Main-branch `fence-calculator/index.html` already covers separate runs, shared corners, gates, privacy/open-picket/pre-made-panel layouts, post spacing, rails, pickets/panels, post-hole concrete and optional material cost, with formulas and sources/methodology.
+- Competitor pages reviewed include stronger or broader options such as chain-link/vinyl, gate kits/hardware, screw counts, material cost breakdowns and structural checks: https://www.contruva.com/tools/fence-calculator.html ; https://measurethebuild.com/calculators/fence-calculator/ ; https://www.fenceanddeckcalculator.com/
+- Although Fence has a better average US page position than Gravel in this small window, query volume is low and current competitors already cover much of the adjacent feature space. Do not start a broad feature-parity build from this signal alone.
+
+### Next action / Rule Green
+- Keep PR #126 Draft/open/unmerged and keep Production untouched while runner assignment remains broken.
+- Immediate work is now a documented candidate backlog, not a fresh website source change. Once an actual runner is assigned and preview/browser gates work, decide whether the bounded Gravel bag-vs-bulk comparison mismatch is worth a small isolated PR after confirming that it improves the current task rather than adding commodity parity.
+- Time Calculator remains observation-locked; Wire Size remains unchanged pending stronger first-party demand; no new tool is approved or created.
+- No website source, URLs, catalog entries, sitemap, analytics, DNS, secrets, billing, Actions settings, or Production resources were modified in this checkpoint.
+
+**Checkpoint saved:** evidence-based next candidate recorded; no code or Production changes made.
