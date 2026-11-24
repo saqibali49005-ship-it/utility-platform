@@ -6076,3 +6076,18 @@ User approved continuing the previously agreed full-history consolidation with �
 - The current pass does not prove AdSense approval or diagnose the precise reviewer reason beyond the recorded rejection label.
 - No repository code, page content, metadata, PR, production site, DNS, AdSense settings or deployment were changed. This is a read-only research pass plus this project-log append.
 - **Current conclusion remains: no page has evidence sufficient for REMOVE.** The next useful step is to complete targeted formula/fixture review and page query ownership review, especially Significant Figures and Conduit Fill; then make only evidence-backed changes in isolated preview.
+
+## Significant Figures independent edge-case benchmark — 2026-11-25
+
+- Read canonical main source `calculator/index.html`, extracted shared engine `significant-figures-engine.js` and existing test files `tests/significant-figures-engine.test.mjs` and `tests/significant-figures.browser.mjs`.
+- Existing coverage includes count, trailing decimal zeros, scientific notation, add/subtract precision, multiplication/division precision, scientific notation output, very small values, divide-by-zero and malformed arithmetic expressions. Existing tests are committed but were not run in this environment because no checkout/browser runner is available; their assertions were inspected.
+- Independent numerical checks were run against the isolated engine source on 14 cases. Expected/actual highlights:
+  - 1.25 rounded to 2 s.f. -> 1.3; -1.25 -> -1.3 (half-up away from zero in this implementation).
+  - 1.005 to 3 s.f. -> 1.00.
+  - 2.675 to 3 s.f. -> 2.67, exposing JavaScript binary floating-point/toExponential boundary behavior; a decimal-string/rational rounding model or explicit policy + exact decimal fixtures should be considered.
+  - 100.0 − 99.9 displays 0.1 as expected but "Full Precision" panel returns 0.09999999999999432 because it exposes the raw binary IEEE-754 result. This is a concrete user-facing transparency defect in the raw precision panel, not evidence the rounded output is wrong.
+  - malformed thousands separators `1,2,3.4` are silently stripped and counted as 4 s.f.; this should be rejected by strict numeric input validation, not normalized to 123.4.
+  - `1200` is interpreted as 4 significant figures; this is inherently ambiguous without decimal point / scientific notation and should be explained or offered as an explicit interpretation option, not changed arbitrarily.
+- Wolfram exact arithmetic was used for independent spot checks: 12.11+18.0 -> 30.1 (coarsest decimal place); 1.2×10^3 + 1.2×10^3 -> 2.4×10^3; 2.50×4.0 -> 1.0×10^1; 9.996 rounded to 3 s.f. -> 10.0 (shown as 1.00×10^1). Wolfram's broad context search was not a reliable source for calculator policy rules.
+- Context7 resolved the official ECMAScript specification (`/websites/tc39_es_ecma262_multipage`) and retrieved `Number.prototype.toFixed` / `toExponential` behavior. Those methods round the stored ECMAScript Number value (IEEE-754), not the user's original decimal text; the spec's own tie-selection rules and binary representation can produce apparently inconsistent decimal textbook cases. Source: https://tc39.es/ecma262/multipage/numbers-and-dates.html
+- No code change made. Recommended scoped follow-up: create exact-decimal test fixtures and change the engine only in an isolated branch after user approval; do not change locked calculators or publish this as a blanket "wrong calculator" finding.
