@@ -6006,3 +6006,34 @@ User approved continuing the previously agreed full-history consolidation with �
 - Main branch and live production were not modified by PR #130.
 
 **Architecture remains: private `utility-platform` is the canonical repository; public `Zemtool-public-` is not yet safe to disconnect/archive, but it is not a production dependency.**
+
+## AdSense low-value content triage — 2026-11-25
+
+### Scope and source-of-truth
+- Read current Dropbox Paper master plan `ZT-CORE-2026 — ZemTools Master Plan` (revision 6), including WHITE workflow, tool quality standards, locked pages, AdSense notes, and latest verified checkpoint.
+- Reconciled canonical repository from the current master plan: `saqibali49005-ship-it/utility-platform`. Do not use the separate `Zemtool-public-` copy as the active source.
+- Connected OpenSEO project: `8639ce93-3703-4454-9115-a01524dbd9e6`; latest completed site audit `b9333689-a6ec-4ebb-a270-8b81e10df7c7` crawled 50 of 50 pages (free-plan cap). GSC window 2026-08-21 to 2026-11-21.
+
+### Evidence reviewed
+- Official Google AdSense Help says content quality issue means insufficient original, rich content of value to users and asks publishers to provide unique, relevant reasons to visit. Source: https://support.google.com/adsense/answer/81904
+- Google Search Central people-first guidance asks about original information, substantial and complete descriptions, unique value compared with competing results, effort, skill, accuracy, authorship/trust and whether the user leaves satisfied. It explicitly says not to write to a word count. Source: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Google Search spam policy defines scaled content abuse around many unoriginal pages created primarily to manipulate rankings rather than help users; AI use alone is not the determining test. Source: https://developers.google.com/search/docs/essentials/spam-policies
+- GSC page data (last 3 months) includes Deck Joist Blocking 187 impressions / 3 clicks / avg position 6.7; Sod Staple Calculator 54 / 1 / 6.7; Paver Edge Restraint 21 / 0 / 7.4; Fence 77 / 0 / 11.1; Gravel 88 / 0 / 15.5; Remove Line Breaks 337 / 0 / 82.3; Conduit Fill 105 / 0 / 47.1; Significant Figures `/calculator/` 461 / 0 / 27.5. These are demand/ranking observations, not AdSense content scores or deletion proof.
+- Latest crawl returned 200/indexable for selected canonical tool URLs and word counts: Deck Joist 1347; Fence 1653; Gravel 1382; Mulch 1410; Spreader Calibration 1876; Sod Staple 913; Paver Edge 824; Conduit Fill 769; Significant Figures 822; Remove Line Breaks 580; Text Cleaner 615; Duplicate Line Remover 913; Find & Replace 439; Case Converter 473; Sourdough 939; Tea Outturn 703; Raised Bed Soil 943.
+- Source-level HTML controls/headings reviewed for text utilities, Significant Figures, Conduit Fill, Fence, and Gravel. Actual task workflows exist, not just a text input and button. A deeper formula/source validation remains necessary for calculators.
+- Sourdough audit was retrieved from private research doc `docs/research/SOURDOUGH_CALCULATOR_TOP10_COMPETITOR_AUDIT_2026-11-19.md`: multi-mode recipe/hydration/starter calculator, independent equations, worked test examples, competitor matrix, and Phase 1 isolated preview QA (53/53 foundation, 31/31 preview workflow, 19 browser tests passed, Lighthouse mobile/desktop perf 100, accessibility 97, SEO 100) are recorded. PR #118 was open for review in that historical audit; current PR state not rechecked in this triage.
+- Latest crawler data includes nested 404s generated below calculator routes; treat these as parser/base-path false positives unless confirmed by browser DOM. Previous live DOM audit confirmed 8 genuine noncanonical relative CTAs on Digital & Developer category page; this is navigation defect, not proof that the individual calculator pages are low-value.
+
+### Initial triage (not final removal verdict)
+- PROTECT / RETAIN candidates with real GSC signals: Deck Joist Blocking, Sod Staple Calculator, Paver Edge Restraint. Observe and improve only where a documented gap exists.
+- RETAIN / IMPROVE candidates: Fence, Gravel, Mulch, Raised Bed Soil, Paint, Pilot Hole, Spreader Calibration, Sourdough, Tea Outturn, Significant Figures, Conduit Fill. Each still needs the relevant formula / competitor / query review; no deletion decision.
+- TEXT UTILITY CONSOLIDATION REVIEW (not deletion): Remove Line Breaks, Text Cleaner, Duplicate Line Remover, Find & Replace, Case Converter. Their tasks overlap partially, but the inspected control sets differ. Decide whether each solves a distinct intent before considering merge.
+- DEEP REVIEW: Remove Line Breaks (high impression volume but average position 82.3); Significant Figures (461 impressions, average position 27.5); Tea Outturn and Sourdough need further current GSC and query-level evidence. Weak ranking alone is not low-value proof.
+- LOCKED / OBSERVE ONLY: Wire Size Calculator, Time Calculator, Business Hours Calculator. Preserve benchmark lock; no edits to code, copy, layout, metadata or calculation logic without explicit unlock.
+- Trust/category pages are separate from calculator quality review. About, Contact, Privacy, Terms, category pages and directory must be checked for clarity, accuracy and navigation; do not delete based on tool-level word count.
+
+### Current conclusion and safety
+- **NO page is classified REMOVE at this stage.** The current evidence does not prove any existing page is beyond meaningful improvement.
+- No production changes, branch changes, PR changes, deletions, AdSense changes, DNS changes or deployments were made in this triage.
+- This triage is not a declaration that every page will pass AdSense. AdSense reviews the site and may judge overall originality, user usefulness and content suitability; GSC impressions and crawler word count cannot predict approval.
+- Next required step under WHITE: query-level page-to-query mapping, then content/feature gap review for highest-risk page groups and independent formula tests. Record explicit KEEP / IMPROVE / MERGE / REMOVE rationale with evidence before any implementation.
