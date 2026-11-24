@@ -3,8 +3,23 @@ name: Foundation Check
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
   pull_request:
     branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+
+permissions:
+  contents: read
+
+# This workflow contains validation only (no deployment or release side effects).
+# Cancel outdated checks when a newer commit supersedes the same PR or main revision.
+concurrency:
+  group: foundation-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
@@ -70,6 +85,8 @@ jobs:
         run: node tests/wire-size-calculator.browser.mjs
       - name: Run GA4 tool-usage tracking browser tests
         run: node tests/ga4-tool-tracking.browser.mjs
+      - name: Run AdSense preview-host isolation browser tests
+        run: node tests/adsense-preview-host.browser.mjs
       - name: Run SEO metadata and internal-link regression tests
         run: node tests/seo-metadata-and-links.browser.mjs
       - name: Run root-relative navigation regression tests
