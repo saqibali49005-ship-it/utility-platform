@@ -167,7 +167,9 @@
         ok: true,
         value: formatForSig(result, count),
         subtitle: count + ' significant figures',
-        fullPrecision: expression.op === '/' ? result.toPrecision(DIVISION_PRECISION, HALF_UP) : result.toString(),
+        fullPrecision: expression.op === '/' && isRepeatingOrRoundedDivision
+          ? result.toPrecision(DIVISION_PRECISION, HALF_UP)
+          : result.toString(),
         ...(expression.op === '/' ? { fullPrecisionLabel: isRepeatingOrRoundedDivision ? 'Calculator precision (' + DIVISION_PRECISION + ' significant digits)' : 'Exact decimal result' } : {}),
         count: String(count)
       };
