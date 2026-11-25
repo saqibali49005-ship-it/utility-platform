@@ -67,7 +67,7 @@
   function formatForSig(value, count) {
     const decimal = value instanceof D ? value : new D(String(value));
     if (decimal.isZero()) return '0';
-    if (decimal.e >= count - 1 || decimal.e <= -4) return toScientific(decimal, count);
+    if (decimal.greaterThanOrEqualTo(new D(10).pow(count)) || decimal.e <= -4) return toScientific(decimal, count);
     return decimal.toFixed(Math.max(0, count - 1 - decimal.e), HALF_UP);
   }
 
