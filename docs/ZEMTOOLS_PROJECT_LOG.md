@@ -6091,3 +6091,21 @@ User approved continuing the previously agreed full-history consolidation with �
 - Wolfram exact arithmetic was used for independent spot checks: 12.11+18.0 -> 30.1 (coarsest decimal place); 1.2×10^3 + 1.2×10^3 -> 2.4×10^3; 2.50×4.0 -> 1.0×10^1; 9.996 rounded to 3 s.f. -> 10.0 (shown as 1.00×10^1). Wolfram's broad context search was not a reliable source for calculator policy rules.
 - Context7 resolved the official ECMAScript specification (`/websites/tc39_es_ecma262_multipage`) and retrieved `Number.prototype.toFixed` / `toExponential` behavior. Those methods round the stored ECMAScript Number value (IEEE-754), not the user's original decimal text; the spec's own tie-selection rules and binary representation can produce apparently inconsistent decimal textbook cases. Source: https://tc39.es/ecma262/multipage/numbers-and-dates.html
 - No code change made. Recommended scoped follow-up: create exact-decimal test fixtures and change the engine only in an isolated branch after user approval; do not change locked calculators or publish this as a blanket "wrong calculator" finding.
+
+## Live analytics + Decimal.js feasibility checkpoint — 2026-11-25
+
+### Live Windsor.ai data
+- Connected sources verified: Search Console property `sc-domain:zemtools.com`; GA4 property `563701545` ("Zemtools Website"). Both pulls were read-only.
+- GSC latest returned days 2026-11-18 through 2026-11-22: 1,211 impressions, 2 clicks, weighted average position about 12.7. Previous window 2026-11-10 through 2026-11-17: 1,901 impressions, 8 clicks, weighted average position about 43.9. Windows are unequal length (5 vs 8 days); Search Console data lag applies, so this is a directional signal only, not proof of a sustained ranking recovery.
+- GSC last 28 days page-level: Significant Figures `/calculator/` 482 impressions, 0 clicks, avg position 26.973; Conduit Fill `/conduit-fill-calculator/` 105 impressions, 0 clicks, avg position 47.086.
+- GSC last 28 days Significant Figures query rows: exact `significant figures calculator` 27 impressions, avg position 21.037; `sig fig calculator` 21 at 20.381; `significant digit calculator` 5 at 12.6; `sig fig calculator online` 3 at 8.667; `calculating significant figures calculator` 1 at 9. Total clicks 0 across returned query rows.
+- GSC last 28 days Conduit Fill query rows: `conduit fill` 10 impressions at 25; `conduit fill calculation` 7 at 52.57; `electrical conduit size calculator` 14 at 92.29; `nec conduit fill chart` 8 at 36.625; `wire fill chart for conduit` 2 at 5.5; mixed CEC, Australia and CAT6 query variants also appear. This indicates broad/mixed query ownership, not a reason to remove the page.
+- GA4 last 28 days, exact paths: `/calculator/` 17 sessions, 11 active users, 9 engaged sessions, engagement rate 52.94%, 0 key events; `/conduit-fill-calculator/` 9 sessions, 5 active users, 5 engaged sessions, engagement rate 55.56%, 0 key events. Small counts; engagement does not prove calculation correctness or AdSense eligibility.
+- Windsor.ai trial only allows last 30 days; requests for the old 90-day range failed. No older data has been fabricated or inferred from this connector. Do not upgrade on user's behalf.
+
+### Context7 technical option
+- Resolved current `decimal.js` official docs at `/mikemcl/decimal.js/v10.6.0`. Docs confirm exact decimal-string construction, arbitrary precision, `toSignificantDigits`, and explicit rounding configuration (default ROUND_HALF_UP). It is a viable candidate, not yet a decision/dependency.
+- Candidate implementation approaches remain:
+  1. Implement a compact exact-decimal parser/rounding routine locally (no added dependency, smaller surface, more maintenance risk).
+  2. Use Decimal.js after reviewing browser delivery, file size, licensing, bundle strategy, precision, and rounding policy (more tested arithmetic, new dependency and QA burden).
+- No library, code, package, or production changes made. Must settle textbook rounding convention, precision policy, significant-zero formatting, and exact-expression operand parsing before implementation.
