@@ -36,4 +36,28 @@ assert.equal(engine.execute({ operation: 'round', params: { number: '9.996', tar
 assert.equal(engine.execute({ operation: 'divide' }).error.code, 'INVALID_INPUT');
 assert.equal(engine.contractVersion, 1);
 
+
+/* Exact-decimal regression contract — add before any engine implementation. */
+assert.equal(engine.roundToSig('1.25', 2), '1.3');
+assert.equal(engine.roundToSig('-1.25', 2), '-1.3');
+assert.equal(engine.roundToSig('2.675', 3), '2.68');
+assert.equal(engine.roundToSig('1.005', 3), '1.01');
+assert.equal(engine.roundToSig('9.996', 3), '1.00e+1');
+
+/* Source notation governs significant-zero interpretation. */
+assert.equal(engine.significantCount('1200.'), 4);
+assert.equal(engine.significantCount('1.200e3'), 4);
+assert.throws(() => engine.roundToSig('1200', 2), /ambiguous/i);
+assert.equal(engine.calculate('count', { number: '1200' }).ok, false);
+assert.equal(engine.calculate('count', { number: '1,234.50' }).value, '6');
+assert.equal(engine.calculate('count', { number: '1,2,3.4' }).ok, false);
+assert.equal(engine.calculate('count', { number: '12,34' }).ok, false);
+
+/* Full-precision output must be exact for terminating decimal arithmetic. */
+assert.equal(engine.calculate('add', { expression: '100.0 - 99.9' }).fullPrecision, '0.1');
+assert.equal(engine.calculate('add', { expression: '12.11 + 18.0' }).fullPrecision, '30.11');
+assert.equal(engine.calculate('multiply', { expression: '2.50 × 4.0' }).fullPrecision, '10');
+assert.equal(engine.calculate('multiply', { expression: '6.0 ÷ 2.0' }).fullPrecision, '3');
+assert.equal(engine.calculate('multiply', { expression: '1 ÷ 3' }).fullPrecisionLabel, 'Calculator precision (40 significant digits)');
+
 console.log('Significant-figures engine unit checks: passed.');
