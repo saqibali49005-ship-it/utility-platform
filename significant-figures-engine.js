@@ -67,8 +67,13 @@
   function formatForSig(value, count) {
     const decimal = value instanceof D ? value : new D(String(value));
     if (decimal.isZero()) return '0';
-    if (decimal.greaterThanOrEqualTo(new D(10).pow(count)) || decimal.e <= -4) return toScientific(decimal, count);
-    return decimal.toFixed(Math.max(0, count - 1 - decimal.e), HALF_UP);
+    const rounded = decimal.toSignificantDigits(count, HALF_UP);
+    const exponent = rounded.e;
+    const carriesToPowerOfTen = exponent > decimal.e;
+    if (carriesToPowerOfTen || exponent >= count || exponent <= -4 || rounded.greaterThanOrEqualTo(new D(10).pow(count))) {
+      return toScientific(rounded, count);
+    }
+    return rounded.toFixed(Math.max(0, count - 1 - exponent), HALF_UP);
   }
 
   function roundToSig(raw, count) {
