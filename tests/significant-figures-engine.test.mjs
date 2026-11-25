@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
+require('../vendor/decimal-10.6.0.js');
 const engine = require('../significant-figures-engine.js');
 
 assert.equal(engine.normalizeNumeric(' 1,234.50 '), '1234.50');
