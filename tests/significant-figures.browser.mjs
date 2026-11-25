@@ -17,7 +17,7 @@ async function calculateAddition(expression) {
 }
 
 try {
-  await page.goto('http://127.0.0.1:4173/calculator/', { waitUntil: 'domcontentloaded' });
+  await page.goto(process.env.BASE_URL ? process.env.BASE_URL + '/calculator/' : 'http://127.0.0.1:4173/calculator/', { waitUntil: 'domcontentloaded' });
   await check('Calculation engine is loaded separately from the page adapter', async () => {
     assert.equal(await page.evaluate(() => typeof window.ZemToolsSignificantFiguresEngine.calculate), 'function');
   });

@@ -6109,3 +6109,34 @@ User approved continuing the previously agreed full-history consolidation with �
   1. Implement a compact exact-decimal parser/rounding routine locally (no added dependency, smaller surface, more maintenance risk).
   2. Use Decimal.js after reviewing browser delivery, file size, licensing, bundle strategy, precision, and rounding policy (more tested arithmetic, new dependency and QA burden).
 - No library, code, package, or production changes made. Must settle textbook rounding convention, precision policy, significant-zero formatting, and exact-expression operand parsing before implementation.
+
+## Significant Figures exact-decimal implementation start — 2026-11-25
+
+- Confirmed user policy: half-up (ties away from zero); ambiguous whole integer trailing zeros must prompt for explicit notation. User authorized isolated implementation only; no production changes.
+- Created isolated branch `plan/significant-figures-exact-decimal-2026-11-25` and draft PR #132: https://github.com/saqibali49005-ship-it/utility-platform/pull/132
+- Added TDD regression assertions first in `tests/significant-figures-engine.test.mjs` for positive/negative ties, `2.675`, `1.005`, carry rounding, explicit notation, ambiguous integer zeros, comma grouping, and exact finite arithmetic. Commit: `d0d978fd54ff8acaa89753dce8d7fed1e194e52c`.
+- Shared production engine remains unchanged from main blob SHA `54a3730447dba3646c638268daf5ef13ff07a159`. No package/vendor dependency, tool page HTML, production config, live domain, DNS or deployment-to-main changes made.
+- Foundation Check run #1748 failed as an expected RED at test assertion line 43: expected `2.68`, actual `2.67` for 2.675 to 3 significant figures. Earlier foundation, catalog contract, Aspect Ratio, Time Calculator, and Spreader Calibration unit checks passed; later Foundation steps were skipped after the first failure. No full browser suite was reached.
+- Cloudflare Production Deploy workflow run #985: Wrangler config dry-run passed; Cloudflare preview deployment succeeded to the review Pages project and listed preview URLs in PR #132. Existing unrelated preview HTTP checks passed; Time Calculator and Spreader Calibration browser steps passed before remaining checks were still running at last inspection. The production deploy job was skipped (PR event; deploy condition is main-only/explicit workflow dispatch).
+- Direct external fetch of preview URL `https://plan-significant-figures-exa.zemtools-review.pages.dev` returned HTTP 403 for both `/calculator/` and `/significant-figures-engine.js`; do not claim Significant Figures preview functional verification. Cloudflare docs API returned no matching chunks in this session. Page functionality and direct preview accessibility remain unverified.
+- Environment limitation: no local repository checkout/Node/Playwright runtime is available to model for direct local execution. GitHub Actions is being used for authoritative test output; it exposed only the first failing assertion, so the remaining new assertions have not yet been individually run.
+- Current status: TDD RED established for decimal rounding. Next action is to inspect/fix the engine minimally, add Decimal.js only after confirming local asset file size/license/checksum in a real checkout or CI, extend Cloudflare preview workflow to run Significant Figures browser tests once safe, and continue TDD. Do not merge/deploy without explicit user approval.
+
+## Exact-decimal Significant Figures implementation checkpoint — 2026-11-25
+
+- Work remains isolated on `plan/significant-figures-exact-decimal-2026-11-25`, PR #132 (draft, open, unmerged). Main/live engine is unchanged.
+- Vendored Decimal.js v10.6.0 from its upstream tag as `vendor/decimal-10.6.0.js`; raw source is 131,665 characters. SHA-256: `0bc0d6920e8852b4a2bb0cf9963b101c22f7029b42c8b12c9e27fd24021dff04`. MIT licence is saved at `vendor/DECIMAL-JS-LICENSE.txt`. Minified/gzip size was not measured.
+- `calculator/index.html` loads the local vendor script before `significant-figures-engine.js`; no runtime CDN dependency.
+- Shared engine uses a Decimal.js clone with 40-digit precision and HALF_UP. It includes decimal-string parsing/arithmetic, ambiguous integer trailing-zero detection, strict comma grouping, exponent notation expression parsing, carry-aware scientific formatting, and a Node fallback require for the existing contract validator.
+- Browser test accepts BASE_URL override. Existing page IDs, controls and canonical URL were preserved.
+- Unit tests load the local Decimal.js module before the engine and include tie rounding, notation, comma validation, exact arithmetic and shared contract assertions.
+- Foundation Check run #1771 (ID `45518585115`) on commit `1bd54afc7700c59b3f34a94beb258dfd88a6ed93`: 26 steps succeeded with no failures at last inspection. The existing Wire Size Calculator browser regression remained in progress; Significant Figures browser regression had not yet started. The overall run has no final conclusion yet.
+- Cloudflare Preview has been created in the review environment, but direct fetch of its calculator and engine JS previously returned HTTP 403. Page-level preview functionality is not yet verified.
+- PR preview workflow deploy step is separate from production deployment. Observed PR production deploy job was skipped/cancelled; production deploy requires main push or explicit confirmed workflow_dispatch. No production deploy, main-branch change, merge, DNS or live site modification occurred.
+- Main branch engine SHA remains `54a3730447dba3646c638268daf5ef13ff07a159`.
+
+### Remaining verification
+- Obtain final Foundation Check result, including Significant Figures browser tests. Do not claim the overall workflow passed until it finishes.
+- Measure local vendor minified/gzip size in CI or a real checkout; do not invent a size measurement.
+- Resolve preview access and perform page-level preview validation.
+- Do not merge or deploy without explicit user approval.
