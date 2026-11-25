@@ -1,87 +1,111 @@
 (function (root, factory) {
   'use strict';
-  const api = factory();
+  const api = factory(root);
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (root) root.ZemToolsSignificantFiguresEngine = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
 
+  const DecimalSource = root && root.Decimal;
+  if (!DecimalSource) throw new Error('Decimal.js failed to load.');
+  const D = DecimalSource.clone({ precision: 40, rounding: DecimalSource.ROUND_HALF_UP });
+  const HALF_UP = D.ROUND_HALF_UP;
+  const DIVISION_PRECISION = 40;
+  const AMBIGUOUS_INTEGER_MESSAGE = 'This whole number is ambiguous. Use a decimal point or scientific notation (for example, 1.2e3 for 2 SF or 1.200e3 for 4 SF).';
+
   function normalizeNumeric(value) {
-    return String(value).trim().replace(/,/g, '');
+    const raw = String(value == null ? '' : value).trim();
+    if (!raw) return '';
+    const unsigned = raw.replace(/^[+-]/, '');
+    const mantissa = unsigned.split(/e/i)[0];
+    if (mantissa.includes(',')) {
+      const parts = mantissa.split('.');
+      if (parts.length > 2 || !/^\d{1,3}(?:,\d{3})+$/.test(parts[0]) || (parts[1] && parts[1].includes(','))) {
+        throw new Error('Use commas only as valid three-digit thousands separators.');
+      }
+    }
+    return raw.replace(/,/g, '');
+  }
+
+  function parseDecimal(raw) {
+    const value = String(raw == null ? '' : raw).trim();
+    if (!value) throw new Error('Enter a number.');
+    const parts = value.toLowerCase().split('e');
+    if (parts.length > 2 || (parts.length === 2 && !/^[+-]?\d+$/.test(parts[1]))) {
+      throw new Error('Enter a valid number.');
+    }
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(parts[0])) throw new Error('Enter a valid number.');
+    const decimal = new D(value);
+    if (!decimal.isFinite()) throw new Error('Enter a valid number.');
+    return { raw: value, decimal, mantissa: parts[0], exponent: parts[1] ? Number(parts[1]) : 0 };
+  }
+
+  function assertUnambiguous(raw) {
+    const parsed = parseDecimal(normalizeNumeric(raw));
+    if (!parsed.mantissa.includes('.') && !parsed.exponent && /^[+-]?\d+0+$/.test(parsed.mantissa)) {
+      throw new Error(AMBIGUOUS_INTEGER_MESSAGE);
+    }
+    return parsed;
   }
 
   function significantCount(raw) {
-    const value = normalizeNumeric(raw).toLowerCase();
-    if (!value || value === '0' || value === '-0' || value === '+0') return 1;
-    const mantissa = value.split('e')[0];
-    const digits = mantissa.replace(/^[+-]/, '').replace(/\./g, '');
-    if (!digits) return 1;
-    let first = 0;
-    while (first < digits.length && digits[first] === '0') first++;
-    if (first === digits.length) return 1;
+    const parsed = assertUnambiguous(raw);
+    if (parsed.decimal.isZero()) return 1;
+    const digits = parsed.mantissa.replace(/^[+-]/, '').replace('.', '');
+    const first = digits.search(/[1-9]/);
     return digits.length - first;
   }
 
+  function toScientific(decimal, count) {
+    return decimal.toSignificantDigits(count, HALF_UP).toExponential(count - 1, HALF_UP)
+      .replace(/e([+-])0+(\d+)/i, 'e$1$2');
+  }
+
   function formatForSig(value, count) {
-    if (value === 0) return '0';
-    const exponent = Math.floor(Math.log10(Math.abs(value)));
-    const ambiguousTrailingZeros = Number.isInteger(value) &&
-      Math.abs(value) >= 10 && String(Math.abs(value)).endsWith('0');
-    if (exponent >= count || exponent <= -4 || ambiguousTrailingZeros) {
-      return value.toExponential(Math.max(0, count - 1));
-    }
-    const decimals = Math.max(0, count - 1 - exponent);
-    return value.toFixed(decimals);
+    const decimal = value instanceof D ? value : new D(String(value));
+    if (decimal.isZero()) return '0';
+    if (decimal.e >= count || decimal.e <= -4) return toScientific(decimal, count);
+    return decimal.toFixed(Math.max(0, count - 1 - decimal.e), HALF_UP);
   }
 
   function roundToSig(raw, count) {
-    const value = Number(normalizeNumeric(raw));
-    if (!Number.isFinite(value) || !Number.isInteger(count) || count < 1 || count > 100) {
+    const parsed = assertUnambiguous(raw);
+    if (!Number.isInteger(count) || count < 1 || count > 100) {
       throw new Error('Enter a valid number and significant-figure count.');
     }
-    if (value === 0) return '0';
-    const rounded = Number(value.toExponential(count - 1));
-    return formatForSig(rounded, count);
+    if (parsed.decimal.isZero()) return '0';
+    return formatForSig(parsed.decimal, count);
   }
 
   function parseExpression(expression, allowedOperators) {
-    const cleaned = String(expression).trim()
+    const cleaned = String(expression == null ? '' : expression).trim()
       .replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
-    const match = cleaned.match(/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)\s*([+\-*/])\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)\s*$/i);
+    const token = '[+-]?(?:\\d{1,3}(?:,\\d{3})+|\\d+)?(?:\\.\\d*)?|\\.\\d+';
+    const match = cleaned.match(new RegExp('^\\s*(' + token + '(?:[eE][+-]?\\d+)?)\\s*([+*/-])\\s*(' + token + '(?:[eE][+-]?\\d+)?)\\s*$'));
     if (!match || !allowedOperators.includes(match[2])) {
       throw new Error('Enter a valid expression with two numbers and a supported operator.');
     }
-    return { a: match[1], op: match[2], b: match[3] };
+    return { a: normalizeNumeric(match[1]), op: match[2], b: normalizeNumeric(match[3]) };
   }
 
   function decimalPlacePosition(raw) {
-    const value = normalizeNumeric(raw).toLowerCase();
-    const parts = value.split('e');
-    const mantissa = parts[0];
-    const exponent = parts.length > 1 ? Number(parts[1]) : 0;
-    return (mantissa.split('.')[1] || '').length - exponent;
+    const parsed = parseDecimal(normalizeNumeric(raw));
+    return (parsed.mantissa.split('.')[1] || '').length - parsed.exponent;
   }
 
-  function roundAtDecimalPosition(value, position) {
-    if (value === 0) return { text: '0', significant: 1 };
-    let rounded;
+  function formatAtPosition(value, position) {
+    if (value.isZero()) return { text: '0', significant: 1 };
     if (position < 0) {
-      const factor = 10 ** (-position);
-      rounded = Math.sign(value) * Math.round(Math.abs(value) / factor) * factor;
-    } else if (position <= 100) {
-      rounded = Number(value.toFixed(position));
-    } else {
-      rounded = value;
+      const factor = new D(10).pow(-position);
+      const rounded = value.dividedBy(factor).toDecimalPlaces(0, HALF_UP).times(factor);
+      if (rounded.isZero()) return { text: '0', significant: 1 };
+      const count = Math.max(1, rounded.e + position + 1);
+      return { text: formatForSig(rounded, count), significant: count };
     }
-    if (rounded === 0) return { text: '0', significant: 1 };
-    const exponent = Math.floor(Math.log10(Math.abs(rounded)));
-    const count = Math.max(1, exponent + position + 1);
-    const text = position < 0
-      ? formatForSig(rounded, count)
-      : position <= 100
-        ? rounded.toFixed(position)
-        : rounded.toExponential(Math.max(0, count - 1));
-    return { text, significant: count };
+    const rounded = value.toDecimalPlaces(position, HALF_UP);
+    if (rounded.isZero()) return { text: '0', significant: 1 };
+    const count = Math.max(1, rounded.e + position + 1);
+    return { text: rounded.toFixed(position, HALF_UP), significant: count };
   }
 
   function calculate(mode, inputs) {
@@ -89,59 +113,53 @@
     try {
       if (mode === 'count') {
         const raw = normalizeNumeric(values.number || '');
-        if (!raw) throw new Error('Enter a number.');
         const count = significantCount(raw);
         return { ok: true, value: String(count), subtitle: 'significant figures', fullPrecision: raw, count: String(count) };
       }
-
       if (mode === 'round') {
         const raw = normalizeNumeric(values.number || '');
         const count = Number(values.target);
         if (!raw) throw new Error('Enter a number.');
+        const parsed = assertUnambiguous(raw);
         const output = roundToSig(raw, count);
-        return {
-          ok: true,
-          value: output,
-          subtitle: count + ' significant figures',
-          fullPrecision: String(Number(raw)),
-          count: String(count)
-        };
+        return { ok: true, value: output, subtitle: count + ' significant figures', fullPrecision: parsed.decimal.toString(), count: String(count) };
       }
 
       const allowed = mode === 'add' ? ['+', '-'] : mode === 'multiply' ? ['*', '/'] : [];
       if (!allowed.length) throw new Error('Choose a supported calculation mode.');
       const expression = parseExpression(values.expression || '', allowed);
-      const a = Number(expression.a);
-      const b = Number(expression.b);
-      if (!Number.isFinite(a) || !Number.isFinite(b)) throw new Error('Enter valid numbers.');
-
+      const aParsed = assertUnambiguous(expression.a);
+      const bParsed = assertUnambiguous(expression.b);
+      const a = aParsed.decimal;
+      const b = bParsed.decimal;
       let result;
-      if (expression.op === '+') result = a + b;
-      else if (expression.op === '-') result = a - b;
-      else if (expression.op === '*') result = a * b;
+      if (expression.op === '+') result = a.plus(b);
+      else if (expression.op === '-') result = a.minus(b);
+      else if (expression.op === '*') result = a.times(b);
       else {
-        if (b === 0) throw new Error('Division by zero is not allowed.');
-        result = a / b;
+        if (b.isZero()) throw new Error('Division by zero is not allowed.');
+        result = a.dividedBy(b);
       }
+      if (!result.isFinite()) throw new Error('The result is outside the supported numeric range.');
 
-      if (!Number.isFinite(result)) throw new Error('The result is outside the supported numeric range.');
       if (mode === 'add') {
         const position = Math.min(decimalPlacePosition(expression.a), decimalPlacePosition(expression.b));
-        const rounded = roundAtDecimalPosition(result, position);
+        const rounded = formatAtPosition(result, position);
         const subtitle = position < 0
-          ? 'rounded to nearest ' + (10 ** (-position)).toLocaleString('en-US')
-          : position === 0
-            ? 'rounded to the nearest whole number'
+          ? 'rounded to nearest ' + new D(10).pow(-position).toString()
+          : position === 0 ? 'rounded to the nearest whole number'
             : 'rounded to ' + position + ' decimal place' + (position === 1 ? '' : 's');
-        return { ok: true, value: rounded.text, subtitle, fullPrecision: String(result), count: String(rounded.significant) };
+        return { ok: true, value: rounded.text, subtitle, fullPrecision: result.toString(), count: String(rounded.significant) };
       }
 
       const count = Math.min(significantCount(expression.a), significantCount(expression.b));
+      const isRepeatingOrRoundedDivision = expression.op === '/' && !result.times(b).equals(a);
       return {
         ok: true,
         value: formatForSig(result, count),
         subtitle: count + ' significant figures',
-        fullPrecision: String(result),
+        fullPrecision: expression.op === '/' ? result.toPrecision(DIVISION_PRECISION, HALF_UP) : result.toString(),
+        ...(expression.op === '/' ? { fullPrecisionLabel: isRepeatingOrRoundedDivision ? 'Calculator precision (' + DIVISION_PRECISION + ' significant digits)' : 'Exact decimal result' } : {}),
         count: String(count)
       };
     } catch (error) {
@@ -149,14 +167,10 @@
     }
   }
 
-
   function execute(request) {
     const input = request || {};
-    const mode = input.operation;
-    const result = calculate(mode, input.params || {});
-    if (!result.ok) {
-      return { ok: false, error: { code: 'INVALID_INPUT', message: result.error } };
-    }
+    const result = calculate(input.operation, input.params || {});
+    if (!result.ok) return { ok: false, error: { code: 'INVALID_INPUT', message: result.error } };
     const { ok, ...data } = result;
     return { ok: true, data };
   }
@@ -170,7 +184,7 @@
     roundToSig,
     parseExpression,
     decimalPlacePosition,
-    roundAtDecimalPosition,
+    roundAtDecimalPosition: formatAtPosition,
     calculate
   });
 });
