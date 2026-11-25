@@ -6,7 +6,10 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
 
-  const DecimalSource = root && root.Decimal;
+  let DecimalSource = root && root.Decimal;
+  if (!DecimalSource && typeof module === 'object' && module.exports && typeof require === 'function') {
+    DecimalSource = require('./vendor/decimal-10.6.0.js');
+  }
   if (!DecimalSource) throw new Error('Decimal.js failed to load.');
   const D = DecimalSource.clone({ precision: 40, rounding: DecimalSource.ROUND_HALF_UP });
   const HALF_UP = D.ROUND_HALF_UP;
