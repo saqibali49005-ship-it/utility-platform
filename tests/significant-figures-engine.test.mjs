@@ -10,6 +10,8 @@ assert.equal(engine.significantCount('0.004560'), 4);
 assert.equal(engine.significantCount('1.20e3'), 3);
 assert.equal(engine.significantCount('0'), 1);
 assert.equal(engine.roundToSig('9.996', 3), '1.00e+1');
+assert.equal(engine.formatForSig('10', 2), '1.0e+1');
+
 assert.equal(engine.roundToSig('1e-200', 2), '1.0e-200');
 
 assert.deepEqual(engine.calculate('count', { number: '0.004560' }), {
