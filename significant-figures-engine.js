@@ -88,8 +88,9 @@
   function parseExpression(expression, allowedOperators) {
     const cleaned = String(expression == null ? '' : expression).trim()
       .replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
-    const token = '[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?';
-    const match = cleaned.match(new RegExp('^\\s*(' + token + ')\\s*([+*/-])\\s*(' + token + ')\\s*
+    const token = String.raw`[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?`;
+    const expressionPattern = new RegExp('^\\s*(' + token + ')\\s*([+*/-])\\s*(' + token + ')\\s*$');
+    const match = cleaned.match(expressionPattern);
     if (!match || !allowedOperators.includes(match[2])) {
       throw new Error('Enter a valid expression with two numbers and a supported operator.');
     }
