@@ -70,7 +70,7 @@
     const rounded = decimal.toSignificantDigits(count, HALF_UP);
     const exponent = rounded.e;
     const carriesToPowerOfTen = exponent > decimal.e;
-    if (carriesToPowerOfTen || exponent >= count || exponent <= -4 || rounded.greaterThanOrEqualTo(new D(10).pow(count))) {
+    if (carriesToPowerOfTen || exponent >= count - 1 || exponent <= -4 || rounded.greaterThanOrEqualTo(new D(10).pow(count))) {
       return toScientific(rounded, count);
     }
     return rounded.toFixed(Math.max(0, count - 1 - exponent), HALF_UP);
