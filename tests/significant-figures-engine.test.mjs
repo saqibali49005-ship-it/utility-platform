@@ -19,6 +19,8 @@ assert.deepEqual(engine.calculate('round', { number: '9.996', target: '3' }), {
   ok: true, value: '1.00e+1', subtitle: '3 significant figures', fullPrecision: '9.996', count: '3'
 });
 assert.equal(engine.calculate('add', { expression: '12.11 + 18.0' }).value, '30.1');
+assert.equal(engine.parseExpression('1.2e3 + 1.2e3', ['+']).a, '1.2e3');
+assert.equal(engine.parseExpression('1.2e3 + 1.2e3', ['+']).b, '1.2e3');
 assert.equal(engine.calculate('add', { expression: '1.2e3 + 1.2e3' }).value, '2.4e+3');
 assert.equal(engine.calculate('add', { expression: '1.2e3 + 12' }).value, '1.2e+3');
 assert.equal(engine.calculate('add', { expression: '1.2e3 - 1.3e3' }).value, '-1e+2');
