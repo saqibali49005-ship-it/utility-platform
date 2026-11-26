@@ -83,6 +83,12 @@ for (const expression of ['1,2,3.4 + 5.0', '12,34 + 5.0', '1234,567 + 5.0', '1e1
 }
 assert.throws(() => engine.normalizeNumeric('1e1,000'), /thousands separators/i);
 
+/* Grouped tokens validate thousands separators in the mantissa and reject commas in exponents. */
+assert.equal(engine.normalizeNumeric('1,234.50e+2'), '1234.50e+2');
+assert.throws(() => engine.normalizeNumeric('1e1,000'), /thousands separators/i);
+assert.throws(() => engine.normalizeNumeric('1,23.4'), /thousands separators/i);
+assert.equal(engine.calculate('add', { expression: '1,234.50 + 20.0' }).fullPrecision, '1254.50');
+
 /* Full precision is exact for terminating arithmetic and explicitly capped for recurring division. */
 assert.equal(engine.calculate('add', { expression: '100.0 - 99.9' }).fullPrecision, '0.1');
 assert.equal(engine.calculate('add', { expression: '12.11 + 18.0' }).fullPrecision, '30.11');

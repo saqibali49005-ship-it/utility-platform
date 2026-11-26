@@ -27,7 +27,7 @@
     const mantissa = parts[0];
     if (mantissa.includes(',')) {
       const groups = mantissa.split('.');
-      if (groups.length > 2 || !/^\\d{1,3}(?:,\\d{3})+$/.test(groups[0])) {
+      if (groups.length > 2 || !/^\d{1,3}(?:,\d{3})+$/.test(groups[0])) {
         throw new Error('Use commas only as valid three-digit thousands separators.');
       }
     }

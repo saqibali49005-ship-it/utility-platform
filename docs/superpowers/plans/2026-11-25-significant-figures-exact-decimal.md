@@ -181,3 +181,14 @@ The current engine converts input to JavaScript `Number`, strips every comma wit
 - Wolfram context cautions: machine precision computations can yield spurious SignificantDigits results after operations (e.g. `5.6+5.78` and `0.1*7` producing nonsensical significant digit counts), independently reinforcing that precision should be derived from original operand tokens, not computed binary results.
 - Task 1 decision (provisional): prefer Decimal.js v10.6.0 as the leading candidate over hand-writing a complete arbitrary-precision arithmetic library, because it is a well-documented zero-runtime-dependency, standalone browser-capable implementation with string input and explicit half-up rounding. Keep raw-token parser/counting/ambiguous-zero detection and output formatting inside ZemTools. Final dependency approval remains gated on actual pinned asset size and offline local browser smoke check. No production, calculator source, package, dependency or manifest changes were made.
 - Remaining Task 1 checks before implementation: obtain the pinned minified vendor file in an isolated checkout, record exact raw/gzip bytes and checksum, verify MIT licence text, load it before engine in a local isolated preview, and run its browser smoke test. If the measured size/behavior is unacceptable, compare decimal.js-light or a custom digit-string solution. No code was changed.
+
+## Follow-up parser / diagnostic checkpoint — 2026-11-26
+
+- Grouped expression parsing and exponent-comma rejection were added to the isolated branch.
+- The isolated diagnostics were changed to set process.exitCode = 1 when any captured assertion fails, preventing false-green CI.
+- Foundation Check now includes workflow_dispatch for manual invocation; existing push and pull-request triggers are unchanged.
+- Read-back revealed a regex-escaping defect after the first patch; this follow-up corrects that source literal. A fresh Node/Foundation run is still required.
+- Context7 official Decimal.js docs confirm Decimal.clone isolates configuration and toSignificantDigits supports an explicit rounding mode. The established HALF_UP policy and 40-significant-digit arithmetic precision remain unchanged.
+- Wolfram arithmetic checks: 1,234.50 × 2.0 = 2469; 1,234.50e2 + 20.0 = 123470; 100.0 − 99.9 = 0.1; 1/2 = 0.5; 1/7 repeats with period 6.
+- PR #135 remains draft/open/unmerged. No merge, production deployment, DNS edit, live-site change, or locked calculator change was performed.
+- Validation remains pending: a Cloudflare build result is not unit/browser test evidence.

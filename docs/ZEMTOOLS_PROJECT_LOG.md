@@ -6152,3 +6152,14 @@ User approved continuing the previously agreed full-history consolidation with �
 - Attempted direct preview fetch from this execution environment could not resolve external DNS. Preview page-level functionality is therefore not independently verified from this session.
 - Added PR #135 discussion checkpoint comment documenting test/preview limitations and the next TDD gate.
 - No engine, page, workflow, main branch, production deploy, DNS, or live-site modifications were made in this continuation. Do not implement parser changes until the new tests execute and produce expected RED. Then make the minimal parser/normalizer fix, run the full Foundation suite and isolated browser preview checks, request review, and update this log.
+
+## Follow-up parser / diagnostic checkpoint — 2026-11-26
+
+- Grouped expression parsing and exponent-comma rejection were added to the isolated branch.
+- The isolated diagnostics were changed to set process.exitCode = 1 when any captured assertion fails, preventing false-green CI.
+- Foundation Check now includes workflow_dispatch for manual invocation; existing push and pull-request triggers are unchanged.
+- Read-back revealed a regex-escaping defect after the first patch; this follow-up corrects that source literal. A fresh Node/Foundation run is still required.
+- Context7 official Decimal.js docs confirm Decimal.clone isolates configuration and toSignificantDigits supports an explicit rounding mode. The established HALF_UP policy and 40-significant-digit arithmetic precision remain unchanged.
+- Wolfram arithmetic checks: 1,234.50 × 2.0 = 2469; 1,234.50e2 + 20.0 = 123470; 100.0 − 99.9 = 0.1; 1/2 = 0.5; 1/7 repeats with period 6.
+- PR #135 remains draft/open/unmerged. No merge, production deployment, DNS edit, live-site change, or locked calculator change was performed.
+- Validation remains pending: a Cloudflare build result is not unit/browser test evidence.
