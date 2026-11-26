@@ -6209,3 +6209,11 @@ User approved continuing the previously agreed full-history consolidation with â
 - Changed only the Cloudflare workflow-level concurrency policy: new commits on the same PR now cancel superseded preview runs and let the latest preview validate. Manual dispatch runs have unique workflow groups; the production job retains its separate non-cancelling queued concurrency group.
 - This change is limited to CI/preview feedback. It does not cancel Live Redirect Smoke runs, alter the production deployment condition, or modify any live Cloudflare resource.
 - Exact-head Foundation and Pages Direct Upload run must be checked after this concurrency update. Until then, Pages preview deployment remains pending.
+
+
+### Cloudflare Pages credential preflight correction â€” 27 Nov 2026
+
+- The sanitized preview package and its regression test executed successfully in GitHub Actions.
+- The first Direct Upload attempt stopped before Wrangler because vars.CLOUDFLARE_ACCOUNT_ID was empty. The existing Worker preview workflow already uses the repository secret with that name, so the Pages preview workflow now prefers the repository variable and safely falls back to the existing secret. No secret value is read into logs.
+- Updated the architecture note and Dropbox Master Plan credential line to match this fallback. No new credential was created, changed, or exposed.
+- Retry validation is pending on the latest PR head. The Pages project has not yet received the Direct Upload preview; production remains untouched.
