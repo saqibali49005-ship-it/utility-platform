@@ -201,21 +201,55 @@
     return { text: rounded.toFixed(position, HALF_UP), significant: count };
   }
 
+  function calculationExplanation(kind, rule, steps, extras) {
+    return { kind, rule, steps, ...(extras || {}) };
+  }
+
   function calculate(mode, inputs) {
     const values = inputs || {};
     try {
       if (mode === 'count') {
-        const raw = normalizeNumeric(values.number || '');
-        const count = significantCount(raw);
-        return { ok: true, value: String(count), subtitle: 'significant figures', fullPrecision: raw, count: String(count) };
+        const raw = String(values.number || '');
+        const normalized = normalizeNumeric(raw);
+        const analysis = analyzeDigits(raw);
+        if (analysis.ambiguous) throw new Error(AMBIGUOUS_INTEGER_MESSAGE);
+        const count = significantCount(normalized);
+        return {
+          ok: true, value: String(count), subtitle: 'significant figures',
+          fullPrecision: normalized, count: String(count),
+          explanation: calculationExplanation('count', 'Count significant digits from the first non-zero digit.', [
+            'Read the original input one character at a time.',
+            'Exclude leading zeros because they only locate the decimal point.',
+            'Count non-zero digits, zeros between significant digits, and trailing decimal zeros.',
+            'Total: ' + count + ' significant figures.'
+          ], { rawInput: raw, significantCount: count })
+        };
       }
       if (mode === 'round') {
-        const raw = normalizeNumeric(values.number || '');
+        const raw = String(values.number || '');
+        const normalized = normalizeNumeric(raw);
         const count = Number(values.target);
-        if (!raw) throw new Error('Enter a number.');
-        const parsed = assertUnambiguous(raw);
-        const output = roundToSig(raw, count);
-        return { ok: true, value: output, subtitle: count + ' significant figures', fullPrecision: parsed.decimal.toString(), count: String(count) };
+        if (!normalized) throw new Error('Enter a number.');
+        const parsed = assertUnambiguous(normalized);
+        const output = roundToSig(normalized, count);
+        const analysis = analyzeDigits(raw);
+        const firstNonZero = normalized.replace(/^[+-]/, '').replace(/[.,]/g, '').search(/[1-9]/);
+        const coefficient = normalized.split(/[eE]/)[0].replace(/^[+-]/, '').replace(/[.,]/g, '');
+        const keptDigit = coefficient.charAt(firstNonZero + count - 1);
+        const nextDigit = coefficient.charAt(firstNonZero + count);
+        const roundingStep = nextDigit
+          ? 'The next digit is ' + nextDigit + '; ' + (Number(nextDigit) >= 5 ? 'HALF_UP rounds the last kept digit up.' : 'the next digit is below 5, so the last kept digit stays unchanged.')
+          : 'No next digit is present, so no further rounding is required.';
+        return {
+          ok: true, value: output, subtitle: count + ' significant figures',
+          fullPrecision: parsed.decimal.toString(), count: String(count),
+          explanation: calculationExplanation('round', 'Round to the requested number of significant figures using HALF_UP.', [
+            'Start at the first non-zero digit in ' + raw + '.',
+            'Keep ' + count + ' significant digit' + (count === 1 ? '' : 's') + (keptDigit ? '; the last kept digit is ' + keptDigit + '.' : '.'),
+            roundingStep,
+            'Reported result: ' + output + '.'
+          ], { rawInput: raw, significantCount: count, rounding: 'HALF_UP' })
+        };
       }
 
       const allowed = mode === 'add' ? ['+', '-'] : mode === 'multiply' ? ['*', '/'] : [];
@@ -236,32 +270,80 @@
       if (!result.isFinite()) throw new Error('The result is outside the supported numeric range.');
 
       if (mode === 'add') {
-        const position = Math.min(decimalPlacePosition(expression.a), decimalPlacePosition(expression.b));
+        const aPosition = decimalPlacePosition(expression.a);
+        const bPosition = decimalPlacePosition(expression.b);
+        const position = Math.min(aPosition, bPosition);
+        const limitingOperand = aPosition <= bPosition ? expression.a : expression.b;
         const rounded = formatAtPosition(result, position);
         const subtitle = position < 0
           ? 'rounded to nearest ' + new D(10).pow(-position).toString()
           : position === 0 ? 'rounded to the nearest whole number'
             : 'rounded to ' + position + ' decimal place' + (position === 1 ? '' : 's');
-        return { ok: true, value: rounded.text, subtitle, fullPrecision: result.toString(), count: String(rounded.significant) };
+        const placeText = position < 0 ? 'the nearest ' + new D(10).pow(-position).toString()
+          : position === 0 ? 'the nearest whole number'
+            : position + ' decimal place' + (position === 1 ? '' : 's');
+        return {
+          ok: true, value: rounded.text, subtitle, fullPrecision: result.toString(), count: String(rounded.significant),
+          explanation: calculationExplanation('add-subtract', 'Addition and subtraction use the least precise decimal place.', [
+            'Calculate the exact decimal result: ' + result.toString() + '.',
+            'Compare operand precision: ' + expression.a + ' and ' + expression.b + '.',
+            'The limiting operand is ' + limitingOperand + ', which is precise to ' + placeText + '.',
+            'Round the raw result to ' + placeText + ' using HALF_UP.',
+            'Reported result: ' + rounded.text + '.'
+          ], {
+            rawResult: result.toString(),
+            operands: [
+              { raw: expression.a, decimalPlaces: aPosition },
+              { raw: expression.b, decimalPlaces: bPosition }
+            ],
+            limitingPrecision: placeText,
+            rounding: 'HALF_UP'
+          })
+        };
       }
 
-      const count = Math.min(significantCount(expression.a), significantCount(expression.b));
+      const aCount = significantCount(expression.a);
+      const bCount = significantCount(expression.b);
+      const count = Math.min(aCount, bCount);
       const isRepeatingOrRoundedDivision = expression.op === '/' && !result.times(b).equals(a);
+      const fullPrecision = expression.op === '/' && isRepeatingOrRoundedDivision
+        ? result.toPrecision(DIVISION_PRECISION, HALF_UP)
+        : result.toString();
+      const output = formatForSig(result, count);
+      const limitingOperand = aCount <= bCount ? expression.a : expression.b;
+      const divisionNote = expression.op === '/' && isRepeatingOrRoundedDivision
+        ? 'The decimal repeats; the raw result is shown to the calculator limit of ' + DIVISION_PRECISION + ' significant digits.'
+        : expression.op === '/' ? 'The division terminates exactly as a decimal.'
+          : 'The exact decimal product is used before rounding.';
       return {
         ok: true,
-        value: formatForSig(result, count),
+        value: output,
         subtitle: count + ' significant figures',
-        fullPrecision: expression.op === '/' && isRepeatingOrRoundedDivision
-          ? result.toPrecision(DIVISION_PRECISION, HALF_UP)
-          : result.toString(),
+        fullPrecision,
         ...(expression.op === '/' ? { fullPrecisionLabel: isRepeatingOrRoundedDivision ? 'Calculator precision (' + DIVISION_PRECISION + ' significant digits)' : 'Exact decimal result' } : {}),
-        count: String(count)
+        count: String(count),
+        explanation: calculationExplanation('multiply-divide', 'Multiplication and division use the fewest significant figures in the operands.', [
+          'Count the significant figures in each operand: ' + expression.a + ' has ' + aCount + ' and ' + expression.b + ' has ' + bCount + '.',
+          'The limiting operand is ' + limitingOperand + ' with ' + count + ' significant figure' + (count === 1 ? '' : 's') + '.',
+          'Raw result: ' + fullPrecision + (isRepeatingOrRoundedDivision ? ' (40-significant-digit calculator precision).' : '.'),
+          divisionNote,
+          'Round to ' + count + ' significant figures using HALF_UP.',
+          'Reported result: ' + output + '.'
+        ], {
+          rawResult: fullPrecision,
+          operands: [
+            { raw: expression.a, significantCount: aCount },
+            { raw: expression.b, significantCount: bCount }
+          ],
+          limitingPrecision: String(count) + ' significant figures',
+          rounding: 'HALF_UP',
+          ...(expression.op === '/' ? { divisionNote } : {})
+        })
       };
     } catch (error) {
       return { ok: false, error: error && error.message ? error.message : 'Unable to calculate this value.' };
     }
   }
-
   function execute(request) {
     const input = request || {};
     const result = calculate(input.operation, input.params || {});
