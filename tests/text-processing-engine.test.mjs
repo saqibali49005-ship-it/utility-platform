@@ -108,5 +108,5 @@ test("diff refuses very large quadratic workloads", () => {
 
 const failures = checks.filter(x=>x.status==="FAIL");
 for (const check of checks) console.log(check.status + " " + check.name + (check.error ? ": " + check.error : ""));
-console.log("\\n" + (checks.length - failures.length) + "/" + checks.length + " tests passed");
+console.log("\n" + (checks.length - failures.length) + "/" + checks.length + " tests passed");
 if (failures.length) process.exitCode = 1;

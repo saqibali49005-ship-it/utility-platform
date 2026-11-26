@@ -135,7 +135,7 @@
     const trim = options.trim === true;
     const ignoreBlank = options.ignoreBlank === true;
     const keep = options.keep === "last" ? "last" : "first";
-    const resultMode = options.resultMode || "unique";
+    const resultMode = options.resultMode || "remove";
 
     const eligible = line => !(ignoreBlank && line.trim() === "");
     const keyFor = line => {
@@ -200,7 +200,7 @@
     assertText(replacement, "replacement");
     if (!find) throw new RangeError("Find text cannot be empty");
 
-    const caseSensitive = options.caseSensitive !== false;
+    const caseSensitive = options.caseSensitive === true;
     const wholeWord = options.wholeWord === true;
     const replaceFirst = options.replaceFirst === true;
     const escapeRegExp = value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -215,7 +215,7 @@
       return replacement;
     });
     return {
-      text: replaceFirst ? text.replace(regex, replacement) : output,
+      text: replaceFirst ? text.replace(new RegExp(source, caseSensitive ? "u" : "iu"), replacement) : output,
       stats: { matches: matches.length, replacements: replaceFirst ? Math.min(1, matches.length) : replacements }
     };
   }
@@ -343,7 +343,7 @@
       if (i < a.length && j < b.length && a[i] === b[j]) {
         rows.push({ type: "equal", beforeLine: i + 1, afterLine: j + 1, text: a[i] });
         i += 1; j += 1;
-      } else if (j < b.length && (i === a.length || dp[i][j + 1] >= dp[i + 1][j])) {
+      } else if (j < b.length && (i === a.length || dp[i][j + 1] > dp[i + 1][j])) {
         rows.push({ type: "added", beforeLine: null, afterLine: j + 1, text: b[j] });
         j += 1;
       } else {
