@@ -6217,3 +6217,12 @@ User approved continuing the previously agreed full-history consolidation with �
 - The first Direct Upload attempt stopped before Wrangler because vars.CLOUDFLARE_ACCOUNT_ID was empty. The existing Worker preview workflow already uses the repository secret with that name, so the Pages preview workflow now prefers the repository variable and safely falls back to the existing secret. No secret value is read into logs.
 - Updated the architecture note and Dropbox Master Plan credential line to match this fallback. No new credential was created, changed, or exposed.
 - Retry validation is pending on the latest PR head. The Pages project has not yet received the Direct Upload preview; production remains untouched.
+
+
+### Pages preview deployment observed — 27 Nov 2026
+
+- GitHub Actions successfully executed the sanitized asset package and its dedicated regression test. The test reported “Pages preview package test passed.”
+- After using the existing account-ID secret fallback, Wrangler Pages Direct Upload succeeded and Cloudflare confirmed a successful deployment in the preview environment under branch alias pr-137 for project zemtools-public-preview. This is a preview deployment, not production.
+- That first successful upload's GitHub job was cancelled by a later PR commit before the URL/robots/browser verification steps completed. Therefore it is not yet a fully green end-to-end workflow run.
+- Wrangler initially auto-detected the legacy Worker wrangler.jsonc and warned it was not a Pages config. The workflow is corrected to explicitly pass the dedicated wrangler.pages-preview.toml and mark the generated artifact as dirty metadata. The next exact-head run must confirm the warning is gone and complete all preview checks.
+- Cloudflare API read-only checks show the live Pages production deployment remains on main at its previous commit, and the legacy Worker deployment list has no PR #137 commit. No production deployment, DNS/domain change, merge, or main update occurred.
