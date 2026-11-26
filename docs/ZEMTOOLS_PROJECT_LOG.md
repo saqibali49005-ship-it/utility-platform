@@ -6172,3 +6172,11 @@ User approved continuing the previously agreed full-history consolidation with â
 - The normalization regex uses a single source backslash for digit classes and rejects commas after the exponent marker.
 - CI state is not yet green: the linked check list currently shows Cloudflare Pages preview build only; no Foundation Check run is associated with the current head. Do not infer test success.
 - Production/live site, DNS, locked calculators and PR merge remain untouched; PR stays draft.
+
+## Expression regex escape correction â€” 2026-11-26
+
+- Corrected JavaScript RegExp string escaping for decimal points and whitespace in the Significant Figures expression parser.
+- The parser now uses grouped operand syntax (`1,234.50`) or ungrouped digits, with optional decimal fraction and scientific exponent; the normalizer rejects invalid grouping and exponent commas.
+- This is a source-only correctness patch; no UI redesign or other calculator files are changed in this checkpoint.
+- Actual Node test execution remains unavailable through this GitHub connector session; GitHub Actions Foundation Check has not yet appeared for this commit. Cloudflare preview status must not be described as test success.
+- PR #135 remains draft and unmerged; production, DNS and locked calculators remain untouched.
