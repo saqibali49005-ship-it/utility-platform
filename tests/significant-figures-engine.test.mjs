@@ -290,4 +290,12 @@ const scientificRoundingExplanation = engine.calculate('round', { number: '1.200
 assert.equal(scientificRoundingExplanation.value, '1.20e+3');
 assert.match(scientificRoundingExplanation.explanation.steps.join(' '), /last kept digit is 0/i);
 
+
+/* Rounding boundaries and notation checks remain additive to the existing public contract. */
+assert.equal(engine.calculate('round', { number: '-1.25', target: '2' }).value, '-1.3');
+assert.match(engine.calculate('round', { number: '-1.25', target: '2' }).explanation.steps.join(' '), /HALF_UP/);
+assert.equal(engine.analyzeDigits('1,234.50').tokens.filter(token => token.kind === 'significant').length, 6);
+assert.equal(engine.calculate('count', { number: '1200.' }).value, '4');
+assert.equal(engine.calculate('count', { number: '1.200e3' }).value, '4');
+
 console.log('Significant-figures engine unit checks: passed.');
