@@ -246,4 +246,39 @@ assert.match(recurringDivisionExplanation.explanation.divisionNote, /40 signific
 assert.equal(engine.execute({ operation: 'multiply', params: { expression: '4.56 × 1.4' } }).data.explanation.kind, 'multiply-divide');
 assert.equal(engine.contractVersion, 1);
 
+
+
+
+/* Additional digit-analysis edge cases retain source indexes and explain notation. */
+assert.equal(engine.analyzeDigits('   +0.0500  ').raw, '   +0.0500  ');
+assert.deepEqual(
+  engine.analyzeDigits('   +0.0500  ').tokens.map(({ char, index, kind }) => ({ char, index, kind })),
+  [
+    { char: '+', index: 3, kind: 'syntax' },
+    { char: '0', index: 4, kind: 'leading-zero' },
+    { char: '.', index: 5, kind: 'syntax' },
+    { char: '0', index: 6, kind: 'leading-zero' },
+    { char: '5', index: 7, kind: 'significant' },
+    { char: '0', index: 8, kind: 'significant' },
+    { char: '0', index: 9, kind: 'significant' }
+  ]
+);
+assert.equal(engine.analyzeDigits('0').significantCount, 1);
+assert.equal(engine.analyzeDigits('0.000').significantCount, 1);
+assert.equal(engine.analyzeDigits('1e-3').significantCount, 1);
+assert.equal(engine.analyzeDigits('1e-3').tokens.filter(token => token.kind === 'exponent').length, 2);
+assert.equal(engine.analyzeDigits('1,2,3').tokens.length > 0, true);
+assert.throws(() => engine.analyzeDigits('1,2,3'), /thousands separators/i);
+assert.throws(() => engine.analyzeDigits('1e2,000'), /thousands separators/i);
+assert.equal(engine.analyzeDigits('1000e0').ambiguous, false);
+assert.equal(engine.analyzeDigits('1000e0').significantCount, 1);
+
+/* Rounding explanations must describe the actual target digit, including scientific notation and carry. */
+const carryExplanation = engine.calculate('round', { number: '9.996', target: '3' });
+assert.equal(carryExplanation.value, '1.00e+1');
+assert.match(carryExplanation.explanation.steps.join(' '), /last kept digit is 9/i);
+const scientificRoundingExplanation = engine.calculate('round', { number: '1.200e3', target: '3' });
+assert.equal(scientificRoundingExplanation.value, '1.20e+3');
+assert.match(scientificRoundingExplanation.explanation.steps.join(' '), /last kept digit is 0/i);
+
 console.log('Significant-figures engine unit checks: passed.');
