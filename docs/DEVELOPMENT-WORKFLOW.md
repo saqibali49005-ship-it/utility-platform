@@ -7335,3 +7335,9 @@ s
 - This gives faster fault isolation and feedback; it does not promise that GitHub runner queues are instantaneous or that external infrastructure never fails.
 - The first full-browser run on the prior revision is still reported in progress by GitHub. The new split design is a later commit and has not yet been validated by Actions at this checkpoint. Do not claim browser CI green until a new exact-head run completes.
 
+## Final gate correction — 27 Nov 2026
+
+- A source inspection found that after splitting browser tests into three lanes, the final gate dependency list had been updated but its environment/result checks still referenced the removed single `browser` job. This is a real workflow logic defect and is being corrected so the gate reads and checks all six dependency results: static, unit, browser setup, sitewide browser, calculator browser and tools browser.
+- The previous recent push-trigger runs did not create jobs (GitHub reported zero jobs). Those runs do not validate or refute this final gate logic because no workflow job executed.
+- Do not activate this PR until the corrected exact head has successfully run all browser lanes and final gate.
+
