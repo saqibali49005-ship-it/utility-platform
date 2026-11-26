@@ -6178,3 +6178,17 @@ User approved continuing the previously agreed full-history consolidation with â
 - Removed the duplicate `tests/wire-size-calculator.browser.mjs` from the sitewide lane. It remains only in calculator lane, where the 15-minute override already exists. This is workflow-only. Locked calculator source and test files remain unchanged.
 - New head: `e3ddb754d58ca397c39740e37b18d9a62e14b712`. PR #137 remains draft/open/unmerged. The latest head's CI run is not yet available from GitHub's commit-run endpoint; do not mark this fix CI-verified until run #1790 or another exact-head run completes.
 - No page, calculator, SEO content, main, production, DNS, live Cloudflare resource, secret, or billing change.
+
+
+## 27 November 2026 â€” Pages Direct Upload architecture lock and preview implementation
+
+- User explicitly approved Cloudflare Pages Direct Upload as the canonical target architecture. GitHub Actions remains the build/validation orchestrator; the website is a static HTML/CSS/JS asset site, so the preview workflow packages assets without introducing an unrelated framework build.
+- Updated the workflow-only PR #137 to replace the PR Worker preview with Wrangler Pages Direct Upload to the existing isolated project `zemtools-public-preview`, using a per-PR branch alias `pr-<number>`. It does not target the live Worker or live Pages project.
+- Added `scripts/prepare-pages-preview.mjs` and `tests/prepare-pages-preview.test.mjs`. The packaging step retains public site assets but excludes internal docs, repository metadata, scripts/tests, Markdown project notes, Wrangler configs, production CNAME and private bootstrap/config files. It injects a preview-only disallow-all robots.txt and `X-Robots-Tag: noindex, nofollow, noarchive` headers file.
+- Added separate `wrangler.pages-preview.toml` and `docs/DEPLOYMENT-ARCHITECTURE.md`; expanded `.assetsignore` exclusions so project internals/configuration cannot be published through the static asset path.
+- The PR preview job checks the package, deploys only to Pages project `zemtools-public-preview`, waits for the branch alias, verifies noindex protections, then runs existing HTTP/browser regression checks against that Pages preview.
+- Removed the old Worker preview cleanup job from this PR workflow; Pages branch previews are handled by Cloudflare's deployment lifecycle. Existing live production Worker deploy job is preserved unchanged and remains manual-only. Pages production migration is not part of this task.
+- Dropbox Master Plan was updated to revision 17 with the approved architecture, explicit scope boundary, credential requirements, and verification status.
+- Credential requirements: repository secret `CLOUDFLARE_API_TOKEN` must grant Cloudflare Pages deployment permission (Pages Edit/Write); repository variable `CLOUDFLARE_ACCOUNT_ID` is read by the workflow. Never share secret values in chat.
+- **Validation status:** source changes are committed to PR #137; the exact new-head Actions run and real Pages preview are pending. Do not report the preview as deployed/green until GitHub Actions completes and the branch alias is checked.
+- Production site, legacy Worker deployment, live Pages project, custom domain, DNS, `main`, and calculator/page source were not changed. PR #137 remains draft/unmerged; no production dispatch was made.
