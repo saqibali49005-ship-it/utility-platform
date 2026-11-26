@@ -7305,8 +7305,7 @@ s
 
 
   # Keep the historical job ID `validate` stable for branch protection.
-  # It runs even if a lane fails, is skipped, or is cancelled.
-  validate:
+  # It runs even if a lane fails, is skipped, or is cancelled.  validate:
     name: validate
     if: ${{ always() }}
     needs: [static, unit, browser-setup, browser-site, browser-calculators, browser-tools]
@@ -7317,12 +7316,15 @@ s
         env:
           STATIC_RESULT: ${{ needs.static.result }}
           UNIT_RESULT: ${{ needs.unit.result }}
-          BROWSER_RESULT: ${{ needs.browser.result }}
+          BROWSER_SETUP_RESULT: ${{ needs.browser-setup.result }}
+          BROWSER_SITE_RESULT: ${{ needs.browser-site.result }}
+          BROWSER_CALCULATORS_RESULT: ${{ needs.browser-calculators.result }}
+          BROWSER_TOOLS_RESULT: ${{ needs.browser-tools.result }}
         shell: bash
         run: |
           set -euo pipefail
-          printf 'Static: %s\nUnit: %s\nBrowser: %s\n' "$STATIC_RESULT" "$UNIT_RESULT" "$BROWSER_RESULT"
-          if [[ "$STATIC_RESULT" != "success" || "$UNIT_RESULT" != "success" || "$BROWSER_RESULT" != "success" ]]; then
+          printf 'Static: %s\nUnit: %s\nSetup: %s\nSite: %s\nCalculators: %s\nTools: %s\n' "$STATIC_RESULT" "$UNIT_RESULT" "$BROWSER_SETUP_RESULT" "$BROWSER_SITE_RESULT" "$BROWSER_CALCULATORS_RESULT" "$BROWSER_TOOLS_RESULT"
+          if [[ "$STATIC_RESULT" != "success" || "$UNIT_RESULT" != "success" || "$BROWSER_SETUP_RESULT" != "success" || "$BROWSER_SITE_RESULT" != "success" || "$BROWSER_CALCULATORS_RESULT" != "success" || "$BROWSER_TOOLS_RESULT" != "success" ]]; then
             echo "Foundation validation blocked: one or more mandatory lanes did not succeed."
             exit 1
           fi
