@@ -234,13 +234,12 @@
         if (!normalized) throw new Error('Enter a number.');
         const parsed = assertUnambiguous(normalized);
         const output = roundToSig(normalized, count);
-        const analysis = analyzeDigits(raw);
-        const firstNonZero = normalized.replace(/^[+-]/, '').replace(/[.,]/g, '').search(/[1-9]/);
-        const coefficient = normalized.split(/[eE]/)[0].replace(/^[+-]/, '').replace(/[.,]/g, '');
-        const keptDigit = coefficient.charAt(firstNonZero + count - 1);
-        const nextDigit = coefficient.charAt(firstNonZero + count);
+        const digits = normalized.split(/[eE]/)[0].replace(/^[+-]/, '').replace(/[.,]/g, '');
+        const firstNonZero = digits.search(/[1-9]/);
+        const keptDigit = firstNonZero === -1 ? '0' : digits.charAt(firstNonZero + count - 1);
+        const nextDigit = firstNonZero === -1 ? '' : digits.charAt(firstNonZero + count);
         const roundingStep = nextDigit
-          ? 'The next digit is ' + nextDigit + '; ' + (Number(nextDigit) >= 5 ? 'HALF_UP rounds the last kept digit up.' : 'the next digit is below 5, so the last kept digit stays unchanged.')
+          ? 'The next digit is ' + nextDigit + '; ' + (nextDigit >= '5' ? 'HALF_UP rounds the last kept digit up.' : 'the next digit is below 5, so the last kept digit stays unchanged.')
           : 'No next digit is present, so no further rounding is required.';
         return {
           ok: true, value: output, subtitle: count + ' significant figures',
