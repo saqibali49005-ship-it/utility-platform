@@ -22,6 +22,16 @@ test("case conversion preserves multiline boundaries", () => {
   equal(engine.caseConvert("HTTP response code", "camel"), "httpResponseCode");
   equal(engine.caseConvert("two words", "constant"), "TWO_WORDS");
 });
+
+test("case conversion preserves legacy per-line separators, punctuation and blank lines", () => {
+  equal(engine.caseConvert("first line\n\nsecond-line / third_word", "title"),
+    "First Line\n\nSecond-Line / Third_Word");
+  equal(engine.caseConvert("user profile name\nUTILITY PLATFORM\nhello world from pdf", "camel"),
+    "userProfileName\nutilityPlatform\nhelloWorldFromPdf");
+  equal(engine.caseConvert(" hello, WORLD!\nA-B_C", "snake"), "hello_world\na_b_c");
+  equal(engine.caseConvert("HTTP response code", "camel"), "httpResponseCode");
+});
+
 test("case conversion rejects unknown modes", () => {
   assert.throws(() => engine.caseConvert("text", "unknown"), RangeError);
 });
