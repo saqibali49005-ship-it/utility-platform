@@ -127,3 +127,83 @@ try {
 }
 
 console.log('Significant-figures engine unit checks: passed.');
+
+
+/* Digit breakdown preserves original input characters and notation semantics. */
+assert.deepEqual(engine.analyzeDigits('0.004560'), {
+  raw: '0.004560',
+  ambiguous: false,
+  significantCount: 4,
+  tokens: [
+    { char: '0', index: 0, kind: 'leading-zero', explanation: 'Leading zero is a placeholder and is not significant.' },
+    { char: '.', index: 1, kind: 'syntax', explanation: 'Decimal point separates the whole and fractional parts.' },
+    { char: '0', index: 2, kind: 'leading-zero', explanation: 'Leading zero is a placeholder and is not significant.' },
+    { char: '0', index: 3, kind: 'leading-zero', explanation: 'Leading zero is a placeholder and is not significant.' },
+    { char: '4', index: 4, kind: 'significant', explanation: 'Non-zero digits are significant.' },
+    { char: '5', index: 5, kind: 'significant', explanation: 'Non-zero digits are significant.' },
+    { char: '6', index: 6, kind: 'significant', explanation: 'Non-zero digits are significant.' },
+    { char: '0', index: 7, kind: 'significant', explanation: 'Trailing zeros after a decimal point are significant.' }
+  ]
+});
+assert.deepEqual(
+  engine.analyzeDigits('1002').tokens.map(({ char, index, kind }) => ({ char, index, kind })),
+  [
+    { char: '1', index: 0, kind: 'significant' },
+    { char: '0', index: 1, kind: 'significant' },
+    { char: '0', index: 2, kind: 'significant' },
+    { char: '2', index: 3, kind: 'significant' }
+  ]
+);
+assert.deepEqual(
+  engine.analyzeDigits('1200').tokens.map(({ char, index, kind }) => ({ char, index, kind })),
+  [
+    { char: '1', index: 0, kind: 'significant' },
+    { char: '2', index: 1, kind: 'significant' },
+    { char: '0', index: 2, kind: 'ambiguous-trailing-zero' },
+    { char: '0', index: 3, kind: 'ambiguous-trailing-zero' }
+  ]
+);
+assert.equal(engine.analyzeDigits('1200').ambiguous, true);
+assert.equal(engine.analyzeDigits('1200').significantCount, null);
+assert.equal(engine.analyzeDigits('1200.').significantCount, 4);
+assert.deepEqual(
+  engine.analyzeDigits('1.200e3').tokens.map(({ char, index, kind }) => ({ char, index, kind })),
+  [
+    { char: '1', index: 0, kind: 'significant' },
+    { char: '.', index: 1, kind: 'syntax' },
+    { char: '2', index: 2, kind: 'significant' },
+    { char: '0', index: 3, kind: 'significant' },
+    { char: '0', index: 4, kind: 'significant' },
+    { char: 'e', index: 5, kind: 'syntax' },
+    { char: '3', index: 6, kind: 'exponent' }
+  ]
+);
+assert.deepEqual(
+  engine.analyzeDigits('-0.03040e2').tokens.map(({ char, index, kind }) => ({ char, index, kind })),
+  [
+    { char: '-', index: 0, kind: 'syntax' },
+    { char: '0', index: 1, kind: 'leading-zero' },
+    { char: '.', index: 2, kind: 'syntax' },
+    { char: '0', index: 3, kind: 'leading-zero' },
+    { char: '3', index: 4, kind: 'significant' },
+    { char: '0', index: 5, kind: 'significant' },
+    { char: '4', index: 6, kind: 'significant' },
+    { char: '0', index: 7, kind: 'significant' },
+    { char: 'e', index: 8, kind: 'syntax' },
+    { char: '2', index: 9, kind: 'exponent' }
+  ]
+);
+assert.deepEqual(
+  engine.analyzeDigits('1,234.50').tokens.map(({ char, index, kind }) => ({ char, index, kind })),
+  [
+    { char: '1', index: 0, kind: 'significant' },
+    { char: ',', index: 1, kind: 'syntax' },
+    { char: '2', index: 2, kind: 'significant' },
+    { char: '3', index: 3, kind: 'significant' },
+    { char: '4', index: 4, kind: 'significant' },
+    { char: '.', index: 5, kind: 'syntax' },
+    { char: '5', index: 6, kind: 'significant' },
+    { char: '0', index: 7, kind: 'significant' }
+  ]
+);
+assert.equal(engine.analyzeDigits('1,234.50').significantCount, 6);
