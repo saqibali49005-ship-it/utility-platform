@@ -63,6 +63,86 @@
     return digits.length - first;
   }
 
+  function analyzeDigits(raw) {
+    const source = String(raw == null ? '' : raw);
+    const trimmedStart = source.length - source.trimStart().length;
+    const value = source.trim();
+    if (!value) throw new Error('Enter a number.');
+
+    const normalized = normalizeNumeric(value);
+    const parsed = parseDecimal(normalized);
+    const exponentIndex = value.search(/[eE]/);
+    const coefficientEnd = exponentIndex === -1 ? value.length : exponentIndex;
+    const coefficient = value.slice(0, coefficientEnd);
+    const unsignedCoefficient = coefficient.replace(/^[+-]/, '');
+    const digits = unsignedCoefficient.replace(/[.,]/g, '');
+    const firstSignificant = digits.search(/[1-9]/);
+    const lastSignificant = digits.lastIndexOf(d => d !== '0');
+
+    // The last non-zero coefficient digit determines where trailing zeroes begin.
+    const lastNonZero = digits.search(/[1-9](?=[0-9]*$)/);
+    const hasDecimalPoint = coefficient.includes('.');
+    const isAmbiguousInteger = !hasDecimalPoint && exponentIndex === -1
+      && /^[+-]?\d+0+$/.test(coefficient);
+    const tokenKinds = [];
+    let coefficientDigitIndex = 0;
+    let significantCount = 0;
+    const ambiguous = isAmbiguousInteger && firstSignificant !== -1;
+
+    for (let i = 0; i < value.length; i++) {
+      const char = value[i];
+      let kind = 'syntax';
+      let explanation = 'Formatting character; it is not a significant digit.';
+      if (exponentIndex !== -1 && i > exponentIndex) {
+        if (/\d/.test(char)) {
+          kind = 'exponent';
+          explanation = 'Exponent digit sets the scale; it is not part of the significant figures.';
+        } else {
+          kind = 'syntax';
+          explanation = 'Exponent sign is notation; it is not a significant digit.';
+        }
+      } else if (/\d/.test(char)) {
+        const isLeading = firstSignificant === -1 || coefficientDigitIndex < firstSignificant;
+        const isTrailing = coefficientDigitIndex > lastNonZero;
+        if (isLeading) {
+          kind = 'leading-zero';
+          explanation = 'Leading zero is a placeholder and is not significant.';
+        } else if (isAmbiguousInteger && isTrailing && char === '0') {
+          kind = 'ambiguous-trailing-zero';
+          explanation = 'Trailing zero in a whole number is ambiguous without explicit notation.';
+        } else {
+          kind = 'significant';
+          explanation = char === '0'
+            ? (hasDecimalPoint && isTrailing
+              ? 'Trailing zeros after a decimal point are significant.'
+              : 'A zero between significant digits is significant.')
+            : 'Non-zero digits are significant.';
+          significantCount++;
+        }
+        coefficientDigitIndex++;
+      }
+      tokenKinds.push({ char, index: trimmedStart + i, kind, explanation });
+    }
+
+    // An all-zero coefficient has one significant zero by convention.
+    if (firstSignificant === -1) {
+      const zeroIndex = value.search(/0/);
+      const token = tokenKinds.find(item => item.index === trimmedStart + zeroIndex);
+      if (token) {
+        token.kind = 'significant';
+        token.explanation = 'A zero value is represented by one significant zero.';
+        significantCount = 1;
+      }
+    }
+
+    return {
+      raw: source,
+      ambiguous,
+      significantCount: ambiguous ? null : significantCount,
+      tokens: tokenKinds
+    };
+  }
+
   function toScientific(decimal, count) {
     return decimal.toSignificantDigits(count, HALF_UP).toExponential(count - 1, HALF_UP)
       .replace(/e([+-])0+(\d+)/i, 'e$1$2');
@@ -196,6 +276,7 @@
     execute,
     normalizeNumeric,
     significantCount,
+    analyzeDigits,
     formatForSig,
     roundToSig,
     parseExpression,
