@@ -100,32 +100,18 @@ jobs:
 
       - name: Verify Duplicate Line Remover Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/duplicate-line-remover/" > /dev/null
-        env:
-          PREVIEW_URL: ${{ env.PREVIEW_URL }}
       - name: Verify Spreader Calibration Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/spreader-calibration-calculator/" > /dev/null
-        env:
-          PREVIEW_URL: ${{ env.PREVIEW_URL }}
       - name: Verify Mulch Calculator Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/mulch-calculator/" > /dev/null
-        env:
-          PREVIEW_URL: ${{ env.PREVIEW_URL }}
       - name: Verify Raised Bed Soil Calculator Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/raised-bed-soil-calculator/" > /dev/null
-        env:
-          PREVIEW_URL: ${{ env.PREVIEW_URL }}
       - name: Verify Tea Outturn Calculator Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/tea-outturn-calculator/" > /dev/null
-        env:
-          PREVIEW_URL: ${{ env.PREVIEW_URL }}
       - name: Verify Sourdough Calculator Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/sourdough-calculator/" > /dev/null
-        env:
-          PREVIEW_URL: ${{ env.PREVIEW_URL }}
       - name: Verify Wire Size Calculator Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/wire-size-calculator/" > /dev/null
-        env:
-          PREVIEW_URL: ${{ env.PREVIEW_URL }}
 
       - name: Install Playwright browser
         run: |
