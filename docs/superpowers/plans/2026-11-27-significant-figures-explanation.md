@@ -40,9 +40,9 @@
 - Token kinds: significant, leading-zero, ambiguous-trailing-zero, syntax, exponent. Exponent digits use exponent; punctuation/sign/decimal/grouping/exponent marker use syntax.
 - Does not replace or change significantCount, calculate, or execute existing contracts.
 
-- [ ] **Step 1: Write failing unit tests** for 0.004560, 1002, 1200, 1200., 1.200e3, -0.03040e2, and grouped input. Assert character indexes, token classes, ambiguity flag and count/null.
+- [x] **Step 1: Write failing unit tests** for 0.004560, 1002, 1200, 1200., 1.200e3, -0.03040e2, and grouped input. Assert character indexes, token classes, ambiguity flag and count/null.
 - [ ] **Step 2: Run RED**: node tests/significant-figures-engine.test.mjs. Expected: new API missing / assertions fail for the intended missing behavior.
-- [ ] **Step 3: Implement minimal analyzeDigits(raw)** using original string syntax and existing parser validation; no arithmetic or page code in this task.
+- [x] **Step 3: Implement minimal analyzeDigits(raw)** using original string syntax and existing parser validation; no arithmetic or page code in this task.
 - [ ] **Step 4: Run GREEN**: same unit command; expected all engine tests pass.
 - [ ] **Step 5: Run existing engine suite** and inspect diff for unchanged contract behavior.
 
@@ -56,9 +56,9 @@
 - Add explanation only to successful calculate() results. Shape: {kind, rule, steps: string[], operands?: Array<{raw, significantCount, decimalPlaces?}>, rawResult?: string, limitingPrecision?: string, rounding?: string, divisionNote?: string}.
 - Keep existing fields ok,value,subtitle,fullPrecision,count unchanged.
 
-- [ ] **Step 1: Write failing tests** for count and round explanation, addition decimal-place limiter, multiplication significant-figure limiter, exact terminating division, and repeating division precision note.
+- [x] **Step 1: Write failing tests** for count and round explanation, addition decimal-place limiter, multiplication significant-figure limiter, exact terminating division, and repeating division precision note.
 - [ ] **Step 2: Run RED** with node tests/significant-figures-engine.test.mjs; confirm failures are missing explanation fields/content.
-- [ ] **Step 3: Add explanation assembly** from values already calculated in Decimal.js; reuse existing raw/rounded values and avoid recalculating through Number.
+- [x] **Step 3: Add explanation assembly** from values already calculated in Decimal.js; reuse existing raw/rounded values and avoid recalculating through Number.
 - [ ] **Step 4: Run GREEN** and full engine unit suite.
 - [ ] **Step 5: Check public execute() response** carries additive explanation without changing contract version.
 
@@ -73,9 +73,9 @@
 - Render tokens by creating text nodes/spans and assigning textContent; set semantic class and accessible label per token.
 - Use a visually hidden text summary so color is not the only indication.
 
-- [ ] **Step 1: Write failing browser tests** for successful Count/Round analysis, ambiguity warning, scientific exponent labeling, and no result breakdown on invalid input.
+- [x] **Step 1: Write failing browser tests** for successful Count/Round analysis, ambiguity warning, scientific exponent labeling, and no result breakdown on invalid input.
 - [ ] **Step 2: Run RED** against the isolated preview via existing browser script; expected missing elements/labels.
-- [ ] **Step 3: Implement minimal result markup, CSS and render helpers** in calculator/index.html; preserve all current IDs and mode behavior.
+- [x] **Step 3: Implement minimal result markup, CSS and render helpers** in calculator/index.html; preserve all current IDs and mode behavior.
 - [ ] **Step 4: Run GREEN** against preview; verify labels and no unsafe markup rendering.
 - [ ] **Step 5: Add mobile viewport and keyboard checks** to the existing browser test; verify no horizontal overflow at 320px and Enter still calculates.
 
@@ -85,9 +85,9 @@
 - Modify: calculator/index.html
 - Test: tests/significant-figures.browser.mjs
 
-- [ ] **Step 1: Add failing browser assertions** for Add/Subtract and Multiply/Divide showing raw result, rule, limiting precision and final result.
+- [x] **Step 1: Add failing browser assertions** for Add/Subtract and Multiply/Divide showing raw result, rule, limiting precision and final result.
 - [ ] **Step 2: Run RED** on preview and capture expected missing panel content.
-- [ ] **Step 3: Render engine explanation steps** as an ordered list using text-only DOM APIs; include explicit 40-digit label for repeating division.
+- [x] **Step 3: Render engine explanation steps** as an ordered list using text-only DOM APIs; include explicit 40-digit label for repeating division.
 - [ ] **Step 4: Run GREEN** and confirm mode changes/clear/error states reset both panels.
 - [ ] **Step 5: Verify desktop/mobile accessibility and focus order**.
 
