@@ -6201,3 +6201,11 @@ User approved continuing the previously agreed full-history consolidation with â
 - The latest code is committed to PR #137. The new exact-head Foundation and Cloudflare workflow runs are queued/pending with no jobs reported yet by GitHub's Actions Jobs endpoint; no test result or actual Pages deployment is claimed at this checkpoint.
 - If the preview job fails at credential validation, check that the repository secret CLOUDFLARE_API_TOKEN has Cloudflare Pages deployment permission and that repository variable CLOUDFLARE_ACCOUNT_ID is set. Do not expose either value in chat.
 - Production, main, DNS, custom domain, existing live Worker and live Cloudflare project remain unchanged.
+
+
+### PR preview queue recovery â€” 27 Nov 2026
+
+- GitHub Actions showed an older PR #137 Worker-preview run still executing its 15-minute Wire Size browser regression while newer commits were queued behind the same PR concurrency group. This was a stale preview run, not a production deployment.
+- Changed only the Cloudflare workflow-level concurrency policy: new commits on the same PR now cancel superseded preview runs and let the latest preview validate. Manual dispatch runs have unique workflow groups; the production job retains its separate non-cancelling queued concurrency group.
+- This change is limited to CI/preview feedback. It does not cancel Live Redirect Smoke runs, alter the production deployment condition, or modify any live Cloudflare resource.
+- Exact-head Foundation and Pages Direct Upload run must be checked after this concurrency update. Until then, Pages preview deployment remains pending.
