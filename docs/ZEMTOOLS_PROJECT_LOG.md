@@ -6144,3 +6144,12 @@ User approved continuing the previously agreed full-history consolidation with â
 - No page, calculator engine, tool content, locked page, `main`, DNS, live Cloudflare configuration, production deployment, billing or secret was changed. No product improvement work was performed.
 - Next: create a draft workflow-only PR, run its exact-head Foundation + Cloudflare preview checks, inspect the results and accessible preview, then request the user's review. Keep it draft and do not merge without explicit approval.
 
+## Browser lane split checkpoint â€” 27 Nov 2026
+
+- The first exact-head workflow run passed static/catalog and all engine unit suites; the Cloudflare Wrangler config and preview job passed, including 7 HTTP path checks and 8 configured preview browser suites. Production deploy/cleanup remained skipped.
+- The full-site Foundation browser lane had 33 browser suites in one sequential process and remained in progress in GitHub metadata without step-level failure. This is treated as a feedback-time bottleneck; no specific hanging test or assertion failure was established from the available evidence.
+- Updated `.github/workflows/foundation-check.yml` to split the 33 existing browser suites into three independent parallel lanes: 11 sitewide/navigation/accessibility, 14 calculators and 8 text/developer tools. Added a shared Playwright setup job. Every lane uses the same timeout-aware batch runner; the final `validate` job now requires static, unit, browser setup and all three browser lanes.
+- Verified the browser inventory: all 33 distinct current browser regression files are included exactly once; no existing suite was dropped and no page source changed.
+- The split change is committed to the workflow-only PR branch but has not yet been validated by a new GitHub Actions run. This is proposed implementation, not a completed CI verification.
+- User's rule remains: no calculator, page, content, SEO or UI improvements until the workflow foundation is fully verified and approved. Keep PR #137 draft; no merge, production dispatch, main/DNS/live Cloudflare changes or locked-page edits.
+
