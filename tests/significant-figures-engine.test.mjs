@@ -53,6 +53,9 @@ assert.equal(engine.roundToSig('9.996', 3), '1.00e+1');
 // Carry across powers of ten retains scientific notation for the requested SF output.
 assert.equal(engine.roundToSig('9.996', 3), '1.00e+1');
 assert.equal(engine.roundToSig('99.96', 3), '1.00e+2');
+assert.equal(engine.roundToSig('123.45', 3), '123');
+assert.equal(engine.roundToSig('1249.5', 3), '1.25e+3');
+assert.equal(engine.roundToSig('120.0', 3), '1.20e+2');
 
 /* Source notation governs significant-zero interpretation. */
 assert.equal(engine.significantCount('1200.'), 4);
