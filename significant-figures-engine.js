@@ -114,8 +114,10 @@
         } else {
           kind = 'significant';
           explanation = char === '0'
-            ? (hasDecimalPoint && isTrailing
-              ? 'Trailing zeros after a decimal point are significant.'
+            ? (isTrailing
+              ? (exponentIndex !== -1
+                ? 'Trailing zero in the scientific-notation coefficient is significant.'
+                : 'Trailing zeros after a decimal point are significant.')
               : 'A zero between significant digits is significant.')
             : 'Non-zero digits are significant.';
           significantCount++;
@@ -136,7 +138,6 @@
       }
     }
 
-    // Preserve parsed validation above while keeping exponent digits separate.
     void parsed;
     return {
       raw: source,
