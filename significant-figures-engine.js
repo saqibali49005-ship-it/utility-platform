@@ -65,48 +65,50 @@
 
   function analyzeDigits(raw) {
     const source = String(raw == null ? '' : raw);
-    const trimmedStart = source.length - source.trimStart().length;
+    const leadingWhitespace = source.length - source.trimStart().length;
     const value = source.trim();
     if (!value) throw new Error('Enter a number.');
 
     const normalized = normalizeNumeric(value);
     parseDecimal(normalized);
     const exponentIndex = value.search(/[eE]/);
-    const coefficientEnd = exponentIndex === -1 ? value.length : exponentIndex;
-    const coefficient = value.slice(0, coefficientEnd);
+    const coefficient = value.slice(0, exponentIndex === -1 ? value.length : exponentIndex);
     const unsignedCoefficient = coefficient.replace(/^[+-]/, '');
     const digits = unsignedCoefficient.replace(/[.,]/g, '');
     const firstSignificant = digits.search(/[1-9]/);
+    let lastNonZero = -1;
+    for (let index = 0; index < digits.length; index++) {
+      if (digits[index] !== '0') lastNonZero = index;
+    }
 
-    // The last non-zero coefficient digit determines where trailing zeroes begin.
-    const lastNonZero = digits.split('').map((digit, index) => /[1-9]/.test(digit) ? index : -1).reduce((last, index) => Math.max(last, index), -1);
     const hasDecimalPoint = coefficient.includes('.');
     const isAmbiguousInteger = !hasDecimalPoint && exponentIndex === -1
       && /^[+-]?\d+0+$/.test(coefficient);
-    const tokenKinds = [];
+    const tokens = [];
     let coefficientDigitIndex = 0;
     let significantCount = 0;
     const ambiguous = isAmbiguousInteger && firstSignificant !== -1;
 
-    for (let i = 0; i < value.length; i++) {
-      const char = value[i];
+    for (let index = 0; index < value.length; index++) {
+      const char = value[index];
       let kind = 'syntax';
       let explanation = 'Formatting character; it is not a significant digit.';
-      if (exponentIndex !== -1 && i > exponentIndex) {
+
+      if (exponentIndex !== -1 && index > exponentIndex) {
         if (/\d/.test(char)) {
           kind = 'exponent';
           explanation = 'Exponent digit sets the scale; it is not part of the significant figures.';
         } else {
-          kind = 'syntax';
           explanation = 'Exponent sign is notation; it is not a significant digit.';
         }
       } else if (/\d/.test(char)) {
         const isLeading = firstSignificant === -1 || coefficientDigitIndex < firstSignificant;
         const isTrailing = coefficientDigitIndex > lastNonZero;
+
         if (isLeading) {
           kind = 'leading-zero';
           explanation = 'Leading zero is a placeholder and is not significant.';
-        } else if (isAmbiguousInteger && isTrailing && char === '0') {
+        } else if (isAmbiguousInteger && isTrailing) {
           kind = 'ambiguous-trailing-zero';
           explanation = 'Trailing zero in a whole number is ambiguous without explicit notation.';
         } else {
@@ -120,16 +122,16 @@
         }
         coefficientDigitIndex++;
       }
-      tokenKinds.push({ char, index: trimmedStart + i, kind, explanation });
+
+      tokens.push({ char, index: leadingWhitespace + index, kind, explanation });
     }
 
-    // An all-zero coefficient has one significant zero by convention.
+    // An all-zero coefficient is represented by one significant zero.
     if (firstSignificant === -1) {
-      const zeroIndex = value.search(/0/);
-      const token = tokenKinds.find(item => item.index === trimmedStart + zeroIndex);
-      if (token) {
-        token.kind = 'significant';
-        token.explanation = 'A zero value is represented by one significant zero.';
+      const zero = tokens.find(token => token.kind === 'leading-zero');
+      if (zero) {
+        zero.kind = 'significant';
+        zero.explanation = 'A zero value is represented by one significant zero.';
         significantCount = 1;
       }
     }
@@ -138,7 +140,7 @@
       raw: source,
       ambiguous,
       significantCount: ambiguous ? null : significantCount,
-      tokens: tokenKinds
+      tokens
     };
   }
 
