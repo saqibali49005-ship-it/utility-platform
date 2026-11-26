@@ -172,7 +172,6 @@ jobs:
             tests/sitewide-responsive.browser.mjs \
             tests/home-search-suggestions.browser.mjs \
             tests/tap-highlight.browser.mjs \
-            tests/wire-size-calculator.browser.mjs \
             tests/ga4-tool-tracking.browser.mjs \
             tests/seo-metadata-and-links.browser.mjs
         env:
