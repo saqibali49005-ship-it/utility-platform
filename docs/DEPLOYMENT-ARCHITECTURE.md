@@ -22,7 +22,7 @@ The existing live site currently uses the legacy Cloudflare Worker deployment pa
 
 ## Required deployment credential
 
-GitHub Actions requires `CLOUDFLARE_API_TOKEN` as a repository secret with Cloudflare Pages deployment permission (Pages Edit/Write), and `CLOUDFLARE_ACCOUNT_ID` as a repository variable. Never paste credentials into chat, source code, workflow logs, or project documents.
+GitHub Actions requires `CLOUDFLARE_API_TOKEN` as a repository secret with Cloudflare Pages deployment permission (Pages Edit/Write), and `CLOUDFLARE_ACCOUNT_ID` as a repository variable (the workflow falls back to the existing repository secret if the variable is absent). Never paste credentials into chat, source code, workflow logs, or project documents.
 
 ## Verification status
 
