@@ -397,8 +397,7 @@ https://github.com/saqibali49005-ship-it/utility-platform/pull/71
 - User later said to leave the live website unchanged regarding performance; do not assume PR #71 was merged or deployed. Verify current PR state when necessary.
 
 Performance caveat:
-- User reported multiple PageSpeed tests (incognito/normal Chrome, mobile/desktop) scoring 99–100.
-- Assistant's attempted official PageSpeed API request returned HTTP 429 quota exhaustion; no independent official PSI result was obtained.
+- User reported multiple PageSpeed tests (incognito/normal Chrome, mobile/desktop) scoring 99–100.- Assistant's attempted official PageSpeed API request returned HTTP 429 quota exhaustion; no independent official PSI result was obtained.
 - Separate direct browser timings are not official PageSpeed scores. Do not present them as PSI.
 
 ---
@@ -797,8 +796,7 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 - Query/page samples include:
   - Wire Size themes: `air compressor wire size calculator` (4 impressions, position 16), `conductor sizing calculator` (2, position 9), `cable sizing calculator usa` (2, position 22), and broader wire/cable-size variants.
   - Conduit Fill themes: `raceway fill calculator` (1, position 14), `raceway calculator` (1, position 34), plus conduit sizing variants.
-  - Business-hours theme: `workday calculator` (1 impression, position 5).
-  - Time Calculator query examples include `time calculator` (24 impressions, position 37.1) and other time-related variants.
+  - Business-hours theme: `workday calculator` (1 impression, position 5).  - Time Calculator query examples include `time calculator` (24 impressions, position 37.1) and other time-related variants.
 - These small query samples are discovery signals only, not stable rank evidence or proof of demand at scale.
 
 ### GA4 snapshot and data-quality caveat
@@ -1197,8 +1195,7 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 ### Candidate decision
 - **Advance to the next build-planning / preview-design queue as the first competition-tolerant Home & Construction candidate.** This is a research recommendation only; it is not yet a live or approved build.
 - Proposed task: help a homeowner, landscaper or groundskeeper calibrate a granular lawn spreader against the actual fertilizer/seed product rate, using measured test results instead of guessing a universal spreader dial setting.
-- Proposed category: existing **Home & Construction** (fits current landscaping/lawn tool cluster alongside Sod Staple Calculator and Sod Staple Spacing Guide).
-- Proposed target cluster: `spreader calibration calculator`, `fertilizer spreader calibration`, `lawn spreader calibration`, `spreader application rate calculator`, `fertilizer rate per 1,000 sq ft`, `spreader catch test`.
+- Proposed category: existing **Home & Construction** (fits current landscaping/lawn tool cluster alongside Sod Staple Calculator and Sod Staple Spacing Guide).- Proposed target cluster: `spreader calibration calculator`, `fertilizer spreader calibration`, `lawn spreader calibration`, `spreader application rate calculator`, `fertilizer rate per 1,000 sq ft`, `spreader catch test`.
 - No matching `spreader`, `fertilizer`, `grass seed` or `lawn` query rows appeared in the 2026-08-12 to 2026-11-12 non-Pakistan GSC query/page report (each term filter returned 0). Therefore **first-party ZemTools demand is not established**. The case for testing comes from clear external tool intent and a practical workflow, not from a claimed search-volume figure.
 - No exact monthly search volume or keyword-difficulty score was retrieved. Qualitative SERP competition is **moderate-to-high**: multiple directly relevant specialist calculators already exist, alongside university/extension guidance. Under the revised policy this is not by itself a rejection reason.
 
@@ -1597,8 +1594,7 @@ Read docs/ZEMTOOLS_PROJECT_LOG.md from the ZemTools GitHub repository before doi
 
 ### Changes prepared on the isolated feature branch
 - Added GA4 `search` events for homepage, shared-header and directory form submissions, plus selected search suggestions. Added `search_no_results` only when the tool catalog confirms zero matches.
-- Search event parameters contain the search surface and, when safe, a normalized short `search_term`. Queries containing digits, email markers, URL/markup patterns, more than six words or over 80 characters are omitted from the search-term parameter while the aggregate search event remains countable. This is a conservative heuristic, not a guarantee that every possible personal identifier can be detected.
-- Added `tool_validation_error` for native browser constraint-validation failures on calculator forms that contain a recognized calculate action. No calculator field values are sent.
+- Search event parameters contain the search surface and, when safe, a normalized short `search_term`. Queries containing digits, email markers, URL/markup patterns, more than six words or over 80 characters are omitted from the search-term parameter while the aggregate search event remains countable. This is a conservative heuristic, not a guarantee that every possible personal identifier can be detected.- Added `tool_validation_error` for native browser constraint-validation failures on calculator forms that contain a recognized calculate action. No calculator field values are sent.
 - Preserved existing tool-click events. **Successful calculation events are not claimed or added in this phase**: the 22 existing tools use differing output and validation patterns, and treating a generic DOM change or button click as success would produce misleading data. A per-tool result contract is a separate follow-up after the output/error states are mapped safely.
 - Changed Report a Problem drafts to exclude all calculator inputs, select values and textarea content by default. Only the page origin/path is included; query strings and URL fragments are omitted. Users are told to manually add only non-sensitive example values after reviewing the public draft.
 - No header/footer design or calculator behavior was intentionally changed. **At this preview checkpoint**, no production files had been deployed or merged.
@@ -2000,7 +1996,6 @@ The only defensible build direction to test is a **project-level product and cos
 - Documentation-only PR #98: https://github.com/saqibali49005-ship-it/utility-platform/pull/98. Keep Foundation Check and Cloudflare PR Preview green before merge; the production deploy job must remain skipped.
 
 
-
 ## 2026-11-17 — User instruction: zero-paid operating policy
 
 - User explicitly instructed that all future ZemTools work must use free methods only: **do not use or purchase any paid SEO credits, paid keyword metrics, paid SERP/API calls, subscriptions, plan upgrades, paid crawlers, or other paid services for this project.**
@@ -2397,8 +2392,7 @@ This section supersedes the earlier in-progress notes above. It records the fina
 ### Final automated verification
 - Foundation Check: **53/53 steps passed**.
 - Cloudflare preview workflow: **31/31 steps completed, no failures**.
-- Sourdough browser regression suite against the deployed preview: **19 passed, 0 failed**. It covers canonical/title/meta/schema, deferred script order, the three build bases, starter-aware true hydration, custom-liquid water contribution, flour blends, recipe check, feeding ratio including seed hydration, scaling, units, preset selection, CSV export, share URL recovery, direct homepage search routing, category-page separation, mobile overflow and cumulative layout shift budget.
-- Formula/unit tests are included in the successful Foundation run. Key hand-checked example remains: total flour 500 g, true hydration 75%, starter 100 g at 100%, salt 2% -> 450 g flour to add, 325 g water to add, 10 g salt, 885 g total dough.
+- Sourdough browser regression suite against the deployed preview: **19 passed, 0 failed**. It covers canonical/title/meta/schema, deferred script order, the three build bases, starter-aware true hydration, custom-liquid water contribution, flour blends, recipe check, feeding ratio including seed hydration, scaling, units, preset selection, CSV export, share URL recovery, direct homepage search routing, category-page separation, mobile overflow and cumulative layout shift budget.- Formula/unit tests are included in the successful Foundation run. Key hand-checked example remains: total flour 500 g, true hydration 75%, starter 100 g at 100%, salt 2% -> 450 g flour to add, 325 g water to add, 10 g salt, 885 g total dough.
 - Mobile CLS browser guard: **<= 0.1**, passed. Latest Lighthouse lab report measured CLS **0** on both mobile and desktop.
 
 ### Final Lighthouse results on the latest Sourdough preview
@@ -2797,8 +2791,7 @@ Every proposed feature must be labelled **DOABLE**, **NOT WORTH PURSUING**, or *
   - Title and social titles: `Wire Size Calculator | Voltage Drop & Wire Gauge`.
   - Primary H1: `Wire Size Calculator`.
   - Description explicitly covers wire size and voltage drop for DC, single-phase AC and three-phase circuits.
-  - WebApplication structured-data name and BreadcrumbList final item now say `Wire Size Calculator`.
-  - Self-canonical remains `https://zemtools.com/wire-size-calculator/`; robots remains `index,follow`.
+  - WebApplication structured-data name and BreadcrumbList final item now say `Wire Size Calculator`.  - Self-canonical remains `https://zemtools.com/wire-size-calculator/`; robots remains `index,follow`.
 - Listing pages remain broad:
   - Homepage title/H1/canonical remain homepage-wide.
   - All Tools title/H1/canonical remain directory-wide.
@@ -3098,7 +3091,8 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 ### 2026-11-20 — PR #122 20-case benchmark source audit and correction
 
 - The first draft of the 20-case matrix used the unrelated `omnikalc.com` domain and attributed 75°C NEC-style constants (0.0214 copper / 0.0352 aluminium) to Omni Calculator. A follow-up source audit caught the attribution error before accepting the benchmark results.
-- Corrected the comparator to the official Omni Calculator article at `https://www.omnicalculator.com/physics/wire-size`. It publishes copper (ho_{20}=0.0168 Omega·mm²/m) and (alpha=0.00404/°C), plus a worked example of 120 V / 25 A / 100 m / 50°C / 3% that resolves to 3 AWG. Its article does not publish a numerical aluminium resistivity/temperature coefficient; no Omni aluminium formula parity claim is made.
+- Corrected the comparator to the official Omni Calculator article at `https://www.omnicalculator.com/physics/wire-size`. It publishes copper (
+ho_{20}=0.0168 Omega·mm²/m) and (alpha=0.00404/°C), plus a worked example of 120 V / 25 A / 100 m / 50°C / 3% that resolves to 3 AWG. Its article does not publish a numerical aluminium resistivity/temperature coefficient; no Omni aluminium formula parity claim is made.
 - Replaced all seven Omni fixtures with copper-only cases from the actual published model, including an assertion that the page's minimum-size mode returns 3 AWG for Omni's worked example. Updated per-case values and comparisons in the dedicated benchmark matrix document.
 - Corrected Omni comparison delta: ZemTools is approximately +2.12% at 75°C, +2.32% at 50°C and +2.63% at 20°C against the Omni-published copper model. At Omni's 120 V / 25 A / 100 m / 50°C / 3% worked sizing point, Omni reports 3 AWG; the current ZemTools resistance model narrowly selects 2 AWG. A separate browser guard now records this difference. The previous draft's negative deltas and aluminium comparison were incorrect and superseded.
 - Paige published-K fixtures remain approximately +4.61% copper and +10.34% aluminium. Southwire cases remain equation-structure checks against the manual's approximate formula with X=0, not exact Re³ data parity.
@@ -3196,8 +3190,7 @@ Common benchmark inputs: 120 V single-phase, 20 A, 100 ft one-way (30.48 m), cop
 - Validated feature branch head: `1653d3862657f1e4f97ec4ddb9a5f7a84fa026a3`.
 - Foundation Check **#1522: SUCCESS**. The Wire Size Calculator browser regression completed successfully; workflow log records **89 passed / 0 failed**. Coverage includes the deferred shared-script startup/header checks, calculation tasks, Paige and Omni profiles, 20 normalized competitor equation fixtures, manual R/X import and table behavior, external user-supplied ampacity comparison, copy summary, Print/Save PDF, and responsive layout assertions.
 - Isolated Cloudflare preview workflow **#754: SUCCESS**. Wire Size browser step #20, mobile Lighthouse step #21, desktop Lighthouse step #22, and the Wire Size quality-threshold step #23 all completed successfully. Subsequent sitewide preview audits also completed and the preview-share step #33 succeeded.
-- Wire Size mobile Lighthouse: Performance **82/100** (minimum 80), Accessibility **96/100** (minimum 95), Best Practices **100/100** (minimum 95), SEO **100/100** (minimum 95). Lab metrics: FCP **3.4 s**, LCP **3.4 s**, CLS **0**, TBT **120 ms**.
-- Wire Size desktop Lighthouse: Performance **100/100** (minimum 90), Accessibility **96/100** (minimum 95), Best Practices **100/100** (minimum 95), SEO **100/100** (minimum 95). Lab metrics: FCP **0.4 s**, LCP **0.4 s**, CLS **0**, TBT **0 ms**.
+- Wire Size mobile Lighthouse: Performance **82/100** (minimum 80), Accessibility **96/100** (minimum 95), Best Practices **100/100** (minimum 95), SEO **100/100** (minimum 95). Lab metrics: FCP **3.4 s**, LCP **3.4 s**, CLS **0**, TBT **120 ms**.- Wire Size desktop Lighthouse: Performance **100/100** (minimum 90), Accessibility **96/100** (minimum 95), Best Practices **100/100** (minimum 95), SEO **100/100** (minimum 95). Lab metrics: FCP **0.4 s**, LCP **0.4 s**, CLS **0**, TBT **0 ms**.
 - Current isolated review URL: https://pr-122-utility-platform.saqibali49005.workers.dev/wire-size-calculator/
 - Cloudflare workflow's production `deploy` job was **skipped**. PR #122 remains **open/draft**; no merge, `main` update or production deployment has occurred.
 - Performance follow-up: mobile performance clears the existing 80-point release gate, but 82/100 and 3.4 s lab LCP leave limited margin. Do not lower the threshold; perform targeted LCP diagnostics/optimization before claiming a higher performance tier.
@@ -3596,8 +3589,7 @@ PR #122 remains open/draft. All work remains on feature/wire-size-calculator-opt
 
 - PR head at this checkpoint: f33f7797195f022021e3938a5686e350b53c13cf.
 - Foundation Check run 44852304947: failed on attempt 1 and again on attempt 2 after a failed-jobs retry. The validate job reports no step list (`steps: null`).
-- Cloudflare PR run 44852304956: failed on attempt 1 and again on attempt 2 after retry. Preview and validate-config jobs report no step list (`steps: null`); the production deploy job was skipped.
-- GitHub's job-log download returned BlobNotFound for these jobs. This does not establish a source-code assertion failure; no workflow step ran and no test result can be claimed.
+- Cloudflare PR run 44852304956: failed on attempt 1 and again on attempt 2 after retry. Preview and validate-config jobs report no step list (`steps: null`); the production deploy job was skipped.- GitHub's job-log download returned BlobNotFound for these jobs. This does not establish a source-code assertion failure; no workflow step ran and no test result can be claimed.
 - A local clone attempt was unavailable because the runtime could not resolve github.com. No local browser test was run.
 - Therefore the 105 expected Wire Size browser assertions remain **not yet validated on this new source head**. The older #1540 / preview #770 results do not validate the two new UI changes.
 - The older review preview is stale relative to this page source. Do not present it as a preview of the current head. A fresh isolated Worker preview is still blocked by the same job-initialization issue.
@@ -3997,7 +3989,6 @@ Percentages describe verified completion of the defined task—not elapsed time,
 - Extended the original clock-only **Add/Subtract** mode with an explicit Days input and clear multi-day earlier/later labels. Preserved Hours, Minutes and Seconds and the original result-object shape for compatibility.
 - Preserved the original three modes: clock-duration/overnight, clock add/subtract and multiple-duration add/subtract.
 - Updated mobile layouts, explanations, worked examples and FAQs. Preserved title, meta description, canonical, social metadata and PR #114 snippet observation hold.
-
 ### Final automated validation
 - Public mirror Foundation Check run **#33 / 44977128618**: **success**.
 - Dedicated Time Calculator Playwright browser suite: **30 passed, 0 failed**.
@@ -4397,7 +4388,6 @@ The user explicitly instructed that the three recently optimized calculator page
 - Deployment became active at 2026-11-22 20:02:43 UTC (2026-11-23 01:02:43 PKT). No DNS or build configuration changes were made.
 - Independent HTTP/browser fetch of the canonical URL could not be completed from this runtime: direct curl could not resolve the host in the container; the web reader could not access the URL; the connected Firecrawl request was not run because its credits were exhausted. Therefore the Cloudflare production deployment and custom-domain alias are confirmed by the provider API, but an independent external HTTP/browser rendering check remains **not verified**. Do not overstate this as a visual QA pass.
 - Continue with no code changes under the three-page benchmark lock unless a narrowly defined critical defect / safety / security / outage exception applies.
-
 ### Benchmark schedule and method
 - Post-change 7-day directional review target: **2026-11-30** (Pakistan time), subject to Google having recrawled the enhanced Business Hours canonical page.
 - First post-release reporting window: 2026-11-23 through 2026-11-29; compare with the immediately preceding comparable window 2026-11-16 through 2026-11-22, and include 28-day context when useful.
@@ -4797,7 +4787,6 @@ Score each page across separate dimensions—do not collapse them into a single 
 - Obtain a clean canonical-only GA4 view that excludes preview/review domains; reconcile GSC page/query totals before assigning performance to tools.
 - Compare positive/recovered and rejected case studies as hypotheses only. Do not copy their page counts or changes blindly.
 - Deliver an evidence table and recommended KEEP / IMPROVE / REPOSITION / MERGE / RETIRE decision for every page.
-
 **Phase 2 — Priority and decisions**
 - Fix critical correctness, safety, privacy, crawl/render and navigation issues first.
 - Then address high-impact value/differentiation gaps and actual overlap.
@@ -5196,7 +5185,6 @@ A checkpoint is aligned with RULE GREEN only when the assistant has considered a
 - Fresh run #927 Cloudflare Production Deploy (run ID `45093580713`) failed in `deploy` with runner_id 0, blank runner name and zero steps; validate-config, preview and cleanup jobs were skipped.
 - This repeats the same zero-runner signature on the newest main commit. No workflow step ran, so these failures do not establish a code/test defect. No Production deployment took place.
 - PR #126 remains open, Draft and unmerged at the same head commit `a6c19215ce412cfd8a7172c655f2dac22a72f290`.
-
 ### RULE GREEN decision for the next session
 - **Immediate priority is GitHub Actions runner provisioning diagnosis**, not further website feature work. New runner failures confirm that repeated reruns and new code commits are not a useful workaround.
 - The next investigation should remain read-only where possible: obtain accessible evidence on repository/account Actions runner availability and plan/usage or service restrictions; use GitHub support/owner-visible settings if connector permissions do not expose them. Do not assume account billing/quota is the cause without evidence.
@@ -5596,8 +5584,7 @@ The latest complete Search Console report available in this audit covers **2026-
 ### GA4 page activity (2026-10-26 through 2026-11-22)
 Canonical-host, all-channel page performance:
 - Business Hours Calculator: **30 views, 14 active users, 177 seconds** total user-engagement duration.
-- Time Calculator: **24 views, 7 active users, 81 seconds**.
-- Wire Size Calculator: **13 views, 5 active users, 120 seconds**.
+- Time Calculator: **24 views, 7 active users, 81 seconds**.- Wire Size Calculator: **13 views, 5 active users, 120 seconds**.
 - These are all-channel page views, not organic visits and not unique tool completions. GA4 showed zero key events in these page rows.
 - The organic landing-page report showed no canonical-host organic landing sessions for these three calculators in this window; the canonical-host organic landing rows were Home (4 sessions), Deck Joist Blocking (1), Tea Outturn (1), and Tools (1). Several sessions in the report belonged to preview hosts and must not be counted as production site traffic.
 - GSC clicks and GA4 organic landing attribution do not currently line up for the Time Calculator. Treat that as an analytics attribution/measurement gap to inspect, not as a reason to discard GSC evidence or assume traffic is higher.
@@ -5996,8 +5983,7 @@ User approved continuing the previously agreed full-history consolidation with �
 
 ## Selective public reconciliation candidate — 2026-11-24
 
-- Created isolated private branch `reconcile/selective-public-improvements-2026-11-24` and draft PR #130: https://github.com/saqibali49005-ship-it/utility-platform/pull/130.
-- PR #130 contains exactly five files: `.github/workflows/foundation-check.yml` (registers the Digital & Developer regression), `digital-developer/index.html` (8 root-relative CTA fixes), `math-science/index.html` (selectively adopted useful public task-chooser/FAQ copy), `tests/digital-developer-navigation.browser.mjs` (new regression), and `tests/math-science-category.browser.mjs` (aligned with richer Math & Science functionality).
+- Created isolated private branch `reconcile/selective-public-improvements-2026-11-24` and draft PR #130: https://github.com/saqibali49005-ship-it/utility-platform/pull/130.- PR #130 contains exactly five files: `.github/workflows/foundation-check.yml` (registers the Digital & Developer regression), `digital-developer/index.html` (8 root-relative CTA fixes), `math-science/index.html` (selectively adopted useful public task-chooser/FAQ copy), `tests/digital-developer-navigation.browser.mjs` (new regression), and `tests/math-science-category.browser.mjs` (aligned with richer Math & Science functionality).
 - Exact compare at checkpoint: five commits ahead, zero behind; PR open/draft/unmerged, currently mergeable by GitHub metadata but no passing checks. PR head SHA `4d098f0f563014a5dd2fbe64c489f2b5970cf1a2`, base SHA `6cd95bbb16786d27b198c30e5e9aeb552e21b61d`.
 - All other previously identified private/public-different files were intentionally left byte-identical to private `main` on this branch: homepage, directory, AdSense host guard, validators, Conduit Fill, Energy & Electrical, Wire Size calculator, sitemap, GA4 tracking tests and SEO link tests. No Wire Size/Time/Business Hours locked page logic changed.
 - Exact-head PR #130 Cloudflare workflow #976 (run ID `45290756821`) failed both `validate-config` and `preview`; production deploy skipped. This matches the recurring inaccessible private Actions environment.
@@ -6180,3 +6166,13 @@ User approved continuing the previously agreed full-history consolidation with �
 - This is a source-only correctness patch; no UI redesign or other calculator files are changed in this checkpoint.
 - Actual Node test execution remains unavailable through this GitHub connector session; GitHub Actions Foundation Check has not yet appeared for this commit. Cloudflare preview status must not be described as test success.
 - PR #135 remains draft and unmerged; production, DNS and locked calculators remain untouched.
+
+## Significant Figures explanation UI plan — 2026-11-27
+
+- User approved the digit-by-digit visualization and operation-wise step-by-step explanation design.
+- Scope is only the Significant Figures Calculator page and its shared engine/tests. Locked Wire Size Calculator, Time Calculator and Business Hours Calculator are explicitly excluded.
+- Design requires source-string-preserving digit classification: non-zero/captive zeros significant; leading zeros non-significant; trailing decimal zeros significant; ambiguous integer trailing zeros flagged (not guessed); scientific-notation exponent digits excluded.
+- Arithmetic explanation rules: addition/subtraction use least precise decimal place; multiplication/division use fewest significant figures; show raw exact-decimal calculation, selected limiting precision and final rounded result. Preserve established HALF_UP rounding and 40-significant-digit recurring-division label.
+- Implementation plan saved on isolated branch `feature/sigfig-explanation-plan-2026-11-27`; draft PR to be created for review. This plan/spec commit contains documentation only; no calculator source or production code changes yet.
+- TDD gate: each new engine/UI behavior gets a failing test observed before implementation; full Foundation, browser and responsive preview checks required before review-ready status.
+- Staging: preview/PR only; no merge, main push, production deployment, DNS or live-site changes without explicit approval. Production workflow's main-push deployment hazard remains a separate known constraint; avoid main writes.
