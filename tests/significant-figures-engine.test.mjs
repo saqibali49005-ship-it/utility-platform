@@ -126,8 +126,6 @@ try {
   Decimal.set({ precision: vendorPrecision, rounding: vendorRounding });
 }
 
-console.log('Significant-figures engine unit checks: passed.');
-
 
 /* Digit breakdown preserves original input characters and notation semantics. */
 assert.deepEqual(engine.analyzeDigits('0.004560'), {
@@ -207,3 +205,45 @@ assert.deepEqual(
   ]
 );
 assert.equal(engine.analyzeDigits('1,234.50').significantCount, 6);
+
+
+/* Explanations expose the same precision choices and exact results as the calculator output. */
+const countExplanation = engine.calculate('count', { number: '0.004560' }).explanation;
+assert.equal(countExplanation.kind, 'count');
+assert.match(countExplanation.steps.join(' '), /4 significant figures/i);
+const roundExplanation = engine.calculate('round', { number: '1.25', target: '2' }).explanation;
+assert.equal(roundExplanation.rounding, 'HALF_UP');
+assert.match(roundExplanation.steps.join(' '), /next digit is 5/i);
+assert.equal(engine.calculate('round', { number: '1.25', target: '2' }).value, '1.3');
+const negativeTieExplanation = engine.calculate('round', { number: '-1.25', target: '2' }).explanation;
+assert.match(negativeTieExplanation.steps.join(' '), /HALF_UP/i);
+
+const additionExplanation = engine.calculate('add', { expression: '18.0 + 1.013' });
+assert.equal(additionExplanation.fullPrecision, '19.013');
+assert.equal(additionExplanation.value, '19.0');
+assert.equal(additionExplanation.explanation.rawResult, '19.013');
+assert.equal(additionExplanation.explanation.limitingPrecision, '1 decimal place');
+assert.match(additionExplanation.explanation.steps.join(' '), /18.0.*tenths|18.0.*1 decimal place/i);
+
+const subtractionExplanation = engine.calculate('add', { expression: '100.0 - 99.9' });
+assert.equal(subtractionExplanation.fullPrecision, '0.1');
+assert.equal(subtractionExplanation.explanation.kind, 'add-subtract');
+assert.match(subtractionExplanation.explanation.steps.join(' '), /HALF_UP/);
+
+const multiplicationExplanation = engine.calculate('multiply', { expression: '4.56 × 1.4' });
+assert.equal(multiplicationExplanation.explanation.rawResult, '6.384');
+assert.equal(multiplicationExplanation.value, '6.4');
+assert.equal(multiplicationExplanation.explanation.limitingPrecision, '2 significant figures');
+assert.match(multiplicationExplanation.explanation.steps.join(' '), /1.4.*2/);
+
+const terminatingDivisionExplanation = engine.calculate('multiply', { expression: '1 ÷ 2' });
+assert.equal(terminatingDivisionExplanation.fullPrecision, '0.5');
+assert.equal(terminatingDivisionExplanation.explanation.divisionNote, 'The division terminates exactly as a decimal.');
+const recurringDivisionExplanation = engine.calculate('multiply', { expression: '1 ÷ 7' });
+assert.equal(recurringDivisionExplanation.fullPrecisionLabel, 'Calculator precision (40 significant digits)');
+assert.equal(recurringDivisionExplanation.explanation.rawResult, recurringDivisionExplanation.fullPrecision);
+assert.match(recurringDivisionExplanation.explanation.divisionNote, /40 significant digits/);
+assert.equal(engine.execute({ operation: 'multiply', params: { expression: '4.56 × 1.4' } }).data.explanation.kind, 'multiply-divide');
+assert.equal(engine.contractVersion, 1);
+
+console.log('Significant-figures engine unit checks: passed.');
