@@ -6192,3 +6192,12 @@ User approved continuing the previously agreed full-history consolidation with â
 - Credential requirements: repository secret `CLOUDFLARE_API_TOKEN` must grant Cloudflare Pages deployment permission (Pages Edit/Write); repository variable `CLOUDFLARE_ACCOUNT_ID` is read by the workflow. Never share secret values in chat.
 - **Validation status:** source changes are committed to PR #137; the exact new-head Actions run and real Pages preview are pending. Do not report the preview as deployed/green until GitHub Actions completes and the branch alias is checked.
 - Production site, legacy Worker deployment, live Pages project, custom domain, DNS, `main`, and calculator/page source were not changed. PR #137 remains draft/unmerged; no production dispatch was made.
+
+
+### Pages preview workflow implementation follow-up â€” 27 Nov 2026
+
+- Re-read the actual PR branch workflow, packaging script, test and Pages config after the first commit series. Corrected the packaging test fixture so its source contains valid JavaScript string literals, and removed an unused import from the packager.
+- The workflow now reuses the job-level PR preview alias in route and browser checks. Preview deployment runs only for same-repository PRs and targets the explicit Pages project/PR branch; fork PRs cannot access the deployment secret.
+- The latest code is committed to PR #137. The new exact-head Foundation and Cloudflare workflow runs are queued/pending with no jobs reported yet by GitHub's Actions Jobs endpoint; no test result or actual Pages deployment is claimed at this checkpoint.
+- If the preview job fails at credential validation, check that the repository secret CLOUDFLARE_API_TOKEN has Cloudflare Pages deployment permission and that repository variable CLOUDFLARE_ACCOUNT_ID is set. Do not expose either value in chat.
+- Production, main, DNS, custom domain, existing live Worker and live Cloudflare project remain unchanged.
