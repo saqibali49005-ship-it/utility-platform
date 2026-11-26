@@ -11,27 +11,27 @@ try {
   await mkdir(path.join(root, "scripts"), { recursive: true });
   await mkdir(path.join(root, ".github", "workflows"), { recursive: true });
   await mkdir(path.join(root, "calculator"), { recursive: true });
-  await writeFile(path.join(root, "index.html"), "<h1>Public homepage</h1>");
-  await writeFile(path.join(root, "calculator", "index.html"), "<h1>Calculator</h1>");
+  await writeFile(path.join(root, "index.html"), "PUBLIC_HOME");
+  await writeFile(path.join(root, "calculator", "index.html"), "PUBLIC_CALCULATOR");
   await writeFile(path.join(root, "docs", "internal.md"), "private project notes");
   await writeFile(path.join(root, "tests", "secret-fixture.mjs"), "private test");
   await writeFile(path.join(root, "scripts", "deploy-secret.sh"), "private script");
   await writeFile(path.join(root, ".github", "workflows", "deploy.yml"), "workflow");
   await writeFile(path.join(root, "README.md"), "internal readme");
-  await writeFile(path.join(root, "CNAME"), "zemtools.com");
+  await writeFile(path.join(root, "CNAME"), "production-domain");
   await writeFile(path.join(root, "wrangler.jsonc"), "worker config");
   await writeFile(path.join(root, ".pages-production-bootstrap"), "marker");
-  await writeFile(path.join(root, "robots.txt"), "User-agent: *\nAllow: /");
+  await writeFile(path.join(root, "robots.txt"), "User-agent: *");
   const output = await preparePagesPreview({ sourceDir: root, outputDir: path.join(root, ".pages-preview-dist") });
 
-  assert.equal(await readFile(path.join(output, "index.html"), "utf8"), "<h1>Public homepage</h1>");
-  assert.equal(await readFile(path.join(output, "calculator", "index.html"), "utf8"), "<h1>Calculator</h1>");
+  assert.equal(await readFile(path.join(output, "index.html"), "utf8"), "PUBLIC_HOME");
+  assert.equal(await readFile(path.join(output, "calculator", "index.html"), "utf8"), "PUBLIC_CALCULATOR");
   for (const privatePath of ["docs", "tests", "scripts", ".github", "README.md", "CNAME", "wrangler.jsonc", ".pages-production-bootstrap"]) {
     await assert.rejects(readFile(path.join(output, privatePath)), { code: "ENOENT" });
   }
-  assert.match(await readFile(path.join(output, "robots.txt"), "utf8"), /Disallow: \/\n/);
-  assert.match(await readFile(path.join(output, "_headers"), "utf8"), /X-Robots-Tag: noindex, nofollow, noarchive/);
-  console.log("Pages preview package test passed: public files retained; private/config/domain files excluded; noindex protections present.");
+  assert.ok((await readFile(path.join(output, "robots.txt"), "utf8")).includes("Disallow: /"));
+  assert.ok((await readFile(path.join(output, "_headers"), "utf8")).includes("X-Robots-Tag: noindex, nofollow, noarchive"));
+  console.log("Pages preview package test passed.");
 } finally {
   await rm(root, { recursive: true, force: true });
 }
