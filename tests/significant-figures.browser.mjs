@@ -69,6 +69,22 @@ try {
     assert.equal(await page.locator('#sigCount').innerText(), '3');
   });
 
+  await check('Ordinary three-digit rounding stays in ordinary notation', async () => {
+    await page.locator('[data-mode="round"]').click();
+    await page.locator('#numberInput').fill('123.45');
+    await page.locator('#targetInput').fill('3');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '123');
+  });
+
+  await check('Repeating division discloses the finite calculator precision', async () => {
+    await page.locator('[data-mode="multiply"]').click();
+    await page.locator('#multiplyInput').fill('1 ÷ 3');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#fullPrecisionLabel').innerText(), 'Calculator precision (40 significant digits)');
+    assert.equal(await page.locator('#sigCount').innerText(), '1');
+  });
+
   await check('Very small scientific-notation values can be rounded without toFixed range errors', async () => {
     await page.locator('#numberInput').fill('1e-200');
     await page.locator('#targetInput').fill('2');
