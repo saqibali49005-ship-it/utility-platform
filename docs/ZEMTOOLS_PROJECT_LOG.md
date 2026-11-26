@@ -6140,3 +6140,15 @@ User approved continuing the previously agreed full-history consolidation with â
 - Measure local vendor minified/gzip size in CI or a real checkout; do not invent a size measurement.
 - Resolve preview access and perform page-level preview validation.
 - Do not merge or deploy without explicit user approval.
+
+## Significant Figures follow-up verification checkpoint â€” 2026-11-26
+
+- Resumed from Dropbox Master Plan last point; scope remains only Significant Figures Calculator. Locked calculators remain untouched.
+- Read PR #135 head `1ba00be6a4fa13e745521a843319893814781b18`, branch `feature/sigfig-output-correctness-2026-11-26`, and confirmed the latest commit changes only `tests/significant-figures-engine.test.mjs` (35 additions / 10 deletions). PR #135 remains draft/open/unmerged.
+- Source-level root cause confirmed: (1) `parseExpression()` numeric token regex does not accept commas, so grouped expression operands such as `1,234.50 + 20.0` are rejected before numeric normalization; (2) `normalizeNumeric()` validates grouping only in the mantissa but globally removes commas, so exponent comma forms such as `1e1,000` must be rejected rather than normalized.
+- Existing Decimal.js clone is `Decimal.clone({ precision: 40, rounding: ROUND_HALF_UP })`. Context7 official Decimal.js docs confirm clones have independent configuration; `toSignificantDigits(sd, rm)` applies explicit significant-figure formatting while arithmetic division uses constructor precision.
+- Wolfram independent arithmetic checks: exact `1/2 = 0.5`; `1/7` is a repeating decimal with period 6. Wolfram's general language natural-query rounding output was not used as a tie-rounding authority; confirmed application policy remains the user's explicit HALF_UP/ties-away-from-zero requirement.
+- PR #135 check suites at head `1ba00be`: Cloudflare Workers/Pages checks completed successfully; Vercel suite remains queued with zero checks; GitHub Actions run list contains no Foundation Check run for this SHA. Previous PR #132 green evidence is historical and does not validate PR #135 new test additions.
+- Attempted direct preview fetch from this execution environment could not resolve external DNS. Preview page-level functionality is therefore not independently verified from this session.
+- Added PR #135 discussion checkpoint comment documenting test/preview limitations and the next TDD gate.
+- No engine, page, workflow, main branch, production deploy, DNS, or live-site modifications were made in this continuation. Do not implement parser changes until the new tests execute and produce expected RED. Then make the minimal parser/normalizer fix, run the full Foundation suite and isolated browser preview checks, request review, and update this log.
