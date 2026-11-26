@@ -11,7 +11,7 @@ GitHub Actions is the build, validation, and release orchestration layer. Cloudf
 1. Work in a reviewed branch and pull request.
 2. Run Foundation CI and the sanitized static-preview packaging checks.
 3. Package only public site assets; exclude repository metadata, internal project documentation, tests, scripts, Markdown notes, deployment configuration, and the live-domain CNAME.
-4. Upload the package with Wrangler Pages Direct Upload to the isolated Cloudflare Pages project `zemtools-public-preview`, using a PR-specific branch alias.
+4. Upload the package with Wrangler Pages Direct Upload to the isolated Cloudflare Pages project `zemtools-public-preview`, using a PR-specific branch alias and the dedicated Pages config file `wrangler.pages-preview.toml` (not the legacy Worker config).
 5. Verify HTTP routes, browser regression suites, and the preview's `X-Robots-Tag: noindex` plus disallow-all preview robots file.
 6. Share the preview for user review. Keep the PR draft/unmerged until activation and review are complete.
 7. Production migration to Pages is a separate future release/cutover requiring explicit user approval and verified GitHub protections.
