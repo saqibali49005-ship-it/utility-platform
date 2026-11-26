@@ -133,6 +133,10 @@ jobs:
         run: node tests/wire-size-calculator.browser.mjs
         env:
           BASE_URL: ${{ steps.preview.outputs.preview_url }}
+      - name: Run Significant Figures browser regression tests against the isolated Preview
+        run: node tests/significant-figures.browser.mjs
+        env:
+          BASE_URL: ${{ steps.preview.outputs.preview_url }}
 
       # Lighthouse reports are intentionally excluded from PR release gates.
       # Functional, responsive, SEO-source and HTTP preview checks remain authoritative.
