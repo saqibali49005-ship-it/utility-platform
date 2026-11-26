@@ -70,6 +70,7 @@
     if (!value) throw new Error('Enter a number.');
 
     const normalized = normalizeNumeric(value);
+    parseDecimal(normalized);
     const exponentIndex = value.search(/[eE]/);
     const coefficientEnd = exponentIndex === -1 ? value.length : exponentIndex;
     const coefficient = value.slice(0, coefficientEnd);
@@ -78,7 +79,7 @@
     const firstSignificant = digits.search(/[1-9]/);
 
     // The last non-zero coefficient digit determines where trailing zeroes begin.
-    const lastNonZero = digits.search(/[1-9](?=[0-9]*$)/);
+    const lastNonZero = digits.split('').map((digit, index) => /[1-9]/.test(digit) ? index : -1).reduce((last, index) => Math.max(last, index), -1);
     const hasDecimalPoint = coefficient.includes('.');
     const isAmbiguousInteger = !hasDecimalPoint && exponentIndex === -1
       && /^[+-]?\d+0+$/.test(coefficient);
