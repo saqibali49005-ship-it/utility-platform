@@ -41,28 +41,38 @@
 
   function caseConvert(text, mode) {
     assertText(text);
-    const words = toWords(text);
+    const normalized = normalizeNewlines(text);
     const lower = value => value.toLocaleLowerCase();
-    const upper = value => value.toLocaleUpperCase();
     const cap = value => value.length
       ? value.charAt(0).toLocaleUpperCase() + value.slice(1).toLocaleLowerCase()
       : value;
+    const wordsInLine = line => line.split(/\s+/)
+      .filter(Boolean)
+      .map(value => value.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ""))
+      .filter(Boolean);
 
-    switch (mode) {
-      case "upper": return text.toLocaleUpperCase();
-      case "lower": return text.toLocaleLowerCase();
-      case "title":
-        return text.toLocaleLowerCase().replace(/(^|[\s\-_/]+)(\p{L})/gu, (m, sep, c) => sep + c.toLocaleUpperCase());
-      case "sentence":
-        return normalizeNewlines(text).toLocaleLowerCase()
-          .replace(/(^|[.!?]\s+)(\p{L})/gu, (m, prefix, c) => prefix + c.toLocaleUpperCase());
-      case "camel": return words.map((w, i) => i ? cap(w) : lower(w)).join("");
-      case "pascal": return words.map(cap).join("");
-      case "snake": return words.map(lower).join("_");
-      case "kebab": return words.map(lower).join("-");
-      case "constant": return words.map(upper).join("_");
-      default: throw new RangeError("Unsupported case conversion mode: " + mode);
-    }
+    // Match the existing Case Converter's per-line transformations.
+    return normalized.split("\n").map(line => {
+      switch (mode) {
+        case "upper": return line.toLocaleUpperCase();
+        case "lower": return line.toLocaleLowerCase();
+        case "title":
+          return line.toLocaleLowerCase().replace(/\b(\p{L})([\p{L}\p{N}]*)/gu,
+            (match, first, rest) => first.toLocaleUpperCase() + rest);
+        case "sentence":
+          return lower(line).replace(/(^|[.!?]\s+)(\p{L})/gu,
+            (match, prefix, first) => prefix + first.toLocaleUpperCase());
+        case "camel": {
+          const words = wordsInLine(line).map(lower);
+          return words.length ? words[0] + words.slice(1).map(cap).join("") : "";
+        }
+        case "pascal": return wordsInLine(line).map(value => cap(lower(value))).join("");
+        case "snake": return wordsInLine(line).map(lower).join("_");
+        case "kebab": return wordsInLine(line).map(lower).join("-");
+        case "constant": return wordsInLine(line).map(value => value.toLocaleUpperCase()).join("_");
+        default: throw new RangeError("Unsupported case conversion mode: " + mode);
+      }
+    }).join("\n");
   }
 
   function cleanText(text, options = {}) {
