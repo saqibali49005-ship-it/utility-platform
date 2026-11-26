@@ -21,3 +21,15 @@
 - GitHub Actions run lookup for current feature commits returned no PR workflow runs. The local repository checkout is not mounted in this execution environment, so Node unit tests, Playwright tests, and the full Foundation Check remain **not executed**.
 - Canonical `docs/ZEMTOOLS_PROJECT_LOG.md` remains unchanged; preserve the standalone checkpoint rather than attempting a risky replacement of that large file.
 - Next gate: await a successful Cloudflare preview build for the exact latest head, then execute the engine/browser/Foundation tests in an actual repository checkout. Keep PR draft; do not merge or deploy to production.
+
+
+## QA follow-up — 2026-11-27 (latest feature head)
+- Removed a contradictory assertion in `tests/significant-figures-engine.test.mjs`: malformed grouping `1,2,3` must throw during `analyzeDigits`, matching the following strict-grouping assertion.
+- Updated feature head: `39fe90b948982f91d70f95a09a9d4f3011c3c559`.
+- Cloudflare Pages preview deployment for this exact commit completed successfully (deployment `53818519-9910-4bf1-8ad9-c037677ef799`; alias `https://feature-sigfig-explanation-p.zemtools-review.pages.dev`). This confirms Pages deployment only, not browser correctness.
+- Direct automated fetch of the preview alias returned HTTP 403 in this environment; interactive Playwright page validation could not be performed here.
+- GitHub Actions lookup for this commit returned no PR workflow runs and combined commit status returned no checks. Node engine tests, browser regression tests, and Foundation Check remain **not executed** in this environment because no repository checkout/Node runtime with the project files is available.
+- PR changed-file inventory is limited to `calculator/index.html`, `significant-figures-engine.js`, the Significant Figures engine/browser tests, and the related specification/plan/checkpoint documents. No locked calculator files are in PR #136's changed-file list.
+- Context7 documentation review confirmed Playwright browser binaries must be explicitly installed in CI for the Node package; Wolfram reference material confirmed the ordinary significant-digit rules (leading zeros excluded, interior zeros and decimal trailing zeros included, integer trailing zeros conventionally not counted absent stated precision). The user-approved UI spec intentionally labels such integer trailing zeros ambiguous rather than guessing.
+- PR #136 remains draft/open/unmerged. PR #135 remains the stacked dependency. Production, DNS, and the canonical `docs/ZEMTOOLS_PROJECT_LOG.md` remain untouched.
+- Next gate: user/repo maintainer must enable a usable CI run or execute the two focused Node/Playwright commands plus Foundation Check in a repository checkout. Do not mark implementation complete or merge until these pass and preview is visually checked.
