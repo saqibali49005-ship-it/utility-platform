@@ -69,8 +69,7 @@
     const value = source.trim();
     if (!value) throw new Error('Enter a number.');
 
-    const normalized = normalizeNumeric(value);
-    const parsed = parseDecimal(normalized);
+    normalizeNumeric(value);
     const exponentIndex = value.search(/[eE]/);
     const coefficient = value.slice(0, exponentIndex === -1 ? value.length : exponentIndex);
     const unsignedCoefficient = coefficient.replace(/^[+-]/, '');
@@ -128,7 +127,6 @@
       tokens.push({ char, index: leadingWhitespace + index, kind, explanation });
     }
 
-    // A coefficient consisting only of zeroes is represented by one significant zero.
     if (firstSignificant === -1) {
       const zero = tokens.find(token => token.kind === 'leading-zero');
       if (zero) {
@@ -138,7 +136,6 @@
       }
     }
 
-    void parsed;
     return {
       raw: source,
       ambiguous,
