@@ -6,120 +6,180 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      run_validation:
-        description: Run full Foundation validation for the selected ref
-        required: false
-        default: true
-        type: boolean
+
+permissions:
+  contents: read
+
+# New commits supersede old validation only within the same PR/ref.
+# Different PRs and unrelated branches never cancel each other.
+concurrency:
+  group: foundation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  validate:
+  static:
+    name: Static and catalog validation
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out exact commit
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scripts/validate-foundation.mjs
-      - name: Validate future-ready public tool catalog contract
-        run: node scripts/validate-platform-contract.mjs
-      - name: Run aspect ratio engine unit checks
-        run: node tests/aspect-ratio-engine.test.mjs
-      - name: Run time calculator engine unit checks
-        run: node tests/time-calculator-engine.test.mjs
-      - name: Run spreader calibration engine unit checks
-        run: node tests/spreader-calibration-engine.test.mjs
-      - name: Run significant-figures engine unit checks
-        run: node tests/significant-figures-engine.test.mjs
-      - name: Run mulch calculator engine unit checks
-        run: node tests/mulch-calculator-engine.test.mjs
-      - name: Run raised bed soil engine unit checks
-        run: node tests/raised-bed-soil-engine.test.mjs
-      - name: Run tea outturn engine unit checks
-        run: node tests/tea-outturn-engine.test.mjs
-      - name: Run sourdough calculator engine unit checks
-        run: node tests/sourdough-calculator-engine.test.mjs
-      - name: Validate homepage site-name SEO signals
-        run: node scripts/validate-site-name.mjs
-      - name: Install Playwright
+      - name: Run every static validator and retain each result
+        run: >-
+          node scripts/run-test-batch.mjs --timeout-ms=120000
+          scripts/validate-foundation.mjs
+          scripts/validate-platform-contract.mjs
+          scripts/validate-site-name.mjs
+        env:
+          ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
+      - name: Save static failure report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: foundation-static-failure-${{ github.run_id }}
+          path: ${{ runner.temp }}/zemtools-test-report.json
+          if-no-files-found: warn
+          retention-days: 5
+
+  unit:
+    name: Engine unit regression tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out exact commit
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run every engine suite, even after an individual failure
+        run: >-
+          node scripts/run-test-batch.mjs --timeout-ms=120000
+          tests/aspect-ratio-engine.test.mjs
+          tests/time-calculator-engine.test.mjs
+          tests/spreader-calibration-engine.test.mjs
+          tests/significant-figures-engine.test.mjs
+          tests/mulch-calculator-engine.test.mjs
+          tests/raised-bed-soil-engine.test.mjs
+          tests/tea-outturn-engine.test.mjs
+          tests/sourdough-calculator-engine.test.mjs
+          tests/run-test-batch.test.mjs
+        env:
+          ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
+      - name: Save unit failure report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: foundation-unit-failure-${{ github.run_id }}
+          path: ${{ runner.temp }}/zemtools-test-report.json
+          if-no-files-found: warn
+          retention-days: 5
+
+  browser:
+    name: Browser and responsive regression tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out exact commit
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install pinned Playwright dependency
         run: npm install --no-save --no-package-lock playwright@1.56.1
       - name: Install Chromium
         run: npx playwright install chromium
-      - name: Start local site
+      - name: Start local static site
+        shell: bash
         run: |
-          python3 -m http.server 4173 --directory . > /tmp/zemtools-http.log 2>&1 &
-          echo $! > /tmp/zemtools-http.pid
-          for i in {1..20}; do
-            if curl --silent --fail http://127.0.0.1:4173/fence-calculator/ > /dev/null; then exit 0; fi
+          set -euo pipefail
+          python3 -m http.server 4173 --directory . > "$RUNNER_TEMP/zemtools-http.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/zemtools-http.pid"
+          for i in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:4173/fence-calculator/ > /dev/null; then
+              echo "Local site is ready at http://127.0.0.1:4173"
+              exit 0
+            fi
             sleep 1
           done
-          cat /tmp/zemtools-http.log
+          cat "$RUNNER_TEMP/zemtools-http.log"
           exit 1
-      - name: Run Report a problem overlap regression tests
-        run: node tests/report-problem-layout.browser.mjs
-      - name: Run aspect ratio calculator browser regression tests
-        run: node tests/aspect-ratio-calculator.browser.mjs
-      - name: Run time calculator browser regression tests
-        run: node tests/time-calculator.browser.mjs
-      - name: Run Math & Science category browser regression tests
-        run: node tests/math-science-category.browser.mjs
-      - name: Run Home & Construction search-intent routing regression tests
-        run: node tests/home-construction-search-intent.browser.mjs
-      - name: Run sitewide responsive and Home navigation browser audit
-        run: node tests/sitewide-responsive.browser.mjs
-      - name: Run homepage search suggestions browser regression tests
-        run: node tests/home-search-suggestions.browser.mjs
-      - name: Run mobile tap-highlight browser regression tests
-        run: node tests/tap-highlight.browser.mjs
-      - name: Run wire-size calculator browser regression tests
-        timeout-minutes: 15
-        run: node tests/wire-size-calculator.browser.mjs
-      - name: Run GA4 tool-usage tracking browser tests
-        run: node tests/ga4-tool-tracking.browser.mjs
-      - name: Run SEO metadata and internal-link regression tests
-        run: node tests/seo-metadata-and-links.browser.mjs
-      - name: Run fence calculator browser regression tests
-        run: node tests/fence-calculator.browser.mjs
-      - name: Run conduit-fill calculator browser regression tests
-        run: node tests/conduit-fill-calculator.browser.mjs
-      - name: Run gravel calculator browser regression tests
-        run: node tests/gravel-calculator.browser.mjs
-      - name: Run significant-figures browser regression tests
-        run: node tests/significant-figures.browser.mjs
-      - name: Run paver edge restraint browser regression tests
-        run: node tests/paver-edge-restraint.browser.mjs
-      - name: Run deck joist blocking browser regression tests
-        run: node tests/deck-joist-blocking.browser.mjs
-      - name: Run sod staple browser regression tests
-        run: node tests/sod-staple.browser.mjs
-      - name: Run spreader calibration browser regression tests
-        run: node tests/spreader-calibration.browser.mjs
-      - name: Run mulch calculator browser regression tests
-        run: node tests/mulch-calculator.browser.mjs
-      - name: Run raised bed soil calculator browser regression tests
-        run: node tests/raised-bed-soil-calculator.browser.mjs
-      - name: Run tea outturn calculator browser regression tests
-        run: node tests/tea-outturn-calculator.browser.mjs
-      - name: Run sourdough calculator browser regression tests
-        run: node tests/sourdough-calculator.browser.mjs
-      - name: Run paint calculator browser regression tests
-        run: node tests/paint-calculator.browser.mjs
-      - name: Run business-hours calculator browser regression tests
-        run: node tests/business-hours-calculator.browser.mjs
-      - name: Run case converter browser regression tests
-        run: node tests/case-converter.browser.mjs
-      - name: Run duplicate line remover browser regression tests
-        run: node tests/duplicate-line-remover.browser.mjs
-      - name: Run find and replace browser regression tests
-        run: node tests/find-replace.browser.mjs
-      - name: Run pilot hole calculator browser regression tests
-        run: node tests/pilot-hole-calculator.browser.mjs
-      - name: Run remove line breaks browser regression tests
-        run: node tests/remove-line-breaks.browser.mjs
-      - name: Run text cleaner browser regression tests
-        run: node tests/text-cleaner.browser.mjs
-      - name: Run UUID generator browser regression tests
-        run: node tests/uuid-generator.browser.mjs
-      - name: Run word counter browser regression tests
-        run: node tests/word-counter.browser.mjs
+      - name: Run every browser suite and continue after failures/timeouts
+        run: >-
+          node scripts/run-test-batch.mjs --timeout-ms=120000
+          --timeout-override=tests/wire-size-calculator.browser.mjs=900000
+          tests/report-problem-layout.browser.mjs
+          tests/aspect-ratio-calculator.browser.mjs
+          tests/time-calculator.browser.mjs
+          tests/math-science-category.browser.mjs
+          tests/home-construction-search-intent.browser.mjs
+          tests/sitewide-responsive.browser.mjs
+          tests/home-search-suggestions.browser.mjs
+          tests/tap-highlight.browser.mjs
+          tests/wire-size-calculator.browser.mjs
+          tests/ga4-tool-tracking.browser.mjs
+          tests/seo-metadata-and-links.browser.mjs
+          tests/fence-calculator.browser.mjs
+          tests/conduit-fill-calculator.browser.mjs
+          tests/gravel-calculator.browser.mjs
+          tests/significant-figures.browser.mjs
+          tests/paver-edge-restraint.browser.mjs
+          tests/deck-joist-blocking.browser.mjs
+          tests/sod-staple.browser.mjs
+          tests/spreader-calibration.browser.mjs
+          tests/mulch-calculator.browser.mjs
+          tests/raised-bed-soil-calculator.browser.mjs
+          tests/tea-outturn-calculator.browser.mjs
+          tests/sourdough-calculator.browser.mjs
+          tests/paint-calculator.browser.mjs
+          tests/business-hours-calculator.browser.mjs
+          tests/case-converter.browser.mjs
+          tests/duplicate-line-remover.browser.mjs
+          tests/find-replace.browser.mjs
+          tests/pilot-hole-calculator.browser.mjs
+          tests/remove-line-breaks.browser.mjs
+          tests/text-cleaner.browser.mjs
+          tests/uuid-generator.browser.mjs
+          tests/word-counter.browser.mjs
+        env:
+          BASE_URL: http://127.0.0.1:4173
+          ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
+      - name: Save browser failure report and server log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: foundation-browser-failure-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/zemtools-test-report.json
+            ${{ runner.temp }}/zemtools-http.log
+          if-no-files-found: warn
+          retention-days: 5
+
+  # Keep the historical job ID `validate` stable for branch protection.
+  # It runs even if a lane fails, is skipped, or is cancelled.
+  validate:
+    name: validate
+    if: ${{ always() }}
+    needs: [static, unit, browser]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Require every validation lane to succeed
+        env:
+          STATIC_RESULT: ${{ needs.static.result }}
+          UNIT_RESULT: ${{ needs.unit.result }}
+          BROWSER_RESULT: ${{ needs.browser.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'Static: %s\nUnit: %s\nBrowser: %s\n' "$STATIC_RESULT" "$UNIT_RESULT" "$BROWSER_RESULT"
+          if [[ "$STATIC_RESULT" != "success" || "$UNIT_RESULT" != "success" || "$BROWSER_RESULT" != "success" ]]; then
+            echo "Foundation validation blocked: one or more mandatory lanes did not succeed."
+            exit 1
+          fi
+          echo "All mandatory Foundation validation lanes passed."

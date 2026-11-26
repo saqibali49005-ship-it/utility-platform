@@ -11,8 +11,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: zemtools-live-smoke
-  cancel-in-progress: true
+  group: zemtools-live-smoke-${{ github.ref }}
+  cancel-in-progress: false
+  queue: max
 
 jobs:
   smoke-test:
