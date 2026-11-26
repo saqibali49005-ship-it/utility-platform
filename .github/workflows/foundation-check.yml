@@ -29,11 +29,12 @@ jobs:
         with:
           node-version: 20
       - name: Run every static validator and retain each result
-        run: >-
-          node scripts/run-test-batch.mjs --timeout-ms=120000
-          scripts/validate-foundation.mjs
-          scripts/validate-platform-contract.mjs
-          scripts/validate-site-name.mjs
+        run: |
+          set -euo pipefail
+          node scripts/run-test-batch.mjs --timeout-ms=120000 \
+            scripts/validate-foundation.mjs \
+            scripts/validate-platform-contract.mjs \
+            scripts/validate-site-name.mjs
         env:
           ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
       - name: Save static failure report
@@ -57,17 +58,18 @@ jobs:
         with:
           node-version: 20
       - name: Run every engine suite, even after an individual failure
-        run: >-
-          node scripts/run-test-batch.mjs --timeout-ms=120000
-          tests/aspect-ratio-engine.test.mjs
-          tests/time-calculator-engine.test.mjs
-          tests/spreader-calibration-engine.test.mjs
-          tests/significant-figures-engine.test.mjs
-          tests/mulch-calculator-engine.test.mjs
-          tests/raised-bed-soil-engine.test.mjs
-          tests/tea-outturn-engine.test.mjs
-          tests/sourdough-calculator-engine.test.mjs
-          tests/run-test-batch.test.mjs
+        run: |
+          set -euo pipefail
+          node scripts/run-test-batch.mjs --timeout-ms=120000 \
+            tests/aspect-ratio-engine.test.mjs \
+            tests/time-calculator-engine.test.mjs \
+            tests/spreader-calibration-engine.test.mjs \
+            tests/significant-figures-engine.test.mjs \
+            tests/mulch-calculator-engine.test.mjs \
+            tests/raised-bed-soil-engine.test.mjs \
+            tests/tea-outturn-engine.test.mjs \
+            tests/sourdough-calculator-engine.test.mjs \
+            tests/run-test-batch.test.mjs
         env:
           ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
       - name: Save unit failure report
@@ -159,32 +161,20 @@ jobs:
 
       - name: Run site browser batch and continue after failures/timeouts
 
-        run: >-
-
-          node scripts/run-test-batch.mjs --timeout-ms=120000
-
-          tests/report-problem-layout.browser.mjs
-
-          tests/aspect-ratio-calculator.browser.mjs
-
-          tests/time-calculator.browser.mjs
-
-          tests/math-science-category.browser.mjs
-
-          tests/home-construction-search-intent.browser.mjs
-
-          tests/sitewide-responsive.browser.mjs
-
-          tests/home-search-suggestions.browser.mjs
-
-          tests/tap-highlight.browser.mjs
-
-          tests/wire-size-calculator.browser.mjs
-
-          tests/ga4-tool-tracking.browser.mjs
-
-          tests/seo-metadata-and-links.browser.mjs
-
+        run: |
+          set -euo pipefail
+          node scripts/run-test-batch.mjs --timeout-ms=120000 \
+            tests/report-problem-layout.browser.mjs \
+            tests/aspect-ratio-calculator.browser.mjs \
+            tests/time-calculator.browser.mjs \
+            tests/math-science-category.browser.mjs \
+            tests/home-construction-search-intent.browser.mjs \
+            tests/sitewide-responsive.browser.mjs \
+            tests/home-search-suggestions.browser.mjs \
+            tests/tap-highlight.browser.mjs \
+            tests/wire-size-calculator.browser.mjs \
+            tests/ga4-tool-tracking.browser.mjs \
+            tests/seo-metadata-and-links.browser.mjs
         env:
 
           BASE_URL: http://127.0.0.1:4173
@@ -275,40 +265,23 @@ jobs:
 
       - name: Run calculators browser batch and continue after failures/timeouts
 
-        run: >-
-
-          node scripts/run-test-batch.mjs --timeout-ms=120000
-
-          --timeout-override=tests/wire-size-calculator.browser.mjs=900000
-
-          tests/fence-calculator.browser.mjs
-
-          tests/conduit-fill-calculator.browser.mjs
-
-          tests/gravel-calculator.browser.mjs
-
-          tests/significant-figures.browser.mjs
-
-          tests/paver-edge-restraint.browser.mjs
-
-          tests/deck-joist-blocking.browser.mjs
-
-          tests/sod-staple.browser.mjs
-
-          tests/spreader-calibration.browser.mjs
-
-          tests/mulch-calculator.browser.mjs
-
-          tests/raised-bed-soil-calculator.browser.mjs
-
-          tests/tea-outturn-calculator.browser.mjs
-
-          tests/sourdough-calculator.browser.mjs
-
-          tests/paint-calculator.browser.mjs
-
-          tests/business-hours-calculator.browser.mjs
-
+        run: |
+          set -euo pipefail
+          node scripts/run-test-batch.mjs --timeout-ms=120000 --timeout-override=tests/wire-size-calculator.browser.mjs=900000 \
+            tests/fence-calculator.browser.mjs \
+            tests/conduit-fill-calculator.browser.mjs \
+            tests/gravel-calculator.browser.mjs \
+            tests/significant-figures.browser.mjs \
+            tests/paver-edge-restraint.browser.mjs \
+            tests/deck-joist-blocking.browser.mjs \
+            tests/sod-staple.browser.mjs \
+            tests/spreader-calibration.browser.mjs \
+            tests/mulch-calculator.browser.mjs \
+            tests/raised-bed-soil-calculator.browser.mjs \
+            tests/tea-outturn-calculator.browser.mjs \
+            tests/sourdough-calculator.browser.mjs \
+            tests/paint-calculator.browser.mjs \
+            tests/business-hours-calculator.browser.mjs
         env:
 
           BASE_URL: http://127.0.0.1:4173
@@ -399,26 +372,17 @@ jobs:
 
       - name: Run tools browser batch and continue after failures/timeouts
 
-        run: >-
-
-          node scripts/run-test-batch.mjs --timeout-ms=120000
-
-          tests/case-converter.browser.mjs
-
-          tests/duplicate-line-remover.browser.mjs
-
-          tests/find-replace.browser.mjs
-
-          tests/pilot-hole-calculator.browser.mjs
-
-          tests/remove-line-breaks.browser.mjs
-
-          tests/text-cleaner.browser.mjs
-
-          tests/uuid-generator.browser.mjs
-
-          tests/word-counter.browser.mjs
-
+        run: |
+          set -euo pipefail
+          node scripts/run-test-batch.mjs --timeout-ms=120000 \
+            tests/case-converter.browser.mjs \
+            tests/duplicate-line-remover.browser.mjs \
+            tests/find-replace.browser.mjs \
+            tests/pilot-hole-calculator.browser.mjs \
+            tests/remove-line-breaks.browser.mjs \
+            tests/text-cleaner.browser.mjs \
+            tests/uuid-generator.browser.mjs \
+            tests/word-counter.browser.mjs
         env:
 
           BASE_URL: http://127.0.0.1:4173
