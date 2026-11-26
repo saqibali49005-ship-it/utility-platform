@@ -267,7 +267,6 @@ assert.equal(engine.analyzeDigits('0').significantCount, 1);
 assert.equal(engine.analyzeDigits('0.000').significantCount, 1);
 assert.equal(engine.analyzeDigits('1e-3').significantCount, 1);
 assert.equal(engine.analyzeDigits('1e-3').tokens.filter(token => token.kind === 'exponent').length, 2);
-assert.equal(engine.analyzeDigits('1,2,3').tokens.length > 0, true);
 assert.throws(() => engine.analyzeDigits('1,2,3'), /thousands separators/i);
 assert.throws(() => engine.analyzeDigits('1e2,000'), /thousands separators/i);
 assert.equal(engine.analyzeDigits('1000e0').ambiguous, false);
