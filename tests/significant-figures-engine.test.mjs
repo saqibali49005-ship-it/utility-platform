@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-require('../vendor/decimal-10.6.0.js');
+const Decimal = require('../vendor/decimal-10.6.0.js');
 const engine = require('../significant-figures-engine.js');
 
 assert.equal(engine.normalizeNumeric(' 1,234.50 '), '1234.50');
@@ -11,7 +11,6 @@ assert.equal(engine.significantCount('1.20e3'), 3);
 assert.equal(engine.significantCount('0'), 1);
 assert.equal(engine.roundToSig('9.996', 3), '1.00e+1');
 assert.equal(engine.formatForSig('10', 2), '1.0e+1');
-
 assert.equal(engine.roundToSig('1e-200', 2), '1.0e-200');
 
 assert.deepEqual(engine.calculate('count', { number: '0.004560' }), {
@@ -33,7 +32,6 @@ assert.equal(engine.calculate('multiply', { expression: '1 ÷ 0' }).error, 'Divi
 assert.equal(engine.calculate('round', { number: '5', target: '101' }).ok, false);
 assert.equal(engine.calculate('count', { number: '' }).error, 'Enter a number.');
 
-
 assert.equal(engine.execute({ operation: 'count', params: { number: '0.004560' } }).data.value, '4');
 assert.equal(engine.execute({ operation: 'add', params: { expression: '12.11 + 18.0' } }).data.value, '30.1');
 assert.equal(engine.execute({ operation: 'multiply', params: { expression: '2.50 × 4.0' } }).data.value, '1.0e+1');
@@ -41,16 +39,13 @@ assert.equal(engine.execute({ operation: 'round', params: { number: '9.996', tar
 assert.equal(engine.execute({ operation: 'divide' }).error.code, 'INVALID_INPUT');
 assert.equal(engine.contractVersion, 1);
 
-
-/* Exact-decimal regression contract — add before any engine implementation. */
+/* Half-up ties, including negative values and IEEE-754-sensitive decimal literals. */
 assert.equal(engine.roundToSig('1.25', 2), '1.3');
 assert.equal(engine.roundToSig('-1.25', 2), '-1.3');
 assert.equal(engine.roundToSig('2.675', 3), '2.68');
 assert.equal(engine.roundToSig('1.005', 3), '1.01');
-assert.equal(engine.roundToSig('9.996', 3), '1.00e+1');
 
-
-// Carry across powers of ten retains scientific notation for the requested SF output.
+/* Carry and notation retain the requested number of significant digits. */
 assert.equal(engine.roundToSig('9.996', 3), '1.00e+1');
 assert.equal(engine.roundToSig('99.96', 3), '1.00e+2');
 assert.equal(engine.roundToSig('123.45', 3), '123');
@@ -66,11 +61,41 @@ assert.equal(engine.calculate('count', { number: '1,234.50' }).value, '6');
 assert.equal(engine.calculate('count', { number: '1,2,3.4' }).ok, false);
 assert.equal(engine.calculate('count', { number: '12,34' }).ok, false);
 
-/* Full-precision output must be exact for terminating decimal arithmetic. */
+/* Grouped operands use the same strict thousands-separator rules as standalone input. */
+assert.equal(engine.calculate('add', { expression: '1,234.50 + 20.0' }).fullPrecision, '1254.50');
+assert.equal(engine.calculate('add', { expression: '1,234.50 + 20.0' }).value, '1254.5');
+assert.equal(engine.calculate('multiply', { expression: '1,234.50 × 2.0' }).value, '2.5e+3');
+assert.equal(engine.calculate('multiply', { expression: '-1,234.50 × +2.0' }).value, '-2.5e+3');
+assert.equal(engine.calculate('add', { expression: '1,234.50e+2 + 20.0' }).fullPrecision, '123470');
+assert.equal(engine.calculate('add', { expression: '1,2,3.4 + 5.0' }).ok, false);
+assert.equal(engine.calculate('add', { expression: '12,34 + 5.0' }).ok, false);
+assert.equal(engine.calculate('add', { expression: '1234,567 + 5.0' }).ok, false);
+assert.equal(engine.calculate('add', { expression: '1e1,000 + 5.0' }).ok, false);
+
+/* Full precision is exact for terminating arithmetic and explicitly capped for recurring division. */
 assert.equal(engine.calculate('add', { expression: '100.0 - 99.9' }).fullPrecision, '0.1');
 assert.equal(engine.calculate('add', { expression: '12.11 + 18.0' }).fullPrecision, '30.11');
 assert.equal(engine.calculate('multiply', { expression: '2.50 × 4.0' }).fullPrecision, '10');
 assert.equal(engine.calculate('multiply', { expression: '6.0 ÷ 2.0' }).fullPrecision, '3');
-assert.equal(engine.calculate('multiply', { expression: '1 ÷ 3' }).fullPrecisionLabel, 'Calculator precision (40 significant digits)');
+assert.equal(engine.calculate('multiply', { expression: '1 ÷ 2' }).fullPrecision, '0.5');
+assert.equal(engine.calculate('multiply', { expression: '1 ÷ 2' }).fullPrecisionLabel, 'Exact decimal result');
+const recurringDivision = engine.calculate('multiply', { expression: '1 ÷ 7' });
+assert.equal(recurringDivision.fullPrecisionLabel, 'Calculator precision (40 significant digits)');
+assert.equal(recurringDivision.fullPrecision.replace(/[^0-9]/g, '').length, 40);
+assert.equal(engine.calculate('multiply', { expression: '-1 ÷ 7' }).fullPrecisionLabel, 'Calculator precision (40 significant digits)');
+
+/* Cloned arithmetic configuration remains independent from later changes to the vendor default. */
+const vendorPrecision = Decimal.precision;
+const vendorRounding = Decimal.rounding;
+try {
+  Decimal.set({ precision: 3, rounding: Decimal.ROUND_DOWN });
+  const isolatedRecurringDivision = engine.calculate('multiply', { expression: '1 ÷ 7' });
+  assert.equal(isolatedRecurringDivision.fullPrecisionLabel, 'Calculator precision (40 significant digits)');
+  assert.equal(isolatedRecurringDivision.fullPrecision.replace(/[^0-9]/g, '').length, 40);
+  const narrowClone = Decimal.clone({ precision: 3, rounding: Decimal.ROUND_HALF_UP });
+  assert.equal(new narrowClone(1).dividedBy(7).toString(), '0.143');
+} finally {
+  Decimal.set({ precision: vendorPrecision, rounding: vendorRounding });
+}
 
 console.log('Significant-figures engine unit checks: passed.');
