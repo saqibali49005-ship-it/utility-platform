@@ -68,3 +68,14 @@ Every task must end with a verified handoff or a named blocker and next action. 
 - [ ] Dropbox Master Plan and canonical project log are reconciled with the active workflow.
 
 **Product work gate:** Do not resume Significant Figures or any other calculator/page improvement until every activation item is verified. Merging workflow code alone does not establish GitHub account-level protection.
+
+## Follow-up finding from first exact-head CI run
+
+- Static/catalog validation and unit regression lanes passed. Cloudflare Wrangler config validation, isolated preview deployment, all seven route HTTP checks, and all eight configured preview browser runs passed. Production deploy and cleanup jobs were skipped as intended.
+- The local full-site browser lane remained in progress after starting 34 browser test scripts sequentially in one job. Its run metadata continued reporting the same active step and no step-level failure, but the connector did not expose a usable log/artifact; do not infer a hang or an assertion failure without logs.
+- This reveals a time-to-feedback bottleneck rather than a proven test bug. The workflow needs separate browser batches by functional area (e.g., core navigation/responsive, calculators, content/text tools) with explicit per-batch timeout and batch summaries. Each batch can continue after individual test failures while the independent batches run concurrently. The final `validate` gate must require all browser batches and other lanes to succeed.
+- A browser suite that exceeds its per-test timeout is terminated/reported and later tests continue. A hard GitHub job timeout still ends the job and cannot be bypassed by an in-step runner; keep batch runtime comfortably below job timeout and split workload before raising job limits.
+- Do not commit a job split until the current run result/logs are available or the revised grouping and timeouts have been locally validated. Keep PR draft. This checkpoint records the required design correction; it does not claim the current browser lane passed.
+- Main-branch protection and production environment reviewers remain unverified because the connected GitHub integration lacks the required administration permission. Rulesets API returned an empty list. User must configure required PR review and the stable `validate` check on `main`, and required reviewers on environment `production`, via GitHub settings before workflow activation.
+- Wolfram reliability resources support modelling a system as series/parallel components and using fault trees / component importance; however no measured failure-rate sample exists for ZemTools, so no numeric reliability percentage is asserted. Wolfram Testing Framework documentation emphasizes test-event monitoring and reporting. Context7's official GitHub Actions docs confirm final `always()` gates and concurrency queue semantics; queue size/throughput remains controlled by GitHub, not by project code.
+
