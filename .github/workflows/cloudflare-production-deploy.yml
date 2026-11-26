@@ -75,10 +75,10 @@ jobs:
           set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN"
           if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::Set CLOUDFLARE_ACCOUNT_ID as a repository variable or secret."; exit 1; fi
-          npx --yes wrangler@4.135.0 pages deploy .pages-preview-dist \
+          npx --yes wrangler@4.135.0 pages deploy . \
+            --cwd .pages-preview-dist \
             --project-name zemtools-public-preview \
             --branch "$PREVIEW_BRANCH" \
-            --config wrangler.pages-preview.toml \
             --commit-hash "$GITHUB_SHA" \
             --commit-message "$PR_TITLE" \
             --commit-dirty=true
