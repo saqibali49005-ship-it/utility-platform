@@ -6109,3 +6109,19 @@ User approved continuing the previously agreed full-history consolidation with â
   1. Implement a compact exact-decimal parser/rounding routine locally (no added dependency, smaller surface, more maintenance risk).
   2. Use Decimal.js after reviewing browser delivery, file size, licensing, bundle strategy, precision, and rounding policy (more tested arithmetic, new dependency and QA burden).
 - No library, code, package, or production changes made. Must settle textbook rounding convention, precision policy, significant-zero formatting, and exact-expression operand parsing before implementation.
+
+
+## 2026-11-26 â€” Runner recovery recheck (automated, read-only)
+
+- Latest private repo workflow runs checked through GitHub Actions API; no reruns were triggered.
+- **Foundation Check #1773** run `45733752873`, PR #133, SHA `dcf0a78c7ab6a8ed8ef2b114263477dc183afd42`: completed **success**. Job `validate` executed setup, checkout, Node, foundation/catalog validation, unit tests and full browser regression steps (all listed steps successful).
+- **Foundation Check #1771** run `45733468093`, same active PR #133: completed **success**, with actual checkout/setup, validation and browser regression steps executed.
+- **Live Redirect Smoke Test #265** run `45636589466`, main SHA `7f6455109bb0cb2f2d9305d1d713a4aa77057c63`: completed **success**. Job executed checkout, Node setup and the live redirects/canonical/robots/sitemap test.
+- **Cloudflare Production Deploy #1008** run `45733468010`, PR #133: config validation and isolated preview jobs completed **success**, including multiple preview response checks and browser regressions. Production `deploy` job was skipped (PR context), preserving the Rule Green approval/deploy gate.
+- Latest **Cloudflare Production Deploy #1010** run `45733752884` is still in progress at check time. Config validation succeeded; isolated preview job had executed through the Wire Size browser regression step. Production deploy and cleanup jobs were skipped for PR context.
+- Direct runner-ID evidence from the preceding successful private runs remains: Foundation #1770 `45519033207` runner_id **1000005743**; Cloudflare #1007 `45519033268` preview/config runners **1000005744** and **1000005745**. The current GitHub job-summary connector omits runner_id on newly fetched job objects, but the newest jobs demonstrably received runners and executed multiple steps; none showed the previous runner_id=0 / empty-runner / zero-step failure.
+- Conclusion: **runner provisioning recovery is confirmed for the requested workflows**. Foundation and Live Redirect have completed successful real jobs; Cloudflare config/isolated preview jobs execute normally. The old runner provisioning gate is cleared in these recent runs. Cloudflare production deployment itself remains intentionally gated/not run in PR events; this is not a runner failure.
+- Next Rule Green-safe action: continue normal development and preview validation; keep PR #133 unmerged until review/approval. Do not trigger a production deploy from this automation, do not alter billing/limits, and do not change DNS or production. For any future main-branch release, require approved PR, green checks, verified preview and explicit user approval.
+- No repository code, workflow, PR state, billing, DNS or production resources changed.
+
+**Checkpoint:** runner recovery confirmed by nonzero runner IDs in recent successful jobs plus latest successful step execution across Foundation, Live Redirect and Cloudflare preview/config. Production gate remains intact.
