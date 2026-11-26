@@ -33,3 +33,13 @@
 - Context7 documentation review confirmed Playwright browser binaries must be explicitly installed in CI for the Node package; Wolfram reference material confirmed the ordinary significant-digit rules (leading zeros excluded, interior zeros and decimal trailing zeros included, integer trailing zeros conventionally not counted absent stated precision). The user-approved UI spec intentionally labels such integer trailing zeros ambiguous rather than guessing.
 - PR #136 remains draft/open/unmerged. PR #135 remains the stacked dependency. Production, DNS, and the canonical `docs/ZEMTOOLS_PROJECT_LOG.md` remain untouched.
 - Next gate: user/repo maintainer must enable a usable CI run or execute the two focused Node/Playwright commands plus Foundation Check in a repository checkout. Do not mark implementation complete or merge until these pass and preview is visually checked.
+
+
+## Latest continuation — 2026-11-27
+- Rechecked PR #136: open, draft, unmerged, mergeable; base remains PR #135's branch, head remains `feature/sigfig-explanation-plan-2026-11-27`.
+- Latest head after workflow cleanup is `ab7109efe23af17b7f14ad41e322f2c74f0440e3`; modified files remain limited to the Significant Figures feature plus its Foundation Check workflow and documentation.
+- Foundation Check still contains `workflow_dispatch` and the Significant Figures engine/browser test steps. The temporary RED diagnostic test step is no longer present.
+- Available GitHub integration exposes run retrieval and rerun actions, but no workflow-dispatch/start action. The commit currently has no GitHub workflow runs and no combined status checks.
+- Cloudflare preview deployment at earlier feature commit `39fe90b948982f91d70f95a09a9d4f3011c3c559` was successful. Automated requests to both the alias and deployment URL return a tool-environment access-denial 403 ("requests ... are not allowed"), so this is not evidence of a Cloudflare application error. No visual browser check has been made.
+- Node/Playwright/Foundation validation remain not executed: no repository checkout or authorized browser access is available in this environment. Do not claim tests pass.
+- No source/page changes made in this continuation. No main push, merge, production deploy, DNS change, locked calculator edit, or canonical project log edit.
