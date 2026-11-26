@@ -6226,3 +6226,11 @@ User approved continuing the previously agreed full-history consolidation with â
 - That first successful upload's GitHub job was cancelled by a later PR commit before the URL/robots/browser verification steps completed. Therefore it is not yet a fully green end-to-end workflow run.
 - Wrangler initially auto-detected the legacy Worker wrangler.jsonc and warned it was not a Pages config. The workflow is corrected to explicitly pass the dedicated wrangler.pages-preview.toml and mark the generated artifact as dirty metadata. The next exact-head run must confirm the warning is gone and complete all preview checks.
 - Cloudflare API read-only checks show the live Pages production deployment remains on main at its previous commit, and the legacy Worker deployment list has no PR #137 commit. No production deployment, DNS/domain change, merge, or main update occurred.
+
+
+### Wrangler Pages config isolation correction â€” 27 Nov 2026
+
+- The exact-head preview job identified a Wrangler CLI constraint: Pages does not support a custom path for its Wrangler configuration file. The attempt with --config wrangler.pages-preview.toml failed before uploading.
+- Removed that unsupported config file and changed the Pages command to run with --cwd .pages-preview-dist and upload directory ".". This isolates Wrangler's config discovery from the repository-root wrangler.jsonc used by the legacy Worker path; no Worker config is edited.
+- Removed the now-unused config exclusion from .assetsignore and updated the deployment architecture note.
+- The earlier Direct Upload was successful in the isolated Pages preview project, but the full HTTP/noindex/browser verification is still pending after this command correction. Production remains untouched.
