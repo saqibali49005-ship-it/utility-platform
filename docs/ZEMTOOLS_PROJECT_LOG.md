@@ -6153,3 +6153,9 @@ User approved continuing the previously agreed full-history consolidation with â
 - The split change is committed to the workflow-only PR branch but has not yet been validated by a new GitHub Actions run. This is proposed implementation, not a completed CI verification.
 - User's rule remains: no calculator, page, content, SEO or UI improvements until the workflow foundation is fully verified and approved. Keep PR #137 draft; no merge, production dispatch, main/DNS/live Cloudflare changes or locked-page edits.
 
+## Final gate dependency correction â€” 27 Nov 2026
+
+- Static code inspection found a gap introduced by the browser-lane split: the final `validate` job depended on all split lanes but still read the deleted `needs.browser.result` context. Its gate logic is being changed to explicitly require success for static, unit, browser setup, site, calculator and text/tool lanes.
+- This is a source-level logic fix; recent zero-job workflow push failures do not test it. Exact-head PR CI must execute every lane and the final gate before activation.
+- Product work remains paused; PR #137 stays draft and unmerged. No main, production, DNS, locked page or calculator source changed.
+
