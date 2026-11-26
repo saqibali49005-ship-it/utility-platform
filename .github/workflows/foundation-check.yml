@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      run_validation:
+        description: Run full Foundation validation for the selected ref
+        required: false
+        default: true
+        type: boolean
 
 jobs:
   validate:
