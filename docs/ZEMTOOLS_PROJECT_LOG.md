@@ -6170,3 +6170,11 @@ User approved continuing the previously agreed full-history consolidation with â
 - Administration permissions remain unavailable to the connected GitHub integration: branch-protection endpoint returned 403, and repository rulesets list returned `[]`. Required `main` branch PR-review / `validate` check and `production` environment reviewers are still unverified. User must verify these in GitHub repository Settings.
 - No further push/retry was issued after this check, to avoid generating additional noise without new diagnostic evidence. No source calculator/page files, main, DNS, production or Cloudflare live resources were changed.
 
+
+## Browser lane duplicate removal â€” 27 Nov 2026
+
+- Exact-head CI run #1789 confirmed the command argument fix: static/catalog PASS, engine/unit PASS, Playwright setup PASS, calculator browser lane PASS, and text/developer browser lane PASS. The sitewide lane failed only because the Wire Size browser regression timed out at the 120-second batch default.
+- Wire Size regression appeared in both the sitewide lane and calculator lane in parallel. The calculator lane's same test passed; the sitewide copy ran concurrently and ended after 32 checks with a Playwright click waiting on an unstable element. Subsequent closed-page messages were caused by timeout process termination.
+- Removed the duplicate `tests/wire-size-calculator.browser.mjs` from the sitewide lane. It remains only in calculator lane, where the 15-minute override already exists. This is workflow-only. Locked calculator source and test files remain unchanged.
+- New head: `e3ddb754d58ca397c39740e37b18d9a62e14b712`. PR #137 remains draft/open/unmerged. The latest head's CI run is not yet available from GitHub's commit-run endpoint; do not mark this fix CI-verified until run #1790 or another exact-head run completes.
+- No page, calculator, SEO content, main, production, DNS, live Cloudflare resource, secret, or billing change.
