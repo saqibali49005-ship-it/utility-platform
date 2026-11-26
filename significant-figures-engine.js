@@ -93,12 +93,9 @@
   function parseExpression(expression, allowedOperators) {
     const cleaned = String(expression == null ? '' : expression).trim()
       .replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
-    const grouped = String.raw`\\d{1,3}(?:,\\d{3})+`;
-    const plain = String.raw`\\d+`;
-    const mantissa = String.raw`(?:${grouped}|${plain})(?:\\.\\d*)?|\\.\\d+`;
-    const token = String.raw`[+-]?(?:${mantissa})(?:[eE][+-]?\\d+)?`;
-    const expressionPattern = new RegExp('^\\\\s*(' + token + ')\\\\s*([+*/-])\\\\s*(' + token + ')\\\\s*$');
-    const match = cleaned.match(expressionPattern);
+    const token = '[+-]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\\.[0-9]*)?(?:[eE][+-]?[0-9]+)?|[+-]?\\.[0-9]+(?:[eE][+-]?[0-9]+)?';
+    const pattern = new RegExp('^\\s*(' + token + ')\\s*([+*/-])\\s*(' + token + ')\\s*$');
+    const match = cleaned.match(pattern);
     if (!match || !allowedOperators.includes(match[2])) {
       throw new Error('Enter a valid expression with two numbers and a supported operator.');
     }

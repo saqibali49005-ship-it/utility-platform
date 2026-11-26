@@ -6163,3 +6163,12 @@ User approved continuing the previously agreed full-history consolidation with �
 - Wolfram arithmetic checks: 1,234.50 × 2.0 = 2469; 1,234.50e2 + 20.0 = 123470; 100.0 − 99.9 = 0.1; 1/2 = 0.5; 1/7 repeats with period 6.
 - PR #135 remains draft/open/unmerged. No merge, production deployment, DNS edit, live-site change, or locked calculator change was performed.
 - Validation remains pending: a Cloudflare build result is not unit/browser test evidence.
+
+## Final parser source correction checkpoint — 2026-11-26
+
+- Simplified the grouped-expression token grammar to a direct RegExp string using ASCII digit classes, preserving comma-grouped integer mantissas and optional fraction/exponent components.
+- Re-read the generated source to validate escaping; expression token grammar no longer relies on nested String.raw template fragments.
+- Added dedicated grouped-expression and malformed exponent assertions to the normal engine test suite.
+- The normalization regex uses a single source backslash for digit classes and rejects commas after the exponent marker.
+- CI state is not yet green: the linked check list currently shows Cloudflare Pages preview build only; no Foundation Check run is associated with the current head. Do not infer test success.
+- Production/live site, DNS, locked calculators and PR merge remain untouched; PR stays draft.
