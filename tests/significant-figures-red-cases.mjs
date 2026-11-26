@@ -40,22 +40,36 @@ assert.equal(engine.contractVersion, 1);
 
 
 
-const checks=[];
-try { assert.equal(engine.roundToSig('1.25', 2), '1.3');; checks.push({index:1,pass:true}); } catch (error) { checks.push({index:1,pass:false,message:error.message}); }
-try { assert.equal(engine.roundToSig('-1.25', 2), '-1.3');; checks.push({index:2,pass:true}); } catch (error) { checks.push({index:2,pass:false,message:error.message}); }
-try { assert.equal(engine.roundToSig('2.675', 3), '2.68');; checks.push({index:3,pass:true}); } catch (error) { checks.push({index:3,pass:false,message:error.message}); }
-try { assert.equal(engine.roundToSig('1.005', 3), '1.01');; checks.push({index:4,pass:true}); } catch (error) { checks.push({index:4,pass:false,message:error.message}); }
-try { assert.equal(engine.roundToSig('9.996', 3), '1.00e+1');; checks.push({index:5,pass:true}); } catch (error) { checks.push({index:5,pass:false,message:error.message}); }
-try { assert.equal(engine.significantCount('1200.'), 4);; checks.push({index:6,pass:true}); } catch (error) { checks.push({index:6,pass:false,message:error.message}); }
-try { assert.equal(engine.significantCount('1.200e3'), 4);; checks.push({index:7,pass:true}); } catch (error) { checks.push({index:7,pass:false,message:error.message}); }
-try { assert.throws(() => engine.roundToSig('1200', 2), /ambiguous/i);; checks.push({index:8,pass:true}); } catch (error) { checks.push({index:8,pass:false,message:error.message}); }
-try { assert.equal(engine.calculate('count', { number: '1200' }).ok, false);; checks.push({index:9,pass:true}); } catch (error) { checks.push({index:9,pass:false,message:error.message}); }
-try { assert.equal(engine.calculate('count', { number: '1,234.50' }).value, '6');; checks.push({index:10,pass:true}); } catch (error) { checks.push({index:10,pass:false,message:error.message}); }
-try { assert.equal(engine.calculate('count', { number: '1,2,3.4' }).ok, false);; checks.push({index:11,pass:true}); } catch (error) { checks.push({index:11,pass:false,message:error.message}); }
-try { assert.equal(engine.calculate('count', { number: '12,34' }).ok, false);; checks.push({index:12,pass:true}); } catch (error) { checks.push({index:12,pass:false,message:error.message}); }
-try { assert.equal(engine.calculate('add', { expression: '100.0 - 99.9' }).fullPrecision, '0.1');; checks.push({index:13,pass:true}); } catch (error) { checks.push({index:13,pass:false,message:error.message}); }
-try { assert.equal(engine.calculate('add', { expression: '12.11 + 18.0' }).fullPrecision, '30.11');; checks.push({index:14,pass:true}); } catch (error) { checks.push({index:14,pass:false,message:error.message}); }
-try { assert.equal(engine.calculate('multiply', { expression: '2.50 × 4.0' }).fullPrecision, '10');; checks.push({index:15,pass:true}); } catch (error) { checks.push({index:15,pass:false,message:error.message}); }
-try { assert.equal(engine.calculate('multiply', { expression: '6.0 ÷ 2.0' }).fullPrecision, '3');; checks.push({index:16,pass:true}); } catch (error) { checks.push({index:16,pass:false,message:error.message}); }
-try { assert.equal(engine.calculate('multiply', { expression: '1 ÷ 3' }).fullPrecisionLabel, 'Calculator precision (40 significant digits)');; checks.push({index:17,pass:true}); } catch (error) { checks.push({index:17,pass:false,message:error.message}); }
-console.log(JSON.stringify(checks,null,2));
+const checks = [];
+function check(name, fn) {
+  try {
+    fn();
+    checks.push({ name, pass: true });
+  } catch (error) {
+    checks.push({ name, pass: false, message: error.message });
+  }
+}
+check('positive half-up tie', () => assert.equal(engine.roundToSig('1.25', 2), '1.3'));
+check('negative half-up tie', () => assert.equal(engine.roundToSig('-1.25', 2), '-1.3'));
+check('decimal tie 2.675', () => assert.equal(engine.roundToSig('2.675', 3), '2.68'));
+check('decimal tie 1.005', () => assert.equal(engine.roundToSig('1.005', 3), '1.01'));
+check('carry rounding', () => assert.equal(engine.roundToSig('9.996', 3), '1.00e+1'));
+check('ambiguous integer rejected', () => assert.throws(() => engine.roundToSig('1200', 2), /ambiguous/i));
+check('valid grouped addition', () => assert.equal(engine.calculate('add', { expression: '1,234.50 + 20.0' }).fullPrecision, '1254.50'));
+check('valid grouped multiplication', () => assert.equal(engine.calculate('multiply', { expression: '1,234.50 × 2.0' }).value, '2.5e+3'));
+check('malformed grouping rejected', () => assert.equal(engine.calculate('add', { expression: '1,2,3.4 + 5.0' }).ok, false));
+check('exponent comma rejected', () => assert.equal(engine.calculate('add', { expression: '1e1,000 + 5.0' }).ok, false));
+check('terminating division exact', () => assert.equal(engine.calculate('multiply', { expression: '1 ÷ 2' }).fullPrecisionLabel, 'Exact decimal result'));
+check('repeating division labelled', () => {
+  const result = engine.calculate('multiply', { expression: '1 ÷ 7' });
+  assert.equal(result.fullPrecisionLabel, 'Calculator precision (40 significant digits)');
+  assert.equal(result.fullPrecision.replace(/[^0-9]/g, '').length, 40);
+});
+console.log(JSON.stringify(checks, null, 2));
+const failures = checks.filter((item) => !item.pass);
+if (failures.length) {
+  console.error(`Significant-figures diagnostic checks failed: ${failures.length}/${checks.length}`);
+  process.exitCode = 1;
+} else {
+  console.log(`Significant-figures diagnostic checks passed: ${checks.length}/${checks.length}`);
+}

@@ -20,10 +20,14 @@
     const raw = String(value == null ? '' : value).trim();
     if (!raw) return '';
     const unsigned = raw.replace(/^[+-]/, '');
-    const mantissa = unsigned.split(/e/i)[0];
+    const parts = unsigned.split(/e/i);
+    if (parts.length > 2 || (parts.length === 2 && parts[1].includes(','))) {
+      throw new Error('Use commas only as valid three-digit thousands separators.');
+    }
+    const mantissa = parts[0];
     if (mantissa.includes(',')) {
-      const parts = mantissa.split('.');
-      if (parts.length > 2 || !/^\d{1,3}(?:,\d{3})+$/.test(parts[0]) || (parts[1] && parts[1].includes(','))) {
+      const groups = mantissa.split('.');
+      if (groups.length > 2 || !/^\\d{1,3}(?:,\\d{3})+$/.test(groups[0])) {
         throw new Error('Use commas only as valid three-digit thousands separators.');
       }
     }
@@ -89,8 +93,11 @@
   function parseExpression(expression, allowedOperators) {
     const cleaned = String(expression == null ? '' : expression).trim()
       .replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
-    const token = String.raw`[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?`;
-    const expressionPattern = new RegExp('^\\s*(' + token + ')\\s*([+*/-])\\s*(' + token + ')\\s*$');
+    const grouped = String.raw`\\d{1,3}(?:,\\d{3})+`;
+    const plain = String.raw`\\d+`;
+    const mantissa = String.raw`(?:${grouped}|${plain})(?:\\.\\d*)?|\\.\\d+`;
+    const token = String.raw`[+-]?(?:${mantissa})(?:[eE][+-]?\\d+)?`;
+    const expressionPattern = new RegExp('^\\\\s*(' + token + ')\\\\s*([+*/-])\\\\s*(' + token + ')\\\\s*$');
     const match = cleaned.match(expressionPattern);
     if (!match || !allowedOperators.includes(match[2])) {
       throw new Error('Enter a valid expression with two numbers and a supported operator.');

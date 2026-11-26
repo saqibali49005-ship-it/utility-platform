@@ -72,6 +72,17 @@ assert.equal(engine.calculate('add', { expression: '12,34 + 5.0' }).ok, false);
 assert.equal(engine.calculate('add', { expression: '1234,567 + 5.0' }).ok, false);
 assert.equal(engine.calculate('add', { expression: '1e1,000 + 5.0' }).ok, false);
 
+/* Grouped expression operands are accepted only with strict three-digit grouping. */
+assert.equal(engine.parseExpression('1,234.50 + 20.0', ['+']).a, '1234.50');
+assert.equal(engine.calculate('add', { expression: '1,234.50 + 20.0' }).fullPrecision, '1254.50');
+assert.equal(engine.calculate('add', { expression: '1,234.50e+2 + 20.0' }).fullPrecision, '123470');
+assert.equal(engine.calculate('multiply', { expression: '1,234.50 × 2.0' }).value, '2.5e+3');
+assert.equal(engine.calculate('multiply', { expression: '-1,234.50 × +2.0' }).value, '-2.5e+3');
+for (const expression of ['1,2,3.4 + 5.0', '12,34 + 5.0', '1234,567 + 5.0', '1e1,000 + 5.0']) {
+  assert.equal(engine.calculate('add', { expression }).ok, false, expression);
+}
+assert.throws(() => engine.normalizeNumeric('1e1,000'), /thousands separators/i);
+
 /* Full precision is exact for terminating arithmetic and explicitly capped for recurring division. */
 assert.equal(engine.calculate('add', { expression: '100.0 - 99.9' }).fullPrecision, '0.1');
 assert.equal(engine.calculate('add', { expression: '12.11 + 18.0' }).fullPrecision, '30.11');
