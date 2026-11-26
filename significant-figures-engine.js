@@ -70,14 +70,12 @@
     if (!value) throw new Error('Enter a number.');
 
     const normalized = normalizeNumeric(value);
-    const parsed = parseDecimal(normalized);
     const exponentIndex = value.search(/[eE]/);
     const coefficientEnd = exponentIndex === -1 ? value.length : exponentIndex;
     const coefficient = value.slice(0, coefficientEnd);
     const unsignedCoefficient = coefficient.replace(/^[+-]/, '');
     const digits = unsignedCoefficient.replace(/[.,]/g, '');
     const firstSignificant = digits.search(/[1-9]/);
-    const lastSignificant = digits.lastIndexOf(d => d !== '0');
 
     // The last non-zero coefficient digit determines where trailing zeroes begin.
     const lastNonZero = digits.search(/[1-9](?=[0-9]*$)/);
