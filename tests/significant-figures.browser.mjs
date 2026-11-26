@@ -99,6 +99,78 @@ try {
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#resultValue').innerText(), '4');
   });
+
+  await check('Digit breakdown labels significant and leading-zero characters accessibly', async () => {
+    await page.locator('[data-mode="count"]').click();
+    await page.locator('#numberInput').fill('0.004560');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#digitBreakdown').isVisible(), true);
+    assert.equal(await page.locator('#digitTokenRow [data-kind="significant"]').count(), 4);
+    assert.equal(await page.locator('#digitTokenRow [data-kind="leading-zero"]').count(), 3);
+    assert.match(await page.locator('#digitTokenRow [data-kind="leading-zero"]').first().getAttribute('aria-label'), /not significant/i);
+  });
+
+  await check('Ambiguous whole-number trailing zeros show a warning instead of a definitive count', async () => {
+    await page.locator('#numberInput').fill('1200');
+    await page.locator('#calculateBtn').click();
+    assert.match(await page.locator('#resultSub').innerText(), /ambiguous/i);
+    assert.equal(await page.locator('#digitBreakdown').isHidden(), true);
+  });
+
+  await check('Scientific notation separates exponent digits from significant figures', async () => {
+    await page.locator('#numberInput').fill('1.200e3');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '4');
+    assert.equal(await page.locator('#digitTokenRow [data-kind="exponent"]').count(), 1);
+    assert.equal(await page.locator('#digitTokenRow [data-kind="significant"]').count(), 4);
+  });
+
+  await check('Count mode keeps Enter-key calculation functional', async () => {
+    await page.locator('#numberInput').fill('1002');
+    await page.locator('#numberInput').press('Enter');
+    assert.equal(await page.locator('#resultValue').innerText(), '4');
+    assert.equal(await page.locator('#digitBreakdown').isVisible(), true);
+  });
+
+  await check('Digit explanation panel has no horizontal overflow at 320px', async () => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.locator('#numberInput').fill('1,234.50');
+    await page.locator('#calculateBtn').click();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    assert.equal(overflow, false);
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
+  await check('Arithmetic results show their step-by-step precision explanation', async () => {
+    await calculateAddition('18.0 + 1.013');
+    assert.equal(await page.locator('#calculationSteps').isVisible(), true);
+    const steps = await page.locator('#calculationStepList').innerText();
+    assert.match(steps, /19\.013/);
+    assert.match(steps, /1 decimal place|tenths/i);
+    assert.match(steps, /19\.0/);
+  });
+
+  await check('Multiplication explanations identify limiting significant figures and raw result', async () => {
+    await page.locator('[data-mode="multiply"]').click();
+    await page.locator('#multiplyInput').fill('4.56 × 1.4');
+    await page.locator('#calculateBtn').click();
+    const steps = await page.locator('#calculationStepList').innerText();
+    assert.match(steps, /6\.384/);
+    assert.match(steps, /2 significant figures/);
+    assert.match(steps, /6\.4/);
+  });
+
+  await check('Repeating division explanation explicitly identifies 40-digit calculator precision', async () => {
+    await page.locator('#multiplyInput').fill('1 ÷ 7');
+    await page.locator('#calculateBtn').click();
+    assert.match(await page.locator('#calculationStepList').innerText(), /40-significant-digit calculator precision/i);
+  });
+
+  await check('Clear action resets digit and calculation explanations', async () => {
+    await page.locator('#clearBtn').click();
+    assert.equal(await page.locator('#digitBreakdown').isHidden(), true);
+    assert.equal(await page.locator('#calculationSteps').isHidden(), true);
+  });
 } finally {
   await browser.close();
 }

@@ -30,8 +30,6 @@ jobs:
         run: node tests/time-calculator-engine.test.mjs
       - name: Run spreader calibration engine unit checks
         run: node tests/spreader-calibration-engine.test.mjs
-      - name: Run isolated significant-figures failure diagnostics
-        run: node tests/significant-figures-red-cases.mjs
       - name: Run significant-figures engine unit checks
         run: node tests/significant-figures-engine.test.mjs
       - name: Run mulch calculator engine unit checks

@@ -126,4 +126,175 @@ try {
   Decimal.set({ precision: vendorPrecision, rounding: vendorRounding });
 }
 
+
+/* Digit breakdown preserves original input characters and notation semantics. */
+assert.deepEqual(engine.analyzeDigits('0.004560'), {
+  raw: '0.004560',
+  ambiguous: false,
+  significantCount: 4,
+  tokens: [
+    { char: '0', index: 0, kind: 'leading-zero', explanation: 'Leading zero is a placeholder and is not significant.' },
+    { char: '.', index: 1, kind: 'syntax', explanation: 'Decimal point separates the whole and fractional parts.' },
+    { char: '0', index: 2, kind: 'leading-zero', explanation: 'Leading zero is a placeholder and is not significant.' },
+    { char: '0', index: 3, kind: 'leading-zero', explanation: 'Leading zero is a placeholder and is not significant.' },
+    { char: '4', index: 4, kind: 'significant', explanation: 'Non-zero digits are significant.' },
+    { char: '5', index: 5, kind: 'significant', explanation: 'Non-zero digits are significant.' },
+    { char: '6', index: 6, kind: 'significant', explanation: 'Non-zero digits are significant.' },
+    { char: '0', index: 7, kind: 'significant', explanation: 'Trailing zeros after a decimal point are significant.' }
+  ]
+});
+assert.deepEqual(
+  engine.analyzeDigits('1002').tokens.map(({ char, index, kind }) => ({ char, index, kind })),
+  [
+    { char: '1', index: 0, kind: 'significant' },
+    { char: '0', index: 1, kind: 'significant' },
+    { char: '0', index: 2, kind: 'significant' },
+    { char: '2', index: 3, kind: 'significant' }
+  ]
+);
+assert.deepEqual(
+  engine.analyzeDigits('1200').tokens.map(({ char, index, kind }) => ({ char, index, kind })),
+  [
+    { char: '1', index: 0, kind: 'significant' },
+    { char: '2', index: 1, kind: 'significant' },
+    { char: '0', index: 2, kind: 'ambiguous-trailing-zero' },
+    { char: '0', index: 3, kind: 'ambiguous-trailing-zero' }
+  ]
+);
+assert.equal(engine.analyzeDigits('1200').ambiguous, true);
+assert.equal(engine.analyzeDigits('1200').significantCount, null);
+assert.equal(engine.analyzeDigits('1200.').significantCount, 4);
+assert.deepEqual(
+  engine.analyzeDigits('1.200e3').tokens.map(({ char, index, kind }) => ({ char, index, kind })),
+  [
+    { char: '1', index: 0, kind: 'significant' },
+    { char: '.', index: 1, kind: 'syntax' },
+    { char: '2', index: 2, kind: 'significant' },
+    { char: '0', index: 3, kind: 'significant' },
+    { char: '0', index: 4, kind: 'significant' },
+    { char: 'e', index: 5, kind: 'syntax' },
+    { char: '3', index: 6, kind: 'exponent' }
+  ]
+);
+assert.deepEqual(
+  engine.analyzeDigits('-0.03040e2').tokens.map(({ char, index, kind }) => ({ char, index, kind })),
+  [
+    { char: '-', index: 0, kind: 'syntax' },
+    { char: '0', index: 1, kind: 'leading-zero' },
+    { char: '.', index: 2, kind: 'syntax' },
+    { char: '0', index: 3, kind: 'leading-zero' },
+    { char: '3', index: 4, kind: 'significant' },
+    { char: '0', index: 5, kind: 'significant' },
+    { char: '4', index: 6, kind: 'significant' },
+    { char: '0', index: 7, kind: 'significant' },
+    { char: 'e', index: 8, kind: 'syntax' },
+    { char: '2', index: 9, kind: 'exponent' }
+  ]
+);
+assert.deepEqual(
+  engine.analyzeDigits('1,234.50').tokens.map(({ char, index, kind }) => ({ char, index, kind })),
+  [
+    { char: '1', index: 0, kind: 'significant' },
+    { char: ',', index: 1, kind: 'syntax' },
+    { char: '2', index: 2, kind: 'significant' },
+    { char: '3', index: 3, kind: 'significant' },
+    { char: '4', index: 4, kind: 'significant' },
+    { char: '.', index: 5, kind: 'syntax' },
+    { char: '5', index: 6, kind: 'significant' },
+    { char: '0', index: 7, kind: 'significant' }
+  ]
+);
+assert.equal(engine.analyzeDigits('1,234.50').significantCount, 6);
+
+
+/* Explanations expose the same precision choices and exact results as the calculator output. */
+const countExplanation = engine.calculate('count', { number: '0.004560' }).explanation;
+assert.equal(countExplanation.kind, 'count');
+assert.match(countExplanation.steps.join(' '), /4 significant figures/i);
+const roundExplanation = engine.calculate('round', { number: '1.25', target: '2' }).explanation;
+assert.equal(roundExplanation.rounding, 'HALF_UP');
+assert.match(roundExplanation.steps.join(' '), /next digit is 5/i);
+assert.equal(engine.calculate('round', { number: '1.25', target: '2' }).value, '1.3');
+const negativeTieExplanation = engine.calculate('round', { number: '-1.25', target: '2' }).explanation;
+assert.match(negativeTieExplanation.steps.join(' '), /HALF_UP/i);
+
+const additionExplanation = engine.calculate('add', { expression: '18.0 + 1.013' });
+assert.equal(additionExplanation.fullPrecision, '19.013');
+assert.equal(additionExplanation.value, '19.0');
+assert.equal(additionExplanation.explanation.rawResult, '19.013');
+assert.equal(additionExplanation.explanation.limitingPrecision, '1 decimal place');
+assert.match(additionExplanation.explanation.steps.join(' '), /18.0.*tenths|18.0.*1 decimal place/i);
+
+const subtractionExplanation = engine.calculate('add', { expression: '100.0 - 99.9' });
+assert.equal(subtractionExplanation.fullPrecision, '0.1');
+assert.equal(subtractionExplanation.explanation.kind, 'add-subtract');
+assert.match(subtractionExplanation.explanation.steps.join(' '), /HALF_UP/);
+
+const multiplicationExplanation = engine.calculate('multiply', { expression: '4.56 × 1.4' });
+assert.equal(multiplicationExplanation.explanation.rawResult, '6.384');
+assert.equal(multiplicationExplanation.value, '6.4');
+assert.equal(multiplicationExplanation.explanation.limitingPrecision, '2 significant figures');
+assert.match(multiplicationExplanation.explanation.steps.join(' '), /1.4.*2/);
+
+const terminatingDivisionExplanation = engine.calculate('multiply', { expression: '1 ÷ 2' });
+assert.equal(terminatingDivisionExplanation.fullPrecision, '0.5');
+assert.equal(terminatingDivisionExplanation.explanation.divisionNote, 'The division terminates exactly as a decimal.');
+const recurringDivisionExplanation = engine.calculate('multiply', { expression: '1 ÷ 7' });
+assert.equal(recurringDivisionExplanation.fullPrecisionLabel, 'Calculator precision (40 significant digits)');
+assert.equal(recurringDivisionExplanation.explanation.rawResult, recurringDivisionExplanation.fullPrecision);
+assert.match(recurringDivisionExplanation.explanation.divisionNote, /40 significant digits/);
+assert.equal(engine.execute({ operation: 'multiply', params: { expression: '4.56 × 1.4' } }).data.explanation.kind, 'multiply-divide');
+assert.equal(engine.contractVersion, 1);
+
+
+
+
+/* Additional digit-analysis edge cases retain source indexes and explain notation. */
+assert.equal(engine.analyzeDigits('   +0.0500  ').raw, '   +0.0500  ');
+assert.deepEqual(
+  engine.analyzeDigits('   +0.0500  ').tokens.map(({ char, index, kind }) => ({ char, index, kind })),
+  [
+    { char: '+', index: 3, kind: 'syntax' },
+    { char: '0', index: 4, kind: 'leading-zero' },
+    { char: '.', index: 5, kind: 'syntax' },
+    { char: '0', index: 6, kind: 'leading-zero' },
+    { char: '5', index: 7, kind: 'significant' },
+    { char: '0', index: 8, kind: 'significant' },
+    { char: '0', index: 9, kind: 'significant' }
+  ]
+);
+assert.equal(engine.analyzeDigits('0').significantCount, 1);
+assert.equal(engine.analyzeDigits('0.000').significantCount, 1);
+assert.equal(engine.analyzeDigits('1e-3').significantCount, 1);
+assert.equal(engine.analyzeDigits('1e-3').tokens.filter(token => token.kind === 'exponent').length, 2);
+assert.throws(() => engine.analyzeDigits('1,2,3'), /thousands separators/i);
+assert.throws(() => engine.analyzeDigits('1e2,000'), /thousands separators/i);
+assert.equal(engine.analyzeDigits('1000e0').ambiguous, false);
+assert.equal(engine.analyzeDigits('1000e0').significantCount, 4);
+
+
+const scientificSmallExponent = engine.analyzeDigits('1.200e-3');
+assert.equal(scientificSmallExponent.significantCount, 4);
+assert.equal(scientificSmallExponent.tokens.filter(token=>token.kind==='significant').length, 4);
+const wholeNumberWithExponent = engine.analyzeDigits('1000e0');
+assert.equal(wholeNumberWithExponent.significantCount, 4);
+const trailingCoefficientZeroes = engine.analyzeDigits('1.20e3');
+assert.equal(trailingCoefficientZeroes.significantCount, 3);
+
+/* Rounding explanations must describe the actual target digit, including scientific notation and carry. */
+const carryExplanation = engine.calculate('round', { number: '9.996', target: '3' });
+assert.equal(carryExplanation.value, '1.00e+1');
+assert.match(carryExplanation.explanation.steps.join(' '), /last kept digit is 9/i);
+const scientificRoundingExplanation = engine.calculate('round', { number: '1.200e3', target: '3' });
+assert.equal(scientificRoundingExplanation.value, '1.20e+3');
+assert.match(scientificRoundingExplanation.explanation.steps.join(' '), /last kept digit is 0/i);
+
+
+/* Rounding boundaries and notation checks remain additive to the existing public contract. */
+assert.equal(engine.calculate('round', { number: '-1.25', target: '2' }).value, '-1.3');
+assert.match(engine.calculate('round', { number: '-1.25', target: '2' }).explanation.steps.join(' '), /HALF_UP/);
+assert.equal(engine.analyzeDigits('1,234.50').tokens.filter(token => token.kind === 'significant').length, 6);
+assert.equal(engine.calculate('count', { number: '1200.' }).value, '4');
+assert.equal(engine.calculate('count', { number: '1.200e3' }).value, '4');
+
 console.log('Significant-figures engine unit checks: passed.');
