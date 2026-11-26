@@ -78,8 +78,10 @@ jobs:
           npx --yes wrangler@4.135.0 pages deploy .pages-preview-dist \
             --project-name zemtools-public-preview \
             --branch "$PREVIEW_BRANCH" \
+            --config wrangler.pages-preview.toml \
             --commit-hash "$GITHUB_SHA" \
-            --commit-message "$PR_TITLE"
+            --commit-message "$PR_TITLE" \
+            --commit-dirty=true
 
       - name: Wait for Pages branch alias and verify noindex safeguards
         shell: bash
