@@ -273,6 +273,15 @@ assert.throws(() => engine.analyzeDigits('1e2,000'), /thousands separators/i);
 assert.equal(engine.analyzeDigits('1000e0').ambiguous, false);
 assert.equal(engine.analyzeDigits('1000e0').significantCount, 1);
 
+
+const scientificSmallExponent = engine.analyzeDigits('1.200e-3');
+assert.equal(scientificSmallExponent.significantCount, 4);
+assert.equal(scientificSmallExponent.tokens.filter(token=>token.kind==='significant').length, 4);
+const wholeNumberWithExponent = engine.analyzeDigits('1000e0');
+assert.equal(wholeNumberWithExponent.significantCount, 4);
+const trailingCoefficientZeroes = engine.analyzeDigits('1.20e3');
+assert.equal(trailingCoefficientZeroes.significantCount, 3);
+
 /* Rounding explanations must describe the actual target digit, including scientific notation and carry. */
 const carryExplanation = engine.calculate('round', { number: '9.996', target: '3' });
 assert.equal(carryExplanation.value, '1.00e+1');
