@@ -17,8 +17,10 @@ permissions:
   pull-requests: write
 
 concurrency:
+  # A new PR commit supersedes its stale preview run; manual dispatch uses a
+  # unique run group, while the production job has its own non-cancelling queue.
   group: ${{ github.event_name == 'pull_request' && format('zemtools-pr-{0}', github.event.pull_request.number) || format('zemtools-run-{0}', github.run_id) }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   validate-config:
