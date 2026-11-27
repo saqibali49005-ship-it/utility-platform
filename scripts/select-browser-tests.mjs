@@ -116,9 +116,10 @@ export function selectBrowserTests(input) {
     }
 
     // Known page-local assets are safe to test selectively.
-    const first = file.split('/')[0];
+    const segments = file.split('/');
+    const first = segments[0];
     const page = pageTests.has(first) ? first :
-      (first === 'pages' && pageTests.has(file.split('/')[1]) ? file.split('/')[1] : null);
+      (first === 'pages' && pageTests.has(segments[1]) ? segments[1] : null);
     if (page) {
       for (const test of pageTests.get(page)) selected.add(test);
       continue;
