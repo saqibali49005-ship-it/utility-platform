@@ -22,11 +22,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
-      full: ${{ steps.select.outputs.full }}
-      site: ${{ steps.select.outputs.site }}
-      calculators: ${{ steps.select.outputs.calculators }}
-      tools: ${{ steps.select.outputs.tools }}
-      reason: ${{ steps.select.outputs.reason }}
+      full: ${{ steps.select-output.outputs.full }}
+      site: ${{ steps.select-output.outputs.site }}
+      calculators: ${{ steps.select-output.outputs.calculators }}
+      tools: ${{ steps.select-output.outputs.tools }}
+      reason: ${{ steps.select-output.outputs.reason }}
     steps:
       - name: Check out exact commit
         uses: actions/checkout@v7.0.1
@@ -108,6 +108,7 @@ jobs:
             "$RUNNER_TEMP/browser-test-selection.json"
       - name: Export lane lists as job outputs
         id: select-output
+        if: always()
         run: |
           node -e "const x=require(process.argv[1]);for(const k of ['full','site','calculators','tools','reason']){const v=k==='full'?String(x.full):k==='reason'?x.reason:JSON.stringify(x[k]);console.log(k+'='+v)}" \
             "$RUNNER_TEMP/browser-test-selection.json" >> "$GITHUB_OUTPUT"
