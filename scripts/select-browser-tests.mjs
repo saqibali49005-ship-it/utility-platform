@@ -91,7 +91,8 @@ function full(reason) {
   return {
     full: true, reason,
     site: [...fullSets.site], calculators: [...fullSets.calculators], tools: [...fullSets.tools],
-    selected: [...fullInventory], engines: []
+    selected: [...fullInventory],
+    engines: [...new Set([...engineTests.values()].map(test => test.unit))].sort()
   };
 }
 
