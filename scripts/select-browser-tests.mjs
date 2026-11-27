@@ -109,17 +109,18 @@ export function selectBrowserTests(input) {
   const engines = new Set();
   for (const file of [...new Set(input.files)]) {
     const base = file.split('/').pop();
+    const segments = file.split('/');
+    const first = segments[0];
+    const page = pageTests.has(first) ? first :
+      (first === 'pages' && pageTests.has(segments[1]) ? segments[1] : null);
+
+    // Explicit page-local directories may contain HTML, CSS, JS and static JSON.
     if (/^(\.github\/|scripts\/|tests\/|docs\/)/.test(file) ||
         /^(package(-lock)?\.json|wrangler\.|tool-engine-manifest\.json|tools-data\.js|index\.html)$/.test(base) ||
         /\.(ya?ml|jsonc?|mjs|cjs|lock)$/.test(file)) {
       return full('workflow, runner, test, config, catalog or shared infrastructure changed: ' + file);
     }
 
-    // Known page-local assets are safe to test selectively.
-    const segments = file.split('/');
-    const first = segments[0];
-    const page = pageTests.has(first) ? first :
-      (first === 'pages' && pageTests.has(segments[1]) ? segments[1] : null);
     if (page) {
       for (const test of pageTests.get(page)) selected.add(test);
       continue;
