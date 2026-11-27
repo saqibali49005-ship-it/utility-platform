@@ -1,5 +1,8 @@
+import { getBaseUrl } from './helpers/base-url.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+
+const baseUrl = getBaseUrl();
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
@@ -17,7 +20,7 @@ async function calculateAddition(expression) {
 }
 
 try {
-  await page.goto('http://127.0.0.1:4173/calculator/', { waitUntil: 'domcontentloaded' });
+  await page.goto(baseUrl + '/calculator/', { waitUntil: 'domcontentloaded' });
   await check('Calculation engine is loaded separately from the page adapter', async () => {
     assert.equal(await page.evaluate(() => typeof window.ZemToolsSignificantFiguresEngine.calculate), 'function');
   });

@@ -6,120 +6,456 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      run_validation:
-        description: Run full Foundation validation for the selected ref
-        required: false
-        default: true
-        type: boolean
+
+permissions:
+  contents: read
+  pull-requests: read
+
+# New commits supersede old validation only within the same PR/ref.
+# Different PRs and unrelated branches never cancel each other.
+concurrency:
+  group: foundation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  validate:
+  select-tests:
+    name: Select safe browser regression scope
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      full: ${{ steps.select-output.outputs.full }}
+      site: ${{ steps.select-output.outputs.site }}
+      calculators: ${{ steps.select-output.outputs.calculators }}
+      tools: ${{ steps.select-output.outputs.tools }}
+      reason: ${{ steps.select-output.outputs.reason }}
+      engines: ${{ steps.select-output.outputs.engines }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out exact commit
+        uses: actions/checkout@v7.0.1
+      - name: Discover every changed PR file (fail closed)
+        id: changed
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/$GH_REPOSITORY/pulls/$PR_NUMBER/files"
+          page=1
+          total=0
+          : > "$RUNNER_TEMP/changed-files.jsonl"
+          while :; do
+            response="$RUNNER_TEMP/pr-files-$page.json"
+            status="$(curl --silent --show-error --output "$response" --write-out '%{http_code}' \
+              --header "Authorization: Bearer $GH_TOKEN" \
+              --header 'Accept: application/vnd.github+json' \
+              --header 'X-GitHub-Api-Version: 2022-11-28' \
+              "$api?per_page=100&page=$page")"
+            if [ "$status" != "200" ]; then
+              echo "Changed-file API returned HTTP $status; selector will use full fallback."
+              echo "complete=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            count="$(node -e "const x=require(process.argv[1]);if(!Array.isArray(x))process.exit(2);console.log(x.length)" "$response")" || {
+              echo "Changed-file API response malformed; selector will use full fallback."
+              echo "complete=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            }
+            node -e "const x=require(process.argv[1]);for(const f of x){if(!f.filename)process.exit(3);console.log(f.filename)}" "$response" >> "$RUNNER_TEMP/changed-files.jsonl" || {
+              echo "Changed-file API entry incomplete; selector will use full fallback."
+              echo "complete=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            }
+            total=$((total + count))
+            if [ "$count" -lt 100 ]; then break; fi
+            page=$((page + 1))
+            if [ "$page" -gt 30 ]; then
+              echo "Changed-file pagination exceeded safety limit; selector will use full fallback."
+              echo "complete=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          if [ "$total" -ne "${{ github.event.pull_request.changed_files }}" ]; then
+            echo "Changed-file total ($total) did not match PR metadata (${{ github.event.pull_request.changed_files }}); selector will use full fallback."
+            echo "complete=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node -e "const fs=require('fs');const files=fs.readFileSync(process.argv[1],'utf8').split(/\\r?\\n/).filter(Boolean);fs.writeFileSync(process.argv[2],JSON.stringify({complete:true,files},null,2))" \
+            "$RUNNER_TEMP/changed-files.jsonl" "$RUNNER_TEMP/changed-files-input.json"
+          echo "complete=true" >> "$GITHUB_OUTPUT"
+      - name: Use complete fallback for non-PR events
+        if: github.event_name != 'pull_request'
+        run: echo '{"complete":false,"files":[]}' > "$RUNNER_TEMP/changed-files-input.json"
+      - name: Guarantee selector input exists
+        if: always()
+        run: |
+          if [ ! -f "$RUNNER_TEMP/changed-files-input.json" ]; then
+            echo '{"complete":false,"files":[]}' > "$RUNNER_TEMP/changed-files-input.json"
+          fi
+      - name: Run selector and fixture tests
+        id: select
+        run: |
+          set -euo pipefail
+          node tests/select-browser-tests.test.mjs
+          node tests/browser-test-base-url.test.mjs
+          node scripts/select-browser-tests.mjs "$RUNNER_TEMP/changed-files-input.json" "$RUNNER_TEMP/browser-test-selection.json"
+          node -e "const x=require(process.argv[1]);for(const k of ['site','calculators','tools'])console.log(k+'='+x[k].length);console.log('full='+x.full);console.log('reason='+x.reason)" \
+            "$RUNNER_TEMP/browser-test-selection.json" >> "$GITHUB_OUTPUT"
+          cp "$RUNNER_TEMP/browser-test-selection.json" "$RUNNER_TEMP/selection.json"
+      - name: Publish selected test scope
+        if: always()
+        env:
+          SELECTION_PATH: ${{ runner.temp }}/browser-test-selection.json
+          SUMMARY_PATH: ${{ github.step_summary }}
+        run: |
+          if [ ! -f "$SELECTION_PATH" ]; then
+            echo "Selector did not produce a result file; selected scope is unavailable." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          node --input-type=module - "$SELECTION_PATH" <<'NODE'
+          import fs from 'node:fs';
+          const selection = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+          const lines = [
+            '### Selected browser regression scope',
+            '',
+            '- Mode: **' + (selection.full ? 'Full fallback' : 'Targeted') + '**',
+            '- Reason: ' + selection.reason,
+            '- Site tests: ' + selection.site.length,
+            '- Calculator tests: ' + selection.calculators.length,
+            '- Tool tests: ' + selection.tools.length,
+            '- Engine unit tests: ' + selection.engines.length,
+            '',
+            ...selection.selected.map(file => '- ' + file)
+          ];
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
+          NODE
+      - name: Export lane lists as job outputs
+        id: select-output
+        if: always()
+        env:
+          SELECTION_PATH: ${{ runner.temp }}/browser-test-selection.json
+        run: |
+          if [ ! -f "$SELECTION_PATH" ]; then
+            echo "Selector result missing; expose fail-safe empty lists and let the final gate fail on selector status."
+            printf 'full=false\nsite=[]\ncalculators=[]\ntools=[]\nreason=missing-selection-result\nengines=[]\n' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node --input-type=module - "$SELECTION_PATH" >> "$GITHUB_OUTPUT" <<'NODE'
+          import fs from 'node:fs';
+          const selection = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+          for (const key of ['full', 'site', 'calculators', 'tools', 'reason', 'engines']) {
+            const value = key === 'full' ? String(selection.full) : key === 'reason' ? selection.reason : JSON.stringify(selection[key]);
+            process.stdout.write(key + '=' + value + '\n');
+          }
+          NODE
+
+  static:
+    name: Static and catalog validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact commit
+        uses: actions/checkout@v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: 20
-      - run: node scripts/validate-foundation.mjs
-      - name: Validate future-ready public tool catalog contract
-        run: node scripts/validate-platform-contract.mjs
-      - name: Run aspect ratio engine unit checks
-        run: node tests/aspect-ratio-engine.test.mjs
-      - name: Run time calculator engine unit checks
-        run: node tests/time-calculator-engine.test.mjs
-      - name: Run spreader calibration engine unit checks
-        run: node tests/spreader-calibration-engine.test.mjs
-      - name: Run significant-figures engine unit checks
-        run: node tests/significant-figures-engine.test.mjs
-      - name: Run mulch calculator engine unit checks
-        run: node tests/mulch-calculator-engine.test.mjs
-      - name: Run raised bed soil engine unit checks
-        run: node tests/raised-bed-soil-engine.test.mjs
-      - name: Run tea outturn engine unit checks
-        run: node tests/tea-outturn-engine.test.mjs
-      - name: Run sourdough calculator engine unit checks
-        run: node tests/sourdough-calculator-engine.test.mjs
-      - name: Validate homepage site-name SEO signals
-        run: node scripts/validate-site-name.mjs
-      - name: Install Playwright
-        run: npm install --no-save --no-package-lock playwright@1.56.1
-      - name: Install Chromium
-        run: npx playwright install chromium
-      - name: Start local site
+      - name: Run every static validator and retain each result
         run: |
-          python3 -m http.server 4173 --directory . > /tmp/zemtools-http.log 2>&1 &
-          echo $! > /tmp/zemtools-http.pid
-          for i in {1..20}; do
-            if curl --silent --fail http://127.0.0.1:4173/fence-calculator/ > /dev/null; then exit 0; fi
+          set -euo pipefail
+          node scripts/run-test-batch.mjs --timeout-ms=120000 \
+            scripts/validate-foundation.mjs \
+            scripts/validate-platform-contract.mjs \
+            scripts/validate-site-name.mjs
+        env:
+          ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
+      - name: Save static failure report
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: foundation-static-failure-${{ github.run_id }}
+          path: ${{ runner.temp }}/zemtools-test-report.json
+          if-no-files-found: warn
+          retention-days: 5
+
+  unit:
+    name: Engine unit regression tests
+    needs: [select-tests]
+    if: ${{ always() && needs.select-tests.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out exact commit
+        uses: actions/checkout@v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 20
+      - name: Run test-batch runner self-test and selected engine suites
+        env:
+          SELECTED_ENGINES: ${{ needs.select-tests.outputs.engines }}
+          ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
+        run: |
+          set -euo pipefail
+          mapfile -t engines < <(node -e "for(const x of JSON.parse(process.env.SELECTED_ENGINES))console.log(x)")
+          node scripts/run-test-batch.mjs --timeout-ms=120000 tests/run-test-batch.test.mjs "${engines[@]}"
+      - name: Save unit failure report
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: foundation-unit-failure-${{ github.run_id }}
+          path: ${{ runner.temp }}/zemtools-test-report.json
+          if-no-files-found: warn
+          retention-days: 5
+
+  browser-setup:
+    name: Prepare local Playwright browser environment
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact commit
+        uses: actions/checkout@v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 20
+      - name: Install pinned Playwright dependency
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+      - name: Cache Playwright Chromium
+        id: playwright-cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: zemtools-playwright-${{ runner.os }}-chromium-1.56.1
+      - name: Install Chromium when cache is missing
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
+
+  browser-site:
+    name: Sitewide, navigation and accessibility browser tests
+    needs: [browser-setup, select-tests]
+    if: ${{ always() && needs.browser-setup.result == 'success' && needs.select-tests.result == 'success' && needs.select-tests.outputs.site != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out exact commit
+        uses: actions/checkout@v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 20
+      - name: Install pinned Playwright dependency
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+      - name: Cache Playwright Chromium
+        id: playwright-cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: zemtools-playwright-${{ runner.os }}-chromium-1.56.1
+      - name: Install Chromium when cache is missing
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
+      - name: Start local static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --directory . > "$RUNNER_TEMP/zemtools-http.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/zemtools-http.pid"
+          for i in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:4173/fence-calculator/ > /dev/null; then
+              echo "Local site is ready at http://127.0.0.1:4173"
+              exit 0
+            fi
             sleep 1
           done
-          cat /tmp/zemtools-http.log
+          cat "$RUNNER_TEMP/zemtools-http.log"
           exit 1
-      - name: Run Report a problem overlap regression tests
-        run: node tests/report-problem-layout.browser.mjs
-      - name: Run aspect ratio calculator browser regression tests
-        run: node tests/aspect-ratio-calculator.browser.mjs
-      - name: Run time calculator browser regression tests
-        run: node tests/time-calculator.browser.mjs
-      - name: Run Math & Science category browser regression tests
-        run: node tests/math-science-category.browser.mjs
-      - name: Run Home & Construction search-intent routing regression tests
-        run: node tests/home-construction-search-intent.browser.mjs
-      - name: Run sitewide responsive and Home navigation browser audit
-        run: node tests/sitewide-responsive.browser.mjs
-      - name: Run homepage search suggestions browser regression tests
-        run: node tests/home-search-suggestions.browser.mjs
-      - name: Run mobile tap-highlight browser regression tests
-        run: node tests/tap-highlight.browser.mjs
-      - name: Run wire-size calculator browser regression tests
-        timeout-minutes: 15
-        run: node tests/wire-size-calculator.browser.mjs
-      - name: Run GA4 tool-usage tracking browser tests
-        run: node tests/ga4-tool-tracking.browser.mjs
-      - name: Run SEO metadata and internal-link regression tests
-        run: node tests/seo-metadata-and-links.browser.mjs
-      - name: Run fence calculator browser regression tests
-        run: node tests/fence-calculator.browser.mjs
-      - name: Run conduit-fill calculator browser regression tests
-        run: node tests/conduit-fill-calculator.browser.mjs
-      - name: Run gravel calculator browser regression tests
-        run: node tests/gravel-calculator.browser.mjs
-      - name: Run significant-figures browser regression tests
-        run: node tests/significant-figures.browser.mjs
-      - name: Run paver edge restraint browser regression tests
-        run: node tests/paver-edge-restraint.browser.mjs
-      - name: Run deck joist blocking browser regression tests
-        run: node tests/deck-joist-blocking.browser.mjs
-      - name: Run sod staple browser regression tests
-        run: node tests/sod-staple.browser.mjs
-      - name: Run spreader calibration browser regression tests
-        run: node tests/spreader-calibration.browser.mjs
-      - name: Run mulch calculator browser regression tests
-        run: node tests/mulch-calculator.browser.mjs
-      - name: Run raised bed soil calculator browser regression tests
-        run: node tests/raised-bed-soil-calculator.browser.mjs
-      - name: Run tea outturn calculator browser regression tests
-        run: node tests/tea-outturn-calculator.browser.mjs
-      - name: Run sourdough calculator browser regression tests
-        run: node tests/sourdough-calculator.browser.mjs
-      - name: Run paint calculator browser regression tests
-        run: node tests/paint-calculator.browser.mjs
-      - name: Run business-hours calculator browser regression tests
-        run: node tests/business-hours-calculator.browser.mjs
-      - name: Run case converter browser regression tests
-        run: node tests/case-converter.browser.mjs
-      - name: Run duplicate line remover browser regression tests
-        run: node tests/duplicate-line-remover.browser.mjs
-      - name: Run find and replace browser regression tests
-        run: node tests/find-replace.browser.mjs
-      - name: Run pilot hole calculator browser regression tests
-        run: node tests/pilot-hole-calculator.browser.mjs
-      - name: Run remove line breaks browser regression tests
-        run: node tests/remove-line-breaks.browser.mjs
-      - name: Run text cleaner browser regression tests
-        run: node tests/text-cleaner.browser.mjs
-      - name: Run UUID generator browser regression tests
-        run: node tests/uuid-generator.browser.mjs
-      - name: Run word counter browser regression tests
-        run: node tests/word-counter.browser.mjs
+      - name: Run selected site batch
+        env:
+          BASE_URL: http://127.0.0.1:4173
+          ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
+          SELECTED_TESTS: ${{ needs.select-tests.outputs.site }}
+        run: |
+          set -euo pipefail
+          node -e "const fs=require('fs');const x=JSON.parse(process.env.SELECTED_TESTS);fs.writeFileSync(process.env.RUNNER_TEMP+'/site-tests.json',JSON.stringify(x))"
+          mapfile -t selected < <(node -e "for(const x of JSON.parse(require('fs').readFileSync(process.argv[1])))console.log(x)" "$RUNNER_TEMP/site-tests.json")
+          if [ "${#selected[@]}" -eq 0 ]; then echo "No site lane tests selected"; exit 0; fi
+          timeout --signal=TERM --kill-after=15s 44m node scripts/run-test-batch.mjs --timeout-ms=120000 "${selected[@]}"
+      - name: Save browser failure report and server log
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: foundation-browser-site-failure-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/zemtools-test-report.json
+            ${{ runner.temp }}/zemtools-http.log
+          if-no-files-found: warn
+          retention-days: 5
+  browser-calculators:
+    name: Calculator browser regression tests
+    needs: [browser-setup, select-tests]
+    if: ${{ always() && needs.browser-setup.result == 'success' && needs.select-tests.result == 'success' && needs.select-tests.outputs.calculators != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out exact commit
+        uses: actions/checkout@v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 20
+      - name: Install pinned Playwright dependency
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+      - name: Cache Playwright Chromium
+        id: playwright-cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: zemtools-playwright-${{ runner.os }}-chromium-1.56.1
+      - name: Install Chromium when cache is missing
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
+      - name: Start local static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --directory . > "$RUNNER_TEMP/zemtools-http.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/zemtools-http.pid"
+          for i in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:4173/fence-calculator/ > /dev/null; then
+              echo "Local site is ready at http://127.0.0.1:4173"
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/zemtools-http.log"
+          exit 1
+      - name: Run selected calculator batch with isolated Wire Size timeout
+        env:
+          BASE_URL: http://127.0.0.1:4173
+          ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
+          SELECTED_TESTS: ${{ needs.select-tests.outputs.calculators }}
+        run: |
+          set -euo pipefail
+          mapfile -t selected < <(node -e "for(const x of JSON.parse(process.env.SELECTED_TESTS))console.log(x)")
+          if [ "${#selected[@]}" -eq 0 ]; then echo "No calculator tests selected"; exit 0; fi
+          args=(--timeout-ms=120000)
+          if printf '%s\n' "${selected[@]}" | grep -Fxq 'tests/wire-size-calculator.browser.mjs'; then
+            args+=(--timeout-override=tests/wire-size-calculator.browser.mjs=900000)
+          fi
+          timeout --signal=TERM --kill-after=15s 44m node scripts/run-test-batch.mjs "${args[@]}" "${selected[@]}"
+      - name: Save browser failure report and server log
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: foundation-browser-calculators-failure-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/zemtools-test-report.json
+            ${{ runner.temp }}/zemtools-http.log
+          if-no-files-found: warn
+          retention-days: 5
+  browser-tools:
+    name: Text and developer tool browser regression tests
+    needs: [browser-setup, select-tests]
+    if: ${{ always() && needs.browser-setup.result == 'success' && needs.select-tests.result == 'success' && needs.select-tests.outputs.tools != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out exact commit
+        uses: actions/checkout@v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 20
+      - name: Install pinned Playwright dependency
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+      - name: Cache Playwright Chromium
+        id: playwright-cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: zemtools-playwright-${{ runner.os }}-chromium-1.56.1
+      - name: Install Chromium when cache is missing
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
+      - name: Start local static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --directory . > "$RUNNER_TEMP/zemtools-http.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/zemtools-http.pid"
+          for i in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:4173/fence-calculator/ > /dev/null; then
+              echo "Local site is ready at http://127.0.0.1:4173"
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/zemtools-http.log"
+          exit 1
+      - name: Run selected text and developer-tool batch
+        env:
+          BASE_URL: http://127.0.0.1:4173
+          ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
+          SELECTED_TESTS: ${{ needs.select-tests.outputs.tools }}
+        run: |
+          set -euo pipefail
+          mapfile -t selected < <(node -e "for(const x of JSON.parse(process.env.SELECTED_TESTS))console.log(x)")
+          if [ "${#selected[@]}" -eq 0 ]; then echo "No text or developer-tool tests selected"; exit 0; fi
+          timeout --signal=TERM --kill-after=15s 44m node scripts/run-test-batch.mjs --timeout-ms=120000 "${selected[@]}"
+      - name: Save browser failure report and server log
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: foundation-browser-tools-failure-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/zemtools-test-report.json
+            ${{ runner.temp }}/zemtools-http.log
+          if-no-files-found: warn
+          retention-days: 5
+  validate:
+    name: validate
+    if: ${{ always() }}
+    needs: [select-tests, static, unit, browser-setup, browser-site, browser-calculators, browser-tools]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Require selected validation lanes to succeed and skipped lanes to be intentional
+        env:
+          SELECT_RESULT: ${{ needs.select-tests.result }}
+          SITE_SELECTED: ${{ needs.select-tests.outputs.site }}
+          CALCULATORS_SELECTED: ${{ needs.select-tests.outputs.calculators }}
+          TOOLS_SELECTED: ${{ needs.select-tests.outputs.tools }}
+          STATIC_RESULT: ${{ needs.static.result }}
+          UNIT_RESULT: ${{ needs.unit.result }}
+          BROWSER_SETUP_RESULT: ${{ needs.browser-setup.result }}
+          BROWSER_SITE_RESULT: ${{ needs.browser-site.result }}
+          BROWSER_CALCULATORS_RESULT: ${{ needs.browser-calculators.result }}
+          BROWSER_TOOLS_RESULT: ${{ needs.browser-tools.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s\n' \
+            "Selector: $SELECT_RESULT" \
+            "Static: $STATIC_RESULT" \
+            "Unit: $UNIT_RESULT" \
+            "Setup: $BROWSER_SETUP_RESULT" \
+            "Site: $BROWSER_SITE_RESULT (selected=$SITE_SELECTED)" \
+            "Calculators: $BROWSER_CALCULATORS_RESULT (selected=$CALCULATORS_SELECTED)" \
+            "Tools: $BROWSER_TOOLS_RESULT (selected=$TOOLS_SELECTED)"
+          [[ "$SELECT_RESULT" == "success" ]]
+          [[ "$STATIC_RESULT" == "success" && "$UNIT_RESULT" == "success" && "$BROWSER_SETUP_RESULT" == "success" ]]
+          check_lane() {
+            local name="$1" selected="$2" result="$3"
+            if [[ -z "$selected" || "$selected" == "[]" ]]; then
+              [[ "$result" == "skipped" ]] || { echo "$name should be skipped, got $result"; return 1; }
+            else
+              [[ "$result" == "success" ]] || { echo "$name was selected but result is $result"; return 1; }
+            fi
+          }
+          check_lane site "$SITE_SELECTED" "$BROWSER_SITE_RESULT"
+          check_lane calculators "$CALCULATORS_SELECTED" "$BROWSER_CALCULATORS_RESULT"
+          check_lane tools "$TOOLS_SELECTED" "$BROWSER_TOOLS_RESULT"
+          echo "Foundation validation passed: every selected lane succeeded; unselected lanes were intentionally skipped."

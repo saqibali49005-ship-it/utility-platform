@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out full repository history
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
       - name: Create and verify Git bundle
@@ -26,7 +26,7 @@ jobs:
           git bundle create zemtools-backup.bundle --all
           git bundle verify zemtools-backup.bundle
       - name: Store backup artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: zemtools-git-backup-${{ github.run_id }}
           path: zemtools-backup.bundle

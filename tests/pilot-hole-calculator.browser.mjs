@@ -1,11 +1,14 @@
+import { getBaseUrl } from './helpers/base-url.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+
+const baseUrl = getBaseUrl();
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
 
 try {
-  await page.goto('http://127.0.0.1:4173/pilot-hole-calculator/', { waitUntil: 'domcontentloaded' });
+  await page.goto(baseUrl + '/pilot-hole-calculator/', { waitUntil: 'domcontentloaded' });
   await page.locator('#screw').selectOption('8');
   await page.locator('#material').selectOption('soft');
   await page.locator('#hole').selectOption('pilot');

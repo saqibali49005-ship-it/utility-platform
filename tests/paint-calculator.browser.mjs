@@ -1,5 +1,8 @@
+import { getBaseUrl } from './helpers/base-url.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+
+const baseUrl = getBaseUrl();
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
@@ -12,7 +15,7 @@ async function check(name, fn) {
 }
 async function calculate() { await page.locator('#calculate').click(); }
 async function fresh() {
-  await page.goto('http://127.0.0.1:4173/paint-calculator/', { waitUntil: 'domcontentloaded' });
+  await page.goto(baseUrl + '/paint-calculator/', { waitUntil: 'domcontentloaded' });
   await page.locator('#calculate').waitFor();
 }
 

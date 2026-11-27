@@ -1,5 +1,8 @@
+import { getBaseUrl } from './helpers/base-url.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+
+const baseUrl = getBaseUrl();
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
@@ -17,7 +20,7 @@ async function errorText() { return (await page.locator('#error').innerText()).t
 async function reset() { await page.locator('#reset').click(); await page.waitForTimeout(50); }
 
 try {
-  await page.goto('http://127.0.0.1:4173/fence-calculator/', { waitUntil: 'domcontentloaded' });
+  await page.goto(baseUrl + '/fence-calculator/', { waitUntil: 'domcontentloaded' });
   await check('Page loads with canonical URL and calculator heading', async () => {
     assert.match(await page.title(), /Fence Material Calculator/i);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://zemtools.com/fence-calculator/');

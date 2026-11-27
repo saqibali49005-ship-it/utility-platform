@@ -1,7 +1,10 @@
+import { getBaseUrl } from './helpers/base-url.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+
+const baseUrl = getBaseUrl();
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
@@ -19,7 +22,7 @@ async function between(start, end) {
   await page.locator('#calculateBetween').click();
 }
 async function fresh() {
-  await page.goto('http://127.0.0.1:4173/business-hours-calculator/', { waitUntil: 'domcontentloaded' });
+  await page.goto(baseUrl + '/business-hours-calculator/', { waitUntil: 'domcontentloaded' });
   await page.locator('#calculateBetween').waitFor();
   await page.locator('#holidayCountry').selectOption('');
   await page.waitForFunction(() => document.getElementById('countryHolidayStatus').textContent.includes('off'));
