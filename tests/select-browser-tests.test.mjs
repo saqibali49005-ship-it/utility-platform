@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { selectBrowserTests } from '../scripts/select-browser-tests.mjs';
+import { selectBrowserTests, fullInventory } from '../scripts/select-browser-tests.mjs';
 
 const pageOnly = selectBrowserTests({ complete: true, files: ['fence-calculator/index.html'] });
 assert.equal(pageOnly.full, false);
@@ -12,17 +12,24 @@ assert.ok(!pageOnly.selected.includes('tests/wire-size-calculator.browser.mjs'))
 
 const engineChange = selectBrowserTests({ complete: true, files: ['significant-figures-engine.js'] });
 assert.equal(engineChange.full, false);
-assert.ok(engineChange.selected.includes('tests/significant-figures-engine.test.mjs'));
 assert.ok(engineChange.selected.includes('tests/significant-figures.browser.mjs'));
+assert.ok(engineChange.engines.includes('tests/significant-figures-engine.test.mjs'));
+
+const multiplePages = selectBrowserTests({ complete: true, files: ['fence-calculator/index.html', 'gravel-calculator/index.html'] });
+assert.equal(multiplePages.full, false);
+assert.ok(multiplePages.selected.includes('tests/fence-calculator.browser.mjs'));
+assert.ok(multiplePages.selected.includes('tests/gravel-calculator.browser.mjs'));
 
 const sharedCss = selectBrowserTests({ complete: true, files: ['global.css'] });
 assert.equal(sharedCss.full, true);
 assert.match(sharedCss.reason, /shared stylesheet/i);
-assert.ok(sharedCss.selected.includes('tests/wire-size-calculator.browser.mjs'));
+assert.deepEqual(sharedCss.selected, fullInventory);
+
+const rootJs = selectBrowserTests({ complete: true, files: ['main.js'] });
+assert.equal(rootJs.full, true);
 
 const workflowChange = selectBrowserTests({ complete: true, files: ['.github/workflows/foundation-check.yml'] });
 assert.equal(workflowChange.full, true);
-assert.ok(workflowChange.selected.includes('tests/wire-size-calculator.browser.mjs'));
 
 const testHarnessChange = selectBrowserTests({ complete: true, files: ['scripts/run-test-batch.mjs'] });
 assert.equal(testHarnessChange.full, true);
@@ -30,16 +37,11 @@ assert.equal(testHarnessChange.full, true);
 const unknownFile = selectBrowserTests({ complete: true, files: ['new-unmapped-widget/page.html'] });
 assert.equal(unknownFile.full, true);
 
-const missingData = selectBrowserTests({ complete: false, files: [] });
-assert.equal(missingData.full, true);
+const docsOnly = selectBrowserTests({ complete: true, files: ['docs/DEVELOPMENT-WORKFLOW.md'] });
+assert.equal(docsOnly.full, true);
 
-const missingInput = selectBrowserTests(null);
-assert.equal(missingInput.full, true);
+assert.equal(selectBrowserTests({ complete: false, files: [] }).full, true);
+assert.equal(selectBrowserTests(null).full, true);
+assert.equal(selectBrowserTests({ complete: true, files: Array.from({ length: 41 }, (_, i) => 'fence-calculator/a' + i + '.txt') }).full, true);
 
-const largeChangeSet = selectBrowserTests({
-  complete: true,
-  files: Array.from({ length: 41 }, (_, index) => 'wire-size-calculator/file-' + index + '.txt')
-});
-assert.equal(largeChangeSet.full, true);
-
-console.log('PASS: page-only, engine dependency, shared/full fallback, unknown and missing-data selector fixtures.');
+console.log('PASS: targeted page, multiple-page, engine dependency, shared/full fallback, unknown and missing-data fixtures.');
