@@ -74,6 +74,7 @@ export const pageTests = new Map([
 ]);
 
 export const engineTests = new Map([
+  ['aspect-ratio-engine.js', { unit: 'tests/aspect-ratio-engine.test.mjs', browser: 'tests/aspect-ratio-calculator.browser.mjs' }],
   ['significant-figures-engine.js', { unit: 'tests/significant-figures-engine.test.mjs', browser: 'tests/significant-figures.browser.mjs' }],
   ['time-calculator-engine.js', { unit: 'tests/time-calculator-engine.test.mjs', browser: 'tests/time-calculator.browser.mjs' }],
   ['spreader-calibration-engine.js', { unit: 'tests/spreader-calibration-engine.test.mjs', browser: 'tests/spreader-calibration.browser.mjs' }],
