@@ -40,6 +40,8 @@ jobs:
         run: node tests/tea-outturn-engine.test.mjs
       - name: Run sourdough calculator engine unit checks
         run: node tests/sourdough-calculator-engine.test.mjs
+      - name: Run ZemTools text processing engine unit checks
+        run: node tests/text-processing-engine.test.mjs
       - name: Validate homepage site-name SEO signals
         run: node scripts/validate-site-name.mjs
       - name: Install Playwright
