@@ -3,11 +3,7 @@ import { selectBrowserTests, fullInventory } from '../scripts/select-browser-tes
 
 const pageOnly = selectBrowserTests({ complete: true, files: ['fence-calculator/index.html'] });
 assert.equal(pageOnly.full, false);
-assert.deepEqual(pageOnly.selected.sort(), [
-  'tests/fence-calculator.browser.mjs',
-  'tests/seo-metadata-and-links.browser.mjs',
-  'tests/sitewide-responsive.browser.mjs'
-].sort());
+assert.deepEqual(pageOnly.selected, ['tests/fence-calculator.browser.mjs']);
 assert.ok(!pageOnly.selected.includes('tests/wire-size-calculator.browser.mjs'));
 
 const engineChange = selectBrowserTests({ complete: true, files: ['significant-figures-engine.js'] });

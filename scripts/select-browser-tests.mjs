@@ -145,6 +145,14 @@ export function selectBrowserTests(input) {
     }
     return full('changed file has no explicit safe page/test mapping: ' + file);
   }
+  // Metadata-only changes are safe after static validation and need no browser lane.
+  if (selected.size === 0 && [...new Set(input.files)].every(file => ['.assetsignore', '.gitignore'].includes(file))) {
+    return {
+      full: false,
+      reason: 'only non-rendered repository packaging metadata changed',
+      site: [], calculators: [], tools: [], selected: [], engines: []
+    };
+  }
   if (selected.size === 0) return full('no mapped browser regression tests selected');
 
   // Page-only changes remain page-only; explicit global dependencies expand scope.
