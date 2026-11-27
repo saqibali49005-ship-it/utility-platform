@@ -97,10 +97,10 @@ jobs:
           node --input-type=module - "$RUNNER_TEMP/preview-test-selection.json" >> "$GITHUB_OUTPUT" <<'NODE'
           import fs from 'node:fs';
           const selection = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
-          process.stdout.write('selected=' + JSON.stringify(selection.selected) + '\\n');
+          process.stdout.write('selected=' + JSON.stringify(selection.selected) + '\n');
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
-            '### Preview browser scope\\n- Mode: **' + (selection.full ? 'Full fallback' : 'Targeted') + '**\\n- Reason: ' + selection.reason + '\\n' +
-            (selection.selected.length ? selection.selected.map(file => '- ' + file).join('\\n') : '- No page browser tests selected; package/route/noindex checks still run') + '\\n');
+            '### Preview browser scope\n- Mode: **' + (selection.full ? 'Full fallback' : 'Targeted') + '**\n- Reason: ' + selection.reason + '\n' +
+            (selection.selected.length ? selection.selected.map(file => '- ' + file).join('\n') : '- No page browser tests selected; package/route/noindex checks still run') + '\n');
           NODE
   preview:
     needs: [validate-config, select-preview-tests]
@@ -188,6 +188,24 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install chromium
 
+      - name: Validate selected preview browser test manifest
+        env:
+          SELECTED_BROWSER_TESTS: ${{ env.SELECTED_BROWSER_TESTS }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          const raw = process.env.SELECTED_BROWSER_TESTS;
+          let selected;
+          try { selected = JSON.parse(raw); } catch { throw new Error('Preview browser test manifest is not valid JSON.'); }
+          if (!Array.isArray(selected)) throw new Error('Preview browser test manifest must be a JSON array.');
+          for (const file of selected) {
+            if (typeof file !== 'string' || !/^tests\/[a-z0-9-]+\.browser\.mjs$/.test(file)) {
+              throw new Error('Invalid preview browser test path: ' + String(file));
+            }
+          }
+          console.log('Validated preview browser manifest:', selected.length, 'test(s)');
+          NODE
+
       - name: Run selected browser regression tests against the isolated Preview
         if: env.SELECTED_BROWSER_TESTS != '[]'
         env:
@@ -197,6 +215,7 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t selected < <(node -e "for(const x of JSON.parse(process.env.SELECTED_BROWSER_TESTS))console.log(x)")
+          if [ "${#selected[@]}" -eq 0 ]; then echo "::error::Non-empty preview manifest produced zero tests"; exit 1; fi
           if [ "${#selected[@]}" -eq 0 ]; then echo "No preview browser tests selected"; exit 0; fi
           node scripts/run-test-batch.mjs --timeout-ms=120000 --timeout-override=tests/wire-size-calculator.browser.mjs=900000 "${selected[@]}"
       - name: Save preview browser failure report
