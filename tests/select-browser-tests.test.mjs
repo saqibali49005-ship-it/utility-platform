@@ -15,6 +15,12 @@ assert.equal(engineChange.full, false);
 assert.ok(engineChange.selected.includes('tests/significant-figures.browser.mjs'));
 assert.ok(engineChange.engines.includes('tests/significant-figures-engine.test.mjs'));
 
+
+const aspectEngineChange = selectBrowserTests({ complete: true, files: ['aspect-ratio-engine.js'] });
+assert.equal(aspectEngineChange.full, false);
+assert.ok(aspectEngineChange.engines.includes('tests/aspect-ratio-engine.test.mjs'));
+assert.ok(aspectEngineChange.selected.includes('tests/aspect-ratio-calculator.browser.mjs'));
+
 const multiplePages = selectBrowserTests({ complete: true, files: ['fence-calculator/index.html', 'gravel-calculator/index.html'] });
 assert.equal(multiplePages.full, false);
 assert.ok(multiplePages.selected.includes('tests/fence-calculator.browser.mjs'));
