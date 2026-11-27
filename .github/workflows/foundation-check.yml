@@ -106,6 +106,11 @@ jobs:
         run: |
           node -e "const x=require(process.argv[1]);const fs=require('fs');let s='### Selected browser regression scope\\n\\n';s+='- Mode: **'+(x.full?'Full fallback':'Targeted')+'**\\n- Reason: '+x.reason+'\\n';for(const k of ['site','calculators','tools'])s+='- '+k+': '+x[k].length+' tests\\n';s+='\\n'+x.selected.map(v=>'- `'+v+'`').join('\\n');fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,s+'\\n')" \
             "$RUNNER_TEMP/browser-test-selection.json"
+      - name: Export lane lists as job outputs
+        id: select-output
+        run: |
+          node -e "const x=require(process.argv[1]);for(const k of ['full','site','calculators','tools','reason']){const v=k==='full'?String(x.full):k==='reason'?x.reason:JSON.stringify(x[k]);console.log(k+'='+v)}" \
+            "$RUNNER_TEMP/browser-test-selection.json" >> "$GITHUB_OUTPUT"
 
   static:
     name: Static and catalog validation
