@@ -105,15 +105,50 @@ jobs:
           cp "$RUNNER_TEMP/browser-test-selection.json" "$RUNNER_TEMP/selection.json"
       - name: Publish selected test scope
         if: always()
+        env:
+          SELECTION_PATH: ${{ runner.temp }}/browser-test-selection.json
+          SUMMARY_PATH: ${{ github.step_summary }}
         run: |
-          node -e "const x=require(process.argv[1]);const fs=require('fs');let s='### Selected browser regression scope\\n\\n';s+='- Mode: **'+(x.full?'Full fallback':'Targeted')+'**\\n- Reason: '+x.reason+'\\n';for(const k of ['site','calculators','tools'])s+='- '+k+': '+x[k].length+' tests\\n';s+='\\n'+x.selected.map(v=>'- `'+v+'`').join('\\n');fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,s+'\\n')" \
-            "$RUNNER_TEMP/browser-test-selection.json"
+          if [ ! -f "$SELECTION_PATH" ]; then
+            echo "Selector did not produce a result file; selected scope is unavailable." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          node --input-type=module - "$SELECTION_PATH" <<'NODE'
+          import fs from 'node:fs';
+          const selection = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+          const lines = [
+            '### Selected browser regression scope',
+            '',
+            '- Mode: **' + (selection.full ? 'Full fallback' : 'Targeted') + '**',
+            '- Reason: ' + selection.reason,
+            '- Site tests: ' + selection.site.length,
+            '- Calculator tests: ' + selection.calculators.length,
+            '- Tool tests: ' + selection.tools.length,
+            '- Engine unit tests: ' + selection.engines.length,
+            '',
+            ...selection.selected.map(file => '- ' + file)
+          ];
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
+          NODE
       - name: Export lane lists as job outputs
         id: select-output
         if: always()
+        env:
+          SELECTION_PATH: ${{ runner.temp }}/browser-test-selection.json
         run: |
-          node -e "const x=require(process.argv[1]);for(const k of ['full','site','calculators','tools','reason','engines']){const v=k==='full'?String(x.full):k==='reason'?x.reason:JSON.stringify(x[k]);console.log(k+'='+v)}" \
-            "$RUNNER_TEMP/browser-test-selection.json" >> "$GITHUB_OUTPUT"
+          if [ ! -f "$SELECTION_PATH" ]; then
+            echo "Selector result missing; expose fail-safe empty lists and let the final gate fail on selector status."
+            printf 'full=false\nsite=[]\ncalculators=[]\ntools=[]\nreason=missing-selection-result\nengines=[]\n' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node --input-type=module - "$SELECTION_PATH" >> "$GITHUB_OUTPUT" <<'NODE'
+          import fs from 'node:fs';
+          const selection = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+          for (const key of ['full', 'site', 'calculators', 'tools', 'reason', 'engines']) {
+            const value = key === 'full' ? String(selection.full) : key === 'reason' ? selection.reason : JSON.stringify(selection[key]);
+            process.stdout.write(key + '=' + value + '\n');
+          }
+          NODE
 
   static:
     name: Static and catalog validation
