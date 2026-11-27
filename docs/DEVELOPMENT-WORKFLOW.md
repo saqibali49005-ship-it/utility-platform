@@ -27,7 +27,7 @@ Foundation Check uses independent lanes so a failure in one area does not preven
 - **Text/developer-tool browser tests:** tool-specific UI and functionality.
 - **Final `validate` gate:** passes only when every mandatory lane succeeds.
 
-The batch runner executes each test in its group even if an earlier test fails or times out. It records individual status and duration in a JSON report and the GitHub Actions step summary. Failure-only reports are retained briefly; a failed test must remain a failed check even though later tests continue.
+Each test announces a `STARTED` heartbeat with its individual timeout. Browser batch jobs also use an outer 44-minute watchdog (the job limit is 45 minutes); on `SIGTERM`, the runner stops the active test process group, writes an interruption report, and leaves later tests marked as not run rather than hanging silently. The batch runner executes each test in its group even if an earlier test fails or times out. It records individual status and duration in a JSON report and the GitHub Actions step summary. Failure-only reports are retained briefly; a failed test must remain a failed check even though later tests continue.
 
 ## Changed-file browser test selection
 

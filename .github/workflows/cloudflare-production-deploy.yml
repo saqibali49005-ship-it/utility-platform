@@ -217,7 +217,7 @@ jobs:
           mapfile -t selected < <(node -e "for(const x of JSON.parse(process.env.SELECTED_BROWSER_TESTS))console.log(x)")
           if [ "${#selected[@]}" -eq 0 ]; then echo "::error::Non-empty preview manifest produced zero tests"; exit 1; fi
           if [ "${#selected[@]}" -eq 0 ]; then echo "No preview browser tests selected"; exit 0; fi
-          node scripts/run-test-batch.mjs --timeout-ms=120000 --timeout-override=tests/wire-size-calculator.browser.mjs=900000 "${selected[@]}"
+          timeout --signal=TERM --kill-after=15s 44m node scripts/run-test-batch.mjs --timeout-ms=120000 --timeout-override=tests/wire-size-calculator.browser.mjs=900000 "${selected[@]}"
       - name: Save preview browser failure report
         if: failure()
         uses: actions/upload-artifact@v7.0.2

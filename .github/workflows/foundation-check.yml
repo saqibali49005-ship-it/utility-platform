@@ -282,7 +282,7 @@ jobs:
           node -e "const fs=require('fs');const x=JSON.parse(process.env.SELECTED_TESTS);fs.writeFileSync(process.env.RUNNER_TEMP+'/site-tests.json',JSON.stringify(x))"
           mapfile -t selected < <(node -e "for(const x of JSON.parse(require('fs').readFileSync(process.argv[1])))console.log(x)" "$RUNNER_TEMP/site-tests.json")
           if [ "${#selected[@]}" -eq 0 ]; then echo "No site lane tests selected"; exit 0; fi
-          node scripts/run-test-batch.mjs --timeout-ms=120000 "${selected[@]}"
+          timeout --signal=TERM --kill-after=15s 44m node scripts/run-test-batch.mjs --timeout-ms=120000 "${selected[@]}"
       - name: Save browser failure report and server log
         if: failure()
         uses: actions/upload-artifact@v7.0.2
@@ -345,7 +345,7 @@ jobs:
           if printf '%s\n' "${selected[@]}" | grep -Fxq 'tests/wire-size-calculator.browser.mjs'; then
             args+=(--timeout-override=tests/wire-size-calculator.browser.mjs=900000)
           fi
-          node scripts/run-test-batch.mjs "${args[@]}" "${selected[@]}"
+          timeout --signal=TERM --kill-after=15s 44m node scripts/run-test-batch.mjs "${args[@]}" "${selected[@]}"
       - name: Save browser failure report and server log
         if: failure()
         uses: actions/upload-artifact@v7.0.2
@@ -404,7 +404,7 @@ jobs:
           set -euo pipefail
           mapfile -t selected < <(node -e "for(const x of JSON.parse(process.env.SELECTED_TESTS))console.log(x)")
           if [ "${#selected[@]}" -eq 0 ]; then echo "No text or developer-tool tests selected"; exit 0; fi
-          node scripts/run-test-batch.mjs --timeout-ms=120000 "${selected[@]}"
+          timeout --signal=TERM --kill-after=15s 44m node scripts/run-test-batch.mjs --timeout-ms=120000 "${selected[@]}"
       - name: Save browser failure report and server log
         if: failure()
         uses: actions/upload-artifact@v7.0.2

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -30,5 +30,44 @@ try {
   assert.equal(report.passed, 2);
   assert.equal(report.failed, 2);
   assert.deepEqual(report.results.map(x => x.status), ['passed', 'failed', 'timed-out', 'passed']);
+  const interruptReportPath = path.join(dir, 'interrupt-report.json');
+  const interruptEnv = { ...env, ZEMTOOLS_TEST_REPORT_PATH: interruptReportPath };
+  const interrupted = spawn(
+    process.execPath,
+    [runner, '--timeout-ms=10000', relative('hang.mjs')],
+    { cwd: root, env: interruptEnv, stdio: ['ignore', 'pipe', 'pipe'] }
+  );
+  let interruptedStdout = '';
+  let interruptedStderr = '';
+  interrupted.stdout.on('data', chunk => { interruptedStdout += chunk.toString(); });
+  interrupted.stderr.on('data', chunk => { interruptedStderr += chunk.toString(); });
+
+  await new Promise((resolve, reject) => {
+    const startupTimer = setTimeout(() => reject(new Error('Batch runner did not announce its active test.')), 5000);
+    const inspect = () => {
+      if (interruptedStdout.includes('STARTED:')) {
+        clearTimeout(startupTimer);
+        resolve();
+      }
+    };
+    interrupted.stdout.on('data', inspect);
+    interrupted.once('error', error => { clearTimeout(startupTimer); reject(error); });
+  });
+  interrupted.kill('SIGTERM');
+  const interruptionResult = await new Promise((resolve, reject) => {
+    const exitTimer = setTimeout(() => reject(new Error('Batch runner did not exit after SIGTERM.')), 10000);
+    interrupted.once('close', (code, signal) => {
+      clearTimeout(exitTimer);
+      resolve({ code, signal });
+    });
+  });
+  assert.equal(interruptionResult.code, 143, interruptedStdout + '\\n' + interruptedStderr);
+  assert.equal(interruptionResult.signal, null);
+  const interruptReport = JSON.parse(readFileSync(interruptReportPath, 'utf8'));
+  assert.equal(interruptReport.interrupted, 'SIGTERM');
+  assert.equal(interruptReport.total, 1);
+  assert.equal(interruptReport.notRun, 0);
+  assert.equal(interruptReport.results[0].status, 'interrupted');
+  console.log('PASS: SIGTERM stops the active test process group and writes an interruption report.');
   console.log('PASS: batch continued after a failed test and a timeout, and the final exit remained failed.');
 } finally { rmSync(dir, { recursive: true, force: true }); }
