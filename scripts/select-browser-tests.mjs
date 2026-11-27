@@ -112,11 +112,12 @@ export function selectBrowserTests(input) {
     const segments = file.split('/');
     const first = segments[0];
     const page = pageTests.has(first) ? first :
-      (first === 'pages' && pageTests.has(segments[1]) ? segments[1] : null);
+      (pageTests.has(first.replace(/-calculator$/, '')) ? first.replace(/-calculator$/, '') :
+      (first === 'pages' && pageTests.has(segments[1]) ? segments[1] : null));
 
     // Explicit page-local directories may contain HTML, CSS, JS and static JSON.
     if (/^(\.github\/|scripts\/|tests\/|docs\/)/.test(file) ||
-        /^(package(-lock)?\.json|wrangler\.|tool-engine-manifest\.json|tools-data\.js|index\.html)$/.test(base) ||
+        /^(package(-lock)?\.json|wrangler\.|tool-engine-manifest\.json|tools-data\.js)$/.test(base) ||
         /\.(ya?ml|jsonc?|mjs|cjs|lock)$/.test(file)) {
       return full('workflow, runner, test, config, catalog or shared infrastructure changed: ' + file);
     }
@@ -125,6 +126,8 @@ export function selectBrowserTests(input) {
       for (const test of pageTests.get(page)) selected.add(test);
       continue;
     }
+
+    if (base === 'index.html') return full('root entry or unmapped page changed: ' + file);
 
     // Engine sources are dependencies: run the unit test and the owning browser test.
     if (engineTests.has(base)) {
