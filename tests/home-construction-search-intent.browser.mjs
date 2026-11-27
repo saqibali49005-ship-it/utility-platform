@@ -1,5 +1,8 @@
+import { getBaseUrl } from './helpers/base-url.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+
+const baseUrl = getBaseUrl();
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const failures = [];
@@ -16,7 +19,7 @@ try {
     { name: 'mobile', width: 390, height: 844 }
   ]) {
     const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
-    await page.goto('http://127.0.0.1:4173/home-construction/', { waitUntil: 'domcontentloaded' });
+    await page.goto(baseUrl + '/home-construction/', { waitUntil: 'domcontentloaded' });
 
     await check(viewport.name + ': category keeps its broad purpose and canonical', async () => {
       assert.match(await page.title(), /Home & Construction Tools/i);
@@ -46,7 +49,7 @@ try {
   }
 
   const toolPage = await browser.newPage({ viewport: { width: 1365, height: 900 } });
-  await toolPage.goto('http://127.0.0.1:4173/deck-joist-blocking-calculator/', { waitUntil: 'domcontentloaded' });
+  await toolPage.goto(baseUrl + '/deck-joist-blocking-calculator/', { waitUntil: 'domcontentloaded' });
   await toolPage.locator('#blockForm').waitFor();
 
   await check('individual calculator remains the primary self-canonical landing page', async () => {

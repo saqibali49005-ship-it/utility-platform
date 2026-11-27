@@ -1,5 +1,8 @@
+import { getBaseUrl } from './helpers/base-url.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+
+const baseUrl = getBaseUrl();
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
@@ -13,7 +16,7 @@ async function check(name, fn) {
 
 try {
   for (const route of ['/calculator/', '/math-science/', '/pilot-hole-calculator/', '/tea-outturn-calculator/', '/sourdough-calculator/']) {
-    await page.goto('http://127.0.0.1:4173' + route, { waitUntil: 'domcontentloaded' });
+    await page.goto(baseUrl + route, { waitUntil: 'domcontentloaded' });
     await check(route + ' header, breadcrumb, footer and related links are root-relative', async () => {
       const selectors = 'header.site-header a[href], nav.crumbs a[href], footer a[href], .related-tools a[href]';
       const hrefs = await page.locator(selectors).evaluateAll(nodes => nodes.map(node => node.getAttribute('href')).filter(Boolean));
@@ -41,7 +44,7 @@ try {
   ];
 
   for (const item of seoPages) {
-    await page.goto('http://127.0.0.1:4173' + item.route, { waitUntil: 'domcontentloaded' });
+    await page.goto(baseUrl + item.route, { waitUntil: 'domcontentloaded' });
     await check(item.route + ' title, description and social snippets are present and aligned', async () => {
       const metadata = await page.evaluate(() => ({
         title: document.title,
@@ -62,7 +65,7 @@ try {
     });
   }
 
-  await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
+  await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded' });
   await check('Homepage keeps broad search intent and links directly to the Wire Size Calculator', async () => {
     assert.equal(await page.title(), 'ZemTools | Practical Online Tools & Calculators');
     assert.equal((await page.locator('main h1').innerText()).trim(), 'Useful answers for everyday problems.');
@@ -74,7 +77,7 @@ try {
     assert.ok(ctaLabels.every(label => label.trim() === 'Open tool'), 'Homepage tool-card CTAs should retain the shared Open tool label');
   });
 
-  await page.goto('http://127.0.0.1:4173/tools/', { waitUntil: 'domcontentloaded' });
+  await page.goto(baseUrl + '/tools/', { waitUntil: 'domcontentloaded' });
   const directoryWireCard = page.locator('.dir-card').filter({ hasText: 'Wire Size & Voltage Drop Calculator' });
   await directoryWireCard.waitFor();
   await check('All Tools card has a descriptive title link and the generic Open tool CTA', async () => {
@@ -89,7 +92,7 @@ try {
     assert.equal(await action.getAttribute('aria-label'), 'Open Wire Size Calculator');
   });
 
-  await page.goto('http://127.0.0.1:4173/energy-electrical/', { waitUntil: 'domcontentloaded' });
+  await page.goto(baseUrl + '/energy-electrical/', { waitUntil: 'domcontentloaded' });
   const categoryWireCard = page.locator('article.card').filter({ hasText: 'Wire Size & Voltage Drop Calculator' });
   await categoryWireCard.waitFor();
   await check('Energy category retains its broad intent and links the Wire Size title and CTA to the calculator', async () => {
@@ -104,7 +107,7 @@ try {
     assert.equal((await page.locator('a.button').allTextContents()).every(label => label.trim() === 'Open tool'), true);
   });
 
-  await page.goto('http://127.0.0.1:4173/wire-size-calculator/', { waitUntil: 'domcontentloaded' });
+  await page.goto(baseUrl + '/wire-size-calculator/', { waitUntil: 'domcontentloaded' });
   await check('Wire Size Calculator is the page-level primary search target', async () => {
     assert.equal((await page.locator('h1').innerText()).trim(), 'Wire Size Calculator');
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://zemtools.com/wire-size-calculator/');

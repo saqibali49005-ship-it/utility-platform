@@ -99,6 +99,7 @@ jobs:
         run: |
           set -euo pipefail
           node tests/select-browser-tests.test.mjs
+          node tests/browser-test-base-url.test.mjs
           node scripts/select-browser-tests.mjs "$RUNNER_TEMP/changed-files-input.json" "$RUNNER_TEMP/browser-test-selection.json"
           node -e "const x=require(process.argv[1]);for(const k of ['site','calculators','tools'])console.log(k+'='+x[k].length);console.log('full='+x.full);console.log('reason='+x.reason)" \
             "$RUNNER_TEMP/browser-test-selection.json" >> "$GITHUB_OUTPUT"

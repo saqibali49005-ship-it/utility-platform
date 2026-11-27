@@ -44,6 +44,14 @@ The selector deliberately falls back to full regression when changes touch workf
 The `validate` job uses `always()` and requires selector, static validation, unit tests and Playwright setup to succeed. Every selected browser lane must succeed; a browser lane may be skipped only when the selector's corresponding list is explicitly empty. Missing outputs do not silently pass the gate.
 
 The Wire Size browser regression appears only once in its owning calculator lane. It receives a 15-minute per-file timeout when selected. It is not duplicated in the sitewide lane or the Cloudflare Pages preview lane; preview retains HTTP route smoke checks for that page.
+## Browser-test origin contract
+
+Every browser regression script must support both the local Foundation runner and the isolated Cloudflare Pages preview. Use the shared `tests/helpers/base-url.mjs` helper in new or updated tests; it reads `BASE_URL`, validates an absolute HTTP(S) URL, removes trailing slashes, and defaults to `http://127.0.0.1:4173` for local runs. Existing suites that already implement the same `process.env.BASE_URL` contract may retain that implementation.
+
+Never hardcode a localhost URL into `page.goto`, browser requests, or navigation helpers. The preview job supplies `BASE_URL` as its exact PR preview URL, while Foundation Check supplies the local static-server URL. The static browser-origin contract test runs with selector fixtures and rejects new hardcoded test origins.
+
+GA4 has a deliberate split: its local Foundation mode simulates the production hostname to test event instrumentation, while preview mode visits the actual `*.pages.dev` deployment and verifies that production-only analytics is not initialized or requested there.
+
 ## Preview and production separation
 
 The canonical review path is:

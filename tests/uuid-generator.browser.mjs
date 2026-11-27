@@ -1,5 +1,8 @@
+import { getBaseUrl } from './helpers/base-url.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+
+const baseUrl = getBaseUrl();
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
@@ -8,7 +11,7 @@ const uuidV4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]
 const uuidV7 = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 try {
-  await page.goto('http://127.0.0.1:4173/uuid-generator-calculator/', { waitUntil: 'domcontentloaded' });
+  await page.goto(baseUrl + '/uuid-generator-calculator/', { waitUntil: 'domcontentloaded' });
   await page.locator('#count').fill('3');
   await page.locator('#format').selectOption('standard');
   await page.locator('#versionSeg button[data-version="4"]').click();

@@ -1,5 +1,8 @@
+import { getBaseUrl } from './helpers/base-url.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+
+const baseUrl = getBaseUrl();
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage();
@@ -27,7 +30,7 @@ try {
     for (const viewport of viewports) {
       try {
         await page.setViewportSize({ width: viewport.width, height: viewport.height });
-        const response = await page.goto('http://127.0.0.1:4173' + item.route, { waitUntil: 'domcontentloaded' });
+        const response = await page.goto(baseUrl + '' + item.route, { waitUntil: 'domcontentloaded' });
         assert.ok(response && response.status() === 200, `HTTP status: ${response?.status()}`);
         const reportButton = page.locator('#reportProblemBtn');
         await reportButton.waitFor({ state: 'visible' });

@@ -1,5 +1,8 @@
+import { getBaseUrl } from './helpers/base-url.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+
+const baseUrl = getBaseUrl();
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
@@ -14,7 +17,7 @@ async function calculate() {
   await page.locator('#edgeForm').evaluate(form => form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })));
 }
 async function fresh() {
-  await page.goto('http://127.0.0.1:4173/paver-edge-restraint-calculator/', { waitUntil: 'domcontentloaded' });
+  await page.goto(baseUrl + '/paver-edge-restraint-calculator/', { waitUntil: 'domcontentloaded' });
   await page.locator('#edgeForm').waitFor();
 }
 
