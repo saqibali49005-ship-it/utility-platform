@@ -2,15 +2,13 @@
 /**
  * Fail-closed changed-file browser test selector for ZemTools.
  *
- * Input: JSON object { "files": ["path", ...], "complete": true }
- * Output: JSON with full, site, calculators, tools, reason, and selected files.
- * Missing/incomplete input, unknown files, shared files, workflow/test changes,
- * large diffs or unmapped page files force the complete browser regression.
+ * Input: { "files": ["path", ...], "complete": true }
+ * Output: { full, reason, site, calculators, tools, selected, engines }
+ * Unknown or shared changes and incomplete file discovery force full regression.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const MAX_CHANGED_FILES = 40;
-const fullSets = {
+export const fullSets = {
   site: [
     'tests/report-problem-layout.browser.mjs',
     'tests/aspect-ratio-calculator.browser.mjs',
@@ -52,7 +50,7 @@ const fullSets = {
   ]
 };
 
-const pageTests = new Map([
+export const pageTests = new Map([
   ['wire-size-calculator', ['tests/wire-size-calculator.browser.mjs']],
   ['fence-calculator', ['tests/fence-calculator.browser.mjs']],
   ['conduit-fill-calculator', ['tests/conduit-fill-calculator.browser.mjs']],
@@ -75,27 +73,24 @@ const pageTests = new Map([
   ['word-counter', ['tests/word-counter.browser.mjs']]
 ]);
 
-const engineTests = new Map([
-  ['significant-figures-engine.js', 'tests/significant-figures-engine.test.mjs'],
-  ['time-calculator-engine.js', 'tests/time-calculator-engine.test.mjs'],
-  ['spreader-calibration-engine.js', 'tests/spreader-calibration-engine.test.mjs'],
-  ['mulch-calculator-engine.js', 'tests/mulch-calculator-engine.test.mjs'],
-  ['raised-bed-soil-engine.js', 'tests/raised-bed-soil-engine.test.mjs'],
-  ['tea-outturn-engine.js', 'tests/tea-outturn-engine.test.mjs'],
-  ['sourdough-calculator-engine.js', 'tests/sourdough-calculator-engine.test.mjs']
+export const engineTests = new Map([
+  ['significant-figures-engine.js', { unit: 'tests/significant-figures-engine.test.mjs', browser: 'tests/significant-figures.browser.mjs' }],
+  ['time-calculator-engine.js', { unit: 'tests/time-calculator-engine.test.mjs', browser: 'tests/time-calculator.browser.mjs' }],
+  ['spreader-calibration-engine.js', { unit: 'tests/spreader-calibration-engine.test.mjs', browser: 'tests/spreader-calibration.browser.mjs' }],
+  ['mulch-calculator-engine.js', { unit: 'tests/mulch-calculator-engine.test.mjs', browser: 'tests/mulch-calculator.browser.mjs' }],
+  ['raised-bed-soil-engine.js', { unit: 'tests/raised-bed-soil-engine.test.mjs', browser: 'tests/raised-bed-soil-calculator.browser.mjs' }],
+  ['tea-outturn-engine.js', { unit: 'tests/tea-outturn-engine.test.mjs', browser: 'tests/tea-outturn-calculator.browser.mjs' }],
+  ['sourdough-calculator-engine.js', { unit: 'tests/sourdough-calculator-engine.test.mjs', browser: 'tests/sourdough-calculator.browser.mjs' }]
 ]);
 
-const allFiles = [...fullSets.site, ...fullSets.calculators, ...fullSets.tools];
-const uniqueFullFiles = [...new Set(allFiles)];
-if (uniqueFullFiles.length !== allFiles.length) throw new Error('Duplicate test in full regression inventory');
+export const fullInventory = [...fullSets.site, ...fullSets.calculators, ...fullSets.tools];
+if (new Set(fullInventory).size !== fullInventory.length) throw new Error('Duplicate test in full regression inventory');
 
 function full(reason) {
   return {
     full: true, reason,
-    site: fullSets.site,
-    calculators: fullSets.calculators,
-    tools: fullSets.tools,
-    selected: uniqueFullFiles
+    site: [...fullSets.site], calculators: [...fullSets.calculators], tools: [...fullSets.tools],
+    selected: [...fullInventory], engines: []
   };
 }
 
@@ -103,71 +98,66 @@ export function selectBrowserTests(input) {
   if (!input || input.complete !== true || !Array.isArray(input.files) || input.files.length === 0) {
     return full('changed-file data missing, incomplete, or empty');
   }
-  if (input.files.length > MAX_CHANGED_FILES) return full('large change set exceeds safe selective threshold');
-  const files = [...new Set(input.files)];
-  if (files.some(file => typeof file !== 'string' || !file || file.startsWith('/') || file.split('/').includes('..'))) {
+  if (input.files.length > 40) return full('large change set exceeds safe selective threshold');
+  if (input.files.some(file => typeof file !== 'string' || !file || file.startsWith('/') || file.split('/').includes('..'))) {
     return full('invalid changed-file path');
   }
 
   const selected = new Set();
-  const reasons = [];
-  const add = (group, test) => selected.add(test);
-  for (const file of files) {
+  const engines = new Set();
+  for (const file of [...new Set(input.files)]) {
     const base = file.split('/').pop();
-    if (/^(\.github\/|scripts\/|tests\/|docs\/|\.github$)/.test(file) ||
-        /^(package(-lock)?\.json|wrangler\.|tool-engine-manifest\.json|tools-data\.js|index\.html|header|footer)/.test(base) ||
-        /\.(ya?ml|jsonc?|mjs|cjs|lock)$/.test(file) && !file.startsWith('pages/')) {
+    if (/^(\.github\/|scripts\/|tests\/|docs\/)/.test(file) ||
+        /^(package(-lock)?\.json|wrangler\.|tool-engine-manifest\.json|tools-data\.js|index\.html)$/.test(base) ||
+        /\.(ya?ml|jsonc?|mjs|cjs|lock)$/.test(file)) {
       return full('workflow, runner, test, config, catalog or shared infrastructure changed: ' + file);
     }
-    if (/\.(css|js)$/.test(file) && !/engine\.js$/.test(base)) {
-      return full('shared stylesheet or application JavaScript changed: ' + file);
-    }
-    if (engineTests.has(base)) {
-      selected.add(engineTests.get(base));
-      const relevantPage = [...pageTests.keys()].find(key => key.includes(base.replace('-engine.js','')));
-      if (relevantPage) for (const test of (pageTests.get(relevantPage) || [])) selected.add(test);
+
+    // Known page-local assets are safe to test selectively.
+    const first = file.split('/')[0];
+    const page = pageTests.has(first) ? first :
+      (first === 'pages' && pageTests.has(file.split('/')[1]) ? file.split('/')[1] : null);
+    if (page) {
+      for (const test of pageTests.get(page)) selected.add(test);
       continue;
     }
-    const segments = file.split('/');
-    if (segments.length >= 2) {
-      const page = segments[0];
-      if (pageTests.has(page)) {
-        for (const test of pageTests.get(page)) selected.add(test);
-        continue;
-      }
-      if (page === 'pages' && segments[1] && pageTests.has(segments[1])) {
-        for (const test of pageTests.get(segments[1])) selected.add(test);
-        continue;
-      }
+
+    // Engine sources are dependencies: run the unit test and the owning browser test.
+    if (engineTests.has(base)) {
+      engines.add(engineTests.get(base).unit);
+      selected.add(engineTests.get(base).browser);
+      continue;
+    }
+
+    // Root/global assets or anything without explicit ownership is not safe to narrow.
+    if (/\.(css|js|html|svg|json)$/.test(file)) {
+      return full('shared stylesheet, application script, root document or data file changed: ' + file);
     }
     return full('changed file has no explicit safe page/test mapping: ' + file);
   }
   if (selected.size === 0) return full('no mapped browser regression tests selected');
-  // Every focused page also receives a small shared navigation/responsive smoke set.
-  for (const test of [
-    'tests/sitewide-responsive.browser.mjs',
-    'tests/seo-metadata-and-links.browser.mjs'
-  ]) selected.add(test);
-  const selectedFiles = [...selected].sort();
+
+  selected.add('tests/sitewide-responsive.browser.mjs');
+  selected.add('tests/seo-metadata-and-links.browser.mjs');
+  const site = fullSets.site.filter(test => selected.has(test));
+  const calculators = fullSets.calculators.filter(test => selected.has(test));
+  const tools = fullSets.tools.filter(test => selected.has(test));
   return {
     full: false,
-    reason: 'all changed files mapped to known page and dependency tests',
-    site: fullSets.site.filter(test => selected.has(test)),
-    calculators: fullSets.calculators.filter(test => selected.has(test)),
-    tools: fullSets.tools.filter(test => selected.has(test)),
-    selected: selectedFiles
+    reason: 'all changed files mapped to known page-local assets or engine dependencies',
+    site, calculators, tools,
+    selected: [...selected].sort(),
+    engines: [...engines].sort()
   };
 }
 
 if (process.argv[1] && process.argv[1].endsWith('select-browser-tests.mjs')) {
   try {
-    const inputPath = process.argv[2];
-    const outputPath = process.argv[3];
+    const [inputPath, outputPath] = process.argv.slice(2);
     if (!inputPath || !outputPath) throw new Error('Usage: node scripts/select-browser-tests.mjs <input.json> <output.json>');
-    const input = JSON.parse(readFileSync(inputPath, 'utf8'));
-    const result = selectBrowserTests(input);
+    const result = selectBrowserTests(JSON.parse(readFileSync(inputPath, 'utf8')));
     writeFileSync(outputPath, JSON.stringify(result, null, 2) + '\n');
-    console.log(JSON.stringify({full:result.full,reason:result.reason,selected:result.selected},null,2));
+    console.log(JSON.stringify({ full: result.full, reason: result.reason, selected: result.selected, engines: result.engines }, null, 2));
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
