@@ -30,6 +30,8 @@ const sharedCss = selectBrowserTests({ complete: true, files: ['global.css'] });
 assert.equal(sharedCss.full, true);
 assert.match(sharedCss.reason, /shared stylesheet/i);
 assert.deepEqual(sharedCss.selected, fullInventory);
+assert.equal(sharedCss.engines.length, 8);
+assert.ok(sharedCss.engines.includes('tests/aspect-ratio-engine.test.mjs'));
 
 const rootJs = selectBrowserTests({ complete: true, files: ['main.js'] });
 assert.equal(rootJs.full, true);
