@@ -6234,3 +6234,14 @@ User approved continuing the previously agreed full-history consolidation with â
 - Removed that unsupported config file and changed the Pages command to run with --cwd .pages-preview-dist and upload directory ".". This isolates Wrangler's config discovery from the repository-root wrangler.jsonc used by the legacy Worker path; no Worker config is edited.
 - Removed the now-unused config exclusion from .assetsignore and updated the deployment architecture note.
 - The earlier Direct Upload was successful in the isolated Pages preview project, but the full HTTP/noindex/browser verification is still pending after this command correction. Production remains untouched.
+
+## 27 November 2026 â€” Fail-closed changed-file test selection
+
+- Added `scripts/select-browser-tests.mjs` and `tests/select-browser-tests.test.mjs`. The selector maps known page-local changes to their page browser test, adds sitewide responsive + SEO/link smoke checks, and maps each of the 8 known engine sources to its owning unit + browser tests.
+- Unknown/shared/workflow/script/test/docs/config/root-asset changes, more than 40 changed files, empty or invalid inputs, and incomplete discovery all select the complete browser regression set; the complete fallback also selects all 8 engine unit suites.
+- Foundation Check now queries the GitHub Pull Requests changed-files API with pagination, checks the discovered count against PR metadata, and grants the minimum `pull-requests: read` GITHUB_TOKEN permission. API failures and count mismatches create an incomplete input and therefore full fallback. The workflow remains unconditional on PR events rather than using trigger-level `paths` filters.
+- Browser lanes consume selector JSON outputs. Selected lanes must succeed; an empty lane may be skipped only when the selector output is explicitly `[]`. The final `validate` job remains `always()` and fails closed if selector/static/unit/setup fails or a selected lane does not pass.
+- Unit lane always runs the test-batch runner self-test and runs only the engine unit suites selected for this change set. The full fallback selects all 8 engine unit suites.
+- Wire Size remains once in the calculator browser lane, with its dedicated 15-minute timeout; it is absent from sitewide duplicate execution and Cloudflare preview keeps route-level HTTP smoke only.
+- The workflow-only PR remains draft/open/unmerged. No product page, calculator implementation, locked source, main, production, DNS, live Cloudflare settings, secrets, or billing were changed.
+- **Verification status at this commit:** selector fixture tests and the exact-head GitHub Actions workflow still require a completed run. Earlier baseline run #1813 was cancelled while browser lanes were in progress; it is not counted as a full pass. Do not mark workflow activation as green until the current head's selector, unit and browser lanes plus final `validate` are inspected.
