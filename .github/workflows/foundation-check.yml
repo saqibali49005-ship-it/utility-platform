@@ -436,10 +436,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          printf 'Selector: %s\\nStatic: %s\\nUnit: %s\\nSetup: %s\\nSite: %s (selected=%s)\\nCalculators: %s (selected=%s)\\nTools: %s (selected=%s)\\n' \\
-            "$SELECT_RESULT" "$STATIC_RESULT" "$UNIT_RESULT" "$BROWSER_SETUP_RESULT" \\
-            "$BROWSER_SITE_RESULT" "$SITE_SELECTED" "$BROWSER_CALCULATORS_RESULT" "$CALCULATORS_SELECTED" \\
-            "$BROWSER_TOOLS_RESULT" "$TOOLS_SELECTED"
+          printf '%s\n' \
+            "Selector: $SELECT_RESULT" \
+            "Static: $STATIC_RESULT" \
+            "Unit: $UNIT_RESULT" \
+            "Setup: $BROWSER_SETUP_RESULT" \
+            "Site: $BROWSER_SITE_RESULT (selected=$SITE_SELECTED)" \
+            "Calculators: $BROWSER_CALCULATORS_RESULT (selected=$CALCULATORS_SELECTED)" \
+            "Tools: $BROWSER_TOOLS_RESULT (selected=$TOOLS_SELECTED)"
           [[ "$SELECT_RESULT" == "success" ]]
           [[ "$STATIC_RESULT" == "success" && "$UNIT_RESULT" == "success" && "$BROWSER_SETUP_RESULT" == "success" ]]
           check_lane() {

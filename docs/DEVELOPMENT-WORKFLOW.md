@@ -33,17 +33,17 @@ The batch runner executes each test in its group even if an earlier test fails o
 
 For pull requests, Foundation Check retrieves the complete changed-file list through the GitHub Pull Requests API. It follows pagination and compares the retrieved file total with the PR changed-file count. The workflow remains triggered for every PR; it does not rely on top-level path filters that can suppress a required check. If the API is unavailable, its response is malformed/incomplete, the totals differ, or a safety limit is reached, the selector receives incomplete data and chooses the full regression set.
 
-When every changed file has a known page-local or engine mapping, only the mapped browser regression tests run, alongside the shared responsive and SEO/link smoke tests:
+When every changed file has a known page-local or engine mapping, only mapped browser regression tests run:
 
-- A page-local HTML/CSS/asset change runs that page's browser suite plus sitewide responsive and SEO/link checks.
-- A known engine source change runs its engine unit test and owning browser test, plus the shared smoke checks.
+- A page-local HTML/CSS/asset change runs that page's browser suite only.
+- A known engine source change runs its engine unit test and owning browser test, without unrelated page browser suites.
 - Multiple mapped pages run the union of their relevant tests without duplicate suites.
 
-The selector deliberately falls back to the full 33-suite browser regression set and all 8 engine unit suites when changes touch workflows, scripts, tests, docs, shared/root CSS or JS, root entry points, config/catalog files, unknown paths, more than 40 files, or when changed-file discovery is missing/incomplete. This includes changes to the selector and its own fixtures, so test-selection infrastructure is always exercised against the complete regression suite.
+The selector deliberately falls back to full regression when changes touch workflows, scripts, tests, docs, shared/root CSS or JS, root entry points, config/catalog files, unknown paths, more than 40 files, or when changed-file discovery is missing/incomplete. Non-rendered .assetsignore/.gitignore metadata does not trigger browser suites; static validation remains mandatory. This includes changes to the selector and its own fixtures, so test-selection infrastructure is always exercised against the complete regression suite.
 
 The `validate` job uses `always()` and requires selector, static validation, unit tests and Playwright setup to succeed. Every selected browser lane must succeed; a browser lane may be skipped only when the selector's corresponding list is explicitly empty. Missing outputs do not silently pass the gate.
 
-The Wire Size browser regression appears only once in the calculator lane. It receives a 15-minute per-file timeout when selected. It is not duplicated in the sitewide lane or the Cloudflare Pages preview lane; preview retains HTTP route smoke checks for that page.
+The Wire Size browser regression appears only once in its owning calculator lane. It receives a 15-minute per-file timeout when selected. It is not duplicated in the sitewide lane or the Cloudflare Pages preview lane; preview retains HTTP route smoke checks for that page.
 ## Preview and production separation
 
 The canonical review path is:
@@ -54,7 +54,7 @@ Each PR gets a stable URL in the form `https://pr-<number>.zemtools-public-previ
 
 The preview package excludes repository internals, documentation, scripts, tests, hidden configuration, Wrangler Worker configuration, and the production-domain CNAME. Preview responses must send `X-Robots-Tag: noindex, nofollow, noarchive`, and preview `robots.txt` must disallow crawling.
 
-Only the isolated `zemtools-public-preview` Direct Upload project is the canonical PR review target. Older Git-connected Cloudflare Pages projects may still emit their own branch previews until their settings are separately reviewed and approved; do not treat those duplicate previews as the authoritative review URL.
+Only the isolated `zemtools-public-preview` Direct Upload project is the canonical PR review target. Cloudflare Preview consumes the same changed-file selector as Foundation Check. Older Git-connected Cloudflare Pages projects may still emit their own branch previews until their settings are separately reviewed and approved; do not treat those duplicate previews as the authoritative review URL.
 
 Production remains separate. A routine push must not deploy production. The existing production job requires a manual workflow dispatch on `main`, explicit `confirm_production_deploy=true`, and the `production` environment. Do not dispatch or migrate production without explicit user approval.
 
@@ -86,7 +86,7 @@ Do not repeatedly rerun a whole workflow when one lane is clearly responsible. R
 
 Before every task, explicitly identify the one page, calculator, or shared component in scope. Benchmark-locked pages remain untouched until the user explicitly unlocks them. Shared header, navigation, or global CSS work requires a separate impact check because it can affect multiple pages.
 
-For a focused page task, use the smallest relevant browser regression set plus the full Foundation gate. Do not make unrelated page edits merely because a test reveals an unrelated pre-existing issue; log it separately and preserve the agreed task scope.
+For a focused page task, use the smallest relevant browser regression set. Static/catalog validation, selector fixtures, unit-runner self-test and the final Foundation gate remain mandatory while unrelated page browser suites are skipped. Do not make unrelated page edits merely because a test reveals an unrelated pre-existing issue; log it separately and preserve the agreed task scope.
 
 ## Completion report
 

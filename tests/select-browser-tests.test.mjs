@@ -41,6 +41,25 @@ assert.equal(rootJs.full, true);
 const workflowChange = selectBrowserTests({ complete: true, files: ['.github/workflows/foundation-check.yml'] });
 assert.equal(workflowChange.full, true);
 
+const packagingOnly = selectBrowserTests({ complete: true, files: ['.assetsignore'] });
+assert.equal(packagingOnly.full, false);
+assert.deepEqual(packagingOnly.selected, []);
+assert.deepEqual(packagingOnly.engines, []);
+
+const pageOnlyFocused = selectBrowserTests({ complete: true, files: ['calculator/index.html'] });
+assert.equal(pageOnlyFocused.full, false);
+assert.deepEqual(pageOnlyFocused.selected, ['tests/significant-figures.browser.mjs']);
+assert.deepEqual(pageOnlyFocused.engines, []);
+
+const engineOnlyFocused = selectBrowserTests({ complete: true, files: ['significant-figures-engine.js'] });
+assert.equal(engineOnlyFocused.full, false);
+assert.deepEqual(engineOnlyFocused.selected, ['tests/significant-figures.browser.mjs']);
+assert.deepEqual(engineOnlyFocused.engines, ['tests/significant-figures-engine.test.mjs']);
+
+const sharedCssFallback = selectBrowserTests({ complete: true, files: ['site.css'] });
+assert.equal(sharedCssFallback.full, true);
+assert.match(sharedCssFallback.reason, /shared stylesheet/i);
+
 const testHarnessChange = selectBrowserTests({ complete: true, files: ['scripts/run-test-batch.mjs'] });
 assert.equal(testHarnessChange.full, true);
 

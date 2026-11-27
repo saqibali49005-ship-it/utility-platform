@@ -115,6 +115,9 @@ export function selectBrowserTests(input) {
       (pageTests.has(first.replace(/-calculator$/, '')) ? first.replace(/-calculator$/, '') :
       (first === 'pages' && pageTests.has(segments[1]) ? segments[1] : null));
 
+    // Non-rendered repository packaging metadata does not affect calculator pages.
+    if (['.assetsignore', '.gitignore'].includes(file)) continue;
+
     // Explicit page-local directories may contain HTML, CSS, JS and static JSON.
     if (/^(\.github\/|scripts\/|tests\/|docs\/)/.test(file) ||
         /^(package(-lock)?\.json|wrangler\.|tool-engine-manifest\.json|tools-data\.js)$/.test(base) ||
@@ -144,8 +147,15 @@ export function selectBrowserTests(input) {
   }
   if (selected.size === 0) return full('no mapped browser regression tests selected');
 
-  selected.add('tests/sitewide-responsive.browser.mjs');
-  selected.add('tests/seo-metadata-and-links.browser.mjs');
+  // Page-only changes remain page-only; explicit global dependencies expand scope.
+  const sharedDependencies = new Set(['master-ui.js', 'site.css', 'global.css', 'search.js', 'navigation.js']);
+  const sitewideDependencyChanged = [...new Set(input.files)].some(file =>
+    sharedDependencies.has(file.split('/').pop()) || file.startsWith('shared/')
+  );
+  if (sitewideDependencyChanged) {
+    selected.add('tests/sitewide-responsive.browser.mjs');
+    selected.add('tests/seo-metadata-and-links.browser.mjs');
+  }
   const site = fullSets.site.filter(test => selected.has(test));
   const calculators = fullSets.calculators.filter(test => selected.has(test));
   const tools = fullSets.tools.filter(test => selected.has(test));

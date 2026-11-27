@@ -46,11 +46,68 @@ jobs:
           test ! -e .pages-preview-dist/CNAME
 
 
-  preview:
+  select-preview-tests:
+    name: Select preview browser regression scope
     needs: validate-config
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      selected: ${{ steps.scope.outputs.selected }}
+    steps:
+      - name: Check out exact commit
+        uses: actions/checkout@v7.0.1
+      - name: Discover complete changed-file list and select tests
+        id: scope
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_COUNT: ${{ github.event.pull_request.changed_files }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/$GH_REPOSITORY/pulls/$PR_NUMBER/files"
+          page=1
+          total=0
+          complete=true
+          : > "$RUNNER_TEMP/changed-files.jsonl"
+          while :; do
+            response="$RUNNER_TEMP/pr-files-$page.json"
+            status="$(curl --silent --show-error --output "$response" --write-out '%{http_code}' \
+              --header "Authorization: Bearer $GH_TOKEN" \
+              --header 'Accept: application/vnd.github+json' \
+              --header 'X-GitHub-Api-Version: 2022-11-28' \
+              "$api?per_page=100&page=$page")"
+            if [ "$status" != "200" ]; then complete=false; break; fi
+            count="$(node -e "const x=require(process.argv[1]);if(!Array.isArray(x))process.exit(2);console.log(x.length)" "$response")" || { complete=false; break; }
+            node -e "const x=require(process.argv[1]);for(const f of x){if(!f.filename)process.exit(3);console.log(f.filename)}" "$response" >> "$RUNNER_TEMP/changed-files.jsonl" || { complete=false; break; }
+            total=$((total + count))
+            if [ "$count" -lt 100 ]; then break; fi
+            page=$((page + 1))
+            if [ "$page" -gt 30 ]; then complete=false; break; fi
+          done
+          if [ "$total" -ne "$EXPECTED_COUNT" ]; then complete=false; fi
+          if [ "$complete" = true ]; then
+            node -e "const fs=require('fs');const files=fs.readFileSync(process.argv[1],'utf8').split(/\\r?\\n/).filter(Boolean);fs.writeFileSync(process.argv[2],JSON.stringify({complete:true,files},null,2))" \
+              "$RUNNER_TEMP/changed-files.jsonl" "$RUNNER_TEMP/changed-files-input.json"
+          else
+            echo '{"complete":false,"files":[]}' > "$RUNNER_TEMP/changed-files-input.json"
+          fi
+          node scripts/select-browser-tests.mjs "$RUNNER_TEMP/changed-files-input.json" "$RUNNER_TEMP/preview-test-selection.json"
+          node --input-type=module - "$RUNNER_TEMP/preview-test-selection.json" >> "$GITHUB_OUTPUT" <<'NODE'
+          import fs from 'node:fs';
+          const selection = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+          process.stdout.write('selected=' + JSON.stringify(selection.selected) + '\\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            '### Preview browser scope\\n- Mode: **' + (selection.full ? 'Full fallback' : 'Targeted') + '**\\n- Reason: ' + selection.reason + '\\n' +
+            (selection.selected.length ? selection.selected.map(file => '- ' + file).join('\\n') : '- No page browser tests selected; package/route/noindex checks still run') + '\\n');
+          NODE
+  preview:
+    needs: [validate-config, select-preview-tests]
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     env:
       PREVIEW_URL: https://pr-${{ github.event.pull_request.number }}.zemtools-public-preview.pages.dev
+      SELECTED_BROWSER_TESTS: ${{ needs.select-preview-tests.outputs.selected }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -131,34 +188,25 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install chromium
 
-      - name: Run browser regression tests against the isolated Preview
-        run: node tests/duplicate-line-remover.browser.mjs
+      - name: Run selected browser regression tests against the isolated Preview
+        if: env.SELECTED_BROWSER_TESTS != '[]'
         env:
           BASE_URL: ${{ env.PREVIEW_URL }}
-      - name: Run Time Calculator browser regression tests against the isolated Preview
-        run: node tests/time-calculator.browser.mjs
-        env:
-          BASE_URL: ${{ env.PREVIEW_URL }}
-      - name: Run Spreader Calibration browser regression tests against the isolated Preview
-        run: node tests/spreader-calibration.browser.mjs
-        env:
-          BASE_URL: ${{ env.PREVIEW_URL }}
-      - name: Run Mulch Calculator browser regression tests against the isolated Preview
-        run: node tests/mulch-calculator.browser.mjs
-        env:
-          BASE_URL: ${{ env.PREVIEW_URL }}
-      - name: Run Raised Bed Soil Calculator browser regression tests against the isolated Preview
-        run: node tests/raised-bed-soil-calculator.browser.mjs
-        env:
-          BASE_URL: ${{ env.PREVIEW_URL }}
-      - name: Run Tea Outturn Calculator browser regression tests against the isolated Preview
-        run: node tests/tea-outturn-calculator.browser.mjs
-        env:
-          BASE_URL: ${{ env.PREVIEW_URL }}
-      - name: Run Sourdough Calculator browser regression tests against the isolated Preview
-        run: node tests/sourdough-calculator.browser.mjs
-        env:
-          BASE_URL: ${{ env.PREVIEW_URL }}
+          SELECTED_BROWSER_TESTS: ${{ env.SELECTED_BROWSER_TESTS }}
+          ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-preview-test-report.json
+        run: |
+          set -euo pipefail
+          mapfile -t selected < <(node -e "for(const x of JSON.parse(process.env.SELECTED_BROWSER_TESTS))console.log(x)")
+          if [ "${#selected[@]}" -eq 0 ]; then echo "No preview browser tests selected"; exit 0; fi
+          node scripts/run-test-batch.mjs --timeout-ms=120000 --timeout-override=tests/wire-size-calculator.browser.mjs=900000 "${selected[@]}"
+      - name: Save preview browser failure report
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: preview-browser-failure-${{ github.run_id }}
+          path: ${{ runner.temp }}/zemtools-preview-test-report.json
+          if-no-files-found: warn
+          retention-days: 5
 
       # Lighthouse reports are intentionally excluded from PR release gates.
       # Functional, responsive, SEO-source and HTTP preview checks remain authoritative.

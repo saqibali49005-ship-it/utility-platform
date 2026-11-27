@@ -6245,3 +6245,16 @@ User approved continuing the previously agreed full-history consolidation with â
 - Wire Size remains once in the calculator browser lane, with its dedicated 15-minute timeout; it is absent from sitewide duplicate execution and Cloudflare preview keeps route-level HTTP smoke only.
 - The workflow-only PR remains draft/open/unmerged. No product page, calculator implementation, locked source, main, production, DNS, live Cloudflare settings, secrets, or billing were changed.
 - **Verification status at this commit:** selector fixture tests and the exact-head GitHub Actions workflow still require a completed run. Earlier baseline run #1813 was cancelled while browser lanes were in progress; it is not counted as a full pass. Do not mark workflow activation as green until the current head's selector, unit and browser lanes plus final `validate` are inspected.
+
+
+## 2026-11-27 â€” Page-focused workflow repair (implementation checkpoint)
+
+- User approved continued workflow hardening before calculator optimization. Changes are isolated to PR #137; no calculator/page source, main branch, production, DNS, live Cloudflare setting, secrets or billing are changed.
+- Exact-head Foundation #1829 and Cloudflare #1063 show static/catalog, unit, setup and browser lanes ran, but final validate failed with a Bash printf escape error. Selector selected full fallback because .assetsignore had no classification.
+- Page-only edits are being changed to select only their owning browser suite. Engine changes run the associated unit and browser tests. Explicit shared/global dependencies expand coverage. Unknown/unmapped changes retain fail-closed full regression.
+- .assetsignore and .gitignore are non-rendered metadata; static validation remains mandatory but unrelated page tests should be skipped.
+- Cloudflare Preview fixed seven-suite browser batch is being replaced by the same selector used by Foundation Check. Package, HTTP route and noindex safeguards stay mandatory.
+- Wire Size browser regression should run only once in its calculator lane with the 15-minute timeout.
+- Final validate diagnostic output is simplified to one safely quoted line per status.
+- Context7 GitHub Actions/Cloudflare Wrangler documentation consulted; Wolfram provided general component-testing guidance only. No quantitative reliability claim is made.
+- Exact-head verification is still pending. PR #137 must remain draft and unmerged until Foundation, Cloudflare preview and release controls are verified.
