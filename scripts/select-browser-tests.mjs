@@ -145,7 +145,17 @@ export function selectBrowserTests(input) {
     }
     return full('changed file has no explicit safe page/test mapping: ' + file);
   }
-  if (selected.size === 0) return full('no mapped browser regression tests selected');
+  if (selected.size === 0) {
+    const metadataOnly = input.files.every(file => ['.assetsignore', '.gitignore'].includes(file));
+    if (metadataOnly) {
+      return {
+        full: false,
+        reason: 'only non-rendered repository packaging metadata changed',
+        site: [], calculators: [], tools: [], selected: [], engines: []
+      };
+    }
+    return full('no mapped browser regression tests selected');
+  }
 
   // Page-only changes remain page-only; explicit global dependencies expand scope.
   const sharedDependencies = new Set(['master-ui.js', 'site.css', 'global.css', 'search.js', 'navigation.js']);
