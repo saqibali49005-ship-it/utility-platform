@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 # New commits supersede old validation only within the same PR/ref.
 # Different PRs and unrelated branches never cancel each other.
@@ -27,6 +28,7 @@ jobs:
       calculators: ${{ steps.select-output.outputs.calculators }}
       tools: ${{ steps.select-output.outputs.tools }}
       reason: ${{ steps.select-output.outputs.reason }}
+      engines: ${{ steps.select-output.outputs.engines }}
     steps:
       - name: Check out exact commit
         uses: actions/checkout@v7.0.1
@@ -110,7 +112,7 @@ jobs:
         id: select-output
         if: always()
         run: |
-          node -e "const x=require(process.argv[1]);for(const k of ['full','site','calculators','tools','reason']){const v=k==='full'?String(x.full):k==='reason'?x.reason:JSON.stringify(x[k]);console.log(k+'='+v)}" \
+          node -e "const x=require(process.argv[1]);for(const k of ['full','site','calculators','tools','reason','engines']){const v=k==='full'?String(x.full):k==='reason'?x.reason:JSON.stringify(x[k]);console.log(k+'='+v)}" \
             "$RUNNER_TEMP/browser-test-selection.json" >> "$GITHUB_OUTPUT"
 
   static:
@@ -144,6 +146,8 @@ jobs:
 
   unit:
     name: Engine unit regression tests
+    needs: [select-tests]
+    if: ${{ always() && needs.select-tests.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -153,21 +157,14 @@ jobs:
         uses: actions/setup-node@v7.1.0
         with:
           node-version: 20
-      - name: Run every engine suite, even after an individual failure
+      - name: Run test-batch runner self-test and selected engine suites
+        env:
+          SELECTED_ENGINES: ${{ needs.select-tests.outputs.engines }}
+          ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
         run: |
           set -euo pipefail
-          node scripts/run-test-batch.mjs --timeout-ms=120000 \
-            tests/aspect-ratio-engine.test.mjs \
-            tests/time-calculator-engine.test.mjs \
-            tests/spreader-calibration-engine.test.mjs \
-            tests/significant-figures-engine.test.mjs \
-            tests/mulch-calculator-engine.test.mjs \
-            tests/raised-bed-soil-engine.test.mjs \
-            tests/tea-outturn-engine.test.mjs \
-            tests/sourdough-calculator-engine.test.mjs \
-            tests/run-test-batch.test.mjs
-        env:
-          ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
+          mapfile -t engines < <(node -e "for(const x of JSON.parse(process.env.SELECTED_ENGINES))console.log(x)")
+          node scripts/run-test-batch.mjs --timeout-ms=120000 tests/run-test-batch.test.mjs "${engines[@]}"
       - name: Save unit failure report
         if: failure()
         uses: actions/upload-artifact@v7.0.2
@@ -203,7 +200,7 @@ jobs:
   browser-site:
     name: Sitewide, navigation and accessibility browser tests
     needs: [browser-setup, select-tests]
-    if: ${{ always() && needs.browser-setup.result == 'success' && needs.select-tests.result == 'success' && needs.select-tests.outputs.site != '0' }}
+    if: ${{ always() && needs.browser-setup.result == 'success' && needs.select-tests.result == 'success' && needs.select-tests.outputs.site != '[]' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -239,21 +236,6 @@ jobs:
           done
           cat "$RUNNER_TEMP/zemtools-http.log"
           exit 1
-      - name: Download selected browser test manifest
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPOSITORY: ${{ github.repository }}
-          RUN_ID: ${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          # The selection job uploads one named artifact. Use workflow artifact API,
-          # and fail closed if unavailable.
-          curl --fail --silent --show-error -L \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$GH_REPOSITORY/actions/runs/$RUN_ID/artifacts" \
-            -o "$RUNNER_TEMP/artifacts.json"
-          echo "The selector file is carried through job outputs below; no artifact download required."
       - name: Run selected site batch
         env:
           BASE_URL: http://127.0.0.1:4173
@@ -278,7 +260,7 @@ jobs:
   browser-calculators:
     name: Calculator browser regression tests
     needs: [browser-setup, select-tests]
-    if: ${{ always() && needs.browser-setup.result == 'success' && needs.select-tests.result == 'success' && needs.select-tests.outputs.calculators != '0' }}
+    if: ${{ always() && needs.browser-setup.result == 'success' && needs.select-tests.result == 'success' && needs.select-tests.outputs.calculators != '[]' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -341,7 +323,7 @@ jobs:
   browser-tools:
     name: Text and developer tool browser regression tests
     needs: [browser-setup, select-tests]
-    if: ${{ always() && needs.browser-setup.result == 'success' && needs.select-tests.result == 'success' && needs.select-tests.outputs.tools != '0' }}
+    if: ${{ always() && needs.browser-setup.result == 'success' && needs.select-tests.result == 'success' && needs.select-tests.outputs.tools != '[]' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
