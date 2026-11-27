@@ -3,11 +3,7 @@ import { selectBrowserTests, fullInventory } from '../scripts/select-browser-tes
 
 const pageOnly = selectBrowserTests({ complete: true, files: ['fence-calculator/index.html'] });
 assert.equal(pageOnly.full, false);
-assert.deepEqual(pageOnly.selected.sort(), [
-  'tests/fence-calculator.browser.mjs',
-  'tests/seo-metadata-and-links.browser.mjs',
-  'tests/sitewide-responsive.browser.mjs'
-].sort());
+assert.deepEqual(pageOnly.selected, ['tests/fence-calculator.browser.mjs']);
 assert.ok(!pageOnly.selected.includes('tests/wire-size-calculator.browser.mjs'));
 
 const engineChange = selectBrowserTests({ complete: true, files: ['significant-figures-engine.js'] });
@@ -45,6 +41,7 @@ const packagingOnly = selectBrowserTests({ complete: true, files: ['.assetsignor
 assert.equal(packagingOnly.full, false);
 assert.deepEqual(packagingOnly.selected, []);
 assert.deepEqual(packagingOnly.engines, []);
+assert.match(packagingOnly.reason, /non-rendered repository packaging metadata/i);
 
 const pageOnlyFocused = selectBrowserTests({ complete: true, files: ['calculator/index.html'] });
 assert.equal(pageOnlyFocused.full, false);
@@ -69,8 +66,12 @@ assert.equal(unknownFile.full, true);
 const docsOnly = selectBrowserTests({ complete: true, files: ['docs/DEVELOPMENT-WORKFLOW.md'] });
 assert.equal(docsOnly.full, true);
 
-assert.equal(selectBrowserTests({ complete: false, files: [] }).full, true);
+const incomplete = selectBrowserTests({ complete: false, files: [] });
+assert.equal(incomplete.full, true);
 assert.equal(selectBrowserTests(null).full, true);
 assert.equal(selectBrowserTests({ complete: true, files: Array.from({ length: 41 }, (_, i) => 'fence-calculator/a' + i + '.txt') }).full, true);
+const metadataAndPage = selectBrowserTests({ complete: true, files: ['.assetsignore', 'fence-calculator/index.html'] });
+assert.equal(metadataAndPage.full, false);
+assert.deepEqual(metadataAndPage.selected, ['tests/fence-calculator.browser.mjs']);
 
 console.log('PASS: targeted page, multiple-page, engine dependency, shared/full fallback, unknown and missing-data fixtures.');
