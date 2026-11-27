@@ -195,33 +195,20 @@ jobs:
         run: npx playwright install chromium
 
   browser-site:
-
     name: Sitewide, navigation and accessibility browser tests
-
-    needs: browser-setup
-
+    needs: [browser-setup, select-tests]
+    if: ${{ always() && needs.browser-setup.result == 'success' && needs.select-tests.result == 'success' && needs.select-tests.outputs.site != '0' }}
     runs-on: ubuntu-24.04
-
     timeout-minutes: 45
-
     steps:
-
       - name: Check out exact commit
-
         uses: actions/checkout@v7.0.1
-
       - name: Set up Node.js
-
         uses: actions/setup-node@v7.1.0
-
         with:
-
           node-version: 20
-
       - name: Install pinned Playwright dependency
-
         run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
-
       - name: Cache Playwright Chromium
         id: playwright-cache
         uses: actions/cache@v6.1.0
@@ -230,108 +217,73 @@ jobs:
           key: zemtools-playwright-${{ runner.os }}-chromium-1.56.1
       - name: Install Chromium when cache is missing
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-
         run: npx playwright install chromium
-
       - name: Start local static site
-
         shell: bash
-
         run: |
-
           set -euo pipefail
-
           python3 -m http.server 4173 --directory . > "$RUNNER_TEMP/zemtools-http.log" 2>&1 &
-
           echo $! > "$RUNNER_TEMP/zemtools-http.pid"
-
           for i in {1..30}; do
-
             if curl --silent --fail http://127.0.0.1:4173/fence-calculator/ > /dev/null; then
-
               echo "Local site is ready at http://127.0.0.1:4173"
-
               exit 0
-
             fi
-
             sleep 1
-
           done
-
           cat "$RUNNER_TEMP/zemtools-http.log"
-
           exit 1
-
-      - name: Run site browser batch and continue after failures/timeouts
-
+      - name: Download selected browser test manifest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
         run: |
           set -euo pipefail
-          node scripts/run-test-batch.mjs --timeout-ms=120000 \
-            tests/report-problem-layout.browser.mjs \
-            tests/aspect-ratio-calculator.browser.mjs \
-            tests/time-calculator.browser.mjs \
-            tests/math-science-category.browser.mjs \
-            tests/home-construction-search-intent.browser.mjs \
-            tests/sitewide-responsive.browser.mjs \
-            tests/home-search-suggestions.browser.mjs \
-            tests/tap-highlight.browser.mjs \
-            tests/ga4-tool-tracking.browser.mjs \
-            tests/seo-metadata-and-links.browser.mjs
+          # The selection job uploads one named artifact. Use workflow artifact API,
+          # and fail closed if unavailable.
+          curl --fail --silent --show-error -L \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GH_REPOSITORY/actions/runs/$RUN_ID/artifacts" \
+            -o "$RUNNER_TEMP/artifacts.json"
+          echo "The selector file is carried through job outputs below; no artifact download required."
+      - name: Run selected site batch
         env:
-
           BASE_URL: http://127.0.0.1:4173
-
           ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
-
+          SELECTED_TESTS: ${{ needs.select-tests.outputs.site }}
+        run: |
+          set -euo pipefail
+          node -e "const fs=require('fs');const x=JSON.parse(process.env.SELECTED_TESTS);fs.writeFileSync(process.env.RUNNER_TEMP+'/site-tests.json',JSON.stringify(x))"
+          mapfile -t selected < <(node -e "for(const x of JSON.parse(require('fs').readFileSync(process.argv[1])))console.log(x)" "$RUNNER_TEMP/site-tests.json")
+          if [ "${#selected[@]}" -eq 0 ]; then echo "No site lane tests selected"; exit 0; fi
+          node scripts/run-test-batch.mjs --timeout-ms=120000 "${selected[@]}"
       - name: Save browser failure report and server log
-
         if: failure()
-
         uses: actions/upload-artifact@v7.0.2
-
         with:
-
           name: foundation-browser-site-failure-${{ github.run_id }}
-
           path: |
-
             ${{ runner.temp }}/zemtools-test-report.json
-
             ${{ runner.temp }}/zemtools-http.log
-
           if-no-files-found: warn
-
           retention-days: 5
-
   browser-calculators:
-
     name: Calculator browser regression tests
-
-    needs: browser-setup
-
+    needs: [browser-setup, select-tests]
+    if: ${{ always() && needs.browser-setup.result == 'success' && needs.select-tests.result == 'success' && needs.select-tests.outputs.calculators != '0' }}
     runs-on: ubuntu-24.04
-
     timeout-minutes: 45
-
     steps:
-
       - name: Check out exact commit
-
         uses: actions/checkout@v7.0.1
-
       - name: Set up Node.js
-
         uses: actions/setup-node@v7.1.0
-
         with:
-
           node-version: 20
-
       - name: Install pinned Playwright dependency
-
         run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
-
       - name: Cache Playwright Chromium
         id: playwright-cache
         uses: actions/cache@v6.1.0
@@ -340,113 +292,61 @@ jobs:
           key: zemtools-playwright-${{ runner.os }}-chromium-1.56.1
       - name: Install Chromium when cache is missing
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-
         run: npx playwright install chromium
-
       - name: Start local static site
-
         shell: bash
-
         run: |
-
           set -euo pipefail
-
           python3 -m http.server 4173 --directory . > "$RUNNER_TEMP/zemtools-http.log" 2>&1 &
-
           echo $! > "$RUNNER_TEMP/zemtools-http.pid"
-
           for i in {1..30}; do
-
             if curl --silent --fail http://127.0.0.1:4173/fence-calculator/ > /dev/null; then
-
               echo "Local site is ready at http://127.0.0.1:4173"
-
               exit 0
-
             fi
-
             sleep 1
-
           done
-
           cat "$RUNNER_TEMP/zemtools-http.log"
-
           exit 1
-
-      - name: Run calculators browser batch and continue after failures/timeouts
-
+      - name: Run selected calculator batch with isolated Wire Size timeout
+        env:
+          BASE_URL: http://127.0.0.1:4173
+          ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
+          SELECTED_TESTS: ${{ needs.select-tests.outputs.calculators }}
         run: |
           set -euo pipefail
-          node scripts/run-test-batch.mjs --timeout-ms=120000 --timeout-override=tests/wire-size-calculator.browser.mjs=900000 \
-            tests/wire-size-calculator.browser.mjs \
-            tests/fence-calculator.browser.mjs \
-            tests/conduit-fill-calculator.browser.mjs \
-            tests/gravel-calculator.browser.mjs \
-            tests/significant-figures.browser.mjs \
-            tests/paver-edge-restraint.browser.mjs \
-            tests/deck-joist-blocking.browser.mjs \
-            tests/sod-staple.browser.mjs \
-            tests/spreader-calibration.browser.mjs \
-            tests/mulch-calculator.browser.mjs \
-            tests/raised-bed-soil-calculator.browser.mjs \
-            tests/tea-outturn-calculator.browser.mjs \
-            tests/sourdough-calculator.browser.mjs \
-            tests/paint-calculator.browser.mjs \
-            tests/business-hours-calculator.browser.mjs
-        env:
-
-          BASE_URL: http://127.0.0.1:4173
-
-          ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
-
+          mapfile -t selected < <(node -e "for(const x of JSON.parse(process.env.SELECTED_TESTS))console.log(x)")
+          if [ "${#selected[@]}" -eq 0 ]; then echo "No calculator tests selected"; exit 0; fi
+          args=(--timeout-ms=120000)
+          if printf '%s\n' "${selected[@]}" | grep -Fxq 'tests/wire-size-calculator.browser.mjs'; then
+            args+=(--timeout-override=tests/wire-size-calculator.browser.mjs=900000)
+          fi
+          node scripts/run-test-batch.mjs "${args[@]}" "${selected[@]}"
       - name: Save browser failure report and server log
-
         if: failure()
-
         uses: actions/upload-artifact@v7.0.2
-
         with:
-
           name: foundation-browser-calculators-failure-${{ github.run_id }}
-
           path: |
-
             ${{ runner.temp }}/zemtools-test-report.json
-
             ${{ runner.temp }}/zemtools-http.log
-
           if-no-files-found: warn
-
           retention-days: 5
-
   browser-tools:
-
     name: Text and developer tool browser regression tests
-
-    needs: browser-setup
-
+    needs: [browser-setup, select-tests]
+    if: ${{ always() && needs.browser-setup.result == 'success' && needs.select-tests.result == 'success' && needs.select-tests.outputs.tools != '0' }}
     runs-on: ubuntu-24.04
-
     timeout-minutes: 45
-
     steps:
-
       - name: Check out exact commit
-
         uses: actions/checkout@v7.0.1
-
       - name: Set up Node.js
-
         uses: actions/setup-node@v7.1.0
-
         with:
-
           node-version: 20
-
       - name: Install pinned Playwright dependency
-
         run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
-
       - name: Cache Playwright Chromium
         id: playwright-cache
         uses: actions/cache@v6.1.0
@@ -455,80 +355,42 @@ jobs:
           key: zemtools-playwright-${{ runner.os }}-chromium-1.56.1
       - name: Install Chromium when cache is missing
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-
         run: npx playwright install chromium
-
       - name: Start local static site
-
         shell: bash
-
         run: |
-
           set -euo pipefail
-
           python3 -m http.server 4173 --directory . > "$RUNNER_TEMP/zemtools-http.log" 2>&1 &
-
           echo $! > "$RUNNER_TEMP/zemtools-http.pid"
-
           for i in {1..30}; do
-
             if curl --silent --fail http://127.0.0.1:4173/fence-calculator/ > /dev/null; then
-
               echo "Local site is ready at http://127.0.0.1:4173"
-
               exit 0
-
             fi
-
             sleep 1
-
           done
-
           cat "$RUNNER_TEMP/zemtools-http.log"
-
           exit 1
-
-      - name: Run tools browser batch and continue after failures/timeouts
-
+      - name: Run selected text and developer-tool batch
+        env:
+          BASE_URL: http://127.0.0.1:4173
+          ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
+          SELECTED_TESTS: ${{ needs.select-tests.outputs.tools }}
         run: |
           set -euo pipefail
-          node scripts/run-test-batch.mjs --timeout-ms=120000 \
-            tests/case-converter.browser.mjs \
-            tests/duplicate-line-remover.browser.mjs \
-            tests/find-replace.browser.mjs \
-            tests/pilot-hole-calculator.browser.mjs \
-            tests/remove-line-breaks.browser.mjs \
-            tests/text-cleaner.browser.mjs \
-            tests/uuid-generator.browser.mjs \
-            tests/word-counter.browser.mjs
-        env:
-
-          BASE_URL: http://127.0.0.1:4173
-
-          ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
-
+          mapfile -t selected < <(node -e "for(const x of JSON.parse(process.env.SELECTED_TESTS))console.log(x)")
+          if [ "${#selected[@]}" -eq 0 ]; then echo "No text or developer-tool tests selected"; exit 0; fi
+          node scripts/run-test-batch.mjs --timeout-ms=120000 "${selected[@]}"
       - name: Save browser failure report and server log
-
         if: failure()
-
         uses: actions/upload-artifact@v7.0.2
-
         with:
-
           name: foundation-browser-tools-failure-${{ github.run_id }}
-
           path: |
-
             ${{ runner.temp }}/zemtools-test-report.json
-
             ${{ runner.temp }}/zemtools-http.log
-
           if-no-files-found: warn
-
           retention-days: 5
-
-  # Keep the historical job ID `validate` stable for branch protection.
-# It runs even if a lane fails, is skipped, or is cancelled.
   validate:
     name: validate
     if: ${{ always() }}
