@@ -29,6 +29,21 @@ Foundation Check uses independent lanes so a failure in one area does not preven
 
 The batch runner executes each test in its group even if an earlier test fails or times out. It records individual status and duration in a JSON report and the GitHub Actions step summary. Failure-only reports are retained briefly; a failed test must remain a failed check even though later tests continue.
 
+## Changed-file browser test selection
+
+For pull requests, Foundation Check retrieves the complete changed-file list through the GitHub Pull Requests API. It follows pagination and compares the retrieved file total with the PR changed-file count. The workflow remains triggered for every PR; it does not rely on top-level path filters that can suppress a required check. If the API is unavailable, its response is malformed/incomplete, the totals differ, or a safety limit is reached, the selector receives incomplete data and chooses the full regression set.
+
+When every changed file has a known page-local or engine mapping, only the mapped browser regression tests run, alongside the shared responsive and SEO/link smoke tests:
+
+- A page-local HTML/CSS/asset change runs that page's browser suite plus sitewide responsive and SEO/link checks.
+- A known engine source change runs its engine unit test and owning browser test, plus the shared smoke checks.
+- Multiple mapped pages run the union of their relevant tests without duplicate suites.
+
+The selector deliberately falls back to the full 33-suite browser regression set and all 8 engine unit suites when changes touch workflows, scripts, tests, docs, shared/root CSS or JS, root entry points, config/catalog files, unknown paths, more than 40 files, or when changed-file discovery is missing/incomplete. This includes changes to the selector and its own fixtures, so test-selection infrastructure is always exercised against the complete regression suite.
+
+The `validate` job uses `always()` and requires selector, static validation, unit tests and Playwright setup to succeed. Every selected browser lane must succeed; a browser lane may be skipped only when the selector's corresponding list is explicitly empty. Missing outputs do not silently pass the gate.
+
+The Wire Size browser regression appears only once in the calculator lane. It receives a 15-minute per-file timeout when selected. It is not duplicated in the sitewide lane or the Cloudflare Pages preview lane; preview retains HTTP route smoke checks for that page.
 ## Preview and production separation
 
 The canonical review path is:
