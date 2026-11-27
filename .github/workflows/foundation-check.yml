@@ -400,12 +400,16 @@ jobs:
   validate:
     name: validate
     if: ${{ always() }}
-    needs: [static, unit, browser-setup, browser-site, browser-calculators, browser-tools]
+    needs: [select-tests, static, unit, browser-setup, browser-site, browser-calculators, browser-tools]
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
-      - name: Require every validation lane to succeed
+      - name: Require selected validation lanes to succeed and skipped lanes to be intentional
         env:
+          SELECT_RESULT: ${{ needs.select-tests.result }}
+          SITE_SELECTED: ${{ needs.select-tests.outputs.site }}
+          CALCULATORS_SELECTED: ${{ needs.select-tests.outputs.calculators }}
+          TOOLS_SELECTED: ${{ needs.select-tests.outputs.tools }}
           STATIC_RESULT: ${{ needs.static.result }}
           UNIT_RESULT: ${{ needs.unit.result }}
           BROWSER_SETUP_RESULT: ${{ needs.browser-setup.result }}
@@ -415,9 +419,21 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          printf 'Static: %s\nUnit: %s\nSetup: %s\nSite: %s\nCalculators: %s\nTools: %s\n' "$STATIC_RESULT" "$UNIT_RESULT" "$BROWSER_SETUP_RESULT" "$BROWSER_SITE_RESULT" "$BROWSER_CALCULATORS_RESULT" "$BROWSER_TOOLS_RESULT"
-          if [[ "$STATIC_RESULT" != "success" || "$UNIT_RESULT" != "success" || "$BROWSER_SETUP_RESULT" != "success" || "$BROWSER_SITE_RESULT" != "success" || "$BROWSER_CALCULATORS_RESULT" != "success" || "$BROWSER_TOOLS_RESULT" != "success" ]]; then
-            echo "Foundation validation blocked: one or more mandatory lanes did not succeed."
-            exit 1
-          fi
-          echo "All mandatory Foundation validation lanes passed."
+          printf 'Selector: %s\\nStatic: %s\\nUnit: %s\\nSetup: %s\\nSite: %s (selected=%s)\\nCalculators: %s (selected=%s)\\nTools: %s (selected=%s)\\n' \\
+            "$SELECT_RESULT" "$STATIC_RESULT" "$UNIT_RESULT" "$BROWSER_SETUP_RESULT" \\
+            "$BROWSER_SITE_RESULT" "$SITE_SELECTED" "$BROWSER_CALCULATORS_RESULT" "$CALCULATORS_SELECTED" \\
+            "$BROWSER_TOOLS_RESULT" "$TOOLS_SELECTED"
+          [[ "$SELECT_RESULT" == "success" ]]
+          [[ "$STATIC_RESULT" == "success" && "$UNIT_RESULT" == "success" && "$BROWSER_SETUP_RESULT" == "success" ]]
+          check_lane() {
+            local name="$1" selected="$2" result="$3"
+            if [[ -z "$selected" || "$selected" == "[]" ]]; then
+              [[ "$result" == "skipped" ]] || { echo "$name should be skipped, got $result"; return 1; }
+            else
+              [[ "$result" == "success" ]] || { echo "$name was selected but result is $result"; return 1; }
+            fi
+          }
+          check_lane site "$SITE_SELECTED" "$BROWSER_SITE_RESULT"
+          check_lane calculators "$CALCULATORS_SELECTED" "$BROWSER_CALCULATORS_RESULT"
+          check_lane tools "$TOOLS_SELECTED" "$BROWSER_TOOLS_RESULT"
+          echo "Foundation validation passed: every selected lane succeeded; unselected lanes were intentionally skipped."
