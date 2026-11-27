@@ -23,9 +23,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out exact commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: 20
       - name: Run every static validator and retain each result
@@ -39,7 +39,7 @@ jobs:
           ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
       - name: Save static failure report
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: foundation-static-failure-${{ github.run_id }}
           path: ${{ runner.temp }}/zemtools-test-report.json
@@ -52,9 +52,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out exact commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: 20
       - name: Run every engine suite, even after an individual failure
@@ -74,7 +74,7 @@ jobs:
           ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-test-report.json
       - name: Save unit failure report
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: foundation-unit-failure-${{ github.run_id }}
           path: ${{ runner.temp }}/zemtools-test-report.json
@@ -87,16 +87,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out exact commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: 20
       - name: Install pinned Playwright dependency
         run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
       - name: Cache Playwright Chromium
         id: playwright-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: zemtools-playwright-${{ runner.os }}-chromium-1.56.1
@@ -118,11 +118,11 @@ jobs:
 
       - name: Check out exact commit
 
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Node.js
 
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.1.0
 
         with:
 
@@ -134,7 +134,7 @@ jobs:
 
       - name: Cache Playwright Chromium
         id: playwright-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: zemtools-playwright-${{ runner.os }}-chromium-1.56.1
@@ -198,7 +198,7 @@ jobs:
 
         if: failure()
 
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
 
         with:
 
@@ -228,11 +228,11 @@ jobs:
 
       - name: Check out exact commit
 
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Node.js
 
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.1.0
 
         with:
 
@@ -244,7 +244,7 @@ jobs:
 
       - name: Cache Playwright Chromium
         id: playwright-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: zemtools-playwright-${{ runner.os }}-chromium-1.56.1
@@ -288,6 +288,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/run-test-batch.mjs --timeout-ms=120000 --timeout-override=tests/wire-size-calculator.browser.mjs=900000 \
+            tests/wire-size-calculator.browser.mjs \
             tests/fence-calculator.browser.mjs \
             tests/conduit-fill-calculator.browser.mjs \
             tests/gravel-calculator.browser.mjs \
@@ -312,7 +313,7 @@ jobs:
 
         if: failure()
 
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
 
         with:
 
@@ -342,11 +343,11 @@ jobs:
 
       - name: Check out exact commit
 
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Node.js
 
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.1.0
 
         with:
 
@@ -358,7 +359,7 @@ jobs:
 
       - name: Cache Playwright Chromium
         id: playwright-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: zemtools-playwright-${{ runner.os }}-chromium-1.56.1
@@ -420,7 +421,7 @@ jobs:
 
         if: failure()
 
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
 
         with:
 
