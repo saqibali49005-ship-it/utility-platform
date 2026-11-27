@@ -17,6 +17,96 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  select-tests:
+    name: Select safe browser regression scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      full: ${{ steps.select.outputs.full }}
+      site: ${{ steps.select.outputs.site }}
+      calculators: ${{ steps.select.outputs.calculators }}
+      tools: ${{ steps.select.outputs.tools }}
+      reason: ${{ steps.select.outputs.reason }}
+    steps:
+      - name: Check out exact commit
+        uses: actions/checkout@v7.0.1
+      - name: Discover every changed PR file (fail closed)
+        id: changed
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/$GH_REPOSITORY/pulls/$PR_NUMBER/files"
+          page=1
+          total=0
+          : > "$RUNNER_TEMP/changed-files.jsonl"
+          while :; do
+            response="$RUNNER_TEMP/pr-files-$page.json"
+            status="$(curl --silent --show-error --output "$response" --write-out '%{http_code}' \
+              --header "Authorization: Bearer $GH_TOKEN" \
+              --header 'Accept: application/vnd.github+json' \
+              --header 'X-GitHub-Api-Version: 2022-11-28' \
+              "$api?per_page=100&page=$page")"
+            if [ "$status" != "200" ]; then
+              echo "Changed-file API returned HTTP $status; selector will use full fallback."
+              echo "complete=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            count="$(node -e "const x=require(process.argv[1]);if(!Array.isArray(x))process.exit(2);console.log(x.length)" "$response")" || {
+              echo "Changed-file API response malformed; selector will use full fallback."
+              echo "complete=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            }
+            node -e "const x=require(process.argv[1]);for(const f of x){if(!f.filename)process.exit(3);console.log(f.filename)}" "$response" >> "$RUNNER_TEMP/changed-files.jsonl" || {
+              echo "Changed-file API entry incomplete; selector will use full fallback."
+              echo "complete=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            }
+            total=$((total + count))
+            if [ "$count" -lt 100 ]; then break; fi
+            page=$((page + 1))
+            if [ "$page" -gt 30 ]; then
+              echo "Changed-file pagination exceeded safety limit; selector will use full fallback."
+              echo "complete=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          if [ "$total" -ne "${{ github.event.pull_request.changed_files }}" ]; then
+            echo "Changed-file total ($total) did not match PR metadata (${{ github.event.pull_request.changed_files }}); selector will use full fallback."
+            echo "complete=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node -e "const fs=require('fs');const files=fs.readFileSync(process.argv[1],'utf8').split(/\\r?\\n/).filter(Boolean);fs.writeFileSync(process.argv[2],JSON.stringify({complete:true,files},null,2))" \
+            "$RUNNER_TEMP/changed-files.jsonl" "$RUNNER_TEMP/changed-files-input.json"
+          echo "complete=true" >> "$GITHUB_OUTPUT"
+      - name: Use complete fallback for non-PR events
+        if: github.event_name != 'pull_request'
+        run: echo '{"complete":false,"files":[]}' > "$RUNNER_TEMP/changed-files-input.json"
+      - name: Guarantee selector input exists
+        if: always()
+        run: |
+          if [ ! -f "$RUNNER_TEMP/changed-files-input.json" ]; then
+            echo '{"complete":false,"files":[]}' > "$RUNNER_TEMP/changed-files-input.json"
+          fi
+      - name: Run selector and fixture tests
+        id: select
+        run: |
+          set -euo pipefail
+          node tests/select-browser-tests.test.mjs
+          node scripts/select-browser-tests.mjs "$RUNNER_TEMP/changed-files-input.json" "$RUNNER_TEMP/browser-test-selection.json"
+          node -e "const x=require(process.argv[1]);for(const k of ['site','calculators','tools'])console.log(k+'='+x[k].length);console.log('full='+x.full);console.log('reason='+x.reason)" \
+            "$RUNNER_TEMP/browser-test-selection.json" >> "$GITHUB_OUTPUT"
+          cp "$RUNNER_TEMP/browser-test-selection.json" "$RUNNER_TEMP/selection.json"
+      - name: Publish selected test scope
+        if: always()
+        run: |
+          node -e "const x=require(process.argv[1]);const fs=require('fs');let s='### Selected browser regression scope\\n\\n';s+='- Mode: **'+(x.full?'Full fallback':'Targeted')+'**\\n- Reason: '+x.reason+'\\n';for(const k of ['site','calculators','tools'])s+='- '+k+': '+x[k].length+' tests\\n';s+='\\n'+x.selected.map(v=>'- `'+v+'`').join('\\n');fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,s+'\\n')" \
+            "$RUNNER_TEMP/browser-test-selection.json"
+
   static:
     name: Static and catalog validation
     runs-on: ubuntu-24.04
