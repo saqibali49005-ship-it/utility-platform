@@ -6125,3 +6125,15 @@ User approved continuing the previously agreed full-history consolidation with â
 - No repository code, workflow, PR state, billing, DNS or production resources changed.
 
 **Checkpoint:** runner recovery confirmed by nonzero runner IDs in recent successful jobs plus latest successful step execution across Foundation, Live Redirect and Cloudflare preview/config. Production gate remains intact.
+
+## 2026-11-27 â€” Page-focused workflow repair (implementation checkpoint)
+
+- User approved continued workflow hardening before calculator optimization. Changes are isolated to PR #137; no calculator/page source, main branch, production, DNS, live Cloudflare setting, secrets or billing are changed.
+- Exact-head Foundation #1829 and Cloudflare #1063 show static/catalog, unit, setup and browser lanes ran, but final validate failed with a Bash printf escape error. Selector selected full fallback because .assetsignore had no classification.
+- Page-only edits are being changed to select only their owning browser suite. Engine changes run the associated unit and browser tests. Explicit shared/global dependencies expand coverage. Unknown/unmapped changes retain fail-closed full regression.
+- .assetsignore and .gitignore are non-rendered metadata; static validation remains mandatory but unrelated page tests should be skipped.
+- Cloudflare Preview fixed seven-suite browser batch is being replaced by the same selector used by Foundation Check. Package, HTTP route and noindex safeguards stay mandatory.
+- Wire Size browser regression should run only once in its calculator lane with the 15-minute timeout.
+- Final validate diagnostic output is simplified to one safely quoted line per status.
+- Context7 GitHub Actions/Cloudflare Wrangler documentation consulted; Wolfram provided general component-testing guidance only. No quantitative reliability claim is made.
+- Exact-head verification is still pending. PR #137 must remain draft and unmerged until Foundation, Cloudflare preview and release controls are verified.

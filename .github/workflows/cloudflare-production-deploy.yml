@@ -1,11 +1,9 @@
 name: Cloudflare Production Deploy
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened, closed]
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
     inputs:
       confirm_production_deploy:
@@ -19,8 +17,10 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('zemtools-pr-{0}', github.event.pull_request.number) || 'zemtools-production-deploy' }}
-  cancel-in-progress: false
+  # A new PR commit supersedes its stale preview run; manual dispatch uses a
+  # unique run group, while the production job has its own non-cancelling queue.
+  group: ${{ github.event_name == 'pull_request' && format('zemtools-pr-{0}', github.event.pull_request.number) || format('zemtools-run-{0}', github.run_id) }}
+  cancel-in-progress: true
 
 jobs:
   validate-config:
@@ -29,144 +29,216 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out pull request
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: 22
 
-      - name: Validate Wrangler configuration and asset manifest
-        run: npx --yes wrangler@4 deploy --dry-run --config wrangler.jsonc
+      - name: Validate sanitized Pages preview package and tests
+        run: |
+          node scripts/prepare-pages-preview.mjs --output-dir .pages-preview-dist
+          node tests/prepare-pages-preview.test.mjs
+          test -f .pages-preview-dist/index.html
+          test ! -e .pages-preview-dist/docs
+          test ! -e .pages-preview-dist/tests
+          test ! -e .pages-preview-dist/CNAME
 
 
+  select-preview-tests:
+    name: Select preview browser regression scope
+    needs: validate-config
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      selected: ${{ steps.scope.outputs.selected }}
+    steps:
+      - name: Check out exact commit
+        uses: actions/checkout@v7.0.1
+      - name: Discover complete changed-file list and select tests
+        id: scope
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_COUNT: ${{ github.event.pull_request.changed_files }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/$GH_REPOSITORY/pulls/$PR_NUMBER/files"
+          page=1
+          total=0
+          complete=true
+          : > "$RUNNER_TEMP/changed-files.jsonl"
+          while :; do
+            response="$RUNNER_TEMP/pr-files-$page.json"
+            status="$(curl --silent --show-error --output "$response" --write-out '%{http_code}' \
+              --header "Authorization: Bearer $GH_TOKEN" \
+              --header 'Accept: application/vnd.github+json' \
+              --header 'X-GitHub-Api-Version: 2022-11-28' \
+              "$api?per_page=100&page=$page")"
+            if [ "$status" != "200" ]; then complete=false; break; fi
+            count="$(node -e "const x=require(process.argv[1]);if(!Array.isArray(x))process.exit(2);console.log(x.length)" "$response")" || { complete=false; break; }
+            node -e "const x=require(process.argv[1]);for(const f of x){if(!f.filename)process.exit(3);console.log(f.filename)}" "$response" >> "$RUNNER_TEMP/changed-files.jsonl" || { complete=false; break; }
+            total=$((total + count))
+            if [ "$count" -lt 100 ]; then break; fi
+            page=$((page + 1))
+            if [ "$page" -gt 30 ]; then complete=false; break; fi
+          done
+          if [ "$total" -ne "$EXPECTED_COUNT" ]; then complete=false; fi
+          if [ "$complete" = true ]; then
+            node -e "const fs=require('fs');const files=fs.readFileSync(process.argv[1],'utf8').split(/\\r?\\n/).filter(Boolean);fs.writeFileSync(process.argv[2],JSON.stringify({complete:true,files},null,2))" \
+              "$RUNNER_TEMP/changed-files.jsonl" "$RUNNER_TEMP/changed-files-input.json"
+          else
+            echo '{"complete":false,"files":[]}' > "$RUNNER_TEMP/changed-files-input.json"
+          fi
+          node scripts/select-browser-tests.mjs "$RUNNER_TEMP/changed-files-input.json" "$RUNNER_TEMP/preview-test-selection.json"
+          node --input-type=module - "$RUNNER_TEMP/preview-test-selection.json" >> "$GITHUB_OUTPUT" <<'NODE'
+          import fs from 'node:fs';
+          const selection = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+          process.stdout.write('selected=' + JSON.stringify(selection.selected) + '\\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            '### Preview browser scope\\n- Mode: **' + (selection.full ? 'Full fallback' : 'Targeted') + '**\\n- Reason: ' + selection.reason + '\\n' +
+            (selection.selected.length ? selection.selected.map(file => '- ' + file).join('\\n') : '- No page browser tests selected; package/route/noindex checks still run') + '\\n');
+          NODE
   preview:
-    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    needs: [validate-config, select-preview-tests]
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      PREVIEW_URL: https://pr-${{ github.event.pull_request.number }}.zemtools-public-preview.pages.dev
+      SELECTED_BROWSER_TESTS: ${{ needs.select-preview-tests.outputs.selected }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Check out pull request
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: 22
 
-      - name: Create or update isolated Cloudflare Preview
-        id: preview
+      - name: Prepare sanitized static Pages artifact
+        run: node scripts/prepare-pages-preview.mjs --output-dir .pages-preview-dist
+
+      - name: Deploy isolated Cloudflare Pages Preview using Direct Upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PREVIEW_BRANCH: pr-${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::Set CLOUDFLARE_ACCOUNT_ID as a repository variable or secret."; exit 1; fi
+          npx --yes wrangler@4.135.0 pages deploy . \
+            --cwd .pages-preview-dist \
+            --project-name zemtools-public-preview \
+            --branch "$PREVIEW_BRANCH" \
+            --commit-hash "$GITHUB_SHA" \
+            --commit-message "$PR_TITLE" \
+            --commit-dirty=true
+
+      - name: Wait for Pages branch alias and verify noindex safeguards
         shell: bash
         run: |
           set -euo pipefail
-          output="$(npx --yes wrangler@4.135.0 preview --name "pr-${{ github.event.pull_request.number }}" --json --config wrangler.jsonc)"
-          printf '%s\n' "$output"
-          preview_url="$(printf '%s\n' "$output" | grep -Eo 'https://pr-[A-Za-z0-9.-]+\.workers\.dev' | head -n 1 || true)"
-          test -n "$preview_url"
-          echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          for attempt in {1..36}; do
+            if curl --fail --silent --show-error "$PREVIEW_URL/" --output /dev/null; then
+              break
+            fi
+            if [ "$attempt" -eq 36 ]; then
+              echo "Pages preview did not become ready within 3 minutes."
+              exit 1
+            fi
+            sleep 5
+          done
+          curl --fail --silent --show-error --dump-header "$RUNNER_TEMP/pages-preview-headers.txt" \
+            --output /dev/null "$PREVIEW_URL/"
+          grep -Eiq '^x-robots-tag:.*noindex' "$RUNNER_TEMP/pages-preview-headers.txt"
+          curl --fail --silent --show-error "$PREVIEW_URL/robots.txt" | grep -Fq 'Disallow: /'
 
       - name: Verify Duplicate Line Remover Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/duplicate-line-remover/" > /dev/null
-        env:
-          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
       - name: Verify Spreader Calibration Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/spreader-calibration-calculator/" > /dev/null
-        env:
-          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
       - name: Verify Mulch Calculator Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/mulch-calculator/" > /dev/null
-        env:
-          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
       - name: Verify Raised Bed Soil Calculator Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/raised-bed-soil-calculator/" > /dev/null
-        env:
-          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
       - name: Verify Tea Outturn Calculator Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/tea-outturn-calculator/" > /dev/null
-        env:
-          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
       - name: Verify Sourdough Calculator Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/sourdough-calculator/" > /dev/null
-        env:
-          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
       - name: Verify Wire Size Calculator Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/wire-size-calculator/" > /dev/null
-        env:
-          PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
 
-      - name: Install Playwright browser
+      - name: Install pinned Playwright dependency
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+
+      - name: Cache Playwright Chromium
+        id: playwright-cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: zemtools-playwright-${{ runner.os }}-chromium-1.56.1
+
+      - name: Install Chromium when cache is missing
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
+
+      - name: Run selected browser regression tests against the isolated Preview
+        if: env.SELECTED_BROWSER_TESTS != '[]'
+        env:
+          BASE_URL: ${{ env.PREVIEW_URL }}
+          SELECTED_BROWSER_TESTS: ${{ env.SELECTED_BROWSER_TESTS }}
+          ZEMTOOLS_TEST_REPORT_PATH: ${{ runner.temp }}/zemtools-preview-test-report.json
         run: |
-          npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install chromium
-
-      - name: Run browser regression tests against the isolated Preview
-        run: node tests/duplicate-line-remover.browser.mjs
-        env:
-          BASE_URL: ${{ steps.preview.outputs.preview_url }}
-      - name: Run Time Calculator browser regression tests against the isolated Preview
-        run: node tests/time-calculator.browser.mjs
-        env:
-          BASE_URL: ${{ steps.preview.outputs.preview_url }}
-      - name: Run Spreader Calibration browser regression tests against the isolated Preview
-        run: node tests/spreader-calibration.browser.mjs
-        env:
-          BASE_URL: ${{ steps.preview.outputs.preview_url }}
-      - name: Run Mulch Calculator browser regression tests against the isolated Preview
-        run: node tests/mulch-calculator.browser.mjs
-        env:
-          BASE_URL: ${{ steps.preview.outputs.preview_url }}
-      - name: Run Raised Bed Soil Calculator browser regression tests against the isolated Preview
-        run: node tests/raised-bed-soil-calculator.browser.mjs
-        env:
-          BASE_URL: ${{ steps.preview.outputs.preview_url }}
-      - name: Run Tea Outturn Calculator browser regression tests against the isolated Preview
-        run: node tests/tea-outturn-calculator.browser.mjs
-        env:
-          BASE_URL: ${{ steps.preview.outputs.preview_url }}
-      - name: Run Sourdough Calculator browser regression tests against the isolated Preview
-        run: node tests/sourdough-calculator.browser.mjs
-        env:
-          BASE_URL: ${{ steps.preview.outputs.preview_url }}
-      - name: Run Wire Size Calculator browser regression tests against the isolated Preview
-        run: node tests/wire-size-calculator.browser.mjs
-        env:
-          BASE_URL: ${{ steps.preview.outputs.preview_url }}
+          set -euo pipefail
+          mapfile -t selected < <(node -e "for(const x of JSON.parse(process.env.SELECTED_BROWSER_TESTS))console.log(x)")
+          if [ "${#selected[@]}" -eq 0 ]; then echo "No preview browser tests selected"; exit 0; fi
+          node scripts/run-test-batch.mjs --timeout-ms=120000 --timeout-override=tests/wire-size-calculator.browser.mjs=900000 "${selected[@]}"
+      - name: Save preview browser failure report
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: preview-browser-failure-${{ github.run_id }}
+          path: ${{ runner.temp }}/zemtools-preview-test-report.json
+          if-no-files-found: warn
+          retention-days: 5
 
       # Lighthouse reports are intentionally excluded from PR release gates.
       # Functional, responsive, SEO-source and HTTP preview checks remain authoritative.
       - name: Share isolated Preview URL on pull request
         run: |
-          gh pr comment "${{ github.event.pull_request.number }}" --body "Cloudflare staging preview: ${{ steps.preview.outputs.preview_url }}" --edit-last --create-if-none
+          gh pr comment "${{ github.event.pull_request.number }}" --body "Cloudflare staging preview: ${{ env.PREVIEW_URL }}" --edit-last --create-if-none
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  cleanup-preview:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
+  # Pages branch previews are isolated aliases. Cloudflare retains preview
+  # deployments under its own lifecycle; no Worker preview cleanup is needed.
 
-      - name: Delete isolated Cloudflare Preview
-        run: npx --yes wrangler@4.135.0 preview delete --name "pr-${{ github.event.pull_request.number }}" --skip-confirmation --config wrangler.jsonc
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
+  # Legacy live Worker deployment is intentionally preserved and unchanged.
+  # Pages production cutover requires a separate user-approved migration.
   deploy:
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm_production_deploy == true)
+    concurrency:
+      group: zemtools-production-deploy
+      cancel-in-progress: false
+      queue: max
+    # A normal main push must never deploy production.
+    # Only a confirmed manual dispatch on main can reach the production environment.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm_production_deploy == true
     runs-on: ubuntu-latest
     environment: production
     timeout-minutes: 15
     steps:
       - name: Check out approved main commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: 22
 

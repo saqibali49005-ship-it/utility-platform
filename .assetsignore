@@ -1,7 +1,12 @@
 .git/
 .github/
+docs/
 scripts/
 tests/
 *.md
 CNAME
 wrangler.jsonc
+.assetsignore
+.pages-preview-dist/
+.pages-production-bootstrap
+.gitignore
