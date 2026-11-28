@@ -170,6 +170,39 @@ try {
     assert.match(await page.locator('#calculationStepList').innerText(), /40-significant-digit calculator precision/i);
   });
 
+
+  await check('Batch mode counts each measurement independently and preserves line numbers', async () => {
+    await page.locator('[data-mode="batch"]').click();
+    await page.locator('#batchInput').fill('0.004560\\n1200\\n1.200e3\\n\\nnot-a-number\\n12.30');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#batchResults').isVisible(), true);
+    assert.equal(await page.locator('#batchResultRows tr').count(), 6);
+    assert.deepEqual(await page.locator('#batchResultRows tr').evaluateAll(rows => rows.map(row => row.cells[2].textContent)), ['Valid','Needs attention','Valid','Blank','Needs attention','Valid']);
+    assert.deepEqual(await page.locator('#batchResultRows tr').evaluateAll(rows => rows.map(row => row.cells[3].textContent)), ['4', 'This whole number is ambiguous. Use a decimal point or scientific notation (for example, 1.2e3 for 2 SF or 1.200e3 for 4 SF).', '4', '—', 'Enter a valid number.', '4']);
+    assert.match(await page.locator('#batchSummary').innerText(), /6 lines checked: 3 valid · 2 invalid · 1 blank/i);
+    assert.match(await page.locator('#batchLimitingNote').innerText(), /comparison only/i);
+  });
+
+  await check('Batch optional rounding applies HALF_UP independently and exposes rounded results', async () => {
+    await page.locator('#batchInput').fill('1.25\\n-1.25\\n9.996');
+    await page.locator('#batchTargetInput').fill('2');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#batchRoundedHeader').isVisible(), true);
+    assert.deepEqual(await page.locator('#batchResultRows tr').evaluateAll(rows => rows.map(row => row.cells[4].textContent)), ['1.3','-1.3','10']);
+  });
+
+  await check('Batch copy button reports completion or a clear browser fallback', async () => {
+    await page.locator('#copyBatchResults').click();
+    assert.match(await page.locator('#batchCopyStatus').innerText(), /copied|unavailable/i);
+  });
+
+  await check('Batch analysis remains usable without horizontal overflow at 320px', async () => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    assert.equal(overflow, false);
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
   await check('Clear action resets digit and calculation explanations', async () => {
     await page.locator('#clearBtn').click();
     assert.equal(await page.locator('#digitBreakdown').isHidden(), true);
