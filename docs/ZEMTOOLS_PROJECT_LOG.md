@@ -6285,3 +6285,15 @@ User approved continuing the previously agreed full-history consolidation with â
 - Current release classification: isolated feature unit/browser tests green; preview deployment and smoke safeguards green; Cloudflare preview browser QA pending; Foundation Check pending. **Not approval-ready yet.**
 - No production deployment, merge, main change, DNS or Cloudflare production settings changes, secrets/billing changes, or locked calculator edits.
 - Next: re-check only Foundation run `46103379215` and Cloudflare preview job `140850784457`; do not generate more commits/log-only commits while these gates run. When preview suite completes, extract its conclusion and failure report/artifact if any. When Foundation jobs start, check the selected calculator, text/developer and sitewide/accessibility lanes plus final validation. Then perform a real 320px and desktop preview interaction QA. Keep PR draft and unmerged until all gates and preview QA pass and user explicitly approves release.
+
+
+## 2026-11-28 â€” PR #141 latest-head gate checkpoint (head 7ef2795)
+
+- Current exact PR head: `7ef27956f9ac27af9935acfb280b5745994e02e3`; base `main`; PR remains open, draft, unmerged, mergeable.
+- Exact-head Significant Figures isolated workflow run #34, ID `46103554506`, completed **SUCCESS**. Job `140851166141` shows both engine unit and Playwright browser test steps successful.
+- Exact-head Foundation Check run #1874, ID `46103554481`, is still pending and has no jobs exposed by Actions API at latest check. No failure/success may be inferred from pending.
+- Exact-head Cloudflare workflow #1109, ID `46103554502`: config validation successful, preview-scope selection successful, production deploy skipped as expected for PR context. Isolated Pages preview job `140851323956`: sanitized artifact preparation, preview Direct Upload deployment, branch alias and noindex checks, seven preview response smoke checks, Playwright dependency, Chromium cache and browser manifest validation all successful. The selected preview browser regression step is still running; no failure exposed yet.
+- Cloudflare automatic Pages review preview and Workers branch preview report successful deployments for current head `7ef2795`. These do not replace browser regression completion.
+- Wolfram decimal spot-check was used for arithmetic sanity (for example 9.996, 0.004560, 1.200e3); authoritative feature acceptance remains the repository unit/browser tests, not the unrelated numeric query output. Context7 Playwright docs reviewed for deployed-preview browser test configuration, screenshots/traces on failure and CI test setup.
+- Current gate classification: feature isolated tests green; preview deployment/smoke safeguards green; preview browser run pending; Foundation pending. Not approval-ready until remaining lanes finish and manual preview interactions are inspected at 320px and desktop.
+- No feature code change, locked calculator changes, main push, merge, production deployment, DNS, Cloudflare production setting, secrets or billing changes. Keep PR #141 draft/unmerged.
