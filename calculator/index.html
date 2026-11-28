@@ -216,14 +216,22 @@ function renderBatchResults(result){
 }
 function runBatch(){
  clearExplanation();
- const result=engine.analyzeBatch(batchInput.value,batchTargetInput.value);
- renderBatchResults(result);
- resultValue.textContent=summaryText(result.summary);
- resultSub.textContent=result.rounding?'Batch count and rounding complete.':'Batch count complete.';
- resultSub.style.color='';resultSub.style.fontWeight='';
- fullPrecisionLabel.textContent='Batch summary';
- fullPrecision.textContent=result.summary.validCount+' valid / '+result.summary.invalidCount+' invalid';
- sigCount.textContent='—';
+ try{
+  const result=engine.analyzeBatch(batchInput.value,batchTargetInput.value);
+  renderBatchResults(result);
+  resultValue.textContent=summaryText(result.summary);
+  resultSub.textContent=result.rounding?'Batch count and rounding complete.':'Batch count complete.';
+  resultSub.style.color='';resultSub.style.fontWeight='';
+  fullPrecisionLabel.textContent='Batch summary';
+  fullPrecision.textContent=result.summary.validCount+' valid / '+result.summary.invalidCount+' invalid';
+  sigCount.textContent='—';
+ }catch(error){
+  batchResults.hidden=true;
+  resultValue.textContent='—';
+  resultSub.textContent=error.message||'Unable to analyse this batch.';
+  resultSub.style.color='#b42318';resultSub.style.fontWeight='800';
+  fullPrecisionLabel.textContent='Batch summary';fullPrecision.textContent='—';sigCount.textContent='—';
+ }
 }
 function summaryText(summary){return summary.validCount+' valid measurements across '+summary.totalLines+' lines.';}
 function doCalc(){
