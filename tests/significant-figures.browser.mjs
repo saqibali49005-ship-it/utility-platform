@@ -196,8 +196,10 @@ try {
     assert.match(await page.locator('#batchCopyStatus').innerText(), /copied|unavailable/i);
   });
 
-  await check('Batch analysis remains usable without horizontal overflow at 320px', async () => {
+  await check('Batch analysis uses a compact stacked result layout without 320px overflow', async () => {
     await page.setViewportSize({ width: 320, height: 800 });
+    assert.equal(await page.locator('.batch-table thead').isHidden(), true);
+    assert.equal(await page.locator('.batch-table tr').first().evaluate(row => getComputedStyle(row).display), 'grid');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     assert.equal(overflow, false);
     await page.setViewportSize({ width: 1365, height: 900 });
