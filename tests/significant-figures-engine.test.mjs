@@ -340,6 +340,7 @@ for (const testCase of scientificDivisionCases) {
 }
 
 
+
 /* Independent batch analysis: preserve rows and never perform arithmetic across lines. */
 const batch = engine.analyzeBatch('0.004560\\n1200\\n1.200e3\\n\\nnot-a-number\\n12.30', '');
 assert.deepEqual(batch.rows.map(row => [row.lineNumber, row.status, row.count]), [
