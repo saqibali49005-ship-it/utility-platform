@@ -6251,3 +6251,13 @@ User approved continuing the previously agreed full-history consolidation with â
 - Foundation Check run #1870 ID `46102844871` is pending with no job records at last inspection. Cloudflare Production Deploy workflow run #1105 ID `46102844890` is queued/in progress; config validation job `140849456502` started, preview-scope selector job `140849485086` queued, and production `deploy` job `140849457910` is skipped as expected for PR context.
 - Current status: Significant Figures isolated tests GREEN; full Foundation Check and isolated Cloudflare Pages preview/browser regression NOT YET VERIFIED. Need inspect these two exact-head runs when their jobs become available. Review feature preview at desktop and 320px once its tests complete.
 - No calculator engine change, no changes to locked calculators, no change to `main`, no production deployment, no DNS/Cloudflare production settings/secrets/billing changes. Keep PR #141 draft and unmerged pending all remaining gates, preview QA and explicit user approval.
+
+
+## 2026-11-28 â€” PR #141 continuation update (run queue in progress)
+
+- Exact current head before this log append: `fcd178dca3afbe20fc5f595071542c9146324f5e`; open/draft/unmerged against `main`.
+- Significant Figures isolated workflow run #31, ID `46103034953`, passed on that head: unit and Playwright browser job `140849560395` completed success.
+- Cloudflare Deploy workflow #1106, ID `46103034955`: config validation and browser-scope selection passed; preview job `140849649446` was still running, with preview upload in progress; browser regression not yet reached. Production deploy was skipped (PR context).
+- Foundation run #1871, ID `46103035017`, pending without job records.
+- A new project-log-only commit is being recorded; this will create a new exact PR head and trigger workflow synchronization. Therefore run #31 remains a verified feature-code pass at `fcd178d`, but the newly appended log commit's exact-head Foundation/Cloudflare/isolated statuses must be checked independently. Do not infer that the old head's tests prove the new head until they rerun or the changed files are confirmed log-only and CI evidence is available.
+- No calculator code, engine, test, workflow, locked calculator, main branch, production deployment, DNS, production Cloudflare config, secrets, or billing were changed in this update.
