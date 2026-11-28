@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="/tools-data.js"></script><style id="zem-header-prepaint">header.site-header{visibility:hidden!important}</style>
+<head><script src="/tools-data.js"></script><style id="zem-header-prepaint">header.site-header{visibility:hidden!important}.sigfig-tool textarea{width:100%;min-height:150px;resize:vertical;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;line-height:1.5}.batch-actions{display:flex;justify-content:flex-end;margin:8px 0}.batch-table-wrap{max-width:100%;overflow-x:auto}.batch-table{width:100%;border-collapse:collapse;font-size:13px}.batch-table th,.batch-table td{padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}.batch-table th{font-weight:700}.batch-status-valid{color:#166534;font-weight:700}.batch-status-invalid{color:#b42318;font-weight:700}.batch-status-blank{color:#64748b}.batch-cell-error{color:#b42318;white-space:normal;min-width:180px}.batch-cell-value{font-family:ui-monospace,monospace;white-space:nowrap}.batch-limiting{background:#fffbeb}.batch-limit-tag{display:inline-block;margin-left:6px;font-size:11px;color:#92400e;font-weight:700}@media(max-width:480px){.batch-table{font-size:12px}.batch-table th,.batch-table td{padding:8px 7px}}</style>
 <base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -52,12 +52,28 @@
 </section>
 <section class="layout" aria-label="Significant figures calculator">
 <article class="card tool-card"><div class="card-head"><h2>Enter Calculation</h2><button id="clearBtn" class="secondary" type="button">↻ Clear</button></div>
-<div class="mode-grid" role="tablist" aria-label="Calculator mode"><button class="mode-btn active" data-mode="count" role="tab" aria-selected="true" type="button">Count</button><button class="mode-btn" data-mode="round" role="tab" aria-selected="false" type="button">Round</button><button class="mode-btn" data-mode="add" role="tab" aria-selected="false" type="button">Add / Subtract</button><button class="mode-btn" data-mode="multiply" role="tab" aria-selected="false" type="button">Multiply / Divide</button></div>
+<div class="mode-grid" role="tablist" aria-label="Calculator mode"><button class="mode-btn" data-mode="batch" role="tab" aria-selected="false" type="button">Batch Analysis</button><button class="mode-btn active" data-mode="count" role="tab" aria-selected="true" type="button">Count</button><button class="mode-btn" data-mode="round" role="tab" aria-selected="false" type="button">Round</button><button class="mode-btn" data-mode="add" role="tab" aria-selected="false" type="button">Add / Subtract</button><button class="mode-btn" data-mode="multiply" role="tab" aria-selected="false" type="button">Multiply / Divide</button></div>
 <div id="singleMode"><div class="field"><label for="numberInput">Number</label><input id="numberInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 0.004560 or 1.20e3"><div class="hint">Scientific notation is supported: 1.20e3, 6.02e23, -0.00500. Whole-number trailing zeros can be ambiguous; use notation such as 1e2 (1 s.f.), 1.0e2 (2 s.f.) or 1.00e2 (3 s.f.) to show the intended precision.</div></div><div id="targetField" class="field hidden"><label for="targetInput">Significant figures</label><input id="targetInput" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="e.g. 3"><div class="hint">Enter how many significant figures you want.</div></div></div>
+<div id="batchMode" class="hidden">
+<div class="field"><label for="batchInput">Measurements (one number per line)</label>
+<textarea id="batchInput" rows="7" spellcheck="false" placeholder="0.004560&#10;12.30&#10;1.200e3&#10;45.6"></textarea>
+<div class="hint">Each non-empty line is analysed independently. Keep scientific notation when whole-number trailing zeros need explicit precision.</div></div>
+<div class="field"><label for="batchTargetInput">Optional: round each valid measurement to</label>
+<input id="batchTargetInput" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="Leave blank to count only">
+<div class="hint">Uses the calculator’s HALF_UP rounding rule. Blank or invalid rows are never silently discarded.</div></div>
+</div>
 <div id="addMode" class="hidden"><div class="field"><label for="addInput">Expression</label><input id="addInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 12.11 + 18.0"><div class="hint">Example: 12.11 + 18.0 or 25.6 - 3.21</div></div></div>
 <div id="multiplyMode" class="hidden"><div class="field"><label for="multiplyInput">Expression</label><input id="multiplyInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 2.50 × 4.0"><div class="hint">Use ×, *, ÷ or /. Scientific notation is supported.</div></div></div>
 <button id="calculateBtn" class="primary" type="button">▦ &nbsp; Calculate &nbsp; →</button></article>
 <aside class="card result-card" aria-live="polite"><h2>▥ &nbsp; Result</h2><div id="resultMain" class="result-main"><div class="result-label">Result</div><div id="resultValue" class="result-value">—</div><div id="resultSub" class="result-sub">Enter a value and calculate.</div></div><div class="stats"><div class="stat"><div class="stat-icon">▤</div><strong id="fullPrecisionLabel">Full Precision (Reference)</strong><span id="fullPrecision">—</span></div><div class="stat"><div class="stat-icon">◎</div><strong>Significant Figures in Result</strong><span id="sigCount">—</span></div></div></aside>
+<section id="batchResults" class="sigfig-explanation" aria-labelledby="batchResultsTitle" hidden>
+<h3 id="batchResultsTitle">Batch analysis results</h3>
+<p id="batchSummary" class="sigfig-summary" aria-live="polite"></p>
+<div class="batch-actions"><button id="copyBatchResults" class="secondary" type="button">Copy results</button></div>
+<div class="batch-table-wrap"><table class="batch-table"><thead><tr><th scope="col">Line</th><th scope="col">Input</th><th scope="col">Status</th><th scope="col">Significant figures</th><th scope="col" id="batchRoundedHeader" hidden>Rounded result</th></tr></thead><tbody id="batchResultRows"></tbody></table></div>
+<p id="batchLimitingNote" class="sigfig-summary"></p>
+<p id="batchCopyStatus" class="sigfig-summary" role="status" aria-live="polite"></p>
+</section>
 <section id="digitBreakdown" class="sigfig-explanation" aria-labelledby="digitBreakdownTitle" hidden>
 <h3 id="digitBreakdownTitle">Digit-by-digit breakdown</h3>
 <p id="digitSummary" class="sigfig-summary"></p>
@@ -113,6 +129,10 @@
 const engine=window.ZemToolsSignificantFiguresEngine;
 if(!engine) throw new Error('Significant-figures calculation engine failed to load.');
 const modeButtons=[...document.querySelectorAll('.mode-btn')];
+const batchMode=document.getElementById('batchMode'),batchInput=document.getElementById('batchInput'),batchTargetInput=document.getElementById('batchTargetInput');
+const batchResults=document.getElementById('batchResults'),batchResultRows=document.getElementById('batchResultRows');
+const copyBatchResults=document.getElementById('copyBatchResults'),batchCopyStatus=document.getElementById('batchCopyStatus');
+
 const singleMode=document.getElementById('singleMode'),addMode=document.getElementById('addMode'),multiplyMode=document.getElementById('multiplyMode'),targetField=document.getElementById('targetField');
 const numberInput=document.getElementById('numberInput'),targetInput=document.getElementById('targetInput'),addInput=document.getElementById('addInput'),multiplyInput=document.getElementById('multiplyInput');
 const calculateBtn=document.getElementById('calculateBtn'),clearBtn=document.getElementById('clearBtn'),resultValue=document.getElementById('resultValue'),resultSub=document.getElementById('resultSub'),fullPrecision=document.getElementById('fullPrecision'),fullPrecisionLabel=document.getElementById('fullPrecisionLabel'),sigCount=document.getElementById('sigCount');
@@ -159,8 +179,55 @@ function renderCalculationSteps(result){
  document.getElementById('calculationSteps').hidden=false;
 }
 function resetResult(){clearExplanation();resultValue.textContent='—';resultSub.textContent='Enter a value and calculate.';resultSub.style.color='';resultSub.style.fontWeight='';fullPrecisionLabel.textContent='Full Precision (Reference)';fullPrecision.textContent='—';sigCount.textContent='—';}
-function setMode(next){mode=next;modeButtons.forEach(button=>{const active=button.dataset.mode===next;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));});singleMode.classList.toggle('hidden',!(next==='count'||next==='round'));targetField.classList.toggle('hidden',next!=='round');addMode.classList.toggle('hidden',next!=='add');multiplyMode.classList.toggle('hidden',next!=='multiply');resetResult();}
+function setMode(next){mode=next;modeButtons.forEach(button=>{const active=button.dataset.mode===next;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));});singleMode.classList.toggle('hidden',!(next==='count'||next==='round'));targetField.classList.toggle('hidden',next!=='round');addMode.classList.toggle('hidden',next!=='add');multiplyMode.classList.toggle('hidden',next!=='multiply');batchMode.classList.toggle('hidden',next!=='batch');batchResults.hidden=true;resetResult();}
+function renderBatchResults(result){
+ const summary=result.summary;
+ const rounded=!!result.rounding;
+ document.getElementById('batchRoundedHeader').hidden=!rounded;
+ batchResultRows.replaceChildren();
+ const validLimitLines=new Set(summary.leastPreciseLineNumbers);
+ result.rows.forEach(row=>{
+  const tr=document.createElement('tr');
+  if(validLimitLines.has(row.lineNumber))tr.classList.add('batch-limiting');
+  const values=[
+   String(row.lineNumber),
+   row.raw.trim()||'—',
+   row.status==='valid'?'Valid':row.status==='invalid'?'Needs attention':'Blank',
+   row.status==='valid'?String(row.count):row.status==='invalid'?row.error:'—'
+  ];
+  if(rounded)values.push(row.status==='valid'?row.rounded:'—');
+  values.forEach((value,index)=>{
+   const td=document.createElement('td');
+   td.textContent=value;
+   if(index===2)td.className='batch-status-'+row.status;
+   if(row.status==='invalid'&&index===3)td.className='batch-cell-error';
+   if(row.status==='valid'&&(index===1||index===values.length-1))td.className='batch-cell-value';
+   tr.appendChild(td);
+  });
+  batchResultRows.appendChild(tr);
+ });
+ const pieces=[summary.validCount+' valid',summary.invalidCount+' invalid',summary.blankCount+' blank'];
+ document.getElementById('batchSummary').textContent=summary.totalLines+' lines checked: '+pieces.join(' · ')+'.';
+ document.getElementById('batchLimitingNote').textContent=summary.leastPrecisionCount===null
+  ?'No valid measurements are available for a precision comparison.'
+  :'Least-precise valid measurement: '+summary.leastPrecisionCount+' significant figure'+(summary.leastPrecisionCount===1?'':'s')+' (line'+(summary.leastPreciseLineNumbers.length===1?' ':'s ')+summary.leastPreciseLineNumbers.join(', ')+'). This is a comparison only; the rows have not been combined or used in an arithmetic operation.';
+ batchCopyStatus.textContent='';
+ batchResults.hidden=false;
+}
+function runBatch(){
+ clearExplanation();
+ const result=engine.analyzeBatch(batchInput.value,batchTargetInput.value);
+ renderBatchResults(result);
+ resultValue.textContent=summaryText(result.summary);
+ resultSub.textContent=result.rounding?'Batch count and rounding complete.':'Batch count complete.';
+ resultSub.style.color='';resultSub.style.fontWeight='';
+ fullPrecisionLabel.textContent='Batch summary';
+ fullPrecision.textContent=result.summary.validCount+' valid / '+result.summary.invalidCount+' invalid';
+ sigCount.textContent='—';
+}
+function summaryText(summary){return summary.validCount+' valid measurements across '+summary.totalLines+' lines.';}
 function doCalc(){
+ if(mode==='batch'){runBatch();return;}
  clearExplanation();
  const expression=mode==='add'?addInput.value:multiplyInput.value;
  const rawInput=mode==='add'||mode==='multiply'?null:numberInput.value;
@@ -170,6 +237,12 @@ function doCalc(){
  if(rawInput!==null)renderDigitBreakdown(rawInput);
  renderCalculationSteps(result);
 }
+copyBatchResults.addEventListener('click',async()=>{
+ const lines=['Line\\tInput\\tStatus\\tSignificant figures'+(batchTargetInput.value.trim()?'\\tRounded result':'')];
+ batchResultRows.querySelectorAll('tr').forEach(row=>lines.push([...row.cells].map(cell=>cell.textContent.replace(/[\\t\\r\\n]+/g,' ')).join('\\t')));
+ try{await navigator.clipboard.writeText(lines.join('\\n'));batchCopyStatus.textContent='Batch results copied.';}
+ catch(error){batchCopyStatus.textContent='Copy unavailable in this browser. Select and copy the table manually.';}
+});
 modeButtons.forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));
 calculateBtn.addEventListener('click',doCalc);
 clearBtn.addEventListener('click',()=>{[numberInput,targetInput,addInput,multiplyInput].forEach(input=>input.value='');resetResult();});
