@@ -403,7 +403,7 @@
     if (targetCount !== null && (!Number.isInteger(targetCount) || targetCount < 1 || targetCount > 100)) {
       throw new Error('Choose a rounding precision from 1 to 100 significant figures.');
     }
-    const lines = source.replace(/\\r\\n?/g, '\\n').split('\\n');
+    const lines = source.replace(/\r\n?/g, '\n').split('\n');
     const rows = lines.map((raw, index) => {
       const lineNumber = index + 1;
       if (!raw.trim()) {
