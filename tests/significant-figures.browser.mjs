@@ -173,7 +173,7 @@ try {
 
   await check('Batch mode counts each measurement independently and preserves line numbers', async () => {
     await page.locator('[data-mode="batch"]').click();
-    await page.locator('#batchInput').fill('0.004560\\n1200\\n1.200e3\\n\\nnot-a-number\\n12.30');
+    await page.locator('#batchInput').fill('0.004560\n1200\n1.200e3\n\nnot-a-number\n12.30');
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#batchResults').isVisible(), true);
     assert.equal(await page.locator('#batchResultRows tr').count(), 6);
@@ -184,7 +184,7 @@ try {
   });
 
   await check('Batch optional rounding applies HALF_UP independently and exposes rounded results', async () => {
-    await page.locator('#batchInput').fill('1.25\\n-1.25\\n9.996');
+    await page.locator('#batchInput').fill('1.25\n-1.25\n9.996');
     await page.locator('#batchTargetInput').fill('2');
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#batchRoundedHeader').isVisible(), true);
