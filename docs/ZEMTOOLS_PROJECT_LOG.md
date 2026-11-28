@@ -6137,3 +6137,35 @@ User approved continuing the previously agreed full-history consolidation with â
 - Final validate diagnostic output is simplified to one safely quoted line per status.
 - Context7 GitHub Actions/Cloudflare Wrangler documentation consulted; Wolfram provided general component-testing guidance only. No quantitative reliability claim is made.
 - Exact-head verification is still pending. PR #137 must remain draft and unmerged until Foundation, Cloudflare preview and release controls are verified.
+
+
+## 2026-11-28 â€” PR #141 Significant Figures Batch Analysis continuation
+
+### Current PR state and scope
+- Resumed from PR #141 in canonical private repository `saqibali49005-ship-it/utility-platform`.
+- PR title: Draft: Add Significant Figures batch analysis mode.
+- Base: `main`; head: `feature/sigfig-batch-analysis-2026-11-28`.
+- PR is open, draft, unmerged; mergeable at inspection. No merge, main push, production deployment, DNS/Cloudflare production configuration change, or locked-page change was made.
+- Approved scope remains Significant Figures page + extracted engine + focused unit/browser tests + isolated test workflow. Changed files at initial inspection: .github/workflows/significant-figures-isolated.yml, calculator/index.html, significant-figures-engine.js, tests/significant-figures-engine.test.mjs, tests/significant-figures.browser.mjs, vendor/DECIMAL-JS-LICENSE.txt, vendor/decimal-10.6.0.js.
+
+### Verified functionality before follow-up fix
+- Batch mode accepts one measurement per line, counts each non-empty measurement independently, retains blank rows and original line numbering, flags invalid and ambiguous whole-number inputs, provides a summary and descriptive least-precision comparison, optionally applies HALF_UP rounding, and exposes result copying.
+- Exact-head unit engine test step passed.
+- Isolated browser suite at initial head `bf05793149dc8b8f414f32bd2ac8ce5b505f01d0`: 24 passed, 1 failed. Only failing assertion was the 320px batch-responsive layout: computed display for the first result row was `table-row`, expected `grid`.
+- Foundation Check at that head: static/catalog validation passed; engine unit regression passed; text/developer browser lane passed; sitewide/navigation/accessibility lane passed; most calculator browser suites passed; calculator lane failed because Significant Figures browser suite had the same 320px assertion. Final validate failed as a consequence.
+- Cloudflare Production Deploy workflow in PR context: sanitized config validation passed; isolated Pages preview deployment and noindex safeguards passed; existing preview smoke checks passed; selected browser lane failed on the same Significant Figures 320px test. Actual Cloudflare Workers feature-branch preview deployment comment reported Build Success and Deployment Success at latest inspected commit. Workflow's production deploy job was skipped in PR context, as expected; this is not a production failure.
+- Therefore the failures were not a Node engine/unit arithmetic error or runner provisioning issue. They trace to one responsive CSS/DOM test assertion on the Significant Figures tool. The old preview browser suite ran many unrelated tests successfully, including Wire Size/Fence/Gravel/Business Hours; these pages are locked and were not edited.
+
+### Targeted follow-up change
+- Changed only `calculator/index.html` on the same feature branch.
+- More specifically scoped the mobile layout selector from `.sigfig-tool .batch-table-wrap .batch-table tbody tr` to `.sigfig-tool .batch-table-wrap .batch-table tbody#batchResultRows tr`, retaining `display:grid!important` and existing grid columns.
+- Commit created: `c4bb3a8090418ad0b073d8d717cfa171feeb6675`.
+- Updated file blob SHA: `cb86fa655c5b389e36e04b445cf364e2961bfc6f`.
+- Why: target the generated result rows explicitly, avoiding generic/global table row styling; this is a narrow CSS specificity change, not a redesign.
+- After the commit, PR metadata confirmed head `c4bb3a8090418ad0b073d8d717cfa171feeb6675`, still draft, open, based on main. At immediate recheck no workflow runs/status records had yet appeared for the new commit, so the change is NOT YET VERIFIED. Do not claim the fix passes until exact-head CI and preview test evidence returns.
+
+### Next action
+- Wait for the normal PR-triggered workflows to run on exact head `c4bb3a8090418ad0b073d8d717cfa171feeb6675`; do not waste quota on speculative reruns.
+- Inspect the new Significant Figures isolated test first. If its responsive assertion passes, inspect Foundation Check and sanitized Cloudflare Pages Preview results for the same exact SHA. Inspect the latest feature-branch Workers preview visually/behaviorally, with focus on Batch Analysis at 320px and desktop, blank/invalid rows, HALF_UP rounding, copy feedback and preservation of ordinary calculator modes.
+- If the CSS selector fix fails, diagnose actual computed style and DOM. Do not mask a real mobile layout issue by weakening/removing the assertion; adjust the page CSS/DOM only.
+- Update this same log again with exact-head evidence and final preview QA. Keep PR #141 draft and unmerged pending explicit user approval. Production `main`, live site, DNS and locked calculators remain untouched.
