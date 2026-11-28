@@ -188,7 +188,7 @@ try {
     await page.locator('#batchTargetInput').fill('2');
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#batchRoundedHeader').isVisible(), true);
-    assert.deepEqual(await page.locator('#batchResultRows tr').evaluateAll(rows => rows.map(row => row.cells[4].textContent)), ['1.3','-1.3','10']);
+    assert.deepEqual(await page.locator('#batchResultRows tr').evaluateAll(rows => rows.map(row => row.cells[4].textContent)), ['1.3','-1.3','1.0e+1']);
   });
 
   await check('Batch copy button reports completion or a clear browser fallback', async () => {
