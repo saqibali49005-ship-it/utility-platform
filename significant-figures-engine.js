@@ -267,6 +267,9 @@
       else if (expression.op === '*') result = a.times(b);
       else {
         if (b.isZero()) throw new Error('Division by zero is not allowed.');
+        // decimal.js represents a value as a coefficient plus a base-10 exponent.
+        // Its ratio is still valid for positive and negative exponents; avoid
+        // constructing scale factors with unsigned powers or Number conversion.
         result = a.dividedBy(b);
       }
       if (!result.isFinite()) throw new Error('The result is outside the supported numeric range.');
