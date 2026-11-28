@@ -89,6 +89,7 @@ try {
   });
 
   await check('Very small scientific-notation values can be rounded without toFixed range errors', async () => {
+    await page.locator('[data-mode="round"]').click();
     await page.locator('#numberInput').fill('1e-200');
     await page.locator('#targetInput').fill('2');
     await page.locator('#calculateBtn').click();
