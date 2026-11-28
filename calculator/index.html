@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="/tools-data.js"></script><style id="zem-header-prepaint">header.site-header{visibility:hidden!important}.sigfig-tool textarea{width:100%;min-height:150px;resize:vertical;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;line-height:1.5}.batch-actions{display:flex;justify-content:flex-end;margin:8px 0}.batch-table-wrap{max-width:100%;overflow-x:auto}.batch-table{width:100%;border-collapse:collapse;font-size:13px}.batch-table th,.batch-table td{padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}.batch-table th{font-weight:700}.batch-status-valid{color:#166534;font-weight:700}.batch-status-invalid{color:#b42318;font-weight:700}.batch-status-blank{color:#64748b}.batch-cell-error{color:#b42318;white-space:normal;min-width:180px}.batch-cell-value{font-family:ui-monospace,monospace;white-space:nowrap}.batch-limiting{background:#fffbeb}.batch-limit-tag{display:inline-block;margin-left:6px;font-size:11px;color:#92400e;font-weight:700}@media(max-width:480px){.batch-table{font-size:12px}.batch-table th,.batch-table td{padding:8px 7px}}</style>
+<head><script src="/tools-data.js"></script><style id="zem-header-prepaint">header.site-header{visibility:hidden!important}.sigfig-tool textarea{width:100%;min-height:150px;resize:vertical;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;line-height:1.5}.batch-actions{display:flex;justify-content:flex-end;margin:8px 0}.batch-table-wrap{max-width:100%;overflow-x:auto}.batch-table{width:100%;border-collapse:collapse;font-size:13px}.batch-table th,.batch-table td{padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}.batch-table th{font-weight:700}.batch-status-valid{color:#166534;font-weight:700}.batch-status-invalid{color:#b42318;font-weight:700}.batch-status-blank{color:#64748b}.batch-cell-error{color:#b42318;white-space:normal;min-width:180px}.batch-cell-value{font-family:ui-monospace,monospace;white-space:nowrap}.batch-limiting{background:#fffbeb}.batch-limit-tag{display:inline-block;margin-left:6px;font-size:11px;color:#92400e;font-weight:700}@media(max-width:480px){.batch-table{font-size:12px}.batch-table th,.batch-table td{padding:8px 7px}}@media(max-width:480px){.batch-table th:nth-child(2),.batch-table td:nth-child(2){display:none}.batch-table th,.batch-table td{padding:7px 5px;font-size:11px}.batch-cell-error{min-width:0;overflow-wrap:anywhere}.batch-table{table-layout:fixed}.batch-table th:nth-child(1),.batch-table td:nth-child(1){width:34px}.batch-table th:nth-child(3),.batch-table td:nth-child(3){width:82px}.batch-table th:nth-child(4),.batch-table td:nth-child(4){width:104px}.batch-table th:nth-child(5),.batch-table td:nth-child(5){width:86px}}</style>
 <base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -247,12 +247,28 @@ function doCalc(){
  if(rawInput!==null)renderDigitBreakdown(rawInput);
  renderCalculationSteps(result);
 }
-copyBatchResults.addEventListener('click',async()=>{
+copyBatchResults.addEventListener('click',()=>{
  const lines=['Line\\tInput\\tStatus\\tSignificant figures'+(batchTargetInput.value.trim()?'\\tRounded result':'')];
  batchResultRows.querySelectorAll('tr').forEach(row=>lines.push([...row.cells].map(cell=>cell.textContent.replace(/[\\t\\r\\n]+/g,' ')).join('\\t')));
- try{await navigator.clipboard.writeText(lines.join('\\n'));batchCopyStatus.textContent='Batch results copied.';}
- catch(error){batchCopyStatus.textContent='Copy unavailable in this browser. Select and copy the table manually.';}
+ const text=lines.join('\\n');
+ let copied=false;
+ try{
+  if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+   navigator.clipboard.writeText(text).then(()=>{batchCopyStatus.textContent='Batch results copied.';}).catch(()=>{fallbackCopy(text);});
+   return;
+  }
+ }catch(error){}
+ copied=fallbackCopy(text);
+ batchCopyStatus.textContent=copied?'Batch results copied.':'Copy unavailable in this browser. Select and copy the table manually.';
 });
+function fallbackCopy(text){
+ const area=document.createElement('textarea');
+ area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';area.style.pointerEvents='none';
+ document.body.appendChild(area);area.select();
+ let ok=false;
+ try{ok=document.execCommand('copy');}catch(error){ok=false;}
+ area.remove();return ok;
+}
 modeButtons.forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));
 calculateBtn.addEventListener('click',doCalc);
 clearBtn.addEventListener('click',()=>{[numberInput,targetInput,addInput,multiplyInput].forEach(input=>input.value='');resetResult();});
