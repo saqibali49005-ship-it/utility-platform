@@ -203,6 +203,48 @@
     return { text: rounded.toFixed(position, HALF_UP), significant: count };
   }
 
+  function decimalFraction(raw) {
+    const parsed = parseDecimal(normalizeNumeric(raw));
+    const unsigned = parsed.mantissa.replace(/^[+-]/, '');
+    const [whole = '', fraction = ''] = unsigned.split('.');
+    const digits = (whole + fraction).replace(/^0+(?=\\d)/, '') || '0';
+    let numerator = BigInt(digits);
+    if (parsed.mantissa.startsWith('-')) numerator = -numerator;
+    const scale = fraction.length - parsed.exponent;
+    let denominator = 1n;
+    if (scale > 0) denominator = 10n ** BigInt(scale);
+    else if (scale < 0) numerator *= 10n ** BigInt(-scale);
+    return { numerator, denominator };
+  }
+
+  function gcdBigInt(a, b) {
+    let left = a < 0n ? -a : a;
+    let right = b < 0n ? -b : b;
+    while (right !== 0n) {
+      const remainder = left % right;
+      left = right;
+      right = remainder;
+    }
+    return left;
+  }
+
+  function divisionTerminates(aRaw, bRaw) {
+    const a = decimalFraction(aRaw);
+    const b = decimalFraction(bRaw);
+    if (b.numerator === 0n) return false;
+    let numerator = a.numerator * b.denominator;
+    let denominator = a.denominator * b.numerator;
+    if (denominator < 0n) {
+      numerator = -numerator;
+      denominator = -denominator;
+    }
+    const divisor = gcdBigInt(numerator, denominator);
+    denominator /= divisor;
+    while (denominator % 2n === 0n) denominator /= 2n;
+    while (denominator % 5n === 0n) denominator /= 5n;
+    return denominator === 1n;
+  }
+
   function calculationExplanation(kind, rule, steps, extras) {
     return { kind, rule, steps, ...(extras || {}) };
   }
@@ -310,7 +352,7 @@
       const aCount = significantCount(expression.a);
       const bCount = significantCount(expression.b);
       const count = Math.min(aCount, bCount);
-      const isRepeatingOrRoundedDivision = expression.op === '/' && !result.times(b).equals(a);
+      const isRepeatingOrRoundedDivision = expression.op === '/' && !divisionTerminates(expression.a, expression.b);
       const fullPrecision = expression.op === '/' && isRepeatingOrRoundedDivision
         ? result.toPrecision(DIVISION_PRECISION, HALF_UP)
         : result.toString();
