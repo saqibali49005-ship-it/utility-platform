@@ -6261,3 +6261,14 @@ User approved continuing the previously agreed full-history consolidation with â
 - Foundation run #1871, ID `46103035017`, pending without job records.
 - A new project-log-only commit is being recorded; this will create a new exact PR head and trigger workflow synchronization. Therefore run #31 remains a verified feature-code pass at `fcd178d`, but the newly appended log commit's exact-head Foundation/Cloudflare/isolated statuses must be checked independently. Do not infer that the old head's tests prove the new head until they rerun or the changed files are confirmed log-only and CI evidence is available.
 - No calculator code, engine, test, workflow, locked calculator, main branch, production deployment, DNS, production Cloudflare config, secrets, or billing were changed in this update.
+
+
+## 2026-11-28 â€” PR #141 Foundation / Preview regression live status
+
+- Exact current feature head: `4b700e5cb11193e5656e5a1f3fac7053ae3cc9b2`; PR #141 remains open/draft/unmerged on base `main`.
+- Latest-head Significant Figures isolated workflow run #32, ID `46103113275`: successful; unit and browser tests both passed.
+- Latest-head Foundation Check run #1872, ID `46103113263`: runner jobs have started. Completed green: browser environment setup, test-scope selector, static/catalog validation, engine unit regression, and text/developer browser regression. Still running: calculator browser suite (job `140850249962`, including the site-selected calculator browser batch), and sitewide/navigation/accessibility suite (job `140850249970`). No failure steps at last inspection.
+- Latest-head Cloudflare Production Deploy / preview regression run #1107, ID `46103113299`: config validation and test scope selection succeeded; production `deploy` job skipped as expected in PR context. Sanitized Pages preview deploy, branch alias/noindex safeguards, and 7 preview response smoke checks succeeded. The selected browser regression job `140850001292` is still running. No failure steps at last inspection.
+- Automatic Cloudflare Workers and Pages preview deployments report successful build/deployment on this feature head. These are not a replacement for the still-running browser regression tests.
+- Current acceptance state: Significant Figures isolated tests green; Foundation static/unit/text lanes green; calculator + sitewide Foundation browser lanes and preview browser lane pending. Do not mark full workflow green until all are completed and final validate job succeeds.
+- No code changes, no changes to locked calculators, no merge/main push, no production deployment, DNS/config/secrets/billing changes. Keep PR draft/unmerged pending remaining test evidence and final preview QA.
