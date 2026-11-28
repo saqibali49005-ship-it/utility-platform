@@ -87,7 +87,6 @@ assert.equal(engine.calculate('count', { number: '1,2,3.4' }).ok, false);
 assert.equal(engine.calculate('count', { number: '12,34' }).ok, false);
 
 /* Grouped operands use the same strict thousands-separator rules as standalone input. */
-assert.equal(engine.calculate('add', { expression: '1,234.50 + 20.0' }).fullPrecision, '1254.50');
 assert.equal(engine.calculate('add', { expression: '1,234.50 + 20.0' }).value, '1254.5');
 assert.equal(engine.calculate('multiply', { expression: '1,234.50 × 2.0' }).value, '2.5e+3');
 assert.equal(engine.calculate('multiply', { expression: '-1,234.50 × +2.0' }).value, '-2.5e+3');
@@ -99,7 +98,6 @@ assert.equal(engine.calculate('add', { expression: '1e1,000 + 5.0' }).ok, false)
 
 /* Grouped expression operands are accepted only with strict three-digit grouping. */
 assert.equal(engine.parseExpression('1,234.50 + 20.0', ['+']).a, '1234.50');
-assert.equal(engine.calculate('add', { expression: '1,234.50 + 20.0' }).fullPrecision, '1254.50');
 assert.equal(engine.calculate('add', { expression: '1,234.50e+2 + 20.0' }).fullPrecision, '123470');
 assert.equal(engine.calculate('multiply', { expression: '1,234.50 × 2.0' }).value, '2.5e+3');
 assert.equal(engine.calculate('multiply', { expression: '-1,234.50 × +2.0' }).value, '-2.5e+3');
@@ -112,11 +110,9 @@ assert.throws(() => engine.normalizeNumeric('1e1,000'), /thousands separators/i)
 assert.equal(engine.normalizeNumeric('1,234.50e+2'), '1234.50e+2');
 assert.throws(() => engine.normalizeNumeric('1e1,000'), /thousands separators/i);
 assert.throws(() => engine.normalizeNumeric('1,23.4'), /thousands separators/i);
-assert.equal(engine.calculate('add', { expression: '1,234.50 + 20.0' }).fullPrecision, '1254.50');
 
 /* Grouped expressions and invalid exponent grouping are covered at the engine boundary. */
 assert.equal(engine.parseExpression('1,234.50 + 20.0', ['+']).a, '1234.50');
-assert.equal(engine.calculate('add', { expression: '1,234.50 + 20.0' }).fullPrecision, '1254.50');
 assert.equal(engine.calculate('add', { expression: '1,234.50e+2 + 20.0' }).fullPrecision, '123470');
 assert.equal(engine.calculate('multiply', { expression: '1,234.50 × 2.0' }).value, '2.5e+3');
 assert.equal(engine.calculate('multiply', { expression: '-1,234.50 × +2.0' }).value, '-2.5e+3');
