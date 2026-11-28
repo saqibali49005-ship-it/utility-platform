@@ -341,15 +341,12 @@ for (const testCase of scientificDivisionCases) {
 
 
 
+
 /* Independent batch analysis: preserve rows and never perform arithmetic across lines. */
-const batch = engine.analyzeBatch('0.004560\\n1200\\n1.200e3\\n\\nnot-a-number\\n12.30', '');
+const batch = engine.analyzeBatch(['0.004560','1200','1.200e3','','not-a-number','12.30'].join(String.fromCharCode(10)), '');
 assert.deepEqual(batch.rows.map(row => [row.lineNumber, row.status, row.count]), [
-  [1, 'valid', 4],
-  [2, 'invalid', null],
-  [3, 'valid', 4],
-  [4, 'blank', null],
-  [5, 'invalid', null],
-  [6, 'valid', 4]
+  [1, 'valid', 4], [2, 'invalid', null], [3, 'valid', 4],
+  [4, 'blank', null], [5, 'invalid', null], [6, 'valid', 4]
 ]);
 assert.equal(batch.summary.totalLines, 6);
 assert.equal(batch.summary.validCount, 3);
@@ -359,15 +356,14 @@ assert.equal(batch.summary.leastPrecisionCount, 4);
 assert.deepEqual(batch.summary.leastPreciseLineNumbers, [1, 3, 6]);
 assert.match(batch.rows[1].error, /ambiguous/i);
 assert.match(batch.rows[4].error, /valid number/i);
-
-const roundedBatch = engine.analyzeBatch('1.25\\n-1.25\\n9.996\\n1,234.50', '2');
+const roundedBatch = engine.analyzeBatch(['1.25','-1.25','9.996','1,234.50'].join(String.fromCharCode(10)), '2');
 assert.deepEqual(roundedBatch.rows.map(row => row.rounded), ['1.3', '-1.3', '10', '1.2e+3']);
 assert.equal(roundedBatch.rounding.mode, 'HALF_UP');
 assert.equal(roundedBatch.summary.validCount, 4);
-assert.throws(() => engine.analyzeBatch('1.2\\n2.3', '0'), /1 to 100/i);
-assert.throws(() => engine.analyzeBatch('1.2\\n2.3', '101'), /1 to 100/i);
+assert.throws(() => engine.analyzeBatch('1.2', '0'), /1 to 100/i);
+assert.throws(() => engine.analyzeBatch('1.2', '101'), /1 to 100/i);
 assert.equal(engine.analyzeBatch('', '').summary.totalLines, 1);
-assert.equal(engine.analyzeBatch('\\n', '').summary.blankCount, 2);
+assert.equal(engine.analyzeBatch(String.fromCharCode(10), '').summary.blankCount, 2);
 
 console.log('Significant-figures engine unit checks: passed.');
 
