@@ -325,10 +325,11 @@ assert.equal(engine.calculate('count', { number: '1.200e3' }).value, '4');
 
 /* Scientific-notation division must retain signed powers of ten. */
 const scientificDivisionCases = [
-  { expression: '1e3 ÷ 2.0', raw: '500', answer: '5.0e+2', count: '2' },
-  { expression: '1.0 ÷ 2e3', raw: '0.0005', answer: '5.0e-4', count: '2' },
-  { expression: '1e-3 ÷ 2.0', raw: '0.0005', answer: '5.0e-4', count: '2' },
-  { expression: '1.0e3 ÷ 2e-2', raw: '50000', answer: '5.0e+4', count: '2' }
+  // Exponent digits set scale; significant-figure count comes from the coefficient.
+  { expression: '1e3 ÷ 2.0', raw: '500', answer: '5e+2', count: '1' },
+  { expression: '1.0 ÷ 2e3', raw: '0.0005', answer: '5e-4', count: '1' },
+  { expression: '1e-3 ÷ 2.0', raw: '0.0005', answer: '5e-4', count: '1' },
+  { expression: '1.0e3 ÷ 2e-2', raw: '50000', answer: '5e+4', count: '1' }
 ];
 for (const testCase of scientificDivisionCases) {
   const result = engine.calculate('multiply', { expression: testCase.expression });
