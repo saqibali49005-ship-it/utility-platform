@@ -6137,3 +6137,246 @@ User approved continuing the previously agreed full-history consolidation with �
 - Final validate diagnostic output is simplified to one safely quoted line per status.
 - Context7 GitHub Actions/Cloudflare Wrangler documentation consulted; Wolfram provided general component-testing guidance only. No quantitative reliability claim is made.
 - Exact-head verification is still pending. PR #137 must remain draft and unmerged until Foundation, Cloudflare preview and release controls are verified.
+
+
+## 2026-11-28 — PR #141 Significant Figures Batch Analysis continuation
+
+### Current PR state and scope
+- Resumed from PR #141 in canonical private repository `saqibali49005-ship-it/utility-platform`.
+- PR title: Draft: Add Significant Figures batch analysis mode.
+- Base: `main`; head: `feature/sigfig-batch-analysis-2026-11-28`.
+- PR is open, draft, unmerged; mergeable at inspection. No merge, main push, production deployment, DNS/Cloudflare production configuration change, or locked-page change was made.
+- Approved scope remains Significant Figures page + extracted engine + focused unit/browser tests + isolated test workflow. Changed files at initial inspection: .github/workflows/significant-figures-isolated.yml, calculator/index.html, significant-figures-engine.js, tests/significant-figures-engine.test.mjs, tests/significant-figures.browser.mjs, vendor/DECIMAL-JS-LICENSE.txt, vendor/decimal-10.6.0.js.
+
+### Verified functionality before follow-up fix
+- Batch mode accepts one measurement per line, counts each non-empty measurement independently, retains blank rows and original line numbering, flags invalid and ambiguous whole-number inputs, provides a summary and descriptive least-precision comparison, optionally applies HALF_UP rounding, and exposes result copying.
+- Exact-head unit engine test step passed.
+- Isolated browser suite at initial head `bf05793149dc8b8f414f32bd2ac8ce5b505f01d0`: 24 passed, 1 failed. Only failing assertion was the 320px batch-responsive layout: computed display for the first result row was `table-row`, expected `grid`.
+- Foundation Check at that head: static/catalog validation passed; engine unit regression passed; text/developer browser lane passed; sitewide/navigation/accessibility lane passed; most calculator browser suites passed; calculator lane failed because Significant Figures browser suite had the same 320px assertion. Final validate failed as a consequence.
+- Cloudflare Production Deploy workflow in PR context: sanitized config validation passed; isolated Pages preview deployment and noindex safeguards passed; existing preview smoke checks passed; selected browser lane failed on the same Significant Figures 320px test. Actual Cloudflare Workers feature-branch preview deployment comment reported Build Success and Deployment Success at latest inspected commit. Workflow's production deploy job was skipped in PR context, as expected; this is not a production failure.
+- Therefore the failures were not a Node engine/unit arithmetic error or runner provisioning issue. They trace to one responsive CSS/DOM test assertion on the Significant Figures tool. The old preview browser suite ran many unrelated tests successfully, including Wire Size/Fence/Gravel/Business Hours; these pages are locked and were not edited.
+
+### Targeted follow-up change
+- Changed only `calculator/index.html` on the same feature branch.
+- More specifically scoped the mobile layout selector from `.sigfig-tool .batch-table-wrap .batch-table tbody tr` to `.sigfig-tool .batch-table-wrap .batch-table tbody#batchResultRows tr`, retaining `display:grid!important` and existing grid columns.
+- Commit created: `c4bb3a8090418ad0b073d8d717cfa171feeb6675`.
+- Updated file blob SHA: `cb86fa655c5b389e36e04b445cf364e2961bfc6f`.
+- Why: target the generated result rows explicitly, avoiding generic/global table row styling; this is a narrow CSS specificity change, not a redesign.
+- After the commit, PR metadata confirmed head `c4bb3a8090418ad0b073d8d717cfa171feeb6675`, still draft, open, based on main. At immediate recheck no workflow runs/status records had yet appeared for the new commit, so the change is NOT YET VERIFIED. Do not claim the fix passes until exact-head CI and preview test evidence returns.
+
+### Next action
+- Wait for the normal PR-triggered workflows to run on exact head `c4bb3a8090418ad0b073d8d717cfa171feeb6675`; do not waste quota on speculative reruns.
+- Inspect the new Significant Figures isolated test first. If its responsive assertion passes, inspect Foundation Check and sanitized Cloudflare Pages Preview results for the same exact SHA. Inspect the latest feature-branch Workers preview visually/behaviorally, with focus on Batch Analysis at 320px and desktop, blank/invalid rows, HALF_UP rounding, copy feedback and preservation of ordinary calculator modes.
+- If the CSS selector fix fails, diagnose actual computed style and DOM. Do not mask a real mobile layout issue by weakening/removing the assertion; adjust the page CSS/DOM only.
+- Update this same log again with exact-head evidence and final preview QA. Keep PR #141 draft and unmerged pending explicit user approval. Production `main`, live site, DNS and locked calculators remain untouched.
+
+
+## 2026-11-28 — PR #141 exact-head CI follow-up / handover
+
+- After the CSS specificity commit `c4bb3a8090418ad0b073d8d717cfa171feeb6675`, the canonical log was appended in commit `3055f7b66818cf6ae26cf474839b109af5e7bd87`. PR remains open, draft, unmerged, based on `main`.
+- A fresh PR read at the latest head returned a Cloudflare Workers preview deployment comment for commit `c4bb3a8`: Build Success and Deployment Success; latest URL remains `https://feature-sigfig-batch-analysis-2026-11-28-utility-platform.saqibali49005.workers.dev`. This is a deployment artifact only, not a browser QA pass.
+- GitHub connector's `fetch_commit_workflow_runs` and combined status query returned no associated run/status records for latest head `3055f7b` at the time of final check. Do not infer success from empty results. There were no PR reviews or inline review threads at the time of inspection.
+- PR changed-file list now includes the canonical project log as the third file, alongside the original 7 scoped files. This is operational documentation only.
+- The original three failure results were all caused downstream by the same mobile batch browser assertion: 24/25 isolated browser checks passed; exact row display expected `grid` but computed as `table-row`. Engine unit tests succeeded; Foundation static/catalog and unit lanes succeeded; unrelated calculator/page suites mostly succeeded. Cloudflare Pages preview config, deployment and noindex verification succeeded, but selected browser lane failed at the same assertion; production deploy job was skipped for PR context.
+- Latest actual test outcome remains **NOT VERIFIED AFTER FIX** because no CI run was found for latest head. The branch has an improved selector commit, but that alone is insufficient evidence.
+- Next session/operator: inspect the current PR head and Cloudflare preview status; check Actions runs for the exact head; run targeted Significant Figures isolated tests and preview responsive behavior at 320px, desktop and all batch cases. If workflows still do not auto-trigger, do not repeatedly push meaningless commits or spend CI credits. Diagnose trigger/stacked-PR workflow semantics first; an authorized maintainer may dispatch relevant workflow if supported. Keep PR draft and do not merge/deploy production without explicit approval.
+
+
+## 2026-11-28 — PR #141 repeated 320px regression diagnosis (latest verified pass)
+
+- Latest inspected PR head: `86b287e1180e2faf1ce9e6c6a2ac2f61c62d5d1f`; PR #141 remains open/draft/unmerged, base `main`, mergeable true.
+- Isolated workflow run #26 (`46102327638`) completed failure. Exact job log confirms engine unit test step succeeds; browser suite reports 24 passes and one failure. The sole failure remains `Batch analysis stacks results and remains horizontally usable at 320px`: expected computed row display `grid`, actual `table-row`.
+- The first CSS specificity patch (commit `c4bb3a8090418ad0b073d8d717cfa171feeb6675`) did not fix the problem. It only narrowed a CSS selector and still failed exactly the same assertion. Do not repeat CSS specificity-only edits.
+- In source, the page has a JavaScript `applyBatchResponsiveLayout()` handler that uses `element.style.setProperty(property,value,'important')` to set the table row to grid. It is called after rendering and on `window.resize`. The browser test fills batch data, sets viewport 320px, dispatches resize, then clicks Calculate (render calls the handler again) and reads computed display. Thus the test indicates the handler's effect is not reflected in the actual page computed display, and a further investigation must capture inline style, computed style, media-query match, relevant DOM node identity, row count and any style reset at the point of failure.
+- Current relevant files checked: `calculator/index.html` responsive function and page CSS; `tests/significant-figures.browser.mjs` assertion; `master-related-tools.css` has no general table/tr rules; the master-ui JavaScript has no batch-table rules. Existing source inspection therefore does not yet explain why the inline `!important` style is missing/overridden at assertion time.
+- Context7 official GitHub Actions docs confirmed that `pull_request.branches` filters PR base/target branch, not head; PR #141 targets `main`, so the isolated workflow filter is correct. Default pull_request activity types include opened/synchronize/reopened. No trigger patch justified yet.
+- Current related runs for latest head: Significant Figures isolated run #26 failed as above; Foundation Check #1866 is pending and its API jobs list is still empty; Cloudflare Production Deploy #1101 is still in progress with config validation and safe preview deployment successful, production deploy skipped as expected in PR context, and preview browser regression not yet complete.
+- Preview evidence: Cloudflare bot reports feature-branch Workers preview Build Success + Deployment Success on `86b287e`; a Pages review preview also reports deployment success. These do not substitute for successful browser QA.
+- No code change made in this continuation after the repeated failed CSS specificity patch. Avoid another speculative patch or CI rerun. Next correct step is to make a temporary, targeted diagnostic in the existing browser test (or inspect through authorized preview tooling if available) to capture element.style.cssText, computed display, matched media query, current tbody/row nodes, and style rules immediately before asserting. Only after the source of the missing style is clear should a minimal page or test setup correction be made. Keep all unrelated calculator source, main, production, DNS and Cloudflare production configuration untouched.
+
+
+## 2026-11-28 — PR #141 root cause found and browser assertion corrected
+
+- On PR #141 branch, the repeated 320px failure was traced to an incorrect Playwright selector, not a demonstrated production page-layout defect.
+- Existing assertion used `.batch-table tr`.first(), which selects the first row in the table: the header row under `thead`. The responsive page function deliberately applies `display:grid!important` only to actual data rows under `tbody#batchResultRows`; the header is hidden separately. The test therefore measured the header's `table-row` display while expecting a data-row `grid` display.
+- Corrected only `tests/significant-figures.browser.mjs`: select `#batchResultRows tr` as the result row, assert its display is grid at 320px, assert its input cell is hidden, explicitly assert the `thead` is hidden, and retain document horizontal-overflow check. Removed unnecessary synthetic resize dispatch; clicking Calculate re-renders results and calls the responsive handler.
+- Commit: `607df5a632611fc282c840177793cc8ffbfc21c2`; updated browser test blob `8fb74839260c6b73b3bb5452b4c67173b2fd1334`.
+- No page/CSS/engine changes in this correction. No changes to unrelated calculators.
+- Immediate recheck: PR #141 remains open, draft, unmerged, targeting `main`; new exact-head Actions runs had not yet appeared in the GitHub connector at inspection time. This assertion correction is logically grounded but **NOT YET VERIFIED BY EXECUTED CI**.
+- Earlier failure state remains historical only: 24/25 Significant Figures browser checks passed; test failed on header-row selector, while unit tests passed. Do not mark the workflow green until latest-head isolated, Foundation, and Cloudflare preview/browser runs complete.
+- Next: inspect exact-head workflow runs for `607df5a`; verify targeted Significant Figures browser passes 25/25; review Foundation and sanitized Pages Preview lanes; then manually inspect the feature-branch preview at 320px and desktop. Keep PR draft and unmerged pending review and user approval; never deploy production or alter DNS.
+
+
+## 2026-11-28 — PR #141 isolated CI and preview checkpoint (corrected mobile test passed)
+
+### Exact latest head
+- PR #141 head: `c6797f82e2698ee0a1e60817504bd8b1522fde21` (branch `feature/sigfig-batch-analysis-2026-11-28`, base `main`).
+- PR open, draft, unmerged, mergeable at inspection. No review submissions or inline review threads were present.
+- Scope remains Significant Figures calculator page/engine/tests/workflow only, plus this project log. No locked calculator changes.
+
+### Root cause and correction
+- Repeated 320px failures were caused by the browser test selecting `.batch-table tr`.first(), which selects the header row in `thead`, not a data row. The page responsive handler deliberately turns only `tbody#batchResultRows tr` into grid rows and hides the table header on small screens.
+- Corrected `tests/significant-figures.browser.mjs` in commit `607df5a632611fc282c840177793cc8ffbfc21c2`: test now checks `#batchResultRows tr`, verifies the actual data row is grid, verifies the input cell is hidden, verifies `thead` is hidden, and still checks no horizontal overflow at 320px.
+- This is a test-selector correction; no further page CSS or engine edit was made in this pass. The earlier CSS specificity-only edit remains in branch history but was not the actual root-cause fix.
+
+### Executed exact-head isolated tests
+- Workflow: Significant Figures isolated tests run #29, run ID `46102626131`, on exact head `c6797f8`.
+- Conclusion: **SUCCESS**.
+- Engine unit test step: passed (`Significant-figures engine unit checks: passed.`).
+- Playwright browser test suite: **25 passed, 0 failed**, including the corrected actual-result-row mobile layout assertion.
+- Logs confirmed prior arithmetic, notation, division precision, digit breakdown, blank/invalid rows, independent HALF_UP batch rounding, copy feedback, 320px layout and clear-state tests passed.
+
+### Preview deployments / production isolation
+- Cloudflare Pages review preview: deploy success for commit `c6797f8`; preview `https://9a38df94.zemtools-review.pages.dev`; branch alias `https://feature-sigfig-batch-analysi.zemtools-review.pages.dev`.
+- Cloudflare Workers feature-branch preview: build and deploy success for commit `c6797f8`; latest preview `https://feature-sigfig-batch-analysis-2026-11-28-utility-platform.saqibali49005.workers.dev`; commit-specific deployment URL `https://1039eb03-utility-platform.saqibali49005.workers.dev`.
+- Direct Cloudflare account read (GET only) against production Worker `utility-platform`: latest production deployment remained the earlier deployment dated `2026-11-26T19:08:32Z`, version 101. No production deployment was performed. No DNS/Cloudflare configuration, production settings, secrets, or billing were changed.
+- Preview deployment success confirms build/deploy availability, not full manual visual QA or Foundation test completion.
+
+### Remaining CI gates / current blocker
+- Exact-head Foundation Check run `46102626137` (run #1869): remained **pending**, with no jobs returned by the Actions jobs endpoint at last check.
+- Exact-head Cloudflare Production Deploy / isolated Pages preview workflow `46102626112` (run #1104): remained **pending**, with no jobs returned at last check. Do not mistake the independent Cloudflare automatic preview deploy message for this workflow's browser regression gate.
+- GitHub Actions queue/runner scheduling is the present blocker for these two gates; do not trigger repeated reruns while status is pending and no jobs exist. No paid runner or billing change is authorized.
+- Current result classification: **Significant Figures isolated feature verification passed; exact preview deployment succeeded; full Foundation and isolated Pages preview/browser regression are still pending/not verified.**
+- Next: resume polling/inspection of only runs `46102626137` and `46102626112` for this exact head. If jobs become available, check Foundation selected lanes and Cloudflare preview browser batch (including `tests/significant-figures.browser.mjs`) and inspect artifacts/logs for failures. Then do direct mobile (320px) and desktop preview QA; use only feature-branch previews.
+- Keep PR #141 draft and unmerged until all gates pass, preview QA is checked, and user explicitly approves the next release step. Never merge, push to main, deploy production, alter DNS or modify locked Wire Size, Time or Business Hours calculators without explicit separate authorization.
+
+
+## 2026-11-28 — PR #141 isolated CI exact-head pass (mobile test selector corrected)
+
+- Current PR head at checkpoint: `1567e018653e0fb124f1a8b55cbc780b7d9320e5`, branch `feature/sigfig-batch-analysis-2026-11-28`, base `main`. PR #141 remains open, draft, unmerged. No merge or production deployment.
+- Identified actual source of the repeated mobile test failures: the prior browser test used `.batch-table tr`.first(), which selected the header row in `thead`, rather than a result data row. The page intentionally applies grid display to generated `tbody#batchResultRows tr` and hides the header at widths up to 480px. The previous specificity-only CSS patch was not the root-cause correction.
+- Updated only `tests/significant-figures.browser.mjs` in the latest test correction to target `#batchResultRows tr`, assert row grid display, input cell hidden, table header hidden and no horizontal overflow at 320px. Removed synthetic resize event, since the test changes viewport before clicking Calculate and rendering calls the responsive layout handler.
+- Isolated workflow run #30 ID `46102844907` completed **SUCCESS** on exact latest head. Job `140848959654`: engine unit tests passed; Playwright browser tests passed; all 25 checks passed including the corrected mobile batch layout assertion. This is the first verified green result for the isolated Significant Figures feature suite.
+- Pages review preview deployment and feature-branch Workers deployment show successful build/deployment on the same head, but deployment is not equivalent to browser QA.
+- Foundation Check run #1870 ID `46102844871` is pending with no job records at last inspection. Cloudflare Production Deploy workflow run #1105 ID `46102844890` is queued/in progress; config validation job `140849456502` started, preview-scope selector job `140849485086` queued, and production `deploy` job `140849457910` is skipped as expected for PR context.
+- Current status: Significant Figures isolated tests GREEN; full Foundation Check and isolated Cloudflare Pages preview/browser regression NOT YET VERIFIED. Need inspect these two exact-head runs when their jobs become available. Review feature preview at desktop and 320px once its tests complete.
+- No calculator engine change, no changes to locked calculators, no change to `main`, no production deployment, no DNS/Cloudflare production settings/secrets/billing changes. Keep PR #141 draft and unmerged pending all remaining gates, preview QA and explicit user approval.
+
+
+## 2026-11-28 — PR #141 continuation update (run queue in progress)
+
+- Exact current head before this log append: `fcd178dca3afbe20fc5f595071542c9146324f5e`; open/draft/unmerged against `main`.
+- Significant Figures isolated workflow run #31, ID `46103034953`, passed on that head: unit and Playwright browser job `140849560395` completed success.
+- Cloudflare Deploy workflow #1106, ID `46103034955`: config validation and browser-scope selection passed; preview job `140849649446` was still running, with preview upload in progress; browser regression not yet reached. Production deploy was skipped (PR context).
+- Foundation run #1871, ID `46103035017`, pending without job records.
+- A new project-log-only commit is being recorded; this will create a new exact PR head and trigger workflow synchronization. Therefore run #31 remains a verified feature-code pass at `fcd178d`, but the newly appended log commit's exact-head Foundation/Cloudflare/isolated statuses must be checked independently. Do not infer that the old head's tests prove the new head until they rerun or the changed files are confirmed log-only and CI evidence is available.
+- No calculator code, engine, test, workflow, locked calculator, main branch, production deployment, DNS, production Cloudflare config, secrets, or billing were changed in this update.
+
+
+## 2026-11-28 — PR #141 Foundation / Preview regression live status
+
+- Exact current feature head: `4b700e5cb11193e5656e5a1f3fac7053ae3cc9b2`; PR #141 remains open/draft/unmerged on base `main`.
+- Latest-head Significant Figures isolated workflow run #32, ID `46103113275`: successful; unit and browser tests both passed.
+- Latest-head Foundation Check run #1872, ID `46103113263`: runner jobs have started. Completed green: browser environment setup, test-scope selector, static/catalog validation, engine unit regression, and text/developer browser regression. Still running: calculator browser suite (job `140850249962`, including the site-selected calculator browser batch), and sitewide/navigation/accessibility suite (job `140850249970`). No failure steps at last inspection.
+- Latest-head Cloudflare Production Deploy / preview regression run #1107, ID `46103113299`: config validation and test scope selection succeeded; production `deploy` job skipped as expected in PR context. Sanitized Pages preview deploy, branch alias/noindex safeguards, and 7 preview response smoke checks succeeded. The selected browser regression job `140850001292` is still running. No failure steps at last inspection.
+- Automatic Cloudflare Workers and Pages preview deployments report successful build/deployment on this feature head. These are not a replacement for the still-running browser regression tests.
+- Current acceptance state: Significant Figures isolated tests green; Foundation static/unit/text lanes green; calculator + sitewide Foundation browser lanes and preview browser lane pending. Do not mark full workflow green until all are completed and final validate job succeeds.
+- No code changes, no changes to locked calculators, no merge/main push, no production deployment, DNS/config/secrets/billing changes. Keep PR draft/unmerged pending remaining test evidence and final preview QA.
+
+
+## 2026-11-28 — PR #141 latest checkpoint / queue state
+
+- Latest exact PR head confirmed at inspection: `877cc14cc734f093f19310e6b62d6da4d3f6e441`; PR #141 remains open, draft, unmerged, based on `main`, mergeable true.
+- Exact-head Significant Figures isolated workflow run #33 (`46103379261`) completed **success**. Its only job `140850613225` completed successfully, with the isolated engine unit and browser steps passing.
+- Exact-head Cloudflare workflow #1108 (`46103379135`): `validate-config` success, preview-scope selection success, production `deploy` skipped as expected in PR context. Sanitized Pages preview deploy, noindex/branch alias checks, seven preview route response checks and Playwright setup/cache/manifest validation all succeeded. Preview browser regression job `140850784457` remains **in progress**; no failed step exposed. Raw log endpoint returned transient `404 BlobNotFound` at multiple reads, so detailed PASS/FAIL lines could not be extracted. Cloudflare automatic Workers preview reports build + deploy success on commit `877cc14`.
+- Exact-head Foundation Check #1873 (`46103379215`) still **pending**, with zero jobs exposed by Actions API at last inspection. This is a queue/runner-start blocker, not evidence of code failure or success.
+- No reviews or inline review threads reported at last inspection.
+- The earlier head `4b700e5` had static/catalog, unit and text/developer Foundation lanes green, with calculator/sitewide browser lanes active; this is historical and not exact-head Foundation proof. Since the latest log-only commit `877cc14`, the previous run state is superseded.
+- Current release classification: isolated feature unit/browser tests green; preview deployment and smoke safeguards green; Cloudflare preview browser QA pending; Foundation Check pending. **Not approval-ready yet.**
+- No production deployment, merge, main change, DNS or Cloudflare production settings changes, secrets/billing changes, or locked calculator edits.
+- Next: re-check only Foundation run `46103379215` and Cloudflare preview job `140850784457`; do not generate more commits/log-only commits while these gates run. When preview suite completes, extract its conclusion and failure report/artifact if any. When Foundation jobs start, check the selected calculator, text/developer and sitewide/accessibility lanes plus final validation. Then perform a real 320px and desktop preview interaction QA. Keep PR draft and unmerged until all gates and preview QA pass and user explicitly approves release.
+
+
+## 2026-11-28 — PR #141 latest-head gate checkpoint (head 7ef2795)
+
+- Current exact PR head: `7ef27956f9ac27af9935acfb280b5745994e02e3`; base `main`; PR remains open, draft, unmerged, mergeable.
+- Exact-head Significant Figures isolated workflow run #34, ID `46103554506`, completed **SUCCESS**. Job `140851166141` shows both engine unit and Playwright browser test steps successful.
+- Exact-head Foundation Check run #1874, ID `46103554481`, is still pending and has no jobs exposed by Actions API at latest check. No failure/success may be inferred from pending.
+- Exact-head Cloudflare workflow #1109, ID `46103554502`: config validation successful, preview-scope selection successful, production deploy skipped as expected for PR context. Isolated Pages preview job `140851323956`: sanitized artifact preparation, preview Direct Upload deployment, branch alias and noindex checks, seven preview response smoke checks, Playwright dependency, Chromium cache and browser manifest validation all successful. The selected preview browser regression step is still running; no failure exposed yet.
+- Cloudflare automatic Pages review preview and Workers branch preview report successful deployments for current head `7ef2795`. These do not replace browser regression completion.
+- Wolfram decimal spot-check was used for arithmetic sanity (for example 9.996, 0.004560, 1.200e3); authoritative feature acceptance remains the repository unit/browser tests, not the unrelated numeric query output. Context7 Playwright docs reviewed for deployed-preview browser test configuration, screenshots/traces on failure and CI test setup.
+- Current gate classification: feature isolated tests green; preview deployment/smoke safeguards green; preview browser run pending; Foundation pending. Not approval-ready until remaining lanes finish and manual preview interactions are inspected at 320px and desktop.
+- No feature code change, locked calculator changes, main push, merge, production deployment, DNS, Cloudflare production setting, secrets or billing changes. Keep PR #141 draft/unmerged.
+
+
+## 2026-11-28 — Significant Figures competitor-beating strategy / exact-head validation
+
+- User direction: compete aggressively and aim to beat the established Significant Figures calculator competitors. Strategy must be evidence-led: solve the measurement workflow better, not merely accumulate features.
+- Canonical project scope remains the Significant Figures page only. Locked Wire Size Calculator, Time Calculator and Business Hours Calculator remain untouched. No production/main/DNS/Cloudflare production changes are authorized by this task.
+- PR #141 exact head: `8a0f565c20972e09f32b347d527c7955a4928ded`; branch `feature/sigfig-batch-analysis-2026-11-28`; base `main`; PR remains **open, draft, unmerged**.
+- Latest exact-head gates checked at this checkpoint:
+  - Significant Figures isolated workflow run #35, ID `46103758859`: **SUCCESS**.
+  - Foundation Check run #1875, ID `46103758860`: **SUCCESS**. Static/catalog, engine unit, text/developer browser, sitewide/navigation/accessibility browser, calculator browser and final validate jobs all completed successfully.
+  - Cloudflare Production Deploy workflow run #1110, ID `46103758942`: workflow **SUCCESS**. Config validation and isolated Pages preview browser regression completed successfully. Production deploy job was **SKIPPED** as expected in PR context; no production release occurred.
+  - Preview browser job `140851952079` completed successfully; seven preview route smoke checks and selected preview browser regression passed. PR bot reported review preview deployment `https://f35079c9.zemtools-review.pages.dev` and branch alias `https://feature-sigfig-batch-analysi.zemtools-review.pages.dev`. These are previews, not production.
+- Manual visual QA at desktop/320px has not been independently performed by the assistant; Playwright regression at 320px and deployed-preview automated browser checks are green. Do not represent that as manual human inspection.
+- PR #141 current feature strengths: independent batch analysis per non-empty measurement line; blank row and original line-number preservation; row-level invalid and ambiguous whole-number trailing-zero explanations; valid/invalid/blank summary; least-significant-figure measurement comparison with limiting line numbers; optional 1–100 s.f. HALF_UP rounding; copy result table; responsive 320px test. The rows are not combined arithmetically. Current scope explicitly excludes CSV export and engineering notation.
+- Competitor-gap findings from reviewed public feature pages (not a verified rank/SERP comparison): Toolsnests offers batch and CSV/TSV/spreadsheet workflows; Calculator Junction offers five-measurement batch and engineering-notation support; Pearson has stronger worked educational instruction; SigFigCalc offers visual digit analysis and notation options. Treat these as feature-gap observations, not proof of ranking or superiority.
+- Strategic product positioning: build the page toward a **Bulk Measurement Precision Audit**—a reliable, educational workflow that checks a dataset, explains each value, flags ambiguous/invalid entries, reveals limiting measurements, and produces a shareable/exportable audit report.
+- Proposed next priorities (not implemented in this checkpoint):
+  1. Row-by-row digit explanation in batch output (leading zeros, captive zeros, significant trailing zeros, exponent handling, explicit ambiguous integer trailing zeros).
+  2. Exportable complete audit report (start with CSV/TSV, preserving source line numbers, blank/invalid states and explanations; evaluate spreadsheet import only after safe parsing/limits are defined).
+  3. Guided measurement audit summary, including clear distinction between multiplication/division significant-figure limits and addition/subtraction decimal-place limits. Do not conflate these rules: batch values are independent measurements and the current least-s.f. summary is descriptive only, not a combined arithmetic result.
+  4. Educational examples and worked edge cases that explain why results are reported as shown.
+  5. Add robust regression coverage for extreme exponents, signed/leading/trailing zeros, scientific notation, line-ending variants, very large input lists/resource limits, copy/export fallback and responsive layouts before adding further features.
+- Acceptance standard for future changes: competitor feature review with sources; a scoped user problem; mathematically correct outputs checked against exact-string test cases and authoritative rules; unit + browser + deployed preview regression green on the exact head; accessibility, keyboard, mobile/desktop layout checks; no regressions to existing modes; one consolidated log checkpoint after CI gates settle.
+- Wolfram spot-check in this task verified the example string counts `0.004560 → 4`, `12.30 → 4`, `1.200e3 → 4`, `45.6 → 3`. Do not rely on binary floating-point display for exact decimal rounding acceptance; repository Decimal.js exact-decimal tests remain authoritative.
+- Context7 Playwright documentation reviewed: CI test configuration supports failure-only screenshots and traces on first retry; apply only where the existing workflow lacks equivalent diagnostics and a real need is shown.
+- No code change, no extra feature commit, no merge, no main push, no production deploy, no DNS or Cloudflare production configuration change. Keep PR #141 draft/unmerged pending manual preview review and explicit user release approval.
+
+
+## 2026-11-28 — Significant Figures competitive benchmark and engineering review (ChatGPT continuation)
+
+### Verified repository / release state
+- Canonical Dropbox master plan read: `/ZemTools/ZT-CORE-2026 — ZemTools Master Plan.paper`. It confirms sole authoritative repository `saqibali49005-ship-it/utility-platform`, Significant Figures as the active calculator, production/merge approval gates, and locked Wire Size, Time, Business Hours pages.
+- Canonical GitHub log read from feature branch: `docs/ZEMTOOLS_PROJECT_LOG.md`.
+- Live GitHub PR API rechecked: PR #141, branch `feature/sigfig-batch-analysis-2026-11-28`, current head `3165467ee8d6f7bd9036d7f7372e12be3eb9df56`, base `main`, open/draft/unmerged, mergeable true, 48 commits, 8 changed files. This live PR API state is authoritative for this checkpoint; earlier historical log references to heads such as `8a0f565` are superseded.
+- Exact-current-head GitHub Actions:
+  - Foundation Check run `46105376229` (#1876): **SUCCESS**. Static/catalog, setup/selection, engine unit, sitewide/navigation/accessibility, calculator browser, text/developer browser, and final `validate` jobs all green.
+  - Cloudflare Production Deploy run `46105376224` (#1111): workflow **SUCCESS**. Config validation, isolated Pages Direct Upload preview, branch alias/noindex safeguards, route smoke checks, and selected preview browser regression passed. Production `deploy` job was **SKIPPED** as expected for PR context.
+  - Significant Figures isolated unit+browser run `46105376240` (#36): **SUCCESS**. Engine unit and Playwright browser steps both passed.
+- Preview URL recorded in PR comments: `https://pr-141.zemtools-public-preview.pages.dev`. Preview deployment success does not equal manual visual inspection.
+- PR #141 remains a draft; no merge, main push, production deploy, DNS, production Cloudflare settings, or locked calculator changes were made.
+
+### Feature / technical source review
+- Latest PR feature includes batch measurements one per line, independent count, optional HALF_UP rounding from 1–100 significant figures, preservation of original line numbering and blank rows, row-specific invalid/ambiguous-number explanations, valid/invalid/blank summary, descriptive least-precision comparison only, and copy result table.
+- Current batch implementation deliberately does not add/multiply rows together. CSV export and engineering notation are excluded from current PR scope.
+- Significant Figures page + engine already include count, round, add/subtract, multiply/divide, scientific notation, exact decimal-string arithmetic via vendored Decimal.js, digit-by-digit explanations, step explanations, ambiguous whole-integer trailing-zero warnings and a disclosed 40-significant-digit recurring-division cap.
+- Investigated historical mobile failure. Current PR browser test now scopes to `#batchResultRows tr`, the actual tbody data rows, and asserts 320px computed grid layout, hidden input cell/header and no horizontal overflow. Do not add another speculative CSS override.
+- Context7 Decimal.js official docs reviewed: constructor accepts decimal strings; `toSignificantDigits` accepts explicit rounding mode; `toPrecision` preserves requested significant trailing zeros; use isolated `Decimal.clone` configuration if settings must not leak. Source: https://github.com/mikemcl/decimal.js
+- Context7 Playwright docs reviewed: use locator-level computed CSS assertions / evaluation and scope queries to a semantic row/container; use responsive viewport and screenshots for actual layout inspection. Source: https://github.com/microsoft/playwright
+- Context7 Cloudflare Wrangler docs reviewed: Pages branch deployments not equal to production branch use preview environment; production deployment is separate. Source: https://developers.cloudflare.com/workers-sdk/
+- Wolfram exact-rational spot checks: (12.11+18.0=30.11) raw then 30.1 at one decimal place; (2.50\times4.0=10.0) at 2 sig figs; (5.6-5.78=-0.18) before rounding; (1/3) and (1000/3) recurring; HALF_UP decimal test vectors include 1.25→1.3 (2 s.f.), -1.25→-1.3, 2.675→2.68 (3 s.f.), 1.005→1.01 (3 s.f.), 9.996→10.0 (3 s.f.). Wolfram's broad natural-language sig-fig lookups were low-value; exact arithmetic is the relevant use.
+- Wolfram SignificantDigits reference notes: nonzero and captive zeros count; leading zeros do not; decimal trailing zeros count; integer trailing zeros are convention-sensitive unless exact/trailing-zero options clarify. Source: https://resources.wolframcloud.com/FunctionRepository/resources/SignificantDigits
+- Important semantic caveat: Wolfram machine-number display can itself introduce binary artifacts for decimal inputs; do not use raw machine decimal displays as the expected output. Decimal-string/rational fixtures and the calculator’s exact decimal arithmetic tests are the acceptance standard.
+
+### Competitor research snapshot (search/public-page evidence, not a full hands-on same-input benchmark)
+- Pearson Significant Figures: count, round, arithmetic, digit-by-digit visual, step-by-step solution, preset examples, HALF_UP and ambiguity explanation. Source: https://www.pearson.com/channels/calculators/significant-figures-calculator
+- Calculator Soup: count and arithmetic, scientific/e notation, rules and detailed worked examples. Source: https://www.calculatorsoup.com/calculators/math/significant-figures.php
+- Omni Calculator: expression arithmetic, count, least-significant digit highlighting, step-by-step solution and optional desired-precision rounding; explicitly says HALF_UP. Source: https://www.omnicalculator.com/math/sig-fig
+- openWorkstand: one number per line, on-screen table, copy and CSV, HALF_UP or HALF_EVEN option, decimal arithmetic and claims browser-local/offline processing. Source: https://www.openworkstand.com/sig-fig-calculator
+- Other current SERP feature observations: some tools claim exact-number treatment, powers/logs and exponent rules; some show last-significant-place/decimal-place details; features vary and claims still need live verification.
+- Conclusion: ZemTools does **not** yet have proven competitor superiority. Pearson already has digit visual + worked steps; openWorkstand already advertises batch + CSV + offline/local operation. ZemTools' plausible product edge is the combined workflow: exact decimal string behavior, explicit ambiguity/invalid-row reporting, original source-line preservation, descriptive least-precision audit and clear education. This is a hypothesis to test, not a superiority claim.
+- Web search citations used for this checkpoint: Pearson lines/features, Omni Calculator and Calculator Soup pages, openWorkstand result. Competitor claims should be rechecked before final product/SEO copy.
+
+### Mathematical reference test matrix (proposed acceptance fixtures; not all are newly implemented)
+- Count: `0.004560 → 4`, `12.30 → 4`, `1.200e3 → 4`, `45.6 → 3`, `1002 → 4`.
+- Ambiguity: `1200` is ambiguous under the current convention; explicit forms such as `1200.`, `1.200e3` make precision clear.
+- HALF_UP: `1.25 → 1.3` at 2 s.f.; `-1.25 → -1.3`; `2.675 → 2.68` at 3 s.f.; `1.005 → 1.01` at 3 s.f.; `9.996 → 10.0` at 3 s.f.
+- Addition: `12.11 + 18.0 = 30.1`; result precision follows the least precise decimal place.
+- Multiplication: `2.50 × 4.0 = 10.` (two significant figures, rendered in current engine as scientific precision-explicit representation `1.0e+1`).
+- Repeating division: `1/3` and `1000/3` must disclose finite calculator reference precision; do not call the 40-digit display measurement precision.
+- Input validation: malformed grouped separators must reject; valid grouping such as `1,234.50` may normalize to `1234.50`; commas in exponents reject.
+- Keep exact and measured-number semantics distinct; no exact-number toggle is implemented in this PR and do not add one without an explicit definition and benchmark.
+
+### Strategic differentiation decision — Bulk Measurement Precision Audit
+- Proposed future positioning, not current completed feature: turn Batch Analysis into a useful **Bulk Measurement Precision Audit** for lab/class/engineering datasets.
+- Candidate next increments, in priority order after visual QA and competitor same-input tests:
+  1. Row-by-row digit explanation in batch results (leading zeros, captive zeros, significant trailing zeros, exponent characters and ambiguous whole-number zeros).
+  2. Full exportable audit report (CSV/TSV) preserving source line, original text, result/status, warnings and rounded value; first define safe row/input/resource limits and CSV escaping.
+  3. Clear separate summaries for independent measurements vs arithmetic limiting rules; never combine rows or confuse significant figures with decimal-place precision.
+  4. More verified worked examples and authoritative references where relevant.
+  5. More regression for exponent extremes, line-ending variants, large input lists/resource limits, keyboard/screen-reader behavior and mobile/desktop.
+- Do not add a feature merely because a competitor has it. Each feature must solve a specific real workflow gap, preserve correctness/privacy/performance and pass same-input tests.
+- Next task: perform a focused manual preview review on both desktop and 320px mobile, then build the reproducible same-input competitor matrix (Pearson, Calculator Soup, Omni, openWorkstand, and one or two current SERP entrants). Use exact same fixtures and record output/format, ambiguity semantics, rounding policy, arithmetic rule, batch handling, CSV, privacy/offline claims, failure messages and interaction friction. Do not change the code until the gap is proven.
+- Keep PR #141 draft/open/unmerged. Do not merge, deploy production, modify DNS/Cloudflare production, or touch locked calculators without explicit authorization.

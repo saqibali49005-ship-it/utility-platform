@@ -72,7 +72,24 @@ try {
     assert.equal(await page.locator('#sigCount').innerText(), '3');
   });
 
+  await check('Ordinary three-digit rounding stays in ordinary notation', async () => {
+    await page.locator('[data-mode="round"]').click();
+    await page.locator('#numberInput').fill('123.45');
+    await page.locator('#targetInput').fill('3');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '123');
+  });
+
+  await check('Repeating division discloses the finite calculator precision', async () => {
+    await page.locator('[data-mode="multiply"]').click();
+    await page.locator('#multiplyInput').fill('1 ÷ 3');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#fullPrecisionLabel').innerText(), 'Calculator precision (40 significant digits)');
+    assert.equal(await page.locator('#sigCount').innerText(), '1');
+  });
+
   await check('Very small scientific-notation values can be rounded without toFixed range errors', async () => {
+    await page.locator('[data-mode="round"]').click();
     await page.locator('#numberInput').fill('1e-200');
     await page.locator('#targetInput').fill('2');
     await page.locator('#calculateBtn').click();
@@ -85,6 +102,118 @@ try {
     await page.locator('#numberInput').fill('0.004560');
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#resultValue').innerText(), '4');
+  });
+
+  await check('Digit breakdown labels significant and leading-zero characters accessibly', async () => {
+    await page.locator('[data-mode="count"]').click();
+    await page.locator('#numberInput').fill('0.004560');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#digitBreakdown').isVisible(), true);
+    assert.equal(await page.locator('#digitTokenRow [data-kind="significant"]').count(), 4);
+    assert.equal(await page.locator('#digitTokenRow [data-kind="leading-zero"]').count(), 3);
+    assert.match(await page.locator('#digitTokenRow [data-kind="leading-zero"]').first().getAttribute('aria-label'), /not significant/i);
+  });
+
+  await check('Ambiguous whole-number trailing zeros show a warning instead of a definitive count', async () => {
+    await page.locator('#numberInput').fill('1200');
+    await page.locator('#calculateBtn').click();
+    assert.match(await page.locator('#resultSub').innerText(), /ambiguous/i);
+    assert.equal(await page.locator('#digitBreakdown').isHidden(), true);
+  });
+
+  await check('Scientific notation separates exponent digits from significant figures', async () => {
+    await page.locator('#numberInput').fill('1.200e3');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '4');
+    assert.equal(await page.locator('#digitTokenRow [data-kind="exponent"]').count(), 1);
+    assert.equal(await page.locator('#digitTokenRow [data-kind="significant"]').count(), 4);
+  });
+
+  await check('Count mode keeps Enter-key calculation functional', async () => {
+    await page.locator('#numberInput').fill('1002');
+    await page.locator('#numberInput').press('Enter');
+    assert.equal(await page.locator('#resultValue').innerText(), '4');
+    assert.equal(await page.locator('#digitBreakdown').isVisible(), true);
+  });
+
+  await check('Digit explanation panel has no horizontal overflow at 320px', async () => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.locator('#numberInput').fill('1,234.50');
+    await page.locator('#calculateBtn').click();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    assert.equal(overflow, false);
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
+  await check('Arithmetic results show their step-by-step precision explanation', async () => {
+    await calculateAddition('18.0 + 1.013');
+    assert.equal(await page.locator('#calculationSteps').isVisible(), true);
+    const steps = await page.locator('#calculationStepList').innerText();
+    assert.match(steps, /19\.013/);
+    assert.match(steps, /1 decimal place|tenths/i);
+    assert.match(steps, /19\.0/);
+  });
+
+  await check('Multiplication explanations identify limiting significant figures and raw result', async () => {
+    await page.locator('[data-mode="multiply"]').click();
+    await page.locator('#multiplyInput').fill('4.56 × 1.4');
+    await page.locator('#calculateBtn').click();
+    const steps = await page.locator('#calculationStepList').innerText();
+    assert.match(steps, /6\.384/);
+    assert.match(steps, /2 significant figures/);
+    assert.match(steps, /6\.4/);
+  });
+
+  await check('Repeating division explanation explicitly identifies 40-digit calculator precision', async () => {
+    await page.locator('#multiplyInput').fill('1 ÷ 7');
+    await page.locator('#calculateBtn').click();
+    assert.match(await page.locator('#calculationStepList').innerText(), /40-significant-digit calculator precision/i);
+  });
+
+
+  await check('Batch mode counts each measurement independently and preserves line numbers', async () => {
+    await page.locator('[data-mode="batch"]').click();
+    await page.locator('#batchInput').fill('0.004560\n1200\n1.200e3\n\nnot-a-number\n12.30');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#batchResults').isVisible(), true);
+    assert.equal(await page.locator('#batchResultRows tr').count(), 6);
+    assert.deepEqual(await page.locator('#batchResultRows tr').evaluateAll(rows => rows.map(row => row.cells[2].textContent)), ['Valid','Needs attention','Valid','Blank','Needs attention','Valid']);
+    assert.deepEqual(await page.locator('#batchResultRows tr').evaluateAll(rows => rows.map(row => row.cells[3].textContent)), ['4', 'This whole number is ambiguous. Use a decimal point or scientific notation (for example, 1.2e3 for 2 SF or 1.200e3 for 4 SF).', '4', '—', 'Enter a valid number.', '4']);
+    assert.match(await page.locator('#batchSummary').innerText(), /6 lines checked: 3 valid · 2 invalid · 1 blank/i);
+    assert.match(await page.locator('#batchLimitingNote').innerText(), /comparison only/i);
+  });
+
+  await check('Batch optional rounding applies HALF_UP independently and exposes rounded results', async () => {
+    await page.locator('#batchInput').fill('1.25\n-1.25\n9.996');
+    await page.locator('#batchTargetInput').fill('2');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#batchRoundedHeader').isVisible(), true);
+    assert.deepEqual(await page.locator('#batchResultRows tr').evaluateAll(rows => rows.map(row => row.cells[4].textContent)), ['1.3','-1.3','1.0e+1']);
+  });
+
+  await check('Batch copy button reports completion or a clear browser fallback', async () => {
+    await page.locator('#copyBatchResults').click();
+    assert.match(await page.locator('#batchCopyStatus').innerText(), /copied|unavailable/i);
+  });
+
+  await check('Batch analysis stacks actual result rows and remains horizontally usable at 320px', async () => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.evaluate(() => window.matchMedia('(max-width: 480px)').matches), true);
+    const resultRow = page.locator('#batchResultRows tr').first();
+    assert.equal(await resultRow.evaluate(row => getComputedStyle(row).display), 'grid');
+    const inputCell = resultRow.locator('td').nth(1);
+    assert.equal(await inputCell.evaluate(el => getComputedStyle(el).display), 'none');
+    assert.equal(await page.locator('.batch-table thead').evaluate(el => getComputedStyle(el).display), 'none');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    assert.equal(overflow, false);
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
+  await check('Clear action resets digit and calculation explanations', async () => {
+    await page.locator('#clearBtn').click();
+    assert.equal(await page.locator('#digitBreakdown').isHidden(), true);
+    assert.equal(await page.locator('#calculationSteps').isHidden(), true);
   });
 } finally {
   await browser.close();
