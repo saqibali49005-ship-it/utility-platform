@@ -395,6 +395,52 @@
       return { ok: false, error: error && error.message ? error.message : 'Unable to calculate this value.' };
     }
   }
+  // Analyse each non-empty source line independently. Blank lines are retained as
+  // explicit skipped rows so output line numbers always match the user's input.
+  function analyzeBatch(text, target) {
+    const source = String(text == null ? '' : text);
+    const targetCount = target == null || String(target).trim() === '' ? null : Number(target);
+    if (targetCount !== null && (!Number.isInteger(targetCount) || targetCount < 1 || targetCount > 100)) {
+      throw new Error('Choose a rounding precision from 1 to 100 significant figures.');
+    }
+    const lines = source.replace(/\\r\\n?/g, '\\n').split('\\n');
+    const rows = lines.map((raw, index) => {
+      const lineNumber = index + 1;
+      if (!raw.trim()) {
+        return { lineNumber, raw, status: 'blank', count: null, rounded: null, error: null };
+      }
+      try {
+        const normalized = normalizeNumeric(raw);
+        const analysis = analyzeDigits(raw);
+        if (analysis.ambiguous) throw new Error(AMBIGUOUS_INTEGER_MESSAGE);
+        const count = significantCount(normalized);
+        const rounded = targetCount === null ? null : roundToSig(normalized, targetCount);
+        return { lineNumber, raw, status: 'valid', count, rounded, error: null };
+      } catch (error) {
+        return { lineNumber, raw, status: 'invalid', count: null, rounded: null,
+          error: error && error.message ? error.message : 'Unable to analyse this value.' };
+      }
+    });
+    const valid = rows.filter(row => row.status === 'valid');
+    const invalid = rows.filter(row => row.status === 'invalid');
+    const blankCount = rows.filter(row => row.status === 'blank').length;
+    const minimum = valid.length ? Math.min(...valid.map(row => row.count)) : null;
+    const limitingRows = minimum === null ? [] : valid.filter(row => row.count === minimum);
+    return {
+      ok: true,
+      rows,
+      summary: {
+        totalLines: rows.length,
+        validCount: valid.length,
+        invalidCount: invalid.length,
+        blankCount,
+        leastPrecisionCount: minimum,
+        leastPreciseLineNumbers: limitingRows.map(row => row.lineNumber)
+      },
+      rounding: targetCount === null ? null : { significantFigures: targetCount, mode: 'HALF_UP' }
+    };
+  }
+
   function execute(request) {
     const input = request || {};
     const result = calculate(input.operation, input.params || {});
@@ -414,6 +460,7 @@
     parseExpression,
     decimalPlacePosition,
     roundAtDecimalPosition: formatAtPosition,
-    calculate
+    calculate,
+    analyzeBatch
   });
 });
