@@ -347,3 +347,7 @@ assert.equal(engine.calculate('multiply', { expression: '1 ÷ 6' }).fullPrecisio
 assert.equal(engine.calculate('multiply', { expression: '1 ÷ 8' }).fullPrecisionLabel, 'Exact decimal result');
 assert.equal(engine.calculate('multiply', { expression: '1.5 ÷ 0.25' }).fullPrecisionLabel, 'Exact decimal result');
 assert.equal(engine.calculate('multiply', { expression: '1e-3 ÷ 2.0' }).fullPrecisionLabel, 'Exact decimal result');
+
+assert.equal(engine.calculate('multiply', { expression: '1e-3 ÷ 2.0' }).fullPrecisionLabel, 'Exact decimal result');
+assert.equal(engine.calculate('multiply', { expression: '1 ÷ 7' }).fullPrecisionLabel, 'Calculator precision (40 significant digits)');
+assert.equal(engine.calculate('multiply', { expression: '1e10001 ÷ 2' }).ok, false);
