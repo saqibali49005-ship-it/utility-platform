@@ -130,8 +130,10 @@ assert.equal(engine.calculate('multiply', { expression: '1 ÷ 2' }).fullPrecisio
 assert.equal(engine.calculate('multiply', { expression: '1 ÷ 2' }).fullPrecisionLabel, 'Exact decimal result');
 const recurringDivision = engine.calculate('multiply', { expression: '1 ÷ 7' });
 assert.equal(recurringDivision.fullPrecisionLabel, 'Calculator precision (40 significant digits)');
-assert.equal(recurringDivision.fullPrecision.replace(/[^0-9]/g, '').length, 40);
-assert.equal(engine.calculate('multiply', { expression: '-1 ÷ 7' }).fullPrecisionLabel, 'Calculator precision (40 significant digits)');
+assert.equal(recurringDivision.fullPrecision.replace(/[.e+-]/gi, '').replace(/^0+/, '').length, 40);
+const negativeRecurringDivision = engine.calculate('multiply', { expression: '-1 ÷ 7' });
+assert.equal(negativeRecurringDivision.fullPrecisionLabel, 'Calculator precision (40 significant digits)');
+assert.equal(negativeRecurringDivision.fullPrecision.replace(/[.e+-]/gi, '').replace(/^0+/, '').length, 40);
 
 /* Cloned arithmetic configuration remains independent from later changes to the vendor default. */
 const vendorPrecision = Decimal.precision;
@@ -140,7 +142,7 @@ try {
   Decimal.set({ precision: 3, rounding: Decimal.ROUND_DOWN });
   const isolatedRecurringDivision = engine.calculate('multiply', { expression: '1 ÷ 7' });
   assert.equal(isolatedRecurringDivision.fullPrecisionLabel, 'Calculator precision (40 significant digits)');
-  assert.equal(isolatedRecurringDivision.fullPrecision.replace(/[^0-9]/g, '').length, 40);
+  assert.equal(isolatedRecurringDivision.fullPrecision.replace(/[.e+-]/gi, '').replace(/^0+/, '').length, 40);
   const narrowClone = Decimal.clone({ precision: 3, rounding: Decimal.ROUND_HALF_UP });
   assert.equal(new narrowClone(1).dividedBy(7).toString(), '0.143');
 } finally {
