@@ -6323,3 +6323,60 @@ User approved continuing the previously agreed full-history consolidation with �
 - Wolfram spot-check in this task verified the example string counts `0.004560 → 4`, `12.30 → 4`, `1.200e3 → 4`, `45.6 → 3`. Do not rely on binary floating-point display for exact decimal rounding acceptance; repository Decimal.js exact-decimal tests remain authoritative.
 - Context7 Playwright documentation reviewed: CI test configuration supports failure-only screenshots and traces on first retry; apply only where the existing workflow lacks equivalent diagnostics and a real need is shown.
 - No code change, no extra feature commit, no merge, no main push, no production deploy, no DNS or Cloudflare production configuration change. Keep PR #141 draft/unmerged pending manual preview review and explicit user release approval.
+
+
+## 2026-11-28 — Significant Figures competitive benchmark and engineering review (ChatGPT continuation)
+
+### Verified repository / release state
+- Canonical Dropbox master plan read: `/ZemTools/ZT-CORE-2026 — ZemTools Master Plan.paper`. It confirms sole authoritative repository `saqibali49005-ship-it/utility-platform`, Significant Figures as the active calculator, production/merge approval gates, and locked Wire Size, Time, Business Hours pages.
+- Canonical GitHub log read from feature branch: `docs/ZEMTOOLS_PROJECT_LOG.md`.
+- Live GitHub PR API rechecked: PR #141, branch `feature/sigfig-batch-analysis-2026-11-28`, current head `3165467ee8d6f7bd9036d7f7372e12be3eb9df56`, base `main`, open/draft/unmerged, mergeable true, 48 commits, 8 changed files. This live PR API state is authoritative for this checkpoint; earlier historical log references to heads such as `8a0f565` are superseded.
+- Exact-current-head GitHub Actions:
+  - Foundation Check run `46105376229` (#1876): **SUCCESS**. Static/catalog, setup/selection, engine unit, sitewide/navigation/accessibility, calculator browser, text/developer browser, and final `validate` jobs all green.
+  - Cloudflare Production Deploy run `46105376224` (#1111): workflow **SUCCESS**. Config validation, isolated Pages Direct Upload preview, branch alias/noindex safeguards, route smoke checks, and selected preview browser regression passed. Production `deploy` job was **SKIPPED** as expected for PR context.
+  - Significant Figures isolated unit+browser run `46105376240` (#36): **SUCCESS**. Engine unit and Playwright browser steps both passed.
+- Preview URL recorded in PR comments: `https://pr-141.zemtools-public-preview.pages.dev`. Preview deployment success does not equal manual visual inspection.
+- PR #141 remains a draft; no merge, main push, production deploy, DNS, production Cloudflare settings, or locked calculator changes were made.
+
+### Feature / technical source review
+- Latest PR feature includes batch measurements one per line, independent count, optional HALF_UP rounding from 1–100 significant figures, preservation of original line numbering and blank rows, row-specific invalid/ambiguous-number explanations, valid/invalid/blank summary, descriptive least-precision comparison only, and copy result table.
+- Current batch implementation deliberately does not add/multiply rows together. CSV export and engineering notation are excluded from current PR scope.
+- Significant Figures page + engine already include count, round, add/subtract, multiply/divide, scientific notation, exact decimal-string arithmetic via vendored Decimal.js, digit-by-digit explanations, step explanations, ambiguous whole-integer trailing-zero warnings and a disclosed 40-significant-digit recurring-division cap.
+- Investigated historical mobile failure. Current PR browser test now scopes to `#batchResultRows tr`, the actual tbody data rows, and asserts 320px computed grid layout, hidden input cell/header and no horizontal overflow. Do not add another speculative CSS override.
+- Context7 Decimal.js official docs reviewed: constructor accepts decimal strings; `toSignificantDigits` accepts explicit rounding mode; `toPrecision` preserves requested significant trailing zeros; use isolated `Decimal.clone` configuration if settings must not leak. Source: https://github.com/mikemcl/decimal.js
+- Context7 Playwright docs reviewed: use locator-level computed CSS assertions / evaluation and scope queries to a semantic row/container; use responsive viewport and screenshots for actual layout inspection. Source: https://github.com/microsoft/playwright
+- Context7 Cloudflare Wrangler docs reviewed: Pages branch deployments not equal to production branch use preview environment; production deployment is separate. Source: https://developers.cloudflare.com/workers-sdk/
+- Wolfram exact-rational spot checks: (12.11+18.0=30.11) raw then 30.1 at one decimal place; (2.50\times4.0=10.0) at 2 sig figs; (5.6-5.78=-0.18) before rounding; (1/3) and (1000/3) recurring; HALF_UP decimal test vectors include 1.25→1.3 (2 s.f.), -1.25→-1.3, 2.675→2.68 (3 s.f.), 1.005→1.01 (3 s.f.), 9.996→10.0 (3 s.f.). Wolfram's broad natural-language sig-fig lookups were low-value; exact arithmetic is the relevant use.
+- Wolfram SignificantDigits reference notes: nonzero and captive zeros count; leading zeros do not; decimal trailing zeros count; integer trailing zeros are convention-sensitive unless exact/trailing-zero options clarify. Source: https://resources.wolframcloud.com/FunctionRepository/resources/SignificantDigits
+- Important semantic caveat: Wolfram machine-number display can itself introduce binary artifacts for decimal inputs; do not use raw machine decimal displays as the expected output. Decimal-string/rational fixtures and the calculator’s exact decimal arithmetic tests are the acceptance standard.
+
+### Competitor research snapshot (search/public-page evidence, not a full hands-on same-input benchmark)
+- Pearson Significant Figures: count, round, arithmetic, digit-by-digit visual, step-by-step solution, preset examples, HALF_UP and ambiguity explanation. Source: https://www.pearson.com/channels/calculators/significant-figures-calculator
+- Calculator Soup: count and arithmetic, scientific/e notation, rules and detailed worked examples. Source: https://www.calculatorsoup.com/calculators/math/significant-figures.php
+- Omni Calculator: expression arithmetic, count, least-significant digit highlighting, step-by-step solution and optional desired-precision rounding; explicitly says HALF_UP. Source: https://www.omnicalculator.com/math/sig-fig
+- openWorkstand: one number per line, on-screen table, copy and CSV, HALF_UP or HALF_EVEN option, decimal arithmetic and claims browser-local/offline processing. Source: https://www.openworkstand.com/sig-fig-calculator
+- Other current SERP feature observations: some tools claim exact-number treatment, powers/logs and exponent rules; some show last-significant-place/decimal-place details; features vary and claims still need live verification.
+- Conclusion: ZemTools does **not** yet have proven competitor superiority. Pearson already has digit visual + worked steps; openWorkstand already advertises batch + CSV + offline/local operation. ZemTools' plausible product edge is the combined workflow: exact decimal string behavior, explicit ambiguity/invalid-row reporting, original source-line preservation, descriptive least-precision audit and clear education. This is a hypothesis to test, not a superiority claim.
+- Web search citations used for this checkpoint: Pearson lines/features, Omni Calculator and Calculator Soup pages, openWorkstand result. Competitor claims should be rechecked before final product/SEO copy.
+
+### Mathematical reference test matrix (proposed acceptance fixtures; not all are newly implemented)
+- Count: `0.004560 → 4`, `12.30 → 4`, `1.200e3 → 4`, `45.6 → 3`, `1002 → 4`.
+- Ambiguity: `1200` is ambiguous under the current convention; explicit forms such as `1200.`, `1.200e3` make precision clear.
+- HALF_UP: `1.25 → 1.3` at 2 s.f.; `-1.25 → -1.3`; `2.675 → 2.68` at 3 s.f.; `1.005 → 1.01` at 3 s.f.; `9.996 → 10.0` at 3 s.f.
+- Addition: `12.11 + 18.0 = 30.1`; result precision follows the least precise decimal place.
+- Multiplication: `2.50 × 4.0 = 10.` (two significant figures, rendered in current engine as scientific precision-explicit representation `1.0e+1`).
+- Repeating division: `1/3` and `1000/3` must disclose finite calculator reference precision; do not call the 40-digit display measurement precision.
+- Input validation: malformed grouped separators must reject; valid grouping such as `1,234.50` may normalize to `1234.50`; commas in exponents reject.
+- Keep exact and measured-number semantics distinct; no exact-number toggle is implemented in this PR and do not add one without an explicit definition and benchmark.
+
+### Strategic differentiation decision — Bulk Measurement Precision Audit
+- Proposed future positioning, not current completed feature: turn Batch Analysis into a useful **Bulk Measurement Precision Audit** for lab/class/engineering datasets.
+- Candidate next increments, in priority order after visual QA and competitor same-input tests:
+  1. Row-by-row digit explanation in batch results (leading zeros, captive zeros, significant trailing zeros, exponent characters and ambiguous whole-number zeros).
+  2. Full exportable audit report (CSV/TSV) preserving source line, original text, result/status, warnings and rounded value; first define safe row/input/resource limits and CSV escaping.
+  3. Clear separate summaries for independent measurements vs arithmetic limiting rules; never combine rows or confuse significant figures with decimal-place precision.
+  4. More verified worked examples and authoritative references where relevant.
+  5. More regression for exponent extremes, line-ending variants, large input lists/resource limits, keyboard/screen-reader behavior and mobile/desktop.
+- Do not add a feature merely because a competitor has it. Each feature must solve a specific real workflow gap, preserve correctness/privacy/performance and pass same-input tests.
+- Next task: perform a focused manual preview review on both desktop and 320px mobile, then build the reproducible same-input competitor matrix (Pearson, Calculator Soup, Omni, openWorkstand, and one or two current SERP entrants). Use exact same fixtures and record output/format, ambiguity semantics, rounding policy, arithmetic rule, batch handling, CSV, privacy/offline claims, failure messages and interaction friction. Do not change the code until the gap is proven.
+- Keep PR #141 draft/open/unmerged. Do not merge, deploy production, modify DNS/Cloudflare production, or touch locked calculators without explicit authorization.
