@@ -6205,3 +6205,37 @@ User approved continuing the previously agreed full-history consolidation with â
 - Immediate recheck: PR #141 remains open, draft, unmerged, targeting `main`; new exact-head Actions runs had not yet appeared in the GitHub connector at inspection time. This assertion correction is logically grounded but **NOT YET VERIFIED BY EXECUTED CI**.
 - Earlier failure state remains historical only: 24/25 Significant Figures browser checks passed; test failed on header-row selector, while unit tests passed. Do not mark the workflow green until latest-head isolated, Foundation, and Cloudflare preview/browser runs complete.
 - Next: inspect exact-head workflow runs for `607df5a`; verify targeted Significant Figures browser passes 25/25; review Foundation and sanitized Pages Preview lanes; then manually inspect the feature-branch preview at 320px and desktop. Keep PR draft and unmerged pending review and user approval; never deploy production or alter DNS.
+
+
+## 2026-11-28 â€” PR #141 isolated CI and preview checkpoint (corrected mobile test passed)
+
+### Exact latest head
+- PR #141 head: `c6797f82e2698ee0a1e60817504bd8b1522fde21` (branch `feature/sigfig-batch-analysis-2026-11-28`, base `main`).
+- PR open, draft, unmerged, mergeable at inspection. No review submissions or inline review threads were present.
+- Scope remains Significant Figures calculator page/engine/tests/workflow only, plus this project log. No locked calculator changes.
+
+### Root cause and correction
+- Repeated 320px failures were caused by the browser test selecting `.batch-table tr`.first(), which selects the header row in `thead`, not a data row. The page responsive handler deliberately turns only `tbody#batchResultRows tr` into grid rows and hides the table header on small screens.
+- Corrected `tests/significant-figures.browser.mjs` in commit `607df5a632611fc282c840177793cc8ffbfc21c2`: test now checks `#batchResultRows tr`, verifies the actual data row is grid, verifies the input cell is hidden, verifies `thead` is hidden, and still checks no horizontal overflow at 320px.
+- This is a test-selector correction; no further page CSS or engine edit was made in this pass. The earlier CSS specificity-only edit remains in branch history but was not the actual root-cause fix.
+
+### Executed exact-head isolated tests
+- Workflow: Significant Figures isolated tests run #29, run ID `46102626131`, on exact head `c6797f8`.
+- Conclusion: **SUCCESS**.
+- Engine unit test step: passed (`Significant-figures engine unit checks: passed.`).
+- Playwright browser test suite: **25 passed, 0 failed**, including the corrected actual-result-row mobile layout assertion.
+- Logs confirmed prior arithmetic, notation, division precision, digit breakdown, blank/invalid rows, independent HALF_UP batch rounding, copy feedback, 320px layout and clear-state tests passed.
+
+### Preview deployments / production isolation
+- Cloudflare Pages review preview: deploy success for commit `c6797f8`; preview `https://9a38df94.zemtools-review.pages.dev`; branch alias `https://feature-sigfig-batch-analysi.zemtools-review.pages.dev`.
+- Cloudflare Workers feature-branch preview: build and deploy success for commit `c6797f8`; latest preview `https://feature-sigfig-batch-analysis-2026-11-28-utility-platform.saqibali49005.workers.dev`; commit-specific deployment URL `https://1039eb03-utility-platform.saqibali49005.workers.dev`.
+- Direct Cloudflare account read (GET only) against production Worker `utility-platform`: latest production deployment remained the earlier deployment dated `2026-11-26T19:08:32Z`, version 101. No production deployment was performed. No DNS/Cloudflare configuration, production settings, secrets, or billing were changed.
+- Preview deployment success confirms build/deploy availability, not full manual visual QA or Foundation test completion.
+
+### Remaining CI gates / current blocker
+- Exact-head Foundation Check run `46102626137` (run #1869): remained **pending**, with no jobs returned by the Actions jobs endpoint at last check.
+- Exact-head Cloudflare Production Deploy / isolated Pages preview workflow `46102626112` (run #1104): remained **pending**, with no jobs returned at last check. Do not mistake the independent Cloudflare automatic preview deploy message for this workflow's browser regression gate.
+- GitHub Actions queue/runner scheduling is the present blocker for these two gates; do not trigger repeated reruns while status is pending and no jobs exist. No paid runner or billing change is authorized.
+- Current result classification: **Significant Figures isolated feature verification passed; exact preview deployment succeeded; full Foundation and isolated Pages preview/browser regression are still pending/not verified.**
+- Next: resume polling/inspection of only runs `46102626137` and `46102626112` for this exact head. If jobs become available, check Foundation selected lanes and Cloudflare preview browser batch (including `tests/significant-figures.browser.mjs`) and inspect artifacts/logs for failures. Then do direct mobile (320px) and desktop preview QA; use only feature-branch previews.
+- Keep PR #141 draft and unmerged until all gates pass, preview QA is checked, and user explicitly approves the next release step. Never merge, push to main, deploy production, alter DNS or modify locked Wire Size, Time or Business Hours calculators without explicit separate authorization.
