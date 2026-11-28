@@ -335,3 +335,11 @@ for (const testCase of scientificDivisionCases) {
 }
 
 console.log('Significant-figures engine unit checks: passed.');
+
+/* Repeating-versus-terminating division is determined from the exact input fractions, not the rounded Decimal quotient. */
+assert.equal(engine.calculate('multiply', { expression: '1 ÷ 7' }).fullPrecisionLabel, 'Calculator precision (40 significant digits)');
+assert.equal(engine.calculate('multiply', { expression: '2 ÷ 14' }).fullPrecisionLabel, 'Calculator precision (40 significant digits)');
+assert.equal(engine.calculate('multiply', { expression: '1 ÷ 6' }).fullPrecisionLabel, 'Calculator precision (40 significant digits)');
+assert.equal(engine.calculate('multiply', { expression: '1 ÷ 8' }).fullPrecisionLabel, 'Exact decimal result');
+assert.equal(engine.calculate('multiply', { expression: '1.5 ÷ 0.25' }).fullPrecisionLabel, 'Exact decimal result');
+assert.equal(engine.calculate('multiply', { expression: '1e-3 ÷ 2.0' }).fullPrecisionLabel, 'Exact decimal result');
