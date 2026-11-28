@@ -157,7 +157,7 @@ assert.deepEqual(engine.analyzeDigits('0.004560'), {
   significantCount: 4,
   tokens: [
     { char: '0', index: 0, kind: 'leading-zero', explanation: 'Leading zero is a placeholder and is not significant.' },
-    { char: '.', index: 1, kind: 'syntax', explanation: 'Decimal point separates the whole and fractional parts.' },
+    { char: '.', index: 1, kind: 'syntax', explanation: 'Formatting character; it is not a significant digit.' },
     { char: '0', index: 2, kind: 'leading-zero', explanation: 'Leading zero is a placeholder and is not significant.' },
     { char: '0', index: 3, kind: 'leading-zero', explanation: 'Leading zero is a placeholder and is not significant.' },
     { char: '4', index: 4, kind: 'significant', explanation: 'Non-zero digits are significant.' },
