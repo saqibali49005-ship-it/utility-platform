@@ -211,6 +211,10 @@
     let numerator = BigInt(digits);
     if (parsed.mantissa.startsWith('-')) numerator = -numerator;
     const scale = fraction.length - parsed.exponent;
+    // Keep BigInt allocation bounded even for hostile scientific exponents.
+    if (Math.abs(scale) > 10000) {
+      throw new Error('The exponent is outside the supported exact-division range.');
+    }
     let denominator = 1n;
     if (scale > 0) denominator = 10n ** BigInt(scale);
     else if (scale < 0) numerator *= 10n ** BigInt(-scale);
