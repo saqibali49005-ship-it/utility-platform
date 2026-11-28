@@ -15,6 +15,24 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Significant Figures Calculator","url":"https://zemtools.com/calculator/","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"description":"Calculate significant figures, round values, and apply significant-figure rules to addition, subtraction, multiplication and division."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zemtools.com/"},{"@type":"ListItem","position":2,"name":"Math & Science","item":"https://zemtools.com/math-science/"},{"@type":"ListItem","position":3,"name":"Significant Figures Calculator","item":"https://zemtools.com/calculator/"}]}</script>
 <link rel="stylesheet" href="master-related-tools.css">
+<style id="sigfig-explanation-styles">
+.sigfig-explanation{grid-column:1/-1;margin-top:16px}
+.sigfig-explanation[hidden]{display:none}
+.sigfig-explanation h3{margin:0 0 10px;font-size:16px}
+.sigfig-digit-row{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;margin:12px 0}
+.sigfig-digit-token{display:inline-flex;flex-direction:column;align-items:center;min-width:30px;padding:7px 5px;border:1px solid #cbd5e1;border-radius:8px;font:700 18px/1.2 ui-monospace,monospace;background:#fff;color:#152238}
+.sigfig-digit-token::after{content:attr(data-label);font:600 9px/1.2 system-ui,sans-serif;color:#44546a;max-width:64px;text-align:center;overflow-wrap:anywhere}
+.sigfig-digit-token[data-kind="significant"]{border-color:#16a34a;background:#f0fdf4}
+.sigfig-digit-token[data-kind="leading-zero"]{border-color:#94a3b8;background:#f8fafc}
+.sigfig-digit-token[data-kind="ambiguous-trailing-zero"]{border-color:#d97706;background:#fffbeb}
+.sigfig-digit-token[data-kind="exponent"]{border-color:#64748b;background:#f1f5f9}
+.sigfig-digit-token[data-kind="syntax"]{border-style:dashed;background:#f8fafc}
+.sigfig-legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding:0;margin:8px 0;list-style:none;font-size:12px;color:#344054}
+.sigfig-summary{font-size:13px;color:#344054;margin:8px 0}
+.sigfig-warning{padding:10px 12px;border-radius:8px;background:#fffbeb;color:#92400e;font-weight:650;font-size:13px;margin:10px 0}
+.sigfig-steps{padding-left:22px;margin:10px 0;color:#344054;font-size:14px}
+@media(max-width:480px){.sigfig-digit-row{gap:4px}.sigfig-digit-token{min-width:25px;padding:6px 3px;font-size:16px}.sigfig-digit-token::after{font-size:8px}}
+</style>
 </head>
 <body class="tool-page sigfig-tool">
 <a class="skip-link" href="#main-content">Skip to calculator</a>
@@ -39,7 +57,20 @@
 <div id="addMode" class="hidden"><div class="field"><label for="addInput">Expression</label><input id="addInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 12.11 + 18.0"><div class="hint">Example: 12.11 + 18.0 or 25.6 - 3.21</div></div></div>
 <div id="multiplyMode" class="hidden"><div class="field"><label for="multiplyInput">Expression</label><input id="multiplyInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 2.50 × 4.0"><div class="hint">Use ×, *, ÷ or /. Scientific notation is supported.</div></div></div>
 <button id="calculateBtn" class="primary" type="button">▦ &nbsp; Calculate &nbsp; →</button></article>
-<aside class="card result-card" aria-live="polite"><h2>▥ &nbsp; Result</h2><div id="resultMain" class="result-main"><div class="result-label">Result</div><div id="resultValue" class="result-value">—</div><div id="resultSub" class="result-sub">Enter a value and calculate.</div></div><div class="stats"><div class="stat"><div class="stat-icon">▤</div><strong>Full Precision (Reference)</strong><span id="fullPrecision">—</span></div><div class="stat"><div class="stat-icon">◎</div><strong>Significant Figures in Result</strong><span id="sigCount">—</span></div></div></aside>
+<aside class="card result-card" aria-live="polite"><h2>▥ &nbsp; Result</h2><div id="resultMain" class="result-main"><div class="result-label">Result</div><div id="resultValue" class="result-value">—</div><div id="resultSub" class="result-sub">Enter a value and calculate.</div></div><div class="stats"><div class="stat"><div class="stat-icon">▤</div><strong id="fullPrecisionLabel">Full Precision (Reference)</strong><span id="fullPrecision">—</span></div><div class="stat"><div class="stat-icon">◎</div><strong>Significant Figures in Result</strong><span id="sigCount">—</span></div></div></aside>
+<section id="digitBreakdown" class="sigfig-explanation" aria-labelledby="digitBreakdownTitle" hidden>
+<h3 id="digitBreakdownTitle">Digit-by-digit breakdown</h3>
+<p id="digitSummary" class="sigfig-summary"></p>
+<div id="digitTokenRow" class="sigfig-digit-row" role="list" aria-label="Input character classifications"></div>
+<ul id="digitLegend" class="sigfig-legend" aria-label="Digit classification legend">
+<li>Significant digit</li><li>Leading zero (not counted)</li><li>Ambiguous trailing zero</li><li>Exponent or formatting</li>
+</ul>
+<p id="digitAmbiguity" class="sigfig-warning" hidden></p>
+</section>
+<section id="calculationSteps" class="sigfig-explanation" aria-labelledby="calculationStepsTitle" hidden>
+<h3 id="calculationStepsTitle">How this result was calculated</h3>
+<ol id="calculationStepList" class="sigfig-steps"></ol>
+</section>
 </section>
 <section class="support-grid"><article class="card"><h2>What are Significant Figures?</h2><p>Significant figures are the digits in a number that communicate meaningful measurement precision. They help show how precisely a value is known.</p></article><article class="card"><h2>Rules Summary</h2><ul><li>For addition and subtraction, round to the least precise decimal place.</li><li>For multiplication and division, round to the fewest significant figures.</li><li>Non-zero digits and interior zeros are significant.</li><li>Leading zeros are not significant.</li><li>Trailing decimal zeros are significant; whole-number trailing zeros can be ambiguous without notation.</li></ul></article><article class="card"><h2>Examples</h2><div class="examples"><div class="example">12.3 + 4.56 = 16.9&nbsp; (3 s.f.)</div><div class="example">5.2 × 3.1 = 16&nbsp; (2 s.f.)</div><div class="example">100.0 ÷ 3.00 = 33.3&nbsp; (3 s.f.)</div><div class="example">0.00450 × 2.0 = 0.0090&nbsp; (2 s.f.)</div></div></article></section>
 
@@ -74,6 +105,7 @@
 
 </main>
 <footer><div class="footer-inner"><div class="footer-brand"><div class="footer-mark">Z</div><div><strong>ZemTools</strong><span>Practical online tools</span></div></div><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div><div class="copyright">© 2026 ZemTools</div></footer>
+<script src="/vendor/decimal-10.6.0.js"></script>
 <script src="/significant-figures-engine.js"></script>
 <script>
 (function(){
@@ -83,15 +115,60 @@ if(!engine) throw new Error('Significant-figures calculation engine failed to lo
 const modeButtons=[...document.querySelectorAll('.mode-btn')];
 const singleMode=document.getElementById('singleMode'),addMode=document.getElementById('addMode'),multiplyMode=document.getElementById('multiplyMode'),targetField=document.getElementById('targetField');
 const numberInput=document.getElementById('numberInput'),targetInput=document.getElementById('targetInput'),addInput=document.getElementById('addInput'),multiplyInput=document.getElementById('multiplyInput');
-const calculateBtn=document.getElementById('calculateBtn'),clearBtn=document.getElementById('clearBtn'),resultValue=document.getElementById('resultValue'),resultSub=document.getElementById('resultSub'),fullPrecision=document.getElementById('fullPrecision'),sigCount=document.getElementById('sigCount');
+const calculateBtn=document.getElementById('calculateBtn'),clearBtn=document.getElementById('clearBtn'),resultValue=document.getElementById('resultValue'),resultSub=document.getElementById('resultSub'),fullPrecision=document.getElementById('fullPrecision'),fullPrecisionLabel=document.getElementById('fullPrecisionLabel'),sigCount=document.getElementById('sigCount');
 let mode='count';
-function resetResult(){resultValue.textContent='—';resultSub.textContent='Enter a value and calculate.';resultSub.style.color='';resultSub.style.fontWeight='';fullPrecision.textContent='—';sigCount.textContent='—';}
+function clearExplanation(){
+ const digitPanel=document.getElementById('digitBreakdown');
+ const stepPanel=document.getElementById('calculationSteps');
+ digitPanel.hidden=true;stepPanel.hidden=true;
+ document.getElementById('digitSummary').textContent='';
+ document.getElementById('digitTokenRow').replaceChildren();
+ const warning=document.getElementById('digitAmbiguity');warning.textContent='';warning.hidden=true;
+ document.getElementById('calculationStepList').replaceChildren();
+}
+function renderDigitBreakdown(raw){
+ const analysis=engine.analyzeDigits(raw);
+ const panel=document.getElementById('digitBreakdown');
+ const row=document.getElementById('digitTokenRow');
+ row.replaceChildren();
+ const labels={'significant':'significant','leading-zero':'leading zero','ambiguous-trailing-zero':'ambiguous trailing zero','syntax':'formatting','exponent':'exponent'};
+ analysis.tokens.forEach(token=>{
+  const chip=document.createElement('span');
+  chip.className='sigfig-digit-token';
+  chip.dataset.kind=token.kind;
+  chip.dataset.label=labels[token.kind]||token.kind;
+  chip.setAttribute('role','listitem');
+  chip.setAttribute('aria-label',(token.char===' '?'space':token.char)+': '+token.explanation);
+  chip.title=token.explanation;
+  const glyph=document.createElement('span');glyph.textContent=token.char===' '?'␠':token.char;
+  chip.appendChild(glyph);row.appendChild(chip);
+ });
+ document.getElementById('digitSummary').textContent=analysis.ambiguous
+  ?'The input contains '+analysis.tokens.length+' characters. Whole-number trailing zeros are ambiguous, so no definitive count is shown.'
+  :'The input contains '+analysis.significantCount+' significant figure'+(analysis.significantCount===1?'':'s')+'. Each character is labeled below.';
+ const warning=document.getElementById('digitAmbiguity');
+ warning.hidden=!analysis.ambiguous;
+ warning.textContent=analysis.ambiguous?'Ambiguous precision: add a decimal point or use scientific notation to show the intended significant figures.':'';
+ panel.hidden=false;
+}
+function renderCalculationSteps(result){
+ const list=document.getElementById('calculationStepList');
+ list.replaceChildren();
+ if(!result.explanation||!Array.isArray(result.explanation.steps)||!result.explanation.steps.length)return;
+ result.explanation.steps.forEach(step=>{const item=document.createElement('li');item.textContent=step;list.appendChild(item);});
+ document.getElementById('calculationSteps').hidden=false;
+}
+function resetResult(){clearExplanation();resultValue.textContent='—';resultSub.textContent='Enter a value and calculate.';resultSub.style.color='';resultSub.style.fontWeight='';fullPrecisionLabel.textContent='Full Precision (Reference)';fullPrecision.textContent='—';sigCount.textContent='—';}
 function setMode(next){mode=next;modeButtons.forEach(button=>{const active=button.dataset.mode===next;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));});singleMode.classList.toggle('hidden',!(next==='count'||next==='round'));targetField.classList.toggle('hidden',next!=='round');addMode.classList.toggle('hidden',next!=='add');multiplyMode.classList.toggle('hidden',next!=='multiply');resetResult();}
 function doCalc(){
+ clearExplanation();
  const expression=mode==='add'?addInput.value:multiplyInput.value;
+ const rawInput=mode==='add'||mode==='multiply'?null:numberInput.value;
  const result=engine.calculate(mode,{number:numberInput.value,target:targetInput.value,expression});
- if(!result.ok){resultValue.textContent='—';resultSub.textContent=result.error;resultSub.style.color='#b42318';resultSub.style.fontWeight='800';fullPrecision.textContent='—';sigCount.textContent='—';return;}
- resultValue.textContent=result.value;resultSub.textContent=result.subtitle;resultSub.style.color='';resultSub.style.fontWeight='';fullPrecision.textContent=result.fullPrecision;sigCount.textContent=result.count;
+ if(!result.ok){resultValue.textContent='—';resultSub.textContent=result.error;resultSub.style.color='#b42318';resultSub.style.fontWeight='800';fullPrecisionLabel.textContent='Full Precision (Reference)';fullPrecision.textContent='—';sigCount.textContent='—';return;}
+ resultValue.textContent=result.value;resultSub.textContent=result.subtitle;resultSub.style.color='';resultSub.style.fontWeight='';fullPrecisionLabel.textContent=result.fullPrecisionLabel||(mode==='count'?'Input as entered':mode==='round'?'Unrounded input value':'Full Precision (Reference)');fullPrecision.textContent=result.fullPrecision;sigCount.textContent=result.count;
+ if(rawInput!==null)renderDigitBreakdown(rawInput);
+ renderCalculationSteps(result);
 }
 modeButtons.forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));
 calculateBtn.addEventListener('click',doCalc);
