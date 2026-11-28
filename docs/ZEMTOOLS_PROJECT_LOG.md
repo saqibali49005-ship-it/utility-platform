@@ -6272,3 +6272,16 @@ User approved continuing the previously agreed full-history consolidation with â
 - Automatic Cloudflare Workers and Pages preview deployments report successful build/deployment on this feature head. These are not a replacement for the still-running browser regression tests.
 - Current acceptance state: Significant Figures isolated tests green; Foundation static/unit/text lanes green; calculator + sitewide Foundation browser lanes and preview browser lane pending. Do not mark full workflow green until all are completed and final validate job succeeds.
 - No code changes, no changes to locked calculators, no merge/main push, no production deployment, DNS/config/secrets/billing changes. Keep PR draft/unmerged pending remaining test evidence and final preview QA.
+
+
+## 2026-11-28 â€” PR #141 latest checkpoint / queue state
+
+- Latest exact PR head confirmed at inspection: `877cc14cc734f093f19310e6b62d6da4d3f6e441`; PR #141 remains open, draft, unmerged, based on `main`, mergeable true.
+- Exact-head Significant Figures isolated workflow run #33 (`46103379261`) completed **success**. Its only job `140850613225` completed successfully, with the isolated engine unit and browser steps passing.
+- Exact-head Cloudflare workflow #1108 (`46103379135`): `validate-config` success, preview-scope selection success, production `deploy` skipped as expected in PR context. Sanitized Pages preview deploy, noindex/branch alias checks, seven preview route response checks and Playwright setup/cache/manifest validation all succeeded. Preview browser regression job `140850784457` remains **in progress**; no failed step exposed. Raw log endpoint returned transient `404 BlobNotFound` at multiple reads, so detailed PASS/FAIL lines could not be extracted. Cloudflare automatic Workers preview reports build + deploy success on commit `877cc14`.
+- Exact-head Foundation Check #1873 (`46103379215`) still **pending**, with zero jobs exposed by Actions API at last inspection. This is a queue/runner-start blocker, not evidence of code failure or success.
+- No reviews or inline review threads reported at last inspection.
+- The earlier head `4b700e5` had static/catalog, unit and text/developer Foundation lanes green, with calculator/sitewide browser lanes active; this is historical and not exact-head Foundation proof. Since the latest log-only commit `877cc14`, the previous run state is superseded.
+- Current release classification: isolated feature unit/browser tests green; preview deployment and smoke safeguards green; Cloudflare preview browser QA pending; Foundation Check pending. **Not approval-ready yet.**
+- No production deployment, merge, main change, DNS or Cloudflare production settings changes, secrets/billing changes, or locked calculator edits.
+- Next: re-check only Foundation run `46103379215` and Cloudflare preview job `140850784457`; do not generate more commits/log-only commits while these gates run. When preview suite completes, extract its conclusion and failure report/artifact if any. When Foundation jobs start, check the selected calculator, text/developer and sitewide/accessibility lanes plus final validation. Then perform a real 320px and desktop preview interaction QA. Keep PR draft and unmerged until all gates and preview QA pass and user explicitly approves release.
