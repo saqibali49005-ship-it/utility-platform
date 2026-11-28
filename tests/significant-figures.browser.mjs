@@ -198,6 +198,9 @@ try {
 
   await check('Batch analysis stacks results and remains horizontally usable at 320px', async () => {
     await page.setViewportSize({ width: 320, height: 800 });
+    await page.evaluate(() => window.dispatchEvent(new Event('resize')));
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.evaluate(() => window.matchMedia('(max-width: 480px)').matches), true);
     const rowDisplay = await page.locator('.batch-table tr').first().evaluate(row => getComputedStyle(row).display);
     assert.equal(rowDisplay, 'grid');
     const inputCell = await page.locator('.batch-table tr').first().locator('td').nth(1).evaluate(el => getComputedStyle(el).display);
@@ -205,6 +208,7 @@ try {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     assert.equal(overflow, false);
     await page.setViewportSize({ width: 1365, height: 900 });
+    await page.evaluate(() => window.dispatchEvent(new Event('resize')));
   });
 
   await check('Clear action resets digit and calculation explanations', async () => {
