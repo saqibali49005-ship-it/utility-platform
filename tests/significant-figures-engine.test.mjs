@@ -297,4 +297,20 @@ assert.equal(engine.analyzeDigits('1,234.50').tokens.filter(token => token.kind 
 assert.equal(engine.calculate('count', { number: '1200.' }).value, '4');
 assert.equal(engine.calculate('count', { number: '1.200e3' }).value, '4');
 
+
+/* Scientific-notation division must retain signed powers of ten. */
+const scientificDivisionCases = [
+  { expression: '1e3 ÷ 2.0', raw: '500', answer: '5.0e+2', count: '2' },
+  { expression: '1.0 ÷ 2e3', raw: '0.0005', answer: '5.0e-4', count: '2' },
+  { expression: '1e-3 ÷ 2.0', raw: '0.0005', answer: '5.0e-4', count: '2' },
+  { expression: '1.0e3 ÷ 2e-2', raw: '50000', answer: '5.0e+4', count: '2' }
+];
+for (const testCase of scientificDivisionCases) {
+  const result = engine.calculate('multiply', { expression: testCase.expression });
+  assert.equal(result.ok, true, testCase.expression + ': ' + (result.error || 'unexpected failure'));
+  assert.equal(result.fullPrecision, testCase.raw, testCase.expression + ' raw decimal result');
+  assert.equal(result.value, testCase.answer, testCase.expression + ' reported result');
+  assert.equal(result.count, testCase.count, testCase.expression + ' significant-figure count');
+}
+
 console.log('Significant-figures engine unit checks: passed.');
