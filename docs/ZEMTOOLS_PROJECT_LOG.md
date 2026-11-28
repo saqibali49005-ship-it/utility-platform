@@ -2019,7 +2019,7 @@ The only defensible build direction to test is a **project-level product and cos
 - Search Console returned `VERDICT_UNSPECIFIED` for mobile usability. Do not claim mobile usability approval from this inspection. Breadcrumb rich-results output includes an unnamed item; no rich-result display or ranking benefit is claimed.
 - **Decision:** no index resubmission or page edit is justified. No broad indexing failure is blocking the 22-tool set; next growth work should focus on query relevance, ranking depth, competition/authority and CTR evidence. Keep existing observation freezes.
 - This was a free, read-only inspection. No paid credits, source changes, metadata edits, sitemap edits, internal-link changes or production deployments were made.
-- Documentation-only branch: `docs/2026-11-17-google-index-inspection`; CI and preview checks required before merge.
+- Documentation-only PR #100: https://github.com/saqibali49005-ship-it/utility-platform/pull/100 — **merged** as `f05138960b795c9742d3302d71649458f27fc7bb`. Foundation Check **46/46 passed**; Cloudflare preview **16/16 passed**; production deploy was skipped. Only the keyword audit report and project log changed.
 
 
 ## 2026-11-17 — Free GA4 measurement-health check
