@@ -14,10 +14,35 @@ assert.equal(engine.formatForSig('10', 2), '1.0e+1');
 assert.equal(engine.roundToSig('1e-200', 2), '1.0e-200');
 
 assert.deepEqual(engine.calculate('count', { number: '0.004560' }), {
-  ok: true, value: '4', subtitle: 'significant figures', fullPrecision: '0.004560', count: '4'
+  ok: true, value: '4', subtitle: 'significant figures', fullPrecision: '0.004560', count: '4',
+  explanation: {
+    kind: 'count',
+    rule: 'Count significant digits from the first non-zero digit.',
+    steps: [
+      'Read the original input one character at a time.',
+      'Exclude leading zeros because they only locate the decimal point.',
+      'Count non-zero digits, zeros between significant digits, and trailing decimal zeros.',
+      'Total: 4 significant figures.'
+    ],
+    rawInput: '0.004560',
+    significantCount: 4
+  }
 });
 assert.deepEqual(engine.calculate('round', { number: '9.996', target: '3' }), {
-  ok: true, value: '1.00e+1', subtitle: '3 significant figures', fullPrecision: '9.996', count: '3'
+  ok: true, value: '1.00e+1', subtitle: '3 significant figures', fullPrecision: '9.996', count: '3',
+  explanation: {
+    kind: 'round',
+    rule: 'Round to the requested number of significant figures using HALF_UP.',
+    steps: [
+      'Start at the first non-zero digit in 9.996.',
+      'Keep 3 significant digits; the last kept digit is 9.',
+      'The next digit is 6; HALF_UP rounds the last kept digit up.',
+      'Reported result: 1.00e+1.'
+    ],
+    rawInput: '9.996',
+    significantCount: 3,
+    rounding: 'HALF_UP'
+  }
 });
 assert.equal(engine.calculate('add', { expression: '12.11 + 18.0' }).value, '30.1');
 assert.equal(engine.parseExpression('1.2e3 + 1.2e3', ['+']).a, '1.2e3');
