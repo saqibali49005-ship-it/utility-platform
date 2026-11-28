@@ -198,7 +198,7 @@ try {
 
   await check('Batch analysis uses a compact stacked result layout without 320px overflow', async () => {
     await page.setViewportSize({ width: 320, height: 800 });
-    assert.equal(await page.locator('.batch-table thead').isHidden(), true);
+    assert.equal(await page.locator('.batch-table thead').evaluate(el => getComputedStyle(el).display), 'none');
     assert.equal(await page.locator('.batch-table tr').first().evaluate(row => getComputedStyle(row).display), 'grid');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     assert.equal(overflow, false);
