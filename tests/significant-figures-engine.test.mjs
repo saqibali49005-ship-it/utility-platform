@@ -357,7 +357,7 @@ assert.deepEqual(batch.summary.leastPreciseLineNumbers, [1, 3, 6]);
 assert.match(batch.rows[1].error, /ambiguous/i);
 assert.match(batch.rows[4].error, /valid number/i);
 const roundedBatch = engine.analyzeBatch(['1.25','-1.25','9.996','1,234.50'].join(String.fromCharCode(10)), '2');
-assert.deepEqual(roundedBatch.rows.map(row => row.rounded), ['1.3', '-1.3', '10', '1.2e+3']);
+assert.deepEqual(roundedBatch.rows.map(row => row.rounded), ['1.3', '-1.3', '1.0e+1', '1.2e+3']);
 assert.equal(roundedBatch.rounding.mode, 'HALF_UP');
 assert.equal(roundedBatch.summary.validCount, 4);
 assert.throws(() => engine.analyzeBatch('1.2', '0'), /1 to 100/i);
