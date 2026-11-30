@@ -11,7 +11,10 @@
     DecimalSource = require('./vendor/decimal-10.6.0.js');
   }
   if (!DecimalSource) throw new Error('Decimal.js failed to load.');
-  const D = DecimalSource.clone({ precision: 40, rounding: DecimalSource.ROUND_HALF_UP });
+  const MAX_ARITHMETIC_INPUT_SIGFIGS = 100;
+  // Up to 100 significant digits per operand: multiplication may need 200
+  // significant digits internally before the reported result is rounded.
+  const D = DecimalSource.clone({ precision: 210, rounding: DecimalSource.ROUND_HALF_UP });
   const HALF_UP = D.ROUND_HALF_UP;
   const DIVISION_PRECISION = 40;
   const AMBIGUOUS_INTEGER_MESSAGE = 'This whole number is ambiguous. Use a decimal point or scientific notation (for example, 1.2e3 for 2 SF or 1.200e3 for 4 SF).';
@@ -27,7 +30,8 @@
     const mantissa = parts[0];
     if (mantissa.includes(',')) {
       const groups = mantissa.split('.');
-      if (groups.length > 2 || !/^\d{1,3}(?:,\d{3})+$/.test(groups[0])) {
+      if (groups.length > 2 || (groups.length === 2 && groups[1].includes(','))
+        || !/^\d{1,3}(?:,\d{3})+$/.test(groups[0])) {
         throw new Error('Use commas only as valid three-digit thousands separators.');
       }
     }
@@ -305,6 +309,11 @@
       const expression = parseExpression(values.expression || '', allowed);
       const aParsed = assertUnambiguous(expression.a);
       const bParsed = assertUnambiguous(expression.b);
+      const aCount = significantCount(expression.a);
+      const bCount = significantCount(expression.b);
+      if (aCount > MAX_ARITHMETIC_INPUT_SIGFIGS || bCount > MAX_ARITHMETIC_INPUT_SIGFIGS) {
+        throw new Error('Arithmetic supports up to 100 significant figures per operand. Use Count or Round mode for longer inputs.');
+      }
       const a = aParsed.decimal;
       const b = bParsed.decimal;
       let result;
@@ -353,8 +362,6 @@
         };
       }
 
-      const aCount = significantCount(expression.a);
-      const bCount = significantCount(expression.b);
       const count = Math.min(aCount, bCount);
       const isRepeatingOrRoundedDivision = expression.op === '/' && !divisionTerminates(expression.a, expression.b);
       const fullPrecision = expression.op === '/' && isRepeatingOrRoundedDivision
