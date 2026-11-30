@@ -24,8 +24,8 @@ const EXCLUDED_SUFFIXES = [
 ];
 
 function excluded(name) {
-  // Match the existing zemtools-live Pages build: the shell glob used by
-  // that project omits dotfiles, then excludes these root items and suffixes.
+  // Match the existing zemtools-live Pages build: its shell glob omits dotfiles,
+  // then its build command excludes these root items and file suffixes.
   if (name.startsWith(".")) return true;
   if (EXCLUDED_TOP_LEVEL.has(name)) return true;
   return EXCLUDED_SUFFIXES.some(suffix => name.endsWith(suffix));
@@ -64,22 +64,22 @@ export async function preparePagesProduction({ sourceDir = process.cwd(), output
     try {
       await readFile(path.join(output, filename));
     } catch {
-      throw new Error(`Production package is missing required file: ${filename}`);
+      throw new Error("Production package is missing required file: " + filename);
     }
   }
 
   const robots = await readFile(path.join(output, "robots.txt"), "utf8");
-  if (/^\\s*Disallow:\\s*\\/\\s*$/im.test(robots)) {
+  if (/^\s*Disallow:\s*\/\s*$/im.test(robots)) {
     throw new Error("Production robots.txt blocks all crawlers; refusing to package it.");
   }
-  if (!/^\\s*Allow:\\s*\\//im.test(robots)) {
+  if (!/^\s*Allow:\s*\//im.test(robots)) {
     throw new Error("Production robots.txt must explicitly allow public crawling.");
   }
 
   for (const privatePath of ["scripts", "tests", "docs", "CNAME", "wrangler.jsonc", "wrangler.toml"]) {
     try {
       await readFile(path.join(output, privatePath));
-      throw new Error(`Private build item unexpectedly exists in production package: ${privatePath}`);
+      throw new Error("Private build item unexpectedly exists in production package: " + privatePath);
     } catch (error) {
       if (error?.code !== "ENOENT") throw error;
     }
@@ -87,7 +87,7 @@ export async function preparePagesProduction({ sourceDir = process.cwd(), output
 
   try {
     const headers = await readFile(path.join(output, "_headers"), "utf8");
-    if (/x-robots-tag:\\s*noindex/i.test(headers)) {
+    if (/x-robots-tag:\s*noindex/i.test(headers)) {
       throw new Error("Production _headers contains noindex; refusing to publish.");
     }
   } catch (error) {
@@ -104,5 +104,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     throw new Error("--output-dir requires a path.");
   }
   const result = await preparePagesProduction({ outputDir });
-  console.log(`Prepared production Pages artifact at ${result}`);
+  console.log("Prepared production Pages artifact at " + result);
 }
