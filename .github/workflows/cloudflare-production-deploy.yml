@@ -323,13 +323,13 @@ jobs:
             echo "::error::main moved after this release was queued; dispatch again for the current reviewed commit."
             exit 1
           fi
-          successful_validate="$(gh api "repos/$GH_REPOSITORY/commits/$RELEASE_SHA/check-runs" --jq '[.check_runs[] | select(.name == "validate" and .app.id == 15368 and .status == "completed" and .conclusion == "success")] | length')"
-          if [ "$successful_validate" -lt 1 ]; then
-            echo "::error::The required validate check has not succeeded for this exact main commit."
+          latest_validate_success="$(gh api "repos/$GH_REPOSITORY/commits/$RELEASE_SHA/check-runs" --jq '[.check_runs[] | select(.name == "validate" and .app.id == 15368)] | sort_by(.started_at) | last | if . == null then false else (.status == "completed" and .conclusion == "success") end')"
+          if [ "$latest_validate_success" != "true" ]; then
+            echo "::error::The latest required validate check is not successful for this exact main commit."
             exit 1
           fi
           echo "Approved release SHA: $RELEASE_SHA"
-          echo "Exact-head validate check is successful."
+          echo "Latest exact-head validate check is successful."
 
       - name: Prepare the production artifact without preview noindex rules
         run: |
@@ -347,6 +347,19 @@ jobs:
           fi
           if [ -f .pages-production-dist/_headers ] && grep -Eiq 'x-robots-tag:[[:space:]]*noindex' .pages-production-dist/_headers; then
             echo "::error::Production _headers contains noindex."
+            exit 1
+          fi
+
+      - name: Recheck main immediately before production publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          current_main="$(gh api "repos/$GH_REPOSITORY/branches/main" --jq '.commit.sha')"
+          if [ "$current_main" != "$RELEASE_SHA" ]; then
+            echo "::error::main changed during the release run; refusing to publish a stale commit."
             exit 1
           fi
 
