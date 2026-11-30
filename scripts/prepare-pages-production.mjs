@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, rm, readFile } from "node:fs/promises";
+import { cp, readdir, rm, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -39,8 +39,7 @@ async function copyPublicTree(source, destination) {
     const to = path.join(destination, entry.name);
     if (entry.isSymbolicLink()) continue;
     if (entry.isDirectory()) {
-      await mkdir(to, { recursive: true });
-      await copyPublicTree(from, to);
+      await cp(from, to, { recursive: true });
     } else if (entry.isFile()) {
       await cp(from, to);
     }
