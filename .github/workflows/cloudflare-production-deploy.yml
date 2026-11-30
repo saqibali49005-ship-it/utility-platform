@@ -255,16 +255,13 @@ jobs:
   # Pages branch previews are isolated aliases. Cloudflare retains preview
   # deployments under its own lifecycle; no Worker preview cleanup is needed.
 
-
   # Legacy live Worker deployment is intentionally preserved and unchanged.
-  # Pages production cutover requires a separate user-approved migration.
+  # Pages production publication is a separate, explicit manual release.
   deploy:
     concurrency:
       group: zemtools-production-deploy
       cancel-in-progress: false
       queue: max
-    # A normal main push must never deploy production.
-    # Only a confirmed manual dispatch on main can reach the production environment.
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm_production_deploy == true
     runs-on: ubuntu-latest
     environment: production
@@ -283,6 +280,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN"
           test -n "$CLOUDFLARE_ACCOUNT_ID"
           npx --yes wrangler@4 deploy --config wrangler.jsonc
@@ -290,9 +288,8 @@ jobs:
       - name: Verify live site redirects, canonical page, robots and sitemap
         run: node scripts/validate-live-redirects.mjs
 
-  # Cloudflare Pages production is a separate, explicit manual release.
-  # Automatic production-branch deployments are disabled on zemtools-live.
-  # This job never runs for pushes or pull requests.
+  # Pages production is never triggered by a push, merge, or pull request.
+  # It requires manual workflow_dispatch on main plus its dedicated boolean.
   deploy-pages-production:
     name: Publish Cloudflare Pages production (manual confirmation)
     concurrency:
@@ -326,8 +323,7 @@ jobs:
             echo "::error::main moved after this release was queued; dispatch again for the current reviewed commit."
             exit 1
           fi
-          successful_validate="$(gh api "repos/$GH_REPOSITORY/commits/$RELEASE_SHA/check-runs" \
-            --jq '[.check_runs[] | select(.name == "validate" and .app.id == 15368 and .status == "completed" and .conclusion == "success")] | length')"
+          successful_validate="$(gh api "repos/$GH_REPOSITORY/commits/$RELEASE_SHA/check-runs" --jq '[.check_runs[] | select(.name == "validate" and .app.id == 15368 and .status == "completed" and .conclusion == "success")] | length')"
           if [ "$successful_validate" -lt 1 ]; then
             echo "::error::The required validate check has not succeeded for this exact main commit."
             exit 1
@@ -345,7 +341,7 @@ jobs:
           test ! -e .pages-production-dist/docs
           test ! -e .pages-production-dist/tests
           test ! -e .pages-production-dist/CNAME
-          if grep -Eiq '^[[:space:]]*Disallow:[[:space:]]*/[[:space:]]*
+          if grep -Eiq '^[[:space:]]*Disallow:[[:space:]]*/[[:space:]]*$' .pages-production-dist/robots.txt; then
             echo "::error::Production robots.txt blocks all crawlers."
             exit 1
           fi
@@ -393,118 +389,7 @@ jobs:
             exit 1
           fi
           curl --fail --silent --show-error "$LIVE_URL/robots.txt" | grep -Eiq '^[[:space:]]*Allow:[[:space:]]*/'
-          if curl --fail --silent --show-error "$LIVE_URL/robots.txt" | grep -Eiq '^[[:space:]]*Disallow:[[:space:]]*/[[:space:]]*
-            echo "::error::Production robots.txt blocks all crawlers."
-            exit 1
-          fi
-          node scripts/validate-live-redirects.mjs
- .pages-production-dist/robots.txt; then
-            echo "::error::Production robots.txt blocks all crawlers."
-            exit 1
-          fi
-          if [ -f .pages-production-dist/_headers ] && grep -Eiq 'x-robots-tag:[[:space:]]*noindex' .pages-production-dist/_headers; then
-            echo "::error::Production _headers contains noindex."
-            exit 1
-          fi
-
-      - name: Publish the exact approved artifact to Cloudflare Pages production
-        working-directory: .pages-production-dist
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
-          RELEASE_SHA: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          test -n "$CLOUDFLARE_API_TOKEN"
-          test -n "$CLOUDFLARE_ACCOUNT_ID"
-          npx --yes wrangler@4.135.0 pages deploy . \
-            --project-name zemtools-live \
-            --branch main \
-            --commit-hash "$RELEASE_SHA" \
-            --commit-message "Approved manual Pages production release" \
-            --commit-dirty=false
-
-      - name: Verify the published live site and crawlability
-        env:
-          LIVE_URL: https://zemtools.com
-        run: |
-          set -euo pipefail
-          for attempt in {1..36}; do
-            if curl --fail --silent --show-error "$LIVE_URL/" --output /dev/null; then
-              break
-            fi
-            if [ "$attempt" -eq 36 ]; then
-              echo "::error::zemtools.com did not become healthy after the Pages deployment."
-              exit 1
-            fi
-            sleep 5
-          done
-          curl --fail --silent --show-error --dump-header "$RUNNER_TEMP/pages-production-headers.txt" \
-            --output /dev/null "$LIVE_URL/"
-          if grep -Eiq '^x-robots-tag:.*noindex' "$RUNNER_TEMP/pages-production-headers.txt"; then
-            echo "::error::Production response contains X-Robots-Tag noindex."
-            exit 1
-          fi
-          curl --fail --silent --show-error "$LIVE_URL/robots.txt" | grep -Eiq '^[[:space:]]*Allow:[[:space:]]*/'
-          if curl --fail --silent --show-error "$LIVE_URL/robots.txt" | grep -Eiq '^[[:space:]]*Disallow:[[:space:]]*/[[:space:]]*; then
-            echo "::error::Production robots.txt blocks all crawlers."
-            exit 1
-          fi
-          node scripts/validate-live-redirects.mjs
-; then
-            echo "::error::Production robots.txt blocks all crawlers."
-            exit 1
-          fi
-          node scripts/validate-live-redirects.mjs
- .pages-production-dist/robots.txt; then
-            echo "::error::Production robots.txt blocks all crawlers."
-            exit 1
-          fi
-          if [ -f .pages-production-dist/_headers ] && grep -Eiq 'x-robots-tag:[[:space:]]*noindex' .pages-production-dist/_headers; then
-            echo "::error::Production _headers contains noindex."
-            exit 1
-          fi
-
-      - name: Publish the exact approved artifact to Cloudflare Pages production
-        working-directory: .pages-production-dist
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
-          RELEASE_SHA: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          test -n "$CLOUDFLARE_API_TOKEN"
-          test -n "$CLOUDFLARE_ACCOUNT_ID"
-          npx --yes wrangler@4.135.0 pages deploy . \
-            --project-name zemtools-live \
-            --branch main \
-            --commit-hash "$RELEASE_SHA" \
-            --commit-message "Approved manual Pages production release" \
-            --commit-dirty=false
-
-      - name: Verify the published live site and crawlability
-        env:
-          LIVE_URL: https://zemtools.com
-        run: |
-          set -euo pipefail
-          for attempt in {1..36}; do
-            if curl --fail --silent --show-error "$LIVE_URL/" --output /dev/null; then
-              break
-            fi
-            if [ "$attempt" -eq 36 ]; then
-              echo "::error::zemtools.com did not become healthy after the Pages deployment."
-              exit 1
-            fi
-            sleep 5
-          done
-          curl --fail --silent --show-error --dump-header "$RUNNER_TEMP/pages-production-headers.txt" \
-            --output /dev/null "$LIVE_URL/"
-          if grep -Eiq '^x-robots-tag:.*noindex' "$RUNNER_TEMP/pages-production-headers.txt"; then
-            echo "::error::Production response contains X-Robots-Tag noindex."
-            exit 1
-          fi
-          curl --fail --silent --show-error "$LIVE_URL/robots.txt" | grep -Eiq '^[[:space:]]*Allow:[[:space:]]*/'
-          if curl --fail --silent --show-error "$LIVE_URL/robots.txt" | grep -Eiq '^[[:space:]]*Disallow:[[:space:]]*/[[:space:]]*; then
+          if curl --fail --silent --show-error "$LIVE_URL/robots.txt" | grep -Eiq '^[[:space:]]*Disallow:[[:space:]]*/[[:space:]]*$'; then
             echo "::error::Production robots.txt blocks all crawlers."
             exit 1
           fi
