@@ -52,6 +52,23 @@ assert.equal(engine.calculate('add', { expression: '1.2e3 + 12' }).value, '1.2e+
 assert.equal(engine.calculate('add', { expression: '1.2e3 - 1.3e3' }).value, '-1e+2');
 assert.equal(engine.calculate('multiply', { expression: '2.50 × 4.0' }).value, '1.0e+1');
 assert.equal(engine.calculate('multiply', { expression: '6.0 ÷ 2.0' }).value, '3.0');
+
+/* Arithmetic precision is sufficient for up to 100 significant digits per operand. */
+const fiftyDigitOperand = '1.' + '2'.repeat(49);
+const fiftyDigitUnity = '1.' + '0'.repeat(49);
+const fiftyDigitProduct = engine.calculate('multiply', {
+  expression: fiftyDigitOperand + ' × ' + fiftyDigitUnity
+});
+assert.equal(fiftyDigitProduct.ok, true);
+assert.equal(fiftyDigitProduct.count, '50');
+assert.equal(fiftyDigitProduct.fullPrecision, fiftyDigitOperand);
+assert.equal(fiftyDigitProduct.value, fiftyDigitOperand);
+const overLimitOperand = '1.' + '2'.repeat(100);
+const overLimitProduct = engine.calculate('multiply', {
+  expression: overLimitOperand + ' × 1.0'
+});
+assert.equal(overLimitProduct.ok, false);
+assert.match(overLimitProduct.error, /up to 100 significant figures per operand/i);
 assert.equal(engine.calculate('add', { expression: '1 + 2 × 3' }).ok, false);
 assert.equal(engine.calculate('multiply', { expression: '1 ÷ 0' }).error, 'Division by zero is not allowed.');
 assert.equal(engine.calculate('round', { number: '5', target: '101' }).ok, false);
@@ -85,6 +102,8 @@ assert.equal(engine.calculate('count', { number: '1200' }).ok, false);
 assert.equal(engine.calculate('count', { number: '1,234.50' }).value, '6');
 assert.equal(engine.calculate('count', { number: '1,2,3.4' }).ok, false);
 assert.equal(engine.calculate('count', { number: '12,34' }).ok, false);
+assert.equal(engine.calculate('count', { number: '1.2,34' }).ok, false);
+assert.throws(() => engine.normalizeNumeric('1.2,34'), /thousands separators/i);
 
 /* Grouped operands use the same strict thousands-separator rules as standalone input. */
 assert.equal(engine.calculate('add', { expression: '1,234.50 + 20.0' }).value, '1254.5');
