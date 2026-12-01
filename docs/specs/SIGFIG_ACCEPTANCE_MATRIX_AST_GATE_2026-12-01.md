@@ -282,3 +282,11 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 
 - Removed temporary CI diagnostic logging from the acceptance test file after confirming the cancellation trace. The permanent tests retain assertions without logging precision internals.
 - Latest test branch has no frontend integration; it remains an isolated expression/precision-trace experiment.
+
+
+## 22. Precedence fixture final alignment (2026-12-01)
+
+- The test suite previously retained a stale second assertion expecting a null output for `12.13 + 1.72 * 3.4`, even after its status was corrected.
+- Under the implemented AST precedence, `1.72 * 3.4` is evaluated first, then the final addition is rounded to the limiting decimal place. The prototype expected display is therefore `18.0` (HALF_EVEN; raw value 17.978), with a decimal-place-bound status.
+- Parenthesized `(12.13 + 1.72) * 3.4` remains review-required because a place-bound addition feeds multiplication. This is a conservative prototype policy, not a general formal uncertainty result.
+- The next CI run is the acceptance point for this fixture correction. Earlier CI failures are historical and not overwritten.
