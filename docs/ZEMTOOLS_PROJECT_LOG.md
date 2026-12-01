@@ -6271,3 +6271,24 @@ User approved continuing the previously agreed full-history consolidation with â
 - Wolfram provided no specific classroom significant-figure multi-step convention result through its context lookup. Exact-rational arithmetic remains the independent numerical oracle for chosen expression fixtures; precision/significant-figure policy needs explicit source-backed decision and tests.
 - Boundaries preserved: PR #143 unchanged; `main`, production deployment, DNS, Cloudflare production settings, live calculator, and locked Wire Size / Time / Business Hours calculators untouched.
 - Next gates: test a real pinned Math.js parser on authentic ASTs; design a lossless literal/source-span mapping; execute all experiment tests in CI or a reachable Node environment; document the multi-step rounding convention before considering any calculator integration.
+
+
+## 2026-12-01 â€” Math.js source-token adapter proof-of-concept checkpoint
+
+- Context7 rechecked Math.js expression-tree/parser docs. Documented `ConstantNode` exposes `value`; Math.js history notes the node stores a parsed value rather than its original stringified literal. The documented common Node properties are `comment`, `isNode`, and `type`; no documented numeric source range/offset was found in the queried API docs. Node `toString()` is explicitly not byte-for-byte equivalent to the original input.
+- Decision: do not depend on undocumented `range` / `loc` fields and do not reconstruct significant figures from `ConstantNode.value`. Added an independent source-token scanner that preserves each original numeric lexeme and binds tokens to allowlisted AST ConstantNodes in tree traversal order. It fails closed if the number of numeric source tokens and AST constants do not match, if any non-approved token appears, or if the AST contains unapproved nodes.
+- Added:
+  - `experiments/sigfig-ast-poc/mathjs-adapter-poc.cjs`
+  - `experiments/sigfig-ast-poc/mathjs-adapter-poc.test.cjs`
+- Adapter accepts only finite numeric ConstantNodes, ParenthesisNode.content, and OperatorNode with explicit approved arithmetic metadata. It rejects unsupported AST nodes, symbols, functions, implicit multiplication, power tokens, property syntax, and all non-whitespace source tokens outside numeric literals and `+ - * / ( )`.
+- Important limitation: token/AST positional binding currently depends on the parser's traversal ordering matching lexical numeric order. Synthetic contract tests were authored, but this must be proven against a pinned actual Math.js version with expressions including unary signs, nested parentheses, scientific notation, invalid suffixes, implicit multiplication, and parser recovery cases. If AST traversal order differs, replace with a proper source-aware tokenizer or do not integrate.
+- Wolfram verified exact raw fixtures:
+  - `12.13 + 1.72 * 3.4 = 8989/500 = 17.978`
+  - `(12.13 + 1.72) * 3.4 = 4709/100 = 47.09`
+  - `(3.18 - 3.0) * 12.11 = 10899/5000 = 2.1798`
+  - `(8.12 / 2 - 6.5) * (2.920 + 1.11) = -24583/2500 = -9.8332`
+  - `1/7` is repeating; `1/8 = 0.125` terminates.
+- No formal uncertainty propagation or classroom rounding policy has been implemented. The evaluator retains guard digits and records raw intermediates only.
+- Validation status: tests are written but not executed. The available repository connector cannot run Node; an attempt to obtain a local checkout from github.com is unavailable in this execution environment. No test pass is claimed.
+- Scope: isolated experiment branch only. PR #143 and `main` remain unchanged; production deployment, DNS, Cloudflare production settings and locked calculators remain untouched.
+- Next gate: pin a Math.js version in the experiment-only test environment; run adapter tests against real `math.parse()` output; inspect traversal and token mapping for the full supported/rejected grammar matrix; then revisit classroom precision/reporting semantics before any product integration.
