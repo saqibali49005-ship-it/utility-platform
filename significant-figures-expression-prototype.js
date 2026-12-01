@@ -241,7 +241,8 @@ function calculateWithClassroomPrecision(source, DecimalCtor) {
   const descriptor = evaluated.descriptor;
   const raw = evaluated.value;
   const cancellationWarnings = evaluated.trace.filter(item => item.cancellation !== 'ordinary');
-  const hasUnresolvedMixedBound = descriptor.kind === 'mixed-place-and-significant-bound';
+  const traceHasMixedBound = evaluated.trace.some(item => item.precisionKind === 'mixed-place-and-significant-bound');
+  const hasUnresolvedMixedBound = traceHasMixedBound || descriptor.kind === 'mixed-place-and-significant-bound';
   const outcome = cancellationWarnings.length || hasUnresolvedMixedBound
     ? 'review-required'
     : descriptor.kind === 'decimal-place-bound'
