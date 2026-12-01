@@ -241,3 +241,15 @@ The adapter scanner must treat unary signs separately from number lexemes: for `
 Math.js operator/function documentation identifies variadic `add` and `multiply` equivalents. The experiment adapter therefore normalizes n-ary `+` and `*` into an explicit left-associated binary AST after validating the function metadata. It does not regroup n-ary subtraction or division, which would change arithmetic semantics; those are rejected until actual-parser tests establish the parser's tree form.
 
 This remains a prototype. The adapter's source-order token binding is not accepted as production-safe until it is tested against an exact pinned Math.js release and a broad parser corpus. A synthetic AST does not prove actual Math.js output.
+## Parser adapter hardening — source scanner edge cases (2026-12-01)
+
+The source scanner's previous implementation had escaped regular-expression literals incorrectly in the committed source. This could prevent whitespace from being skipped and numeric tokens from being recognized. It also needed to reject malformed exponent prefixes such as `1e+` as a single invalid token instead of letting the parser/scanner treat their suffix as a separate identifier.
+
+The adapter scanner is being narrowed to explicit, testable behavior:
+- exact whitespace skipping;
+- a full numeric-token grammar with decimal and exponent forms;
+- rejecting identifier characters immediately adjacent to a numeric literal;
+- preserving unary operator tokens separately from the number lexeme;
+- explicit rejection of unsupported token forms before the AST is adapted.
+
+These are parser acceptance/security gates, not cosmetic changes. Tests must include spaces, tabs, newlines, signed scientific notation, incomplete exponent suffixes, identifier suffixes, decimal leading/trailing points, and unsupported operators.
