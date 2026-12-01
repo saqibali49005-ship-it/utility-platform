@@ -201,23 +201,34 @@ function applyBatchResponsiveLayout(){
  if(compact){
   set(table,'display','block');set(table,'width','100%');set(table,'table-layout','fixed');
   set(body,'display','block');set(body,'width','100%');set(wrap,'overflow','visible');
-  set(head,'display','none');set(head,'visibility','hidden');
+  if(head){
+   clear(head,['display','visibility']);
+   set(head,'position','absolute');set(head,'width','1px');set(head,'height','1px');
+   set(head,'padding','0');set(head,'margin','-1px');set(head,'overflow','hidden');
+   set(head,'clip','rect(0,0,0,0)');set(head,'white-space','nowrap');set(head,'border','0');
+  }
   body.querySelectorAll('tr').forEach(row=>{
    set(row,'display','grid');set(row,'grid-template-columns','52px minmax(0, 1fr)');
-   set(row,'width','100%');set(row,'box-sizing','border-box');
+   set(row,'gap','4px 8px');set(row,'width','100%');set(row,'box-sizing','border-box');
+   set(row,'padding','9px 0');
    const cells=[...row.cells];
-   if(cells[0]){set(cells[0],'grid-column','1');set(cells[0],'grid-row','1');}
-   if(cells[1])set(cells[1],'display','none');
-   if(cells[2]){set(cells[2],'grid-column','2');set(cells[2],'grid-row','1');}
-   if(cells[3]){set(cells[3],'grid-column','2');set(cells[3],'grid-row','2');}
-   if(cells[4]){set(cells[4],'grid-column','2');set(cells[4],'grid-row','3');}
-   cells.forEach(cell=>{set(cell,'min-width','0');set(cell,'box-sizing','border-box');set(cell,'overflow-wrap','anywhere');});
+   cells.forEach((cell,index)=>{
+    set(cell,'min-width','0');set(cell,'box-sizing','border-box');set(cell,'overflow-wrap','anywhere');
+    set(cell,'padding','0');set(cell,'border','0');set(cell,'white-space','normal');
+    clear(cell,['display']);
+    if(index===0){set(cell,'grid-column','1');set(cell,'grid-row','1');set(cell,'font-weight','700');}
+    else{
+     set(cell,'display','flex');set(cell,'grid-column','1 / -1');set(cell,'grid-row',String(index+1));
+     set(cell,'gap','8px');set(cell,'align-items','flex-start');
+    }
+   });
   });
  }else{
-  clear(table,['display','width','table-layout']);clear(body,['display','width']);clear(wrap,['overflow']);clear(head,['display','visibility']);
+  clear(table,['display','width','table-layout']);clear(body,['display','width']);clear(wrap,['overflow']);
+  if(head)clear(head,['position','width','height','padding','margin','overflow','clip','white-space','border','display','visibility']);
   body.querySelectorAll('tr').forEach(row=>{
-   clear(row,['display','grid-template-columns','width','box-sizing']);
-   [...row.cells].forEach(cell=>clear(cell,['grid-column','grid-row','display','min-width','box-sizing','overflow-wrap']));
+   clear(row,['display','grid-template-columns','gap','width','box-sizing','padding']);
+   [...row.cells].forEach(cell=>clear(cell,['grid-column','grid-row','display','min-width','box-sizing','overflow-wrap','padding','border','white-space','font-weight','align-items']));
   });
  }
 }
