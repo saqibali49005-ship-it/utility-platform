@@ -212,16 +212,17 @@ try {
     assert.equal(await inputCell.getAttribute('headers'), 'batchHeaderInput');
     assert.equal(await inputCell.evaluate(el => getComputedStyle(el).gridColumn), '1 / -1');
     assert.equal(await inputCell.evaluate(el => getComputedStyle(el).gridRowStart), '2');
-    assert.equal(await inputCell.evaluate(el => getComputedStyle(el, '::before').content), '"Input"');
+    assert.equal(await inputCell.locator('.batch-mobile-label').innerText(), 'Input');
+    assert.equal(await inputCell.locator('.batch-mobile-label').getAttribute('aria-hidden'), 'true');
     const resultCells = await resultRow.locator('td').evaluateAll(cells => cells.slice(1).map(cell => ({
       headers: cell.getAttribute('headers'),
       gridColumn: getComputedStyle(cell).gridColumn,
       gridRow: getComputedStyle(cell).gridRowStart,
-      label: getComputedStyle(cell, '::before').content
+      label: cell.querySelector('.batch-mobile-label')?.textContent || ''
     })));
     assert.deepEqual(resultCells.map(cell => cell.headers), ['batchHeaderInput','batchHeaderStatus','batchHeaderFigures']);
     assert.deepEqual(resultCells.map(cell => cell.gridRow), ['2','3','4']);
-    assert.deepEqual(resultCells.map(cell => cell.label), ['"Input"','"Status"','"Significant figures"']);
+    assert.deepEqual(resultCells.map(cell => cell.label), ['Input','Status','Significant figures']);
     const header = await page.locator('.batch-table thead').evaluate(el => ({
       display: getComputedStyle(el).display,
       position: getComputedStyle(el).position,

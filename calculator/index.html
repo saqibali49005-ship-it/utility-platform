@@ -21,6 +21,8 @@
 .sigfig-tool .batch-table tbody#batchResultRows>tr>td:nth-child(4)::before{content:'Significant figures'!important;display:inline-block!important;flex:0 0 112px!important;font-weight:700!important;color:#475569!important}
 .sigfig-tool .batch-table tbody#batchResultRows>tr>td:nth-child(5)::before{content:'Rounded result'!important;display:inline-block!important;flex:0 0 112px!important;font-weight:700!important;color:#475569!important}
 }
+
+@media(max-width:480px){.sigfig-tool .batch-mobile-label{display:inline-block!important;flex:0 0 112px!important;font-weight:700!important;color:#475569!important;white-space:normal!important}.sigfig-tool .batch-table tbody#batchResultRows>tr>td:nth-child(2)>.batch-mobile-label{flex-basis:44px!important}}
 </style>
 <base href="/">
 <meta charset="utf-8">
@@ -267,6 +269,13 @@ function renderBatchResults(result){
    const td=document.createElement('td');
    td.textContent=value;
    td.setAttribute('headers',headerIds[index]);
+   if(index>0){
+    const label=document.createElement('span');
+    label.className='batch-mobile-label';
+    label.textContent=['','Input','Status','Significant figures','Rounded result'][index];
+    label.setAttribute('aria-hidden','true');
+    td.prepend(label);
+   }
    if(index===2)td.className='batch-status-'+row.status;
    if(row.status==='invalid'&&index===3)td.className='batch-cell-error';
    if(row.status==='valid'&&(index===1||index===values.length-1))td.className='batch-cell-value';
