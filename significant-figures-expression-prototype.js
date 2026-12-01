@@ -160,7 +160,12 @@ function classifyCancellation(raw, decimalPlaces, Decimal) {
   const placeLimit = decimalPlaces >= 0
     ? new Decimal(1).div(new Decimal(10).pow(decimalPlaces))
     : new Decimal(10).pow(-decimalPlaces);
-  return raw.abs().lessThanOrEqualTo(placeLimit) ? 'cancellation-sensitive' : 'ordinary';
+  // Detect loss of leading significant digits in subtraction at the
+  // precision position inherited from the least precise decimal-place input.
+  // For the current conservative classroom gate, equality to the quantum
+  // (e.g. 100.0 - 99.9 = 0.1 at tenths) is not considered safely reportable.
+  const comparison = raw.abs().comparedTo(placeLimit);
+  return comparison <= 0 ? 'cancellation-sensitive' : 'ordinary';
 }
 
 function propagatePrecisionAst(node, Decimal) {
