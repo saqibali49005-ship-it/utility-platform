@@ -204,10 +204,30 @@ try {
     assert.equal(await resultRow.evaluate(row => getComputedStyle(row).display), 'grid');
     const inputCell = resultRow.locator('td').nth(1);
     assert.notEqual(await inputCell.evaluate(el => getComputedStyle(el).display), 'none');
-    assert.equal(await inputCell.innerText(), '0.004560');
+    assert.equal(await inputCell.textContent(), '0.004560');
+    assert.equal(await inputCell.getAttribute('headers'), 'batchHeaderInput');
     assert.equal(await inputCell.evaluate(el => getComputedStyle(el).gridColumn), '1 / -1');
+    assert.equal(await inputCell.evaluate(el => getComputedStyle(el).gridRow), '2 / auto');
     assert.equal(await inputCell.evaluate(el => getComputedStyle(el, '::before').content), '"Input"');
-    assert.equal(await page.locator('.batch-table thead').evaluate(el => getComputedStyle(el).display), 'none');
+    const resultCells = await resultRow.locator('td').evaluateAll(cells => cells.slice(1).map(cell => ({
+      headers: cell.getAttribute('headers'),
+      gridColumn: getComputedStyle(cell).gridColumn,
+      gridRow: getComputedStyle(cell).gridRow,
+      label: getComputedStyle(cell, '::before').content
+    })));
+    assert.deepEqual(resultCells.map(cell => cell.headers), ['batchHeaderInput','batchHeaderStatus','batchHeaderFigures','batchRoundedHeader']);
+    assert.deepEqual(resultCells.map(cell => cell.gridRow), ['2 / auto','3 / auto','4 / auto','5 / auto']);
+    assert.deepEqual(resultCells.map(cell => cell.label), ['"Input"','"Status"','"Significant figures"','"Rounded result"']);
+    const header = await page.locator('.batch-table thead').evaluate(el => ({
+      display: getComputedStyle(el).display,
+      position: getComputedStyle(el).position,
+      width: getComputedStyle(el).width,
+      height: getComputedStyle(el).height
+    }));
+    assert.notEqual(header.display, 'none');
+    assert.equal(header.position, 'absolute');
+    assert.equal(await page.locator('#batchHeaderInput').getAttribute('scope'), 'col');
+    assert.equal(await page.locator('#batchHeaderInput').innerText(), 'Input');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     assert.equal(overflow, false);
     await page.setViewportSize({ width: 1365, height: 900 });
