@@ -1,0 +1,136 @@
+'use strict';
+
+// Math.js adapter proof-of-concept. It parses but never compiles/evaluates
+// the Math.js tree. Numeric source lexemes come from this scanner, not from
+// ConstantNode.value or Node.toString().
+const { evaluateAst, LIMITS } = require('./sigfig-ast-poc.cjs');
+
+function fail(message) {
+  throw new Error(message);
+}
+
+const NUMBER_RE = /^(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?/;
+const TWO_CHAR_OPERATORS = new Set(['==', '!=', '<=', '>=', '&&', '||', '+=', '-=', '*=', '/=', '=>', '**', '//', '.*', './', '::']);
+
+function scanSourceTokens(source) {
+  const tokens = [];
+  let index = 0;
+  while (index < source.length) {
+    const char = source[index];
+    if (/\\s/.test(char)) {
+      index += 1;
+      continue;
+    }
+    const pair = source.slice(index, index + 2);
+    if (TWO_CHAR_OPERATORS.has(pair)) {
+      tokens.push({ kind: 'unsupported', raw: pair, start: index, end: index + 2 });
+      index += 2;
+      continue;
+    }
+    const numberMatch = source.slice(index).match(NUMBER_RE);
+    if (numberMatch) {
+      const raw = numberMatch[0];
+      tokens.push({ kind: 'number', raw, start: index, end: index + raw.length });
+      index += raw.length;
+      continue;
+    }
+    if ('+-*/()'.includes(char)) {
+      tokens.push({ kind: 'punctuation', raw: char, start: index, end: index + 1 });
+      index += 1;
+      continue;
+    }
+    tokens.push({ kind: 'unsupported', raw: char, start: index, end: index + 1 });
+    index += 1;
+  }
+  return tokens;
+}
+
+function bindNumericLexemes(source, rootNode) {
+  const tokens = scanSourceTokens(source);
+  const numericTokens = tokens.filter(token => token.kind === 'number');
+  let numberIndex = 0;
+  let visitedCount = 0;
+  const active = new Set();
+  const visited = new Set();
+
+  function visit(node, depth) {
+    if (!node || typeof node !== 'object') fail('Malformed Math.js AST.');
+    if (depth > LIMITS.depth) fail('Expression is nested too deeply.');
+    if (active.has(node)) fail('Cyclic Math.js AST is not allowed.');
+    if (visited.has(node)) fail('Reused Math.js AST node is not allowed.');
+    visitedCount += 1;
+    if (visitedCount > LIMITS.nodeCount) fail('Expression contains too many AST nodes.');
+
+    active.add(node);
+    let output;
+    switch (node.type) {
+      case 'ParenthesisNode':
+        if (!node.content) fail('Malformed Math.js parentheses node.');
+        output = { type: 'ParenthesisNode', content: visit(node.content, depth + 1) };
+        break;
+      case 'ConstantNode': {
+        // The parser may use ConstantNodes for booleans, null, Infinity, etc.
+        // Only finite numeric source tokens are allowed by this grammar.
+        if (typeof node.value !== 'number' || !Number.isFinite(node.value)) {
+          fail('Only finite numeric literal nodes are supported.');
+        }
+        const token = numericTokens[numberIndex++];
+        if (!token) fail('AST numeric literal has no matching source token.');
+        output = { type: 'ConstantNode', raw: token.raw };
+        break;
+      }
+      case 'OperatorNode': {
+        if (!Array.isArray(node.args)) fail('Malformed Math.js operator node.');
+        if (node.implicit === true) fail('Implicit multiplication is not supported; use explicit *.');
+        if (node.args.length === 1) {
+          output = {
+            type: 'OperatorNode',
+            op: node.op,
+            fn: node.fn,
+            args: [visit(node.args[0], depth + 1)]
+          };
+        } else if (node.args.length === 2) {
+          output = {
+            type: 'OperatorNode',
+            op: node.op,
+            fn: node.fn,
+            implicit: node.implicit === true,
+            args: [visit(node.args[0], depth + 1), visit(node.args[1], depth + 1)]
+          };
+        } else {
+          fail('Only unary and binary operators are supported.');
+        }
+        break;
+      }
+      default:
+        fail('Unsupported Math.js AST node: ' + String(node.type || 'unknown'));
+    }
+    active.delete(node);
+    visited.add(node);
+    return output;
+  }
+
+  const adapted = visit(rootNode, 1);
+  if (numberIndex !== numericTokens.length) {
+    fail('Source contains numeric tokens not represented by the AST.');
+  }
+  // Any non-whitespace source token not consumed as a number or approved
+  // arithmetic punctuation is rejected, including names, properties,
+  // function-call syntax, assignment, comparison, and other operators.
+  for (const token of tokens) {
+    if (token.kind === 'unsupported') fail('Unsupported source token: ' + token.raw);
+  }
+  return adapted;
+}
+
+function parseAndEvaluate(math, expression) {
+  if (!math || typeof math.parse !== 'function') fail('A Math.js parse function is required.');
+  const source = String(expression == null ? '' : expression);
+  if (!source.trim()) fail('Enter an expression.');
+  if (source.length > LIMITS.expressionLength) fail('Expression is longer than the allowed limit.');
+  const parsedAst = math.parse(source);
+  const safeAst = bindNumericLexemes(source, parsedAst);
+  return evaluateAst(source, safeAst);
+}
+
+module.exports = Object.freeze({ scanSourceTokens, bindNumericLexemes, parseAndEvaluate });
