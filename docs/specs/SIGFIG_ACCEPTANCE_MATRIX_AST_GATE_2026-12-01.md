@@ -223,3 +223,16 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - Adopt Pearson's named "classroom stepwise / guard-digit convention" as the candidate mode for mixed expressions.
 - Do not label it as NIST uncertainty propagation or a universal physical uncertainty model.
 - Do not enable final mixed-expression output yet. The precision-descriptor propagation and cancellation fixtures must be coded and tested separately before any UI integration.
+
+## 15. Precision-trace prototype — current limits and guardrails
+
+- Input measurement metadata is taken from the original numeric lexeme, not Decimal.js decimalPlaces(), because Decimal.js removes insignificant trailing fractional zeros in its value-based metadata.
+- Addition/subtraction nodes propagate a decimal-place bound; multiplication/division nodes propagate a significant-figure bound. Raw decimal values remain unrounded as guard digits for subsequent nodes.
+- When a final node has a decimal-place bound, the prototype now formats that final result to the constrained place, retaining trailing zeros (e.g. 1.20 + 1.200 -> 2.40). When the final node has a significant-figure bound, it formats by that count.
+- The candidate display rounding mode for this mixed classroom mode is HALF_EVEN, consistent with OpenStax's stated convention. Wolfram's exact half-step examples were evaluated: 2.605 to hundredths -> 2.6; 2.615 -> 2.62.
+- Cancellation is flagged when an addition/subtraction result magnitude falls below its propagated decimal-place quantum, or the central result is exactly zero. The prototype returns review-required and suppresses a final report for these cases. This is a conservative heuristic, not a formal uncertainty interval or guaranteed bound.
+- A mixed expression whose last operation is multiplication/division but that contains an earlier place-bound addition/subtraction may still produce a provisional significant-figure report when no cancellation warning is triggered. This is a named classroom-policy experiment; it must be tested against authoritative worked examples before UI release.
+- Known open case: 1.20 + 1.200 has a place-bound result; final value is formatted as 2.40. If that sum is later multiplied/divided, conversion of decimal-place-limited precision into a downstream significant-figure descriptor remains a classroom convention with edge cases; do not treat as formally derived uncertainty.
+- inputPrecisionDescriptor currently treats all numeric tokens as measured; explicit exact-count or defined-factor syntax is not yet implemented. Do not imply exact-quantity override is available.
+- Prototype uses a 210-significant-digit Decimal clone. This is computational working precision, not measurement precision. Division can be repeating and raw output is finite Decimal precision.
+- Release blockers: run actual Node tests / CI on exact branch head; verify test correctness; expand cancellation and mixed chain fixtures; decide exact-value input syntax; verify final formatting including exponent notation, trailing zeros, zero and negative zero; review the vendor licence against the upstream 10.6.0 release. No frontend or production wiring.
