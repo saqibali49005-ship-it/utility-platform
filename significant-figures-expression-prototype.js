@@ -252,7 +252,12 @@ function propagatePrecisionAst(node, Decimal) {
 
 
 function formatAtDecimalPlace(value, decimalPlaces, roundingMode) {
-  return value.toDecimalPlaces(decimalPlaces, roundingMode).toFixed(Math.max(0, decimalPlaces));
+  if (!Number.isInteger(decimalPlaces)) throw new TypeError('Decimal-place precision must be an integer.');
+  if (decimalPlaces >= 0) {
+    return value.toFixed(decimalPlaces, roundingMode);
+  }
+  const scale = new value.constructor(10).pow(-decimalPlaces);
+  return value.div(scale).toDecimalPlaces(0, roundingMode).times(scale).toFixed(0);
 }
 
 function calculateWithClassroomPrecision(source, DecimalCtor) {
