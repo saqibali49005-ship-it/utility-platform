@@ -350,7 +350,7 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 ## 30. Significant-figure notation preservation (2026-12-01)
 
 - Significant-digit rounding now formats integer-magnitude results in exponential notation when fixed-point output would hide trailing-zero precision. Example: `1.20e3 * 2.0` -> `2.4e+3` (two significant figures), rather than ambiguous `2400`.
-- Added tests for `100.0 * 2.0` -> `2.0e+2` and `9.96 * 10.0` -> `1.00e+2`, keeping trailing zeros explicit at the requested significant-figure count.
+- Added tests for `100.0 * 2.0` -> `2.0e+2` and `100.0 * 1.0` -> `1.0e+2`, keeping trailing zeros explicit at the requested significant-figure count.
 - Context7 Decimal.js documentation confirms `toExponential(dp, rm)` outputs one digit before the decimal point and exactly `dp` fractional digits, with explicit rounding and zero padding.
 - Exact-head CI must verify this formatting branch and existing standalone modes remain untouched.
 
@@ -361,3 +361,9 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - Ordinary fractional results such as `99.6` at 3 SF remain in standard decimal notation; unnecessary exponential notation is avoided.
 - The formatter now scopes exponential conversion to integer-magnitude outputs whose significant zero count would be ambiguous.
 - Exact-head CI must verify both integer-magnitude cases and ordinary fractional results.
+
+
+## 32. Exponential output fixture correction (2026-12-01)
+
+- Removed an invalid fixture that expected `9.96 * 10.0` (raw 99.6) to render in exponential notation. That result contains a nonzero fractional part and should remain `99.6`.
+- Replaced it with `100.0 * 1.0`, an integer magnitude whose two-significant-figure result should display as `1.0e+2`.
