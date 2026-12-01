@@ -197,3 +197,5 @@ No code implementation is authorized by this research specification alone.
 - Manual user review of the preview and same-input benchmarking against SigFigCalculator, Omni Calculator and Pearson remain outstanding. Do not claim competitor parity yet.
 
 - Added implementation-start guard: latest PR #143 head is `1b246b5c32327ac75d598cf24b9ac9a774b6481a`; exact-head Significant Figures, Foundation and Cloudflare preview workflows are now all green. This closes the earlier “checks pending” note for that head, but does not close manual desktop/320px visual QA or competitor benchmark gates. Research-only checkpoint commit: `0b1216ea093a9c2af05bf4ef800c5e180edccf0f` on the separate AST PoC branch.
+
+- Session handover synchronization: canonical project log was updated in commit `d3040a1db5ae3c1678c7eea9a9a1992c884ae31b` on the experiment branch. The standalone multi-step spec carries this exact-head checkpoint; continue with the separate AST parser PoC only. No code or dependencies changed in this documentation synchronization.
