@@ -6292,3 +6292,16 @@ User approved continuing the previously agreed full-history consolidation with â
 - Validation status: tests are written but not executed. The available repository connector cannot run Node; an attempt to obtain a local checkout from github.com is unavailable in this execution environment. No test pass is claimed.
 - Scope: isolated experiment branch only. PR #143 and `main` remain unchanged; production deployment, DNS, Cloudflare production settings and locked calculators remain untouched.
 - Next gate: pin a Math.js version in the experiment-only test environment; run adapter tests against real `math.parse()` output; inspect traversal and token mapping for the full supported/rejected grammar matrix; then revisit classroom precision/reporting semantics before any product integration.
+
+
+## 2026-12-01 â€” Math.js adapter compatibility hardening checkpoint
+
+- Re-fetched the isolated branch files successfully (adapter, adapter tests, AST evaluator, AST tests, technical spec, and canonical project log); all were present on `experiment/sigfig-ast-parser-poc-2026-12-01`.
+- Context7's documented Math.js `OperatorNode` can have an args array; examples show arithmetic, and operator tables document `add` and `multiply` as variadic equivalents. The prior adapter only accepted one or two operands, which could reject valid flattened associative `+` or `*` AST nodes.
+- The adapter now accepts multi-argument `+` and `*` only, validates exact `fn` metadata, and normalizes them to an explicit left-associated binary tree for the Decimal evaluator. Multi-argument `-` and `/` remain rejected pending authentic parser contract evidence, because regrouping them would change semantics.
+- Corrected regular-expression escaping in the source scanner and expanded source-token rejection to malformed exponents, identifiers, property syntax and unsupported operators. Numeric lexemes preserve original decimal/trailing zero/exponent characters; unary +/- remain operator tokens rather than part of the numeric literal token.
+- Added synthetic contract tests for scanner preservation/rejection and flattened n-ary +/* normalization.
+- Context7 confirms decimal.js division is rounded to the clone's configured precision and `toSignificantDigits` is the explicit significant-digit rounding API. Thus 210-digit arithmetic is a finite working approximation for repeating division, not an exact rational representation and not a classroom rounding policy.
+- Wolfram reconfirmed exact raw result fixtures (17.978, 47.09, 2.1798, -9.8332); `1/7` repeats while `1/8=0.125`.
+- Validation is still pending: no actual `math.parse()` test was executed, and synthetic tests are authored but not run here. Before integration, CI must pin a Math.js version and run the adapter test matrix against authentic AST output. This checkpoint makes no test-pass claim.
+- PR #143, `main`, production deployments, DNS, Cloudflare production settings, and locked calculators remain untouched.
