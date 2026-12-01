@@ -10,6 +10,7 @@ function fail(message) {
 }
 
 const NUMBER_RE = /^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/;
+const INVALID_NUMBER_SUFFIX_RE = /^[A-Za-z0-9_.]/;
 const TWO_CHAR_OPERATORS = new Set([
   '==', '!=', '<=', '>=', '&&', '||', '+=', '-=', '*=', '/=',
   '=>', '**', '//', '.*', './', '::', '??', '<<', '>>', '>>>'
@@ -33,8 +34,19 @@ function scanSourceTokens(source) {
     const numberMatch = source.slice(index).match(NUMBER_RE);
     if (numberMatch) {
       const raw = numberMatch[0];
-      tokens.push({ kind: 'number', raw, start: index, end: index + raw.length });
-      index += raw.length;
+      const end = index + raw.length;
+      if (INVALID_NUMBER_SUFFIX_RE.test(source.slice(end, end + 1))) {
+        tokens.push({ kind: 'unsupported', raw: source.slice(index, Math.min(source.length, end + 1)), start: index, end: Math.min(source.length, end + 1) });
+        index = Math.min(source.length, end + 1);
+        continue;
+      }
+      // An exponent marker without a complete exponent is never accepted.
+      if (/[eE][+-]?$/.test(raw) || /[eE][+-]?$/.test(source.slice(index))) {
+        tokens.push({ kind: 'unsupported', raw: source.slice(index), start: index, end: source.length });
+        break;
+      }
+      tokens.push({ kind: 'number', raw, start: index, end });
+      index = end;
       continue;
     }
     if ('+-*/()'.includes(char)) {
@@ -84,29 +96,23 @@ function bindNumericLexemes(source, rootNode) {
         if (!Array.isArray(node.args)) fail('Malformed Math.js operator node.');
         if (node.implicit === true) fail('Implicit multiplication is not supported; use explicit *.');
         if (node.args.length === 1) {
-          output = {
-            type: 'OperatorNode',
-            op: node.op,
-            fn: node.fn,
-            args: [visit(node.args[0], depth + 1)]
-          };
+          const expectedUnaryFn = node.op === '-' ? 'unaryMinus' : node.op === '+' ? 'unaryPlus' : null;
+          if (!expectedUnaryFn || node.fn !== expectedUnaryFn) fail('Unsupported unary operator or mismatched metadata.');
+          output = { type: 'OperatorNode', op: node.op, fn: node.fn, args: [visit(node.args[0], depth + 1)] };
         } else if (node.args.length >= 2) {
-          // Math.js may flatten associative + and * expressions into nodes
-          // with three or more args. Convert those only when their semantics
-          // are exactly the approved left-associative operation.
           if (node.args.length > 2 && node.op !== '+' && node.op !== '*') {
             fail('Only associative multi-argument + and * nodes are supported.');
           }
           const expectedFn = ({ '+': 'add', '-': 'subtract', '*': 'multiply', '/': 'divide' })[node.op];
           if (!expectedFn || node.fn !== expectedFn) fail('Unsupported operator or mismatched metadata.');
-          let childNodes = node.args.map(child => visit(child, depth + 1));
-          if (childNodes.length === 2) {
-            output = { type: 'OperatorNode', op: node.op, fn: node.fn, implicit: false, args: childNodes };
-          } else {
-            output = childNodes.slice(1).reduce((left, right) => ({
-              type: 'OperatorNode', op: node.op, fn: node.fn, implicit: false, args: [left, right]
-            }), childNodes[0]);
-          }
+          const childNodes = node.args.map(child => visit(child, depth + 1));
+          output = childNodes.slice(1).reduce((left, right) => ({
+            type: 'OperatorNode',
+            op: node.op,
+            fn: node.fn,
+            implicit: false,
+            args: [left, right]
+          }), childNodes[0]);
         } else {
           fail('Only unary and binary operators are supported.');
         }
@@ -121,9 +127,7 @@ function bindNumericLexemes(source, rootNode) {
   }
 
   const adapted = visit(rootNode, 1);
-  if (numberIndex !== numericTokens.length) {
-    fail('Source contains numeric tokens not represented by the AST.');
-  }
+  if (numberIndex !== numericTokens.length) fail('Source contains numeric tokens not represented by the AST.');
   for (const token of tokens) {
     if (token.kind === 'unsupported') fail('Unsupported source token: ' + token.raw);
   }
