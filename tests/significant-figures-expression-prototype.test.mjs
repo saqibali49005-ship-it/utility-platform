@@ -106,3 +106,6 @@ assert.equal(parser.inputPrecisionDescriptor('1200').kind, 'ambiguous-measured-l
 assert.equal(parser.inputPrecisionDescriptor('0.000').significantDigits, 1);
 assert.equal(parser.inputPrecisionDescriptor('0.000').decimalPlaces, 3);
 assert.equal(parser.inputPrecisionDescriptor('0').significantDigits, 1);
+
+assert.equal(parser.calculateWithClassroomPrecision('100.0 * 2.0', Decimal).reportedValue, '2.0e+2');
+assert.equal(parser.calculateWithClassroomPrecision('9.96 * 10.0', Decimal).reportedValue, '1.00e+2');
