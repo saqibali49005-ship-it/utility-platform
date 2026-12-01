@@ -253,3 +253,19 @@ The adapter scanner is being narrowed to explicit, testable behavior:
 - explicit rejection of unsupported token forms before the AST is adapted.
 
 These are parser acceptance/security gates, not cosmetic changes. Tests must include spaces, tabs, newlines, signed scientific notation, incomplete exponent suffixes, identifier suffixes, decimal leading/trailing points, and unsupported operators.
+
+
+## Decimal.js guard-digit limitation and reporting boundary (2026-12-01)
+
+Context7 confirms decimal.js `precision` and `rounding` apply to all arithmetic results, not only division. Consequently, `Decimal.clone({ precision: 210, rounding: ... })` yields a high-precision finite working approximation; it is not exact rational arithmetic, and a 210-digit configuration does not guarantee 210 correct digits after every possible cancellation-sensitive expression tree.
+
+The implementation should keep three stages distinct:
+1. Preserve the input's raw decimal lexemes and their significant-digit metadata.
+2. Evaluate the expression with a documented, bounded working precision and record raw intermediate values as approximations where applicable.
+3. Apply a separately specified classroom significant-figure reporting convention at output/intermediate display boundaries.
+
+The final reporting policy (including add/subtract decimal-place behavior versus multiply/divide significant-digit behavior, treatment of exact counts/conversion factors, and ties) must be explicitly chosen, sourced and tested. Do not equate Decimal.js constructor rounding with chemistry-class significant-figure propagation, and do not describe either as formal uncertainty propagation without uncertainty/covariance inputs.
+
+## Parser integration validation gate (reconfirmed 2026-12-01)
+
+The experiment remains unvalidated against an authentic Math.js parser. Synthetic AST tests do not establish actual parser output structure, node traversal order, or lexeme mapping. Before any product integration, pin an exact Math.js release, run the adapter tests against `math.parse()` output in Node/CI, and cover chained `+`, chained `-`, chained `*`, chained `/`, precedence, parentheses, unary signs, scientific notation, malformed syntax, and all rejected AST/source forms. Fail closed if numeric token order cannot be proven.
