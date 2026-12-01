@@ -367,3 +367,13 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 
 - Removed an invalid fixture that expected `9.96 * 10.0` (raw 99.6) to render in exponential notation. That result contains a nonzero fractional part and should remain `99.6`.
 - Replaced it with `100.0 * 1.0`, an integer magnitude whose two-significant-figure result should display as `1.0e+2`.
+
+## 33. Reverse precision propagation and Phase-A rounding policy (2026-12-02)
+
+- Reverse propagation is now part of the isolated precision-trace prototype: before multiplication/division, a preceding decimal-place bound is converted to an effective significant-figure count using `significantDigits = Decimal.exponent + decimalPlaces + 1`, provided the unrounded intermediate is nonzero and the result is a positive integer. A preceding significant-figure bound continues to convert to a decimal-place quantum before addition/subtraction using `decimalPlaces = significantDigits - 1 - Decimal.exponent`.
+- These conversions change only the inherited reporting descriptor. The raw Decimal value and guard digits remain unrounded until the final reporting operation. This is a classroom-rule propagation model, not formal uncertainty/covariance propagation.
+- Mixed-operation fixtures now cover `(12.13 + 1.72) * 3.4` → raw `47.09`, final `47` (2 SF); `(1.20 + 1.20) * 2.0` → `4.8` (2 SF); and `(8.12 / 2.0 - 6.5) * (2.920 + 1.11)` → raw `-9.8332`, final `-9.8` (2 SF). The existing precedence fixture `12.13 + 1.72 * 3.4` continues to report `18.0` at the tenths place.
+- Cancellation-sensitive expressions remain `review-required`; reverse conversion does not bypass inherited cancellation warnings. Ambiguous integer literals such as `1200` remain review-required. Integers are not inferred to be exact.
+- Phase-A prototype final rounding is aligned to the explicit product convention HALF_UP for both decimal-place and significant-figure reporting. Positive and negative tie fixtures cover both operation families. HALF_UP is a selected calculator convention, not a claim that every scientific course uses the same tie rule; the existing standalone engine/UI remains unchanged.
+- Integer results with trailing zeroes now use scientific notation when fixed-point output would make the requested significant-figure count ambiguous (for example `2.50 * 4.0` → `1.0e+1`).
+- This change remains isolated to PR #144's expression prototype and acceptance documentation. It does not wire a multi-step expression field into the calculator UI, merge a PR, or deploy production. A fresh exact-head expression test, isolated engine/browser run, Foundation validation and isolated Cloudflare Preview run are required.
