@@ -325,7 +325,7 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 ## 27. Zero-valued decimal literal precision (2026-12-01)
 
 - The next exact-head CI fixture exposed that `0.000` had been assigned one significant figure because leading-zero stripping left an empty digit string and the fallback always returned 1.
-- Updated the source-lexeme precision descriptor so all-zero decimal tokens count their written decimal zeros as significant for this prototype: `0.000` -> 3 significant figures and 3 decimal places. Plain `0` still follows the documented convention of one significant zero.
+- Updated the source-lexeme precision descriptor to follow the acceptance matrix's explicit all-zero convention: `0.000` counts as one significant zero while retaining its three decimal-place position for addition/subtraction. Plain `0` is also one significant zero.
 - Added descriptor regression tests and removed temporary carry diagnostic logging.
 - This zero-literal convention follows the acceptance matrix's explicit COUNT-07 convention; it does not add exact-value syntax or imply formal uncertainty propagation.
 - Exact-head CI still required.
@@ -334,6 +334,14 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 ## 28. Corrected carry test input (2026-12-01)
 
 - The carry test initially used `9.996 + 0.000` but expected `10.00`. This is inconsistent: `0.000` carries a three-decimal-place bound, so the raw sum `9.996` remains `9.996`.
-- The test now uses `9.996 + 0.00`: the limiting operand is hundredths, so 9.996 rounds half-even to `10.00`? At a midpoint? Actually 9.996 is strictly closer to 10.00 than 9.99, yielding `10.00` with two decimal places. The test expects exactly two decimal places in the report.
-- The second duplicate carry assertion was also corrected to use the same input; duplicate fixture retained for consistency while the test suite is still being stabilized.
+- The test now includes both `9.996 + 0.000` (three decimal places, output `9.996`) and `9.996 + 0.00` (two decimal places, output `10.00`). This keeps the carry case aligned with the operation-specific decimal-place rule.
+- The duplicate carry assertion was replaced with the three-decimal-place control case so both rounding outcomes are covered.
 - This is a fixture correction, not an alteration of the operation-specific classroom decimal-place rule.
+
+
+## 29. Final zero convention and carry test alignment (2026-12-01)
+
+- Reconciled the implementation with the acceptance matrix's explicit `COUNT-07` rule: all-zero decimal strings such as `0.000` count as one significant zero, but retain the written decimal-place position (`decimalPlaces: 3`) for addition/subtraction.
+- Added paired carry fixtures: `9.996 + 0.000` -> `9.996`; `9.996 + 0.00` -> `10.00`.
+- Removed temporary precedence diagnostic console output from the test suite. Only assertions remain.
+- Exact-head CI remains the acceptance requirement.
