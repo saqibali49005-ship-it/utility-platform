@@ -78,9 +78,17 @@ assert.deepEqual(
 assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).precisionStatus, 'review-required');
 assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).reportedValue, null);
 assert.equal(parser.calculateWithClassroomPrecision('(8.12 / 2 - 6.5) * (2.920 + 1.11)', Decimal).precisionStatus, 'review-required');
-assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).precisionStatus, 'reportable-classroom-bound');
+assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).precisionStatus, 'review-required');
 assert.equal(parser.calculateWithClassroomPrecision('2.50 * 4.0', Decimal).reportedValue, '10');
 assert.equal(parser.calculateWithClassroomPrecision('1.255 + 1.35', Decimal).reportedValue, '2.60');
 assert.equal(parser.calculateWithClassroomPrecision('1.25 + 1.35', Decimal).reportedValue, '2.60');
 assert.equal(parser.calculateWithClassroomPrecision('(10.0 + 10.0) * 2.0', Decimal).reportedValue, '40.');
-assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).reportedValue, '18.0');
+assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).reportedValue, null);
+
+assert.equal(parser.calculateWithClassroomPrecision('(12.13 + 1.72) * 3.4', Decimal).precisionStatus, 'review-required');
+assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72', Decimal).reportedValue, '13.85');
+assert.equal(parser.calculateWithClassroomPrecision('1.255 + 1.35', Decimal).reportedValue, '2.60');
+assert.equal(parser.calculateWithClassroomPrecision('-1.255 + -1.35', Decimal).reportedValue, '-2.60');
+assert.equal(parser.calculateWithClassroomPrecision('9.996 + 0.000', Decimal).reportedValue, '10.00');
+assert.equal(parser.calculateWithClassroomPrecision('100.0 - 100.0', Decimal).precisionStatus, 'review-required');
+assert.equal(parser.calculateWithClassroomPrecision('1.20e3 * 2.0', Decimal).reportedValue, '2.4e+3');
