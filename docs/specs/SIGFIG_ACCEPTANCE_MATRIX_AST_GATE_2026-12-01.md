@@ -287,12 +287,18 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 ## 22. Precedence fixture final alignment (2026-12-01)
 
 - The test suite previously retained a stale second assertion expecting a null output for `12.13 + 1.72 * 3.4`, even after its status was corrected.
-- Under the implemented AST precedence, `1.72 * 3.4` is evaluated first, then the final addition is rounded to the limiting decimal place. The prototype expected display is therefore `18.0` (HALF_EVEN; raw value 17.978), with a decimal-place-bound status.
+- Under the implemented AST precedence, `1.72 * 3.4` is evaluated first, then the final addition is rounded to the limiting decimal place (two decimal places from `12.13`). The correct display is `17.98` (HALF_EVEN; raw value 17.978), with a decimal-place-bound status.
 - Parenthesized `(12.13 + 1.72) * 3.4` remains review-required because a place-bound addition feeds multiplication. This is a conservative prototype policy, not a general formal uncertainty result.
 - The next CI run is the acceptance point for this fixture correction. Earlier CI failures are historical and not overwritten.
 
 
 ## 23. Final formatting fixture adjustment (2026-12-01)
 
-- Decimal.js `toFixed(dp, rm)` pads zeros only to the specified decimal-place count. The expression `12.13 + 1.72 * 3.4` produces a raw value 17.978, and the least precise addition operand is 12.13 (two decimal places), so the output rounds to 17.98, not 18.0. The actual Decimal.js call in the expression result path was therefore expected to report `17.98` for a correctly functioning decimal-place formatter; previous tests incorrectly asserted `18.0` and then `18` during fixture iteration.
+- Decimal.js `toFixed(dp, rm)` pads zeros only to the specified decimal-place count. The expression `12.13 + 1.72 * 3.4` produces a raw value 17.978; since the limiting addition operand `12.13` has two decimal places, the correct output is `17.98`. The previous test assertions of `18.0` and `18` were incorrect.
 - Review note: the descriptor's decimalPlaces is derived from operands, not the number of significant figures. A correct formatter must keep two fractional places for this case. Confirm the test fixture before trusting the value.
+
+
+## 24. Final test precision correction (2026-12-01)
+
+- Corrected the precedence output assertion to `17.98`: multiplication first gives 5.848, then addition gives raw 17.978, and the addition decimal-place rule rounds to hundredths.
+- The spec now consistently records the same answer. No production UI behavior is changed; this is an isolated expression precision-trace test fixture.
