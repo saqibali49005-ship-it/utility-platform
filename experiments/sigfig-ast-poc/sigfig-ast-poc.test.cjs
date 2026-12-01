@@ -62,7 +62,7 @@ check('terminating division stays exact', () => {
 });
 check('repeating division remains a finite Decimal approximation', () => {
   const result = evaluateAst('1 / 7', binary('/', lit('1'), lit('7')));
-  assert.match(result.rawValue, /^0\.142857/);
+  assert.match(result.rawValue, /^0\\.142857/);
   assert.ok(result.rawValue.length > 30);
 });
 check('zero division is rejected', () => {
@@ -87,10 +87,25 @@ check('AST node count limit is enforced', () => {
   for (let i = 0; i < LIMITS.nodeCount; i++) tree = unary('-', tree);
   assert.throws(() => evaluateAst('synthetic tree', tree), /too many nodes/);
 });
-check('AST depth limit is enforced', () => {
+check('AST depth limit is enforced for operator args', () => {
   let tree = lit('1');
   for (let i = 0; i < LIMITS.depth; i++) tree = unary('-', tree);
   assert.throws(() => evaluateAst('synthetic tree', tree), /nested too deeply/);
+});
+check('AST depth limit is enforced through ParenthesisNode.content', () => {
+  let tree = lit('1');
+  for (let i = 0; i < LIMITS.depth; i++) tree = parens(tree);
+  assert.throws(() => evaluateAst('synthetic parentheses', tree), /nested too deeply/);
+});
+check('AST node count limit is enforced through ParenthesisNode.content', () => {
+  let tree = lit('1');
+  for (let i = 0; i < LIMITS.nodeCount; i++) tree = parens(tree);
+  assert.throws(() => evaluateAst('synthetic parentheses', tree), /too many nodes/);
+});
+check('cyclic ParenthesisNode is rejected', () => {
+  const tree = { type: 'ParenthesisNode' };
+  tree.content = tree;
+  assert.throws(() => evaluateAst('cycle', tree), /Cyclic expression tree/);
 });
 check('implicit multiplication is rejected', () => {
   const tree = binary('*', lit('2'), lit('3'));
@@ -104,12 +119,20 @@ check('function calls are rejected', () => {
   assert.throws(() => evaluateAst('sqrt(4)', { type: 'FunctionNode', name: 'sqrt', args: [lit('4')] }), /Unsupported expression node/);
 });
 check('power operator is deferred and rejected', () => {
-  assert.throws(() => evaluateAst('2 ^ 3', binary('^', lit('2'), lit('3'))), /Unsupported operator/);
+  const tree = binary('*', lit('2'), lit('3'));
+  tree.op = '^';
+  tree.fn = 'pow';
+  assert.throws(() => evaluateAst('2 ^ 3', tree), /Unsupported operator/);
 });
-check('mismatched operator metadata is rejected', () => {
+check('mismatched binary operator metadata is rejected', () => {
   const tree = binary('+', lit('1'), lit('2'));
   tree.fn = 'multiply';
   assert.throws(() => evaluateAst('1 + 2', tree), /metadata does not match/);
+});
+check('mismatched unary operator metadata is rejected', () => {
+  const tree = unary('-', lit('1'));
+  tree.fn = 'unaryPlus';
+  assert.throws(() => evaluateAst('-1', tree), /mismatched operator metadata/);
 });
 check('reused AST node is rejected', () => {
   const one = lit('1');
