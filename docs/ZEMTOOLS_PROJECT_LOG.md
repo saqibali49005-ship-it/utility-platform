@@ -6346,3 +6346,18 @@ User approved continuing the previously agreed full-history consolidation with �
 - Node tests and real `math.parse()` tests have not been executed in this environment; no test-pass claim. No package version is being guessed or silently added.
 - PR #143, `main`, production deployment, DNS, Cloudflare production settings and locked calculator pages remain untouched.
 - Next gate: introduce an experiment-only CI workflow with a pinned Math.js version and run adapter/unit suites against real parser ASTs. After that, decide whether source token mapping is safe or must be replaced by parser source-location-aware mapping. Precision/reporting convention remains a separate decision.
+
+
+## 2026-12-01 — Context7 parser-source verification and arithmetic reference checkpoint
+
+- Context7 located Math.js parser implementation and official unit tests. The parser source confirms chained `+` / `-` expressions are built by wrapping the accumulated left node and next right operand in a new binary OperatorNode. Chained `*` / `/` similarly wrap the accumulated node and next operand. Thus actual parser chains such as `1+2+3`, `20-5-3`, and `20/5/2` are nested left-associative binary nodes, not flat n-ary nodes. Official unit tests for Math.js v15.3.0 show `1+1+1` formats as `(1 + 1) + 1` and `1/2/3` as `(1 / 2) / 3`.
+- The adapter's defensive n-ary +/* normalization remains bounded, but authentic parser regression cases should assert left-nested binary structures for chained operations. N-ary handling must never regroup subtraction/division or reinterpret source order.
+- Context7 Decimal.js documentation confirms all arithmetic instance methods return a new Decimal and round each result to configured precision/rounding; this applies to plus, minus, times and dividedBy, not only division. `toSignificantDigits` remains a separate explicit formatting/rounding operation.
+- Wolfram independently evaluated fixture expressions:
+  - `(3 + 2) * 5 - 4 / 2 = 23`
+  - `10 / 3 = 3.333...` (repeating)
+  - `0.1 + 0.2 - 0.3 = 0`
+  - `1.5 * 2.0 + 3.0 / 4.0 = 3.75`
+- Wolfram SignificantDigits documentation also notes integer trailing-zero treatment is convention-dependent unless options such as `UseTrailingZeros` or `ExactNumber` are specified. Therefore original input strings must remain the source of sig-fig counts, and exact integer/count treatment must be an explicit product rule—not guessed from parsed numeric values.
+- Validation status unchanged: authentic Math.js parser tests have not yet been executed in Node/CI. Context7 documentation is source verification, not a test run. No pass claim.
+- PR #143 / main / production / DNS / Cloudflare production settings / locked calculators untouched.
