@@ -105,7 +105,7 @@ assert.equal(parser.calculateWithClassroomPrecision('(12.13 + 1.72) * 3.4', Deci
 assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72', Decimal).reportedValue, '13.85');
 assert.equal(parser.calculateWithClassroomPrecision('1.255 + 1.35', Decimal).reportedValue, '2.60');
 assert.equal(parser.calculateWithClassroomPrecision('-1.255 + -1.35', Decimal).reportedValue, '-2.60');
-assert.equal(parser.calculateWithClassroomPrecision('9.996 + 0.000', Decimal).reportedValue, '10.00');
+assert.equal(parser.calculateWithClassroomPrecision('9.996 + 0.00', Decimal).reportedValue, '10.0');
 assert.equal(parser.calculateWithClassroomPrecision('100.0 - 100.0', Decimal).precisionStatus, 'review-required');
 assert.equal(parser.calculateWithClassroomPrecision('1.20e3 * 2.0', Decimal).reportedValue, '2.4e+3');
 assert.equal(parser.calculateWithClassroomPrecision('1200 * 2.0', Decimal).precisionStatus, 'review-required');
