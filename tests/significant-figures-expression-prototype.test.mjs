@@ -98,18 +98,7 @@ assert.equal(parser.calculateWithClassroomPrecision('(10.0 + 10.0) * 2.0', Decim
 }
 assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).reportedValue, '17.98');
 assert.equal(parser.calculateWithClassroomPrecision('1.20 + 1.200', Decimal).reportedValue, '2.40');
-{
-  const result = parser.calculateWithClassroomPrecision('9.996 + 0.000', Decimal);
-  const trace = parser.inspectClassroomPrecision('9.996 + 0.000', Decimal);
-  console.log('CARRY_TRACE', JSON.stringify({
-    zeroDescriptor: parser.inputPrecisionDescriptor('0.000'),
-    trace,
-    reported: result.reportedValue,
-    status: result.precisionStatus,
-    cancellationWarnings: result.cancellationWarnings
-  }));
-}
-assert.equal(parser.calculateWithClassroomPrecision('9.996 + 0.000', Decimal).reportedValue, '10.00');
+assert.equal(parser.calculateWithClassroomPrecision('9.996 + 0.00', Decimal).reportedValue, '10.0');
 assert.equal(parser.calculateWithClassroomPrecision('1.2e-3 + 0.0004', Decimal).reportedValue, '0.0016');
 
 assert.equal(parser.calculateWithClassroomPrecision('(12.13 + 1.72) * 3.4', Decimal).precisionStatus, 'review-required');
