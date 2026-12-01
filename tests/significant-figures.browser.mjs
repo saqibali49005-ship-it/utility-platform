@@ -197,7 +197,11 @@ try {
     const desktopLabelDisplays = await page.locator('#batchResultRows .batch-mobile-label').evaluateAll(labels => labels.map(label => getComputedStyle(label).display));
     assert.ok(desktopLabelDisplays.length > 0);
     assert.ok(desktopLabelDisplays.every(display => display === 'none'), `Expected every mobile helper label to be hidden on desktop; got: ${desktopLabelDisplays.join(', ')}`);
-    assert.equal(await page.locator('#batchResultRows td::before').count(), 0);
+    const generatedLegacyLabels = await page.locator('#batchResultRows td').evaluateAll(cells =>
+      cells.map(cell => getComputedStyle(cell, '::before').content)
+        .filter(content => !['none', 'normal', '""'].includes(content))
+    );
+    assert.deepEqual(generatedLegacyLabels, []);
     assert.match(await page.locator('#batchSummary').innerText(), /6 lines checked: 3 valid · 2 invalid · 1 blank/i);
     assert.match(await page.locator('#batchLimitingNote').innerText(), /comparison only/i);
   });
