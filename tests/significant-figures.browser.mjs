@@ -197,9 +197,12 @@ try {
   });
 
   await check('Batch analysis stacks actual result rows and remains horizontally usable at 320px', async () => {
-    await page.setViewportSize({ width: 320, height: 800 });
+    await page.locator('#batchInput').fill('0.004560\\n12.30');
+    await page.locator('#batchTargetInput').fill('');
     await page.locator('#calculateBtn').click();
+    await page.setViewportSize({ width: 320, height: 800 });
     assert.equal(await page.evaluate(() => window.matchMedia('(max-width: 480px)').matches), true);
+    assert.equal(await page.locator('#batchRoundedHeader').isHidden(), true);
     const resultRow = page.locator('#batchResultRows tr').first();
     assert.equal(await resultRow.evaluate(row => getComputedStyle(row).display), 'grid');
     const inputCell = resultRow.locator('td').nth(1);
@@ -215,9 +218,9 @@ try {
       gridRow: getComputedStyle(cell).gridRow,
       label: getComputedStyle(cell, '::before').content
     })));
-    assert.deepEqual(resultCells.map(cell => cell.headers), ['batchHeaderInput','batchHeaderStatus','batchHeaderFigures','batchRoundedHeader']);
-    assert.deepEqual(resultCells.map(cell => cell.gridRow), ['2 / auto','3 / auto','4 / auto','5 / auto']);
-    assert.deepEqual(resultCells.map(cell => cell.label), ['"Input"','"Status"','"Significant figures"','"Rounded result"']);
+    assert.deepEqual(resultCells.map(cell => cell.headers), ['batchHeaderInput','batchHeaderStatus','batchHeaderFigures']);
+    assert.deepEqual(resultCells.map(cell => cell.gridRow), ['2 / auto','3 / auto','4 / auto']);
+    assert.deepEqual(resultCells.map(cell => cell.label), ['"Input"','"Status"','"Significant figures"']);
     const header = await page.locator('.batch-table thead').evaluate(el => ({
       display: getComputedStyle(el).display,
       position: getComputedStyle(el).position,
