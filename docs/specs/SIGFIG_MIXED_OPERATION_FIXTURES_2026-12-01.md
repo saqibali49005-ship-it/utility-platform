@@ -66,3 +66,23 @@ OpenStax documents ties-to-even. Existing standalone modes use HALF_UP, so do no
 5. Reject long input, excessive nesting/node count and exponent/resource abuse.
 6. Keep Math.js as parser only; implement own recursive evaluator over validated nodes; retain Decimal.js high-precision clone.
 7. Do not merge/deploy without full exact-head CI and manual desktop/mobile review.
+
+## Important distinction: classroom significant figures vs formal uncertainty propagation
+
+These fixtures target the *classroom significant-figures reporting convention*, not a full metrology uncertainty engine.
+
+- OpenStax Chemistry 2e describes significant-figure arithmetic as a way to report calculated results without implying more certainty than input measurements warrant. Addition/subtraction use decimal-place position; multiplication/division use significant-digit count; ties use round-to-even.
+- NIST TN 1297 defines formal combined standard uncertainty with the law of propagation of uncertainty: first-order sensitivity coefficients (partial derivatives), input standard uncertainties, and covariance terms. This is not equivalent to counting decimal places or taking a minimum significant-figure count.
+- Therefore the classroom engine must not claim it computes formal measurement uncertainty or statistically rigorous uncertainty propagation. A future formal mode would require explicit input uncertainty values/distributions, correlations/covariances, and assumptions beyond written decimal precision.
+
+Sources:
+- OpenStax: https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision
+- NIST TN 1297 Appendix A: https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty
+- NIST TN 1297 Section 5: https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty
+
+## Clarified implementation scope
+
+1. Phase A is a textbook significant-figures calculator. It follows a visible named convention for arithmetic and rounding, retains guard digits internally, and explains per-operation rules. It does not claim formal uncertainty analysis.
+2. Precision constraints at expression nodes are reporting metadata, not statistical uncertainty values. Do not transform a decimal-place cutoff into a standard deviation without an explicit distribution model.
+3. Cancellation cases need worked classroom references and a stated rule for how a limited-place intermediate constrains later multiplication/division. If published sources do not define that transformation consistently, surface a documented limitation rather than silently inventing one.
+4. Formal uncertainty propagation is a separate future feature requiring explicit uncertainty input and covariance assumptions. It is out of the current Top-3 parity scope unless competitors and product requirements justify it.
