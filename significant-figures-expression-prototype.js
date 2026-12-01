@@ -303,16 +303,14 @@ function calculateWithClassroomPrecision(source, DecimalCtor) {
     const rounded = raw.toSignificantDigits(descriptor.significantDigits, D.ROUND_HALF_EVEN);
     const exponential = rounded.toExponential(descriptor.significantDigits - 1, D.ROUND_HALF_EVEN);
     const exponent = Number(exponential.slice(exponential.indexOf('e') + 1));
-    const integerDigits = Math.floor(Math.log10(Math.abs(Number(raw.toString())))) + 1;
-    // Use exponential notation for integer magnitudes whose trailing zero
-    // significance would otherwise be ambiguous (e.g. 2400 at 2 SF).
-    reportedValue = exponent >= descriptor.significantDigits
+    const isIntegerMagnitude = raw.abs().comparedTo(1) >= 0 && raw.abs().equals(raw.abs().truncated());
+    // If fixed-point output would hide the precision in integer trailing
+    // zeros, retain the requested significant digits with exponential form.
+    reportedValue = isIntegerMagnitude && exponent >= descriptor.significantDigits
       ? exponential
-      : exponent < 0
-        ? exponential
-        : rounded.toString();
-    reportRule = 'Final answer rounded to the propagated minimum significant-figure bound using HALF_EVEN.';
-  } else if (outcome === 'place-bound-only') {
+      : rounded.toString();
+    reportRule = 'Final answer rounded to the propagated minimum significant-figure bound using HALF_EVEN; exponential notation preserves otherwise ambiguous integer trailing zeros.';
+else if (outcome === 'place-bound-only') {
     reportedValue = formatAtDecimalPlace(raw, descriptor.decimalPlaces, D.ROUND_HALF_EVEN);
     reportRule = 'Final answer rounded to the propagated decimal place using HALF_EVEN.';
   }
