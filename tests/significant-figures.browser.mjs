@@ -197,7 +197,7 @@ try {
   });
 
   await check('Batch analysis stacks actual result rows and remains horizontally usable at 320px', async () => {
-    await page.locator('#batchInput').fill('0.004560\\n12.30');
+    await page.locator('#batchInput').fill('0.004560\n12.30');
     await page.locator('#batchTargetInput').fill('');
     await page.locator('#calculateBtn').click();
     await page.setViewportSize({ width: 320, height: 800 });
