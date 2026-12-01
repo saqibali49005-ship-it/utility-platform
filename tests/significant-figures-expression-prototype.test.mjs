@@ -75,6 +75,18 @@ assert.deepEqual(
   })(),
   ['1.44', 'significant-figure-bound', 3, '1.44', 'reportable-classroom-bound']
 );
+{
+  const diagnostic = parser.calculateWithClassroomPrecision('100.0 - 99.9', Decimal);
+  console.log('CANCELLATION_DIAGNOSTIC', JSON.stringify({
+    precisionA: parser.inputPrecisionDescriptor('100.0'),
+    precisionB: parser.inputPrecisionDescriptor('99.9'),
+    rawValue: diagnostic.rawValue,
+    descriptor: diagnostic.descriptor,
+    trace: diagnostic.trace,
+    warnings: diagnostic.cancellationWarnings,
+    result: diagnostic.precisionStatus
+  }));
+}
 assert.equal(parser.calculateWithClassroomPrecision('100.0 - 99.9', Decimal).precisionStatus, 'review-required');
 assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).precisionStatus, 'review-required');
 assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).reportedValue, null);
