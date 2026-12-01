@@ -260,6 +260,21 @@ function formatAtDecimalPlace(value, decimalPlaces, roundingMode) {
   return value.div(scale).toDecimalPlaces(0, roundingMode).times(scale).toFixed(0);
 }
 
+
+function inspectClassroomPrecision(source, DecimalCtor) {
+  const parsed = parseExpressionToSafeAst(source);
+  const D = typeof DecimalCtor.clone === 'function'
+    ? DecimalCtor.clone({ precision: 210, rounding: DecimalCtor.ROUND_HALF_UP })
+    : DecimalCtor;
+  const evaluated = propagatePrecisionAst(parsed.ast, D);
+  return Object.freeze({
+    rawValue: evaluated.value.toString(),
+    descriptor: evaluated.descriptor,
+    trace: Object.freeze(evaluated.trace.map(item => Object.freeze(item))),
+    warnings: Object.freeze(evaluated.warnings)
+  });
+}
+
 function calculateWithClassroomPrecision(source, DecimalCtor) {
   const parsed = parseExpressionToSafeAst(source);
   const D = typeof DecimalCtor.clone === 'function'
@@ -304,4 +319,4 @@ function calculateRawExpression(source, DecimalCtor) {
   return Object.freeze({ ...evaluateSafeAst(parsed, DecimalCtor), stats: parsed.stats, ast: parsed.ast });
 }
 
-module.exports = Object.freeze({ LIMITS, tokenize, parseExpressionToSafeAst, evaluateSafeAst, calculateRawExpression, inputPrecisionDescriptor, propagatePrecisionAst, calculateWithClassroomPrecision });
+module.exports = Object.freeze({ LIMITS, tokenize, parseExpressionToSafeAst, evaluateSafeAst, calculateRawExpression, inputPrecisionDescriptor, propagatePrecisionAst, calculateWithClassroomPrecision, inspectClassroomPrecision });
