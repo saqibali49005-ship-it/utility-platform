@@ -176,3 +176,50 @@ The prototype is successful only if numeric raw outputs match Decimal.js string 
 - Mixed-expression significant-figure precision remains unresolved. The prototype always returns precisionStatus=unresolved and reportedValue=null; it is not wired into the user-facing calculator.
 - Decimal.js license discrepancy found for review: vendored file and separate MIT notice both state 2025 copyright. Verify original upstream LICENSE and package provenance before release; no license file altered.
 - Files added on this experiment branch only: significant-figures-expression-prototype.js and tests/significant-figures-expression-prototype.test.mjs. No changes to PR #143, main, calculator UI, production or locked pages.
+
+
+## 14. Mixed-operation precision policy adjudication (2026-12-01)
+
+### 14.1 Evidence-backed classroom convention
+- Pearson's mixed-operations guidance explicitly says to follow order of operations, apply the appropriate sig-fig/decimal-place rule at each step, carry extra digits through intermediate steps, and round only the final answer. This is the selected named classroom convention for a future mixed-expression mode.
+- OpenStax Chemistry 2e independently states the base rules: addition/subtraction uses the least number of decimal places; multiplication/division uses the fewest significant figures; ties are rounded to even. It explains that counted quantities and defined conversion factors are exact, whereas measured quantities carry uncertainty.
+- This supports a deterministic classroom mode, not a claim that significant-figure arithmetic is a complete formal uncertainty propagation method.
+
+### 14.2 Implementation interpretation
+- Parse the expression into an AST and preserve each input lexeme exactly (already done in the isolated prototype).
+- Evaluate the central/raw arithmetic using Decimal.js without intermediate rounding (the prototype's 210-digit precision context is only a computational working setting, not measurement precision).
+- During a separate precision-trace pass, apply each operation's classroom reporting constraint to a displayed/propagated precision descriptor:
+  - + / -: limit the result's decimal-place position to the least precise operand's decimal-place position.
+  - * /: limit the result's significant-figure count to the least-precise operand's count.
+  - Parentheses and operator precedence determine which operation's operands are combined first.
+- Keep guard digits in the underlying raw value for downstream arithmetic; do not replace raw central values with rounded display values. Report only once at the final expression boundary.
+- Important open technical question: when a + or - node creates an intermediate result that is later multiplied/divided, representing the decimal-place constraint as a reliable significant-figure bound can be ambiguous, especially with cancellation and a result near zero. The current evidence supports the educational stepwise convention and guard digits, but does not provide a sufficiently formal universal conversion rule for all such cases. Therefore the first mixed-operation feature must either:
+  1. use a documented deterministic descriptor propagation rule with explicit examples and warnings for cancellation-sensitive cases; or
+  2. reject/label ambiguous chains until a standards-backed interpretation is approved.
+- Do not infer a result uncertainty interval or standard uncertainty from significant-figure counts alone.
+
+### 14.3 Formal uncertainty is a separate feature
+- NIST TN 1297 Appendix A defines the law of propagation of uncertainty for Y=f(X1,...,XN). It requires input standard uncertainties, sensitivity coefficients (partial derivatives), and covariance terms. These are not derivable from a numeric string's significant-figure count alone.
+- Thus this calculator remains a classroom significant-figures tool. A future uncertainty propagation mode would need explicit uncertainty values/distributions and correlation assumptions; it must not be silently conflated with classroom sig-fig rules.
+
+### 14.4 Verified exact arithmetic fixtures
+Wolfram Language was run with exact rational operands, avoiding machine-float representation noise:
+| Expression | Exact result |
+|---|---:|
+| (8.12/2 - 6.5) * (2.920 + 1.11) | -24583/2500 = -9.8332 |
+| (12.11 - 12.0) * 3.42 | 1881/5000 = 0.3762 |
+| (100.0 - 99.9) * 2.50 | 1/4 = 0.25 |
+| (1.234 + 2.1) * 3.456 | 180036/15625 = 11.522304 |
+| (1.234 * 2.1) + 3.456 | 30237/5000 = 6.0474 |
+| 12.13 + 1.72 * 3.4 | 8989/500 = 17.978 |
+| (12.13 + 1.72) * 3.4 | 4709/100 = 47.09 |
+
+### 14.5 Source references
+- Pearson mixed-operations guidance: https://www.pearson.com/channels/intro-to-chemistry/study-guides/significant-figures-in-calculations-multiplication-division-addition
+- OpenStax Chemistry 2e 1.5: https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision
+- NIST TN 1297 Appendix A: https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty
+
+### 14.6 Gate outcome
+- Adopt Pearson's named "classroom stepwise / guard-digit convention" as the candidate mode for mixed expressions.
+- Do not label it as NIST uncertainty propagation or a universal physical uncertainty model.
+- Do not enable final mixed-expression output yet. The precision-descriptor propagation and cancellation fixtures must be coded and tested separately before any UI integration.
