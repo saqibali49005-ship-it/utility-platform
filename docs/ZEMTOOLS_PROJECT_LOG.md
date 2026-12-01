@@ -6257,3 +6257,61 @@ All four workflows were attached to exact PR head `5bd4bbbaf546cf906310812248063
 - PR #144 remains DRAFT / OPEN / UNMERGED. Do NOT approve, merge, mark ready, or deploy to production as a result of this audit.
 - No merge, source-code write, main-branch write, production deploy, DNS edit or production configuration change was made in this audit.
 - Next release-readiness work, before reconsidering PR status: (1) inspect preview visually on desktop and 320px mobile, (2) same-input benchmark against the three named competitor pages and authoritative classroom references, (3) review all 13 changed files and user-facing copy for claims/limits, (4) confirm noindex/robots and route behavior on the exact preview URL from a browser, (5) keep unresolved precision chains visibly conservative. Then return the findings for user approval.
+
+
+## 2026-12-01 — PR #144 follow-up checkpoint: exact-head CI, preview, benchmark and master-plan rule
+
+### User process instruction (persistent project rule)
+- User explicitly requires every meaningful change, test result, decision, and remaining task to be recorded in `docs/ZEMTOOLS_PROJECT_LOG.md` as part of the same work session, rather than relying on conversation memory or deferring the log update.
+- Operating rule from this checkpoint onward: inspect the canonical log before starting; after each meaningful implementation/configuration/research milestone, append a dated entry on the same working branch; verify the written entry; report the exact commit and what changed. Group closely related tiny edits into one atomic checkpoint entry, but do not leave a completed task undocumented.
+- Do not write to `main`, production, DNS or Cloudflare production settings without the user's explicit approval. Do not merge PR #144 or mark it ready based solely on automated CI success.
+
+### Canonical context verified before this update
+- Repository: `saqibali49005-ship-it/utility-platform`.
+- PR: https://github.com/saqibali49005-ship-it/utility-platform/pull/144
+- Title: `Draft: Significant Figures precision-trace prototype`.
+- Working branch: `experiment/sigfig-acceptance-matrix-2026-12-01`.
+- Exact head when this checkpoint began: `d7d28a0505d2b0932bc11739e23decd2ca74aac5`.
+- PR state at recheck: OPEN / DRAFT / UNMERGED; base main; 13 files; 7,275 additions / 103 deletions. The PR metadata description has stale CI wording from an earlier point in time; this checkpoint records the current workflow evidence. PR body was not changed.
+- Project log prior blob SHA before this update: `1d2dcb71c393f46b05551cee83b8be4c6f1f8741`.
+
+### Latest exact-head workflow results (head `d7d28a0505d2b0932bc11739e23decd2ca74aac5`)
+- Significant Figures expression prototype tests: run `46717920134`, completed success.
+- Significant Figures isolated tests: run `46717920561`, completed success.
+- Foundation Check: run `46717919863`, all jobs completed success, including static/catalog validation, engine unit regression, sitewide/navigation/accessibility browser tests, text/developer browser tests, calculator browser regression and final validation.
+- Cloudflare preview workflow: run `46717920181`, all jobs completed success. The sanitized Pages artifact was deployed to isolated branch preview; noindex safeguards and selected browser regression passed. The production `deploy` job was skipped.
+- The Cloudflare preview job log/steps show: isolated preview deployment success; noindex/robots safeguard check success; selected routes responded; browser regression against isolated preview success; preview URL shared on PR. Do not conflate these selected preview checks with manual human visual QA.
+- No current metadata proof of desktop/mobile visual review. Manual visual QA and same-input output comparison across all three competitor calculators remain open tasks.
+- No production deploy, merge, main branch write, DNS edit or production configuration change occurred.
+
+### Context7 Decimal.js confirmation
+- Official Context7 library ID resolved: `/mikemcl/decimal.js` (high source reputation).
+- Constructor `precision` is the maximum significant digits of arithmetic operation results, not the number of significant figures in a measured input.
+- `Decimal.clone({ precision, rounding })` produces an independent constructor configuration, useful for keeping arithmetic working precision separate from rounding/reporting modes.
+- `toSignificantDigits(sd, rm)` accepts explicit significant-digit count and rounding mode.
+- Decimal.js rounding constants: `ROUND_HALF_UP = 4` (nearest; exact tie away from zero), `ROUND_HALF_EVEN = 6` (nearest; exact tie to even neighbour).
+- `toFixed(dp, rm)` outputs exactly dp fractional digits and pads trailing zeroes as required. Display formatting must preserve intended measurement precision and must not be mistaken for the arithmetic precision setting.
+- Source: https://github.com/MikeMcl/decimal.js and https://mikemcl.github.io/decimal.js/ .
+
+### Wolfram exact rational arithmetic verification
+- Wolfram Language was explicitly given rational/integer expressions to avoid binary machine-float noise. Exact raw values:
+  - `(8.12/2 - 6.5)` = `-61/25` = `-2.44`.
+  - `(12.11 - 12.0) * 3.42` = `1881/5000` = `0.3762`.
+  - `(100.0 - 99.9) * 2.50` = `1/4` = `0.25`.
+  - `(1.234 + 2.1) * 3.456` = `180036/15625` = `11.522304`.
+  - `(1.234 * 2.1) + 3.456` = `30237/5000` = `6.0474`.
+  - `12.13 + 1.72 * 3.4` = `8989/500` = `17.978`.
+  - `(12.13 + 1.72) * 3.4` = `4709/100` = `47.09`.
+- These are raw exact arithmetic values, not final significant-figure reported results. Final output still depends on the explicit educational rounding/precision-trace policy. A prior direct floating-point Wolfram attempt produced machine precision artefacts; the exact rational route supersedes that noisy representation.
+- Wolfram Function Repository `SignificantDigits` documentation states nonzero digits and captive zeros count; leading/placeholding zeros do not; zeros right of the decimal and right of the final nonzero digit count; integer trailing zeroes are not significant by default unless options such as `UseTrailingZeros` or `ExactNumber` alter treatment. It accepts numeric strings.
+- Wolfram lexical checks from the previous audit produced: `0.000 -> 4`, `0.00 -> 3`, `0. -> 1`, `0 -> 1`, `0.0000 -> 5`, `0.004500 -> 4`, `1200 -> 2`, `1200. -> 4`, `1.20e3 -> 3`. However, common educational references do not consistently give an explicit all-zero decimal example. Therefore `0.000` remains a documented convention decision and must not be silently reclassified as universal doctrine. Existing acceptance matrix COUNT-07 says one significant zero by the chosen zero convention; reconcile that as a deliberate project convention or change only after explicit product/reference adjudication.
+- Wolfram WFR reference: https://resources.wolframcloud.com/FunctionRepository/resources/SignificantDigits/ .
+
+### Acceptance state and next tasks
+- Automated CI acceptance for current exact PR head is complete and successful. The isolated preview workflow is complete and successful, production deployment skipped.
+- Remaining release gates, NOT completed: (1) human visual inspection of actual preview on desktop and a narrow mobile viewport (including 320px); (2) same-input output comparison against SigFigsCalculator, OmniCalculator and Pearson; (3) final written policy for `0.000`, rounding mode and mixed multi-step cases; (4) review all 13 changed files and user-facing explanatory copy; (5) user review/explicit approval before PR readiness, merge or deployment.
+- Do not repeat successful exact-head CI research or re-run completed suites without new code changes or a clear regression reason. Reuse the test matrix and exact raw values above.
+- The preview/CI success is not product release authorization.
+
+### Files changed in this checkpoint
+- Only `docs/ZEMTOOLS_PROJECT_LOG.md` is updated in this commit, on the PR #144 feature branch. No calculator source, tests, workflow, spec, main, production or DNS was modified.
