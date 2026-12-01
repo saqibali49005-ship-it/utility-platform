@@ -212,6 +212,12 @@ function propagatePrecisionAst(node, Decimal) {
   };
 }
 
+
+
+function formatAtDecimalPlace(value, decimalPlaces, roundingMode) {
+  return value.toDecimalPlaces(decimalPlaces, roundingMode).toFixed(Math.max(0, decimalPlaces));
+}
+
 function calculateWithClassroomPrecision(source, DecimalCtor) {
   const parsed = parseExpressionToSafeAst(source);
   const D = typeof DecimalCtor.clone === 'function'
@@ -231,6 +237,9 @@ function calculateWithClassroomPrecision(source, DecimalCtor) {
   if (outcome === 'reportable-classroom-bound' && descriptor.significantDigits > 0) {
     reportedValue = raw.toSignificantDigits(descriptor.significantDigits, D.ROUND_HALF_EVEN).toString();
     reportRule = 'Final answer rounded to the propagated minimum significant-figure bound using HALF_EVEN.';
+  } else if (outcome === 'place-bound-only') {
+    reportedValue = formatAtDecimalPlace(raw, descriptor.decimalPlaces, D.ROUND_HALF_EVEN);
+    reportRule = 'Final answer rounded to the propagated decimal place using HALF_EVEN.';
   }
   return Object.freeze({
     rawValue: raw.toString(),
