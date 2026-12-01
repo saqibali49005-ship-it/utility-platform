@@ -311,3 +311,12 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - For negative decimal-place bounds, the prototype scales by the corresponding power of ten, rounds to integer places using HALF_EVEN and scales back. This avoids passing a negative place argument into Decimal.js APIs that reject negative decimalPlaces. Output remains integer notation; scientific-notation precision signaling for such cases still needs dedicated review.
 - Added formatting fixtures for `17.978 -> 17.98`, `2.4 -> 2.40`, carry to `10.00`, and exponent notation plus decimal addition.
 - Next exact-head prototype CI determines whether the formatting fix is correct end-to-end. Earlier CI failures remain historical.
+
+
+## 26. Addition/subtraction precision propagation defect (2026-12-01)
+
+- Exact precision-trace diagnostic showed the mixed precedence case `12.13 + 1.72 * 3.4` receiving a `decimalPlaces: 0` bound because `Math.min(2, null)` coerced `null` to zero. The multiplication result has a significant-figure descriptor and no decimal-place descriptor.
+- Addition/subtraction precision now ignores null decimal-place metadata when one operand came from multiplication/division. It uses the available decimal-place bound(s) only; if neither operand has one, the conservative fallback needs explicit tests.
+- The diagnostic logging helper remains only in the isolated prototype module for testability; temporary console output was removed from the acceptance test suite.
+- The formatter was not the root cause for the `17.978 -> 18` result. The upstream descriptor's decimalPlaces had been incorrectly set to 0. The formatter still uses Decimal.js `toFixed(dp, rm)` for nonnegative dp and scaled rounding for negative dp.
+- New exact-head CI must pass before the change can be considered stable.
