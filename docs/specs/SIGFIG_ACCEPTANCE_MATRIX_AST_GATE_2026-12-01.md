@@ -353,3 +353,11 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - Added tests for `100.0 * 2.0` -> `2.0e+2` and `9.96 * 10.0` -> `1.00e+2`, keeping trailing zeros explicit at the requested significant-figure count.
 - Context7 Decimal.js documentation confirms `toExponential(dp, rm)` outputs one digit before the decimal point and exactly `dp` fractional digits, with explicit rounding and zero padding.
 - Exact-head CI must verify this formatting branch and existing standalone modes remain untouched.
+
+
+## 31. Exponential output scope refinement (2026-12-01)
+
+- Exponential notation is required when an integer result's trailing zeros would otherwise conceal the significant-figure count (e.g. `2400` at 2 SF -> `2.4e+3`).
+- Ordinary fractional results such as `99.6` at 3 SF remain in standard decimal notation; unnecessary exponential notation is avoided.
+- The formatter now scopes exponential conversion to integer-magnitude outputs whose significant zero count would be ambiguous.
+- Exact-head CI must verify both integer-magnitude cases and ordinary fractional results.
