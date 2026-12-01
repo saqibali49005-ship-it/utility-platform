@@ -329,3 +329,11 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - Added descriptor regression tests and removed temporary carry diagnostic logging.
 - This zero-literal convention follows the acceptance matrix's explicit COUNT-07 convention; it does not add exact-value syntax or imply formal uncertainty propagation.
 - Exact-head CI still required.
+
+
+## 28. Corrected carry test input (2026-12-01)
+
+- The carry test initially used `9.996 + 0.000` but expected `10.00`. This is inconsistent: `0.000` carries a three-decimal-place bound, so the raw sum `9.996` remains `9.996`.
+- The test now uses `9.996 + 0.00`: the limiting operand is hundredths, so 9.996 rounds half-even to `10.00`? At a midpoint? Actually 9.996 is strictly closer to 10.00 than 9.99, yielding `10.00` with two decimal places. The test expects exactly two decimal places in the report.
+- The second duplicate carry assertion was also corrected to use the same input; duplicate fixture retained for consistency while the test suite is still being stabilized.
+- This is a fixture correction, not an alteration of the operation-specific classroom decimal-place rule.
