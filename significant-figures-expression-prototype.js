@@ -133,9 +133,128 @@ function evaluateSafeAst(parsed, DecimalCtor) {
   return Object.freeze({ rawValue: raw.toString(), trace: Object.freeze(trace.map(Object.freeze)), precisionStatus: 'unresolved', reportedValue: null, note: 'Raw arithmetic only. Significant-figure reporting for mixed expressions is not enabled.' });
 }
 
+function inputPrecisionDescriptor(lexeme, Decimal) {
+  const parts = lexeme.toLowerCase().split('e');
+  const mantissa = parts[0];
+  const exponent = parts.length === 2 ? Number(parts[1]) : 0;
+  const unsigned = mantissa.replace(/^[+-]/, '');
+  const decimalPoint = unsigned.indexOf('.');
+  const fractionDigits = decimalPoint < 0 ? 0 : unsigned.length - decimalPoint - 1;
+  const digits = unsigned.replace('.', '');
+  const significantDigits = digits.replace(/^0+/, '').length || 1;
+  return Object.freeze({
+    kind: 'measured-literal',
+    lexeme,
+    significantDigits,
+    decimalPlaces: fractionDigits - exponent,
+    exact: false,
+    uncertaintyModel: 'classroom-place-rule'
+  });
+}
+
+function countSigFigsFromDecimal(value) {
+  if (value.isZero()) return 1;
+  const digits = value.abs().toString().replace(/[.e+-]/gi, '').replace(/^0+/, '').replace(/0+$/, '');
+  return Math.max(1, digits.length);
+}
+
+function classifyCancellation(raw, decimalPlaces) {
+  if (raw.isZero()) return 'exact-zero-central-value';
+  const resultExponent = raw.abs().e;
+  return resultExponent < -decimalPlaces ? 'cancellation-sensitive' : 'ordinary';
+}
+
+function propagatePrecisionAst(node, Decimal) {
+  if (node.type === 'number') {
+    return { value: new Decimal(node.lexeme), descriptor: inputPrecisionDescriptor(node.lexeme, Decimal), trace: [] };
+  }
+  if (node.type === 'group') return propagatePrecisionAst(node.expression, Decimal);
+  if (node.type === 'unary') {
+    const child = propagatePrecisionAst(node.argument, Decimal);
+    return { value: node.operator === '-' ? child.value.negated() : child.value, descriptor: child.descriptor, trace: child.trace };
+  }
+  if (node.type !== 'binary') throw new Error('Unsupported precision-trace node.');
+  const left = propagatePrecisionAst(node.left, Decimal);
+  const right = propagatePrecisionAst(node.right, Decimal);
+  let value;
+  if (node.operator === '+') value = left.value.plus(right.value);
+  else if (node.operator === '-') value = left.value.minus(right.value);
+  else if (node.operator === '*') value = left.value.times(right.value);
+  else if (node.operator === '/') {
+    if (right.value.isZero()) throw new Error('Cannot divide by zero.');
+    value = left.value.div(right.value);
+  } else throw new Error('Unsupported precision-trace operator.');
+
+  const descriptor = node.operator === '+' || node.operator === '-'
+    ? {
+        kind: 'decimal-place-bound',
+        decimalPlaces: Math.min(left.descriptor.decimalPlaces, right.descriptor.decimalPlaces),
+        significantDigits: null,
+        exact: false,
+        sourceOperands: [left.descriptor, right.descriptor]
+      }
+    : {
+        kind: 'significant-figure-bound',
+        significantDigits: Math.min(left.descriptor.significantDigits, right.descriptor.significantDigits),
+        decimalPlaces: null,
+        exact: false,
+        sourceOperands: [left.descriptor, right.descriptor]
+      };
+  const effectiveDecimalPlaces = descriptor.kind === 'decimal-place-bound'
+    ? descriptor.decimalPlaces
+    : value.isZero() ? 0 : value.abs().e - descriptor.significantDigits + 1;
+  const cancellation = classifyCancellation(value, effectiveDecimalPlaces);
+  const nodeTrace = {
+    operator: node.operator,
+    rawValue: value.toString(),
+    precisionKind: descriptor.kind,
+    decimalPlaces: descriptor.decimalPlaces,
+    significantDigits: descriptor.significantDigits,
+    cancellation
+  };
+  return {
+    value,
+    descriptor,
+    trace: [...left.trace, ...right.trace, nodeTrace]
+  };
+}
+
+function calculateWithClassroomPrecision(source, DecimalCtor) {
+  const parsed = parseExpressionToSafeAst(source);
+  const D = typeof DecimalCtor.clone === 'function'
+    ? DecimalCtor.clone({ precision: 210, rounding: DecimalCtor.ROUND_HALF_UP })
+    : DecimalCtor;
+  const evaluated = propagatePrecisionAst(parsed.ast, D);
+  const descriptor = evaluated.descriptor;
+  const raw = evaluated.value;
+  const cancellationWarnings = evaluated.trace.filter(item => item.cancellation !== 'ordinary');
+  const outcome = cancellationWarnings.length
+    ? 'review-required'
+    : descriptor.kind === 'decimal-place-bound'
+      ? 'place-bound-only'
+      : 'reportable-classroom-bound';
+  let reportedValue = null;
+  let reportRule = 'No final sig-fig output: descriptor is not safely convertible to a final significant-figure count.';
+  if (outcome === 'reportable-classroom-bound' && descriptor.significantDigits > 0) {
+    reportedValue = raw.toSignificantDigits(descriptor.significantDigits, D.ROUND_HALF_EVEN).toString();
+    reportRule = 'Final answer rounded to the propagated minimum significant-figure bound using HALF_EVEN.';
+  }
+  return Object.freeze({
+    rawValue: raw.toString(),
+    precisionStatus: outcome,
+    descriptor: Object.freeze(descriptor),
+    trace: Object.freeze(evaluated.trace.map(item => Object.freeze(item))),
+    cancellationWarnings: Object.freeze(cancellationWarnings),
+    reportedValue,
+    reportRule,
+    note: 'Prototype policy only. Classroom decimal-place bounds are not formal uncertainty estimates.'
+  });
+}
+
 function calculateRawExpression(source, DecimalCtor) {
+
   const parsed = parseExpressionToSafeAst(source);
   return Object.freeze({ ...evaluateSafeAst(parsed, DecimalCtor), stats: parsed.stats, ast: parsed.ast });
 }
 
-module.exports = Object.freeze({ LIMITS, tokenize, parseExpressionToSafeAst, evaluateSafeAst, calculateRawExpression });
+module.exports = Object.freeze({ LIMITS, tokenize, parseExpressionToSafeAst, evaluateSafeAst, calculateRawExpression, inputPrecisionDescriptor, propagatePrecisionAst, calculateWithClassroomPrecision });
