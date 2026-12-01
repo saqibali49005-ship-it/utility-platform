@@ -6252,3 +6252,22 @@ User approved continuing the previously agreed full-history consolidation with â
 - Test execution status: not yet executed in Node runtime because this session has GitHub connector access but no repository checkout/runtime execution route. Do not claim tests pass. Code review found a likely adapter nuance: Math.js ConstantNode exposes parsed value, not an assured original raw literal lexeme. Before adapter implementation, verify source-position extraction or choose a source-preserving tokenizer/adapter so trailing zeros and exact input precision do not get lost. Also verify actual Math.js ParenthesisNode behavior and AST shape with pinned package.
 - Next checkpoint: obtain a local/CI execution route on the experiment branch, run the synthetic harness, fix any defects, then wire a pinned Math.js parser adapter that recovers raw numeric token lexemes from source spans. Add AST depth/node checks before recursive evaluation and test hostile/malformed input. Do not integrate into PR #143 until actual parsed-AST tests pass and classroom precision propagation policy is finalized.
 - Latest doc spec update follows this project-log checkpoint. PR #143 remains open/draft/unmerged at feature head 1b246b5c32327ac75d598cf24b9ac9a774b6481a; its exact-head CI remains the previous green result. This AST PoC is a separate experiment.
+
+
+## 2026-12-01 â€” AST proof-of-concept hardening checkpoint (ParenthesisNode traversal)
+
+- Re-verified current Context7 documentation for Math.js and Decimal.js before changing the isolated experiment.
+- Math.js docs confirm that `ParenthesisNode` stores its child at `.content`, while `OperatorNode` stores children in `.args`; the previous shape preflight only traversed `.args`. This left parenthesized depth/node-count checks incomplete.
+- Math.js docs also confirm `OperatorNode` metadata uses function names such as `unaryMinus`, `unaryPlus`, `add`, `subtract`, `multiply`, and `divide`. The evaluator now requires exact metadata matches for unary and binary approved operations.
+- Updated only:
+  - `experiments/sigfig-ast-poc/sigfig-ast-poc.cjs`
+  - `experiments/sigfig-ast-poc/sigfig-ast-poc.test.cjs`
+  on branch `experiment/sigfig-ast-parser-poc-2026-12-01`.
+- Added bounded traversal for explicit allowlisted AST node types, with `ParenthesisNode.content` included in cycle, repeated-node, depth, and total-node checks. Unknown node types are rejected at the preflight boundary; arbitrary node properties are not traversed.
+- Added regression tests for deeply/numerously nested parenthesis wrappers, cyclic ParenthesisNode, and mismatched unary metadata.
+- Reconfirmed literal-source risk: Math.js `ConstantNode` holds parsed value and AST stringification is not byte-for-byte original source. No parser adapter has been integrated. Original numeric lexemes (including trailing zeros/exponent spelling) must be preserved from source positions/tokenization, not reconstructed from `ConstantNode.value` or `toString()`.
+- Decimal.js docs confirm clone precision controls arithmetic result precision (division included) and `toSignificantDigits`/`toPrecision` perform explicit requested significant-digit rounding. The 210-digit clone remains a guard-digit arithmetic prototype; it does not itself implement operation-specific significant-figure propagation or establish formal uncertainty propagation.
+- Validation status: source/test edits committed; execution remains **not run** because this environment cannot resolve github.com for a local checkout and repository connector cannot execute Node. No claim of passing tests. CI must execute this experiment's tests before it can be considered validated.
+- Wolfram provided no specific classroom significant-figure multi-step convention result through its context lookup. Exact-rational arithmetic remains the independent numerical oracle for chosen expression fixtures; precision/significant-figure policy needs explicit source-backed decision and tests.
+- Boundaries preserved: PR #143 unchanged; `main`, production deployment, DNS, Cloudflare production settings, live calculator, and locked Wire Size / Time / Business Hours calculators untouched.
+- Next gates: test a real pinned Math.js parser on authentic ASTs; design a lossless literal/source-span mapping; execute all experiment tests in CI or a reachable Node environment; document the multi-step rounding convention before considering any calculator integration.
