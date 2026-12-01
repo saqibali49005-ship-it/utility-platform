@@ -6361,3 +6361,19 @@ User approved continuing the previously agreed full-history consolidation with �
 - Wolfram SignificantDigits documentation also notes integer trailing-zero treatment is convention-dependent unless options such as `UseTrailingZeros` or `ExactNumber` are specified. Therefore original input strings must remain the source of sig-fig counts, and exact integer/count treatment must be an explicit product rule—not guessed from parsed numeric values.
 - Validation status unchanged: authentic Math.js parser tests have not yet been executed in Node/CI. Context7 documentation is source verification, not a test run. No pass claim.
 - PR #143 / main / production / DNS / Cloudflare production settings / locked calculators untouched.
+
+
+## 2026-12-01 — Latest Context7/Wolfram validation checkpoint
+
+- Context7 verified Math.js parser source and tests: chained addition/subtraction and multiplication/division are built as nested left-associative **binary** OperatorNodes. Official Math.js v15.3.0 unit tests document the formatting of `1+1+1` as `(1 + 1) + 1` and `1/2/3` as `(1 / 2) / 3`. The production adapter should preserve these binary nodes exactly; defensive n-ary normalization is not the primary parser path.
+- Context7 verified Decimal.js: precision and rounding affect every arithmetic result; each operation returns a new Decimal rounded to configured precision. `toSignificantDigits` is a separate explicit rounding operation. The current 210-digit clone is finite working precision, not exact rational math, and cancellation-sensitive chains still need tests.
+- Wolfram supplied additional reference fixtures:
+  - `(3 + 2) * 5 - 4 / 2 = 23`
+  - `10.0 / 3.0 = 10/3 = 3.333...`
+  - `0.1 + 0.2 - 0.3 = 0`
+  - `1.5 * 2.0 + 3.0 / 4.0 = 15/4 = 3.75`
+- Wolfram SignificantDigits documentation confirms integer trailing-zero treatment depends on explicit options/conventions; trailing zeroes in input strings should be counted lexically, and exact counted quantities must be identified by an explicit product rule rather than inferred from their numeric type.
+- Branch audit: current adapter, adapter test, AST evaluator, project log and technical spec were all fetched successfully from `experiment/sigfig-ast-parser-poc-2026-12-01`. Current adapter blob `cc3e12f94a73e1a3eda27653e995f2c0f1d3c6a0`; adapter test blob `090b14c64cb5cea25880c844cb264393ddb13da8`.
+- No source code was changed in this checkpoint because the next integration gate cannot be responsibly closed without a pinned actual Math.js dependency and an executable Node test runtime. Context7 documentation is not a substitute for running tests.
+- Validation remains **pending**: no Node unit test or authentic Math.js parse test was executed. No pass claim.
+- PR #143 / `main` / production / DNS / Cloudflare production settings / locked calculators remain untouched.
