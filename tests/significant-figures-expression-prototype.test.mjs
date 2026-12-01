@@ -160,3 +160,9 @@ assert.equal(parser.calculateWithClassroomPrecision('1200 * 2.0', Decimal).preci
 
 /* A significant-figure result ending in integer zeroes keeps its precision visible. */
 assert.equal(parser.calculateWithClassroomPrecision('2.50 * 4.0', Decimal).reportedValue, '1.0e+1');
+/* Place-bound results preserve precision when integer trailing zeroes would be ambiguous. */
+assert.equal(parser.calculateWithClassroomPrecision('19 + 1', Decimal).reportedValue, '2.0e+1');
+assert.equal(parser.calculateWithClassroomPrecision('-19 + -1', Decimal).reportedValue, '-2.0e+1');
+assert.equal(parser.calculateWithClassroomPrecision('1.2e3 + 2.0e2', Decimal).reportedValue, '1.4e+3');
+assert.equal(parser.calculateWithClassroomPrecision('999 + 1', Decimal).reportedValue, '1.00e+3');
+assert.equal(parser.calculateWithClassroomPrecision('1234 + 0', Decimal).reportedValue, '1234');
