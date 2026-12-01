@@ -41,3 +41,20 @@ assert.equal(parser.calculateRawExpression('(1 + 2) * 3', Decimal).rawValue, '9'
 assert.equal(parser.calculateRawExpression('1 - 2 - 3', Decimal).rawValue, '-4');
 assert.equal(parser.calculateRawExpression('1 + -2', Decimal).rawValue, '-1');
 console.log('Significant-figures expression parser prototype checks: passed.');
+
+
+/* The prototype is raw arithmetic only: do not mistake these values for rounded reports. */
+for (const [expression, raw] of [
+  ['(8.12 / 2 - 6.5) * (2.920 + 1.11)', '-9.8332'],
+  ['(12.11 - 12.0) * 3.42', '0.3762'],
+  ['(100.0 - 99.9) * 2.50', '0.25'],
+  ['(1.234 + 2.1) * 3.456', '11.522304'],
+  ['(1.234 * 2.1) + 3.456', '6.0474'],
+  ['12.13 + 1.72 * 3.4', '17.978'],
+  ['(12.13 + 1.72) * 3.4', '47.09']
+]) {
+  const result = parser.calculateRawExpression(expression, Decimal);
+  assert.equal(result.rawValue, raw, expression);
+  assert.equal(result.precisionStatus, 'unresolved');
+  assert.equal(result.reportedValue, null);
+}
