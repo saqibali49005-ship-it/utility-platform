@@ -6326,3 +6326,23 @@ User approved continuing the previously agreed full-history consolidation with â
 - Wolfram raw references reconfirmed: `(3.45 + 7.20) / (2.0 * 9.0) = 0.591666...`; `1/7` repeats and `1/8 = 0.125`. These are numerical fixtures only, not endorsement of any multi-step rounding convention.
 - Validation status remains **pending**: no Node tests have been executed in this environment. No pass claim. Do not integrate into the live calculator or PR #143 until a pinned Math.js parser integration test and experiment CI pass.
 - PR #143, `main`, production deploy, DNS, Cloudflare production configuration, and locked Wire Size / Time / Business Hours pages remain untouched.
+
+
+## 2026-12-01 â€” Math.js and Decimal.js compatibility review checkpoint
+
+- Context7 re-confirmed Math.js `OperatorNode(op, fn, args, implicit)` and its variadic operator support. Math.js HISTORY records that `OperatorNode` support for more than two arguments and variadic `add` / `multiply` has existed since 3.8.0. The adapter normalizes n-ary `+` and `*` into left-associated binary nodes, while refusing n-ary subtraction and division.
+- The current scanner source was fetched and reviewed; the source now contains the intended JavaScript regex literals `/\d/` and `/\s/`, so the earlier double-escaping issue is corrected in the branch. The adapter test file contains 20 check blocks (authored, not executed).
+- Context7 confirms Decimal.js precision is the maximum number of significant digits in operation results. Operations return values rounded to the configured precision; division is always rounded to that precision. Thus the prototype's 210-digit precision is a bounded approximation/guard-digit choice. It is not exact rational arithmetic and cannot promise correct final rounding for every arbitrarily ill-conditioned expression or severe cancellation.
+- Wolfram exact/raw fixture baselines:
+  - `12 + 3*5 = 27`
+  - `12 + 3*5 - 4 = 23`
+  - `(12+3)*5 = 75`
+  - `20-5-3 = 12` (left associative)
+  - `20/5/2 = 2` (left associative)
+  - `20/(5/2) = 8`
+  - `12.3*10^-3 = 0.0123`
+  - `1/7` is repeating; `1/8 = 0.125`
+- Important unresolved issue: source token binding still matches numeric lexemes to AST ConstantNodes in traversal order. Context7 describes traversal but does not provide a version-pinned proof for every supported parse case. This must be tested against an exact pinned Math.js release. The adapter must fail closed if actual traversal order or node grouping does not correspond to source token order.
+- Node tests and real `math.parse()` tests have not been executed in this environment; no test-pass claim. No package version is being guessed or silently added.
+- PR #143, `main`, production deployment, DNS, Cloudflare production settings and locked calculator pages remain untouched.
+- Next gate: introduce an experiment-only CI workflow with a pinned Math.js version and run adapter/unit suites against real parser ASTs. After that, decide whether source token mapping is safe or must be replaced by parser source-location-aware mapping. Precision/reporting convention remains a separate decision.
