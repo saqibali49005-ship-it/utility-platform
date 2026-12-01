@@ -300,3 +300,12 @@ Wolfram reference fixtures: `(3+2)*5-4/2=23`; `10/3=3.333...`; `0.1+0.2-0.3=0`; 
 Wolfram's SignificantDigits documentation treats trailing zeroes in integer values as convention/option-dependent. Therefore source lexemes are authoritative for measured input values, and exact count/defined conversion factors need explicit metadata or user-facing rules.
 
 **Gate not closed:** no real Math.js parser dependency is pinned and no Node tests have run. Do not merge or integrate until a pinned parser test harness proves AST structure, token mapping, all accepted/rejected input cases, and raw Decimal result fixtures.
+
+
+## Numerical stability and parser pin candidate (2026-12-01)
+
+Context7 parser source/test evidence references Math.js v15.3.0 and confirms left-associative nested binary ASTs for chained arithmetic. Use `mathjs@15.3.0` as an experiment-only pin candidate for the next real-parser CI gate; do not treat this as already pinned or validated. Repo's vendored Decimal.js is 10.6.0, which matches Context7's current package identity.
+
+Decimal.js rounds every arithmetic result to its configured significant-digit precision and rounding mode. Its documented maximum precision is 1024; the existing 210-digit clone is finite working precision and is not exact rational math. A cancellation-sensitive regression is mandatory: direct decimal-string evaluation of `0.1 + 0.2 - 0.3` should yield exact Decimal zero, while binary JS Number arithmetic can leave a residual around (5.55\times10^{-17}). Never coerce raw numeric lexemes through JavaScript Number before constructing Decimal.
+
+Wolfram fixture values: `(3+2)*5-4/2=23`; `10/3) repeats; `1/3+2/7=13/21); `(1.20*10^3)+(3.00*10^2)=1500`. These are raw-value checks, not final sig-fig reporting rules. Trailing-zero significance and exact-count treatment remain explicit policy choices.
