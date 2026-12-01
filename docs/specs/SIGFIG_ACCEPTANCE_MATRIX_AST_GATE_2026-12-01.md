@@ -302,3 +302,12 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 
 - Corrected the precedence output assertion to `17.98`: multiplication first gives 5.848, then addition gives raw 17.978, and the addition decimal-place rule rounds to hundredths.
 - The spec now consistently records the same answer. No production UI behavior is changed; this is an isolated expression precision-trace test fixture.
+
+
+## 25. Decimal-place formatter implementation correction (2026-12-01)
+
+- The CI output `18` for a two-decimal-place addition showed that the prior formatter's intermediate `toDecimalPlaces()` call had removed requested fractional scale before `toFixed()` formatting was applied in this execution path.
+- Updated the formatter to call Decimal.js `toFixed(decimalPlaces, roundingMode)` directly for nonnegative decimal-place bounds. This API both rounds and emits exactly the requested fractional digit count.
+- For negative decimal-place bounds, the prototype scales by the corresponding power of ten, rounds to integer places using HALF_EVEN and scales back. This avoids passing a negative place argument into Decimal.js APIs that reject negative decimalPlaces. Output remains integer notation; scientific-notation precision signaling for such cases still needs dedicated review.
+- Added formatting fixtures for `17.978 -> 17.98`, `2.4 -> 2.40`, carry to `10.00`, and exponent notation plus decimal addition.
+- Next exact-head prototype CI determines whether the formatting fix is correct end-to-end. Earlier CI failures remain historical.
