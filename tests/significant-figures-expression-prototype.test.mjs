@@ -96,6 +96,10 @@ assert.equal(parser.calculateWithClassroomPrecision('(10.0 + 10.0) * 2.0', Decim
     status: diagnostic.precisionStatus
   }));
 }
+{
+  const trace = parser.inspectClassroomPrecision('12.13 + 1.72 * 3.4', Decimal);
+  console.log('PRECISION_TRACE', JSON.stringify(trace));
+}
 assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).reportedValue, '17.98');
 assert.equal(parser.calculateWithClassroomPrecision('1.20 + 1.200', Decimal).reportedValue, '2.40');
 assert.equal(parser.calculateWithClassroomPrecision('9.996 + 0.000', Decimal).reportedValue, '10.00');
