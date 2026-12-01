@@ -66,7 +66,7 @@ assert.deepEqual(
     const a = parser.calculateWithClassroomPrecision('1.20 + 1.200', Decimal);
     return [a.rawValue, a.descriptor.kind, a.descriptor.decimalPlaces, a.reportedValue, a.precisionStatus];
   })(),
-  ['2.4', 'decimal-place-bound', 2, null, 'place-bound-only']
+  ['2.4', 'decimal-place-bound', 2, '2.40', 'place-bound-only']
 );
 assert.deepEqual(
   (() => {
@@ -80,4 +80,6 @@ assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Dec
 assert.equal(parser.calculateWithClassroomPrecision('(8.12 / 2 - 6.5) * (2.920 + 1.11)', Decimal).precisionStatus, 'review-required');
 assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).precisionStatus, 'reportable-classroom-bound');
 assert.equal(parser.calculateWithClassroomPrecision('2.50 * 4.0', Decimal).reportedValue, '10');
-assert.equal(parser.calculateWithClassroomPrecision('1.25 + 1.35', Decimal).reportedValue, null);
+assert.equal(parser.calculateWithClassroomPrecision('1.25 + 1.35', Decimal).reportedValue, '2.60');
+assert.equal(parser.calculateWithClassroomPrecision('(10.0 + 10.0) * 2.0', Decimal).reportedValue, '40.');
+assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).reportedValue, '18.0');
