@@ -219,3 +219,16 @@ Therefore an evaluator's shape preflight must explicitly traverse `ParenthesisNo
 **Non-negotiable literal rule:** significant-figure counts must use the exact source lexeme as entered, not a formatted AST value. Trailing zeroes and exponent spelling cannot be assumed recoverable from `ConstantNode.value` or AST stringification. A real parser adapter must provide a tested mapping from ConstantNodes to original source spans/token lexemes, and fail closed if a mapping is ambiguous.
 
 Decimal.js clone precision affects arithmetic result precision, including division; explicit output significant-digit rounding can be performed with `toSignificantDigits` or `toPrecision`. Retaining guard digits is not equivalent to defining a classroom significant-figure convention. That policy remains a separate product/math decision and must be declared and tested before integration.
+
+
+## Source-token binding proof-of-concept (2026-12-01)
+
+Math.js documentation describes `ConstantNode` as holding a parsed `value`, and its history notes that literal string storage was removed. The documented general Node properties do not define a source range/offset API. Therefore the implementation must not assume `node.range`, `node.loc`, `node.raw`, or `node.toString()` preserve exact user-entered numeric text.
+
+An experiment-only adapter now scans the original expression for numeric lexemes (preserving forms such as `1.200`, `.0500`, `1200.`, and `1.20e+03`) and binds them to approved ConstantNodes in traversal order. It rejects non-numeric source tokens, unsupported AST types and implicit multiplication before the custom Decimal evaluator runs.
+
+This is not approved for production until a pinned real Math.js version proves, with automated tests, that ConstantNode traversal order maps exactly to source numeric token order for the complete accepted/rejected grammar, including unary signs, grouping, scientific notation and parser error cases. If any ambiguity exists, fail closed or replace this mapping with a source-position-aware tokenizer.
+
+Math.js syntax docs also highlight special implicit-multiplication precedence behavior. Because implicit multiplication is outside the supported grammar, all implicit OperatorNodes and source tokens beyond digits/decimal/exponent, whitespace, `+ - * / ( )` must be rejected.
+
+The adapter never calls Math.js compile/evaluate and never uses `eval` or `new Function`. It parses to AST and applies the existing custom Decimal arithmetic evaluator only after the restricted shape and token checks.
