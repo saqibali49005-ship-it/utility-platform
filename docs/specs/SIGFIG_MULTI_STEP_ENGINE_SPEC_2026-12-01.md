@@ -232,3 +232,12 @@ This is not approved for production until a pinned real Math.js version proves, 
 Math.js syntax docs also highlight special implicit-multiplication precedence behavior. Because implicit multiplication is outside the supported grammar, all implicit OperatorNodes and source tokens beyond digits/decimal/exponent, whitespace, `+ - * / ( )` must be rejected.
 
 The adapter never calls Math.js compile/evaluate and never uses `eval` or `new Function`. It parses to AST and applies the existing custom Decimal arithmetic evaluator only after the restricted shape and token checks.
+
+
+## Adapter compatibility hardening — variadic Math.js operators (2026-12-01)
+
+The adapter scanner must treat unary signs separately from number lexemes: for `-1.2e-3`, the number token is `1.2e-3` and the unary operator is `-`. Exponent signs remain inside the lexeme. Malformed exponents and identifier suffixes must be rejected rather than partially parsed.
+
+Math.js operator/function documentation identifies variadic `add` and `multiply` equivalents. The experiment adapter therefore normalizes n-ary `+` and `*` into an explicit left-associated binary AST after validating the function metadata. It does not regroup n-ary subtraction or division, which would change arithmetic semantics; those are rejected until actual-parser tests establish the parser's tree form.
+
+This remains a prototype. The adapter's source-order token binding is not accepted as production-safe until it is tested against an exact pinned Math.js release and a broad parser corpus. A synthetic AST does not prove actual Math.js output.
