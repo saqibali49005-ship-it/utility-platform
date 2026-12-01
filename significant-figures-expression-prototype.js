@@ -141,9 +141,11 @@ function inputPrecisionDescriptor(lexeme) {
   const decimalPoint = unsigned.indexOf('.');
   const fractionDigits = decimalPoint < 0 ? 0 : unsigned.length - decimalPoint - 1;
   const digits = unsigned.replace('.', '');
-  const significantDigits = digits.replace(/^0+/, '').length || 1;
   const hasExponent = parts.length === 2;
   const hasDecimalPoint = decimalPoint >= 0;
+  const nonLeadingDigits = digits.replace(/^0+/, '');
+  const significantDigits = nonLeadingDigits.length
+    || (hasDecimalPoint ? digits.length : 1);
   const ambiguousIntegerTrailingZeros = !hasDecimalPoint && !hasExponent && /^[0-9]+0+$/.test(unsigned);
   return Object.freeze({
     kind: ambiguousIntegerTrailingZeros ? 'ambiguous-measured-literal' : 'measured-literal',
