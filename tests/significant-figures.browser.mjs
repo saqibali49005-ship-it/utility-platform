@@ -157,7 +157,23 @@ try {
     await page.locator('#calculateBtn').click();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     assert.equal(overflow, false);
+    const reportProblemButton = page.locator('#reportProblemBtn');
+    assert.equal(await reportProblemButton.count(), 1);
+    assert.equal(await reportProblemButton.evaluate(el => getComputedStyle(el).position), 'static');
+    const reportOverlap = await page.evaluate(() => {
+      const button = document.querySelector('#reportProblemBtn')?.getBoundingClientRect();
+      const targets = [
+        document.querySelector('.mode-grid')?.getBoundingClientRect(),
+        ...Array.from(document.querySelectorAll('#batchResultRows tr')).map(row => row.getBoundingClientRect())
+      ].filter(Boolean);
+      return Boolean(button && targets.some(rect =>
+        button.left < rect.right && button.right > rect.left &&
+        button.top < rect.bottom && button.bottom > rect.top
+      ));
+    });
+    assert.equal(reportOverlap, false);
     await page.setViewportSize({ width: 1365, height: 900 });
+    assert.equal(await reportProblemButton.evaluate(el => getComputedStyle(el).position), 'fixed');
   });
 
   await check('Arithmetic results show their step-by-step precision explanation', async () => {
