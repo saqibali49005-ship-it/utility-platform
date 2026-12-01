@@ -6377,3 +6377,15 @@ User approved continuing the previously agreed full-history consolidation with â
 - No source code was changed in this checkpoint because the next integration gate cannot be responsibly closed without a pinned actual Math.js dependency and an executable Node test runtime. Context7 documentation is not a substitute for running tests.
 - Validation remains **pending**: no Node unit test or authentic Math.js parse test was executed. No pass claim.
 - PR #143 / `main` / production / DNS / Cloudflare production settings / locked calculators remain untouched.
+
+
+## 2026-12-01 â€” Numerical stability and parser pin decision checkpoint
+
+- Context7 Math.js source confirms chained arithmetic is represented as nested left-associative binary nodes: add/subtract and multiply/divide each wrap the accumulated left node and next right operand. A Math.js v15.3.0 parser unit-test reference is available. This supports choosing an experiment-only parser pin candidate of `mathjs@15.3.0`, but it does not mean the dependency has been added or authentic tests run.
+- Context7 Decimal.js confirms `decimal.js@10.6.0` is the package identity matching the already vendored repo copy; all arithmetic operations round each result to the configured significant-digit precision and rounding mode. Maximum documented precision is 1024. The current 210-digit clone is below that bound but remains finite working precision.
+- Wolfram evaluation showed the machine-precision result for `0.1 + 0.2 - 0.3` can be approximately `5.551115123125783e-17`, while exact decimal/rational arithmetic gives zero. This is a useful regression case to demonstrate why input strings must be converted directly to Decimal and why JS Number coercion must be avoided.
+- Additional Wolfram raw fixtures: `(3+2)*5-4/2 = 23`; `10/3 = 3.333...`; `1/3 + 2/7 = 13/21`; `(1.20*10^3)+(3.00*10^2) = 1500`. Wolfram also documents that significant-digit counting and integer trailing-zero treatment depend on explicit conventions/options.
+- Exact branch audit: adapter blob `cc3e12f94a73e1a3eda27653e995f2c0f1d3c6a0`; adapter test blob `090b14c64cb5cea25880c844cb264393ddb13da8`; engine blob `24a7032c4311cfee830842f574590de27cfe28f8`; engine test blob `c3e3eb4dcf487df9ffb14ff4a15842c249f34aa4`.
+- I did not add a Math.js dependency or claim parser integration: the available GitHub connector can write files but cannot run Node, and no authentic Math.js parse tests have executed in this environment. The Math.js 15.3.0 version reference is research, not a repository pin.
+- No code changed during this checkpoint. Project log and spec are updated only. PR #143, `main`, production deployment, DNS, Cloudflare production settings and locked calculators untouched.
+- Next gate: create an experiment-only Node/CI harness with exact `mathjs@15.3.0` and existing `decimal.js@10.6.0`; run real parser tests including left-associative chains, nested groups, unary signs, scientific notation, source lexeme mapping, unsupported grammar and `0.1 + 0.2 - 0.3`.
