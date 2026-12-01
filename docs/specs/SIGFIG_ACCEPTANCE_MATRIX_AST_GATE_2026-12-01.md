@@ -164,3 +164,15 @@ The prototype is successful only if numeric raw outputs match Decimal.js string 
 - Context7 confirms Decimal.js clone settings are independent; arithmetic results are rounded to constructor precision; explicit rounding is available through toSignificantDigits(sd, rm) / toPrecision(sd, rm). Existing standalone HALF_UP contract stays unchanged.
 - Wolfram exact-ratio checks reconfirm raw results in section 3. Wolfram output cannot determine classroom precision-trace policy or formal uncertainty propagation.
 - This prototype contract does not authorize a runtime dependency, page integration, production change, PR #143 modification, merge or deployment. Implement only in an isolated experiment branch after confirming pinned Math.js package version, licence, source-token preservation approach and local test tooling.
+
+
+## 13. Isolated parser prototype — implementation slice (2026-12-01)
+
+- Chosen implementation: a small source-token-preserving recursive-descent parser, not Math.js. The accepted grammar is numeric literals, parentheses, unary +/- and binary + - * / with standard precedence.
+- Reason: Math.js documentation shows ConstantNode holds a value and traversal exposes that value; original decimal spelling (1.20 vs 1.200) is not a trustworthy measurement-precision source.
+- The prototype stores each original numeric lexeme string in an immutable internal AST and passes those strings directly to Decimal.js. It does not use eval, Function, Math.js, AST compilation, page integration or dynamic evaluation.
+- Raw-only fixtures cover precedence, grouping, unary signs, decimal/scientific lexeme fidelity, exact terminating divisions and a recurring-division status of unresolved. Division by zero and unsupported symbols/functions/powers/implicit multiplication/arrays/accessors/relations/assignments/strings are rejected.
+- Resource limits: 256 source characters, 64-character numeric lexemes, exponent magnitude 1000, maximum 32 operands, 64 internal nodes and nesting depth 16. These are prototype caps, not performance guarantees.
+- Mixed-expression significant-figure precision remains unresolved. The prototype always returns precisionStatus=unresolved and reportedValue=null; it is not wired into the user-facing calculator.
+- Decimal.js license discrepancy found for review: vendored file and separate MIT notice both state 2025 copyright. Verify original upstream LICENSE and package provenance before release; no license file altered.
+- Files added on this experiment branch only: significant-figures-expression-prototype.js and tests/significant-figures-expression-prototype.test.mjs. No changes to PR #143, main, calculator UI, production or locked pages.
