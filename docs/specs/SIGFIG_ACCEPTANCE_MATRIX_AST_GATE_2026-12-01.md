@@ -120,3 +120,47 @@ Do not claim formal uncertainty propagation. NIST formal uncertainty propagation
 
 ## 10. Current outcome
 This checkpoint provides a researched, exact-raw arithmetic fixture matrix and a strict parser design. It does **not** authorize merging PR #143, deploying to production, or claiming competitor-leading status. The precision-trace policy for cancellation must be adjudicated before enabling general mixed expressions.
+
+
+## 11. Prototype contract (next isolated implementation slice)
+
+### 11.1 Parser boundary
+- Parser package candidate: Math.js, pinned to a reviewed stable version and MIT licence.
+- Parser output must be inspected as AST; do not execute the compiled tree.
+- Parse input plus a token-preserving numeric lexeme scan. Math.js parser ConstantNode.value may be represented as a number and is not by itself accepted as the authoritative source decimal string. Map source numeric tokens to AST constants in lexical order only after parser/lexer token correspondence tests pass; if mapping is ambiguous, reject the expression.
+- AST supported Phase-A nodes:
+  - ConstantNode: only a numeric literal whose original source lexeme is matched and validated by the strict decimal/scientific-notation grammar.
+  - ParenthesisNode: evaluate its contained expression.
+  - OperatorNode with implicit === false, args.length === 1, op + or -: unary signs.
+  - OperatorNode with implicit === false, args.length === 2, op one of +, -, *, /: binary arithmetic.
+- Reject all other node types, operators, implicit multiplication and implicit function syntax. In particular reject SymbolNode, FunctionNode, AssignmentNode, ArrayNode, MatrixNode, AccessorNode, IndexNode, ObjectNode, RangeNode, ConditionalNode, Unit-related nodes and unknown future node types.
+- Resource guardrails: max 256 characters; max 64 AST nodes; max nesting depth 16; max 64 characters per numeric token; exponent absolute value <= 1000; max 32 operands. These are conservative prototype caps, not production performance guarantees. Add tests for each boundary and one over the limit.
+- The evaluator recursively visits children and performs only Decimal.js operations. It returns raw value, source lexeme, operation trace and an explicit precisionStatus of unresolved until the approved precision-propagation policy is implemented.
+- It must not produce a final reported sig-fig value for mixed operations with unresolved precision semantics. Display raw arithmetic preview only in development fixtures, not in user-facing production calculator.
+- Security rule: no eval, new Function, AST compile/evaluate, arbitrary scope, user-provided HTML, or dynamic property access.
+- Build must pin Math.js version and report actual minified/gzip bundle size before approving runtime dependency. Prefer a development-only proof of concept first.
+
+### 11.2 Raw-only prototype fixture expectations
+| ID | Expression | Raw exact result |
+|---|---|---:|
+| AST-01 | 12.13 + 1.72 * 3.4 | 17.978 |
+| AST-02 | (12.13 + 1.72) * 3.4 | 47.09 |
+| AST-03 | -(1.25 + 2.75) / 2 | -2 |
+| AST-04 | 1 / 8 | 0.125 |
+| AST-05 | 1 / 69 | recurring; finite Decimal working result |
+| AST-06 | (8.12 / 2 - 6.5) * (2.920 + 1.11) | -9.8332 |
+
+The prototype is successful only if numeric raw outputs match Decimal.js string fixtures, source token preservation is demonstrated for every literal, and unsupported AST node tests reject by default. Precision reporting intentionally remains unresolved for mixed operations.
+
+### 11.3 Proposed prototype-only module shape
+- parseExpressionToSafeAst(source, parser) validates source limits, parses, traverses and returns a small immutable internal AST. It retains each numeric token's original source string; parser node values are never used as source precision metadata.
+- evaluateSafeAst(ast, DecimalCtor) recursively evaluates only the internal node types and returns Decimal values plus a calculation trace.
+- validateExpressionLimits(source, astStats) rejects over-limit input before evaluation.
+- Tests must cover precedence, parentheses, unary operators, division by zero, repeated division, scientific notation, malformed grouping and all prohibited syntax families.
+- No frontend wiring, runtime dependency or calculator page integration in this prototype slice.
+
+## 12. Current follow-up status
+- Context7 confirms Math.js OperatorNode exposes op, fn, args, implicit; AST traversal visits every node. Math.js security guidance recommends disabling import/createUnit/reviver and related parser/evaluation functions. We will not compile or evaluate AST.
+- Context7 confirms Decimal.js clone settings are independent; arithmetic results are rounded to constructor precision; explicit rounding is available through toSignificantDigits(sd, rm) / toPrecision(sd, rm). Existing standalone HALF_UP contract stays unchanged.
+- Wolfram exact-ratio checks reconfirm raw results in section 3. Wolfram output cannot determine classroom precision-trace policy or formal uncertainty propagation.
+- This prototype contract does not authorize a runtime dependency, page integration, production change, PR #143 modification, merge or deployment. Implement only in an isolated experiment branch after confirming pinned Math.js package version, licence, source-token preservation approach and local test tooling.
