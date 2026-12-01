@@ -78,23 +78,38 @@ assert.deepEqual(
 assert.equal(parser.calculateWithClassroomPrecision('100.0 - 99.9', Decimal).precisionStatus, 'review-required');
 assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).precisionStatus, 'review-required');
 assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).reportedValue, null);
-assert.equal(parser.calculateWithClassroomPrecision('(8.12 / 2 - 6.5) * (2.920 + 1.11)', Decimal).precisionStatus, 'review-required');
-assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).precisionStatus, 'place-bound-only');
-assert.equal(parser.calculateWithClassroomPrecision('2.50 * 4.0', Decimal).reportedValue, '10');
-assert.equal(parser.calculateWithClassroomPrecision('1.255 + 1.35', Decimal).reportedValue, '2.60');
+assert.equal(parser.calculateWithClassroomPrecision('(8.12 / 2 - 6.5) * (2.920 + 1.11)', Decimal).reportedValue, '-9.8');
+assert.equal(parser.calculateWithClassroomPrecision('(8.12 / 2 - 6.5) * (2.920 + 1.11)', Decimal).precisionStatus, 'reportable-classroom-bound');
+assert.deepEqual(
+  (() => {
+    const result = parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal);
+    return [result.rawValue, result.descriptor.kind, result.descriptor.decimalPlaces, result.reportedValue, result.precisionStatus];
+  })(),
+  ['17.978', 'decimal-place-bound', 1, '18.0', 'place-bound-only']
+);
+const mixedTrace = parser.inspectClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).trace;
+assert.equal(mixedTrace[0].precisionKind, 'significant-figure-bound');
+assert.equal(mixedTrace[0].significantDigits, 2);
+assert.equal(mixedTrace[1].precisionKind, 'decimal-place-bound');
+assert.equal(mixedTrace[1].decimalPlaces, 1);
+assert.equal(parser.calculateWithClassroomPrecision('1.234 * 2.1 + 3.456', Decimal).reportedValue, '6.0');
+assert.equal(parser.calculateWithClassroomPrecision('2.50 * 4.0', Decimal).reportedValue, '1.0e+1');
+assert.equal(parser.calculateWithClassroomPrecision('1.255 + 1.35', Decimal).reportedValue, '2.61');
 assert.equal(parser.calculateWithClassroomPrecision('1.25 + 1.35', Decimal).reportedValue, '2.60');
-assert.equal(parser.calculateWithClassroomPrecision('(10.0 + 10.0) * 2.0', Decimal).precisionStatus, 'review-required');
-assert.equal(parser.calculateWithClassroomPrecision('(10.0 + 10.0) * 2.0', Decimal).reportedValue, null);
-assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).reportedValue, '17.98');
+assert.equal(parser.calculateWithClassroomPrecision('(10.0 + 10.0) * 2.0', Decimal).reportedValue, '4.0e+1');
+assert.equal(parser.calculateWithClassroomPrecision('(10.0 + 10.0) * 2.0', Decimal).precisionStatus, 'reportable-classroom-bound');
+/* Regression: precedence multiplication then addition retains the add/sub decimal-place bound. */
+assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).reportedValue, '18.0');
 assert.equal(parser.calculateWithClassroomPrecision('1.20 + 1.200', Decimal).reportedValue, '2.40');
 assert.equal(parser.calculateWithClassroomPrecision('9.996 + 0.000', Decimal).reportedValue, '9.996');
 assert.equal(parser.calculateWithClassroomPrecision('9.996 + 0.00', Decimal).reportedValue, '10.00');
 assert.equal(parser.calculateWithClassroomPrecision('1.2e-3 + 0.0004', Decimal).reportedValue, '0.0016');
 
-assert.equal(parser.calculateWithClassroomPrecision('(12.13 + 1.72) * 3.4', Decimal).precisionStatus, 'review-required');
+assert.equal(parser.calculateWithClassroomPrecision('(12.13 + 1.72) * 3.4', Decimal).reportedValue, '47');
+assert.equal(parser.calculateWithClassroomPrecision('(12.13 + 1.72) * 3.4', Decimal).precisionStatus, 'reportable-classroom-bound');
 assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72', Decimal).reportedValue, '13.85');
 assert.equal(parser.calculateWithClassroomPrecision('1.255 + 1.35', Decimal).reportedValue, '2.60');
-assert.equal(parser.calculateWithClassroomPrecision('-1.255 + -1.35', Decimal).reportedValue, '-2.60');
+assert.equal(parser.calculateWithClassroomPrecision('-1.255 + -1.35', Decimal).reportedValue, '-2.61');
 assert.equal(parser.calculateWithClassroomPrecision('9.996 + 0.00', Decimal).reportedValue, '10.00');
 assert.equal(parser.calculateWithClassroomPrecision('100.0 - 100.0', Decimal).precisionStatus, 'review-required');
 assert.equal(parser.calculateWithClassroomPrecision('1.20e3 * 2.0', Decimal).reportedValue, '2.4e+3');
@@ -109,3 +124,39 @@ assert.equal(parser.inputPrecisionDescriptor('0').significantDigits, 1);
 
 assert.equal(parser.calculateWithClassroomPrecision('100.0 * 2.0', Decimal).reportedValue, '2.0e+2');
 assert.equal(parser.calculateWithClassroomPrecision('100.0 * 1.0', Decimal).reportedValue, '1.0e+2');
+
+/* Reverse propagation: addition/subtraction place bounds become SF bounds
+   before a later multiplication/division; raw guard digits remain untouched. */
+assert.deepEqual(
+  (() => {
+    const r = parser.calculateWithClassroomPrecision('(12.13 + 1.72) * 3.4', Decimal);
+    return [r.rawValue, r.descriptor.kind, r.descriptor.significantDigits, r.reportedValue, r.precisionStatus];
+  })(),
+  ['47.09', 'significant-figure-bound', 2, '47', 'reportable-classroom-bound']
+);
+assert.deepEqual(
+  (() => {
+    const r = parser.calculateWithClassroomPrecision('(1.20 + 1.20) * 2.0', Decimal);
+    return [r.rawValue, r.descriptor.significantDigits, r.reportedValue];
+  })(),
+  ['4.8', 2, '4.8']
+);
+const reverseTrace = parser.inspectClassroomPrecision('(12.13 + 1.72) * 3.4', Decimal).trace;
+assert.equal(reverseTrace[0].precisionKind, 'decimal-place-bound');
+assert.equal(reverseTrace[1].precisionKind, 'significant-figure-bound');
+assert.equal(reverseTrace[1].significantDigits, 2);
+
+/* HALF_UP is the explicit Phase-A product convention, including negative ties. */
+assert.equal(parser.calculateWithClassroomPrecision('1.25 * 1.0', Decimal).reportedValue, '1.3');
+assert.equal(parser.calculateWithClassroomPrecision('-1.25 * 1.0', Decimal).reportedValue, '-1.3');
+assert.equal(parser.calculateWithClassroomPrecision('1.225 + 0.00', Decimal).reportedValue, '1.23');
+assert.equal(parser.calculateWithClassroomPrecision('-1.225 + -0.00', Decimal).reportedValue, '-1.23');
+assert.match(parser.calculateWithClassroomPrecision('1.25 * 1.0', Decimal).reportRule, /HALF_UP/);
+
+/* Cancellation remains a conservative review gate even after reverse conversion. */
+assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).precisionStatus, 'review-required');
+assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).reportedValue, null);
+assert.equal(parser.calculateWithClassroomPrecision('1200 * 2.0', Decimal).precisionStatus, 'review-required');
+
+/* A significant-figure result ending in integer zeroes keeps its precision visible. */
+assert.equal(parser.calculateWithClassroomPrecision('2.50 * 4.0', Decimal).reportedValue, '1.0e+1');
