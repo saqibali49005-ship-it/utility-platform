@@ -310,7 +310,7 @@ function calculateWithClassroomPrecision(source, DecimalCtor) {
       ? exponential
       : rounded.toString();
     reportRule = 'Final answer rounded to the propagated minimum significant-figure bound using HALF_EVEN; exponential notation preserves otherwise ambiguous integer trailing zeros.';
-else if (outcome === 'place-bound-only') {
+  } else if (outcome === 'place-bound-only') {
     reportedValue = formatAtDecimalPlace(raw, descriptor.decimalPlaces, D.ROUND_HALF_EVEN);
     reportRule = 'Final answer rounded to the propagated decimal place using HALF_EVEN.';
   }
