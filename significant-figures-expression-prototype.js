@@ -252,7 +252,6 @@ function calculateWithClassroomPrecision(source, DecimalCtor) {
 }
 
 function calculateRawExpression(source, DecimalCtor) {
-
   const parsed = parseExpressionToSafeAst(source);
   return Object.freeze({ ...evaluateSafeAst(parsed, DecimalCtor), stats: parsed.stats, ast: parsed.ast });
 }
