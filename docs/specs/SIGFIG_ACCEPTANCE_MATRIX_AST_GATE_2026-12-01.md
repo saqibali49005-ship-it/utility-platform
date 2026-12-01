@@ -276,3 +276,9 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - The test was corrected to expect a final classroom reportable bound for this precedence case, while parenthesized `(12.13 + 1.72) * 3.4` remains review-required because it feeds a decimal-place-bound intermediate into multiplication.
 - Diagnostics were added temporarily to the prototype tests to expose precision descriptors and warnings; remove these temporary logs before the next candidate review.
 - CI needs a fresh exact-head run. Earlier failing runs remain historical failures.
+
+
+## 21. Diagnostic cleanup (2026-12-01)
+
+- Removed temporary CI diagnostic logging from the acceptance test file after confirming the cancellation trace. The permanent tests retain assertions without logging precision internals.
+- Latest test branch has no frontend integration; it remains an isolated expression/precision-trace experiment.
