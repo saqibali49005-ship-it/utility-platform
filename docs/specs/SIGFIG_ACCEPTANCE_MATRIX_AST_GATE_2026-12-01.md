@@ -267,3 +267,12 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - Context7 confirms `comparedTo(n)` returns 0 for equal Decimal values and -1/+1 for lower/higher values, avoiding JavaScript Number conversion.
 - The purpose is conservative suppression of ambiguous near-limit subtraction cases, not a mathematically complete error/covariance model.
 - New exact-head CI is required; previous prototype runs #16 and #19 remain failures.
+
+
+## 20. Operator-precedence fixture correction (2026-12-01)
+
+- Exact-head diagnostic confirmed the cancellation boundary now correctly returns `review-required` for `100.0 - 99.9` and the diagnostic includes a cancellation warning.
+- The next failing fixture was incorrect: `12.13 + 1.72 * 3.4` follows standard precedence, so multiplication occurs first and the final operation is addition. It therefore has a decimal-place bound and is provisionally `place-bound-only` under this prototype (unless a cancellation warning exists); it must not be labelled an unresolved mixed chain.
+- The test was corrected to expect a final classroom reportable bound for this precedence case, while parenthesized `(12.13 + 1.72) * 3.4` remains review-required because it feeds a decimal-place-bound intermediate into multiplication.
+- Diagnostics were added temporarily to the prototype tests to expose precision descriptors and warnings; remove these temporary logs before the next candidate review.
+- CI needs a fresh exact-head run. Earlier failing runs remain historical failures.
