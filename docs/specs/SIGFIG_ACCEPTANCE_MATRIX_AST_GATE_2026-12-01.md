@@ -259,3 +259,11 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - Exact-head run #16 revealed that the first ambiguous-integer regex was committed with an extra escape layer. It therefore failed to recognize ordinary integer strings such as `1200`.
 - Replaced the pattern with an explicit ASCII digit class `^[0-9]+0+$` to avoid backslash-escaping ambiguity in the GitHub contents API write path.
 - A fresh exact-head prototype CI run is required. Prior run #16 remains a failure and must not be described as passed.
+
+
+## 19. Cancellation comparison hardening (2026-12-01)
+
+- The cancellation boundary is now evaluated using Decimal.js `comparedTo()` directly instead of a convenience predicate. Values equal to or below the decimal-place quantum are flagged `cancellation-sensitive`.
+- Context7 confirms `comparedTo(n)` returns 0 for equal Decimal values and -1/+1 for lower/higher values, avoiding JavaScript Number conversion.
+- The purpose is conservative suppression of ambiguous near-limit subtraction cases, not a mathematically complete error/covariance model.
+- New exact-head CI is required; previous prototype runs #16 and #19 remain failures.
