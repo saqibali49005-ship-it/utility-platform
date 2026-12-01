@@ -169,6 +169,36 @@ function classifyCancellation(raw, decimalPlaces, Decimal) {
   return comparison <= 0 ? 'cancellation-sensitive' : 'ordinary';
 }
 
+function decimalPlacesForAddition(value, descriptor) {
+  if (Number.isInteger(descriptor.decimalPlaces)) return descriptor.decimalPlaces;
+  // Convert an inherited significant-figure bound into a decimal-place
+  // reporting quantum from the unrounded intermediate magnitude.
+  if (descriptor.kind === 'significant-figure-bound'
+    && Number.isInteger(descriptor.significantDigits)
+    && !value.isZero()) {
+    return descriptor.significantDigits - 1 - value.e;
+  }
+  return null;
+}
+
+function significantFiguresForMultiplication(value, descriptor) {
+  if (Number.isInteger(descriptor.significantDigits) && descriptor.significantDigits > 0) {
+    return descriptor.significantDigits;
+  }
+  // Reverse conversion: a decimal-place bound becomes an effective
+  // significant-figure bound at the unrounded intermediate's magnitude.
+  // Keep guard digits in value; only the precision descriptor is converted.
+  if (descriptor.kind === 'decimal-place-bound'
+    && Number.isInteger(descriptor.decimalPlaces)
+    && !value.isZero()) {
+    const significantDigits = value.e + descriptor.decimalPlaces + 1;
+    return Number.isInteger(significantDigits) && significantDigits > 0
+      ? significantDigits
+      : null;
+  }
+  return null;
+}
+
 function propagatePrecisionAst(node, Decimal) {
   if (node.type === 'number') {
     return { value: new Decimal(node.lexeme), descriptor: inputPrecisionDescriptor(node.lexeme), trace: [], warnings: [] };
@@ -190,12 +220,20 @@ function propagatePrecisionAst(node, Decimal) {
     value = left.value.div(right.value);
   } else throw new Error('Unsupported precision-trace operator.');
 
-  const inheritedPlaceBound = left.descriptor.kind === 'decimal-place-bound'
-    || right.descriptor.kind === 'decimal-place-bound'
-    || left.descriptor.kind === 'mixed-place-and-significant-bound'
-    || right.descriptor.kind === 'mixed-place-and-significant-bound';
   const inheritedAmbiguous = ['ambiguous-measured-literal', 'ambiguous-precision-bound'].includes(left.descriptor.kind)
     || ['ambiguous-measured-literal', 'ambiguous-precision-bound'].includes(right.descriptor.kind);
+  const additionPlaces = [
+    decimalPlacesForAddition(left.value, left.descriptor),
+    decimalPlacesForAddition(right.value, right.descriptor)
+  ];
+  const hasUsableAdditionPlaces = additionPlaces.every(Number.isInteger);
+  const multiplicationFigures = [
+    significantFiguresForMultiplication(left.value, left.descriptor),
+    significantFiguresForMultiplication(right.value, right.descriptor)
+  ];
+  const hasUsableMultiplicationFigures = multiplicationFigures.every(
+    digits => Number.isInteger(digits) && digits > 0
+  );
   const descriptor = inheritedAmbiguous
     ? {
         kind: 'ambiguous-precision-bound',
@@ -205,31 +243,36 @@ function propagatePrecisionAst(node, Decimal) {
         sourceOperands: [left.descriptor, right.descriptor]
       }
     : node.operator === '+' || node.operator === '-'
-    ? {
-        kind: 'decimal-place-bound',
-        decimalPlaces: Math.min(
-          left.descriptor.decimalPlaces ?? Infinity,
-          right.descriptor.decimalPlaces ?? Infinity
-        ),
-        significantDigits: null,
-        exact: false,
-        sourceOperands: [left.descriptor, right.descriptor]
-      }
-    : inheritedPlaceBound
-      ? {
-          kind: 'mixed-place-and-significant-bound',
-          decimalPlaces: null,
-          significantDigits: null,
-          exact: false,
-          sourceOperands: [left.descriptor, right.descriptor]
-        }
-      : {
-          kind: 'significant-figure-bound',
-          significantDigits: Math.min(left.descriptor.significantDigits, right.descriptor.significantDigits),
-          decimalPlaces: null,
-          exact: false,
-          sourceOperands: [left.descriptor, right.descriptor]
-        };
+      ? hasUsableAdditionPlaces
+        ? {
+            kind: 'decimal-place-bound',
+            decimalPlaces: Math.min(...additionPlaces),
+            significantDigits: null,
+            exact: false,
+            sourceOperands: [left.descriptor, right.descriptor]
+          }
+        : {
+            kind: 'mixed-place-and-significant-bound',
+            decimalPlaces: null,
+            significantDigits: null,
+            exact: false,
+            sourceOperands: [left.descriptor, right.descriptor]
+          }
+      : hasUsableMultiplicationFigures
+        ? {
+            kind: 'significant-figure-bound',
+            significantDigits: Math.min(...multiplicationFigures),
+            decimalPlaces: null,
+            exact: false,
+            sourceOperands: [left.descriptor, right.descriptor]
+          }
+        : {
+            kind: 'mixed-place-and-significant-bound',
+            decimalPlaces: null,
+            significantDigits: null,
+            exact: false,
+            sourceOperands: [left.descriptor, right.descriptor]
+          };
   const cancellation = descriptor.kind === 'ambiguous-precision-bound'
     ? 'ambiguous-input-precision'
     : descriptor.kind === 'decimal-place-bound'
@@ -300,19 +343,17 @@ function calculateWithClassroomPrecision(source, DecimalCtor) {
   let reportedValue = null;
   let reportRule = 'No final sig-fig output: descriptor is not safely convertible to a final significant-figure count.';
   if (outcome === 'reportable-classroom-bound' && descriptor.significantDigits > 0) {
-    const rounded = raw.toSignificantDigits(descriptor.significantDigits, D.ROUND_HALF_EVEN);
-    const exponential = rounded.toExponential(descriptor.significantDigits - 1, D.ROUND_HALF_EVEN);
-    const exponent = Number(exponential.slice(exponential.indexOf('e') + 1));
+    const rounded = raw.toSignificantDigits(descriptor.significantDigits, D.ROUND_HALF_UP);
+    const exponential = rounded.toExponential(descriptor.significantDigits - 1, D.ROUND_HALF_UP);
     const isIntegerMagnitude = raw.abs().comparedTo(1) >= 0 && raw.abs().equals(raw.abs().truncated());
-    // If fixed-point output would hide the precision in integer trailing
-    // zeros, retain the requested significant digits with exponential form.
-    reportedValue = isIntegerMagnitude && exponent >= descriptor.significantDigits
-      ? exponential
-      : rounded.toString();
-    reportRule = 'Final answer rounded to the propagated minimum significant-figure bound using HALF_EVEN; exponential notation preserves otherwise ambiguous integer trailing zeros.';
+    const hasIntegerTrailingZero = isIntegerMagnitude && /0$/.test(rounded.toFixed(0));
+    // Keep the requested precision visible whenever fixed-point integer
+    // notation would leave a trailing zero ambiguous (including 10 at 2 SF).
+    reportedValue = hasIntegerTrailingZero ? exponential : rounded.toString();
+    reportRule = 'Final answer rounded to the propagated minimum significant-figure bound using HALF_UP; scientific notation preserves otherwise ambiguous integer trailing zeros.';
   } else if (outcome === 'place-bound-only') {
-    reportedValue = formatAtDecimalPlace(raw, descriptor.decimalPlaces, D.ROUND_HALF_EVEN);
-    reportRule = 'Final answer rounded to the propagated decimal place using HALF_EVEN.';
+    reportedValue = formatAtDecimalPlace(raw, descriptor.decimalPlaces, D.ROUND_HALF_UP);
+    reportRule = 'Final answer rounded to the propagated decimal place using HALF_UP.';
   }
   return Object.freeze({
     rawValue: raw.toString(),
