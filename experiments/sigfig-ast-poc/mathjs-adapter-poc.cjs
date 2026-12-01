@@ -9,15 +9,18 @@ function fail(message) {
   throw new Error(message);
 }
 
-const NUMBER_RE = /^(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?/;
-const TWO_CHAR_OPERATORS = new Set(['==', '!=', '<=', '>=', '&&', '||', '+=', '-=', '*=', '/=', '=>', '**', '//', '.*', './', '::']);
+const NUMBER_RE = /^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/;
+const TWO_CHAR_OPERATORS = new Set([
+  '==', '!=', '<=', '>=', '&&', '||', '+=', '-=', '*=', '/=',
+  '=>', '**', '//', '.*', './', '::', '??', '<<', '>>', '>>>'
+]);
 
 function scanSourceTokens(source) {
   const tokens = [];
   let index = 0;
   while (index < source.length) {
     const char = source[index];
-    if (/\\s/.test(char)) {
+    if (/\s/.test(char)) {
       index += 1;
       continue;
     }
@@ -69,8 +72,6 @@ function bindNumericLexemes(source, rootNode) {
         output = { type: 'ParenthesisNode', content: visit(node.content, depth + 1) };
         break;
       case 'ConstantNode': {
-        // The parser may use ConstantNodes for booleans, null, Infinity, etc.
-        // Only finite numeric source tokens are allowed by this grammar.
         if (typeof node.value !== 'number' || !Number.isFinite(node.value)) {
           fail('Only finite numeric literal nodes are supported.');
         }
@@ -89,14 +90,23 @@ function bindNumericLexemes(source, rootNode) {
             fn: node.fn,
             args: [visit(node.args[0], depth + 1)]
           };
-        } else if (node.args.length === 2) {
-          output = {
-            type: 'OperatorNode',
-            op: node.op,
-            fn: node.fn,
-            implicit: node.implicit === true,
-            args: [visit(node.args[0], depth + 1), visit(node.args[1], depth + 1)]
-          };
+        } else if (node.args.length >= 2) {
+          // Math.js may flatten associative + and * expressions into nodes
+          // with three or more args. Convert those only when their semantics
+          // are exactly the approved left-associative operation.
+          if (node.args.length > 2 && node.op !== '+' && node.op !== '*') {
+            fail('Only associative multi-argument + and * nodes are supported.');
+          }
+          const expectedFn = ({ '+': 'add', '-': 'subtract', '*': 'multiply', '/': 'divide' })[node.op];
+          if (!expectedFn || node.fn !== expectedFn) fail('Unsupported operator or mismatched metadata.');
+          let childNodes = node.args.map(child => visit(child, depth + 1));
+          if (childNodes.length === 2) {
+            output = { type: 'OperatorNode', op: node.op, fn: node.fn, implicit: false, args: childNodes };
+          } else {
+            output = childNodes.slice(1).reduce((left, right) => ({
+              type: 'OperatorNode', op: node.op, fn: node.fn, implicit: false, args: [left, right]
+            }), childNodes[0]);
+          }
         } else {
           fail('Only unary and binary operators are supported.');
         }
@@ -114,9 +124,6 @@ function bindNumericLexemes(source, rootNode) {
   if (numberIndex !== numericTokens.length) {
     fail('Source contains numeric tokens not represented by the AST.');
   }
-  // Any non-whitespace source token not consumed as a number or approved
-  // arithmetic punctuation is rejected, including names, properties,
-  // function-call syntax, assignment, comparison, and other operators.
   for (const token of tokens) {
     if (token.kind === 'unsupported') fail('Unsupported source token: ' + token.raw);
   }
