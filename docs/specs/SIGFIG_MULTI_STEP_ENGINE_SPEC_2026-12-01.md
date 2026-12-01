@@ -269,3 +269,12 @@ The final reporting policy (including add/subtract decimal-place behavior versus
 ## Parser integration validation gate (reconfirmed 2026-12-01)
 
 The experiment remains unvalidated against an authentic Math.js parser. Synthetic AST tests do not establish actual parser output structure, node traversal order, or lexeme mapping. Before any product integration, pin an exact Math.js release, run the adapter tests against `math.parse()` output in Node/CI, and cover chained `+`, chained `-`, chained `*`, chained `/`, precedence, parentheses, unary signs, scientific notation, malformed syntax, and all rejected AST/source forms. Fail closed if numeric token order cannot be proven.
+
+
+## Compatibility review note — precision and source token mapping (2026-12-01)
+
+Context7's Decimal.js API documentation defines `precision` as the maximum number of significant digits in an operation result; operations including division round to that configured precision. A 210-digit clone provides bounded guard precision, not exact rational results and not a universal guarantee of correct final rounding in expressions with extreme cancellation/conditioning. The product must disclose a finite precision limit and test difficult numerical cases.
+
+Math.js HISTORY documents variadic `OperatorNode` support since version 3.8.0; the adapter may normalize n-ary addition and multiplication only after authentic parser tests confirm the source tree and ordering. It must not regroup n-ary subtraction or division.
+
+The current source lexeme mapping still matches numeric tokens to ConstantNodes in traversal order. This remains unproven against a pinned actual Math.js parser. Require CI tests for precedence, grouping, chained + - * /, unary signs, scientific notation, comments if parser grammar admits them, malformed input, implicit multiplication, functions, symbols, and n-ary ASTs. Fail closed on any mismatch. No production integration is authorized by this note.
