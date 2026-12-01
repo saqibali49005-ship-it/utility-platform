@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - 'experiment/sigfig-acceptance-matrix-2026-12-01'
+      - 'experiment/sigfig-null-bound-fix-2026-12-02'
     paths:
       - "significant-figures-expression-prototype.js"
       - "tests/significant-figures-expression-prototype.test.mjs"
