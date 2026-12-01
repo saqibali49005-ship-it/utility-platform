@@ -245,3 +245,10 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - GitHub workflow has only pull_request and workflow_dispatch triggers. The experiment branch is not a PR and the GitHub connector has no workflow-dispatch action exposed, so no actual CI run can be claimed yet. The prior empty workflow-run result is expected from that trigger configuration, not evidence of a passing test.
 - Further tests added for negative half-even ties, carry across 9s, exact cancellation, negative arithmetic, and scientific-notation output. These are authored tests, not yet executed on GitHub Actions.
 - Release remains blocked until a draft PR is intentionally opened for CI, exact-head checks pass, test logic is reviewed, and the classroom policy is tested against independent textbook worked examples. No frontend or production wiring.
+
+## 17. CI precision-trace corrections (2026-12-01)
+
+- Exact-head prototype CI exposed a cancellation threshold boundary: `100.0 - 99.9` produces a central result equal to one decimal-place quantum. The conservative guard now flags values less than or equal to that quantum, not only values strictly below it. This is a heuristic review gate, not a formal uncertainty interval.
+- Ambiguous integer trailing zeros are now marked as `ambiguous-measured-literal` (e.g. `1200`) unless a decimal point or exponent explicitly communicates scale. Arithmetic involving an ambiguous literal remains `review-required`; `1200.` and `1.20e3` carry explicit scale.
+- Mixed place-bound then significant-figure operations remain review-required. The conflicting fixture that previously expected `40.` for `(10.0 + 10.0) * 2.0` was corrected to match the already documented conservative policy.
+- These corrections are limited to the isolated experiment branch. Negative decimal-place output formatting, trailing-zero-preserving significant-figure output, and final end-to-end CI verification remain open release gates.
