@@ -300,11 +300,26 @@ function propagatePrecisionAst(node, Decimal) {
 
 function formatAtDecimalPlace(value, decimalPlaces, roundingMode) {
   if (!Number.isInteger(decimalPlaces)) throw new TypeError('Decimal-place precision must be an integer.');
+  let rounded;
   if (decimalPlaces >= 0) {
-    return value.toFixed(decimalPlaces, roundingMode);
+    rounded = value.toDecimalPlaces(decimalPlaces, roundingMode);
+  } else {
+    const scale = new value.constructor(10).pow(-decimalPlaces);
+    rounded = value.div(scale).toDecimalPlaces(0, roundingMode).times(scale);
   }
-  const scale = new value.constructor(10).pow(-decimalPlaces);
-  return value.div(scale).toDecimalPlaces(0, roundingMode).times(scale).toFixed(0);
+  const fixed = decimalPlaces >= 0
+    ? rounded.toFixed(decimalPlaces, roundingMode)
+    : rounded.toFixed(0);
+  // Integer output rounded to the units place or a coarser place can hide
+  // the intended last significant place (e.g. 20, 1400, or 1000).
+  // Use the rounded value's exponent so carry across a power of ten is handled.
+  if (decimalPlaces <= 0 && !rounded.isZero() && rounded.isInteger() && /0$/.test(fixed)) {
+    const significantDigits = rounded.e + decimalPlaces + 1;
+    if (Number.isInteger(significantDigits) && significantDigits > 0) {
+      return rounded.toExponential(significantDigits - 1, roundingMode);
+    }
+  }
+  return fixed;
 }
 
 
