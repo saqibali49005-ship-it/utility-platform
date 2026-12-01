@@ -162,12 +162,12 @@ function classifyCancellation(raw, decimalPlaces, Decimal) {
 
 function propagatePrecisionAst(node, Decimal) {
   if (node.type === 'number') {
-    return { value: new Decimal(node.lexeme), descriptor: inputPrecisionDescriptor(node.lexeme), trace: [] };
+    return { value: new Decimal(node.lexeme), descriptor: inputPrecisionDescriptor(node.lexeme), trace: [], warnings: [] };
   }
   if (node.type === 'group') return propagatePrecisionAst(node.expression, Decimal);
   if (node.type === 'unary') {
     const child = propagatePrecisionAst(node.argument, Decimal);
-    return { value: node.operator === '-' ? child.value.negated() : child.value, descriptor: child.descriptor, trace: child.trace };
+    return { value: node.operator === '-' ? child.value.negated() : child.value, descriptor: child.descriptor, trace: child.trace, warnings: child.warnings };
   }
   if (node.type !== 'binary') throw new Error('Unsupported precision-trace node.');
   const left = propagatePrecisionAst(node.left, Decimal);
@@ -219,10 +219,13 @@ function propagatePrecisionAst(node, Decimal) {
     significantDigits: descriptor.significantDigits,
     cancellation
   };
+  const warnings = [...left.warnings, ...right.warnings];
+  if (cancellation !== 'ordinary') warnings.push(nodeTrace);
   return {
     value,
     descriptor,
-    trace: [...left.trace, ...right.trace, nodeTrace]
+    trace: [...left.trace, ...right.trace, nodeTrace],
+    warnings
   };
 }
 
@@ -240,7 +243,7 @@ function calculateWithClassroomPrecision(source, DecimalCtor) {
   const evaluated = propagatePrecisionAst(parsed.ast, D);
   const descriptor = evaluated.descriptor;
   const raw = evaluated.value;
-  const cancellationWarnings = evaluated.trace.filter(item => item.cancellation !== 'ordinary');
+  const cancellationWarnings = evaluated.warnings;
   const traceHasMixedBound = evaluated.trace.some(item => item.precisionKind === 'mixed-place-and-significant-bound');
   const hasUnresolvedMixedBound = traceHasMixedBound || descriptor.kind === 'mixed-place-and-significant-bound';
   const outcome = cancellationWarnings.length || hasUnresolvedMixedBound
