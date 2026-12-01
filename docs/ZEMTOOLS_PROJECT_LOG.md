@@ -6315,3 +6315,14 @@ User approved continuing the previously agreed full-history consolidation with â
 - Tightened unary OperatorNode `fn` validation to exactly `unaryPlus` / `unaryMinus`.
 - Reconfirmed only the isolated branch is in scope. Real Math.js adapter execution and Node test execution are still pending; no passing claim is made. PR #143, `main`, production deployment, DNS, Cloudflare production settings, and locked calculators remain untouched.
 - Follow-on gate: pin Math.js in an experiment-only CI workflow and exercise this scanner/adaptor against real parser ASTs, including all accepted and rejected syntax cases.
+
+
+## 2026-12-01 â€” Decimal precision boundary and adapter validation review
+
+- Context7 documentation confirms decimal.js precision and rounding apply to all arithmetic results, not only division. The clone's 210-digit setting therefore provides a finite high-precision working approximation; it is not exact rational arithmetic and does not prove 210 correct digits after arbitrarily cancellation-sensitive expression chains.
+- Context7 also documents that every arithmetic method returns a new Decimal and rounds results to the configured significant-digit precision using the configured rounding mode. The explicit `toSignificantDigits(sd, rounding)` API can perform final display rounding, but the product's classroom sig-fig convention remains a separate decision.
+- Confirmed parser grammar hazards: Math.js accepts many operators and syntax outside our allowed grammar, and implicit multiplication has special precedence. The adapter must reject unsupported tokens/AST nodes before passing anything to the custom evaluator.
+- Current adapter files were fetched successfully from the experiment branch after the previous scanner-hardening commits. Exact Math.js package version and authentic `math.parse()` output still have not been exercised in Node CI, so traversal-order binding and variadic AST normalization are not proven against a real parser release.
+- Wolfram raw references reconfirmed: `(3.45 + 7.20) / (2.0 * 9.0) = 0.591666...`; `1/7` repeats and `1/8 = 0.125`. These are numerical fixtures only, not endorsement of any multi-step rounding convention.
+- Validation status remains **pending**: no Node tests have been executed in this environment. No pass claim. Do not integrate into the live calculator or PR #143 until a pinned Math.js parser integration test and experiment CI pass.
+- PR #143, `main`, production deploy, DNS, Cloudflare production configuration, and locked Wire Size / Time / Business Hours pages remain untouched.
