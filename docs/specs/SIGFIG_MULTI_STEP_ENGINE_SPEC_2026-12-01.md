@@ -278,3 +278,12 @@ Context7's Decimal.js API documentation defines `precision` as the maximum numbe
 Math.js HISTORY documents variadic `OperatorNode` support since version 3.8.0; the adapter may normalize n-ary addition and multiplication only after authentic parser tests confirm the source tree and ordering. It must not regroup n-ary subtraction or division.
 
 The current source lexeme mapping still matches numeric tokens to ConstantNodes in traversal order. This remains unproven against a pinned actual Math.js parser. Require CI tests for precedence, grouping, chained + - * /, unary signs, scientific notation, comments if parser grammar admits them, malformed input, implicit multiplication, functions, symbols, and n-ary ASTs. Fail closed on any mismatch. No production integration is authorized by this note.
+
+
+## Math.js parser associativity and integer trailing-zero convention (2026-12-01)
+
+Context7's Math.js parser source confirms left-associative nested binary AST construction for chained addition, subtraction, multiplication and division. For example, chained addition is built as `add(add(a,b),c)`, and chained division as `divide(divide(a,b),c)`. Official Math.js v15.3.0 tests render `1+1+1` as `(1 + 1) + 1` and `1/2/3` as `(1 / 2) / 3`. The adapter's primary path should preserve this AST exactly. Any variadic normalization is defensive only, and must never flatten or regroup non-associative operations.
+
+Wolfram's SignificantDigits documentation notes that trailing zeroes in integer values are not significant by default unless an option such as `UseTrailingZeros` is selected; exact integer treatment can also be specified. This reinforces a product rule: use the original input lexeme to count significant figures, and label exact counts/conversion factors explicitly. Do not infer exactness or trailing-zero significance from a parsed JavaScript number alone.
+
+Decimal.js arithmetic precision applies after each arithmetic method call. Thus raw trace values are high-precision Decimal approximations, not exact rationals; they must be distinguished from the final classroom significant-figure report.
