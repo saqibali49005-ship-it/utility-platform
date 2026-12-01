@@ -216,7 +216,7 @@ try {
     const resultCells = await resultRow.locator('td').evaluateAll(cells => cells.slice(1).map(cell => ({
       headers: cell.getAttribute('headers'),
       gridColumn: getComputedStyle(cell).gridColumn,
-      gridRow: getComputedStyle(cell).gridRow,
+      gridRow: getComputedStyle(cell).gridRowStart,
       label: getComputedStyle(cell, '::before').content
     })));
     assert.deepEqual(resultCells.map(cell => cell.headers), ['batchHeaderInput','batchHeaderStatus','batchHeaderFigures']);
