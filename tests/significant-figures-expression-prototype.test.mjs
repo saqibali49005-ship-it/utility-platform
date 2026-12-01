@@ -79,14 +79,26 @@ assert.equal(parser.calculateWithClassroomPrecision('100.0 - 99.9', Decimal).pre
 assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).precisionStatus, 'review-required');
 assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).reportedValue, null);
 assert.equal(parser.calculateWithClassroomPrecision('(8.12 / 2 - 6.5) * (2.920 + 1.11)', Decimal).precisionStatus, 'review-required');
-assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).precisionStatus, 'place-bound-only');
+assert.deepEqual(
+  (() => {
+    const result = parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal);
+    return [result.rawValue, result.descriptor.kind, result.descriptor.decimalPlaces, result.reportedValue, result.precisionStatus];
+  })(),
+  ['17.978', 'decimal-place-bound', 1, '18.0', 'place-bound-only']
+);
+const mixedTrace = parser.inspectClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).trace;
+assert.equal(mixedTrace[0].precisionKind, 'significant-figure-bound');
+assert.equal(mixedTrace[0].significantDigits, 2);
+assert.equal(mixedTrace[1].precisionKind, 'decimal-place-bound');
+assert.equal(mixedTrace[1].decimalPlaces, 1);
+assert.equal(parser.calculateWithClassroomPrecision('1.234 * 2.1 + 3.456', Decimal).reportedValue, '6.0');
 assert.equal(parser.calculateWithClassroomPrecision('2.50 * 4.0', Decimal).reportedValue, '10');
 assert.equal(parser.calculateWithClassroomPrecision('1.255 + 1.35', Decimal).reportedValue, '2.60');
 assert.equal(parser.calculateWithClassroomPrecision('1.25 + 1.35', Decimal).reportedValue, '2.60');
 assert.equal(parser.calculateWithClassroomPrecision('(10.0 + 10.0) * 2.0', Decimal).precisionStatus, 'review-required');
 assert.equal(parser.calculateWithClassroomPrecision('(10.0 + 10.0) * 2.0', Decimal).reportedValue, null);
 /* Regression: precedence multiplication then addition retains the add/sub decimal-place bound. */
-assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).reportedValue, '17.98');
+assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).reportedValue, '18.0');
 assert.equal(parser.calculateWithClassroomPrecision('1.20 + 1.200', Decimal).reportedValue, '2.40');
 assert.equal(parser.calculateWithClassroomPrecision('9.996 + 0.000', Decimal).reportedValue, '9.996');
 assert.equal(parser.calculateWithClassroomPrecision('9.996 + 0.00', Decimal).reportedValue, '10.00');

@@ -169,6 +169,19 @@ function classifyCancellation(raw, decimalPlaces, Decimal) {
   return comparison <= 0 ? 'cancellation-sensitive' : 'ordinary';
 }
 
+function decimalPlacesForAddition(value, descriptor) {
+  if (Number.isInteger(descriptor.decimalPlaces)) return descriptor.decimalPlaces;
+  // A significant-figure limit can be converted to an absolute place limit
+  // using the magnitude of the unrounded intermediate value. Keep the raw
+  // Decimal value; this converts only its inherited reporting quantum.
+  if (descriptor.kind === 'significant-figure-bound'
+    && Number.isInteger(descriptor.significantDigits)
+    && !value.isZero()) {
+    return descriptor.significantDigits - 1 - value.e;
+  }
+  return null;
+}
+
 function propagatePrecisionAst(node, Decimal) {
   if (node.type === 'number') {
     return { value: new Decimal(node.lexeme), descriptor: inputPrecisionDescriptor(node.lexeme), trace: [], warnings: [] };
@@ -196,6 +209,11 @@ function propagatePrecisionAst(node, Decimal) {
     || right.descriptor.kind === 'mixed-place-and-significant-bound';
   const inheritedAmbiguous = ['ambiguous-measured-literal', 'ambiguous-precision-bound'].includes(left.descriptor.kind)
     || ['ambiguous-measured-literal', 'ambiguous-precision-bound'].includes(right.descriptor.kind);
+  const additionPlaces = [
+    decimalPlacesForAddition(left.value, left.descriptor),
+    decimalPlacesForAddition(right.value, right.descriptor)
+  ];
+  const hasUsableAdditionPlaces = additionPlaces.every(Number.isInteger);
   const descriptor = inheritedAmbiguous
     ? {
         kind: 'ambiguous-precision-bound',
@@ -205,32 +223,36 @@ function propagatePrecisionAst(node, Decimal) {
         sourceOperands: [left.descriptor, right.descriptor]
       }
     : node.operator === '+' || node.operator === '-'
-    ? {
-        kind: 'decimal-place-bound',
-        decimalPlaces: (() => {
-          const candidates = [left.descriptor.decimalPlaces, right.descriptor.decimalPlaces]
-            .filter(Number.isInteger);
-          return candidates.length ? Math.min(...candidates) : null;
-        })(),
-        significantDigits: null,
-        exact: false,
-        sourceOperands: [left.descriptor, right.descriptor]
-      }
-    : inheritedPlaceBound
-      ? {
-          kind: 'mixed-place-and-significant-bound',
-          decimalPlaces: null,
-          significantDigits: null,
-          exact: false,
-          sourceOperands: [left.descriptor, right.descriptor]
-        }
-      : {
-          kind: 'significant-figure-bound',
-          significantDigits: Math.min(left.descriptor.significantDigits, right.descriptor.significantDigits),
-          decimalPlaces: null,
-          exact: false,
-          sourceOperands: [left.descriptor, right.descriptor]
-        };
+      ? hasUsableAdditionPlaces
+        ? {
+            kind: 'decimal-place-bound',
+            decimalPlaces: Math.min(...additionPlaces),
+            significantDigits: null,
+            exact: false,
+            sourceOperands: [left.descriptor, right.descriptor]
+          }
+        : {
+            kind: 'mixed-place-and-significant-bound',
+            decimalPlaces: null,
+            significantDigits: null,
+            exact: false,
+            sourceOperands: [left.descriptor, right.descriptor]
+          }
+      : inheritedPlaceBound
+        ? {
+            kind: 'mixed-place-and-significant-bound',
+            decimalPlaces: null,
+            significantDigits: null,
+            exact: false,
+            sourceOperands: [left.descriptor, right.descriptor]
+          }
+        : {
+            kind: 'significant-figure-bound',
+            significantDigits: Math.min(left.descriptor.significantDigits, right.descriptor.significantDigits),
+            decimalPlaces: null,
+            exact: false,
+            sourceOperands: [left.descriptor, right.descriptor]
+          };
   const cancellation = descriptor.kind === 'ambiguous-precision-bound'
     ? 'ambiguous-input-precision'
     : descriptor.kind === 'decimal-place-bound'
