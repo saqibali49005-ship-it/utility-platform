@@ -133,7 +133,7 @@ function evaluateSafeAst(parsed, DecimalCtor) {
   return Object.freeze({ rawValue: raw.toString(), trace: Object.freeze(trace.map(Object.freeze)), precisionStatus: 'unresolved', reportedValue: null, note: 'Raw arithmetic only. Significant-figure reporting for mixed expressions is not enabled.' });
 }
 
-function inputPrecisionDescriptor(lexeme, Decimal) {
+function inputPrecisionDescriptor(lexeme) {
   const parts = lexeme.toLowerCase().split('e');
   const mantissa = parts[0];
   const exponent = parts.length === 2 ? Number(parts[1]) : 0;
@@ -152,21 +152,15 @@ function inputPrecisionDescriptor(lexeme, Decimal) {
   });
 }
 
-function countSigFigsFromDecimal(value) {
-  if (value.isZero()) return 1;
-  const digits = value.abs().toString().replace(/[.e+-]/gi, '').replace(/^0+/, '').replace(/0+$/, '');
-  return Math.max(1, digits.length);
-}
-
-function classifyCancellation(raw, decimalPlaces) {
+function classifyCancellation(raw, decimalPlaces, Decimal) {
   if (raw.isZero()) return 'exact-zero-central-value';
-  const resultExponent = raw.abs().e;
-  return resultExponent < -decimalPlaces ? 'cancellation-sensitive' : 'ordinary';
+  const placeLimit = new Decimal(1).shiftedBy(-decimalPlaces);
+  return raw.abs().lessThan(placeLimit) ? 'cancellation-sensitive' : 'ordinary';
 }
 
 function propagatePrecisionAst(node, Decimal) {
   if (node.type === 'number') {
-    return { value: new Decimal(node.lexeme), descriptor: inputPrecisionDescriptor(node.lexeme, Decimal), trace: [] };
+    return { value: new Decimal(node.lexeme), descriptor: inputPrecisionDescriptor(node.lexeme), trace: [] };
   }
   if (node.type === 'group') return propagatePrecisionAst(node.expression, Decimal);
   if (node.type === 'unary') {
@@ -200,10 +194,9 @@ function propagatePrecisionAst(node, Decimal) {
         exact: false,
         sourceOperands: [left.descriptor, right.descriptor]
       };
-  const effectiveDecimalPlaces = descriptor.kind === 'decimal-place-bound'
-    ? descriptor.decimalPlaces
-    : value.isZero() ? 0 : value.abs().e - descriptor.significantDigits + 1;
-  const cancellation = classifyCancellation(value, effectiveDecimalPlaces);
+  const cancellation = descriptor.kind === 'decimal-place-bound'
+    ? classifyCancellation(value, descriptor.decimalPlaces, Decimal)
+    : value.isZero() ? 'exact-zero-central-value' : 'ordinary';
   const nodeTrace = {
     operator: node.operator,
     rawValue: value.toString(),
