@@ -164,3 +164,34 @@ Additional tests:
 **Do not install Math.js or change the calculation engine yet.** First implement/validate the AST parser candidate in an isolated experimental branch or local test harness, while preserving Decimal.js as the numeric backend. Resolve the precision-policy gate before any user-facing multi-step result is shipped.
 
 No code implementation is authorized by this research specification alone.
+
+
+## 9. Verified research checkpoint — 1 December 2026 (latest PR #143 head)
+
+- Active PR #143 still targets `main`, remains open/draft/unmerged, and is mergeable according to GitHub. Current exact PR head at this checkpoint: `1b246b5c32327ac75d598cf24b9ac9a774b6481a`; base: `003140d8f8ed14d8264c247f2c8f937fa3bef9a2`. The PR is 12 commits ahead of base and 0 behind.
+- Current changed-file set (9 files): isolated workflow; `calculator/index.html`; `significant-figures-engine.js`; engine and browser tests; vendored Decimal.js 10.6.0 plus MIT licence; `docs/ZEMTOOLS_PROJECT_LOG.md`; this multi-step specification.
+- Exact-head GitHub Actions checks were fetched by SHA and jobs inspected:
+  - Significant Figures isolated run `46547037710`: completed success; unit tests and focused browser suite actually executed successfully.
+  - Foundation Check `46547037529`: completed success; static/catalog validators, engine regression, calculator browser regression, sitewide/navigation/accessibility browser regression and text/developer browser regression completed successfully.
+  - Cloudflare preview run `46547037687`: configuration validation and isolated preview deployment/browser suite completed successfully; production `deploy` job was intentionally skipped.
+  - This is automated exact-head evidence, not a substitute for human visual inspection at desktop/320px or competitor same-input benchmarking.
+- Review threads and review submissions on PR #143 were both empty at the time of check. No human review approval is recorded.
+- Current existing `parseExpression()` remains a regular-expression parser for exactly two operands and one allowed operator. It does not parse arbitrary AST expressions, parentheses or precedence. No Math.js dependency or expression UI has been added.
+- Context7 (official Math.js documentation, library ID `/josdejong/mathjs`) confirms AST inspection via node types/traversal and warns about parser functions such as `import`, `createUnit`, `reviver`, `evaluate`, `parse`, `simplify`, `derivative` and `resolve`. For the PoC, use Math.js strictly as parser; accept only an explicit node/operator allowlist and perform evaluation recursively with our own Decimal-backed evaluator. Reject implicit multiplication and all unsupported nodes. Do not call AST `.evaluate()`, `.compile()`, JavaScript `eval` or `new Function`.
+- Context7 (Decimal.js, library ID `/mikemcl/decimal.js`) reconfirmed cloned constructors, finite configured precision, explicit `toSignificantDigits(sd, rm)`, `toPrecision(sd, rm)`, and HALF_UP/HALF_EVEN rounding mode APIs. Existing calculator modes remain HALF_UP; no global rounding change is authorized.
+- Wolfram exact rational evaluation independently verified raw expression fixtures:
+  - `12.13 + 1.72 * 3.4 = 8989/500 = 17.978`
+  - `(12.13 + 1.72) * 3.4 = 4709/100 = 47.09`
+  - `(3.18 - 3.0) * 12.11 = 10899/5000 = 2.1798`
+  - `1/7` is repeating; `1/8` terminates.
+  These are raw arithmetic values only; final classroom significant-figure answers require the approved precision trace.
+- Research confirms an important policy distinction: classroom significant-figure reporting is not formal metrology uncertainty propagation. Mixed operations should preserve per-node operation-specific reporting constraints and guard digits. Do not claim statistical uncertainty propagation without explicit uncertainty and covariance inputs.
+- New experimental branch created from this exact PR head: `experiment/sigfig-ast-parser-poc-2026-12-01`. It is separate from PR #143; no calculator/runtime code or dependency was changed by branch creation.
+- Next work, in order:
+  1. Build only a parser/evaluator proof-of-concept in the experimental branch, not in the PR page.
+  2. Keep Phase A limited to numeric constants, parentheses, unary signs, +, −, ×, ÷ and standard precedence. Defer power/functions.
+  3. Add strict expression length, AST node count/depth, literal length and exponent limits; reject unsupported AST constructs and implicit multiplication.
+  4. Preserve raw numeric literal text so source precision/trailing zeros remain available. Do not round at every intermediate node; maintain a documented per-node classroom reporting trace and guard digits.
+  5. Add exact raw-value fixtures and expected precision traces; run malicious input and resource-limit tests.
+  6. Reconcile the PoC against current PR #143 engine contract before proposing a targeted PR update. No merge, production deployment, DNS, Cloudflare production setting or edits to locked calculators.
+- Manual user review of the preview and same-input benchmarking against SigFigCalculator, Omni Calculator and Pearson remain outstanding. Do not claim competitor parity yet.
