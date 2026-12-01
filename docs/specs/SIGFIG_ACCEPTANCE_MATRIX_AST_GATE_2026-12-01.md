@@ -252,3 +252,10 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - Ambiguous integer trailing zeros are now marked as `ambiguous-measured-literal` (e.g. `1200`) unless a decimal point or exponent explicitly communicates scale. Arithmetic involving an ambiguous literal remains `review-required`; `1200.` and `1.20e3` carry explicit scale.
 - Mixed place-bound then significant-figure operations remain review-required. The conflicting fixture that previously expected `40.` for `(10.0 + 10.0) * 2.0` was corrected to match the already documented conservative policy.
 - These corrections are limited to the isolated experiment branch. Negative decimal-place output formatting, trailing-zero-preserving significant-figure output, and final end-to-end CI verification remain open release gates.
+
+
+## 18. Regex correction from exact-head CI audit (2026-12-01)
+
+- Exact-head run #16 revealed that the first ambiguous-integer regex was committed with an extra escape layer. It therefore failed to recognize ordinary integer strings such as `1200`.
+- Replaced the pattern with an explicit ASCII digit class `^[0-9]+0+$` to avoid backslash-escaping ambiguity in the GitHub contents API write path.
+- A fresh exact-head prototype CI run is required. Prior run #16 remains a failure and must not be described as passed.
