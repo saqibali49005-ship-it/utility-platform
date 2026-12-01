@@ -1,6 +1,14 @@
 name: Significant Figures expression prototype tests
 
 on:
+  push:
+    branches:
+      - 'experiment/sigfig-acceptance-matrix-2026-12-01'
+    paths:
+      - "significant-figures-expression-prototype.js"
+      - "tests/significant-figures-expression-prototype.test.mjs"
+      - "vendor/decimal-10.6.0.js"
+      - ".github/workflows/significant-figures-expression-prototype.yml"
   pull_request:
     branches: [main]
     paths:
