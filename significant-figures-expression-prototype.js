@@ -206,7 +206,14 @@ function propagatePrecisionAst(node, Decimal) {
     : node.operator === '+' || node.operator === '-'
     ? {
         kind: 'decimal-place-bound',
-        decimalPlaces: Math.min(left.descriptor.decimalPlaces, right.descriptor.decimalPlaces),
+        decimalPlaces: Math.min(
+          left.descriptor.kind === 'decimal-place-bound'
+            ? left.descriptor.decimalPlaces
+            : left.descriptor.decimalPlaces,
+          right.descriptor.kind === 'decimal-place-bound'
+            ? right.descriptor.decimalPlaces
+            : right.descriptor.decimalPlaces
+        ),
         significantDigits: null,
         exact: false,
         sourceOperands: [left.descriptor, right.descriptor]
