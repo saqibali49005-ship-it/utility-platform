@@ -154,7 +154,9 @@ function inputPrecisionDescriptor(lexeme) {
 
 function classifyCancellation(raw, decimalPlaces, Decimal) {
   if (raw.isZero()) return 'exact-zero-central-value';
-  const placeLimit = new Decimal(1).shiftedBy(-decimalPlaces);
+  const placeLimit = decimalPlaces >= 0
+    ? new Decimal(1).div(new Decimal(10).pow(decimalPlaces))
+    : new Decimal(10).pow(-decimalPlaces);
   return raw.abs().lessThan(placeLimit) ? 'cancellation-sensitive' : 'ordinary';
 }
 
