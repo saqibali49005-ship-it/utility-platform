@@ -182,7 +182,9 @@ function propagatePrecisionAst(node, Decimal) {
   } else throw new Error('Unsupported precision-trace operator.');
 
   const inheritedPlaceBound = left.descriptor.kind === 'decimal-place-bound'
-    || right.descriptor.kind === 'decimal-place-bound';
+    || right.descriptor.kind === 'decimal-place-bound'
+    || left.descriptor.kind === 'mixed-place-and-significant-bound'
+    || right.descriptor.kind === 'mixed-place-and-significant-bound';
   const descriptor = node.operator === '+' || node.operator === '-'
     ? {
         kind: 'decimal-place-bound',
