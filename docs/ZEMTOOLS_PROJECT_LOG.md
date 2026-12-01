@@ -6305,3 +6305,13 @@ User approved continuing the previously agreed full-history consolidation with â
 - Wolfram reconfirmed exact raw result fixtures (17.978, 47.09, 2.1798, -9.8332); `1/7` repeats while `1/8=0.125`.
 - Validation is still pending: no actual `math.parse()` test was executed, and synthetic tests are authored but not run here. Before integration, CI must pin a Math.js version and run the adapter test matrix against authentic AST output. This checkpoint makes no test-pass claim.
 - PR #143, `main`, production deployments, DNS, Cloudflare production settings, and locked calculators remain untouched.
+
+
+## 2026-12-01 â€” Math.js source scanner regex and malformed-number hardening
+
+- During code review of the experiment branch, found the committed adapter source scanner had incorrectly escaped JavaScript regular-expression literals. In that form, `\\d` and `\\s` did not express the intended digit/whitespace character classes. Corrected the scanner source to use valid `\d` and `\s` regex syntax.
+- Added explicit rejection of malformed exponent forms such as `1e` / `1e+` and identifier suffixes such as `12abc` / `2.3foo`, rather than allowing partial numeric matches.
+- Added tests for spaces, tabs, line breaks, exponent spelling, separate unary signs, malformed exponent rejection, identifier suffix rejection, and AST lexeme binding.
+- Tightened unary OperatorNode `fn` validation to exactly `unaryPlus` / `unaryMinus`.
+- Reconfirmed only the isolated branch is in scope. Real Math.js adapter execution and Node test execution are still pending; no passing claim is made. PR #143, `main`, production deployment, DNS, Cloudflare production settings, and locked calculators remain untouched.
+- Follow-on gate: pin Math.js in an experiment-only CI workflow and exercise this scanner/adaptor against real parser ASTs, including all accepted and rejected syntax cases.
