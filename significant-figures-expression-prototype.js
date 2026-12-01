@@ -1,0 +1,357 @@
+'use strict';
+
+const LIMITS = Object.freeze({ maxChars: 256, maxNodes: 64, maxDepth: 16, maxTokenChars: 64, maxExponent: 1000, maxOperands: 32 });
+const NUMBER_RE = /^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+
+function tokenize(source) {
+  if (typeof source !== 'string') throw new TypeError('Expression must be text.');
+  if (source.length > LIMITS.maxChars) throw new Error('Expression is too long (maximum 256 characters).');
+  const tokens = [];
+  let i = 0;
+  while (i < source.length) {
+    const ch = source[i];
+    if (/\s/.test(ch)) { i += 1; continue; }
+    if ('+-*/()'.includes(ch)) {
+      tokens.push({ type: ch === '(' || ch === ')' ? 'paren' : 'operator', value: ch, start: i, end: i + 1 });
+      i += 1; continue;
+    }
+    if (/[0-9.]/.test(ch)) {
+      const start = i;
+      let sawDot = ch === '.';
+      if (sawDot) i += 1;
+      while (i < source.length && /[0-9]/.test(source[i])) i += 1;
+      if (!sawDot && source[i] === '.') { sawDot = true; i += 1; while (i < source.length && /[0-9]/.test(source[i])) i += 1; }
+      if (source[i] === 'e' || source[i] === 'E') {
+        i += 1;
+        if (source[i] === '+' || source[i] === '-') i += 1;
+        const expStart = i;
+        while (i < source.length && /[0-9]/.test(source[i])) i += 1;
+        if (expStart === i) throw new Error('Scientific notation needs exponent digits.');
+      }
+      const lexeme = source.slice(start, i);
+      if (!NUMBER_RE.test(lexeme)) throw new Error('Enter a valid decimal number.');
+      if (lexeme.length > LIMITS.maxTokenChars) throw new Error('A numeric token is too long (maximum 64 characters).');
+      const exp = /[eE]([+-]?\d+)$/.exec(lexeme);
+      if (exp && Math.abs(Number(exp[1])) > LIMITS.maxExponent) throw new Error('Exponent magnitude cannot exceed 1000.');
+      tokens.push({ type: 'number', value: lexeme, start, end: i }); continue;
+    }
+    throw new Error('Unsupported character or syntax in expression.');
+  }
+  tokens.push({ type: 'eof', value: '', start: source.length, end: source.length });
+  return tokens;
+}
+
+function measureDepth(node) {
+  if (node.type === 'number') return 1;
+  if (node.type === 'group') return 1 + measureDepth(node.expression);
+  if (node.type === 'unary') return 1 + measureDepth(node.argument);
+  if (node.type === 'binary') return 1 + Math.max(measureDepth(node.left), measureDepth(node.right));
+  return 0;
+}
+
+function parseExpressionToSafeAst(source) {
+  const tokens = tokenize(source); let cursor = 0; let nodes = 0; let operands = 0;
+  const peek = () => tokens[cursor]; const consume = () => tokens[cursor++];
+  function make(node, depth) {
+    nodes += 1;
+    if (nodes > LIMITS.maxNodes) throw new Error('Expression has too many syntax nodes (maximum 64).');
+    if (depth > LIMITS.maxDepth) throw new Error('Expression is nested too deeply (maximum depth 16).');
+    return Object.freeze(node);
+  }
+  function primary(depth) {
+    const token = peek();
+    if (token.type === 'number') {
+      consume(); operands += 1;
+      if (operands > LIMITS.maxOperands) throw new Error('Expression has too many operands (maximum 32).');
+      return make({ type: 'number', lexeme: token.value, start: token.start, end: token.end }, depth);
+    }
+    if (token.type === 'paren' && token.value === '(') {
+      consume(); const expression = additive(depth + 1);
+      if (peek().type !== 'paren' || peek().value !== ')') throw new Error('Missing closing parenthesis.');
+      consume(); return make({ type: 'group', expression }, depth);
+    }
+    throw new Error('Expected a number or opening parenthesis.');
+  }
+  function unary(depth) {
+    const token = peek();
+    if (token.type === 'operator' && (token.value === '+' || token.value === '-')) {
+      consume(); return make({ type: 'unary', operator: token.value, argument: unary(depth + 1) }, depth);
+    }
+    return primary(depth);
+  }
+  function multiplicative(depth) {
+    let left = unary(depth + 1);
+    while (peek().type === 'operator' && (peek().value === '*' || peek().value === '/')) {
+      const operator = consume().value; const right = unary(depth + 1);
+      left = make({ type: 'binary', operator, left, right }, depth);
+    }
+    return left;
+  }
+  function additive(depth) {
+    let left = multiplicative(depth + 1);
+    while (peek().type === 'operator' && (peek().value === '+' || peek().value === '-')) {
+      const operator = consume().value; const right = multiplicative(depth + 1);
+      left = make({ type: 'binary', operator, left, right }, depth);
+    }
+    return left;
+  }
+  const ast = additive(0);
+  if (peek().type !== 'eof') throw new Error('Unexpected token or unsupported syntax.');
+  return Object.freeze({ type: 'expression', ast, stats: Object.freeze({ nodes, operands, depth: measureDepth(ast) }) });
+}
+
+function evaluateSafeAst(parsed, DecimalCtor) {
+  if (!DecimalCtor || typeof DecimalCtor !== 'function') throw new TypeError('A Decimal constructor is required.');
+  const D = typeof DecimalCtor.clone === 'function' ? DecimalCtor.clone({ precision: 210, rounding: DecimalCtor.ROUND_HALF_UP }) : DecimalCtor;
+  const trace = [];
+  function visit(node) {
+    if (node.type === 'number') {
+      const value = new D(node.lexeme);
+      if (!value.isFinite()) throw new Error('Numeric literal is outside the supported range.');
+      return value;
+    }
+    if (node.type === 'group') return visit(node.expression);
+    if (node.type === 'unary') {
+      const value = visit(node.argument);
+      return node.operator === '-' ? value.negated() : value;
+    }
+    if (node.type === 'binary') {
+      const left = visit(node.left); const right = visit(node.right); let value;
+      if (node.operator === '+') value = left.plus(right);
+      else if (node.operator === '-') value = left.minus(right);
+      else if (node.operator === '*') value = left.times(right);
+      else if (node.operator === '/') {
+        if (right.isZero()) throw new Error('Cannot divide by zero.');
+        value = left.div(right);
+      } else throw new Error('Unsupported operator.');
+      trace.push({ operator: node.operator, left: left.toString(), right: right.toString(), result: value.toString() });
+      return value;
+    }
+    throw new Error('Unsupported internal syntax node.');
+  }
+  const raw = visit(parsed.ast);
+  return Object.freeze({ rawValue: raw.toString(), trace: Object.freeze(trace.map(Object.freeze)), precisionStatus: 'unresolved', reportedValue: null, note: 'Raw arithmetic only. Significant-figure reporting for mixed expressions is not enabled.' });
+}
+
+function inputPrecisionDescriptor(lexeme) {
+  const parts = lexeme.toLowerCase().split('e');
+  const mantissa = parts[0];
+  const exponent = parts.length === 2 ? Number(parts[1]) : 0;
+  const unsigned = mantissa.replace(/^[+-]/, '');
+  const decimalPoint = unsigned.indexOf('.');
+  const fractionDigits = decimalPoint < 0 ? 0 : unsigned.length - decimalPoint - 1;
+  const digits = unsigned.replace('.', '');
+  const hasExponent = parts.length === 2;
+  const hasDecimalPoint = decimalPoint >= 0;
+  const nonLeadingDigits = digits.replace(/^0+/, '');
+  const significantDigits = nonLeadingDigits.length || 1;
+  const ambiguousIntegerTrailingZeros = !hasDecimalPoint && !hasExponent && /^[0-9]+0+$/.test(unsigned);
+  return Object.freeze({
+    kind: ambiguousIntegerTrailingZeros ? 'ambiguous-measured-literal' : 'measured-literal',
+    lexeme,
+    significantDigits: ambiguousIntegerTrailingZeros ? null : significantDigits,
+    decimalPlaces: fractionDigits - exponent,
+    exact: false,
+    uncertaintyModel: 'classroom-place-rule'
+  });
+}
+
+function classifyCancellation(raw, decimalPlaces, Decimal) {
+  if (raw.isZero()) return 'exact-zero-central-value';
+  const placeLimit = decimalPlaces >= 0
+    ? new Decimal(1).div(new Decimal(10).pow(decimalPlaces))
+    : new Decimal(10).pow(-decimalPlaces);
+  // Detect loss of leading significant digits in subtraction at the
+  // precision position inherited from the least precise decimal-place input.
+  // For the current conservative classroom gate, equality to the quantum
+  // (e.g. 100.0 - 99.9 = 0.1 at tenths) is not considered safely reportable.
+  const comparison = raw.abs().comparedTo(placeLimit);
+  return comparison <= 0 ? 'cancellation-sensitive' : 'ordinary';
+}
+
+function decimalPlacesForAddition(value, descriptor) {
+  if (Number.isInteger(descriptor.decimalPlaces)) return descriptor.decimalPlaces;
+  // A significant-figure limit can be converted to an absolute place limit
+  // using the magnitude of the unrounded intermediate value. Keep the raw
+  // Decimal value; this converts only its inherited reporting quantum.
+  if (descriptor.kind === 'significant-figure-bound'
+    && Number.isInteger(descriptor.significantDigits)
+    && !value.isZero()) {
+    return descriptor.significantDigits - 1 - value.e;
+  }
+  return null;
+}
+
+function propagatePrecisionAst(node, Decimal) {
+  if (node.type === 'number') {
+    return { value: new Decimal(node.lexeme), descriptor: inputPrecisionDescriptor(node.lexeme), trace: [], warnings: [] };
+  }
+  if (node.type === 'group') return propagatePrecisionAst(node.expression, Decimal);
+  if (node.type === 'unary') {
+    const child = propagatePrecisionAst(node.argument, Decimal);
+    return { value: node.operator === '-' ? child.value.negated() : child.value, descriptor: child.descriptor, trace: child.trace, warnings: child.warnings };
+  }
+  if (node.type !== 'binary') throw new Error('Unsupported precision-trace node.');
+  const left = propagatePrecisionAst(node.left, Decimal);
+  const right = propagatePrecisionAst(node.right, Decimal);
+  let value;
+  if (node.operator === '+') value = left.value.plus(right.value);
+  else if (node.operator === '-') value = left.value.minus(right.value);
+  else if (node.operator === '*') value = left.value.times(right.value);
+  else if (node.operator === '/') {
+    if (right.value.isZero()) throw new Error('Cannot divide by zero.');
+    value = left.value.div(right.value);
+  } else throw new Error('Unsupported precision-trace operator.');
+
+  const inheritedPlaceBound = left.descriptor.kind === 'decimal-place-bound'
+    || right.descriptor.kind === 'decimal-place-bound'
+    || left.descriptor.kind === 'mixed-place-and-significant-bound'
+    || right.descriptor.kind === 'mixed-place-and-significant-bound';
+  const inheritedAmbiguous = ['ambiguous-measured-literal', 'ambiguous-precision-bound'].includes(left.descriptor.kind)
+    || ['ambiguous-measured-literal', 'ambiguous-precision-bound'].includes(right.descriptor.kind);
+  const additionPlaces = [
+    decimalPlacesForAddition(left.value, left.descriptor),
+    decimalPlacesForAddition(right.value, right.descriptor)
+  ];
+  const hasUsableAdditionPlaces = additionPlaces.every(Number.isInteger);
+  const descriptor = inheritedAmbiguous
+    ? {
+        kind: 'ambiguous-precision-bound',
+        decimalPlaces: null,
+        significantDigits: null,
+        exact: false,
+        sourceOperands: [left.descriptor, right.descriptor]
+      }
+    : node.operator === '+' || node.operator === '-'
+      ? hasUsableAdditionPlaces
+        ? {
+            kind: 'decimal-place-bound',
+            decimalPlaces: Math.min(...additionPlaces),
+            significantDigits: null,
+            exact: false,
+            sourceOperands: [left.descriptor, right.descriptor]
+          }
+        : {
+            kind: 'mixed-place-and-significant-bound',
+            decimalPlaces: null,
+            significantDigits: null,
+            exact: false,
+            sourceOperands: [left.descriptor, right.descriptor]
+          }
+      : inheritedPlaceBound
+        ? {
+            kind: 'mixed-place-and-significant-bound',
+            decimalPlaces: null,
+            significantDigits: null,
+            exact: false,
+            sourceOperands: [left.descriptor, right.descriptor]
+          }
+        : {
+            kind: 'significant-figure-bound',
+            significantDigits: Math.min(left.descriptor.significantDigits, right.descriptor.significantDigits),
+            decimalPlaces: null,
+            exact: false,
+            sourceOperands: [left.descriptor, right.descriptor]
+          };
+  const cancellation = descriptor.kind === 'ambiguous-precision-bound'
+    ? 'ambiguous-input-precision'
+    : descriptor.kind === 'decimal-place-bound'
+      ? classifyCancellation(value, descriptor.decimalPlaces, Decimal)
+      : value.isZero() ? 'exact-zero-central-value' : 'ordinary';
+  const nodeTrace = {
+    operator: node.operator,
+    rawValue: value.toString(),
+    precisionKind: descriptor.kind,
+    decimalPlaces: descriptor.decimalPlaces,
+    significantDigits: descriptor.significantDigits,
+    cancellation
+  };
+  const warnings = [...left.warnings, ...right.warnings];
+  if (cancellation !== 'ordinary') warnings.push(nodeTrace);
+  return {
+    value,
+    descriptor,
+    trace: [...left.trace, ...right.trace, nodeTrace],
+    warnings
+  };
+}
+
+
+
+function formatAtDecimalPlace(value, decimalPlaces, roundingMode) {
+  if (!Number.isInteger(decimalPlaces)) throw new TypeError('Decimal-place precision must be an integer.');
+  if (decimalPlaces >= 0) {
+    return value.toFixed(decimalPlaces, roundingMode);
+  }
+  const scale = new value.constructor(10).pow(-decimalPlaces);
+  return value.div(scale).toDecimalPlaces(0, roundingMode).times(scale).toFixed(0);
+}
+
+
+function inspectClassroomPrecision(source, DecimalCtor) {
+  const parsed = parseExpressionToSafeAst(source);
+  const D = typeof DecimalCtor.clone === 'function'
+    ? DecimalCtor.clone({ precision: 210, rounding: DecimalCtor.ROUND_HALF_UP })
+    : DecimalCtor;
+  const evaluated = propagatePrecisionAst(parsed.ast, D);
+  return Object.freeze({
+    rawValue: evaluated.value.toString(),
+    descriptor: evaluated.descriptor,
+    trace: Object.freeze(evaluated.trace.map(item => Object.freeze(item))),
+    warnings: Object.freeze(evaluated.warnings)
+  });
+}
+
+function calculateWithClassroomPrecision(source, DecimalCtor) {
+  const parsed = parseExpressionToSafeAst(source);
+  const D = typeof DecimalCtor.clone === 'function'
+    ? DecimalCtor.clone({ precision: 210, rounding: DecimalCtor.ROUND_HALF_UP })
+    : DecimalCtor;
+  const evaluated = propagatePrecisionAst(parsed.ast, D);
+  const descriptor = evaluated.descriptor;
+  const raw = evaluated.value;
+  const cancellationWarnings = evaluated.warnings;
+  const traceHasMixedBound = evaluated.trace.some(item => item.precisionKind === 'mixed-place-and-significant-bound');
+  const hasUnresolvedMixedBound = traceHasMixedBound
+    || descriptor.kind === 'mixed-place-and-significant-bound'
+    || descriptor.kind === 'ambiguous-precision-bound';
+  const outcome = cancellationWarnings.length || hasUnresolvedMixedBound
+    ? 'review-required'
+    : descriptor.kind === 'decimal-place-bound'
+      ? 'place-bound-only'
+      : 'reportable-classroom-bound';
+  let reportedValue = null;
+  let reportRule = 'No final sig-fig output: descriptor is not safely convertible to a final significant-figure count.';
+  if (outcome === 'reportable-classroom-bound' && descriptor.significantDigits > 0) {
+    const rounded = raw.toSignificantDigits(descriptor.significantDigits, D.ROUND_HALF_EVEN);
+    const exponential = rounded.toExponential(descriptor.significantDigits - 1, D.ROUND_HALF_EVEN);
+    const exponent = Number(exponential.slice(exponential.indexOf('e') + 1));
+    const isIntegerMagnitude = raw.abs().comparedTo(1) >= 0 && raw.abs().equals(raw.abs().truncated());
+    // If fixed-point output would hide the precision in integer trailing
+    // zeros, retain the requested significant digits with exponential form.
+    reportedValue = isIntegerMagnitude && exponent >= descriptor.significantDigits
+      ? exponential
+      : rounded.toString();
+    reportRule = 'Final answer rounded to the propagated minimum significant-figure bound using HALF_EVEN; exponential notation preserves otherwise ambiguous integer trailing zeros.';
+  } else if (outcome === 'place-bound-only') {
+    reportedValue = formatAtDecimalPlace(raw, descriptor.decimalPlaces, D.ROUND_HALF_EVEN);
+    reportRule = 'Final answer rounded to the propagated decimal place using HALF_EVEN.';
+  }
+  return Object.freeze({
+    rawValue: raw.toString(),
+    precisionStatus: outcome,
+    descriptor: Object.freeze(descriptor),
+    trace: Object.freeze(evaluated.trace.map(item => Object.freeze(item))),
+    cancellationWarnings: Object.freeze(cancellationWarnings),
+    reportedValue,
+    reportRule,
+    note: 'Prototype policy only. Classroom decimal-place bounds are not formal uncertainty estimates.'
+  });
+}
+
+function calculateRawExpression(source, DecimalCtor) {
+  const parsed = parseExpressionToSafeAst(source);
+  return Object.freeze({ ...evaluateSafeAst(parsed, DecimalCtor), stats: parsed.stats, ast: parsed.ast });
+}
+
+module.exports = Object.freeze({ LIMITS, tokenize, parseExpressionToSafeAst, evaluateSafeAst, calculateRawExpression, inputPrecisionDescriptor, propagatePrecisionAst, calculateWithClassroomPrecision, inspectClassroomPrecision });
