@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   prototype:
-    name: Expression parser raw-only prototype
+    name: Expression parser and precision-trace prototype
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
