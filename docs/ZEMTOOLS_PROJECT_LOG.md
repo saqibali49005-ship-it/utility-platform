@@ -6137,3 +6137,181 @@ User approved continuing the previously agreed full-history consolidation with �
 - Final validate diagnostic output is simplified to one safely quoted line per status.
 - Context7 GitHub Actions/Cloudflare Wrangler documentation consulted; Wolfram provided general component-testing guidance only. No quantitative reliability claim is made.
 - Exact-head verification is still pending. PR #137 must remain draft and unmerged until Foundation, Cloudflare preview and release controls are verified.
+
+
+## 2026-12-01 — Significant Figures Top-3 multi-step engine specification
+
+- User supplied the exact live SERP benchmark URLs: SigFigsCalculator.com, Omni Calculator Significant Figures and Pearson Significant Figures Calculator. The comparison in this session was limited to their public-facing documented/live page capabilities; it does not prove their internal algorithms or every hidden edge case.
+- Read current PR #143 and its exact head `c30bd2eff197539825c4b222804f6d6cf2f76049`. It remains open, draft, unmerged. Current engine source `significant-figures-engine.js` confirms `parseExpression()` accepts exactly two operands and one operator. It does not currently support arbitrary multi-step AST expressions, parentheses, power or log functions. Existing page modes are Count, Round, Add/Subtract, Multiply/Divide and Batch Analysis.
+- Re-verified official Context7 documentation:
+  - Math.js library ID `/josdejong/mathjs`: AST traversal and node types, expression parsing, BigNumber configuration, finite repeating-decimal limitations, and security cautions were inspected. A parser must inspect/allowlist AST nodes and functions; do not expose unrestricted evaluation or use `eval` / `new Function`.
+  - Decimal.js library ID `/mikemcl/decimal.js`: independent `Decimal.clone`, configured precision/rounding, explicit `toSignificantDigits(sd, rm)`, and rounding modes HALF_UP and HALF_EVEN are supported. Arithmetic methods round at the configured constructor precision; this is finite working precision, not exact/unlimited arithmetic.
+  - Decision: Math.js is only an AST/parser candidate; retain Decimal.js as the initial numeric backend pending proof of precision propagation, size and security. Do not add Math.js as a runtime dependency before a minimal isolated PoC and resource/security tests.
+- Wolfram context did not return a reliable general reference for textbook mixed-operation significant-figure conventions. Wolfram Language exact-rational evaluation did independently verify raw values:
+  - `1213/100 + (172/100)*(34/10) = 8989/500 = 17.978`
+  - `(1213/100 + 172/100)*(34/10) = 47.09`
+  - `((318/100)-(30/10))*(1211/100) = 10899/5000 = 2.1798`
+  These are exact/raw mathematical values, not approved final significant-figure outputs. No final reported answers should be inferred from the raw values without a documented per-node precision policy.
+- Scientific-policy caution: the mixed-operation evaluator must carry precision/uncertainty metadata from each AST node and retain guard digits. The simple rule “minimum input significant figures across the entire expression” is insufficient. Exact counts/conversion factors need explicit exactness metadata; integer appearance alone must not imply exactness. Powers/logarithms are not in Phase A until a defensible input-precision convention is specified.
+- Created `docs/specs/SIGFIG_MULTI_STEP_ENGINE_SPEC_2026-12-01.md` on the isolated PR #143 branch. Creation commit: `16f40d10263d28e4dedfdb68289e8b5550df2084`. The spec defines Phase A grammar, AST allowlist/security/resource limits, Decimal.js backend direction, precision-policy open gate, exactness contract, rounding modes, raw regression fixtures, and acceptance gates. This is a research/specification artifact only; it does not change calculator behavior.
+- No calculator source, tests, dependency, workflow, production/main branch, DNS or Cloudflare production setting was modified in this step. No merge, approval, or production deploy occurred. PR #143 remains draft/unmerged.
+- Next action: resolve the mixed-operation scientific precision convention against an authoritative chemistry/physics source and add expected precision traces/final outputs to fixture tests; then create an isolated AST parser proof-of-concept. Keep PR #143 draft and production untouched.
+
+
+## 2026-12-01 — Mixed-operation precision policy research completed
+
+- New education sources reviewed:
+  - OpenStax Chemistry 2e §1.5: counting and defined quantities are exact; measured values are uncertain; addition/subtraction precision is decimal-place based; multiplication/division precision is significant-figure based; exact-half ties use round-half-to-even. Source: https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision
+  - Pearson Chemistry study guide: mixed operations follow order of operations, carry extra intermediate digits and round only the final answer. Source: https://www.pearson.com/channels/intro-to-chemistry/study-guides/significant-figures-in-calculations-multiplication-division-addition
+  - University of Calgary Chemistry textbook independently recommends retaining at least two extra uncertain digits in intermediate work and rounding only at final reporting. Source: https://chem-textbook.ucalgary.ca/version2/review-of-background-topics/measurements-and-data/uncertainty-accuracy-and-precision/significant-figures-rules-for-rounding-a-number/
+  - Chemistry LibreTexts notes that textbook worked solutions sometimes round each shown step for teaching, while calculator practice commonly carries all digits and rounds at the end; last-digit differences can result. Source: https://chem.libretexts.org/Courses/Mendocino_College/Introduction_to_Chemistry_%28CHM_200%29/01%3A_Introduction_to_Chemistry_and_Measurement/1.05%3A_Significant_Figures_in_Calculations
+- Default classroom mode decision: carry guard digits and round final displayed answer; each AST node still emits its operation-specific precision/uncertainty trace. Do not truncate the Decimal value at each intermediate node. The root result is rounded according to constraints propagated through the expression tree and the final operation. Some textbook worked examples round each displayed intermediate step and can differ in the last digit.
+- Exactness: counted quantities and defined conversion factors may be explicitly marked exact; plain integer syntax alone is insufficient. OpenStax examples include exact counts and defined conversions (1 inch = exactly 2.54 cm).
+- Rounding: OpenStax uses ties-to-even (HALF_EVEN), supported by Decimal.js. Existing standalone calculator modes currently use HALF_UP; do not silently change their behavior. Preserve backward compatibility. New expression mode should expose its convention clearly; whether to provide a user-selectable rounding mode remains a UX decision.
+- Pearson mixed-operation example: (8.12 / 2 - 6.5) × (2.920 + 1.11). Raw trace: 8.12/2 = 4.06; 4.06-6.5 = -2.44; sum = 4.03; product = -9.8332; classroom final result = -9.8 (2 significant figures). Per-node decimal-place precision metadata must survive into the multiply.
+- Wolfram exact-value checks are raw mathematical values only. Wolfram's SignificantDigits repository documentation supports explicit exact-integer handling and warns about machine precision/trailing zeros: https://resources.wolframcloud.com/FunctionRepository/resources/SignificantDigits
+- Context7 re-verified Math.js AST parsing/traversal/security cautions and Decimal.js clone/precision/toSignificantDigits behavior. Official docs: https://mathjs.org/docs/expressions/expression_trees.html ; https://mathjs.org/docs/expressions/security.html ; https://mikemcl.github.io/decimal.js/
+- Engineering consequence: retain AST-level provenance (measured/exact, decimal-place or significant-digit resolution) and guard-digit numeric values. For +/− combine absolute resolution constraints; for ×/÷ carry relative/significant precision constraints; preserve intermediate limitations through parent nodes. Do not collapse all metadata to one global minimum significant-figure count. This is an initial textbook-mode model, not a full metrology uncertainty-propagation engine.
+- No calculator code, tests, dependency, workflow, production/main branch, DNS or Cloudflare production settings changed. No deployment, merge or approval occurred. PR #143 remains open, draft and unmerged.
+- Next gate: write precision-trace fixtures for mixed expressions (including cancellation and chained operations), validate propagation, then build the allowlisted AST parser proof-of-concept.
+
+## 2026-12-01 — Mixed-operation fixture and parser gate checkpoint
+
+- Rechecked education sources and identified a real presentation-convention difference: Pearson Chemistry Study Guide and Chemistry LibreTexts say to carry guard digits and round final answer; another Pearson General Chemistry explanation says each intermediate step is rounded. The product must expose its selected convention and avoid presenting one classroom style as universal. Initial default candidate remains carry-guard-digits/final-only rounding because calculator and chemistry practice guidance supports it.
+- OpenStax reiterates exact counted and defined quantities, measurement precision rules, and ties-to-even rounding. Existing standalone ZemTools modes use HALF_UP; no silent behavior change is approved.
+- Wolfram recheck: broad conceptual significant-figures queries still produce no results. Previous numeric checks using decimal literals were machine-represented before Rationalize and are therefore not accepted as exact-decimal fixture authority. Future independent comparisons must build exact integer ratios (e.g. 812/100) and separately use decimal-string arithmetic.
+- Context7 confirms Math.js AST node types include OperatorNode, ParenthesisNode, FunctionNode, ConstantNode and SymbolNode. Plan: parse syntax, validate an explicit allowlist, then recursively evaluate accepted nodes with our own evaluator; do not compile/evaluate arbitrary user expressions. Decimal.js clone supports high working precision and explicit final toSignificantDigits rounding; its configured precision rounds arithmetic results, so guard digits must be budgeted.
+- Created separate experimental branch `experiment/sigfig-precision-fixtures-2026-12-01` from PR #143 head `fb77fdff1e8a98afd4e16eff238967ffdd6ad356`; added `docs/specs/SIGFIG_MIXED_OPERATION_FIXTURES_2026-12-01.md` in commit `5c75db1159bd3e9d2ce362f70fc9bc5016b11fab`. Research fixtures only; no executable tests or engine changes in this checkpoint. One deliberately unverified illustrative raw value is labelled UNVERIFIED and must be recalculated before executable test use.
+- PR #143 remains open, draft and unmerged. No changes to calculator source, tests, dependencies, workflows, main, production, DNS, or Cloudflare settings. No preview or deployment occurred.
+- Next step: validate exact decimal-string raw values and precision traces; resolve cancellation behavior explicitly; only then build a small AST parser prototype on the experiment branch and run local node tests. Do not merge or deploy without exact-head CI and visual review.
+
+## 2026-12-01 — Exact raw fixture cross-check
+
+- Wolfram Language evaluated fixtures using exact integer ratios rather than decimal machine literals. Verified raw values: MIX-01 = -24583/2500 = -9.8332; MIX-02 = 1881/5000 = 0.3762; MIX-03 = 1/4 = 0.25; MIX-04 = 180036/15625 = 11.522304; MIX-05 = 30237/5000 = 6.0474. These are raw mathematical values only; final significant-figure outputs and propagated traces remain unapproved pending policy validation.
+- Updated the separate experiment branch fixture file in commit `6c851c51f5000a7a41cdccfeb9776fe46b40c175`, replacing MIX-04 UNVERIFIED raw value with the exact-ratio result and clarifying that output precision is still unresolved. This branch is based on PR #143 research checkpoint and is not merged into PR #143.
+- PR #143 exact head remains `fb77fdff1e8a98afd4e16eff238967ffdd6ad356`. Its Significant Figures isolated unit+browser workflow run `46544946274` completed successfully. Foundation Check run `46544946299` was still pending/no jobs returned at the time of this note. Cloudflare run `46544946293`: config validation succeeded, production deploy skipped as intended, isolated preview deployed and its selected browser regression tests were still running. Do not claim full exact-head CI green until all lanes finish successfully.
+- No engine implementation, dependency, test source, production, main branch, DNS or Cloudflare production setting changed. PR #143 remains draft/unmerged; experimental fixture branch remains separate.
+
+## 2026-12-01 — Classroom precision policy vs formal uncertainty separation
+
+- Wolfram exact-ratio calls independently confirmed the raw mathematical values: MIX-01 `-24583/2500 = -9.8332`; MIX-02 `1881/5000 = 0.3762`; MIX-03 `1/4 = 0.25`; MIX-04 `180036/15625 = 11.522304`; MIX-05 `30237/5000 = 6.0474`. These remain raw values, not final sig-fig reports.
+- Authoritative source check: OpenStax Chemistry 2e says sig-fig rules are a reporting mechanism to avoid implying more certainty than inputs support; it documents decimal-place rules for +/−, significant-digit rules for ×/÷, and ties-to-even. Pearson current guide describes carrying guard digits / final-only rounding for mixed calculations. Sources: https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision ; https://www.pearson.com/channels/intro-to-chemistry/study-guides/significant-figures-in-calculations-multiplication-division-addition
+- NIST TN 1297 shows formal standard-uncertainty propagation uses first-order sensitivity coefficients/partial derivatives, input standard uncertainties and covariance terms. This is not equivalent to sig-fig decimal-place heuristics. Sources: https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty ; https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty
+- Scope decision: Phase A must be described as classroom significant-figures reporting, not a formal metrology uncertainty calculator. Node precision constraints are reporting metadata and must not be called standard uncertainties. Any future formal uncertainty mode would require explicit input uncertainty values/distributions and covariance assumptions.
+- Context7 Math.js AST docs confirm `OperatorNode` (op/fn/args/implicit), `ParenthesisNode`, `FunctionNode`, and traversal. Use Math.js to parse, reject unsupported nodes/operators/functions and implicit multiplication, then use a custom recursive evaluator; do not evaluate or compile arbitrary user expressions. Decimal.js docs confirm cloned constructors, configured precision and explicit `toSignificantDigits` rounding. Official docs: https://mathjs.org/docs/expressions/expression_trees.html ; https://mathjs.org/docs/expressions/security.html ; https://mikemcl.github.io/decimal.js/
+- Experimental fixture branch updated in commit `28d4698ec95d841b3d7610f93ed8bf8ba9b067fb` to clearly separate classroom sig-fig mode from any formal uncertainty mode and record NIST source. No production code or tests changed.
+- No engine/test/dependency/workflow, main, production, DNS or Cloudflare production settings changed. PR #143 remains draft and unmerged. Continue exact-head CI checks and manual review before any release decision.
+
+## 2026-12-01 — Cancellation and uncertainty semantics checkpoint
+
+- Rechecked Wolfram exact values: `(12.11 - 12.0) * 3.42 = 1881/5000 = 0.3762`; `(100.0 - 99.9) * 2.50 = 1/4 = 0.25`. The raw results are independently verified; Wolfram semantic context returned no reliable sig-fig rule for chained cancellation.
+- Wolfram Language `Precision[x]` documentation characterizes precision as relative uncertainty and says exact values have infinite precision. `Around` represents value plus explicit uncertainty; `VectorAround` supports correlated uncertain quantities. This reinforces that written decimal-place heuristics must not be relabelled formal standard uncertainty. Source: https://reference.wolfram.com/language/ref/Precision.html ; https://reference.wolfram.com/language/guide/NumbersWithUncertainty.html
+- Attempted symbolic sensitivity derivatives through Wolfram. The expressions themselves were fine once differentiated with respect to symbolic variables; resulting gradients for `f=(a-b)c` are `{c,-c,a-b}`. At `a=12.11,b=12.0,c=3.42`, gradient is `{3.42,-3.42,0.11}`. For `a=100.0,b=99.9,c=2.50`, gradient is `{2.5,-2.5,0.1}`. These are sensitivity coefficients only; no numerical combined uncertainty can be calculated without standard uncertainties and covariance assumptions.
+- Context7 latest docs rechecked: Math.js `OperatorNode` exposes `op`, `fn`, `args`, `implicit`; `FunctionNode` has `fn` and `args`; AST traversal visits node tree; use a custom recursive evaluator and reject unrecognized node types. Decimal.js `precision` is maximum significant digits for operation results; arithmetic rounds to constructor precision, and `toSignificantDigits(sd, rm)` permits explicit final rounding. Do not describe it as unlimited exact arithmetic. Sources: https://mathjs.org/docs/expressions/expression_trees.html ; https://mathjs.org/docs/expressions/security.html ; https://mikemcl.github.io/decimal.js/
+- Engineering hold: cancellation propagation as a formal uncertainty model is out of Phase A. Classroom mode may describe conventional operation-specific rounding constraints and guard-digit calculation, but must not claim statistical uncertainty propagation. Before enabling arbitrary mixed expressions, define precisely how an intermediate subtraction's reporting place affects later operations; if authoritative classroom references do not settle it, show the intermediate constraint and explicitly document the limitation rather than inventing a universal numeric error bound.
+- No code, test, dependency, workflow, production, main, DNS or Cloudflare configuration changed in this iteration. No merge/deploy. PR #143 remains draft/unmerged; keep experiment branch separate.
+
+## 2026-12-01 — Latest Wolfram / Context7 verification
+
+- Wolfram again returned exact raw values for cancellation expressions: `(12.11 - 12.0) * 3.42 = 1881/5000 = 0.3762`; `(100.0 - 99.9) * 2.50 = 1/4 = 0.25`. These do not determine final reported precision by themselves.
+- Wolfram symbolic derivative for `f=(a-b)c` gives gradient `{c,-c,a-b}`. For explicit input values `(a,b,c)=(12.11,12.0,3.42)`, sensitivity coefficients are `{3.42,-3.42,0.11}`; for `(100.0,99.9,2.50)`, `{2.50,-2.50,0.10}`. No standard combined uncertainty is claimed because input standard uncertainties and covariances were not supplied.
+- Attempted Wolfram exact tie rounding using `Round[..., step, TiesToEven]` failed because Wolfram `Round` accepts only one or two arguments; this attempt is not evidence for tie behavior. Context7 Decimal.js docs separately confirm `ROUND_HALF_EVEN` constant and `toSignificantDigits(sd, rm)` API. Keep HALF_EVEN behavior testable in the JS fixture suite, not claimed from the failed Wolfram attempt.
+- Context7 Math.js security guidance: parser AST is controlled and Math.js v4+ does not use JS `eval` under the hood, but docs warn unknown vulnerabilities can still exist; disable high-risk parser functions such as import/createUnit/reviver and evaluate/parse/simplify/derivative/resolve where applicable. Preferred architecture remains parse + strict AST allowlist + custom recursive evaluator. Decimal.js precision is maximum significant digits of each operation result; calculations are finite-precision, so guard-digit budget and explicit final rounding are required.
+- Sources: https://mathjs.org/docs/expressions/security.html ; https://mathjs.org/docs/expressions/expression_trees.html ; https://mikemcl.github.io/decimal.js/ ; https://reference.wolfram.com/language/ref/Precision.html
+- No source code, tests, runtime dependency, workflow, main, production, DNS or Cloudflare production setting changed in this iteration. PR #143 remains draft/unmerged. The exact head and CI statuses are noted below.
+
+
+## 2026-12-01 — PR #144 exact-head audit (Significant Figures prototype)
+
+### Repository / PR identity
+- Canonical private operations repository: `saqibali49005-ship-it/utility-platform`; public code repository: `saqibali49005-ship-it/Zemtool-public-`. This corrects the earlier unrelated lookup result for `winneriq6s-gif/register`; that external PR #144 is not ZemTools.
+- PR: https://github.com/saqibali49005-ship-it/utility-platform/pull/144
+- Title: `Draft: Significant Figures precision-trace prototype`.
+- Current state at audit: OPEN / DRAFT / UNMERGED; base `main` SHA `003140d8f8ed14d8264c247f2c8f937fa3bef9a2`; head branch `experiment/sigfig-acceptance-matrix-2026-12-01`; exact head SHA `5bd4bbbaf546cf906310812248063dbc6e88d88f`; mergeable reported true, but GitHub mergeability is not an approval signal.
+- Diff scope: 13 files; 7,237 additions / 103 deletions. Includes calculator/index.html, existing significant-figures engine, separate expression prototype, 2 workflows, tests, specs, vendor Decimal.js 10.6.0 and its MIT licence, and this canonical project log.
+- There are no submitted PR reviews and no inline review threads. The user's review / explicit release approval remains pending.
+
+### Exact-head CI and preview evidence
+All four workflows were attached to exact PR head `5bd4bbbaf546cf906310812248063dbc6e88d88f` and completed successfully:
+- Significant Figures expression prototype tests: run `46709955731`, job `142866380298`; acceptance script output: passed.
+- Significant Figures isolated tests: run `46709955633`, job `142866463722`; engine unit suite passed; Playwright Significant Figures browser suite: **25 passed, 0 failed**.
+- Foundation Check: run `46709955579`; static/catalog validators, engine unit tests, text/developer browser lane, calculator browser lane, sitewide/navigation/accessibility browser lane and final selected-lane validator all succeeded. Calculator browser manifest included Significant Figures; its output was **25 passed, 0 failed**. The broader lane also reports 0 failed/timed-out/interrupted/invalid selected tests. Wire Size browser batch was 110/110 passed; other selected calculator/site lanes also passed.
+- Cloudflare PR preview workflow (workflow named `Cloudflare Production Deploy`): run `46709955607`; sanitized Pages package validation and isolated preview deploy succeeded; noindex header + `robots.txt Disallow: /` checks passed; selected preview browser regression succeeded; the production `deploy` job was **skipped**. Preview shared on PR: https://pr-144.zemtools-public-preview.pages.dev . A separate Workers preview comment also reported deployment at https://4503077b-utility-platform.saqibali49005.workers.dev (deployment commit `fd56d95`); that comment's payload says "Preview URL unavailable" for one status field, so do not represent it as independently reachable.
+- Important: the GitHub combined commit-status endpoint returned an empty legacy status list. Workflow-run / job results above are the evidence for CI success. Do not say that all required commit-status contexts are populated.
+- GitHub Actions warning: workflow logs show Node.js 20 deprecation warning for actions/checkout@v4 and setup-node@v4 being forced to Node.js 24 by current runner. Not a failed job, but record as maintenance item; no action taken in this task.
+- Preview URLs have CI-level response/noindex checks. Manual visual QA on user device / real desktop + 320px mobile has NOT been performed. External same-input comparison against all three named competitors has NOT been performed in this pass.
+
+### Wolfram / Context7 validation
+- Context7 resolved official Decimal.js docs `/mikemcl/decimal.js`. Confirmed `toFixed(dp, rm)` rounds to requested decimal places and pads trailing zeros; `toSignificantDigits(sd, rm)` rounds to a specified significant-digit count; `toExponential(dp, rm)` formats one digit before the decimal and the requested digits after; rounding constants include ROUND_HALF_UP (4) and ROUND_HALF_EVEN (6). This validates API use, not the calculator's whole precision policy.
+- Wolfram exact-rational/raw arithmetic fixtures independently confirmed: `(8.12/2 - 6.5)*(2.920+1.11) = -9.8332`; `(12.11-12.0)*3.42 = 0.3762`; `(100.0-99.9)*2.50 = 0.25`; `(1.234+2.1)*3.456 = 11.522304`; `(1.234*2.1)+3.456 = 6.0474`; `12.13 + 1.72*3.4 = 17.978`; `(12.13+1.72)*3.4 = 47.09`. Decimal.js + test suite remain the execution path; raw-value checks do not by themselves prove reported significant-figure answers.
+- A previous log entry's Wolfram exact-tie invocation with a non-existent third `Round` argument failed; do not cite that as tie verification. HALF_EVEN behavior is supported by Decimal.js API documentation and executable JS fixtures, while the current UI engine retains existing HALF_UP mode for standalone/Batch rounding.
+
+### Technical audit / release guardrails
+- Strong: safe recursive-descent AST parser uses explicit numeric lexemes, + - * /, grouping and unary signs; precedence/associativity tested; caps expression chars, nodes, nesting depth, operand count, literal length and exponent magnitude; division-by-zero errors; no eval/Function/arbitrary function support. The raw parser deliberately returns `precisionStatus: unresolved` and `reportedValue: null`; it does not pretend raw decimal arithmetic is a final significant-figure answer.
+- Strong: mixed decimal-place and significant-figure descriptor chains are suppressed as `review-required` when unsupported/ambiguous; ambiguous integer trailing zeros are not silently counted as known precision; near-cancellation is conservatively flagged; prototype note explicitly says classroom policy, not formal uncertainty. Keep these restrictions until authoritative worked-example validation resolves them.
+- Important scope: `calculator/index.html` is also changed and introduces UI / batch / explanation content. Therefore this PR is not a test-only parser prototype. It has broader visible page impact and requires human review of all page changes.
+- Open policy gate: no formal NIST uncertainty propagation is claimed. Classroom stepwise / guard-digit convention is the only candidate. Mixed chains, cancellation and exact-count/defined-factor inputs need an explicit product policy; if evidence does not settle a chain, keep it review-required rather than outputting a misleading number.
+- Existing engine/standalone behavior is covered by exact-head unit/browser tests, but this does not substitute for a line-by-line page UI diff review, visual QA, competitor parity test or product decision.
+
+### Decision / next step
+- PR #144 remains DRAFT / OPEN / UNMERGED. Do NOT approve, merge, mark ready, or deploy to production as a result of this audit.
+- No merge, source-code write, main-branch write, production deploy, DNS edit or production configuration change was made in this audit.
+- Next release-readiness work, before reconsidering PR status: (1) inspect preview visually on desktop and 320px mobile, (2) same-input benchmark against the three named competitor pages and authoritative classroom references, (3) review all 13 changed files and user-facing copy for claims/limits, (4) confirm noindex/robots and route behavior on the exact preview URL from a browser, (5) keep unresolved precision chains visibly conservative. Then return the findings for user approval.
+
+
+## 2026-12-01 — PR #144 follow-up checkpoint: exact-head CI, preview, benchmark and master-plan rule
+
+### User process instruction (persistent project rule)
+- User explicitly requires every meaningful change, test result, decision, and remaining task to be recorded in `docs/ZEMTOOLS_PROJECT_LOG.md` as part of the same work session, rather than relying on conversation memory or deferring the log update.
+- Operating rule from this checkpoint onward: inspect the canonical log before starting; after each meaningful implementation/configuration/research milestone, append a dated entry on the same working branch; verify the written entry; report the exact commit and what changed. Group closely related tiny edits into one atomic checkpoint entry, but do not leave a completed task undocumented.
+- Do not write to `main`, production, DNS or Cloudflare production settings without the user's explicit approval. Do not merge PR #144 or mark it ready based solely on automated CI success.
+
+### Canonical context verified before this update
+- Repository: `saqibali49005-ship-it/utility-platform`.
+- PR: https://github.com/saqibali49005-ship-it/utility-platform/pull/144
+- Title: `Draft: Significant Figures precision-trace prototype`.
+- Working branch: `experiment/sigfig-acceptance-matrix-2026-12-01`.
+- Exact head when this checkpoint began: `d7d28a0505d2b0932bc11739e23decd2ca74aac5`.
+- PR state at recheck: OPEN / DRAFT / UNMERGED; base main; 13 files; 7,275 additions / 103 deletions. The PR metadata description has stale CI wording from an earlier point in time; this checkpoint records the current workflow evidence. PR body was not changed.
+- Project log prior blob SHA before this update: `1d2dcb71c393f46b05551cee83b8be4c6f1f8741`.
+
+### Latest exact-head workflow results (head `d7d28a0505d2b0932bc11739e23decd2ca74aac5`)
+- Significant Figures expression prototype tests: run `46717920134`, completed success.
+- Significant Figures isolated tests: run `46717920561`, completed success.
+- Foundation Check: run `46717919863`, all jobs completed success, including static/catalog validation, engine unit regression, sitewide/navigation/accessibility browser tests, text/developer browser tests, calculator browser regression and final validation.
+- Cloudflare preview workflow: run `46717920181`, all jobs completed success. The sanitized Pages artifact was deployed to isolated branch preview; noindex safeguards and selected browser regression passed. The production `deploy` job was skipped.
+- The Cloudflare preview job log/steps show: isolated preview deployment success; noindex/robots safeguard check success; selected routes responded; browser regression against isolated preview success; preview URL shared on PR. Do not conflate these selected preview checks with manual human visual QA.
+- No current metadata proof of desktop/mobile visual review. Manual visual QA and same-input output comparison across all three competitor calculators remain open tasks.
+- No production deploy, merge, main branch write, DNS edit or production configuration change occurred.
+
+### Context7 Decimal.js confirmation
+- Official Context7 library ID resolved: `/mikemcl/decimal.js` (high source reputation).
+- Constructor `precision` is the maximum significant digits of arithmetic operation results, not the number of significant figures in a measured input.
+- `Decimal.clone({ precision, rounding })` produces an independent constructor configuration, useful for keeping arithmetic working precision separate from rounding/reporting modes.
+- `toSignificantDigits(sd, rm)` accepts explicit significant-digit count and rounding mode.
+- Decimal.js rounding constants: `ROUND_HALF_UP = 4` (nearest; exact tie away from zero), `ROUND_HALF_EVEN = 6` (nearest; exact tie to even neighbour).
+- `toFixed(dp, rm)` outputs exactly dp fractional digits and pads trailing zeroes as required. Display formatting must preserve intended measurement precision and must not be mistaken for the arithmetic precision setting.
+- Source: https://github.com/MikeMcl/decimal.js and https://mikemcl.github.io/decimal.js/ .
+
+### Wolfram exact rational arithmetic verification
+- Wolfram Language was explicitly given rational/integer expressions to avoid binary machine-float noise. Exact raw values:
+  - `(8.12/2 - 6.5)` = `-61/25` = `-2.44`.
+  - `(12.11 - 12.0) * 3.42` = `1881/5000` = `0.3762`.
+  - `(100.0 - 99.9) * 2.50` = `1/4` = `0.25`.
+  - `(1.234 + 2.1) * 3.456` = `180036/15625` = `11.522304`.
+  - `(1.234 * 2.1) + 3.456` = `30237/5000` = `6.0474`.
+  - `12.13 + 1.72 * 3.4` = `8989/500` = `17.978`.
+  - `(12.13 + 1.72) * 3.4` = `4709/100` = `47.09`.
+- These are raw exact arithmetic values, not final significant-figure reported results. Final output still depends on the explicit educational rounding/precision-trace policy. A prior direct floating-point Wolfram attempt produced machine precision artefacts; the exact rational route supersedes that noisy representation.
+- Wolfram Function Repository `SignificantDigits` documentation states nonzero digits and captive zeros count; leading/placeholding zeros do not; zeros right of the decimal and right of the final nonzero digit count; integer trailing zeroes are not significant by default unless options such as `UseTrailingZeros` or `ExactNumber` alter treatment. It accepts numeric strings.
+- Wolfram lexical checks from the previous audit produced: `0.000 -> 4`, `0.00 -> 3`, `0. -> 1`, `0 -> 1`, `0.0000 -> 5`, `0.004500 -> 4`, `1200 -> 2`, `1200. -> 4`, `1.20e3 -> 3`. However, common educational references do not consistently give an explicit all-zero decimal example. Therefore `0.000` remains a documented convention decision and must not be silently reclassified as universal doctrine. Existing acceptance matrix COUNT-07 says one significant zero by the chosen zero convention; reconcile that as a deliberate project convention or change only after explicit product/reference adjudication.
+- Wolfram WFR reference: https://resources.wolframcloud.com/FunctionRepository/resources/SignificantDigits/ .
+
+### Acceptance state and next tasks
+- Automated CI acceptance for current exact PR head is complete and successful. The isolated preview workflow is complete and successful, production deployment skipped.
+- Remaining release gates, NOT completed: (1) human visual inspection of actual preview on desktop and a narrow mobile viewport (including 320px); (2) same-input output comparison against SigFigsCalculator, OmniCalculator and Pearson; (3) final written policy for `0.000`, rounding mode and mixed multi-step cases; (4) review all 13 changed files and user-facing explanatory copy; (5) user review/explicit approval before PR readiness, merge or deployment.
+- Do not repeat successful exact-head CI research or re-run completed suites without new code changes or a clear regression reason. Reuse the test matrix and exact raw values above.
+- The preview/CI success is not product release authorization.
+
+### Files changed in this checkpoint
+- Only `docs/ZEMTOOLS_PROJECT_LOG.md` is updated in this commit, on the PR #144 feature branch. No calculator source, tests, workflow, spec, main, production or DNS was modified.
