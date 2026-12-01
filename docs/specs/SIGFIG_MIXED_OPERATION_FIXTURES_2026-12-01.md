@@ -1,0 +1,68 @@
+# Significant Figures Mixed-Operation Fixtures — 2026-12-01
+
+**Status:** Research fixtures only; no production calculator behavior change.
+**Purpose:** Pin down source-backed classroom examples, exact/raw arithmetic, rounding differences, and precision-trace metadata before implementing an AST evaluator.
+
+## Convention notes
+
+Two educational presentation conventions appear in current source material:
+- Carry extra digits through intermediate operations and round the final displayed answer only (Pearson Chemistry study guide; Chemistry LibreTexts).
+- Apply the operation-specific rule stepwise before proceeding (another Pearson General Chemistry explanation).
+
+The initial engine default candidate is **carry guard digits; final-only rounding**, while showing operation-specific precision traces. A future UI may offer stepwise rounding as a clearly labelled alternate classroom convention. Do not imply these presentations are identical in every edge case.
+
+Sources:
+- https://www.pearson.com/channels/intro-to-chemistry/study-guides/significant-figures-in-calculations-multiplication-division-addition
+- https://www.pearson.com/channels/general-chemistry/learn/jules/ch-1-intro-to-general-chemistry/significant-figures-in-calculations
+- https://chem.libretexts.org/Courses/Mendocino_College/Introduction_to_Chemistry_%28CHM_200%29/01%3A_Introduction_to_Chemistry_and_Measurement/1.05%3A_Significant_Figures_in_Calculations
+- https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision
+
+## Fixtures
+
+Every fixture separates raw arithmetic from reporting convention. Do not use a Wolfram raw rational as a final significant-figure answer.
+
+| ID | Expression | Exact/raw result | Expected educational purpose |
+|---|---|---:|---|
+| MIX-01 | (8.12 / 2 - 6.5) * (2.920 + 1.11) | -9.8332 | Published Pearson guard-digit example; final reported -9.8 (2 SF) |
+| MIX-02 | (12.11 - 12.0) * 3.42 | 0.3762 | Cancellation-sensitive subtraction precision followed by multiplication |
+| MIX-03 | (100.0 - 99.9) * 2.50 | 0.250 | Near-cancellation; preserve decimal-place limitation from subtraction |
+| MIX-04 | (1.234 + 2.1) * 3.456 | UNVERIFIED | Recalculate with exact decimal-string arithmetic before executable tests |
+| MIX-05 | (1.234 * 2.1) + 3.456 | 6.0474 | Multiplication then addition; final decimal-place reporting |
+| ROUND-01 | 92.85 to 3 SF | 92.8 under HALF_EVEN | Exact tie, retained digit even |
+| ROUND-02 | 92.75 to 3 SF | 92.8 under HALF_EVEN | Exact tie, retained digit odd |
+| EXACT-01 | 12 eggs * 2.50 g/egg | 30.0 g | Count is exact only when explicitly tagged; measured mass controls result |
+| EXACT-02 | 1 in * 2.54 cm/in | 2.54 cm | Defined conversion factor exact |
+
+**Warning:** MIX-04's raw result is intentionally unapproved. Calculate it with exact decimal-string arithmetic before converting this table to executable tests. Prior Wolfram inputs involving decimal numeric literals may already have become machine-precision values.
+
+## Required per-node trace schema
+
+Each evaluated AST node should record:
+- original operator and child IDs;
+- raw Decimal value, never rounded for guard-digit computation;
+- child precision metadata;
+- operation rule applied (decimal-place or significant-digit);
+- propagated absolute resolution / relative precision descriptor;
+- displayed intermediate value (optionally with guard digits);
+- exactness provenance: measured, counted-exact, defined-exact, or user-marked-exact;
+- whether the value is eligible as an exact operand downstream.
+
+A single global minimum significant-figure count is not sufficient.
+
+## Exact arithmetic requirement
+
+Fixtures must be constructed from strings and Decimal.js, not JavaScript Number literals. For independent checking use Wolfram exact rationals created from explicit integer ratios, e.g. 812/100 rather than 8.12. Record both source expression and reduced exact rational.
+
+## Rounding mode
+
+OpenStax documents ties-to-even. Existing standalone modes use HALF_UP, so do not silently change them. Any expression-mode rounding mode must be labelled in the UI and tested at exact ties.
+
+## Gates before implementation
+
+1. Replace unapproved illustrative raw values with decimal-string exact calculations.
+2. Have an independent reviewer validate each expected precision trace and final displayed answer.
+3. Document carry-guard-digit and stepwise-rounding differences with concrete cases.
+4. Use only an AST allowlist in the evaluator; reject symbols, assignments, arrays, units, property access, implicit multiplication, unknown operators and unknown function calls unless explicitly added.
+5. Reject long input, excessive nesting/node count and exponent/resource abuse.
+6. Keep Math.js as parser only; implement own recursive evaluator over validated nodes; retain Decimal.js high-precision clone.
+7. Do not merge/deploy without full exact-head CI and manual desktop/mobile review.
