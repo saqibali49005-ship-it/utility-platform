@@ -58,3 +58,26 @@ for (const [expression, raw] of [
   assert.equal(result.precisionStatus, 'unresolved');
   assert.equal(result.reportedValue, null);
 }
+
+
+/* Experimental classroom precision propagation: these are policy fixtures, not NIST uncertainty. */
+assert.deepEqual(
+  (() => {
+    const a = parser.calculateWithClassroomPrecision('1.20 + 1.200', Decimal);
+    return [a.rawValue, a.descriptor.kind, a.descriptor.decimalPlaces, a.reportedValue, a.precisionStatus];
+  })(),
+  ['2.4', 'decimal-place-bound', 2, null, 'place-bound-only']
+);
+assert.deepEqual(
+  (() => {
+    const a = parser.calculateWithClassroomPrecision('1.20 * 1.200', Decimal);
+    return [a.rawValue, a.descriptor.kind, a.descriptor.significantDigits, a.reportedValue, a.precisionStatus];
+  })(),
+  ['1.44', 'significant-figure-bound', 3, '1.44', 'reportable-classroom-bound']
+);
+assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).precisionStatus, 'review-required');
+assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).reportedValue, null);
+assert.equal(parser.calculateWithClassroomPrecision('(8.12 / 2 - 6.5) * (2.920 + 1.11)', Decimal).precisionStatus, 'review-required');
+assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).precisionStatus, 'review-required');
+assert.equal(parser.calculateWithClassroomPrecision('2.50 * 4.0', Decimal).reportedValue, '10');
+assert.equal(parser.calculateWithClassroomPrecision('1.25 + 1.35', Decimal).reportedValue, null);
