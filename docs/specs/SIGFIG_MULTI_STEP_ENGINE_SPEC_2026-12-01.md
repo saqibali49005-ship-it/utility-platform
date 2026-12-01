@@ -205,3 +205,17 @@ No code implementation is authorized by this research specification alone.
 - AST evaluator PoC and synthetic test harness commits: `301e8bc25564322e4a440f25cb3982fd07b5c133` and `6aeba03404eb5836a276bb26f4f681dc85bfad24`. Execution has not yet been performed in Node; no passing-test claim.
 - Important adapter gate: preserve each original numeric source token (including trailing zeros and exponent notation). Do not trust a parsed JavaScript Number or ConstantNode.value alone to reconstruct source precision. Verify exact Math.js node positions/source extraction with a pinned version before adapter integration.
 - Canonical project-log checkpoint for the PoC: `6d0bb42b373023ca6bf383c2117809a60c8c2c34`. The PoC remains experiment-only; no dependency or product page changed.
+
+
+## Implementation safety note — verified AST shape and literal spelling (2026-12-01)
+
+Context7's Math.js documentation confirms:
+- `ParenthesisNode(content)` stores its nested expression in `content`, not `args`.
+- `OperatorNode(op, fn, args, implicit)` uses `args` for operands and `implicit` to distinguish implicit multiplication.
+- `ConstantNode` stores a parsed value. Math.js history notes changed `ConstantNode` to hold a value rather than the original stringified literal; node `toString()` is not guaranteed to reproduce the exact source text.
+
+Therefore an evaluator's shape preflight must explicitly traverse `ParenthesisNode.content`, and it must reject unapproved node types before evaluation. Operator function metadata must be allowlisted as well as operator symbols. The prototype now applies these checks.
+
+**Non-negotiable literal rule:** significant-figure counts must use the exact source lexeme as entered, not a formatted AST value. Trailing zeroes and exponent spelling cannot be assumed recoverable from `ConstantNode.value` or AST stringification. A real parser adapter must provide a tested mapping from ConstantNodes to original source spans/token lexemes, and fail closed if a mapping is ambiguous.
+
+Decimal.js clone precision affects arithmetic result precision, including division; explicit output significant-digit rounding can be performed with `toSignificantDigits` or `toPrecision`. Retaining guard digits is not equivalent to defining a classroom significant-figure convention. That policy remains a separate product/math decision and must be declared and tested before integration.
