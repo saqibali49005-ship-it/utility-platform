@@ -179,6 +179,8 @@ function propagatePrecisionAst(node, Decimal) {
     value = left.value.div(right.value);
   } else throw new Error('Unsupported precision-trace operator.');
 
+  const inheritedPlaceBound = left.descriptor.kind === 'decimal-place-bound'
+    || right.descriptor.kind === 'decimal-place-bound';
   const descriptor = node.operator === '+' || node.operator === '-'
     ? {
         kind: 'decimal-place-bound',
@@ -187,13 +189,21 @@ function propagatePrecisionAst(node, Decimal) {
         exact: false,
         sourceOperands: [left.descriptor, right.descriptor]
       }
-    : {
-        kind: 'significant-figure-bound',
-        significantDigits: Math.min(left.descriptor.significantDigits, right.descriptor.significantDigits),
-        decimalPlaces: null,
-        exact: false,
-        sourceOperands: [left.descriptor, right.descriptor]
-      };
+    : inheritedPlaceBound
+      ? {
+          kind: 'mixed-place-and-significant-bound',
+          decimalPlaces: null,
+          significantDigits: null,
+          exact: false,
+          sourceOperands: [left.descriptor, right.descriptor]
+        }
+      : {
+          kind: 'significant-figure-bound',
+          significantDigits: Math.min(left.descriptor.significantDigits, right.descriptor.significantDigits),
+          decimalPlaces: null,
+          exact: false,
+          sourceOperands: [left.descriptor, right.descriptor]
+        };
   const cancellation = descriptor.kind === 'decimal-place-bound'
     ? classifyCancellation(value, descriptor.decimalPlaces, Decimal)
     : value.isZero() ? 'exact-zero-central-value' : 'ordinary';
@@ -227,7 +237,8 @@ function calculateWithClassroomPrecision(source, DecimalCtor) {
   const descriptor = evaluated.descriptor;
   const raw = evaluated.value;
   const cancellationWarnings = evaluated.trace.filter(item => item.cancellation !== 'ordinary');
-  const outcome = cancellationWarnings.length
+  const hasUnresolvedMixedBound = descriptor.kind === 'mixed-place-and-significant-bound';
+  const outcome = cancellationWarnings.length || hasUnresolvedMixedBound
     ? 'review-required'
     : descriptor.kind === 'decimal-place-bound'
       ? 'place-bound-only'
