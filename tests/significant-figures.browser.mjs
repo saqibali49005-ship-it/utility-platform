@@ -177,8 +177,9 @@ try {
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#batchResults').isVisible(), true);
     assert.equal(await page.locator('#batchResultRows tr').count(), 6);
-    assert.deepEqual(await page.locator('#batchResultRows tr').evaluateAll(rows => rows.map(row => row.cells[2].textContent)), ['Valid','Needs attention','Valid','Blank','Needs attention','Valid']);
-    assert.deepEqual(await page.locator('#batchResultRows tr').evaluateAll(rows => rows.map(row => row.cells[3].textContent)), ['4', 'This whole number is ambiguous. Use a decimal point or scientific notation (for example, 1.2e3 for 2 SF or 1.200e3 for 4 SF).', '4', '—', 'Enter a valid number.', '4']);
+    assert.deepEqual(await page.locator('#batchResultRows tr').evaluateAll(rows => rows.map(row => row.cells[2].querySelector('.batch-cell-content').textContent)), ['Valid','Needs attention','Valid','Blank','Needs attention','Valid']);
+    assert.deepEqual(await page.locator('#batchResultRows tr').evaluateAll(rows => rows.map(row => row.cells[3].querySelector('.batch-cell-content').textContent)), ['4', 'This whole number is ambiguous. Use a decimal point or scientific notation (for example, 1.2e3 for 2 SF or 1.200e3 for 4 SF).', '4', '—', 'Enter a valid number.', '4']);
+    assert.deepEqual(await page.locator('#batchResultRows .batch-mobile-label').evaluateAll(labels => labels.map(label => getComputedStyle(label).display)), ['none','none','none','none','none','none','none','none','none','none','none','none','none','none','none']);
     assert.match(await page.locator('#batchSummary').innerText(), /6 lines checked: 3 valid · 2 invalid · 1 blank/i);
     assert.match(await page.locator('#batchLimitingNote').innerText(), /comparison only/i);
   });
@@ -188,7 +189,7 @@ try {
     await page.locator('#batchTargetInput').fill('2');
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#batchRoundedHeader').isVisible(), true);
-    assert.deepEqual(await page.locator('#batchResultRows tr').evaluateAll(rows => rows.map(row => row.cells[4].textContent)), ['1.3','-1.3','1.0e+1']);
+    assert.deepEqual(await page.locator('#batchResultRows tr').evaluateAll(rows => rows.map(row => row.cells[4].querySelector('.batch-cell-content').textContent)), ['1.3','-1.3','1.0e+1']);
   });
 
   await check('Batch copy button reports completion or a clear browser fallback', async () => {
@@ -208,12 +209,15 @@ try {
     assert.equal(await resultRow.evaluate(row => getComputedStyle(row).display), 'grid');
     const inputCell = resultRow.locator('td').nth(1);
     assert.notEqual(await inputCell.evaluate(el => getComputedStyle(el).display), 'none');
-    assert.equal(await inputCell.textContent(), '0.004560');
+    assert.equal(await inputCell.locator('.batch-cell-content').textContent(), '0.004560');
     assert.equal(await inputCell.getAttribute('headers'), 'batchHeaderInput');
     assert.equal(await inputCell.evaluate(el => getComputedStyle(el).gridColumn), '1 / -1');
     assert.equal(await inputCell.evaluate(el => getComputedStyle(el).gridRowStart), '2');
     assert.equal(await inputCell.locator('.batch-mobile-label').innerText(), 'Input');
     assert.equal(await inputCell.locator('.batch-mobile-label').getAttribute('aria-hidden'), 'true');
+    await page.setViewportSize({ width: 1365, height: 900 });
+    assert.equal(await inputCell.locator('.batch-mobile-label').isVisible(), false);
+    await page.setViewportSize({ width: 320, height: 800 });
     const resultCells = await resultRow.locator('td').evaluateAll(cells => cells.slice(1).map(cell => ({
       headers: cell.getAttribute('headers'),
       gridColumn: getComputedStyle(cell).gridColumn,
