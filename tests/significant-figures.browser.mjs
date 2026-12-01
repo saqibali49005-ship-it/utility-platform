@@ -201,6 +201,7 @@ try {
     await page.locator('#batchTargetInput').fill('');
     await page.locator('#calculateBtn').click();
     await page.setViewportSize({ width: 320, height: 800 });
+    await page.evaluate(() => window.dispatchEvent(new Event('resize')));
     assert.equal(await page.evaluate(() => window.matchMedia('(max-width: 480px)').matches), true);
     assert.equal(await page.locator('#batchRoundedHeader').isHidden(), true);
     const resultRow = page.locator('#batchResultRows tr').first();

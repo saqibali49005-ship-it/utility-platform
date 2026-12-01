@@ -7,6 +7,16 @@
 .sigfig-tool .batch-table-wrap .batch-table tbody td:nth-child(2){display:flex!important;}
 .sigfig-tool .batch-table-wrap .batch-table thead{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;}
 }
+
+@media(max-width:480px){
+.sigfig-tool .batch-table tbody#batchResultRows>tr{display:grid!important;grid-template-columns:52px minmax(0,1fr)!important;width:100%!important;box-sizing:border-box!important}
+.sigfig-tool .batch-table tbody#batchResultRows>tr>td{display:flex!important;grid-column:1/-1!important;min-width:0!important;box-sizing:border-box!important;white-space:normal!important;overflow-wrap:anywhere!important;padding:0!important;border:0!important;gap:8px!important;align-items:flex-start!important}
+.sigfig-tool .batch-table tbody#batchResultRows>tr>td:first-child{display:block!important;grid-column:1!important;grid-row:1!important;font-weight:700!important}
+.sigfig-tool .batch-table tbody#batchResultRows>tr>td:nth-child(2){grid-row:2!important}
+.sigfig-tool .batch-table tbody#batchResultRows>tr>td:nth-child(3){grid-row:3!important}
+.sigfig-tool .batch-table tbody#batchResultRows>tr>td:nth-child(4){grid-row:4!important}
+.sigfig-tool .batch-table tbody#batchResultRows>tr>td:nth-child(5){grid-row:5!important}
+}
 </style>
 <base href="/">
 <meta charset="utf-8">
