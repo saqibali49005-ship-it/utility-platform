@@ -287,3 +287,16 @@ Context7's Math.js parser source confirms left-associative nested binary AST con
 Wolfram's SignificantDigits documentation notes that trailing zeroes in integer values are not significant by default unless an option such as `UseTrailingZeros` is selected; exact integer treatment can also be specified. This reinforces a product rule: use the original input lexeme to count significant figures, and label exact counts/conversion factors explicitly. Do not infer exactness or trailing-zero significance from a parsed JavaScript number alone.
 
 Decimal.js arithmetic precision applies after each arithmetic method call. Thus raw trace values are high-precision Decimal approximations, not exact rationals; they must be distinguished from the final classroom significant-figure report.
+
+
+## Current parser/precision verification checkpoint (2026-12-01)
+
+Context7 source and test evidence confirms Math.js's parser produces nested left-associative binary OperatorNodes for chained arithmetic. The custom adapter must preserve the actual binary tree: `add(add(a,b),c)`, `subtract(subtract(a,b),c)`, `multiply(multiply(a,b),c)`, and `divide(divide(a,b),c)`. Parser formatting tests cited by Context7 include Math.js v15.3.0, but the project's actual integration version is not yet pinned.
+
+Decimal.js precision and rounding are applied to every arithmetic result. A 210-digit clone is a finite high-precision work context; it is not exact rational arithmetic and is not guaranteed to retain 210 correct digits after all cancellation-sensitive chains. Final significant-figure formatting must be a separate stage.
+
+Wolfram reference fixtures: `(3+2)*5-4/2=23`; `10/3=3.333...`; `0.1+0.2-0.3=0`; `1.5*2+3/4=3.75`. These validate raw arithmetic only; they do not decide the classroom rounding convention.
+
+Wolfram's SignificantDigits documentation treats trailing zeroes in integer values as convention/option-dependent. Therefore source lexemes are authoritative for measured input values, and exact count/defined conversion factors need explicit metadata or user-facing rules.
+
+**Gate not closed:** no real Math.js parser dependency is pinned and no Node tests have run. Do not merge or integrate until a pinned parser test harness proves AST structure, token mapping, all accepted/rejected input cases, and raw Decimal result fixtures.
