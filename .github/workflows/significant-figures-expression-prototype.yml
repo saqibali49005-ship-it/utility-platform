@@ -1,0 +1,27 @@
+name: Significant Figures expression prototype tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "significant-figures-expression-prototype.js"
+      - "tests/significant-figures-expression-prototype.test.mjs"
+      - "vendor/decimal-10.6.0.js"
+      - ".github/workflows/significant-figures-expression-prototype.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prototype:
+    name: Expression parser raw-only prototype
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run isolated parser acceptance tests
+        run: node tests/significant-figures-expression-prototype.test.mjs
