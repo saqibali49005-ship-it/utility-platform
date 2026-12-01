@@ -320,3 +320,12 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - The diagnostic logging helper remains only in the isolated prototype module for testability; temporary console output was removed from the acceptance test suite.
 - The formatter was not the root cause for the `17.978 -> 18` result. The upstream descriptor's decimalPlaces had been incorrectly set to 0. The formatter still uses Decimal.js `toFixed(dp, rm)` for nonnegative dp and scaled rounding for negative dp.
 - New exact-head CI must pass before the change can be considered stable.
+
+
+## 27. Zero-valued decimal literal precision (2026-12-01)
+
+- The next exact-head CI fixture exposed that `0.000` had been assigned one significant figure because leading-zero stripping left an empty digit string and the fallback always returned 1.
+- Updated the source-lexeme precision descriptor so all-zero decimal tokens count their written decimal zeros as significant for this prototype: `0.000` -> 3 significant figures and 3 decimal places. Plain `0` still follows the documented convention of one significant zero.
+- Added descriptor regression tests and removed temporary carry diagnostic logging.
+- This zero-literal convention follows the acceptance matrix's explicit COUNT-07 convention; it does not add exact-value syntax or imply formal uncertainty propagation.
+- Exact-head CI still required.
