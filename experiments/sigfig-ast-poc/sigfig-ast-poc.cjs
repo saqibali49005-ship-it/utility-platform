@@ -15,6 +15,28 @@ function fail(message) {
   throw new Error(message);
 }
 
+// This proof-of-concept accepts only Math.js-style ParenthesisNode,
+// ConstantNode, and OperatorNode shapes. ParenthesisNode stores its only
+// child in .content (not .args), so it must be counted explicitly.
+function getApprovedChildren(node) {
+  switch (node && node.type) {
+    case 'ParenthesisNode':
+      if (!node.content || typeof node.content !== 'object') {
+        fail('Malformed parentheses node.');
+      }
+      return [node.content];
+    case 'ConstantNode':
+      return [];
+    case 'OperatorNode':
+      if (!Array.isArray(node.args)) fail('Malformed operator node.');
+      return node.args;
+    default:
+      // Unknown node types are rejected before execution, and their arbitrary
+      // properties are never traversed.
+      fail('Unsupported expression node: ' + String(node && node.type || 'unknown'));
+  }
+}
+
 function countAndValidateShape(rootNode) {
   let nodes = 0;
   const active = new Set();
@@ -29,8 +51,7 @@ function countAndValidateShape(rootNode) {
     if (nodes > LIMITS.nodeCount) fail('Expression contains too many nodes.');
 
     active.add(node);
-    const children = Array.isArray(node.args) ? node.args : [];
-    for (const child of children) visit(child, depth + 1);
+    for (const child of getApprovedChildren(node)) visit(child, depth + 1);
     active.delete(node);
     visited.add(node);
   }
@@ -43,7 +64,7 @@ function decimalFromLiteral(raw) {
   if (typeof raw !== 'string' || raw.length > LIMITS.literalLength) {
     fail('Numeric literal is too long.');
   }
-  const match = raw.match(/^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:[eE]([+-]?\d+))?$/);
+  const match = raw.match(/^([+-]?)(?:(\\d+)(?:\\.(\\d*))?|\\.(\\d+))(?:[eE]([+-]?\\d+))?$/);
   if (!match) fail('Numeric literal is invalid.');
   const exponent = match[5] ? Number(match[5]) : 0;
   if (!Number.isSafeInteger(exponent) || Math.abs(exponent) > LIMITS.exponentMagnitude) {
@@ -77,7 +98,10 @@ function evaluateNode(node, state, depth) {
       if (node.implicit === true) fail('Implicit multiplication is not supported; use an explicit * operator.');
 
       if (node.args.length === 1) {
-        if (node.op !== '+' && node.op !== '-') fail('Unsupported unary operator.');
+        const expectedUnaryFn = node.op === '-' ? 'unaryMinus' : node.op === '+' ? 'unaryPlus' : null;
+        if (!expectedUnaryFn || node.fn !== expectedUnaryFn) {
+          fail('Unsupported unary operator or mismatched operator metadata.');
+        }
         const operand = evaluateNode(node.args[0], state, depth + 1);
         const value = node.op === '-' ? operand.value.negated() : operand.value;
         state.trace.push({ kind: 'unary', operator: node.op, value: value.toString() });
@@ -86,9 +110,12 @@ function evaluateNode(node, state, depth) {
 
       if (node.args.length !== 2) fail('Only unary and binary arithmetic operators are supported.');
       if (!['+', '-', '*', '/'].includes(node.op)) fail('Unsupported operator.');
-      if (node.fn && !({
+      const expectedBinaryFn = ({
         '+': 'add', '-': 'subtract', '*': 'multiply', '/': 'divide'
-      }[node.op] === node.fn)) fail('Operator metadata does not match the approved operator.');
+      })[node.op];
+      if (node.fn !== expectedBinaryFn) {
+        fail('Operator metadata does not match the approved operator.');
+      }
 
       const left = evaluateNode(node.args[0], state, depth + 1);
       const right = evaluateNode(node.args[1], state, depth + 1);
