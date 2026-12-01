@@ -26,14 +26,14 @@ Every fixture separates raw arithmetic from reporting convention. Do not use a W
 | MIX-01 | (8.12 / 2 - 6.5) * (2.920 + 1.11) | -9.8332 | Published Pearson guard-digit example; final reported -9.8 (2 SF) |
 | MIX-02 | (12.11 - 12.0) * 3.42 | 0.3762 | Cancellation-sensitive subtraction precision followed by multiplication |
 | MIX-03 | (100.0 - 99.9) * 2.50 | 0.250 | Near-cancellation; preserve decimal-place limitation from subtraction |
-| MIX-04 | (1.234 + 2.1) * 3.456 | UNVERIFIED | Recalculate with exact decimal-string arithmetic before executable tests |
+| MIX-04 | (1.234 + 2.1) * 3.456 | 11.522304 | Raw value verified by exact integer-ratio Wolfram calculation; final significant-figure report remains a policy fixture, not yet approved |
 | MIX-05 | (1.234 * 2.1) + 3.456 | 6.0474 | Multiplication then addition; final decimal-place reporting |
 | ROUND-01 | 92.85 to 3 SF | 92.8 under HALF_EVEN | Exact tie, retained digit even |
 | ROUND-02 | 92.75 to 3 SF | 92.8 under HALF_EVEN | Exact tie, retained digit odd |
 | EXACT-01 | 12 eggs * 2.50 g/egg | 30.0 g | Count is exact only when explicitly tagged; measured mass controls result |
 | EXACT-02 | 1 in * 2.54 cm/in | 2.54 cm | Defined conversion factor exact |
 
-**Warning:** MIX-04's raw result is intentionally unapproved. Calculate it with exact decimal-string arithmetic before converting this table to executable tests. Prior Wolfram inputs involving decimal numeric literals may already have become machine-precision values.
+**Raw-value verification:** The listed raw results were independently checked in Wolfram using exact integer ratios (for example, 812/100 rather than the decimal literal 8.12). These are mathematical values only, not approved final significant-figure outputs. The precision metadata and final reporting result still require a documented policy.
 
 ## Required per-node trace schema
 
