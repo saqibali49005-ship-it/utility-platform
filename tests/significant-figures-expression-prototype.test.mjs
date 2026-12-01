@@ -85,20 +85,10 @@ assert.equal(parser.calculateWithClassroomPrecision('1.255 + 1.35', Decimal).rep
 assert.equal(parser.calculateWithClassroomPrecision('1.25 + 1.35', Decimal).reportedValue, '2.60');
 assert.equal(parser.calculateWithClassroomPrecision('(10.0 + 10.0) * 2.0', Decimal).precisionStatus, 'review-required');
 assert.equal(parser.calculateWithClassroomPrecision('(10.0 + 10.0) * 2.0', Decimal).reportedValue, null);
-{
-  const diagnostic = parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal);
-  console.log('PRECEDENCE_DIAGNOSTIC', JSON.stringify({
-    raw: diagnostic.rawValue,
-    descriptor: diagnostic.descriptor,
-    trace: diagnostic.trace,
-    warnings: diagnostic.cancellationWarnings,
-    output: diagnostic.reportedValue,
-    status: diagnostic.precisionStatus
-  }));
-}
 assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).reportedValue, '17.98');
 assert.equal(parser.calculateWithClassroomPrecision('1.20 + 1.200', Decimal).reportedValue, '2.40');
-assert.equal(parser.calculateWithClassroomPrecision('9.996 + 0.00', Decimal).reportedValue, '10.0');
+assert.equal(parser.calculateWithClassroomPrecision('9.996 + 0.000', Decimal).reportedValue, '9.996');
+assert.equal(parser.calculateWithClassroomPrecision('9.996 + 0.00', Decimal).reportedValue, '10.00');
 assert.equal(parser.calculateWithClassroomPrecision('1.2e-3 + 0.0004', Decimal).reportedValue, '0.0016');
 
 assert.equal(parser.calculateWithClassroomPrecision('(12.13 + 1.72) * 3.4', Decimal).precisionStatus, 'review-required');
