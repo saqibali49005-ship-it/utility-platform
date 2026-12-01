@@ -164,5 +164,6 @@ assert.equal(parser.calculateWithClassroomPrecision('2.50 * 4.0', Decimal).repor
 assert.equal(parser.calculateWithClassroomPrecision('19 + 1', Decimal).reportedValue, '2.0e+1');
 assert.equal(parser.calculateWithClassroomPrecision('-19 + -1', Decimal).reportedValue, '-2.0e+1');
 assert.equal(parser.calculateWithClassroomPrecision('1.2e3 + 2.0e2', Decimal).reportedValue, '1.4e+3');
-assert.equal(parser.calculateWithClassroomPrecision('999 + 1', Decimal).reportedValue, '1.00e+3');
+assert.equal(parser.calculateWithClassroomPrecision('999 + 1', Decimal).reportedValue, '1.000e+3');
+assert.equal(parser.calculateWithClassroomPrecision('9.9e2 + 1.1e1', Decimal).reportedValue, '1.00e+3');
 assert.equal(parser.calculateWithClassroomPrecision('1234 + 0', Decimal).reportedValue, '1234');
