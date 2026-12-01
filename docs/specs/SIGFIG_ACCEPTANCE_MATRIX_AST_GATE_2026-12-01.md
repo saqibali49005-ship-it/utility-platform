@@ -377,3 +377,10 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - Phase-A prototype final rounding is aligned to the explicit product convention HALF_UP for both decimal-place and significant-figure reporting. Positive and negative tie fixtures cover both operation families. HALF_UP is a selected calculator convention, not a claim that every scientific course uses the same tie rule; the existing standalone engine/UI remains unchanged.
 - Integer results with trailing zeroes now use scientific notation when fixed-point output would make the requested significant-figure count ambiguous (for example `2.50 * 4.0` → `1.0e+1`).
 - This change remains isolated to PR #144's expression prototype and acceptance documentation. It does not wire a multi-step expression field into the calculator UI, merge a PR, or deploy production. A fresh exact-head expression test, isolated engine/browser run, Foundation validation and isolated Cloudflare Preview run are required.
+
+## 34. Decimal-place output notation preservation (2026-12-02)
+
+- Hardened the isolated prototype's decimal-place formatter for integer results rounded to units or coarser places. When fixed-point output would hide the last significant place (`20`, `1400`, `1000`), it now uses scientific notation with the effective significant-digit count derived from the rounded value's exponent and requested decimal-place bound.
+- The formatter derives the count from the post-rounding Decimal value rather than the raw value, so carry across a power of ten is handled correctly. Raw intermediate values and guard digits remain unrounded until final presentation.
+- Added regression fixtures: `19 + 1` → `2.0e+1`; `-19 + -1` → `-2.0e+1`; `1.2e3 + 2.0e2` → `1.4e+3`; `999 + 1` → `1.00e+3`; and `1234 + 0` remains ordinary `1234` because no trailing zero hides the place.
+- This is isolated prototype output formatting only. The standalone Significant Figures engine/UI remains unchanged. Fresh expression prototype, isolated calculator, Foundation and Cloudflare Preview checks are required for the new exact head.
