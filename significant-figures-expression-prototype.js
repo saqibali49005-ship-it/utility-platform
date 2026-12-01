@@ -142,10 +142,13 @@ function inputPrecisionDescriptor(lexeme) {
   const fractionDigits = decimalPoint < 0 ? 0 : unsigned.length - decimalPoint - 1;
   const digits = unsigned.replace('.', '');
   const significantDigits = digits.replace(/^0+/, '').length || 1;
+  const hasExponent = parts.length === 2;
+  const hasDecimalPoint = decimalPoint >= 0;
+  const ambiguousIntegerTrailingZeros = !hasDecimalPoint && !hasExponent && /^\\d+0+$/.test(unsigned);
   return Object.freeze({
-    kind: 'measured-literal',
+    kind: ambiguousIntegerTrailingZeros ? 'ambiguous-measured-literal' : 'measured-literal',
     lexeme,
-    significantDigits,
+    significantDigits: ambiguousIntegerTrailingZeros ? null : significantDigits,
     decimalPlaces: fractionDigits - exponent,
     exact: false,
     uncertaintyModel: 'classroom-place-rule'
@@ -157,7 +160,7 @@ function classifyCancellation(raw, decimalPlaces, Decimal) {
   const placeLimit = decimalPlaces >= 0
     ? new Decimal(1).div(new Decimal(10).pow(decimalPlaces))
     : new Decimal(10).pow(-decimalPlaces);
-  return raw.abs().lessThan(placeLimit) ? 'cancellation-sensitive' : 'ordinary';
+  return raw.abs().lessThanOrEqualTo(placeLimit) ? 'cancellation-sensitive' : 'ordinary';
 }
 
 function propagatePrecisionAst(node, Decimal) {
@@ -185,7 +188,17 @@ function propagatePrecisionAst(node, Decimal) {
     || right.descriptor.kind === 'decimal-place-bound'
     || left.descriptor.kind === 'mixed-place-and-significant-bound'
     || right.descriptor.kind === 'mixed-place-and-significant-bound';
-  const descriptor = node.operator === '+' || node.operator === '-'
+  const inheritedAmbiguous = ['ambiguous-measured-literal', 'ambiguous-precision-bound'].includes(left.descriptor.kind)
+    || ['ambiguous-measured-literal', 'ambiguous-precision-bound'].includes(right.descriptor.kind);
+  const descriptor = inheritedAmbiguous
+    ? {
+        kind: 'ambiguous-precision-bound',
+        decimalPlaces: null,
+        significantDigits: null,
+        exact: false,
+        sourceOperands: [left.descriptor, right.descriptor]
+      }
+    : node.operator === '+' || node.operator === '-'
     ? {
         kind: 'decimal-place-bound',
         decimalPlaces: Math.min(left.descriptor.decimalPlaces, right.descriptor.decimalPlaces),
@@ -208,9 +221,11 @@ function propagatePrecisionAst(node, Decimal) {
           exact: false,
           sourceOperands: [left.descriptor, right.descriptor]
         };
-  const cancellation = descriptor.kind === 'decimal-place-bound'
-    ? classifyCancellation(value, descriptor.decimalPlaces, Decimal)
-    : value.isZero() ? 'exact-zero-central-value' : 'ordinary';
+  const cancellation = descriptor.kind === 'ambiguous-precision-bound'
+    ? 'ambiguous-input-precision'
+    : descriptor.kind === 'decimal-place-bound'
+      ? classifyCancellation(value, descriptor.decimalPlaces, Decimal)
+      : value.isZero() ? 'exact-zero-central-value' : 'ordinary';
   const nodeTrace = {
     operator: node.operator,
     rawValue: value.toString(),
@@ -245,7 +260,9 @@ function calculateWithClassroomPrecision(source, DecimalCtor) {
   const raw = evaluated.value;
   const cancellationWarnings = evaluated.warnings;
   const traceHasMixedBound = evaluated.trace.some(item => item.precisionKind === 'mixed-place-and-significant-bound');
-  const hasUnresolvedMixedBound = traceHasMixedBound || descriptor.kind === 'mixed-place-and-significant-bound';
+  const hasUnresolvedMixedBound = traceHasMixedBound
+    || descriptor.kind === 'mixed-place-and-significant-bound'
+    || descriptor.kind === 'ambiguous-precision-bound';
   const outcome = cancellationWarnings.length || hasUnresolvedMixedBound
     ? 'review-required'
     : descriptor.kind === 'decimal-place-bound'
