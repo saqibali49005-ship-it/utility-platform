@@ -26,6 +26,21 @@ try {
   });
 
   await check('Page loads with significant-figures calculator', async () => {
+    await page.waitForFunction(() => {
+      const header = document.querySelector('header.site-header');
+      return header?.dataset.zemUnified === '1' && getComputedStyle(header).visibility === 'visible';
+    }, null, { timeout: 10000 });
+    assert.equal(await page.locator('#zem-header-prepaint').count(), 0);
+    const responsiveStyles = page.locator('#sigfig-batch-styles');
+    assert.equal(await responsiveStyles.count(), 1);
+    const styleState = await responsiveStyles.evaluate(style => ({
+      connected: style.isConnected,
+      cssRuleCount: style.sheet?.cssRules.length ?? 0,
+      hasBatchLabelRule: style.textContent.includes('.batch-mobile-label')
+    }));
+    assert.equal(styleState.connected, true);
+    assert.ok(styleState.cssRuleCount > 0);
+    assert.equal(styleState.hasBatchLabelRule, true);
     assert.match(await page.title(), /Significant Figures Calculator/i);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://zemtools.com/calculator/');
   });
