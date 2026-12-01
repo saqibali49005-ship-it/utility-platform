@@ -195,3 +195,5 @@ No code implementation is authorized by this research specification alone.
   5. Add exact raw-value fixtures and expected precision traces; run malicious input and resource-limit tests.
   6. Reconcile the PoC against current PR #143 engine contract before proposing a targeted PR update. No merge, production deployment, DNS, Cloudflare production setting or edits to locked calculators.
 - Manual user review of the preview and same-input benchmarking against SigFigCalculator, Omni Calculator and Pearson remain outstanding. Do not claim competitor parity yet.
+
+- Added implementation-start guard: latest PR #143 head is `1b246b5c32327ac75d598cf24b9ac9a774b6481a`; exact-head Significant Figures, Foundation and Cloudflare preview workflows are now all green. This closes the earlier “checks pending” note for that head, but does not close manual desktop/320px visual QA or competitor benchmark gates. Research-only checkpoint commit: `0b1216ea093a9c2af05bf4ef800c5e180edccf0f` on the separate AST PoC branch.
