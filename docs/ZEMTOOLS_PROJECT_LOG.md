@@ -6137,3 +6137,22 @@ User approved continuing the previously agreed full-history consolidation with �
 - Final validate diagnostic output is simplified to one safely quoted line per status.
 - Context7 GitHub Actions/Cloudflare Wrangler documentation consulted; Wolfram provided general component-testing guidance only. No quantitative reliability claim is made.
 - Exact-head verification is still pending. PR #137 must remain draft and unmerged until Foundation, Cloudflare preview and release controls are verified.
+
+
+## 2026-12-01 — Significant Figures Top-3 multi-step engine specification
+
+- User supplied the exact live SERP benchmark URLs: SigFigsCalculator.com, Omni Calculator Significant Figures and Pearson Significant Figures Calculator. The comparison in this session was limited to their public-facing documented/live page capabilities; it does not prove their internal algorithms or every hidden edge case.
+- Read current PR #143 and its exact head `c30bd2eff197539825c4b222804f6d6cf2f76049`. It remains open, draft, unmerged. Current engine source `significant-figures-engine.js` confirms `parseExpression()` accepts exactly two operands and one operator. It does not currently support arbitrary multi-step AST expressions, parentheses, power or log functions. Existing page modes are Count, Round, Add/Subtract, Multiply/Divide and Batch Analysis.
+- Re-verified official Context7 documentation:
+  - Math.js library ID `/josdejong/mathjs`: AST traversal and node types, expression parsing, BigNumber configuration, finite repeating-decimal limitations, and security cautions were inspected. A parser must inspect/allowlist AST nodes and functions; do not expose unrestricted evaluation or use `eval` / `new Function`.
+  - Decimal.js library ID `/mikemcl/decimal.js`: independent `Decimal.clone`, configured precision/rounding, explicit `toSignificantDigits(sd, rm)`, and rounding modes HALF_UP and HALF_EVEN are supported. Arithmetic methods round at the configured constructor precision; this is finite working precision, not exact/unlimited arithmetic.
+  - Decision: Math.js is only an AST/parser candidate; retain Decimal.js as the initial numeric backend pending proof of precision propagation, size and security. Do not add Math.js as a runtime dependency before a minimal isolated PoC and resource/security tests.
+- Wolfram context did not return a reliable general reference for textbook mixed-operation significant-figure conventions. Wolfram Language exact-rational evaluation did independently verify raw values:
+  - `1213/100 + (172/100)*(34/10) = 8989/500 = 17.978`
+  - `(1213/100 + 172/100)*(34/10) = 47.09`
+  - `((318/100)-(30/10))*(1211/100) = 10899/5000 = 2.1798`
+  These are exact/raw mathematical values, not approved final significant-figure outputs. No final reported answers should be inferred from the raw values without a documented per-node precision policy.
+- Scientific-policy caution: the mixed-operation evaluator must carry precision/uncertainty metadata from each AST node and retain guard digits. The simple rule “minimum input significant figures across the entire expression” is insufficient. Exact counts/conversion factors need explicit exactness metadata; integer appearance alone must not imply exactness. Powers/logarithms are not in Phase A until a defensible input-precision convention is specified.
+- Created `docs/specs/SIGFIG_MULTI_STEP_ENGINE_SPEC_2026-12-01.md` on the isolated PR #143 branch. Creation commit: `16f40d10263d28e4dedfdb68289e8b5550df2084`. The spec defines Phase A grammar, AST allowlist/security/resource limits, Decimal.js backend direction, precision-policy open gate, exactness contract, rounding modes, raw regression fixtures, and acceptance gates. This is a research/specification artifact only; it does not change calculator behavior.
+- No calculator source, tests, dependency, workflow, production/main branch, DNS or Cloudflare production setting was modified in this step. No merge, approval, or production deploy occurred. PR #143 remains draft/unmerged.
+- Next action: resolve the mixed-operation scientific precision convention against an authoritative chemistry/physics source and add expected precision traces/final outputs to fixture tests; then create an isolated AST parser proof-of-concept. Keep PR #143 draft and production untouched.
