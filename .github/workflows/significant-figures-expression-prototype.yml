@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "significant-figures-expression-prototype.js"
+      - "docs/specs/SIGFIG_ACCEPTANCE_MATRIX_AST_GATE_2026-12-01.md"
       - "tests/significant-figures-expression-prototype.test.mjs"
       - "vendor/decimal-10.6.0.js"
       - ".github/workflows/significant-figures-expression-prototype.yml"
