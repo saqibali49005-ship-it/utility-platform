@@ -180,6 +180,7 @@ try {
     assert.deepEqual(await page.locator('#batchResultRows tr').evaluateAll(rows => rows.map(row => row.cells[2].querySelector('.batch-cell-content').textContent)), ['Valid','Needs attention','Valid','Blank','Needs attention','Valid']);
     assert.deepEqual(await page.locator('#batchResultRows tr').evaluateAll(rows => rows.map(row => row.cells[3].querySelector('.batch-cell-content').textContent)), ['4', 'This whole number is ambiguous. Use a decimal point or scientific notation (for example, 1.2e3 for 2 SF or 1.200e3 for 4 SF).', '4', '—', 'Enter a valid number.', '4']);
     assert.deepEqual(await page.locator('#batchResultRows .batch-mobile-label').evaluateAll(labels => labels.map(label => getComputedStyle(label).display)), ['none','none','none','none','none','none','none','none','none','none','none','none','none','none','none']);
+    assert.equal(await page.locator('#batchResultRows td::before').count(), 0);
     assert.match(await page.locator('#batchSummary').innerText(), /6 lines checked: 3 valid · 2 invalid · 1 blank/i);
     assert.match(await page.locator('#batchLimitingNote').innerText(), /comparison only/i);
   });
