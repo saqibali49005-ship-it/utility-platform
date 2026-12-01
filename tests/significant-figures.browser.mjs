@@ -203,7 +203,10 @@ try {
     const resultRow = page.locator('#batchResultRows tr').first();
     assert.equal(await resultRow.evaluate(row => getComputedStyle(row).display), 'grid');
     const inputCell = resultRow.locator('td').nth(1);
-    assert.equal(await inputCell.evaluate(el => getComputedStyle(el).display), 'none');
+    assert.notEqual(await inputCell.evaluate(el => getComputedStyle(el).display), 'none');
+    assert.equal(await inputCell.innerText(), '0.004560');
+    assert.equal(await inputCell.evaluate(el => getComputedStyle(el).gridColumn), '1 / -1');
+    assert.equal(await inputCell.evaluate(el => getComputedStyle(el, '::before').content), '"Input"');
     assert.equal(await page.locator('.batch-table thead').evaluate(el => getComputedStyle(el).display), 'none');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     assert.equal(overflow, false);
