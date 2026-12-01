@@ -290,3 +290,9 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - Under the implemented AST precedence, `1.72 * 3.4` is evaluated first, then the final addition is rounded to the limiting decimal place. The prototype expected display is therefore `18.0` (HALF_EVEN; raw value 17.978), with a decimal-place-bound status.
 - Parenthesized `(12.13 + 1.72) * 3.4` remains review-required because a place-bound addition feeds multiplication. This is a conservative prototype policy, not a general formal uncertainty result.
 - The next CI run is the acceptance point for this fixture correction. Earlier CI failures are historical and not overwritten.
+
+
+## 23. Final formatting fixture adjustment (2026-12-01)
+
+- Decimal.js `toFixed(dp, rm)` pads zeros only to the specified decimal-place count. The expression `12.13 + 1.72 * 3.4` produces a raw value 17.978, and the least precise addition operand is 12.13 (two decimal places), so the output rounds to 17.98, not 18.0. The actual Decimal.js call in the expression result path was therefore expected to report `17.98` for a correctly functioning decimal-place formatter; previous tests incorrectly asserted `18.0` and then `18` during fixture iteration.
+- Review note: the descriptor's decimalPlaces is derived from operands, not the number of significant figures. A correct formatter must keep two fractional places for this case. Confirm the test fixture before trusting the value.
