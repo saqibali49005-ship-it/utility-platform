@@ -345,3 +345,11 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - Added paired carry fixtures: `9.996 + 0.000` -> `9.996`; `9.996 + 0.00` -> `10.00`.
 - Removed temporary precedence diagnostic console output from the test suite. Only assertions remain.
 - Exact-head CI remains the acceptance requirement.
+
+
+## 30. Significant-figure notation preservation (2026-12-01)
+
+- Significant-digit rounding now formats integer-magnitude results in exponential notation when fixed-point output would hide trailing-zero precision. Example: `1.20e3 * 2.0` -> `2.4e+3` (two significant figures), rather than ambiguous `2400`.
+- Added tests for `100.0 * 2.0` -> `2.0e+2` and `9.96 * 10.0` -> `1.00e+2`, keeping trailing zeros explicit at the requested significant-figure count.
+- Context7 Decimal.js documentation confirms `toExponential(dp, rm)` outputs one digit before the decimal point and exactly `dp` fractional digits, with explicit rounding and zero padding.
+- Exact-head CI must verify this formatting branch and existing standalone modes remain untouched.
