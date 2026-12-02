@@ -210,3 +210,8 @@ assert.throws(() => parser.calculateRawExpression('antilog(1001.0)', Decimal), /
 assert.throws(() => parser.calculateRawExpression('2 ^ 1001', Decimal), /exponent magnitude cannot exceed 1000/i);
 assert.throws(() => parser.calculateRawExpression('(-2.00) ^ 0.5', Decimal), /negative base requires an integer exponent/i);
 assert.throws(() => parser.calculateRawExpression('0 ^ -1', Decimal), /zero cannot be raised to a negative power/i);
+
+/* Exponent written precision does not limit the power result; only the base does. */
+assert.equal(parser.calculateWithClassroomPrecision('2.00 ^ 10', Decimal).reportedValue, '1.02e+3');
+assert.equal(parser.calculateWithClassroomPrecision('2.00 ^ 100', Decimal).reportedValue, '1.27e+30');
+assert.equal(parser.calculateWithClassroomPrecision('1200 ^ 2', Decimal).precisionStatus, 'review-required');

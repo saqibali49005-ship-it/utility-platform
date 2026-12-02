@@ -158,6 +158,16 @@ try {
     assert.equal(await page.locator('#fullPrecision').innerText(), '512');
   });
 
+  await check('Power result precision depends on the base, not ambiguous integer exponent notation', async () => {
+    await page.locator('#expressionInput').fill('2.00 ^ 10');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#fullPrecision').innerText(), '1024');
+    assert.equal(await page.locator('#resultValue').innerText(), '1.02e+3');
+    await page.locator('#expressionInput').fill('1200 ^ 2');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), 'Review required');
+  });
+
   await check('Antilogarithm and natural exponential use exponent decimal places as significant figures', async () => {
     await page.locator('#expressionInput').fill('antilog(2.00)');
     await page.locator('#calculateBtn').click();

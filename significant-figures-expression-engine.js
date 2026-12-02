@@ -326,8 +326,12 @@ function propagatePrecisionAst(node, Decimal) {
   } else throw new Error('Unsupported precision-trace operator.');
 
   const ambiguousKinds = ['ambiguous-measured-literal', 'ambiguous-precision-bound'];
-  const inheritedAmbiguous = ambiguousKinds.includes(left.descriptor.kind)
-    || ambiguousKinds.includes(right.descriptor.kind);
+  // Under the classroom exponentiation rule, only the base limits reported
+  // significant figures. The exponent's written precision is not a result
+  // precision bound, though its numeric value still determines the result.
+  const inheritedAmbiguous = node.operator === '^'
+    ? ambiguousKinds.includes(left.descriptor.kind)
+    : ambiguousKinds.includes(left.descriptor.kind) || ambiguousKinds.includes(right.descriptor.kind);
   const powerFigures = significantFiguresForMultiplication(left.value, left.descriptor);
   const additionPlaces = [
     decimalPlacesForAddition(left.value, left.descriptor),
