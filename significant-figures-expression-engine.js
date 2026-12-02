@@ -1,3 +1,9 @@
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.ZemToolsSignificantFiguresExpression = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
 'use strict';
 
 const LIMITS = Object.freeze({ maxChars: 256, maxNodes: 64, maxDepth: 16, maxTokenChars: 64, maxExponent: 1000, maxOperands: 32 });
@@ -6,6 +12,8 @@ const NUMBER_RE = /^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
 function tokenize(source) {
   if (typeof source !== 'string') throw new TypeError('Expression must be text.');
   if (source.length > LIMITS.maxChars) throw new Error('Expression is too long (maximum 256 characters).');
+  // These glyphs occupy one UTF-16 code unit each, so source offsets remain stable.
+  source = source.replace(/[×÷−]/g, symbol => symbol === '×' ? '*' : symbol === '÷' ? '/' : '-');
   const tokens = [];
   let i = 0;
   while (i < source.length) {
@@ -378,7 +386,7 @@ function calculateWithClassroomPrecision(source, DecimalCtor) {
     cancellationWarnings: Object.freeze(cancellationWarnings),
     reportedValue,
     reportRule,
-    note: 'Prototype policy only. Classroom decimal-place bounds are not formal uncertainty estimates.'
+    note: 'Classroom significant-figure convention only. Decimal-place bounds are not formal uncertainty estimates.'
   });
 }
 
@@ -387,4 +395,5 @@ function calculateRawExpression(source, DecimalCtor) {
   return Object.freeze({ ...evaluateSafeAst(parsed, DecimalCtor), stats: parsed.stats, ast: parsed.ast });
 }
 
-module.exports = Object.freeze({ LIMITS, tokenize, parseExpressionToSafeAst, evaluateSafeAst, calculateRawExpression, inputPrecisionDescriptor, propagatePrecisionAst, calculateWithClassroomPrecision, inspectClassroomPrecision });
+return Object.freeze({ LIMITS, tokenize, parseExpressionToSafeAst, evaluateSafeAst, calculateRawExpression, inputPrecisionDescriptor, propagatePrecisionAst, calculateWithClassroomPrecision, inspectClassroomPrecision });
+});

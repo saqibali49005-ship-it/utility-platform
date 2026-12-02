@@ -6,6 +6,7 @@ on:
     paths:
       - "calculator/index.html"
       - "significant-figures-engine.js"
+      - "significant-figures-expression-engine.js"
       - "tests/significant-figures-engine.test.mjs"
       - "tests/significant-figures.browser.mjs"
       - "vendor/decimal-10.6.0.js"

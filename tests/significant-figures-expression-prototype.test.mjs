@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const Decimal = require('../vendor/decimal-10.6.0.js');
-const parser = require('../significant-figures-expression-prototype.js');
+const parser = require('../significant-figures-expression-engine.js');
 
 for (const [expression, expected] of [
   ['12.13 + 1.72 * 3.4', '17.978'],
@@ -167,3 +167,5 @@ assert.equal(parser.calculateWithClassroomPrecision('1.2e3 + 2.0e2', Decimal).re
 assert.equal(parser.calculateWithClassroomPrecision('999 + 1', Decimal).reportedValue, '1.000e+3');
 assert.equal(parser.calculateWithClassroomPrecision('9.9e2 + 1.1e1', Decimal).reportedValue, '1.00e+3');
 assert.equal(parser.calculateWithClassroomPrecision('1234 + 0', Decimal).reportedValue, '1234');
+assert.equal(parser.calculateWithClassroomPrecision('4.56 × 1.4', Decimal).reportedValue, '6.4');
+assert.equal(parser.calculateWithClassroomPrecision('100.0 ÷ 3.00', Decimal).reportedValue, '33.3');

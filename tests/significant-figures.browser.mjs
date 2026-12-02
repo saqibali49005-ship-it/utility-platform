@@ -25,9 +25,10 @@ try {
     assert.equal(await page.evaluate(() => typeof window.ZemToolsSignificantFiguresEngine.calculate), 'function');
   });
 
-  await check('Page loads with significant-figures calculator', async () => {
+  await check('Page loads with significant-figures calculator and multi-step expression engine', async () => {
     assert.match(await page.title(), /Significant Figures Calculator/i);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://zemtools.com/calculator/');
+    assert.equal(await page.evaluate(() => typeof window.ZemToolsSignificantFiguresExpression.calculateWithClassroomPrecision), 'function');
   });
 
   await check('Worked examples load their expressions and calculate by mouse or keyboard', async () => {
@@ -96,6 +97,59 @@ try {
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#resultValue').innerText(), '1.0e+1');
     assert.equal(await page.locator('#sigCount').innerText(), '2');
+  });
+
+  await check('Expression mode applies precedence and propagates the final decimal-place bound', async () => {
+    await page.locator('[data-mode="expression"]').click();
+    await page.locator('#expressionInput').fill('12.13 + 1.72 * 3.4');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '18.0');
+    assert.equal(await page.locator('#fullPrecision').innerText(), '17.978');
+    assert.equal(await page.locator('#sigCount').innerText(), '1 decimal place');
+    assert.equal(await page.locator('#expressionTrace').isVisible(), true);
+    const trace = await page.locator('#expressionTraceList').innerText();
+    assert.match(trace, /5\.848/);
+    assert.match(trace, /1 decimal place/);
+    assert.equal(await page.locator('#copyResultBtn').isVisible(), true);
+  });
+
+  await check('Expression mode respects parentheses and reverse precision propagation', async () => {
+    await page.locator('#expressionInput').fill('(12.13 + 1.72) * 3.4');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '47');
+    assert.equal(await page.locator('#fullPrecision').innerText(), '47.09');
+    assert.equal(await page.locator('#sigCount').innerText(), '2 significant figures');
+  });
+
+  await check('Expression mode accepts × and ÷ symbols and returns the competitor-matched result', async () => {
+    await page.locator('#expressionInput').fill('3.14 ÷ 7.58 − 3.15');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '-2.74');
+    assert.equal(await page.locator('#sigCount').innerText(), '3 significant figures');
+  });
+
+  await check('Expression examples activate and calculate the selected expression', async () => {
+    const example = page.locator('[data-expression-example="(12.13 + 1.72) * 3.4"]');
+    await example.click();
+    assert.equal(await page.locator('[data-mode="expression"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#expressionInput').inputValue(), '(12.13 + 1.72) * 3.4');
+    assert.equal(await page.locator('#resultValue').innerText(), '47');
+  });
+
+  await check('Ambiguous whole-number precision requires review and prevents copying a final answer', async () => {
+    await page.locator('#expressionInput').fill('1200 * 2.0');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), 'Review required');
+    assert.equal(await page.locator('#fullPrecision').innerText(), '2400');
+    assert.match(await page.locator('#expressionTraceWarning').innerText(), /ambiguous-precision|ambiguous/i);
+    assert.equal(await page.locator('#copyResultBtn').isVisible(), false);
+  });
+
+  await check('Expression parser rejects division by zero and leaves copy hidden', async () => {
+    await page.locator('#expressionInput').fill('1 / 0');
+    await page.locator('#calculateBtn').click();
+    assert.match(await page.locator('#resultSub').innerText(), /divide by zero/i);
+    assert.equal(await page.locator('#copyResultBtn').isVisible(), false);
   });
 
   await check('OmniCalculator documented rounding example: 24.0725 to 3 significant figures is 24.1', async () => {
