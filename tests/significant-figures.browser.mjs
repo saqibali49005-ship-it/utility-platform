@@ -74,7 +74,7 @@ try {
     const table = page.locator('#sigfigPrecisionRules');
     assert.equal(await table.count(), 1);
     assert.equal(await table.locator('tbody tr').count(), 8);
-    const rules = (await table.innerText()).replace(/\\s+/g, ' ');
+    const rules = (await table.innerText()).replace(/\s+/g, ' ');
     assert.match(rules, /Addition and subtraction.*fewest decimal places/i);
     assert.match(rules, /Multiplication and division.*fewest significant figures/i);
     assert.match(rules, /Logarithms.*decimal places.*significant figures/i);
