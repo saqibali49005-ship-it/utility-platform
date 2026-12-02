@@ -40,6 +40,7 @@ jobs:
         run: |
           node scripts/prepare-pages-preview.mjs --output-dir .pages-preview-dist
           node tests/prepare-pages-preview.test.mjs
+          node tests/cloudflare-preview-opt-in.test.mjs
           test -f .pages-preview-dist/index.html
           test ! -e .pages-preview-dist/docs
           test ! -e .pages-preview-dist/tests
