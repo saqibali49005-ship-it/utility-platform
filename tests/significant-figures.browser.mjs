@@ -21,6 +21,27 @@ async function calculateAddition(expression) {
 
 try {
   await page.goto(baseUrl + '/calculator/', { waitUntil: 'domcontentloaded' });
+
+  await check('Report-problem control does not overlay calculator content on mobile and remains fixed on desktop', async () => {
+    const reportButton = page.locator('#reportProblemBtn');
+    assert.equal(await reportButton.count(), 1);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await reportButton.evaluate(el => getComputedStyle(el).position), 'static');
+    const mobileOverlap = await page.evaluate(() => {
+      const button = document.getElementById('reportProblemBtn').getBoundingClientRect();
+      const targets = [...document.querySelectorAll('.field .hint, #resultMain')];
+      return targets.some(target => {
+        const rect = target.getBoundingClientRect();
+        return button.left < rect.right && button.right > rect.left &&
+          button.top < rect.bottom && button.bottom > rect.top;
+      });
+    });
+    assert.equal(mobileOverlap, false, 'Report-problem control must not cover field hints or the result panel');
+
+    await page.setViewportSize({ width: 1365, height: 900 });
+    assert.equal(await reportButton.evaluate(el => getComputedStyle(el).position), 'fixed');
+  });
   await check('Calculation engine is loaded separately from the page adapter', async () => {
     assert.equal(await page.evaluate(() => typeof window.ZemToolsSignificantFiguresEngine.calculate), 'function');
   });
