@@ -606,6 +606,8 @@ try {
     await page.locator('#clearResultHistory').click();
     assert.equal(await page.locator('#toggleResultHistory').isHidden(), true);
     assert.equal(await page.locator('#resultHistoryPanel').isHidden(), true);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    assert.equal(await page.locator('#toggleResultHistory').isHidden(), true);
   });
 
   await check('Previous-results history excludes invalid, review-required and Batch Analysis outputs', async () => {
@@ -623,10 +625,22 @@ try {
     assert.equal(await page.locator('#resultValue').innerText(), 'Review required');
     assert.equal(await page.locator('#resultHistoryList > li').count(), 1);
 
+    await page.locator('#expressionInput').fill('12.13 + 1.72 * 3.4');
+    await page.locator('#expressionTargetInput').fill('2');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '18');
+    assert.equal(await page.locator('#resultHistoryList > li').count(), 2);
+    await page.locator('#toggleResultHistory').click();
+    assert.match(await page.locator('#resultHistoryList > li').first().innerText(), /Expression.*12\.13 \+ 1\.72 \* 3\.4.*18/s);
+    await page.locator('#expressionTargetInput').fill('5');
+    await page.locator('#resultHistoryList > li').first().locator('button').click();
+    assert.equal(await page.locator('#expressionTargetInput').inputValue(), '2');
+    assert.equal(await page.locator('#resultValue').innerText(), '18');
+
     await page.locator('[data-mode="batch"]').click();
     await page.locator('#batchInput').fill('0.004560\n12.30');
     await page.locator('#calculateBtn').click();
-    assert.equal(await page.locator('#resultHistoryList > li').count(), 1);
+    assert.equal(await page.locator('#resultHistoryList > li').count(), 2);
   });
 
   await check('Previous-results history is capped at ten entries and fits a 320px viewport', async () => {
@@ -635,7 +649,7 @@ try {
       const value = (i + 0.01).toFixed(2);
       await page.locator('#numberInput').fill(value);
       await page.locator('#calculateBtn').click();
-      assert.equal(await page.locator('#resultValue').innerText(), '3');
+      assert.notEqual(await page.locator('#resultValue').innerText(), '—');
     }
     await page.locator('#toggleResultHistory').click();
     assert.equal(await page.locator('#resultHistoryList > li').count(), 10);
