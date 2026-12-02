@@ -30,6 +30,41 @@ try {
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://zemtools.com/calculator/');
   });
 
+  await check('Worked examples load their expressions and calculate by mouse or keyboard', async () => {
+    const additionExample = page.locator('[data-worked-expression="12.3 + 4.56"]');
+    assert.equal(await additionExample.evaluate(el => el.tagName), 'BUTTON');
+    await additionExample.click();
+    assert.equal(await page.locator('[data-mode="add"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#addInput').inputValue(), '12.3 + 4.56');
+    assert.equal(await page.locator('#resultValue').innerText(), '16.9');
+
+    const divisionExample = page.locator('[data-worked-expression="100.0 ÷ 3.00"]');
+    await divisionExample.focus();
+    await divisionExample.press('Enter');
+    assert.equal(await page.locator('[data-mode="multiply"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#multiplyInput').inputValue(), '100.0 ÷ 3.00');
+    assert.equal(await page.locator('#resultValue').innerText(), '33.3');
+  });
+
+  await check('Individual Copy Result copies the current result and hides after invalid input', async () => {
+    await calculateAddition('12.11 + 18.0');
+    const copyButton = page.locator('#copyResultBtn');
+    assert.equal(await copyButton.isVisible(), true);
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async value => { window.__zemCopiedResult = value; } }
+      });
+    });
+    await copyButton.click();
+    await page.waitForFunction(() => window.__zemCopiedResult === '30.1');
+    assert.equal(await page.locator('#resultCopyStatus').innerText(), 'Result copied.');
+
+    await page.locator('#numberInput').fill('not-a-number');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await copyButton.isVisible(), false);
+  });
+
   await check('Ordinary decimal addition rounds to least precise decimal place', async () => {
     await calculateAddition('12.11 + 18.0');
     assert.equal(await page.locator('#resultValue').innerText(), '30.1');
