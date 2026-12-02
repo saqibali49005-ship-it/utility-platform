@@ -29,7 +29,7 @@ assert.deepEqual(lexemes, ['1.20', '1.200', '1.2e3', '1.20E+3']);
 assert.equal(parser.calculateRawExpression('1 / 69', Decimal).precisionStatus, 'unresolved');
 assert.equal(parser.calculateRawExpression('1 / 69', Decimal).reportedValue, null);
 assert.throws(() => parser.calculateRawExpression('1 / 0', Decimal), /zero/i);
-for (const bad of ['x + 1','sqrt(4)','2^3','2(3)','2 + 3; 4 + 5','[1, 2]','a.b','2 < 3','2 = 3','"2" + "3"','NaN + 1','Infinity + 1','1..2']) {
+for (const bad of ['x + 1','sqrt(4)','2^','^2','2^^3','2(3)','2 + 3; 4 + 5','[1, 2]','a.b','2 < 3','2 = 3','"2" + "3"','NaN + 1','Infinity + 1','1..2']) {
   assert.throws(() => parser.calculateRawExpression(bad, Decimal), undefined, bad);
 }
 assert.throws(() => parser.parseExpressionToSafeAst('1'.repeat(257)), /too long/i);
@@ -52,7 +52,7 @@ assert.throws(() => parser.calculateRawExpression('log(-10)', Decimal), /positiv
 assert.throws(() => parser.calculateRawExpression('sqrt(4)', Decimal), /unsupported function/i);
 assert.throws(() => parser.calculateRawExpression('log 100', Decimal), /needs parentheses/i);
 assert.throws(() => parser.calculateRawExpression('log(1, 2)', Decimal), /unsupported character/i);
-assert.throws(() => parser.calculateRawExpression('2^3', Decimal), /unsupported character/i);
+assert.equal(parser.calculateRawExpression('2^3', Decimal).rawValue, '8');
 assert.equal(parser.calculateRawExpression('1 + 2 * 3', Decimal).rawValue, '7');
 assert.equal(parser.calculateRawExpression('(1 + 2) * 3', Decimal).rawValue, '9');
 assert.equal(parser.calculateRawExpression('1 - 2 - 3', Decimal).rawValue, '-4');
