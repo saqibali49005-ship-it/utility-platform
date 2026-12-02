@@ -6336,3 +6336,12 @@ All four workflows were attached to exact PR head `5bd4bbbaf546cf906310812248063
 - Current PR #144 exact head is now `bb18fe646ad3151f6e6d565f821a9b4ac61dcd1e`. GitHub's commit-workflow query returned no push or pull_request workflow runs for this exact head at the time of this checkpoint. Therefore the new test is committed but NOT yet executed/validated by CI.
 - Cloudflare confirmed the prior source-fix commit `2206408` deployed to the isolated preview `https://88273734.zemtools-review.pages.dev/calculator/`. The test-only follow-up does not alter deployed page source. The preview still needs a user-side mobile recheck; this session's network could not resolve the preview host.
 - No calculation engine or page-source changes in this follow-up; no main/production/DNS/Cloudflare production changes. PR remains draft/unmerged and the locked calculators remain untouched.
+
+
+## 2026-12-02 — Corrected mobile feedback-button positioning to remain viewport-fixed
+
+- User clarified that the prior mobile `position: static` behavior was not desired: the report button moved with page scrolling, unlike the fixed behavior on other tool pages.
+- Corrected only the Significant Figures page mobile override: at max-width 650px the report button is now `position: fixed`, `right: 12px`, `bottom: 12px`; desktop fixed behavior remains unchanged. Source commit: `b2e51e9cc9270d441259e7ccb7ef70e32bcf6e1f`.
+- Updated the Playwright regression to assert viewport-fixed positioning and 8–16px bottom/right offsets at 390×844, then verify desktop remains fixed at 1365×900. Test commit: `4d7e8b44e126a1dd60b36494b89ef3fcda3737bd`.
+- This intentionally restores the same fixed-on-screen behavior the user reports on other pages. Because fixed controls can overlay content while scrolling, visual mobile review must confirm its chosen bottom-right location does not obscure essential controls or results in the user's actual viewport.
+- Exact-head CI has not yet been checked for the new commits; do not claim the updated regression has passed. PR remains open/draft/unmerged; production, main, DNS, Cloudflare production configuration and locked pages untouched.
