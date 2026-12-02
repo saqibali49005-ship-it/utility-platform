@@ -68,6 +68,17 @@
 .sigfig-tool .hidden{display:none!important}
 
 </style>
+<style id="sigfig-result-formats-style">
+.sigfig-result-formats{margin:14px 0 0;padding:13px 0 0;border-top:1px solid #e2e8f0}
+.sigfig-result-formats[hidden]{display:none!important}
+.sigfig-result-formats-title{font-size:13px;font-weight:800;margin:0 0 9px;color:inherit}
+.sigfig-result-formats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sigfig-result-format{min-width:0;padding:10px;border:1px solid #dbe3ed;border-radius:10px;background:#f8fafc}
+.sigfig-result-format-label{display:block;margin:0 0 6px;font-size:11px;font-weight:700;color:#475569}
+.sigfig-result-format-value{display:block;min-width:0;font:700 13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#0f172a;overflow-wrap:anywhere;word-break:break-word}
+.sigfig-result-formats-hint{margin:8px 0 0;font-size:11px;line-height:1.5;color:#64748b}
+@media(max-width:520px){.sigfig-result-formats-grid{grid-template-columns:1fr}.sigfig-result-format{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
 </head>
 <body class="tool-page sigfig-tool">
 <a class="skip-link" href="#main-content">Skip to calculator</a>
@@ -125,7 +136,16 @@
  </div>
 </div>
 <button id="calculateBtn" class="primary" type="button">▦ &nbsp; Calculate &nbsp; →</button></article>
-<aside class="card result-card" aria-live="polite"><h2>▥ &nbsp; Result</h2><div id="resultMain" class="result-main"><div class="result-label">Result</div><div id="resultValue" class="result-value">—</div><div id="resultSub" class="result-sub">Enter a value and calculate.</div></div><div class="result-copy-actions"><button id="copyResultBtn" class="secondary" type="button" hidden disabled>Copy result</button><span id="resultCopyStatus" class="sigfig-summary result-copy-status" role="status" aria-live="polite"></span></div><div class="stats"><div class="stat"><div class="stat-icon">▤</div><strong id="fullPrecisionLabel">Full Precision (Reference)</strong><span id="fullPrecision">—</span></div><div class="stat"><div class="stat-icon">◎</div><strong id="sigCountLabel">Significant Figures in Result</strong><span id="sigCount">—</span></div></div></aside>
+<aside class="card result-card" aria-live="polite"><h2>▥ &nbsp; Result</h2><div id="resultMain" class="result-main"><div class="result-label">Result</div><div id="resultValue" class="result-value">—</div><div id="resultSub" class="result-sub">Enter a value and calculate.</div></div><div class="result-copy-actions"><button id="copyResultBtn" class="secondary" type="button" hidden disabled>Copy result</button><span id="resultCopyStatus" class="sigfig-summary result-copy-status" role="status" aria-live="polite"></span></div><div class="stats"><div class="stat"><div class="stat-icon">▤</div><strong id="fullPrecisionLabel">Full Precision (Reference)</strong><span id="fullPrecision">—</span></div><div class="stat"><div class="stat-icon">◎</div><strong id="sigCountLabel">Significant Figures in Result</strong><span id="sigCount">—</span></div></div>
+<div id="resultFormats" class="sigfig-result-formats" hidden aria-label="Equivalent result formats">
+ <div class="sigfig-result-formats-title">Equivalent result formats</div>
+ <div class="sigfig-result-formats-grid">
+  <div class="sigfig-result-format"><span class="sigfig-result-format-label">Decimal notation</span><span id="decimalResultFormat" class="sigfig-result-format-value">—</span></div>
+  <div class="sigfig-result-format"><span class="sigfig-result-format-label">Scientific notation</span><span id="scientificResultFormat" class="sigfig-result-format-value">—</span></div>
+  <div class="sigfig-result-format"><span class="sigfig-result-format-label">E notation</span><span id="eResultFormat" class="sigfig-result-format-value">—</span></div>
+ </div>
+ <p class="sigfig-result-formats-hint">All formats represent the same reported result. Parenthetical significant-figure counts keep placeholder zeroes unambiguous in decimal notation.</p>
+</div></aside>
 <section id="batchResults" class="sigfig-explanation" aria-labelledby="batchResultsTitle" hidden>
 <h3 id="batchResultsTitle">Batch analysis results</h3>
 <p id="batchSummary" class="sigfig-summary" aria-live="polite"></p>
@@ -329,7 +349,50 @@ function renderCalculationSteps(result){
  result.explanation.steps.forEach(step=>{const item=document.createElement('li');item.textContent=step;list.appendChild(item);});
  document.getElementById('calculationSteps').hidden=false;
 }
-function resetCopyResult(){lastResultText='';copyResultBtn.hidden=true;copyResultBtn.disabled=true;resultCopyStatus.textContent='';}
+function resetCopyResult(){
+ lastResultText='';copyResultBtn.hidden=true;copyResultBtn.disabled=true;resultCopyStatus.textContent='';
+ const formats=document.getElementById('resultFormats');
+ formats.hidden=true;
+ ['decimalResultFormat','scientificResultFormat','eResultFormat'].forEach(id=>{document.getElementById(id).textContent='—';});
+}
+function renderResultFormats(valueText){
+ const formats=document.getElementById('resultFormats');
+ formats.hidden=true;
+ try{
+  const source=String(valueText==null?'':valueText).trim();
+  if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(source))return;
+  const digits=engine.significantCount(source);
+  if(!Number.isInteger(digits)||digits<1||digits>210)return;
+  const digitReview=engine.analyzeDigits(source);
+  if(digitReview.ambiguous)return;
+  const D=window.Decimal.clone({precision:210,rounding:window.Decimal.ROUND_HALF_UP});
+  const value=new D(source);
+  let decimalText,scientificText,eText;
+  if(value.isZero()){
+   decimalText=source;
+   scientificText='0 × 10^0';
+   eText='0E+0';
+  }else{
+   const rounded=value.toSignificantDigits(digits,D.ROUND_HALF_UP);
+   const decimalPlaces=digits-1-rounded.e;
+   decimalText=decimalPlaces>=0
+    ?rounded.toFixed(decimalPlaces,D.ROUND_HALF_UP)
+    :rounded.toFixed(0)+' ('+digits+' s.f.)';
+   const exponential=rounded.toExponential(digits-1,D.ROUND_HALF_UP);
+   const match=/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))e([+-]\d+)$/i.exec(exponential);
+   if(!match)throw new Error('Unable to format the reported result.');
+   const exponent=Number(match[2]);
+   scientificText=match[1]+' × 10^'+String(exponent);
+   eText=match[1]+'E'+(exponent>=0?'+':'')+String(exponent);
+  }
+  document.getElementById('decimalResultFormat').textContent=decimalText;
+  document.getElementById('scientificResultFormat').textContent=scientificText;
+  document.getElementById('eResultFormat').textContent=eText;
+  formats.hidden=false;
+ }catch(error){
+  formats.hidden=true;
+ }
+}
 function resetResult(){clearExplanation();resetCopyResult();resultValue.textContent='—';resultValue.style.color='';resultSub.textContent='Enter a value and calculate.';resultSub.style.color='';resultSub.style.fontWeight='';fullPrecisionLabel.textContent='Full Precision (Reference)';fullPrecision.textContent='—';sigCountLabel.textContent='Significant Figures in Result';sigCount.textContent='—';}
 function setMode(next){mode=next;modeButtons.forEach(button=>{const active=button.dataset.mode===next;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));});singleMode.classList.toggle('hidden',!(next==='count'||next==='round'));targetField.classList.toggle('hidden',next!=='round');addMode.classList.toggle('hidden',next!=='add');multiplyMode.classList.toggle('hidden',next!=='multiply');expressionMode.classList.toggle('hidden',next!=='expression');batchMode.classList.toggle('hidden',next!=='batch');batchResults.hidden=true;resetResult();}
 function applyBatchResponsiveLayout(){
@@ -476,7 +539,7 @@ function runExpression(){
   }else{
    resultValue.textContent=result.reportedValue;resultSub.textContent=result.reportRule;
    resultSub.style.color='';resultSub.style.fontWeight='';
-   lastResultText=result.reportedValue;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';
+   lastResultText=result.reportedValue;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';renderResultFormats(result.reportedValue);
   }
   document.getElementById('expressionTrace').hidden=false;
  }catch(error){
@@ -498,7 +561,7 @@ function doCalc(){
  const result=engine.calculate(mode,{number:numberInput.value,target:targetInput.value,expression});
  if(!result.ok){resultValue.textContent='—';resultSub.textContent=result.error;resultSub.style.color='#b42318';resultSub.style.fontWeight='800';fullPrecisionLabel.textContent='Full Precision (Reference)';fullPrecision.textContent='—';sigCount.textContent='—';return;}
  resultValue.textContent=result.value;resultSub.textContent=result.subtitle;resultSub.style.color='';resultSub.style.fontWeight='';fullPrecisionLabel.textContent=result.fullPrecisionLabel||(mode==='count'?'Input as entered':mode==='round'?'Unrounded input value':'Full Precision (Reference)');fullPrecision.textContent=result.fullPrecision;sigCount.textContent=result.count;
- lastResultText=result.value;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';
+ lastResultText=result.value;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';renderResultFormats(result.value);
  if(rawInput!==null)renderDigitBreakdown(rawInput);
  renderCalculationSteps(result);
 }

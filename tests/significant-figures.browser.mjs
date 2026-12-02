@@ -180,6 +180,37 @@ try {
     assert.equal(await target.inputValue(), '');
   });
 
+  await check('Result card shows decimal, scientific and E notation for the same rounded result', async () => {
+    await page.locator('[data-mode="multiply"]').click();
+    await page.locator('#multiplyInput').fill('2.50 × 4.0');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '1.0e+1');
+    assert.equal(await page.locator('#resultFormats').isVisible(), true);
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '10 (2 s.f.)');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '1.0 × 10^1');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '1.0E+1');
+
+    await page.locator('[data-mode="expression"]').click();
+    await page.locator('#expressionInput').fill('12.13 + 1.72 * 3.4');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '18.0');
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '18.0');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '1.80 × 10^1');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '1.80E+1');
+
+    await page.locator('#expressionInput').fill('log(100)');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultFormats').isVisible(), false);
+
+    await page.locator('[data-mode="count"]').click();
+    await page.locator('#numberInput').fill('1200');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultFormats').isVisible(), false);
+
+    await page.locator('#clearBtn').click();
+    assert.equal(await page.locator('#resultFormats').isVisible(), false);
+  });
+
   await check('Expression operands underline each last significant digit from the original AST tokens', async () => {
     await page.locator('[data-mode="expression"]').click();
     await page.locator('#expressionInput').fill('12.13 + 1.72 * 3.4');

@@ -432,3 +432,15 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - Acceptance fixtures include 12.13 + 1.72 * 3.4 target 2 -> 18; target 5 -> 18.0 (does not add precision); 2.00 ^ 3 target 2 -> 8.0; log(2.00) target 2 -> 0.30; 18.0 + exact(1.013) target 2 -> 19; exact-only exact(12) + exact(1) target 3 -> 13.0; carry case 999 + 1 target 2 -> 1.0e+3; ambiguous log(100) and cancellation-sensitive 100.0 - 100.0 remain review-required.
 - Invalid targets 0, 1.5 and 101 are rejected with an explicit 1–100 whole-number range message.
 - Unit and browser acceptance must run on the exact updated PR head. No production UI, main, DNS, or locked calculator change is in scope.
+
+
+## 36. Equivalent result notations (2026-12-02)
+
+- The result card now renders three representations of the same already-reported result: decimal notation, normalized scientific notation using `× 10^n`, and E notation using an uppercase `E` exponent (for example `1.0E+1`).
+- This is a presentation conversion only. It does not recalculate the expression, alter the propagated precision descriptor, change the reported significant-figure count, or apply a second rounding rule. Formatting starts from the final reported value and retains its significant digits.
+- Decimal notation uses fixed decimal places when the significant place is visible. When the value is an integer whose final significant place would be hidden by placeholder zeroes (for example `1.0e+3`), decimal notation includes an explicit count, e.g. `1000 (2 s.f.)`. Scientific and E notation preserve the mantissa trailing zeroes.
+- Zero is shown as the source decimal result, `0 × 10^0`, and `0E+0`; this does not invent significant zeros.
+- Formats are shown for successful Count, Round, Add/Subtract, Multiply/Divide and Expression results. Batch analysis, invalid inputs, ambiguous integer trailing-zero inputs and any Expression result marked Review required hide the format panel instead of guessing.
+- Regression cases: `2.50 × 4.0` → decimal `10 (2 s.f.)`, scientific `1.0 × 10^1`, E `1.0E+1`; `12.13 + 1.72 × 3.4` → decimal `18.0`, scientific `1.80 × 10^1`, E `1.80E+1`; ambiguous `1200` and `log(100)` remain format-hidden.
+- Responsive result-format grid uses three columns when space permits and stacks at widths up to 520px. All output values remain text nodes.
+- Manual mobile/desktop visual review and exact-head browser-suite execution are required before sign-off. Do not infer a new Google ranking or competitor parity percentage from feature presence alone.
