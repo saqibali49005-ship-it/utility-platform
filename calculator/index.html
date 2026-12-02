@@ -79,6 +79,29 @@
 .sigfig-result-formats-hint{margin:8px 0 0;font-size:11px;line-height:1.5;color:#64748b}
 @media(max-width:520px){.sigfig-result-formats-grid{grid-template-columns:1fr}.sigfig-result-format{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
+
+<style id="sigfig-result-history-style">
+.sigfig-result-history-controls{margin:12px 0 0}
+.sigfig-result-history-controls #toggleResultHistory[hidden]{display:none!important}
+.sigfig-result-history[hidden]{display:none!important}
+.sigfig-result-history{margin:14px 0 0;padding:13px 0 0;border-top:1px solid #e2e8f0}
+.sigfig-result-history-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sigfig-result-history-heading h3{margin:0;font-size:13px;font-weight:800}
+.sigfig-result-history-note{margin:7px 0 10px;font-size:11px;line-height:1.5;color:#64748b}
+.sigfig-result-history-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sigfig-result-history-item{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:10px;border:1px solid #dbe3ed;border-radius:10px;background:#f8fafc}
+.sigfig-result-history-summary{display:grid;gap:4px;min-width:0;flex:1}
+.sigfig-result-history-mode{font-size:11px;font-weight:800;color:#475569}
+.sigfig-result-history-value{font:700 13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#0f172a;overflow-wrap:anywhere;word-break:break-word}
+.sigfig-result-history-meta{font-size:11px;line-height:1.45;color:#64748b;overflow-wrap:anywhere}
+.sigfig-result-history-item button{flex:0 0 auto}
+@media(max-width:520px){
+ .sigfig-result-history-heading{align-items:flex-start}
+ .sigfig-result-history-item{align-items:flex-start}
+ .sigfig-result-history-item button{white-space:nowrap}
+}
+</style>
+
 </head>
 <body class="tool-page sigfig-tool">
 <a class="skip-link" href="#main-content">Skip to calculator</a>
@@ -145,7 +168,19 @@
   <div class="sigfig-result-format"><span class="sigfig-result-format-label">E notation</span><span id="eResultFormat" class="sigfig-result-format-value">—</span></div>
  </div>
  <p class="sigfig-result-formats-hint">All formats represent the same reported result. Parenthetical significant-figure counts keep placeholder zeroes unambiguous in decimal notation.</p>
-</div></aside>
+</div>
+<div class="sigfig-result-history-controls">
+ <button id="toggleResultHistory" class="secondary" type="button" aria-expanded="false" aria-controls="resultHistoryPanel" hidden>Show previous results (0)</button>
+</div>
+<section id="resultHistoryPanel" class="sigfig-result-history" aria-label="Previous calculations" hidden>
+ <div class="sigfig-result-history-heading">
+  <h3>Previous results</h3>
+  <button id="clearResultHistory" class="secondary" type="button">Clear history</button>
+ </div>
+ <p class="sigfig-result-history-note">The last 10 successful single calculations are kept in this tab only. Reloading the page clears this history.</p>
+ <ol id="resultHistoryList" class="sigfig-result-history-list"></ol>
+</section>
+</aside>
 <section id="batchResults" class="sigfig-explanation" aria-labelledby="batchResultsTitle" hidden>
 <h3 id="batchResultsTitle">Batch analysis results</h3>
 <p id="batchSummary" class="sigfig-summary" aria-live="polite"></p>
@@ -243,11 +278,12 @@ const batchMode=document.getElementById('batchMode'),batchInput=document.getElem
 const batchResults=document.getElementById('batchResults'),batchResultRows=document.getElementById('batchResultRows');
 const copyBatchResults=document.getElementById('copyBatchResults'),batchCopyStatus=document.getElementById('batchCopyStatus');
 const copyResultBtn=document.getElementById('copyResultBtn'),resultCopyStatus=document.getElementById('resultCopyStatus');
+const resultHistoryToggle=document.getElementById('toggleResultHistory'),resultHistoryPanel=document.getElementById('resultHistoryPanel'),resultHistoryList=document.getElementById('resultHistoryList'),clearResultHistoryButton=document.getElementById('clearResultHistory');
 
 const singleMode=document.getElementById('singleMode'),addMode=document.getElementById('addMode'),multiplyMode=document.getElementById('multiplyMode'),expressionMode=document.getElementById('expressionMode'),targetField=document.getElementById('targetField');
 const numberInput=document.getElementById('numberInput'),targetInput=document.getElementById('targetInput'),addInput=document.getElementById('addInput'),multiplyInput=document.getElementById('multiplyInput'),expressionInput=document.getElementById('expressionInput'),expressionTargetInput=document.getElementById('expressionTargetInput');
 const calculateBtn=document.getElementById('calculateBtn'),clearBtn=document.getElementById('clearBtn'),resultValue=document.getElementById('resultValue'),resultSub=document.getElementById('resultSub'),fullPrecision=document.getElementById('fullPrecision'),fullPrecisionLabel=document.getElementById('fullPrecisionLabel'),sigCount=document.getElementById('sigCount'),sigCountLabel=document.getElementById('sigCountLabel');
-let mode='count',lastResultText='';
+let mode='count',lastResultText='',resultHistory=[];
 function clearExplanation(){
  const digitPanel=document.getElementById('digitBreakdown');
  const stepPanel=document.getElementById('calculationSteps');
@@ -395,6 +431,56 @@ function renderResultFormats(valueText){
  }
 }
 function resetResult(){clearExplanation();resetCopyResult();resultValue.textContent='—';resultValue.style.color='';resultSub.textContent='Enter a value and calculate.';resultSub.style.color='';resultSub.style.fontWeight='';fullPrecisionLabel.textContent='Full Precision (Reference)';fullPrecision.textContent='—';sigCountLabel.textContent='Significant Figures in Result';sigCount.textContent='—';}
+function historyModeLabel(value){
+ return value==='count'?'Count':value==='round'?'Round':value==='add'?'Add / Subtract':value==='multiply'?'Multiply / Divide':'Expression';
+}
+function updateResultHistoryUI(){
+ resultHistoryToggle.hidden=resultHistory.length===0;
+ resultHistoryToggle.textContent=(resultHistoryPanel.hidden?'Show':'Hide')+' previous results ('+resultHistory.length+')';
+ resultHistoryToggle.setAttribute('aria-expanded',String(!resultHistoryPanel.hidden));
+ resultHistoryList.replaceChildren();
+ resultHistory.forEach((entry,index)=>{
+  const item=document.createElement('li');item.className='sigfig-result-history-item';
+  const summary=document.createElement('div');summary.className='sigfig-result-history-summary';
+  const label=document.createElement('span');label.className='sigfig-result-history-mode';label.textContent=entry.modeLabel;
+  const value=document.createElement('code');value.className='sigfig-result-history-value';value.textContent=entry.input+' → '+entry.value;
+  const meta=document.createElement('span');meta.className='sigfig-result-history-meta';
+  meta.textContent=(entry.target?'Target: '+entry.target+' significant figures · ':'')+entry.precision;
+  summary.append(label,value,meta);
+  const reuse=document.createElement('button');reuse.type='button';reuse.className='secondary';reuse.textContent='Use again';reuse.dataset.historyIndex=String(index);
+  item.append(summary,reuse);resultHistoryList.appendChild(item);
+ });
+}
+function addResultHistoryEntry(data){
+ if(!data||!String(data.input||'').trim()||!String(data.value||'').trim()||data.value==='Review required')return;
+ const entry={
+  mode:data.mode,
+  modeLabel:historyModeLabel(data.mode),
+  input:String(data.input).trim(),
+  target:String(data.target||'').trim(),
+  value:String(data.value).trim(),
+  precision:String(data.precision||'').trim()
+ };
+ const key=item=>[item.mode,item.input,item.target,item.value].join('\u0000');
+ resultHistory=resultHistory.filter(item=>key(item)!==key(entry));
+ resultHistory.unshift(entry);
+ resultHistory=resultHistory.slice(0,10);
+ updateResultHistoryUI();
+}
+function reuseResultHistoryEntry(entry){
+ if(!entry)return;
+ setMode(entry.mode);
+ if(entry.mode==='count'||entry.mode==='round'){
+  numberInput.value=entry.input;targetInput.value=entry.target;
+ }else if(entry.mode==='add'){
+  addInput.value=entry.input;
+ }else if(entry.mode==='multiply'){
+  multiplyInput.value=entry.input;
+ }else if(entry.mode==='expression'){
+  expressionInput.value=entry.input;expressionTargetInput.value=entry.target;
+ }else{return;}
+ doCalc();
+}
 function setMode(next){mode=next;modeButtons.forEach(button=>{const active=button.dataset.mode===next;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));});singleMode.classList.toggle('hidden',!(next==='count'||next==='round'));targetField.classList.toggle('hidden',next!=='round');addMode.classList.toggle('hidden',next!=='add');multiplyMode.classList.toggle('hidden',next!=='multiply');expressionMode.classList.toggle('hidden',next!=='expression');batchMode.classList.toggle('hidden',next!=='batch');batchResults.hidden=true;resetResult();}
 function applyBatchResponsiveLayout(){
  const compact=window.matchMedia('(max-width: 480px)').matches;
@@ -541,6 +627,7 @@ function runExpression(){
    resultValue.textContent=result.reportedValue;resultSub.textContent=result.reportRule;
    resultSub.style.color='';resultSub.style.fontWeight='';
    lastResultText=result.reportedValue;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';renderResultFormats(result.reportedValue);
+   addResultHistoryEntry({mode:'expression',input:source,target:expressionTargetInput.value,value:result.reportedValue,precision:sigCount.textContent});
   }
   document.getElementById('expressionTrace').hidden=false;
  }catch(error){
@@ -565,6 +652,7 @@ function doCalc(){
  lastResultText=result.value;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';renderResultFormats(result.value);
  if(rawInput!==null)renderDigitBreakdown(rawInput);
  renderCalculationSteps(result);
+ addResultHistoryEntry({mode,input:mode==='count'||mode==='round'?numberInput.value:expression,target:mode==='round'?targetInput.value:'',value:result.value,precision:sigCount.textContent});
 }
 copyBatchResults.addEventListener('click',()=>{
  const lines=['Line\\tInput\\tStatus\\tSignificant figures'+(batchTargetInput.value.trim()?'\\tRounded result':'')];
@@ -610,8 +698,22 @@ document.querySelectorAll('[data-worked-mode][data-worked-expression]').forEach(
   setMode('expression');
   doCalc();
  }));
- modeButtons.forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));
+ updateResultHistoryUI();
+modeButtons.forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));
 calculateBtn.addEventListener('click',doCalc);
+resultHistoryToggle.addEventListener('click',()=>{
+ if(!resultHistory.length)return;
+ resultHistoryPanel.hidden=!resultHistoryPanel.hidden;updateResultHistoryUI();
+});
+clearResultHistoryButton.addEventListener('click',()=>{
+ resultHistory=[];resultHistoryPanel.hidden=true;updateResultHistoryUI();
+});
+resultHistoryList.addEventListener('click',event=>{
+ const button=event.target.closest('button[data-history-index]');
+ if(!button)return;
+ const entry=resultHistory[Number(button.dataset.historyIndex)];
+ reuseResultHistoryEntry(entry);
+});
 clearBtn.addEventListener('click',()=>{[numberInput,targetInput,addInput,multiplyInput,expressionInput,expressionTargetInput].forEach(input=>input.value='');resetResult();});
 [numberInput,targetInput,addInput,multiplyInput,expressionInput,expressionTargetInput].forEach(input=>input.addEventListener('keydown',event=>{if(event.key==='Enter')doCalc();}));
 document.querySelectorAll('.faq button').forEach(button=>button.addEventListener('click',()=>{const faq=button.parentElement;faq.classList.toggle('open');button.querySelector('.faq-icon').textContent=faq.classList.contains('open')?'−':'+';}));

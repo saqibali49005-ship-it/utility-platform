@@ -570,6 +570,82 @@ try {
     await page.setViewportSize({ width: 1365, height: 900 });
   });
 
+
+  await check('Previous-results history keeps the last successful calculations and restores each mode', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#numberInput').fill('0.004560');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '4');
+
+    await page.locator('[data-mode="round"]').click();
+    await page.locator('#numberInput').fill('24.0725');
+    await page.locator('#targetInput').fill('3');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '24.1');
+
+    const toggle = page.locator('#toggleResultHistory');
+    assert.equal(await toggle.isVisible(), true);
+    assert.equal(await toggle.innerText(), 'Show previous results (2)');
+    await toggle.click();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    const rows = page.locator('#resultHistoryList > li');
+    assert.equal(await rows.count(), 2);
+    assert.match(await rows.nth(0).innerText(), /Round.*24\.0725.*24\.1/s);
+    assert.match(await rows.nth(1).innerText(), /Count.*0\.004560.*4/s);
+
+    await rows.nth(0).locator('button').click();
+    assert.equal(await page.locator('[data-mode="round"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#numberInput').inputValue(), '24.0725');
+    assert.equal(await page.locator('#targetInput').inputValue(), '3');
+    assert.equal(await page.locator('#resultValue').innerText(), '24.1');
+
+    await page.locator('#clearBtn').click();
+    assert.equal(await page.locator('#toggleResultHistory').isVisible(), true);
+    assert.equal(await page.locator('#resultHistoryList > li').count(), 2);
+
+    await page.locator('#clearResultHistory').click();
+    assert.equal(await page.locator('#toggleResultHistory').isHidden(), true);
+    assert.equal(await page.locator('#resultHistoryPanel').isHidden(), true);
+  });
+
+  await check('Previous-results history excludes invalid, review-required and Batch Analysis outputs', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#numberInput').fill('0.004500');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#toggleResultHistory').isVisible(), true);
+    await page.locator('#numberInput').fill('not-a-number');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultHistoryList > li').count(), 1);
+
+    await page.locator('[data-mode="expression"]').click();
+    await page.locator('#expressionInput').fill('log(100)');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), 'Review required');
+    assert.equal(await page.locator('#resultHistoryList > li').count(), 1);
+
+    await page.locator('[data-mode="batch"]').click();
+    await page.locator('#batchInput').fill('0.004560\n12.30');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultHistoryList > li').count(), 1);
+  });
+
+  await check('Previous-results history is capped at ten entries and fits a 320px viewport', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    for (let i = 1; i <= 11; i++) {
+      const value = (i + 0.01).toFixed(2);
+      await page.locator('#numberInput').fill(value);
+      await page.locator('#calculateBtn').click();
+      assert.equal(await page.locator('#resultValue').innerText(), '3');
+    }
+    await page.locator('#toggleResultHistory').click();
+    assert.equal(await page.locator('#resultHistoryList > li').count(), 10);
+    assert.match(await page.locator('#resultHistoryList > li').first().innerText(), /11\.01/);
+    await page.setViewportSize({ width: 320, height: 800 });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    assert.equal(overflow, false);
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
   await check('Clear action resets digit and calculation explanations', async () => {
     await page.locator('#clearBtn').click();
     assert.equal(await page.locator('#digitBreakdown').isHidden(), true);
