@@ -287,6 +287,34 @@ try {
   });
 
 
+  await check('Expression mode reports common logarithms to input significant-figure decimal places', async () => {
+    await page.locator('[data-mode="expression"]').click();
+    await page.locator('#expressionInput').fill('log(2.00)');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '0.301');
+    assert.match(await page.locator('#expressionTraceList').innerText(), /Common logarithm/);
+    assert.match(await page.locator('#expressionTraceList').innerText(), /3 decimal places/);
+  });
+
+  await check('Expression mode reports natural logarithms with the matching decimal places', async () => {
+    await page.locator('#expressionInput').fill('ln(5.00)');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '1.609');
+    assert.match(await page.locator('#expressionTraceList').innerText(), /Natural logarithm/);
+  });
+
+  await check('Expression logarithms reject zero, negative and ambiguous measured inputs safely', async () => {
+    await page.locator('#expressionInput').fill('log(0)');
+    await page.locator('#calculateBtn').click();
+    assert.match(await page.locator('#resultSub').innerText(), /positive input/i);
+    await page.locator('#expressionInput').fill('ln(-1.00)');
+    await page.locator('#calculateBtn').click();
+    assert.match(await page.locator('#resultSub').innerText(), /positive input/i);
+    await page.locator('#expressionInput').fill('log(100)');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), 'Review required');
+  });
+
   await check('Batch mode counts each measurement independently and preserves line numbers', async () => {
     await page.locator('[data-mode="batch"]').click();
     await page.locator('#batchInput').fill('0.004560\n1200\n1.200e3\n\nnot-a-number\n12.30');
