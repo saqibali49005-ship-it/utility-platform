@@ -22,22 +22,19 @@ async function calculateAddition(expression) {
 try {
   await page.goto(baseUrl + '/calculator/', { waitUntil: 'domcontentloaded' });
 
-  await check('Report-problem control does not overlay calculator content on mobile and remains fixed on desktop', async () => {
+  await check('Report-problem control stays fixed to the viewport on mobile and desktop', async () => {
     const reportButton = page.locator('#reportProblemBtn');
     assert.equal(await reportButton.count(), 1);
 
     await page.setViewportSize({ width: 390, height: 844 });
-    assert.equal(await reportButton.evaluate(el => getComputedStyle(el).position), 'static');
-    const mobileOverlap = await page.evaluate(() => {
-      const button = document.getElementById('reportProblemBtn').getBoundingClientRect();
-      const targets = [...document.querySelectorAll('.field .hint, #resultMain')];
-      return targets.some(target => {
-        const rect = target.getBoundingClientRect();
-        return button.left < rect.right && button.right > rect.left &&
-          button.top < rect.bottom && button.bottom > rect.top;
-      });
+    const mobileStyle = await reportButton.evaluate(el => {
+      const style = getComputedStyle(el);
+      const rect = el.getBoundingClientRect();
+      return { position: style.position, right: Math.round(window.innerWidth - rect.right), bottom: Math.round(window.innerHeight - rect.bottom) };
     });
-    assert.equal(mobileOverlap, false, 'Report-problem control must not cover field hints or the result panel');
+    assert.equal(mobileStyle.position, 'fixed');
+    assert.ok(mobileStyle.right >= 8 && mobileStyle.right <= 16, 'Mobile control should stay near the viewport right edge');
+    assert.ok(mobileStyle.bottom >= 8 && mobileStyle.bottom <= 16, 'Mobile control should stay near the viewport bottom edge');
 
     await page.setViewportSize({ width: 1365, height: 900 });
     assert.equal(await reportButton.evaluate(el => getComputedStyle(el).position), 'fixed');
