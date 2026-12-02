@@ -98,6 +98,24 @@ try {
     assert.equal(await page.locator('#sigCount').innerText(), '2');
   });
 
+  await check('OmniCalculator documented rounding example: 24.0725 to 3 significant figures is 24.1', async () => {
+    await page.locator('[data-mode="round"]').click();
+    await page.locator('#numberInput').fill('24.0725');
+    await page.locator('#targetInput').fill('3');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '24.1');
+    assert.equal(await page.locator('#sigCount').innerText(), '3');
+  });
+
+  await check('Pearson documented rounding example: 3.14159 to 3 significant figures is 3.14', async () => {
+    await page.locator('[data-mode="round"]').click();
+    await page.locator('#numberInput').fill('3.14159');
+    await page.locator('#targetInput').fill('3');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '3.14');
+    assert.equal(await page.locator('#sigCount').innerText(), '3');
+  });
+
   await check('Rounding retains requested trailing significant zeros', async () => {
     await page.locator('[data-mode="round"]').click();
     await page.locator('#numberInput').fill('9.996');
