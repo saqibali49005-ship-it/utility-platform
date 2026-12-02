@@ -74,7 +74,7 @@ try {
     const table = page.locator('#sigfigPrecisionRules');
     assert.equal(await table.count(), 1);
     assert.equal(await table.locator('tbody tr').count(), 8);
-    const rules = (await table.innerText()).replace(/\\s+/g, ' ');
+    const rules = (await table.innerText()).replaceAll('\n', ' ').replaceAll('\t', ' ');
 
     assert.match(rules, /Addition and subtraction/i);
     assert.match(rules, /Multiplication and division/i);
@@ -94,7 +94,7 @@ try {
     assert.ok(rules.includes('HALF_UP'));
     assert.ok(rules.includes('ties-to-even'));
 
-    const guideText = (await page.locator('.sigfig-guide').innerText()).replace(/\\s+/g, ' ');
+    const guideText = (await page.locator('.sigfig-guide').innerText()).replaceAll('\n', ' ').replaceAll('\t', ' ');
     assert.match(guideText, /dp means decimal places.*sf means significant figures/i);
 
     await page.setViewportSize({ width: 320, height: 800 });
