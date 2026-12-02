@@ -74,6 +74,12 @@ try {
     const table = page.locator('#sigfigPrecisionRules');
     assert.equal(await table.count(), 1);
     assert.equal(await table.locator('tbody tr').count(), 8);
+    assert.ok(rules.includes('dp(result) = min(dp(measured terms))'));
+    assert.ok(rules.includes('sf(result) = min(sf(measured factors))'));
+    assert.ok(rules.includes('dp(log(x)) = sf(x)'));
+    assert.ok(rules.includes('sf(10^x) = dp(x)'));
+    assert.ok(rules.includes('sf(a^b) = sf(a)'));
+    assert.match(rules, /dp means decimal places.*sf means significant figures/i);
     const rules = (await table.innerText()).replace(/\s+/g, ' ');
     assert.match(rules, /Addition and subtraction.*fewest decimal places/i);
     assert.match(rules, /Multiplication and division.*fewest significant figures/i);
