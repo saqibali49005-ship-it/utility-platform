@@ -138,7 +138,7 @@ try {
                   const name = node?.nodeName?.toLowerCase() || null;
                   const selector = node
                     ? (node.id ? '#' + node.id : name + (typeof node.className === 'string' && node.className.trim()
-                      ? '.' + node.className.trim().split(/\\s+/).join('.') : ''))
+                      ? '.' + node.className.trim().split(/\s+/).join('.') : ''))
                     : null;
                   return {
                     selector,
@@ -158,28 +158,30 @@ try {
           });
           observer.observe({ type: 'layout-shift', buffered: true });
         }
-        const header = document.querySelector('header.site-header');
-        if (header) {
-          new MutationObserver(records => {
-            for (const record of records) {
-              state.headerMutations.push({
-                time: Math.round(performance.now() * 10) / 10,
-                type: record.type,
-                target: record.target?.nodeName?.toLowerCase() || null,
-                targetClass: typeof record.target?.className === 'string' ? record.target.className : null,
-                attribute: record.attributeName || null,
-                childCount: header.childElementCount,
-                headerHeight: rect(header)?.height
-              });
-            }
-          }).observe(header, {
-            subtree: true,
-            childList: true,
-            attributes: true,
-            attributeFilter: ['style', 'class', 'data-zem-unified']
-          });
-        }
-        document.addEventListener('DOMContentLoaded', () => snapshot('DOMContentLoaded'), { once: true });
+        document.addEventListener('DOMContentLoaded', () => {
+          const header = document.querySelector('header.site-header');
+          if (header) {
+            new MutationObserver(records => {
+              for (const record of records) {
+                state.headerMutations.push({
+                  time: Math.round(performance.now() * 10) / 10,
+                  type: record.type,
+                  target: record.target?.nodeName?.toLowerCase() || null,
+                  targetClass: typeof record.target?.className === 'string' ? record.target.className : null,
+                  attribute: record.attributeName || null,
+                  childCount: header.childElementCount,
+                  headerHeight: rect(header)?.height
+                });
+              }
+            }).observe(header, {
+              subtree: true,
+              childList: true,
+              attributes: true,
+              attributeFilter: ['style', 'class', 'data-zem-unified']
+            });
+          }
+          snapshot('DOMContentLoaded');
+        }, { once: true });
         window.addEventListener('load', () => snapshot('load'), { once: true });
         requestAnimationFrame(() => snapshot('first-animation-frame'));
       });
