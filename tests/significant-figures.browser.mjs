@@ -80,7 +80,7 @@ try {
     assert.match(rules, /Logarithms.*decimal places.*significant figures/i);
     assert.match(rules, /Antilogarithms and exponentials.*decimal places/i);
     assert.match(rules, /Powers.*base's significant figures/i);
-    assert.match(rules, /exact\\(x\\)/i);
+    assert.match(rules, /exact\(x\)/i);
     assert.match(rules, /guard digits.*round the final reported result once/i);
     assert.match(rules, /HALF_UP.*ties-to-even/i);
 
