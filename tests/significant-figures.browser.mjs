@@ -128,6 +128,15 @@ try {
     assert.equal(await page.locator('#sigCount').innerText(), '2 decimal places (3 significant figures)');
   });
 
+  await check('Long expression precision traces wrap without horizontal overflow at 320px', async () => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.locator('#expressionInput').fill('3.14 / 7.58 - 3.15');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#expressionTrace').isVisible(), true);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
   await check('Expression examples activate and calculate the selected expression', async () => {
     const example = page.locator('[data-expression-example="(12.13 + 1.72) * 3.4"]');
     await example.click();
