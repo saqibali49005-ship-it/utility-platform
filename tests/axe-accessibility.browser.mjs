@@ -35,7 +35,8 @@ const audits = [];
 
 try {
   for (const route of routes) {
-    const url = baseUrl.replace(/\\/$/, '') + route;
+    const normalizedBase = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
+    const url = normalizedBase + route;
     const response = await page.goto(url, { waitUntil: 'domcontentloaded' });
     if (!response || response.status() !== 200) {
       throw new Error('Expected HTTP 200 for ' + route + ', received ' + (response?.status() ?? 'no response'));
@@ -98,7 +99,7 @@ const report = {
   audits
 };
 const outputPath = process.env.AXE_REPORT_PATH || 'axe-accessibility-report.json';
-writeFileSync(outputPath, JSON.stringify(report, null, 2) + '\\n');
+writeFileSync(outputPath, JSON.stringify(report, null, 2) + String.fromCharCode(10));
 const totals = audits.reduce((sum, item) => ({
   routes: sum.routes + 1,
   violationRules: sum.violationRules + item.violationRules,
