@@ -174,8 +174,8 @@ jobs:
       - name: Verify Wire Size Calculator Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/wire-size-calculator/" > /dev/null
 
-      - name: Install pinned Playwright dependency
-        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+      - name: Install pinned Playwright and axe-core dependencies
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1 axe-core@4.14.1
 
       - name: Cache Playwright Chromium
         id: playwright-cache
@@ -218,6 +218,90 @@ jobs:
           if [ "${#selected[@]}" -eq 0 ]; then echo "::error::Non-empty preview manifest produced zero tests"; exit 1; fi
           if [ "${#selected[@]}" -eq 0 ]; then echo "No preview browser tests selected"; exit 0; fi
           timeout --signal=TERM --kill-after=15s 44m node scripts/run-test-batch.mjs --timeout-ms=120000 --timeout-override=tests/wire-size-calculator.browser.mjs=900000 "${selected[@]}"
+      - name: Run report-only axe-core accessibility scan
+        env:
+          BASE_URL: ${{ env.PREVIEW_URL }}
+          AXE_REPORT_PATH: ${{ runner.temp }}/axe-accessibility-report.json
+        run: node tests/axe-accessibility.browser.mjs
+
+      - name: Upload axe-core accessibility report
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: axe-accessibility-report-pr-${{ github.event.pull_request.number }}
+          path: ${{ runner.temp }}/axe-accessibility-report.json
+          if-no-files-found: warn
+          retention-days: 5
+
+      - name: Set up Java for Nu HTML Checker
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Cache Nu HTML Checker distribution
+        id: vnu-cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/zemtools-vnu/vnu.jar
+          key: zemtools-nu-html-checker-latest-sha256-b9f00d0500e39e7550c527aa650f4486635d1e4f511b41a04c06b03b82e49dc4
+
+      - name: Install and verify Nu HTML Checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.cache/zemtools-vnu"
+          jar="$HOME/.cache/zemtools-vnu/vnu.jar"
+          if [ ! -f "$jar" ]; then
+            curl --fail --location --silent --show-error \
+              https://github.com/validator/validator/releases/download/latest/vnu.jar \
+              --output "$jar"
+          fi
+          echo "b9f00d0500e39e7550c527aa650f4486635d1e4f511b41a04c06b03b82e49dc4  $jar" | sha256sum --check
+          java -version
+
+      - name: Run Nu HTML Checker against isolated Preview (report only)
+        shell: bash
+        env:
+          PREVIEW_URL: ${{ env.PREVIEW_URL }}
+        run: |
+          set -uo pipefail
+          jar="$HOME/.cache/zemtools-vnu/vnu.jar"
+          report="$RUNNER_TEMP/nu-html-checker-report.txt"
+          set +e
+          timeout --signal=TERM --kill-after=10s 240s java -jar "$jar" --errors-only \
+            "$PREVIEW_URL/" \
+            "$PREVIEW_URL/calculator/" \
+            "$PREVIEW_URL/wire-size-calculator/" \
+            "$PREVIEW_URL/time-calculator/" \
+            "$PREVIEW_URL/business-hours-calculator/" > "$report" 2>&1
+          status=$?
+          set -e
+          {
+            echo "### Nu HTML Checker — isolated preview"
+            echo "- Checker release: upstream latest (SHA-256 verified)"
+            echo "- Routes checked: homepage, Significant Figures, Wire Size, Time and Business Hours"
+            echo "- Exit code: $status"
+            if [ "$status" -eq 0 ]; then
+              echo "- Result: no HTML errors reported by the checker."
+            else
+              echo "- Result: checker reported HTML findings or a runtime/timeout issue; inspect the attached log."
+            fi
+            echo "- Mode: report-only; no production or release gate."
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat "$report"
+          echo "Nu HTML Checker exit code: $status (report-only)"
+
+      - name: Upload Nu HTML Checker report
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: nu-html-checker-report-pr-${{ github.event.pull_request.number }}
+          path: ${{ runner.temp }}/nu-html-checker-report.txt
+          if-no-files-found: warn
+          retention-days: 5
+
+
       - name: Save preview browser failure report
         if: failure()
         uses: actions/upload-artifact@v7.0.2
@@ -234,6 +318,83 @@ jobs:
           gh pr comment "${{ github.event.pull_request.number }}" --body "Cloudflare staging preview: ${{ env.PREVIEW_URL }}" --edit-last --create-if-none
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+
+  # Lighthouse is a report-only diagnostic. It audits the isolated noindex preview,
+  # stores reports as a short-lived GitHub artifact, and never gates PR release.
+  lighthouse-report:
+    name: Lighthouse CI — non-blocking preview report
+    needs: [preview]
+    if: github.event_name == 'pull_request' && needs.preview.result == 'success' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    continue-on-error: true
+    env:
+      ZEMTOOLS_PREVIEW_URL: https://pr-${{ github.event.pull_request.number }}.zemtools-public-preview.pages.dev
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 22
+
+      - name: Confirm Chrome is available
+        shell: bash
+        run: |
+          set -euo pipefail
+          chrome="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
+          if [ -z "$chrome" ]; then
+            echo "::error::Chrome or Chromium is not available on this runner."
+            exit 1
+          fi
+          echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
+          "$chrome" --version
+
+      - name: Install pinned Lighthouse CI CLI
+        run: npm install --no-save --no-package-lock --no-audit --no-fund @lhci/cli@0.16.1
+
+      - name: Run Lighthouse CI against isolated Preview (report only)
+        run: npx lhci autorun
+
+      - name: Add Lighthouse scores to job summary
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const manifestPath = 'lighthouse-reports/manifest.json';
+          const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+          if (!fs.existsSync(manifestPath)) {
+            fs.appendFileSync(summaryPath, '### Lighthouse CI\nNo report manifest was produced. Check the Lighthouse job logs.\n');
+            process.exit(0);
+          }
+          const reports = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+          const lines = [
+            '### Lighthouse CI — mobile preview diagnostics',
+            '',
+            '| Page | Performance | Accessibility | Best practices |',
+            '|---|---:|---:|---:|',
+            ...reports.map(report => {
+              const path = new URL(report.url).pathname || '/';
+              const scores = report.summary || {};
+              const pct = key => Number.isFinite(scores[key]) ? Math.round(scores[key] * 100) + '%' : '—';
+              return '| ' + path + ' | ' + pct('performance') + ' | ' + pct('accessibility') + ' | ' + pct('best-practices') + ' |';
+            }),
+            '',
+            'Scores are diagnostic warnings only; they do not block the PR.'
+          ];
+          fs.appendFileSync(summaryPath, lines.join('\n') + '\n');
+          NODE
+
+      - name: Upload Lighthouse reports as GitHub Actions artifact
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: lighthouse-preview-reports-pr-${{ github.event.pull_request.number }}
+          path: lighthouse-reports/
+          if-no-files-found: warn
+          retention-days: 5
 
   # Pages branch previews are isolated aliases. Cloudflare retains preview
   # deployments under its own lifecycle; no Worker preview cleanup is needed.

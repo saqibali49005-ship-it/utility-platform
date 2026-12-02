@@ -86,6 +86,130 @@ try {
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#resultValue').innerText(), '4');
   });
+  await check('Mobile layout-shift diagnostic captures event sources and shared-header geometry', async () => {
+    const mobile = await browser.newPage({
+      viewport: { width: 412, height: 823 },
+      deviceScaleFactor: 1.75,
+      isMobile: true
+    });
+    try {
+      await mobile.addInitScript(() => {
+        const state = window.__zemtoolsClsDiagnostic = {
+          shifts: [],
+          headerMutations: [],
+          milestones: []
+        };
+        const rect = element => {
+          if (!element) return null;
+          const value = element.getBoundingClientRect();
+          return {
+            top: Math.round(value.top * 100) / 100,
+            bottom: Math.round(value.bottom * 100) / 100,
+            width: Math.round(value.width * 100) / 100,
+            height: Math.round(value.height * 100) / 100
+          };
+        };
+        const snapshot = label => {
+          const header = document.querySelector('header.site-header');
+          const main = document.querySelector('main#main-content');
+          const headerStyle = header ? getComputedStyle(header) : null;
+          state.milestones.push({
+            label,
+            time: Math.round(performance.now() * 10) / 10,
+            header: rect(header),
+            headerVisibility: headerStyle?.visibility || null,
+            headerInner: rect(header?.querySelector('.header-inner')),
+            headerUnified: header?.dataset.zemUnified || null,
+            prepaintPresent: !!document.getElementById('zem-header-prepaint'),
+            main: rect(main),
+            scrollHeight: document.documentElement.scrollHeight
+          });
+        };
+        if (window.PerformanceObserver &&
+            PerformanceObserver.supportedEntryTypes?.includes('layout-shift')) {
+          const observer = new PerformanceObserver(list => {
+            for (const entry of list.getEntries()) {
+              if (entry.hadRecentInput) continue;
+              state.shifts.push({
+                startTime: Math.round(entry.startTime * 10) / 10,
+                value: entry.value,
+                sources: (entry.sources || []).map(source => {
+                  const node = source.node;
+                  const name = node?.nodeName?.toLowerCase() || null;
+                  const selector = node
+                    ? (node.id ? '#' + node.id : name + (typeof node.className === 'string' && node.className.trim()
+                      ? '.' + node.className.trim().split(/\s+/).join('.') : ''))
+                    : null;
+                  return {
+                    selector,
+                    html: node?.outerHTML?.slice(0, 180) || null,
+                    previousRect: source.previousRect || null,
+                    currentRect: source.currentRect || null
+                  };
+                }),
+                geometry: {
+                  header: rect(document.querySelector('header.site-header')),
+                  headerInner: rect(document.querySelector('header.site-header .header-inner')),
+                  main: rect(document.querySelector('main#main-content')),
+                  scrollHeight: document.documentElement.scrollHeight
+                }
+              });
+            }
+          });
+          observer.observe({ type: 'layout-shift', buffered: true });
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+          const header = document.querySelector('header.site-header');
+          if (header) {
+            new MutationObserver(records => {
+              for (const record of records) {
+                state.headerMutations.push({
+                  time: Math.round(performance.now() * 10) / 10,
+                  type: record.type,
+                  target: record.target?.nodeName?.toLowerCase() || null,
+                  targetClass: typeof record.target?.className === 'string' ? record.target.className : null,
+                  attribute: record.attributeName || null,
+                  childCount: header.childElementCount,
+                  headerHeight: rect(header)?.height
+                });
+              }
+            }).observe(header, {
+              subtree: true,
+              childList: true,
+              attributes: true,
+              attributeFilter: ['style', 'class', 'data-zem-unified']
+            });
+          }
+          snapshot('DOMContentLoaded');
+        }, { once: true });
+        window.addEventListener('load', () => snapshot('load'), { once: true });
+        requestAnimationFrame(() => snapshot('first-animation-frame'));
+      });
+      await mobile.goto(baseUrl + '/calculator/', { waitUntil: 'domcontentloaded' });
+      await mobile.waitForTimeout(3500);
+      const report = await mobile.evaluate(() => {
+        const state = window.__zemtoolsClsDiagnostic || {};
+        const finalHeader = document.querySelector('header.site-header');
+        const finalMain = document.querySelector('main#main-content');
+        return {
+          viewport: { width: innerWidth, height: innerHeight, devicePixelRatio },
+          shifts: state.shifts || [],
+          headerMutations: state.headerMutations || [],
+          milestones: state.milestones || [],
+          final: {
+            header: finalHeader ? finalHeader.getBoundingClientRect().toJSON() : null,
+            headerVisibility: finalHeader ? getComputedStyle(finalHeader).visibility : null,
+            headerUnified: finalHeader?.dataset.zemUnified || null,
+            main: finalMain ? finalMain.getBoundingClientRect().toJSON() : null,
+            scrollHeight: document.documentElement.scrollHeight
+          }
+        };
+      });
+      console.log('[CLS-DIAGNOSTIC] ' + JSON.stringify(report));
+    } finally {
+      await mobile.close();
+    }
+  });
 } finally {
   await browser.close();
 }
