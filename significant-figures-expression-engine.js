@@ -478,6 +478,24 @@ function formatAtDecimalPlace(value, decimalPlaces, roundingMode) {
 }
 
 
+function formatAtSignificantDigits(value, significantDigits, roundingMode) {
+  if (!Number.isInteger(significantDigits) || significantDigits < 1 || significantDigits > 100) {
+    throw new TypeError('Significant-figure target must be a whole number from 1 to 100.');
+  }
+  // Zero follows the project's documented all-zero convention; do not invent
+  // extra significant zeroes merely because a display target was entered.
+  if (value.isZero()) return '0';
+  const rounded = value.toSignificantDigits(significantDigits, roundingMode);
+  const decimalPlaces = significantDigits - 1 - rounded.e;
+  const fixed = decimalPlaces >= 0 && decimalPlaces <= 100
+    ? rounded.toFixed(decimalPlaces, roundingMode)
+    : null;
+  const hasIntegerTrailingZero = decimalPlaces <= 0 && rounded.isInteger() && /0$/.test(rounded.toFixed(0));
+  return hasIntegerTrailingZero || fixed === null
+    ? rounded.toExponential(significantDigits - 1, roundingMode)
+    : fixed;
+}
+
 function inspectClassroomPrecision(source, DecimalCtor) {
   const parsed = parseExpressionToSafeAst(source);
   const D = typeof DecimalCtor.clone === 'function'
@@ -492,7 +510,15 @@ function inspectClassroomPrecision(source, DecimalCtor) {
   });
 }
 
-function calculateWithClassroomPrecision(source, DecimalCtor) {
+function calculateWithClassroomPrecision(source, DecimalCtor, targetSignificantDigits) {
+  let requestedTargetSignificantDigits = null;
+  if (targetSignificantDigits !== undefined && targetSignificantDigits !== null && targetSignificantDigits !== '') {
+    const parsedTarget = Number(targetSignificantDigits);
+    if (!Number.isInteger(parsedTarget) || parsedTarget < 1 || parsedTarget > 100) {
+      throw new RangeError('Optional result target must be a whole number from 1 to 100 significant figures.');
+    }
+    requestedTargetSignificantDigits = parsedTarget;
+  }
   const parsed = parseExpressionToSafeAst(source);
   const D = typeof DecimalCtor.clone === 'function'
     ? DecimalCtor.clone({ precision: 210, rounding: DecimalCtor.ROUND_HALF_UP })
@@ -534,7 +560,44 @@ function calculateWithClassroomPrecision(source, DecimalCtor) {
     reportedValue = formatAtDecimalPlace(raw, descriptor.decimalPlaces, D.ROUND_HALF_UP);
     reportRule = 'Final answer rounded to the propagated decimal place using HALF_UP.';
   }
+
+  // Convert the propagated classroom bound to its maximum reportable
+  // significant-figure count. The optional user target may reduce that bound,
+  // but can never make the result more precise than the measurements allow.
+  let maximumSignificantDigits = null;
+  if (outcome === 'reportable-classroom-bound' && Number.isInteger(descriptor.significantDigits)) {
+    maximumSignificantDigits = descriptor.significantDigits;
+  } else if (outcome === 'place-bound-only') {
+    const roundedAtPlaceBound = new D(formatAtDecimalPlace(raw, descriptor.decimalPlaces, D.ROUND_HALF_UP));
+    maximumSignificantDigits = roundedAtPlaceBound.isZero()
+      ? 1
+      : Math.max(1, roundedAtPlaceBound.e + descriptor.decimalPlaces + 1);
+  }
+
+  let effectiveSignificantDigits = maximumSignificantDigits === null ? 40 : maximumSignificantDigits;
+  if (requestedTargetSignificantDigits !== null && outcome !== 'review-required') {
+    if (raw.isZero()) {
+      effectiveSignificantDigits = 1;
+      reportRule += ' The result is zero; its existing zero convention is retained rather than adding significant zeroes.';
+    } else {
+      effectiveSignificantDigits = maximumSignificantDigits === null
+        ? requestedTargetSignificantDigits
+        : Math.min(requestedTargetSignificantDigits, maximumSignificantDigits);
+      if (maximumSignificantDigits === null || requestedTargetSignificantDigits < maximumSignificantDigits) {
+        reportedValue = formatAtSignificantDigits(raw, effectiveSignificantDigits, D.ROUND_HALF_UP);
+        reportRule = maximumSignificantDigits === null
+          ? 'No measured input limits this result; it is rounded to the user-selected maximum of ' + requestedTargetSignificantDigits + ' significant figures using HALF_UP.'
+          : 'Final answer rounded to ' + effectiveSignificantDigits + ' significant figures using HALF_UP. The user-selected maximum reduces the propagated limit of ' + maximumSignificantDigits + ' significant figures; it does not add precision.';
+      } else {
+        reportRule += ' The requested maximum of ' + requestedTargetSignificantDigits + ' significant figures does not increase precision; the propagated limit remains ' + maximumSignificantDigits + '.';
+      }
+    }
+  }
+
   return Object.freeze({
+    requestedTargetSignificantDigits,
+    maximumSignificantDigits,
+    effectiveSignificantDigits,
     rawValue: raw.toString(),
     precisionStatus: outcome,
     descriptor: Object.freeze(descriptor),

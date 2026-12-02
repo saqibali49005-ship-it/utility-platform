@@ -419,3 +419,16 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - Browser tests cover the Expression mode UI, trace labels, and error handling.
 - Exact-head isolated, Foundation and Cloudflare Preview checks must pass before this slice is marked validated.
 - Keep PR #144 draft/open/unmerged; no main/live, DNS, production Cloudflare, or locked-calculator changes.
+
+
+## 35. Optional target significant figures for Expression mode (2026-12-02)
+
+- Added an optional final-result significant-figure target to Expression mode. The target accepts whole-number values from 1 to 100; blank means use the propagated classroom precision rule.
+- Safety/measurement policy: the target is a maximum precision cap only. The effective reported significant figures are the lesser of the user target and the significant figures supported by the operation-derived precision descriptor. A larger target never adds digits beyond measured-input precision. The AST result, raw value, intermediate guard digits, trace and propagated descriptor are unchanged.
+- Decimal-place-only expression bounds are converted to a maximum significant-figure count after their normal HALF_UP place-bound rounding, including carries across powers of ten. Exact-only/unbounded expressions may use the user's target; with no target, their existing 40-significant-digit display remains.
+- Review-required expressions (ambiguous precision, unresolved mixed bounds, cancellation-sensitive cases) remain blocked even when a target is supplied. The target cannot bypass an uncertainty/ambiguity review.
+- Zero results retain the existing all-zero display convention; a target is not used to add decorative significant zeroes to a zero value.
+- Formatter preserves requested trailing zeroes and uses scientific notation when fixed notation would hide the final significant place.
+- Acceptance fixtures include 12.13 + 1.72 * 3.4 target 2 -> 18; target 5 -> 18.0 (does not add precision); 2.00 ^ 3 target 2 -> 8.0; log(2.00) target 2 -> 0.30; 18.0 + exact(1.013) target 2 -> 19; exact-only exact(12) + exact(1) target 3 -> 13.0; carry case 999 + 1 target 2 -> 1.0e+3; ambiguous log(100) and cancellation-sensitive 100.0 - 100.0 remain review-required.
+- Invalid targets 0, 1.5 and 101 are rejected with an explicit 1–100 whole-number range message.
+- Unit and browser acceptance must run on the exact updated PR head. No production UI, main, DNS, or locked calculator change is in scope.

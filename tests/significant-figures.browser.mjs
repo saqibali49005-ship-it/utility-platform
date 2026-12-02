@@ -152,6 +152,34 @@ try {
     assert.equal(await page.locator('#copyResultBtn').isVisible(), true);
   });
 
+  await check('Expression target only reduces the propagated significant-figure precision', async () => {
+    await page.locator('[data-mode="expression"]').click();
+    const target = page.locator('#expressionTargetInput');
+    await page.locator('#expressionInput').fill('12.13 + 1.72 * 3.4');
+    await target.fill('2');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '18');
+    assert.equal(await page.locator('#sigCount').innerText(), '2 significant figures (requested maximum 2; propagated limit 3)');
+
+    await target.fill('5');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '18.0');
+    assert.equal(await page.locator('#sigCount').innerText(), '3 significant figures (requested maximum 5; propagated limit 3)');
+
+    await page.locator('#expressionInput').fill('2.00 ^ 3');
+    await target.fill('2');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '8.0');
+
+    await page.locator('#expressionInput').fill('log(100)');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), 'Review required');
+    assert.equal(await page.locator('#copyResultBtn').isVisible(), false);
+
+    await page.locator('#clearBtn').click();
+    assert.equal(await target.inputValue(), '');
+  });
+
   await check('Expression operands underline each last significant digit from the original AST tokens', async () => {
     await page.locator('[data-mode="expression"]').click();
     await page.locator('#expressionInput').fill('12.13 + 1.72 * 3.4');

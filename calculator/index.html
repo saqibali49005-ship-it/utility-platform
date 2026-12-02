@@ -103,6 +103,11 @@
  <div class="field"><label for="expressionInput">Multi-step expression</label><input id="expressionInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. (8.12 / 2.0 - 6.5) × (2.920 + 1.11)">
   <div class="hint">Use +, −, ×, ÷, ^, parentheses, scientific notation, log(x), ln(x), antilog(x) and exp(x). Powers are right-associative and are evaluated before unary signs, multiplication/division and addition/subtraction. Power results use the base's significant figures; antilog/exp results use the exponent's decimal places. Numbers are measured by default. Wrap a counted or defined value in exact(x), e.g. 15.23 * exact(3.600), so it does not limit precision; exact() accepts one numeric literal.</div>
  </div>
+ <div class="field">
+  <label for="expressionTargetInput">Optional maximum significant figures for the final result</label>
+  <input id="expressionTargetInput" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="Leave blank to use the propagated rule">
+  <div class="hint">This can reduce the final answer's significant figures, but never adds precision beyond the measurements. Leave blank to use the normal propagated precision rule. Rounding uses HALF_UP.</div>
+ </div>
  <div class="field"><strong>Try a worked expression</strong>
   <div class="sigfig-expression-example-grid">
    <button class="example example-button" type="button" data-expression-example="12.13 + 1.72 * 3.4">12.13 + 1.72 × 3.4</button>
@@ -220,7 +225,7 @@ const copyBatchResults=document.getElementById('copyBatchResults'),batchCopyStat
 const copyResultBtn=document.getElementById('copyResultBtn'),resultCopyStatus=document.getElementById('resultCopyStatus');
 
 const singleMode=document.getElementById('singleMode'),addMode=document.getElementById('addMode'),multiplyMode=document.getElementById('multiplyMode'),expressionMode=document.getElementById('expressionMode'),targetField=document.getElementById('targetField');
-const numberInput=document.getElementById('numberInput'),targetInput=document.getElementById('targetInput'),addInput=document.getElementById('addInput'),multiplyInput=document.getElementById('multiplyInput'),expressionInput=document.getElementById('expressionInput');
+const numberInput=document.getElementById('numberInput'),targetInput=document.getElementById('targetInput'),addInput=document.getElementById('addInput'),multiplyInput=document.getElementById('multiplyInput'),expressionInput=document.getElementById('expressionInput'),expressionTargetInput=document.getElementById('expressionTargetInput');
 const calculateBtn=document.getElementById('calculateBtn'),clearBtn=document.getElementById('clearBtn'),resultValue=document.getElementById('resultValue'),resultSub=document.getElementById('resultSub'),fullPrecision=document.getElementById('fullPrecision'),fullPrecisionLabel=document.getElementById('fullPrecisionLabel'),sigCount=document.getElementById('sigCount'),sigCountLabel=document.getElementById('sigCountLabel');
 let mode='count',lastResultText='';
 function clearExplanation(){
@@ -420,7 +425,7 @@ function runExpression(){
  const source=expressionInput.value.trim();
  try{
   if(!source)throw new Error('Enter a multi-step expression.');
-  const result=expressionEngine.calculateWithClassroomPrecision(source,window.Decimal);
+  const result=expressionEngine.calculateWithClassroomPrecision(source,window.Decimal,expressionTargetInput.value);
   renderExpressionOperands(source);
   resultValue.style.color='';
   fullPrecisionLabel.textContent='Unrounded expression result';
@@ -428,13 +433,18 @@ function runExpression(){
   sigCountLabel.textContent='Final precision bound';
   const descriptor=result.descriptor;
   const displayedSigFigures=result.reportedValue===null?null:engine.significantCount(result.reportedValue);
-  const precisionLabel=descriptor.kind==='unbounded-precision-bound'
+  let precisionLabel=descriptor.kind==='unbounded-precision-bound'
    ?'No measured-input limit (40-digit display precision)'
    :descriptor.kind==='decimal-place-bound'
     ?descriptor.decimalPlaces+' decimal place'+(descriptor.decimalPlaces===1?'':'s')+' ('+displayedSigFigures+' significant figures)'
     :Number.isInteger(descriptor.significantDigits)
      ?descriptor.significantDigits+' significant figure'+(descriptor.significantDigits===1?'':'s')
      :'Not safely reportable';
+  if(result.requestedTargetSignificantDigits!==null&&result.reportedValue!==null){
+   precisionLabel=result.effectiveSignificantDigits+' significant figure'+(result.effectiveSignificantDigits===1?'':'s')
+    +' (requested maximum '+result.requestedTargetSignificantDigits
+    +(result.maximumSignificantDigits===null?'; no measured-input limit':'; propagated limit '+result.maximumSignificantDigits)+')';
+  }
   sigCount.textContent=result.precisionStatus==='review-required'?'Review required':precisionLabel;
   const traceList=document.getElementById('expressionTraceList');
   result.trace.forEach((step,index)=>{
@@ -538,8 +548,8 @@ document.querySelectorAll('[data-worked-mode][data-worked-expression]').forEach(
  }));
  modeButtons.forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));
 calculateBtn.addEventListener('click',doCalc);
-clearBtn.addEventListener('click',()=>{[numberInput,targetInput,addInput,multiplyInput,expressionInput].forEach(input=>input.value='');resetResult();});
-[numberInput,targetInput,addInput,multiplyInput,expressionInput].forEach(input=>input.addEventListener('keydown',event=>{if(event.key==='Enter')doCalc();}));
+clearBtn.addEventListener('click',()=>{[numberInput,targetInput,addInput,multiplyInput,expressionInput,expressionTargetInput].forEach(input=>input.value='');resetResult();});
+[numberInput,targetInput,addInput,multiplyInput,expressionInput,expressionTargetInput].forEach(input=>input.addEventListener('keydown',event=>{if(event.key==='Enter')doCalc();}));
 document.querySelectorAll('.faq button').forEach(button=>button.addEventListener('click',()=>{const faq=button.parentElement;faq.classList.toggle('open');button.querySelector('.faq-icon').textContent=faq.classList.contains('open')?'−':'+';}));
 })();
 </script>

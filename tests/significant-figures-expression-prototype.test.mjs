@@ -228,3 +228,23 @@ assert.equal(parser.calculateWithClassroomPrecision('log(exact(2))', Decimal).pr
 assert.equal(parser.calculateWithClassroomPrecision('antilog(exact(2))', Decimal).reportedValue, '100');
 assert.throws(() => parser.calculateRawExpression('exact(2 + 3)', Decimal), /exact\(\) accepts one numeric literal only/i);
 assert.throws(() => parser.calculateRawExpression('exact(2 * 3)', Decimal), /exact\(\) accepts one numeric literal only/i);
+
+
+// Optional final-result target is a maximum only: it can reduce, never add,
+// the significant figures supported by the propagated measurement bound.
+assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal, 2).reportedValue, '18');
+assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal, 2).effectiveSignificantDigits, 2);
+assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal, 5).reportedValue, '18.0');
+assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal, 5).effectiveSignificantDigits, 3);
+assert.equal(parser.calculateWithClassroomPrecision('2.00 ^ 3', Decimal, 2).reportedValue, '8.0');
+assert.equal(parser.calculateWithClassroomPrecision('log(2.00)', Decimal, 2).reportedValue, '0.30');
+assert.equal(parser.calculateWithClassroomPrecision('18.0 + exact(1.013)', Decimal, 2).reportedValue, '19');
+assert.equal(parser.calculateWithClassroomPrecision('exact(12) + exact(1)', Decimal, 3).reportedValue, '13.0');
+assert.equal(parser.calculateWithClassroomPrecision('999 + 1', Decimal, 2).reportedValue, '1.0e+3');
+assert.equal(parser.calculateWithClassroomPrecision('log(100)', Decimal, 2).precisionStatus, 'review-required');
+assert.equal(parser.calculateWithClassroomPrecision('log(100)', Decimal, 2).reportedValue, null);
+assert.equal(parser.calculateWithClassroomPrecision('100.0 - 100.0', Decimal, 2).precisionStatus, 'review-required');
+assert.throws(() => parser.calculateWithClassroomPrecision('1.23 * 2.0', Decimal, 0), /whole number from 1 to 100/i);
+assert.throws(() => parser.calculateWithClassroomPrecision('1.23 * 2.0', Decimal, 1.5), /whole number from 1 to 100/i);
+assert.throws(() => parser.calculateWithClassroomPrecision('1.23 * 2.0', Decimal, 101), /whole number from 1 to 100/i);
+assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72 * 3.4', Decimal).reportedValue, '18.0');
