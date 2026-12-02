@@ -174,8 +174,8 @@ jobs:
       - name: Verify Wire Size Calculator Preview responds
         run: curl --fail --show-error --silent "$PREVIEW_URL/wire-size-calculator/" > /dev/null
 
-      - name: Install pinned Playwright dependency
-        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+      - name: Install pinned Playwright and axe-core dependencies
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1 axe-core@4.14.1
 
       - name: Cache Playwright Chromium
         id: playwright-cache
@@ -218,6 +218,21 @@ jobs:
           if [ "${#selected[@]}" -eq 0 ]; then echo "::error::Non-empty preview manifest produced zero tests"; exit 1; fi
           if [ "${#selected[@]}" -eq 0 ]; then echo "No preview browser tests selected"; exit 0; fi
           timeout --signal=TERM --kill-after=15s 44m node scripts/run-test-batch.mjs --timeout-ms=120000 --timeout-override=tests/wire-size-calculator.browser.mjs=900000 "${selected[@]}"
+      - name: Run report-only axe-core accessibility scan
+        env:
+          BASE_URL: ${{ env.PREVIEW_URL }}
+          AXE_REPORT_PATH: ${{ runner.temp }}/axe-accessibility-report.json
+        run: node tests/axe-accessibility.browser.mjs
+
+      - name: Upload axe-core accessibility report
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: axe-accessibility-report-pr-${{ github.event.pull_request.number }}
+          path: ${{ runner.temp }}/axe-accessibility-report.json
+          if-no-files-found: warn
+          retention-days: 5
+
       - name: Save preview browser failure report
         if: failure()
         uses: actions/upload-artifact@v7.0.2
