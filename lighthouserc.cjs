@@ -8,8 +8,10 @@ if (!configuredPreview) {
 const preview = new URL(configuredPreview);
 if (
   preview.protocol !== 'https:' ||
-  !/^pr-\\d+\\.zemtools-public-preview\\.pages\\.dev$/.test(preview.hostname) ||
-  preview.pathname !== '/'
+  !/^pr-[0-9]+\.zemtools-public-preview\.pages\.dev$/.test(preview.hostname) ||
+  preview.pathname !== '/' ||
+  preview.search !== '' ||
+  preview.hash !== ''
 ) {
   throw new Error('Refusing to audit a non-preview URL: ' + configuredPreview);
 }
@@ -26,7 +28,8 @@ module.exports = {
   ci: {
     collect: {
       url: routes.map(route => new URL(route, preview).toString()),
-      numberOfRuns: 3,
+      // One mobile run per route keeps the first CI pass economical.
+      numberOfRuns: 1,
       settings: {
         // Lighthouse defaults to mobile emulation; keep the CI baseline mobile-first.
         chromeFlags: '--no-sandbox'
