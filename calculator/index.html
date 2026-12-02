@@ -358,6 +358,7 @@ function resetCopyResult(){
 function renderResultFormats(valueText){
  const formats=document.getElementById('resultFormats');
  formats.hidden=true;
+ ['decimalResultFormat','scientificResultFormat','eResultFormat'].forEach(id=>{document.getElementById(id).textContent='—';});
  try{
   const source=String(valueText==null?'':valueText).trim();
   if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(source))return;
@@ -375,9 +376,9 @@ function renderResultFormats(valueText){
   }else{
    const rounded=value.toSignificantDigits(digits,D.ROUND_HALF_UP);
    const decimalPlaces=digits-1-rounded.e;
-   decimalText=decimalPlaces>=0
-    ?rounded.toFixed(decimalPlaces,D.ROUND_HALF_UP)
-    :rounded.toFixed(0)+' ('+digits+' s.f.)';
+   const integerHasPlaceholderZeros=decimalPlaces<=0&&rounded.isInteger()&&/0$/.test(rounded.toFixed(0));
+   decimalText=decimalPlaces>=0?rounded.toFixed(decimalPlaces,D.ROUND_HALF_UP):rounded.toFixed(0);
+   if(integerHasPlaceholderZeros)decimalText+=' ('+digits+' s.f.)';
    const exponential=rounded.toExponential(digits-1,D.ROUND_HALF_UP);
    const match=/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))e([+-]\d+)$/i.exec(exponential);
    if(!match)throw new Error('Unable to format the reported result.');

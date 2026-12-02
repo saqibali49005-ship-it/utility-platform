@@ -198,6 +198,14 @@ try {
     assert.equal(await page.locator('#scientificResultFormat').innerText(), '1.80 × 10^1');
     assert.equal(await page.locator('#eResultFormat').innerText(), '1.80E+1');
 
+    await page.locator('[data-mode="count"]').click();
+    await page.locator('#numberInput').fill('0.004560');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '0.004560');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '4.560 × 10^-3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '4.560E-3');
+
+    await page.locator('[data-mode="expression"]').click();
     await page.locator('#expressionInput').fill('log(100)');
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#resultFormats').isVisible(), false);
