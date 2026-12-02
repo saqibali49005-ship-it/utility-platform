@@ -384,3 +384,38 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - The formatter derives the count from the post-rounding Decimal value rather than the raw value, so carry across a power of ten is handled correctly. Raw intermediate values and guard digits remain unrounded until final presentation.
 - Added regression fixtures: `19 + 1` → `2.0e+1`; `-19 + -1` → `-2.0e+1`; `1.2e3 + 2.0e2` → `1.4e+3`; `999 + 1` → `1.00e+3`; and `1234 + 0` remains ordinary `1234` because no trailing zero hides the place.
 - This is isolated prototype output formatting only. The standalone Significant Figures engine/UI remains unchanged. Fresh expression prototype, isolated calculator, Foundation and Cloudflare Preview checks are required for the new exact head.
+
+## 12. Phase-B logarithm support — isolated implementation decision (2026-12-02)
+
+### Enabled operations
+- `log(x)`: base-10 logarithm.
+- `ln(x)`: natural logarithm.
+- Both require one parenthesized, strictly positive real argument.
+- Unknown functions, extra arguments, implicit multiplication, and non-positive domains are rejected.
+- The AST remains a strict allowlist; Decimal.js performs numeric evaluation. No dynamic code evaluation is used.
+
+### Classroom precision convention
+- For a logarithm of a measured value, the number of decimal places in the result equals the significant figures in the input value. This applies to both common and natural logarithms.
+- The integer part of a logarithm is characteristic/magnitude information; precision is carried by the decimal places (mantissa).
+- If the argument's significant-figure count cannot be established safely (for example, ambiguous integer `100`), the calculator returns `Review required` rather than guessing.
+- Nested arithmetic is allowed only when its propagated descriptor yields an unambiguous significant-figure count. Existing cancellation/ambiguity warnings remain blocking.
+- Rounding is performed once at the final reported value using the explicitly named Phase-A HALF_UP convention. Decimal.js logarithms are finite-precision calculations; this is not formal uncertainty propagation.
+
+### Verified numerical examples
+| Input | Raw result (approx.) | Reported result | Rule |
+|---|---:|---:|---|
+| `log(2.00)` | 0.301029995... | `0.301` | 3 SF → 3 decimal places |
+| `ln(5.00)` | 1.609437912... | `1.609` | 3 SF → 3 decimal places |
+| `log(1.00)` | 0 | `0.000` | Preserve 3 decimal places |
+| `log(100)` | 2 | Review required | Ambiguous trailing-zero precision |
+
+### Deferred
+- Power operator `^` is not enabled in this slice. Integer-power rules and measured fractional-exponent uncertainty require a separately approved policy.
+- Antilog/exponential functions are not enabled.
+- No claim of complete competitor parity follows from adding logarithms.
+
+### Validation gate
+- Unit tests cover raw Decimal values, classroom formatting, ambiguous input and invalid domains.
+- Browser tests cover the Expression mode UI, trace labels, and error handling.
+- Exact-head isolated, Foundation and Cloudflare Preview checks must pass before this slice is marked validated.
+- Keep PR #144 draft/open/unmerged; no main/live, DNS, production Cloudflare, or locked-calculator changes.
