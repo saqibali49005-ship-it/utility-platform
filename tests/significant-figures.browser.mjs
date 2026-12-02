@@ -31,6 +31,27 @@ try {
     assert.equal(await page.evaluate(() => typeof window.ZemToolsSignificantFiguresExpression.calculateWithClassroomPrecision), 'function');
   });
 
+  await check('Search metadata and WebApplication schema describe expression, power, log and exact-value support', async () => {
+    assert.match(await page.title(), /Count, Round & Expressions/i);
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    assert.match(description, /multi-step expressions|expressions with arithmetic/i);
+    assert.match(description, /powers, logarithms and explicit exact-value precision/i);
+    const appSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+    assert.equal(appSchema['@type'], 'WebApplication');
+    assert.ok(appSchema.featureList.includes('Explicit exact-value operand syntax'));
+  });
+
+  await check('Learning guide and FAQs explain logarithm, antilogarithm, power and exact-value precision', async () => {
+    const guide = await page.locator('.sigfig-guide').innerText();
+    assert.match(guide, /log\(x\).*ln\(x\).*decimal places/i);
+    assert.match(guide, /antilog\(x\).*exp\(x\).*decimal places/i);
+    assert.match(guide, /power.*significant figures in the base/i);
+    assert.match(guide, /exact\(x\).*measured value/i);
+    const faq = (await page.locator('.faq button').allInnerTexts()).join(' ');
+    assert.match(faq, /How do logarithms affect significant figures/i);
+    assert.match(faq, /How do I mark an exact counted value/i);
+  });
+
   await check('Worked examples load their expressions and calculate by mouse or keyboard', async () => {
     const additionExample = page.locator('[data-worked-expression="12.3 + 4.56"]');
     assert.equal(await additionExample.evaluate(el => el.tagName), 'BUTTON');
