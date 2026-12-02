@@ -42,11 +42,11 @@ try {
   });
 
   await check('Learning guide and FAQs explain logarithm, antilogarithm, power and exact-value precision', async () => {
-    const guide = await page.locator('.sigfig-guide').innerText();
+    const guide = (await page.locator('.sigfig-guide').innerText()).replace(/\s+/g, ' ');
     assert.match(guide, /log\(x\).*ln\(x\).*decimal places/i);
     assert.match(guide, /antilog\(x\).*exp\(x\).*decimal places/i);
-    assert.match(guide, /power.*significant figures in the base/i);
-    assert.match(guide, /exact\(x\).*measured value/i);
+    assert.match(guide, /For a power.*significant figures in the base/i);
+    assert.match(guide, /measured value.*exact\(x\)/i);
     const faq = (await page.locator('.faq button').allInnerTexts()).join(' ');
     assert.match(faq, /How do logarithms affect significant figures/i);
     assert.match(faq, /How do I mark an exact counted value/i);
