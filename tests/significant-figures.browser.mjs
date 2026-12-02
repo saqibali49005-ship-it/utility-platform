@@ -158,6 +158,32 @@ try {
     assert.equal(await page.locator('#fullPrecision').innerText(), '512');
   });
 
+  await check('Explicit exact operands do not limit a measured addition or multiplication', async () => {
+    await page.locator('[data-mode="expression"]').click();
+    await page.locator('#expressionInput').fill('18.0 + exact(1.013)');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '19.0');
+    assert.equal(await page.locator('#expressionOperandList > li').nth(1).getAttribute('data-exact'), 'true');
+    assert.match(await page.locator('#expressionOperandList > li').nth(1).innerText(), /does not limit the expression precision/i);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(1).locator('.last-significant-digit').count(), 0);
+    await page.locator('#expressionInput').fill('15.23 * exact(3.600)');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '54.83');
+  });
+
+  await check('Expressions made entirely of exact values show calculator precision, not a guessed sig-fig count', async () => {
+    await page.locator('#expressionInput').fill('exact(12) + exact(1)');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '13');
+    assert.match(await page.locator('#sigCount').innerText(), /no measured-input limit/i);
+  });
+
+  await check('exact() rejects calculated expressions so exactness must be declared per numeric value', async () => {
+    await page.locator('#expressionInput').fill('exact(2 + 3)');
+    await page.locator('#calculateBtn').click();
+    assert.match(await page.locator('#resultSub').innerText(), /exact\(\) accepts one numeric literal only/i);
+  });
+
   await check('Power result precision depends on the base, not ambiguous integer exponent notation', async () => {
     await page.locator('#expressionInput').fill('2.00 ^ 10');
     await page.locator('#calculateBtn').click();

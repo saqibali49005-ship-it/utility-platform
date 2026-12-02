@@ -23,7 +23,7 @@ function tokenize(source) {
       const start = i;
       while (i < source.length && /[a-z]/i.test(source[i])) i += 1;
       const name = source.slice(start, i).toLowerCase();
-      if (!['log', 'ln', 'antilog', 'exp'].includes(name)) throw new Error('Unsupported function. Use log(x), ln(x), antilog(x) or exp(x).');
+      if (!['log', 'ln', 'antilog', 'exp', 'exact'].includes(name)) throw new Error('Unsupported function. Use log(x), ln(x), antilog(x), exp(x) or exact(x).');
       tokens.push({ type: 'function', value: name, start, end: i }); continue;
     }
     if ('+-*/()^'.includes(ch)) {
@@ -74,6 +74,12 @@ function parseExpressionToSafeAst(source) {
     if (depth > LIMITS.maxDepth) throw new Error('Expression is nested too deeply (maximum depth 16).');
     return Object.freeze(node);
   }
+  function isSingleNumericLiteral(node) {
+    if (node.type === 'number') return true;
+    if (node.type === 'group') return isSingleNumericLiteral(node.expression);
+    if (node.type === 'unary') return isSingleNumericLiteral(node.argument);
+    return false;
+  }
   function primary(depth) {
     const token = peek();
     if (token.type === 'number') {
@@ -87,6 +93,9 @@ function parseExpressionToSafeAst(source) {
       consume();
       const argument = additive(depth + 1);
       if (peek().type !== 'paren' || peek().value !== ')') throw new Error('Missing closing parenthesis for '+token.value+'.');
+      if (token.value === 'exact' && !isSingleNumericLiteral(argument)) {
+        throw new Error('exact() accepts one numeric literal only; wrap a counted or defined value, not an expression.');
+      }
       consume();
       return make({ type: 'function', name: token.value, argument, start: token.start, end: tokens[cursor - 1].end }, depth);
     }
@@ -137,17 +146,17 @@ function parseExpressionToSafeAst(source) {
 function extractNumericOperands(source) {
   const parsed = parseExpressionToSafeAst(source);
   const operands = [];
-  function visit(node) {
+  function visit(node, exactValue = false) {
     if (node.type === 'number') {
-      operands.push({ lexeme: node.lexeme, start: node.start, end: node.end });
+      operands.push({ lexeme: node.lexeme, start: node.start, end: node.end, exact: exactValue });
       return;
     }
-    if (node.type === 'group') visit(node.expression);
-    else if (node.type === 'unary') visit(node.argument);
-    else if (node.type === 'function') visit(node.argument);
+    if (node.type === 'group') visit(node.expression, exactValue);
+    else if (node.type === 'unary') visit(node.argument, exactValue);
+    else if (node.type === 'function') visit(node.argument, exactValue || node.name === 'exact');
     else if (node.type === 'binary') {
-      visit(node.left);
-      visit(node.right);
+      visit(node.left, exactValue);
+      visit(node.right, exactValue);
     }
   }
   visit(parsed.ast);
@@ -168,6 +177,7 @@ function evaluateSafeAst(parsed, DecimalCtor) {
     if (node.type === 'group') return visit(node.expression);
     if (node.type === 'function') {
       const argument = visit(node.argument);
+      if (node.name === 'exact') return argument;
       if (node.name === 'log' || node.name === 'ln') {
         if (argument.isZero() || argument.isNegative()) throw new Error(node.name+' requires a positive input.');
         return node.name === 'log' ? argument.log() : argument.ln();
@@ -243,6 +253,7 @@ function classifyCancellation(raw, decimalPlaces, Decimal) {
 }
 
 function decimalPlacesForAddition(value, descriptor) {
+  if (descriptor.kind === 'unbounded-precision-bound' || descriptor.exact === true) return Infinity;
   if (Number.isInteger(descriptor.decimalPlaces)) return descriptor.decimalPlaces;
   // Convert an inherited significant-figure bound into a decimal-place
   // reporting quantum from the unrounded intermediate magnitude.
@@ -255,6 +266,7 @@ function decimalPlacesForAddition(value, descriptor) {
 }
 
 function significantFiguresForMultiplication(value, descriptor) {
+  if (descriptor.kind === 'unbounded-precision-bound' || descriptor.exact === true) return Infinity;
   if (Number.isInteger(descriptor.significantDigits) && descriptor.significantDigits > 0) {
     return descriptor.significantDigits;
   }
@@ -281,20 +293,27 @@ function propagatePrecisionAst(node, Decimal) {
     const child = propagatePrecisionAst(node.argument, Decimal);
     let value;
     let descriptor;
-    if (node.name === 'log' || node.name === 'ln') {
+    if (node.name === 'exact') {
+      value = child.value;
+      descriptor = { kind: 'unbounded-precision-bound', decimalPlaces: null, significantDigits: null, exact: true, sourceOperands: [child.descriptor], rule: 'explicit-counted-or-defined-value' };
+    } else if (node.name === 'log' || node.name === 'ln') {
       if (child.value.isZero() || child.value.isNegative()) throw new Error(node.name+' requires a positive input.');
       const digits = significantFiguresForMultiplication(child.value, child.descriptor);
       value = node.name === 'log' ? child.value.log() : child.value.ln();
-      descriptor = Number.isInteger(digits) && digits > 0
-        ? { kind: 'decimal-place-bound', decimalPlaces: digits, significantDigits: null, exact: false, sourceOperands: [child.descriptor], rule: 'logarithmic-mantissa-decimal-places' }
-        : { kind: 'ambiguous-precision-bound', decimalPlaces: null, significantDigits: null, exact: false, sourceOperands: [child.descriptor] };
+      descriptor = digits === Infinity
+        ? { kind: 'unbounded-precision-bound', decimalPlaces: null, significantDigits: null, exact: true, sourceOperands: [child.descriptor], rule: 'exact-input-logarithm-at-calculator-precision' }
+        : Number.isInteger(digits) && digits > 0
+          ? { kind: 'decimal-place-bound', decimalPlaces: digits, significantDigits: null, exact: false, sourceOperands: [child.descriptor], rule: 'logarithmic-mantissa-decimal-places' }
+          : { kind: 'ambiguous-precision-bound', decimalPlaces: null, significantDigits: null, exact: false, sourceOperands: [child.descriptor] };
     } else {
       if (child.value.abs().comparedTo(1000) > 0) throw new Error(node.name+' exponent magnitude cannot exceed 1000.');
       const exponentPlaces = decimalPlacesForAddition(child.value, child.descriptor);
       value = node.name === 'antilog' ? new Decimal(10).pow(child.value) : child.value.exp();
-      descriptor = Number.isInteger(exponentPlaces) && exponentPlaces > 0
-        ? { kind: 'significant-figure-bound', significantDigits: exponentPlaces, decimalPlaces: null, exact: false, sourceOperands: [child.descriptor], rule: 'antilogarithm-significant-figures-equal-exponent-decimal-places' }
-        : { kind: 'ambiguous-precision-bound', decimalPlaces: null, significantDigits: null, exact: false, sourceOperands: [child.descriptor], rule: 'antilogarithm-requires-positive-exponent-decimal-place-count' };
+      descriptor = exponentPlaces === Infinity
+        ? { kind: 'unbounded-precision-bound', decimalPlaces: null, significantDigits: null, exact: true, sourceOperands: [child.descriptor], rule: 'exact-exponent-result-at-calculator-precision' }
+        : Number.isInteger(exponentPlaces) && exponentPlaces > 0
+          ? { kind: 'significant-figure-bound', significantDigits: exponentPlaces, decimalPlaces: null, exact: false, sourceOperands: [child.descriptor], rule: 'antilogarithm-significant-figures-equal-exponent-decimal-places' }
+          : { kind: 'ambiguous-precision-bound', decimalPlaces: null, significantDigits: null, exact: false, sourceOperands: [child.descriptor], rule: 'antilogarithm-requires-positive-exponent-decimal-place-count' };
       if (!value.isFinite()) throw new Error(node.name+' result is outside the supported finite real range.');
     }
     const nodeTrace = { function: node.name, rawValue: value.toString(), precisionKind: descriptor.kind, decimalPlaces: descriptor.decimalPlaces, significantDigits: descriptor.significantDigits, cancellation: descriptor.kind === 'ambiguous-precision-bound' ? 'ambiguous-input-precision' : 'ordinary' };
@@ -337,13 +356,13 @@ function propagatePrecisionAst(node, Decimal) {
     decimalPlacesForAddition(left.value, left.descriptor),
     decimalPlacesForAddition(right.value, right.descriptor)
   ];
-  const hasUsableAdditionPlaces = additionPlaces.every(Number.isInteger);
+  const hasUsableAdditionPlaces = additionPlaces.every(places => Number.isInteger(places) || places === Infinity);
   const multiplicationFigures = [
     significantFiguresForMultiplication(left.value, left.descriptor),
     significantFiguresForMultiplication(right.value, right.descriptor)
   ];
   const hasUsableMultiplicationFigures = multiplicationFigures.every(
-    digits => Number.isInteger(digits) && digits > 0
+    digits => (Number.isInteger(digits) && digits > 0) || digits === Infinity
   );
   const descriptor = inheritedAmbiguous
     ? {
@@ -355,13 +374,15 @@ function propagatePrecisionAst(node, Decimal) {
       }
     : node.operator === '+' || node.operator === '-'
       ? hasUsableAdditionPlaces
-        ? {
-            kind: 'decimal-place-bound',
-            decimalPlaces: Math.min(...additionPlaces),
-            significantDigits: null,
-            exact: false,
-            sourceOperands: [left.descriptor, right.descriptor]
-          }
+        ? Math.min(...additionPlaces) === Infinity
+          ? { kind: 'unbounded-precision-bound', decimalPlaces: null, significantDigits: null, exact: true, sourceOperands: [left.descriptor, right.descriptor], rule: 'all-additive-inputs-explicitly-exact' }
+          : {
+              kind: 'decimal-place-bound',
+              decimalPlaces: Math.min(...additionPlaces),
+              significantDigits: null,
+              exact: false,
+              sourceOperands: [left.descriptor, right.descriptor]
+            }
         : {
             kind: 'mixed-place-and-significant-bound',
             decimalPlaces: null,
@@ -370,30 +391,34 @@ function propagatePrecisionAst(node, Decimal) {
             sourceOperands: [left.descriptor, right.descriptor]
           }
       : node.operator === '^'
-        ? Number.isInteger(powerFigures) && powerFigures > 0
-          ? {
-              kind: 'significant-figure-bound',
-              significantDigits: powerFigures,
-              decimalPlaces: null,
-              exact: false,
-              sourceOperands: [left.descriptor, right.descriptor],
-              rule: 'power-result-uses-base-significant-figures'
-            }
-          : {
-              kind: 'ambiguous-precision-bound',
-              decimalPlaces: null,
-              significantDigits: null,
-              exact: false,
-              sourceOperands: [left.descriptor, right.descriptor]
-            }
+        ? powerFigures === Infinity
+          ? { kind: 'unbounded-precision-bound', decimalPlaces: null, significantDigits: null, exact: true, sourceOperands: [left.descriptor, right.descriptor], rule: 'exact-power-base-result-at-calculator-precision' }
+          : Number.isInteger(powerFigures) && powerFigures > 0
+            ? {
+                kind: 'significant-figure-bound',
+                significantDigits: powerFigures,
+                decimalPlaces: null,
+                exact: false,
+                sourceOperands: [left.descriptor, right.descriptor],
+                rule: 'power-result-uses-base-significant-figures'
+              }
+            : {
+                kind: 'ambiguous-precision-bound',
+                decimalPlaces: null,
+                significantDigits: null,
+                exact: false,
+                sourceOperands: [left.descriptor, right.descriptor]
+              }
         : hasUsableMultiplicationFigures
-          ? {
-              kind: 'significant-figure-bound',
-              significantDigits: Math.min(...multiplicationFigures),
-              decimalPlaces: null,
-              exact: false,
-              sourceOperands: [left.descriptor, right.descriptor]
-            }
+          ? Math.min(...multiplicationFigures) === Infinity
+            ? { kind: 'unbounded-precision-bound', decimalPlaces: null, significantDigits: null, exact: true, sourceOperands: [left.descriptor, right.descriptor], rule: 'all-multiplicative-inputs-explicitly-exact' }
+            : {
+                kind: 'significant-figure-bound',
+                significantDigits: Math.min(...multiplicationFigures),
+                decimalPlaces: null,
+                exact: false,
+                sourceOperands: [left.descriptor, right.descriptor]
+              }
           : {
               kind: 'mixed-place-and-significant-bound',
               decimalPlaces: null,
@@ -405,7 +430,9 @@ function propagatePrecisionAst(node, Decimal) {
     ? 'ambiguous-input-precision'
     : descriptor.kind === 'decimal-place-bound'
       ? classifyCancellation(value, descriptor.decimalPlaces, Decimal)
-      : value.isZero() ? 'exact-zero-central-value' : 'ordinary';
+      : descriptor.kind === 'unbounded-precision-bound'
+        ? 'ordinary'
+        : value.isZero() ? 'exact-zero-central-value' : 'ordinary';
   const nodeTrace = {
     operator: node.operator,
     rawValue: value.toString(),
@@ -480,12 +507,17 @@ function calculateWithClassroomPrecision(source, DecimalCtor) {
     || descriptor.kind === 'ambiguous-precision-bound';
   const outcome = cancellationWarnings.length || hasUnresolvedMixedBound
     ? 'review-required'
-    : descriptor.kind === 'decimal-place-bound'
-      ? 'place-bound-only'
-      : 'reportable-classroom-bound';
+    : descriptor.kind === 'unbounded-precision-bound'
+      ? 'unbounded-precision-result'
+      : descriptor.kind === 'decimal-place-bound'
+        ? 'place-bound-only'
+        : 'reportable-classroom-bound';
   let reportedValue = null;
   let reportRule = 'No final sig-fig output: descriptor is not safely convertible to a final significant-figure count.';
-  if (outcome === 'reportable-classroom-bound' && descriptor.significantDigits > 0) {
+  if (outcome === 'unbounded-precision-result') {
+    reportedValue = raw.toSignificantDigits(40, D.ROUND_HALF_UP).toString();
+    reportRule = 'No measured input limits this result; the displayed value is provided to 40 significant digits from 210-digit internal working precision.';
+  } else if (outcome === 'reportable-classroom-bound' && descriptor.significantDigits > 0) {
     const rounded = raw.toSignificantDigits(descriptor.significantDigits, D.ROUND_HALF_UP);
     const decimalPlaces = descriptor.significantDigits - 1 - rounded.e;
     const fixed = decimalPlaces >= 0 && decimalPlaces <= 100
@@ -510,7 +542,7 @@ function calculateWithClassroomPrecision(source, DecimalCtor) {
     cancellationWarnings: Object.freeze(cancellationWarnings),
     reportedValue,
     reportRule,
-    note: 'Classroom significant-figure convention only. Decimal-place bounds are not formal uncertainty estimates.'
+    note: 'Classroom significant-figure convention only. Decimal-place bounds are not formal uncertainty estimates. Values explicitly wrapped in exact(x) are treated as counted or defined and do not limit precision; unbounded results are displayed to 40 significant digits from 210-digit internal working precision.'
   });
 }
 

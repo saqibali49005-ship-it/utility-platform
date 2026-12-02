@@ -215,3 +215,16 @@ assert.throws(() => parser.calculateRawExpression('0 ^ -1', Decimal), /zero cann
 assert.equal(parser.calculateWithClassroomPrecision('2.00 ^ 10', Decimal).reportedValue, '1.02e+3');
 assert.equal(parser.calculateWithClassroomPrecision('2.00 ^ 100', Decimal).reportedValue, '1.27e+30');
 assert.equal(parser.calculateWithClassroomPrecision('1200 ^ 2', Decimal).precisionStatus, 'review-required');
+
+/* Explicit exact() marks counted/defined values; all unwrapped values remain measured. */
+assert.deepEqual(parser.extractNumericOperands('15.23 * exact(3.600)').map(x => x.exact), [false, true]);
+assert.equal(parser.calculateWithClassroomPrecision('18.0 + exact(1.013)', Decimal).reportedValue, '19.0');
+assert.equal(parser.calculateWithClassroomPrecision('4.56 * exact(1.4)', Decimal).reportedValue, '6.38');
+assert.equal(parser.calculateWithClassroomPrecision('15.23 * exact(3.600)', Decimal).reportedValue, '54.83');
+assert.equal(parser.calculateWithClassroomPrecision('exact(12) * 0.50', Decimal).reportedValue, '6.0');
+assert.equal(parser.calculateWithClassroomPrecision('exact(12) + exact(1)', Decimal).precisionStatus, 'unbounded-precision-result');
+assert.equal(parser.calculateWithClassroomPrecision('exact(12) + exact(1)', Decimal).reportedValue, '13');
+assert.equal(parser.calculateWithClassroomPrecision('log(exact(2))', Decimal).precisionStatus, 'unbounded-precision-result');
+assert.equal(parser.calculateWithClassroomPrecision('antilog(exact(2))', Decimal).reportedValue, '100');
+assert.throws(() => parser.calculateRawExpression('exact(2 + 3)', Decimal), /exact\(\) accepts one numeric literal only/i);
+assert.throws(() => parser.calculateRawExpression('exact(2 * 3)', Decimal), /exact\(\) accepts one numeric literal only/i);
