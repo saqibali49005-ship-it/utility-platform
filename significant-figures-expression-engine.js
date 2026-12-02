@@ -138,7 +138,7 @@ function evaluateSafeAst(parsed, DecimalCtor) {
     if (node.type === 'group') return visit(node.expression);
     if (node.type === 'function') {
       const argument = visit(node.argument);
-      if (!argument.isPositive()) throw new Error(node.name+' requires a positive input.');
+      if (argument.isZero() || argument.isNegative()) throw new Error(node.name+' requires a positive input.');
       return node.name === 'log' ? argument.log() : argument.ln();
     }
     if (node.type === 'unary') {
@@ -236,7 +236,7 @@ function propagatePrecisionAst(node, Decimal) {
   if (node.type === 'group') return propagatePrecisionAst(node.expression, Decimal);
   if (node.type === 'function') {
     const child = propagatePrecisionAst(node.argument, Decimal);
-    if (!child.value.isPositive()) throw new Error(node.name+' requires a positive input.');
+    if (child.value.isZero() || child.value.isNegative()) throw new Error(node.name+' requires a positive input.');
     const digits = significantFiguresForMultiplication(child.value, child.descriptor);
     const value = node.name === 'log' ? child.value.log() : child.value.ln();
     const descriptor = Number.isInteger(digits) && digits > 0
