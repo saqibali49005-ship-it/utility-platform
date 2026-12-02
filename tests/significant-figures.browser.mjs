@@ -201,9 +201,11 @@ try {
     await page.locator('[data-mode="count"]').click();
     await page.locator('#numberInput').fill('0.004560');
     await page.locator('#calculateBtn').click();
-    assert.equal(await page.locator('#decimalResultFormat').innerText(), '0.004560');
-    assert.equal(await page.locator('#scientificResultFormat').innerText(), '4.560 × 10^-3');
-    assert.equal(await page.locator('#eResultFormat').innerText(), '4.560E-3');
+    // Count mode reports the count (4), not the entered measurement (0.004560).
+    // Equivalent formats must represent that reported count.
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '4');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '4 × 10^0');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '4E+0');
 
     await page.locator('[data-mode="expression"]').click();
     await page.locator('#expressionInput').fill('log(100)');
