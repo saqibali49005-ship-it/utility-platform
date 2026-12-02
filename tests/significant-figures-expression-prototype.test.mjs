@@ -99,9 +99,13 @@ assert.deepEqual(
   })(),
   ['1.44', 'significant-figure-bound', 3, '1.44', 'reportable-classroom-bound']
 );
-assert.equal(parser.calculateWithClassroomPrecision('100.0 - 99.9', Decimal).precisionStatus, 'review-required');
-assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).precisionStatus, 'review-required');
-assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).reportedValue, null);
+const nearCancellation = parser.calculateWithClassroomPrecision('100.0 - 99.9', Decimal);
+assert.deepEqual([nearCancellation.precisionStatus, nearCancellation.reportedValue], ['place-bound-only', '0.1']);
+assert.equal(nearCancellation.cancellationWarnings[0].cancellation, 'cancellation-sensitive');
+
+const cancellationThenMultiply = parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal);
+assert.deepEqual([cancellationThenMultiply.precisionStatus, cancellationThenMultiply.reportedValue], ['reportable-classroom-bound', '0.3']);
+assert.equal(cancellationThenMultiply.cancellationWarnings[0].cancellation, 'cancellation-sensitive');
 assert.equal(parser.calculateWithClassroomPrecision('(8.12 / 2.0 - 6.5) * (2.920 + 1.11)', Decimal).reportedValue, '-9.8');
 assert.equal(parser.calculateWithClassroomPrecision('(8.12 / 2.0 - 6.5) * (2.920 + 1.11)', Decimal).precisionStatus, 'reportable-classroom-bound');
 assert.deepEqual(
@@ -135,7 +139,9 @@ assert.equal(parser.calculateWithClassroomPrecision('12.13 + 1.72', Decimal).rep
 assert.equal(parser.calculateWithClassroomPrecision('1.255 + 1.35', Decimal).reportedValue, '2.61');
 assert.equal(parser.calculateWithClassroomPrecision('-1.255 + -1.35', Decimal).reportedValue, '-2.61');
 assert.equal(parser.calculateWithClassroomPrecision('9.996 + 0.00', Decimal).reportedValue, '10.00');
-assert.equal(parser.calculateWithClassroomPrecision('100.0 - 100.0', Decimal).precisionStatus, 'review-required');
+const exactCancellation = parser.calculateWithClassroomPrecision('100.0 - 100.0', Decimal);
+assert.deepEqual([exactCancellation.precisionStatus, exactCancellation.reportedValue], ['place-bound-only', '0.0']);
+assert.equal(exactCancellation.cancellationWarnings[0].cancellation, 'exact-zero-central-value');
 assert.equal(parser.calculateWithClassroomPrecision('1.20e3 * 2.0', Decimal).reportedValue, '2.4e+3');
 assert.equal(parser.calculateWithClassroomPrecision('1200 * 2.0', Decimal).precisionStatus, 'review-required');
 assert.equal(parser.calculateWithClassroomPrecision('1200. * 2.0', Decimal).precisionStatus, 'reportable-classroom-bound');
@@ -177,9 +183,9 @@ assert.equal(parser.calculateWithClassroomPrecision('1.225 + 0.00', Decimal).rep
 assert.equal(parser.calculateWithClassroomPrecision('-1.225 + -0.00', Decimal).reportedValue, '-1.23');
 assert.match(parser.calculateWithClassroomPrecision('1.25 * 1.0', Decimal).reportRule, /HALF_UP/);
 
-/* Cancellation remains a conservative review gate even after reverse conversion. */
-assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).precisionStatus, 'review-required');
-assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).reportedValue, null);
+/* Cancellation is a visible caution, not a blocker for the classroom result. */
+assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).reportedValue, '0.3');
+assert.equal(parser.calculateWithClassroomPrecision('(100.0 - 99.9) * 2.50', Decimal).cancellationWarnings.length, 1);
 assert.equal(parser.calculateWithClassroomPrecision('1200 * 2.0', Decimal).precisionStatus, 'review-required');
 
 /* A significant-figure result ending in integer zeroes keeps its precision visible. */
@@ -243,7 +249,8 @@ assert.equal(parser.calculateWithClassroomPrecision('exact(12) + exact(1)', Deci
 assert.equal(parser.calculateWithClassroomPrecision('999 + 1', Decimal, 2).reportedValue, '1.0e+3');
 assert.equal(parser.calculateWithClassroomPrecision('log(100)', Decimal, 2).precisionStatus, 'review-required');
 assert.equal(parser.calculateWithClassroomPrecision('log(100)', Decimal, 2).reportedValue, null);
-assert.equal(parser.calculateWithClassroomPrecision('100.0 - 100.0', Decimal, 2).precisionStatus, 'review-required');
+const exactCancellationWithTarget = parser.calculateWithClassroomPrecision('100.0 - 100.0', Decimal, 2);
+assert.deepEqual([exactCancellationWithTarget.precisionStatus, exactCancellationWithTarget.reportedValue, exactCancellationWithTarget.effectiveSignificantDigits], ['place-bound-only', '0.0', 1]);
 assert.throws(() => parser.calculateWithClassroomPrecision('1.23 * 2.0', Decimal, 0), /whole number from 1 to 100/i);
 assert.throws(() => parser.calculateWithClassroomPrecision('1.23 * 2.0', Decimal, 1.5), /whole number from 1 to 100/i);
 assert.throws(() => parser.calculateWithClassroomPrecision('1.23 * 2.0', Decimal, 101), /whole number from 1 to 100/i);

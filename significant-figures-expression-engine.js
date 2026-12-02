@@ -531,7 +531,10 @@ function calculateWithClassroomPrecision(source, DecimalCtor, targetSignificantD
   const hasUnresolvedMixedBound = traceHasMixedBound
     || descriptor.kind === 'mixed-place-and-significant-bound'
     || descriptor.kind === 'ambiguous-precision-bound';
-  const outcome = cancellationWarnings.length || hasUnresolvedMixedBound
+  // Cancellation is a caution, not a substitute for a supplied uncertainty
+  // model. Keep the classroom decimal-place result reportable and surface the
+  // warning separately; ambiguous or unresolved precision bounds still block.
+  const outcome = hasUnresolvedMixedBound
     ? 'review-required'
     : descriptor.kind === 'unbounded-precision-bound'
       ? 'unbounded-precision-result'

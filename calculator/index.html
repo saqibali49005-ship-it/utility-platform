@@ -116,8 +116,8 @@
 <main id="main-content">
 <section class="hero-shell">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="crumb-sep">›</span><a href="/math-science/">Math &amp; Science</a><span class="crumb-sep">›</span><span>Significant Figures Calculator</span></nav>
-<div class="hero"><div class="tool-icon" aria-hidden="true">▦</div><div><h1>Significant Figures Calculator</h1><p>Count significant figures, round numbers, and apply significant-figure rules to addition, subtraction, multiplication and division.</p></div></div>
-<div class="info-callout"><div class="info-icon">i</div><div><strong>About this calculator</strong>This calculator follows standard significant-figure rules for common arithmetic operations and supports scientific notation.</div></div>
+<div class="hero"><div class="tool-icon" aria-hidden="true">▦</div><div><h1>Significant Figures Calculator</h1><p>Count and round measurements, analyse batches, and solve multi-step expressions with arithmetic, powers, logarithms and explicitly marked exact values.</p></div></div>
+<div class="info-callout"><div class="info-icon">i</div><div><strong>About this calculator</strong>Choose Count, Round, arithmetic, Batch Analysis or Expression mode. Results include precision notes, step-by-step workings and decimal, scientific or E notation.</div></div>
 </section>
 <section class="layout" aria-label="Significant figures calculator">
 <article class="card tool-card"><div class="card-head"><h2>Enter Calculation</h2><button id="clearBtn" class="secondary" type="button">↻ Clear</button></div>
@@ -224,12 +224,12 @@
 <ol>
 <li>Start at the first non-zero digit. This is the first significant digit.</li>
 <li>Count the required number of significant digits from left to right.</li>
-<li>Look at the next digit: if it is 5 or greater, increase the last kept digit by one; otherwise leave it unchanged.</li>
+<li>For a halfway tie, this calculator uses round-half-up (ties away from zero). Some courses use round-half-to-even instead, so follow the convention required by your class or lab.</li>
 <li>Use decimal places or scientific notation to make the final precision unambiguous.</li>
 </ol>
 <p>For example, 0.004567 rounded to 3 significant figures is 0.00457. The leading zeros locate the decimal point; they do not count as significant digits.</p>
 <h3>Significant figures in addition and subtraction</h3>
-<p>For addition and subtraction, the result is limited by the input with the fewest decimal places. For example, 12.11 + 18.0 = 30.11, which is reported as 30.1 because 18.0 is precise only to the tenths place.</p>
+<p>For addition and subtraction, the result is limited by the input with the fewest decimal places. For example, 12.11 + 18.0 = 30.11, which is reported as 30.1 because 18.0 is precise only to the tenths place. A close subtraction such as 100.0 − 99.9 is still reported as 0.1 to the tenths place, with a separate caution: a small difference between similar measurements can be sensitive to their uncertainty. Significant-figure notation alone does not calculate that uncertainty.</p>
 <h3>Significant figures in multiplication and division</h3>
 <p>For multiplication and division, report the result with the same number of significant figures as the input with the fewest significant figures. For example, 2.50 × 4.0 = 10.0 before rounding, so the reported result is 1.0 × 10¹ (2 significant figures), which makes the precision clear.</p>
 <h3>Zeros and scientific notation</h3>
@@ -248,6 +248,9 @@
 <p>For an antilogarithm, antilog(x), or natural exponential, exp(x), the result uses as many significant figures as the exponent has decimal places. For example, antilog(2.00) is 1.0 × 10² (2 significant figures), while exp(1.20) is 3.3 (2 significant figures). If the exponent has no decimal places, the result precision is not established and the calculator asks for review.</p>
 <h3>Significant figures in powers</h3>
 <p>For a power such as 2.00³, the reported result uses the number of significant figures in the base: 2.00³ = 8.00 (3 significant figures). The written precision of the exponent does not limit the result under this classroom rule; an ambiguous base still needs scientific notation or review.</p>
+<h3>Rounding conventions and measurement uncertainty</h3>
+<p>This calculator uses round-half-up for exact halfway cases so its result is consistent across modes. Some scientific references use round-half-to-even to reduce systematic rounding bias. Check your course or laboratory instructions when a tie case matters. A cancellation caution does not replace uncertainty propagation: a formal uncertainty calculation needs uncertainty information for the input measurements.</p>
+<p>For further study, read <a href="https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision" target="_blank" rel="noopener noreferrer">OpenStax: Measurement Uncertainty, Accuracy and Precision</a> and <a href="https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty" target="_blank" rel="noopener noreferrer">NIST Technical Note 1297: Combined Standard Uncertainty</a>.</p>
 <h3>How to mark counted or defined values as exact</h3>
 <p>By default, every entered number is treated as a measured value. To mark a counted quantity or defined value as exact, wrap that single numeric input in exact(x). For example, 15.23 × exact(3.600) is reported as 54.83 because the measured 15.23 sets the four-significant-figure limit. The exact(x) wrapper accepts one numeric literal, not a calculated expression. Do not mark a measured value as exact.</p>
 </section>
@@ -256,7 +259,7 @@
 <div class="faq"><button type="button"><span>How do logarithms affect significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer">For log(x) and ln(x), the number of decimal places in the result equals the number of significant figures in the positive input. For example, log(2.00) is reported as 0.301.</div></div>
 <div class="faq"><button type="button"><span>How are antilogarithms and exponentials rounded?</span><span class="faq-icon">+</span></button><div class="faq-answer">For antilog(x) and exp(x), the result uses as many significant figures as the exponent has decimal places. An exponent such as 2.00 gives a two-significant-figure result.</div></div>
 <div class="faq"><button type="button"><span>How are powers rounded to significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer">The result of a power is rounded using the significant figures in its base. For example, 2.00 raised to the third power is reported as 8.00.</div></div>
-<div class="faq"><button type="button"><span>How do I mark an exact counted value?</span><span class="faq-icon">+</span></button><div class="faq-answer">Wrap the individual counted or defined numeric input in exact(x), such as exact(3.600). Plain numeric inputs are treated as measured by default, and exact() accepts one numeric literal rather than a calculation.</div></div>
+<div class="faq"><button type="button"><span>What rounding method does this calculator use?</span><span class="faq-icon">+</span></button><div class="faq-answer">It uses round-half-up for exact halfway cases. Some scientific courses use round-half-to-even, so follow the rule specified by your instructor or laboratory.</div></div><div class="faq"><button type="button"><span>Why does 100.0 − 99.9 show a caution?</span><span class="faq-icon">+</span></button><div class="faq-answer">The classroom addition/subtraction rule reports 0.1 to the tenths place. Because the two measured values are close, the relative uncertainty may be important. Significant figures alone cannot calculate that uncertainty; the calculator displays the classroom answer and a caution instead of pretending to know an uncertainty interval.</div></div><div class="faq"><button type="button"><span>How do I mark an exact counted value?</span><span class="faq-icon">+</span></button><div class="faq-answer">Wrap the individual counted or defined numeric input in exact(x), such as exact(3.600). Plain numeric inputs are treated as measured by default, and exact() accepts one numeric literal rather than a calculation.</div></div>
 <div class="faq"><button type="button"><span>Can the calculator solve multi-step expressions?</span><span class="faq-icon">+</span></button><div class="faq-answer">Yes. Expression mode supports parentheses, powers, addition, subtraction, multiplication, division, log, ln, antilog and exp. It keeps guard digits during intermediate steps and reports the result using the propagated classroom precision rule.</div></div>
 </section>
 
@@ -626,6 +629,15 @@ function runExpression(){
   }else{
    resultValue.textContent=result.reportedValue;resultSub.textContent=result.reportRule;
    resultSub.style.color='';resultSub.style.fontWeight='';
+   if(result.cancellationWarnings.length){
+    const hasExactZero=result.cancellationWarnings.some(item=>item.cancellation==='exact-zero-central-value');
+    warning.textContent=hasExactZero
+     ?'A subtraction step produced a zero central difference. The displayed answer follows the classroom decimal-place rule; the entered digits do not quantify measurement uncertainty.'
+     :'A subtraction step produced a small difference relative to the reported decimal place. The displayed answer follows the classroom rule, but the inputs do not quantify relative measurement uncertainty.';
+    warning.hidden=false;
+   }else{
+    warning.textContent='';warning.hidden=true;
+   }
    lastResultText=result.reportedValue;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';renderResultFormats(result.reportedValue);
    addResultHistoryEntry({mode:'expression',input:source,target:expressionTargetInput.value,value:result.reportedValue,precision:sigCount.textContent});
   }

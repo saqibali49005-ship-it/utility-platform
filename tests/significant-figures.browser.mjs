@@ -152,6 +152,20 @@ try {
     assert.equal(await page.locator('#copyResultBtn').isVisible(), true);
   });
 
+  await check('Cancellation-sensitive subtraction reports its classroom answer with a separate uncertainty caution', async () => {
+    await page.locator('[data-mode="expression"]').click();
+    await page.locator('#expressionInput').fill('100.0 - 99.9');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '0.1');
+    assert.match(await page.locator('#expressionTraceWarning').innerText(), /do not quantify relative measurement uncertainty/i);
+    assert.equal(await page.locator('#copyResultBtn').isVisible(), true);
+
+    await page.locator('#expressionInput').fill('100.0 - 100.0');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '0.0');
+    assert.match(await page.locator('#expressionTraceWarning').innerText(), /zero central difference/i);
+  });
+
   await check('Expression target only reduces the propagated significant-figure precision', async () => {
     await page.locator('[data-mode="expression"]').click();
     const target = page.locator('#expressionTargetInput');

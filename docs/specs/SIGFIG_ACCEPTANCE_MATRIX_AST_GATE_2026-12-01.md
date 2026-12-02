@@ -444,3 +444,27 @@ Wolfram Language was run with exact rational operands, avoiding machine-float re
 - Regression cases: `2.50 × 4.0` → decimal `10 (2 s.f.)`, scientific `1.0 × 10^1`, E `1.0E+1`; `12.13 + 1.72 × 3.4` → decimal `18.0`, scientific `1.80 × 10^1`, E `1.80E+1`; `0.004560` → decimal `0.004560`, scientific `4.560 × 10^-3`, E `4.560E-3`; ambiguous `1200` and `log(100)` remain format-hidden.
 - Responsive result-format grid uses three columns when space permits and stacks at widths up to 520px. All output values remain text nodes.
 - Manual mobile/desktop visual review and exact-head browser-suite execution are required before sign-off. Do not infer a new Google ranking or competitor parity percentage from feature presence alone.
+
+
+## 22. Classroom cancellation reporting decision (2026-12-03)
+
+This decision supersedes the earlier prototype notes that treated every cancellation warning as a blocking `review-required` outcome (including the notes in sections 18–20 and the cancellation fixtures from 1 December).
+
+- **Standard classroom result remains reportable.** For addition and subtraction, the result is reported to the least precise input decimal place. Therefore `100.0 - 99.9` reports `0.1`, and `100.0 - 100.0` reports `0.0` under the page's documented zero convention.
+- **Cancellation is shown as a separate caution.** The expression trace still identifies `cancellation-sensitive` and `exact-zero-central-value` nodes. The UI reports the classroom answer and explains that a small difference between similar measurements may have important relative uncertainty.
+- **Do not invent an uncertainty interval.** The calculator does not receive standard uncertainties, covariance or a measurement model. Significant-figure notation alone cannot calculate formal uncertainty. NIST TN 1297 describes combined standard uncertainty from individual standard uncertainties and covariances; the current tool does not claim to perform that calculation: https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty
+- **Ambiguity remains blocking.** Unmarked integer trailing zeros (for example `1200`), ambiguous precision bounds and unresolved mixed bounds remain `review-required`. An optional target must not bypass those gates.
+- **Guard digits remain.** Intermediate calculations retain internal precision and the classroom report is rounded at the final step using the page's declared HALF_UP convention.
+- **Rounding convention disclosure.** The competitor calculator pages reviewed for this checkpoint (Omni and Pearson) state HALF_UP; SigFigCalculator states that it does not apply the even rule. OpenStax Chemistry 2e documents ties-to-even for exact ties. ZemTools explicitly declares its current HALF_UP convention and tells users to follow course or laboratory instructions when conventions differ: https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision
+
+### Acceptance fixtures after this decision
+
+| Input | Reported result | Precision status | Caution |
+|---|---:|---|---|
+| `100.0 - 99.9` | `0.1` | `place-bound-only` | cancellation-sensitive |
+| `(100.0 - 99.9) * 2.50` | `0.3` | `reportable-classroom-bound` | cancellation-sensitive in prior step |
+| `100.0 - 100.0` | `0.0` | `place-bound-only` | exact-zero central difference |
+| `1200 * 2.0` | no final value | `review-required` | ambiguous measured integer precision |
+| `log(100)` | no final value | `review-required` | ambiguous measured integer precision |
+
+This code change is staged on PR #144 and remains subject to exact-head CI, Preview regression and visual QA. It does not authorize merge or production deployment.
