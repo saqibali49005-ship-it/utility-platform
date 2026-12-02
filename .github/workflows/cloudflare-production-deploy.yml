@@ -233,6 +233,75 @@ jobs:
           if-no-files-found: warn
           retention-days: 5
 
+      - name: Set up Java for Nu HTML Checker
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Cache Nu HTML Checker distribution
+        id: vnu-cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/zemtools-vnu/vnu.jar
+          key: zemtools-nu-html-checker-latest-sha256-b9f00d0500e39e7550c527aa650f4486635d1e4f511b41a04c06b03b82e49dc4
+
+      - name: Install and verify Nu HTML Checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.cache/zemtools-vnu"
+          jar="$HOME/.cache/zemtools-vnu/vnu.jar"
+          if [ ! -f "$jar" ]; then
+            curl --fail --location --silent --show-error \
+              https://github.com/validator/validator/releases/download/latest/vnu.jar \
+              --output "$jar"
+          fi
+          echo "b9f00d0500e39e7550c527aa650f4486635d1e4f511b41a04c06b03b82e49dc4  $jar" | sha256sum --check
+          java -version
+
+      - name: Run Nu HTML Checker against isolated Preview (report only)
+        shell: bash
+        env:
+          PREVIEW_URL: ${{ env.PREVIEW_URL }}
+        run: |
+          set -uo pipefail
+          jar="$HOME/.cache/zemtools-vnu/vnu.jar"
+          report="$RUNNER_TEMP/nu-html-checker-report.txt"
+          set +e
+          timeout --signal=TERM --kill-after=10s 240s java -jar "$jar" --errors-only \
+            "$PREVIEW_URL/" \
+            "$PREVIEW_URL/calculator/" \
+            "$PREVIEW_URL/wire-size-calculator/" \
+            "$PREVIEW_URL/time-calculator/" \
+            "$PREVIEW_URL/business-hours-calculator/" > "$report" 2>&1
+          status=$?
+          set -e
+          {
+            echo "### Nu HTML Checker — isolated preview"
+            echo "- Checker release: upstream latest (SHA-256 verified)"
+            echo "- Routes checked: homepage, Significant Figures, Wire Size, Time and Business Hours"
+            echo "- Exit code: $status"
+            if [ "$status" -eq 0 ]; then
+              echo "- Result: no HTML errors reported by the checker."
+            else
+              echo "- Result: checker reported HTML findings or a runtime/timeout issue; inspect the attached log."
+            fi
+            echo "- Mode: report-only; no production or release gate."
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat "$report"
+          echo "Nu HTML Checker exit code: $status (report-only)"
+
+      - name: Upload Nu HTML Checker report
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: nu-html-checker-report-pr-${{ github.event.pull_request.number }}
+          path: ${{ runner.temp }}/nu-html-checker-report.txt
+          if-no-files-found: warn
+          retention-days: 5
+
+
       - name: Save preview browser failure report
         if: failure()
         uses: actions/upload-artifact@v7.0.2

@@ -6179,3 +6179,13 @@ User approved continuing the previously agreed full-history consolidation with �
 - The axe-core v4.14.1 package version and MPL-2.0 license were checked against its npm package listing on 2026-12-02. No Axe paid product or external SaaS is being added.
 - Exact branch at the time of this entry: `experiment/lighthouse-ci-preview-report-2026-12-02`, parent head `36bce2de83c4b4a1cb8293b31a11798761150797`. New commit CI validation is pending; do not mark axe installation/run verified until the PR's exact-head Cloudflare and Foundation workflows complete successfully.
 - No merge, production deployment, DNS/Cloudflare production configuration, live site content, or locked calculator source files changed. PR #148 remains draft/open/unmerged.
+
+
+## 2026-12-02 — Nu HTML Checker setup (validation pending)
+
+- Current toolchain status at PR head `34fa3ae4e255f59fc3fb644b6793741f24ea23a2`: Playwright `1.56.1` browser suites passed in Foundation Check #2002 and Cloudflare Preview #1238; Lighthouse CI `0.16.1` report-only job passed in Cloudflare Preview #1238; axe-core `4.14.1` mobile scan completed in that same Preview job.
+- axe-core scanned five isolated-preview routes: homepage, Significant Figures, Wire Size, Time and Business Hours, at 412×823 mobile viewport. It recorded 9 violation rules / 65 affected nodes and 10 needs-review rules. Per-route violation counts: homepage 1 rule / 1 node; Significant Figures 2 / 2; Wire Size 2 / 8; Time 2 / 3; Business Hours 2 / 51. These are diagnostic findings, not a conformance certificate; no page source was changed.
+- Added Nu HTML Checker using the upstream official `latest` release, `vnu.jar`, whose published release asset SHA-256 was checked as `b9f00d0500e39e7550c527aa650f4486635d1e4f511b41a04c06b03b82e49dc4` (release published 2026-11-28). Runtime uses Java 21; the checker distribution is cached by hash and reverified on every run.
+- Nu HTML Checker is scoped to the same five isolated PR-preview URLs. Its first run is report-only, with a short-retention Actions artifact; HTML findings do not block this validation PR. A failed download/checksum/Java setup must not be described as a successful checker run.
+- No package manifest or lockfile is created. axe-core and Playwright remain ephemeral test-runner dependencies; the Nu checker is stored in the runner cache, not committed into the site.
+- Validation of the Nu step is pending the next exact-head CI run. PR #148 remains draft/open/unmerged. Production deploy remains impossible through the PR event; live site, DNS, Cloudflare production configuration and locked calculator source remain untouched.
