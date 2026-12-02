@@ -105,7 +105,7 @@ try {
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#resultValue').innerText(), '18.0');
     assert.equal(await page.locator('#fullPrecision').innerText(), '17.978');
-    assert.equal(await page.locator('#sigCount').innerText(), '1 decimal place');
+    assert.equal(await page.locator('#sigCount').innerText(), '1 decimal place (3 significant figures)');
     assert.equal(await page.locator('#expressionTrace').isVisible(), true);
     const trace = await page.locator('#expressionTraceList').innerText();
     assert.match(trace, /5\.848/);
@@ -125,7 +125,7 @@ try {
     await page.locator('#expressionInput').fill('3.14 ÷ 7.58 − 3.15');
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#resultValue').innerText(), '-2.74');
-    assert.equal(await page.locator('#sigCount').innerText(), '3 significant figures');
+    assert.equal(await page.locator('#sigCount').innerText(), '2 decimal places (3 significant figures)');
   });
 
   await check('Expression examples activate and calculate the selected expression', async () => {
