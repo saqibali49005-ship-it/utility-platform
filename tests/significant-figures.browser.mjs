@@ -60,7 +60,7 @@ try {
     await page.waitForFunction(() => window.__zemCopiedResult === '30.1');
     assert.equal(await page.locator('#resultCopyStatus').innerText(), 'Result copied.');
 
-    await page.locator('#numberInput').fill('not-a-number');
+    await page.locator('#addInput').fill('not-a-number + 2.0');
     await page.locator('#calculateBtn').click();
     assert.equal(await copyButton.isVisible(), false);
   });
