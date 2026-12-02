@@ -6482,3 +6482,26 @@ All four workflows were attached to exact PR head `5bd4bbbaf546cf906310812248063
 - Staged implementation commits: workflow gate `ceb139d13c49b06bdea11811426f4c63274590f2`; precision guide `398c853f20d49f85ceee86142d9269862124bc78`; rule-table browser test `135a6fc91128b6965ccb15a0b09c4392611a14f7`; workflow test wiring `07c6b2f901c485ae265a16df74269e761c0a8718`; policy test `c7a1584afa57230e62d7258ac977d0ead68bf177`.
 - This branch deliberately targets the existing Significant Figures feature branch as a stacked/draft change rather than targeting `main`. The workflows are filtered to PRs targeting `main`; therefore this staging PR should not automatically create a Preview. After explicit review/approval and eventual integration into PR #144, its synchronize event is not a Preview request under the new guard. The explicit `preview-requested` label is the only Preview trigger.
 - Validation status: source and workflow conditions reviewed; full CI/static/HTML/Playwright validation still PENDING. Do not claim the workflow fix or responsive content table fully validated until a safe test path runs. No Preview was initiated, no PR was merged, and no production/main/live/DNS/Cloudflare production settings or locked calculators were changed.
+
+
+## 3 December 2026 — PR #149 independent review and parent-head CI closure
+
+- PR #149 remains a stacked draft targeting `experiment/sigfig-acceptance-matrix-2026-12-01`, not main. Branch: `experiment/sigfig-preview-opt-in-rule-reference-2026-12-03`. Latest staged browser assertion correction commit at this note: `d540808b4f64e2d182a7fa594b1fbd0119f928ec`. Five changed paths remain in scope.
+- Independent review found an over-escaped regex in the new rule-reference browser test; this was corrected to normalize rendered line breaks/tabs using string `replaceAll`. A subsequent review found a stale expected phrase after the content was improved; the test now expects the exact table wording “round once at the end”. Do not treat the new test as executed until CI runs.
+- Improved the content from descriptive summaries to explicit, original classroom-rule expressions:
+  - `dp(result) = min(dp(measured terms))`
+  - `sf(result) = min(sf(measured factors))`
+  - `dp(log(x)) = sf(x)` and `dp(ln(x)) = sf(x)`
+  - `sf(10^x) = dp(x)` and `sf(e^x) = dp(x)`
+  - `sf(a^b) = sf(a)` under the calculator's clearly named convention.
+  - Exact-value, guard-digit/final-rounding and HALF_UP/ties-to-even rows remain included. The guide defines dp/sf notation and states these are the calculator's conventions, not universal course/lab requirements.
+- Static branch audit confirms: eight semantic table rows; all formula examples appear in source; `preview-requested` label guard occurs exactly twice (selector and Preview job); production guard remains unchanged; the policy test is wired into `validate-config`; the browser test covers 320px and checks document/table width; the Project Log staging note is present. This is read-only source inspection, not CI execution.
+- PR #149 has no workflow runs because its base is the non-main feature branch; GitHub Actions workflows filtered to `branches: [main]` do not match that base. Automated validation remains pending until the stacked change is integrated into PR #144 or an approved CI-capable route is established.
+- The earlier exact head of PR #144, `3eebe15456a88d3a2037152cac9cf74ef7cee859`, has now completed all prior validation:
+  - Significant Figures isolated #161 SUCCESS, 59/59.
+  - Expression prototype #175 SUCCESS.
+  - Foundation Check #2014 SUCCESS; 15/15 selected calculator tests passed, 0 failed; Significant Figures included 59/59; sitewide/navigation, text/developer, engine and calculator lanes all succeeded.
+  - Cloudflare Preview #1250 SUCCESS; 33/33 selected Preview browser tests passed, 0 failed; production `deploy` job SKIPPED.
+  These checks validate the older PR #144 head, **not** new PR #149 changes.
+- PR #149 review is complete at source level, but draft integration is not approved. No merge into PR #144, no parent branch update, no ready-for-review transition, no Preview request or visual sign-off, no production deployment, main/live/DNS/Cloudflare production settings or locked calculator changes.
+- Next safe gate: wait for user approval before integrating PR #149 into PR #144's feature branch. After that synchronization, run exact-head isolated/Foundation/Preview regression; the new Preview label guard should suppress the Preview job unless `preview-requested` is explicitly applied. Manual visual QA remains pending and requires the user's Preview request.
