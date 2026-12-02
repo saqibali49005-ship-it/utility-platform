@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const Decimal = require('../vendor/decimal-10.6.0.js');
+const HighPrecisionDecimal = Decimal.clone({ precision: 210, rounding: Decimal.ROUND_HALF_UP });
 const parser = require('../significant-figures-expression-engine.js');
 
 for (const [expression, expected] of [
@@ -37,8 +38,8 @@ assert.throws(() => parser.parseExpressionToSafeAst('1e1001 + 1'), /exponent mag
 assert.throws(() => parser.parseExpressionToSafeAst(Array(34).fill('1').join('+')), /too many operands/i);
 assert.throws(() => parser.parseExpressionToSafeAst('('.repeat(17) + '1' + ')'.repeat(17)), /deeply/i);
 assert.equal(parser.calculateRawExpression('log(100.0)', Decimal).rawValue, '2');
-assert.equal(parser.calculateRawExpression('log(2.00)', Decimal).rawValue, new Decimal(2).log().toString());
-assert.equal(parser.calculateRawExpression('ln(5.00)', Decimal).rawValue, new Decimal(5).ln().toString());
+assert.equal(parser.calculateRawExpression('log(2.00)', Decimal).rawValue, new HighPrecisionDecimal(2).log().toString());
+assert.equal(parser.calculateRawExpression('ln(5.00)', Decimal).rawValue, new HighPrecisionDecimal(5).ln().toString());
 assert.equal(parser.calculateWithClassroomPrecision('log(2.00)', Decimal).reportedValue, '0.301');
 assert.equal(parser.calculateWithClassroomPrecision('ln(5.00)', Decimal).reportedValue, '1.609');
 assert.equal(parser.calculateWithClassroomPrecision('log(1.00)', Decimal).reportedValue, '0.000');
