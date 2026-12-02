@@ -38,6 +38,12 @@
 .sigfig-summary{font-size:13px;color:#344054;margin:8px 0}
 .sigfig-warning{padding:10px 12px;border-radius:8px;background:#fffbeb;color:#92400e;font-weight:650;font-size:13px;margin:10px 0}
 .sigfig-steps{padding-left:22px;margin:10px 0;color:#344054;font-size:14px}
+.sigfig-tool .example-button{display:block;width:100%;margin:0;padding:12px;text-align:left;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#152238;font:inherit;line-height:1.5;cursor:pointer;transition:border-color .15s,background-color .15s}
+.sigfig-tool .example-button:hover{border-color:#2563eb;background:#eff6ff}
+.sigfig-tool .example-button:focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:2px}
+.sigfig-tool .result-copy-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 14px}
+.sigfig-tool .result-copy-status{margin:4px 0 0;font-size:12px;min-height:1em}
+.sigfig-tool #copyResultBtn[hidden]{display:none!important}
 @media(max-width:480px){.sigfig-digit-row{gap:4px}.sigfig-digit-token{min-width:25px;padding:6px 3px;font-size:16px}.sigfig-digit-token::after{font-size:8px}}
 .sigfig-tool .hidden{display:none!important}
 
@@ -74,7 +80,7 @@
 <div id="addMode" class="hidden"><div class="field"><label for="addInput">Expression</label><input id="addInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 12.11 + 18.0"><div class="hint">Example: 12.11 + 18.0 or 25.6 - 3.21</div></div></div>
 <div id="multiplyMode" class="hidden"><div class="field"><label for="multiplyInput">Expression</label><input id="multiplyInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 2.50 × 4.0"><div class="hint">Use ×, *, ÷ or /. Scientific notation is supported.</div></div></div>
 <button id="calculateBtn" class="primary" type="button">▦ &nbsp; Calculate &nbsp; →</button></article>
-<aside class="card result-card" aria-live="polite"><h2>▥ &nbsp; Result</h2><div id="resultMain" class="result-main"><div class="result-label">Result</div><div id="resultValue" class="result-value">—</div><div id="resultSub" class="result-sub">Enter a value and calculate.</div></div><div class="stats"><div class="stat"><div class="stat-icon">▤</div><strong id="fullPrecisionLabel">Full Precision (Reference)</strong><span id="fullPrecision">—</span></div><div class="stat"><div class="stat-icon">◎</div><strong>Significant Figures in Result</strong><span id="sigCount">—</span></div></div></aside>
+<aside class="card result-card" aria-live="polite"><h2>▥ &nbsp; Result</h2><div id="resultMain" class="result-main"><div class="result-label">Result</div><div id="resultValue" class="result-value">—</div><div id="resultSub" class="result-sub">Enter a value and calculate.</div></div><div class="result-copy-actions"><button id="copyResultBtn" class="secondary" type="button" hidden disabled>Copy result</button><span id="resultCopyStatus" class="sigfig-summary result-copy-status" role="status" aria-live="polite"></span></div><div class="stats"><div class="stat"><div class="stat-icon">▤</div><strong id="fullPrecisionLabel">Full Precision (Reference)</strong><span id="fullPrecision">—</span></div><div class="stat"><div class="stat-icon">◎</div><strong>Significant Figures in Result</strong><span id="sigCount">—</span></div></div></aside>
 <section id="batchResults" class="sigfig-explanation" aria-labelledby="batchResultsTitle" hidden>
 <h3 id="batchResultsTitle">Batch analysis results</h3>
 <p id="batchSummary" class="sigfig-summary" aria-live="polite"></p>
@@ -97,7 +103,7 @@
 <ol id="calculationStepList" class="sigfig-steps"></ol>
 </section>
 </section>
-<section class="support-grid"><article class="card"><h2>What are Significant Figures?</h2><p>Significant figures are the digits in a number that communicate meaningful measurement precision. They help show how precisely a value is known.</p></article><article class="card"><h2>Rules Summary</h2><ul><li>For addition and subtraction, round to the least precise decimal place.</li><li>For multiplication and division, round to the fewest significant figures.</li><li>Non-zero digits and interior zeros are significant.</li><li>Leading zeros are not significant.</li><li>Trailing decimal zeros are significant; whole-number trailing zeros can be ambiguous without notation.</li></ul></article><article class="card"><h2>Examples</h2><div class="examples"><div class="example">12.3 + 4.56 = 16.9&nbsp; (3 s.f.)</div><div class="example">5.2 × 3.1 = 16&nbsp; (2 s.f.)</div><div class="example">100.0 ÷ 3.00 = 33.3&nbsp; (3 s.f.)</div><div class="example">0.00450 × 2.0 = 0.0090&nbsp; (2 s.f.)</div></div></article></section>
+<section class="support-grid"><article class="card"><h2>What are Significant Figures?</h2><p>Significant figures are the digits in a number that communicate meaningful measurement precision. They help show how precisely a value is known.</p></article><article class="card"><h2>Rules Summary</h2><ul><li>For addition and subtraction, round to the least precise decimal place.</li><li>For multiplication and division, round to the fewest significant figures.</li><li>Non-zero digits and interior zeros are significant.</li><li>Leading zeros are not significant.</li><li>Trailing decimal zeros are significant; whole-number trailing zeros can be ambiguous without notation.</li></ul></article><article class="card"><h2>Examples</h2><p class="sigfig-summary">Select an example to load it into the calculator and calculate it.</p><div class="examples"><button class="example example-button" type="button" data-worked-mode="add" data-worked-expression="12.3 + 4.56" aria-label="Try addition example: 12.3 plus 4.56">12.3 + 4.56 = 16.9&nbsp; (3 s.f.)</button><button class="example example-button" type="button" data-worked-mode="multiply" data-worked-expression="5.2 × 3.1" aria-label="Try multiplication example: 5.2 times 3.1">5.2 × 3.1 = 16&nbsp; (2 s.f.)</button><button class="example example-button" type="button" data-worked-mode="multiply" data-worked-expression="100.0 ÷ 3.00" aria-label="Try division example: 100.0 divided by 3.00">100.0 ÷ 3.00 = 33.3&nbsp; (3 s.f.)</button><button class="example example-button" type="button" data-worked-mode="multiply" data-worked-expression="0.00450 × 2.0" aria-label="Try multiplication example: 0.00450 times 2.0">0.00450 × 2.0 = 0.0090&nbsp; (2 s.f.)</button></div></article></section>
 
 
 <section class="card sigfig-guide">
@@ -141,11 +147,12 @@ const modeButtons=[...document.querySelectorAll('.mode-btn')];
 const batchMode=document.getElementById('batchMode'),batchInput=document.getElementById('batchInput'),batchTargetInput=document.getElementById('batchTargetInput');
 const batchResults=document.getElementById('batchResults'),batchResultRows=document.getElementById('batchResultRows');
 const copyBatchResults=document.getElementById('copyBatchResults'),batchCopyStatus=document.getElementById('batchCopyStatus');
+const copyResultBtn=document.getElementById('copyResultBtn'),resultCopyStatus=document.getElementById('resultCopyStatus');
 
 const singleMode=document.getElementById('singleMode'),addMode=document.getElementById('addMode'),multiplyMode=document.getElementById('multiplyMode'),targetField=document.getElementById('targetField');
 const numberInput=document.getElementById('numberInput'),targetInput=document.getElementById('targetInput'),addInput=document.getElementById('addInput'),multiplyInput=document.getElementById('multiplyInput');
 const calculateBtn=document.getElementById('calculateBtn'),clearBtn=document.getElementById('clearBtn'),resultValue=document.getElementById('resultValue'),resultSub=document.getElementById('resultSub'),fullPrecision=document.getElementById('fullPrecision'),fullPrecisionLabel=document.getElementById('fullPrecisionLabel'),sigCount=document.getElementById('sigCount');
-let mode='count';
+let mode='count',lastResultText='';
 function clearExplanation(){
  const digitPanel=document.getElementById('digitBreakdown');
  const stepPanel=document.getElementById('calculationSteps');
@@ -187,7 +194,8 @@ function renderCalculationSteps(result){
  result.explanation.steps.forEach(step=>{const item=document.createElement('li');item.textContent=step;list.appendChild(item);});
  document.getElementById('calculationSteps').hidden=false;
 }
-function resetResult(){clearExplanation();resultValue.textContent='—';resultSub.textContent='Enter a value and calculate.';resultSub.style.color='';resultSub.style.fontWeight='';fullPrecisionLabel.textContent='Full Precision (Reference)';fullPrecision.textContent='—';sigCount.textContent='—';}
+function resetCopyResult(){lastResultText='';copyResultBtn.hidden=true;copyResultBtn.disabled=true;resultCopyStatus.textContent='';}
+function resetResult(){clearExplanation();resetCopyResult();resultValue.textContent='—';resultSub.textContent='Enter a value and calculate.';resultSub.style.color='';resultSub.style.fontWeight='';fullPrecisionLabel.textContent='Full Precision (Reference)';fullPrecision.textContent='—';sigCount.textContent='—';}
 function setMode(next){mode=next;modeButtons.forEach(button=>{const active=button.dataset.mode===next;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));});singleMode.classList.toggle('hidden',!(next==='count'||next==='round'));targetField.classList.toggle('hidden',next!=='round');addMode.classList.toggle('hidden',next!=='add');multiplyMode.classList.toggle('hidden',next!=='multiply');batchMode.classList.toggle('hidden',next!=='batch');batchResults.hidden=true;resetResult();}
 function applyBatchResponsiveLayout(){
  const compact=window.matchMedia('(max-width: 480px)').matches;
@@ -258,7 +266,7 @@ function renderBatchResults(result){
 }
 window.addEventListener('resize',applyBatchResponsiveLayout);
 function runBatch(){
- clearExplanation();
+ clearExplanation();resetCopyResult();
  try{
   const result=engine.analyzeBatch(batchInput.value,batchTargetInput.value);
   renderBatchResults(result);
@@ -279,12 +287,13 @@ function runBatch(){
 function summaryText(summary){return summary.validCount+' valid measurements across '+summary.totalLines+' lines.';}
 function doCalc(){
  if(mode==='batch'){runBatch();return;}
- clearExplanation();
+ clearExplanation();resetCopyResult();
  const expression=mode==='add'?addInput.value:multiplyInput.value;
  const rawInput=mode==='add'||mode==='multiply'?null:numberInput.value;
  const result=engine.calculate(mode,{number:numberInput.value,target:targetInput.value,expression});
  if(!result.ok){resultValue.textContent='—';resultSub.textContent=result.error;resultSub.style.color='#b42318';resultSub.style.fontWeight='800';fullPrecisionLabel.textContent='Full Precision (Reference)';fullPrecision.textContent='—';sigCount.textContent='—';return;}
  resultValue.textContent=result.value;resultSub.textContent=result.subtitle;resultSub.style.color='';resultSub.style.fontWeight='';fullPrecisionLabel.textContent=result.fullPrecisionLabel||(mode==='count'?'Input as entered':mode==='round'?'Unrounded input value':'Full Precision (Reference)');fullPrecision.textContent=result.fullPrecision;sigCount.textContent=result.count;
+ lastResultText=result.value;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';
  if(rawInput!==null)renderDigitBreakdown(rawInput);
  renderCalculationSteps(result);
 }
@@ -296,7 +305,22 @@ copyBatchResults.addEventListener('click',()=>{
  const copied=fallbackCopy(text);
  batchCopyStatus.textContent=copied?'Batch results copied.':'Copy unavailable in this browser. Select and copy the table manually.';
 });
-function fallbackCopy(text){
+copyResultBtn.addEventListener('click',async()=>{
+  if(!lastResultText)return;
+  copyResultBtn.disabled=true;
+  resultCopyStatus.textContent='Copying result…';
+  let copied=false;
+  try{copied=await copyText(lastResultText);}catch(error){copied=false;}
+  resultCopyStatus.textContent=copied?'Result copied.':'Copy unavailable in this browser. Select the result and copy it manually.';
+  copyResultBtn.disabled=false;
+ });
+ async function copyText(text){
+  if(navigator.clipboard&&window.isSecureContext){
+   try{await navigator.clipboard.writeText(text);return true;}catch(error){}
+  }
+  return fallbackCopy(text);
+ }
+ function fallbackCopy(text){
  const area=document.createElement('textarea');
  area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.left='0';area.style.top='0';area.style.width='1px';area.style.height='1px';area.style.opacity='0';
  document.body.appendChild(area);area.focus();area.select();area.setSelectionRange(0,area.value.length);
@@ -304,7 +328,15 @@ function fallbackCopy(text){
  try{ok=document.execCommand('copy');}catch(error){ok=false;}
  area.remove();return ok;
 }
-modeButtons.forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));
+document.querySelectorAll('[data-worked-mode][data-worked-expression]').forEach(example=>example.addEventListener('click',()=>{
+  const next=example.dataset.workedMode,expression=example.dataset.workedExpression;
+  if(next==='add'){addInput.value=expression;}
+  else if(next==='multiply'){multiplyInput.value=expression;}
+  else{return;}
+  setMode(next);
+  doCalc();
+ }));
+ modeButtons.forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));
 calculateBtn.addEventListener('click',doCalc);
 clearBtn.addEventListener('click',()=>{[numberInput,targetInput,addInput,multiplyInput].forEach(input=>input.value='');resetResult();});
 [numberInput,targetInput,addInput,multiplyInput].forEach(input=>input.addEventListener('keydown',event=>{if(event.key==='Enter')doCalc();}));
