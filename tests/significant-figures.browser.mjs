@@ -148,6 +148,43 @@ try {
     assert.equal(await operands.nth(1).locator('.last-significant-digit').innerText(), '0');
   });
 
+  await check('Exponentiation respects power precedence and preserves the base significant figures', async () => {
+    await page.locator('#expressionInput').fill('2.00 ^ 3');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '8.00');
+    assert.match(await page.locator('#expressionTraceList').innerText(), /Exponentiation/);
+    await page.locator('#expressionInput').fill('2 ^ 3 ^ 2');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#fullPrecision').innerText(), '512');
+  });
+
+  await check('Antilogarithm and natural exponential use exponent decimal places as significant figures', async () => {
+    await page.locator('#expressionInput').fill('antilog(2.00)');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '1.0e+2');
+    assert.match(await page.locator('#expressionTraceList').innerText(), /Common antilogarithm/);
+    await page.locator('#expressionInput').fill('exp(1.20)');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '3.3');
+    assert.match(await page.locator('#expressionTraceList').innerText(), /Natural exponential/);
+  });
+
+  await check('Antilogarithm with no exponent decimal places requires review rather than invented precision', async () => {
+    await page.locator('#expressionInput').fill('antilog(2)');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), 'Review required');
+    assert.match(await page.locator('#expressionTraceWarning').innerText(), /ambiguous/i);
+  });
+
+  await check('Non-real powers and unsafe exponent magnitudes are rejected', async () => {
+    await page.locator('#expressionInput').fill('(-2.00) ^ 0.5');
+    await page.locator('#calculateBtn').click();
+    assert.match(await page.locator('#resultSub').innerText(), /negative base requires an integer exponent/i);
+    await page.locator('#expressionInput').fill('2 ^ 1001');
+    await page.locator('#calculateBtn').click();
+    assert.match(await page.locator('#resultSub').innerText(), /exponent magnitude cannot exceed 1000/i);
+  });
+
   await check('Expression mode respects parentheses and reverse precision propagation', async () => {
     await page.locator('#expressionInput').fill('(12.13 + 1.72) * 3.4');
     await page.locator('#calculateBtn').click();

@@ -193,3 +193,20 @@ assert.equal(parser.calculateWithClassroomPrecision('9.9e2 + 1.1e1', Decimal).re
 assert.equal(parser.calculateWithClassroomPrecision('1234 + 0', Decimal).reportedValue, '1234');
 assert.equal(parser.calculateWithClassroomPrecision('4.56 × 1.4', Decimal).reportedValue, '6.4');
 assert.equal(parser.calculateWithClassroomPrecision('100.0 ÷ 3.00', Decimal).reportedValue, '33.3');
+
+/* Power and inverse-log functions follow their named classroom precision rules. */
+assert.equal(parser.calculateRawExpression('2.00 ^ 3', Decimal).rawValue, '8');
+assert.equal(parser.calculateWithClassroomPrecision('2.00 ^ 3', Decimal).reportedValue, '8.00');
+assert.equal(parser.calculateWithClassroomPrecision('2.00 ^ 0.5', Decimal).reportedValue, '1.41');
+assert.equal(parser.calculateWithClassroomPrecision('2.00 ^ -2', Decimal).reportedValue, '0.250');
+assert.equal(parser.calculateRawExpression('2 ^ 3 ^ 2', Decimal).rawValue, '512');
+assert.equal(parser.calculateRawExpression('-2.00 ^ 2', Decimal).rawValue, '-4');
+assert.equal(parser.calculateWithClassroomPrecision('antilog(2.00)', Decimal).reportedValue, '1.0e+2');
+assert.equal(parser.calculateWithClassroomPrecision('antilog(1.49)', Decimal).reportedValue, '31');
+assert.equal(parser.calculateWithClassroomPrecision('antilog(-1.20)', Decimal).reportedValue, '0.063');
+assert.equal(parser.calculateWithClassroomPrecision('exp(1.20)', Decimal).reportedValue, '3.3');
+assert.equal(parser.calculateWithClassroomPrecision('antilog(2)', Decimal).precisionStatus, 'review-required');
+assert.throws(() => parser.calculateRawExpression('antilog(1001.0)', Decimal), /exponent magnitude cannot exceed 1000/i);
+assert.throws(() => parser.calculateRawExpression('2 ^ 1001', Decimal), /exponent magnitude cannot exceed 1000/i);
+assert.throws(() => parser.calculateRawExpression('(-2.00) ^ 0.5', Decimal), /negative base requires an integer exponent/i);
+assert.throws(() => parser.calculateRawExpression('0 ^ -1', Decimal), /zero cannot be raised to a negative power/i);
