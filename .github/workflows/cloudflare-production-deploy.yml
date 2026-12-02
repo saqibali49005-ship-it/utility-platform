@@ -3,7 +3,7 @@ name: Cloudflare Production Deploy
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
     inputs:
       confirm_production_deploy:
@@ -40,6 +40,7 @@ jobs:
         run: |
           node scripts/prepare-pages-preview.mjs --output-dir .pages-preview-dist
           node tests/prepare-pages-preview.test.mjs
+          node tests/cloudflare-preview-opt-in.test.mjs
           test -f .pages-preview-dist/index.html
           test ! -e .pages-preview-dist/docs
           test ! -e .pages-preview-dist/tests
@@ -49,7 +50,7 @@ jobs:
   select-preview-tests:
     name: Select preview browser regression scope
     needs: validate-config
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'preview-requested' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -104,7 +105,7 @@ jobs:
           NODE
   preview:
     needs: [validate-config, select-preview-tests]
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'preview-requested' && github.event.pull_request.head.repo.full_name == github.repository
     env:
       PREVIEW_URL: https://pr-${{ github.event.pull_request.number }}.zemtools-public-preview.pages.dev
       SELECTED_BROWSER_TESTS: ${{ needs.select-preview-tests.outputs.selected }}

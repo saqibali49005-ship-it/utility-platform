@@ -70,6 +70,48 @@ try {
     assert.match(faq, /How do I mark an exact counted value/i);
   });
 
+  await check('Precision rule reference covers all classroom modes and fits a narrow viewport', async () => {
+    const table = page.locator('#sigfigPrecisionRules');
+    assert.equal(await table.count(), 1);
+    assert.equal(await table.locator('tbody tr').count(), 8);
+    const rules = (await table.innerText()).replaceAll('\n', ' ').replaceAll('\t', ' ');
+
+    assert.match(rules, /Addition and subtraction/i);
+    assert.match(rules, /Multiplication and division/i);
+    assert.match(rules, /Logarithms/i);
+    assert.match(rules, /Antilogarithms and exponentials/i);
+    assert.match(rules, /Powers/i);
+    assert.ok(rules.includes('dp(result) = min(dp(measured terms))'));
+    assert.ok(rules.includes('sf(result) = min(sf(measured factors))'));
+    assert.ok(rules.includes('dp(log(x)) = sf(x)'));
+    assert.ok(rules.includes('dp(ln(x)) = sf(x)'));
+    assert.ok(rules.includes('sf(10^x) = dp(x)'));
+    assert.ok(rules.includes('sf(e^x) = dp(x)'));
+    assert.ok(rules.includes('sf(a^b) = sf(a)'));
+    assert.ok(rules.includes('exact(x)'));
+    assert.ok(rules.includes('guard digits'));
+    assert.ok(rules.includes('round once at the end'));
+    assert.ok(rules.includes('HALF_UP'));
+    assert.ok(rules.includes('ties-to-even'));
+
+    const guideText = (await page.locator('.sigfig-guide').innerText()).replaceAll('\n', ' ').replaceAll('\t', ' ');
+    assert.match(guideText, /dp means decimal places.*sf means significant figures/i);
+
+    await page.setViewportSize({ width: 320, height: 800 });
+    const layout = await page.evaluate(() => {
+      const wrap = document.querySelector('.sigfig-precision-table-wrap');
+      const tableElement = document.querySelector('#sigfigPrecisionRules');
+      return {
+        documentOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        tableWidth: tableElement.getBoundingClientRect().width,
+        wrapWidth: wrap.clientWidth
+      };
+    });
+    assert.equal(layout.documentOverflow, false);
+    assert.ok(layout.tableWidth <= layout.wrapWidth + 1, 'The precision table should wrap inside its mobile container');
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
   await check('Worked examples load their expressions and calculate by mouse or keyboard', async () => {
     const additionExample = page.locator('[data-worked-expression="12.3 + 4.56"]');
     assert.equal(await additionExample.evaluate(el => el.tagName), 'BUTTON');

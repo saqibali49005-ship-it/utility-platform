@@ -102,6 +102,16 @@
 }
 </style>
 
+<style id="sigfig-precision-reference-style">
+.sigfig-guide .sigfig-precision-table-wrap{max-width:100%;margin:12px 0 18px}
+.sigfig-guide .sigfig-precision-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px;line-height:1.5}
+.sigfig-guide .sigfig-precision-table caption{text-align:left;font-weight:750;margin:0 0 8px}
+.sigfig-guide .sigfig-precision-table th,.sigfig-guide .sigfig-precision-table td{padding:9px 10px;border:1px solid #dbe3ed;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+.sigfig-guide .sigfig-precision-table th:first-child{width:55%}
+.sigfig-guide .sigfig-precision-table th{font-weight:750;background:#f8fafc}
+.sigfig-guide .sigfig-precision-table code{white-space:normal;overflow-wrap:anywhere}
+.sigfig-guide .sigfig-precision-note{font-size:12px;line-height:1.5;color:#475569;margin:8px 0 0}
+</style>
 </head>
 <body class="tool-page sigfig-tool">
 <a class="skip-link" href="#main-content">Skip to calculator</a>
@@ -220,6 +230,24 @@
 <section class="card sigfig-guide">
 <h2>How to Use a Significant Figures Calculator</h2>
 <p>A significant figures calculator helps you count meaningful digits, round a number to a chosen precision, and apply measurement-precision rules to arithmetic. Enter the value as written, including its decimal point or scientific notation, so its intended precision is clear.</p>
+<h3>Significant-figure precision rules at a glance</h3>
+<div class="sigfig-precision-table-wrap">
+<table class="sigfig-precision-table" id="sigfigPrecisionRules">
+<caption>Quick reference to this calculator's classroom precision conventions</caption>
+<thead><tr><th scope="col">Operation</th><th scope="col">Rule and worked example</th></tr></thead>
+<tbody>
+<tr><th scope="row">Addition and subtraction</th><td><strong>Rule:</strong> <code>dp(result) = min(dp(measured terms))</code>. <strong>Example:</strong> <code>18.0 + 1.013 → 19.0</code></td></tr>
+<tr><th scope="row">Multiplication and division</th><td><strong>Rule:</strong> <code>sf(result) = min(sf(measured factors))</code>. <strong>Example:</strong> <code>4.56 × 1.4 → 6.4</code></td></tr>
+<tr><th scope="row">Logarithms: <code>log</code> and <code>ln</code></th><td><strong>Rule:</strong> <code>dp(log(x)) = sf(x)</code> and <code>dp(ln(x)) = sf(x)</code> for positive, unambiguous inputs. <strong>Example:</strong> <code>log(2.00) → 0.301</code></td></tr>
+<tr><th scope="row">Antilogarithms and exponentials</th><td><strong>Rule:</strong> <code>sf(10^x) = dp(x)</code> and <code>sf(e^x) = dp(x)</code>. <strong>Example:</strong> <code>antilog(2.00) → 1.0 × 10²</code></td></tr>
+<tr><th scope="row">Powers</th><td><strong>Rule:</strong> <code>sf(a^b) = sf(a)</code> under this calculator's stated classroom convention. <strong>Example:</strong> <code>2.00³ → 8.00</code></td></tr>
+<tr><th scope="row">Counted or defined exact values</th><td>An exact value is excluded from the limiting measured precision. Mark one numeric literal with <code>exact(x)</code>. <strong>Example:</strong> <code>15.23 × exact(3.600) → 54.83</code></td></tr>
+<tr><th scope="row">Multi-step expressions</th><td><strong>Rule:</strong> <code>reported result = round(raw result, propagated bound)</code>. Keep guard digits in intermediate steps and round once at the end. <strong>Example:</strong> <code>12.13 + 1.72 × 3.4 → 18.0</code></td></tr>
+<tr><th scope="row">Halfway rounding ties</th><td>This calculator uses HALF_UP. Some courses and laboratories require ties-to-even; use the convention specified for your work.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="sigfig-precision-note">Notation: <code>dp</code> means decimal places; <code>sf</code> means significant figures; <code>min</code> selects the least precision among measured inputs. These are the conventions used by this calculator, not a universal substitute for course or laboratory instructions. Ambiguous measured precision may require review rather than an assumed answer.</p>
 <h3>How to round to significant figures</h3>
 <ol>
 <li>Start at the first non-zero digit. This is the first significant digit.</li>
