@@ -6137,3 +6137,16 @@ User approved continuing the previously agreed full-history consolidation with â
 - Final validate diagnostic output is simplified to one safely quoted line per status.
 - Context7 GitHub Actions/Cloudflare Wrangler documentation consulted; Wolfram provided general component-testing guidance only. No quantitative reliability claim is made.
 - Exact-head verification is still pending. PR #137 must remain draft and unmerged until Foundation, Cloudflare preview and release controls are verified.
+
+
+## 2026-12-02 â€” Lighthouse CI preview diagnostic setup (PR #148)
+
+- User approved adding an automated, no-additional-software-credit Lighthouse diagnostic to the existing GitHub Actions workflow. This is not a ChatGPT plugin and does not require a Chrome extension or installation on the user's phone. The pinned Lighthouse CI CLI is installed only on the ephemeral GitHub Actions runner for the report job.
+- Added `lighthouserc.cjs` with a fail-closed URL guard: HTTPS only; exact `pr-<number>.zemtools-public-preview.pages.dev` hostname; no user credentials, custom port, query, fragment or non-root base path. Live domain and arbitrary URLs are rejected.
+- Audit scope: homepage, Significant Figures Calculator, Wire Size Calculator, Time Calculator and Business Hours Calculator. One mobile Lighthouse run per route (five audits total) is selected for the initial economical baseline instead of three repeats per route.
+- Initial warning-only baselines: Performance 80, Accessibility 90 and Best Practices 90. SEO category assertions are intentionally omitted because the isolated preview is marked noindex.
+- Reports are written to the job filesystem and uploaded only as a GitHub Actions artifact with five-day retention; no public temporary-storage upload or paid Lighthouse report server is configured.
+- The report job runs only after the isolated PR preview succeeds and is non-blocking (`continue-on-error`). Existing functional/browser regression tests remain the release authority.
+- PR #148 remains draft/open/unmerged on `experiment/lighthouse-ci-preview-report-2026-12-02`. No `main`, production deployment, DNS, Cloudflare production configuration, or locked calculator source files were changed. The three locked calculators are included only in read-only Lighthouse diagnostics.
+- Cost note: Lighthouse/Lighthouse CI itself has no separate credits; GitHub Actions runner consumption still counts against the repository/account's Actions usage allowance.
+- Validation at this checkpoint: preview URL deployment had succeeded and noindex safeguards passed on the earlier PR run. Foundation and preview browser validation were still in progress when this checkpoint was written; the revised head must be revalidated. No successful Lighthouse report is claimed yet.
