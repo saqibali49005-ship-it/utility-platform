@@ -51,7 +51,7 @@ assert.throws(() => parser.calculateRawExpression('ln(-1.00)', Decimal), /positi
 assert.throws(() => parser.calculateRawExpression('log(-10)', Decimal), /positive input/i);
 assert.throws(() => parser.calculateRawExpression('sqrt(4)', Decimal), /unsupported function/i);
 assert.throws(() => parser.calculateRawExpression('log 100', Decimal), /needs parentheses/i);
-assert.throws(() => parser.calculateRawExpression('log(1, 2)', Decimal), /missing closing parenthesis/i);
+assert.throws(() => parser.calculateRawExpression('log(1, 2)', Decimal), /unsupported character/i);
 assert.throws(() => parser.calculateRawExpression('2^3', Decimal), /unsupported character/i);
 assert.equal(parser.calculateRawExpression('1 + 2 * 3', Decimal).rawValue, '7');
 assert.equal(parser.calculateRawExpression('(1 + 2) * 3', Decimal).rawValue, '9');
