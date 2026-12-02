@@ -90,7 +90,7 @@ try {
     assert.ok(rules.includes('sf(a^b) = sf(a)'));
     assert.ok(rules.includes('exact(x)'));
     assert.ok(rules.includes('guard digits'));
-    assert.ok(rules.includes('round the final reported result once'));
+    assert.ok(rules.includes('round once at the end'));
     assert.ok(rules.includes('HALF_UP'));
     assert.ok(rules.includes('ties-to-even'));
 
