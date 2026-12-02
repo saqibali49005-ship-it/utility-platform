@@ -8,6 +8,9 @@ if (!configuredPreview) {
 const preview = new URL(configuredPreview);
 if (
   preview.protocol !== 'https:' ||
+  preview.username !== '' ||
+  preview.password !== '' ||
+  preview.port !== '' ||
   !/^pr-[0-9]+\.zemtools-public-preview\.pages\.dev$/.test(preview.hostname) ||
   preview.pathname !== '/' ||
   preview.search !== '' ||
