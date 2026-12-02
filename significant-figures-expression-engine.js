@@ -19,6 +19,13 @@ function tokenize(source) {
   while (i < source.length) {
     const ch = source[i];
     if (/\s/.test(ch)) { i += 1; continue; }
+    if (/[a-z]/i.test(ch)) {
+      const start = i;
+      while (i < source.length && /[a-z]/i.test(source[i])) i += 1;
+      const name = source.slice(start, i).toLowerCase();
+      if (!['log', 'ln'].includes(name)) throw new Error('Unsupported function. Use log(x) or ln(x).');
+      tokens.push({ type: 'function', value: name, start, end: i }); continue;
+    }
     if ('+-*/()'.includes(ch)) {
       tokens.push({ type: ch === '(' || ch === ')' ? 'paren' : 'operator', value: ch, start: i, end: i + 1 });
       i += 1; continue;
@@ -54,6 +61,7 @@ function measureDepth(node) {
   if (node.type === 'group') return 1 + measureDepth(node.expression);
   if (node.type === 'unary') return 1 + measureDepth(node.argument);
   if (node.type === 'binary') return 1 + Math.max(measureDepth(node.left), measureDepth(node.right));
+  if (node.type === 'function') return 1 + measureDepth(node.argument);
   return 0;
 }
 
@@ -72,6 +80,15 @@ function parseExpressionToSafeAst(source) {
       consume(); operands += 1;
       if (operands > LIMITS.maxOperands) throw new Error('Expression has too many operands (maximum 32).');
       return make({ type: 'number', lexeme: token.value, start: token.start, end: token.end }, depth);
+    }
+    if (token.type === 'function') {
+      consume();
+      if (peek().type !== 'paren' || peek().value !== '(') throw new Error('Function '+token.value+' needs parentheses.');
+      consume();
+      const argument = additive(depth + 1);
+      if (peek().type !== 'paren' || peek().value !== ')') throw new Error('Missing closing parenthesis for '+token.value+'.');
+      consume();
+      return make({ type: 'function', name: token.value, argument, start: token.start, end: tokens[cursor - 1].end }, depth);
     }
     if (token.type === 'paren' && token.value === '(') {
       consume(); const expression = additive(depth + 1);
@@ -119,6 +136,11 @@ function evaluateSafeAst(parsed, DecimalCtor) {
       return value;
     }
     if (node.type === 'group') return visit(node.expression);
+    if (node.type === 'function') {
+      const argument = visit(node.argument);
+      if (!argument.isPositive()) throw new Error(node.name+' requires a positive input.');
+      return node.name === 'log' ? argument.log() : argument.ln();
+    }
     if (node.type === 'unary') {
       const value = visit(node.argument);
       return node.operator === '-' ? value.negated() : value;
@@ -212,6 +234,19 @@ function propagatePrecisionAst(node, Decimal) {
     return { value: new Decimal(node.lexeme), descriptor: inputPrecisionDescriptor(node.lexeme), trace: [], warnings: [] };
   }
   if (node.type === 'group') return propagatePrecisionAst(node.expression, Decimal);
+  if (node.type === 'function') {
+    const child = propagatePrecisionAst(node.argument, Decimal);
+    if (!child.value.isPositive()) throw new Error(node.name+' requires a positive input.');
+    const digits = significantFiguresForMultiplication(child.value, child.descriptor);
+    const value = node.name === 'log' ? child.value.log() : child.value.ln();
+    const descriptor = Number.isInteger(digits) && digits > 0
+      ? { kind: 'decimal-place-bound', decimalPlaces: digits, significantDigits: null, exact: false, sourceOperands: [child.descriptor], rule: 'logarithmic-mantissa-decimal-places' }
+      : { kind: 'ambiguous-precision-bound', decimalPlaces: null, significantDigits: null, exact: false, sourceOperands: [child.descriptor] };
+    const nodeTrace = { function: node.name, rawValue: value.toString(), precisionKind: descriptor.kind, decimalPlaces: descriptor.decimalPlaces, significantDigits: descriptor.significantDigits, cancellation: descriptor.kind === 'ambiguous-precision-bound' ? 'ambiguous-input-precision' : 'ordinary' };
+    const warnings = [...child.warnings];
+    if (nodeTrace.cancellation !== 'ordinary') warnings.push(nodeTrace);
+    return { value, descriptor, trace: [...child.trace, nodeTrace], warnings };
+  }
   if (node.type === 'unary') {
     const child = propagatePrecisionAst(node.argument, Decimal);
     return { value: node.operator === '-' ? child.value.negated() : child.value, descriptor: child.descriptor, trace: child.trace, warnings: child.warnings };
