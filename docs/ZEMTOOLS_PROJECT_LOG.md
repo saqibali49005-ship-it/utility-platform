@@ -6326,3 +6326,13 @@ All four workflows were attached to exact PR head `5bd4bbbaf546cf906310812248063
 - No calculator logic, parser, precision rules, SEO copy, other calculator pages, main, production, DNS or Cloudflare production settings changed.
 - Exact-head CI for this new commit has not yet appeared in the pull_request workflow listing; do not reuse the previous commit's passing test results as validation for this change. Await new CI and repeat the mobile visual check on the updated Preview before considering this issue closed.
 - PR remains draft/unmerged; no merge or production deployment.
+
+
+## 2026-12-02 — Mobile feedback-control regression test added
+
+- Follow-up to the user screenshot audit and mobile-only CSS fix: added a dedicated Playwright browser regression in `tests/significant-figures.browser.mjs`.
+- The new check switches to a 390px viewport, verifies `#reportProblemBtn` computes to `position: static`, and checks that its bounding box does not intersect any calculator field hint or the visible result panel. It then restores 1365px and verifies desktop behavior remains `position: fixed`.
+- Test commit: `bb18fe646ad3151f6e6d565f821a9b4ac61dcd1e`; changed only `tests/significant-figures.browser.mjs` for this commit. The test file was read from the working branch before editing.
+- Current PR #144 exact head is now `bb18fe646ad3151f6e6d565f821a9b4ac61dcd1e`. GitHub's commit-workflow query returned no push or pull_request workflow runs for this exact head at the time of this checkpoint. Therefore the new test is committed but NOT yet executed/validated by CI.
+- Cloudflare confirmed the prior source-fix commit `2206408` deployed to the isolated preview `https://88273734.zemtools-review.pages.dev/calculator/`. The test-only follow-up does not alter deployed page source. The preview still needs a user-side mobile recheck; this session's network could not resolve the preview host.
+- No calculation engine or page-source changes in this follow-up; no main/production/DNS/Cloudflare production changes. PR remains draft/unmerged and the locked calculators remain untouched.
