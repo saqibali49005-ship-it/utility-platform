@@ -88,7 +88,7 @@
 <div id="multiplyMode" class="hidden"><div class="field"><label for="multiplyInput">Expression</label><input id="multiplyInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 2.50 × 4.0"><div class="hint">Use ×, *, ÷ or /. Scientific notation is supported.</div></div></div>
 <div id="expressionMode" class="hidden">
  <div class="field"><label for="expressionInput">Multi-step expression</label><input id="expressionInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. (8.12 / 2.0 - 6.5) × (2.920 + 1.11)">
-  <div class="hint">Use +, −, ×, ÷, parentheses and scientific notation. Multiplication/division take precedence over addition/subtraction. Powers and logarithms are not supported in this mode.</div>
+  <div class="hint">Use +, −, ×, ÷, parentheses, scientific notation, log(x) and ln(x). Multiplication/division take precedence over addition/subtraction. Powers and fractional exponents are not supported yet.</div>
  </div>
  <div class="field"><strong>Try a worked expression</strong>
   <div class="sigfig-expression-example-grid">
@@ -96,6 +96,8 @@
    <button class="example example-button" type="button" data-expression-example="(12.13 + 1.72) * 3.4">(12.13 + 1.72) × 3.4</button>
    <button class="example example-button" type="button" data-expression-example="3.14 / 7.58 - 3.15">3.14 ÷ 7.58 − 3.15</button>
    <button class="example example-button" type="button" data-expression-example="(8.12 / 2.0 - 6.5) * (2.920 + 1.11)">(8.12 ÷ 2.0 − 6.5) × (2.920 + 1.11)</button>
+   <button class="example example-button" type="button" data-expression-example="log(2.00)">log(2.00)</button>
+   <button class="example example-button" type="button" data-expression-example="ln(5.00)">ln(5.00)</button>
   </div>
  </div>
 </div>
@@ -341,7 +343,7 @@ function runExpression(){
   sigCount.textContent=result.precisionStatus==='review-required'?'Review required':precisionLabel;
   const traceList=document.getElementById('expressionTraceList');
   result.trace.forEach((step,index)=>{
-   const operatorName=step.operator==='+'?'Add':step.operator==='-'?'Subtract':step.operator==='*'?'Multiply':'Divide';
+   const operatorName=step.function==='log'?'Common logarithm':step.function==='ln'?'Natural logarithm':step.operator==='+'?'Add':step.operator==='-'?'Subtract':step.operator==='*'?'Multiply':'Divide';
    const bound=step.precisionKind==='decimal-place-bound'
     ?'precision bound: '+step.decimalPlaces+' decimal place'+(step.decimalPlaces===1?'':'s')
     :step.precisionKind==='significant-figure-bound'
