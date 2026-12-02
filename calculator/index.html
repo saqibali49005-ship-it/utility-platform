@@ -28,6 +28,19 @@
 .sigfig-expression-example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
 @media(max-width:480px){.sigfig-expression-example-grid{grid-template-columns:1fr}}
 .sigfig-tool #expressionTraceList li{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+ .sigfig-expression-operand-list{display:grid;gap:10px;padding:0;margin:12px 0;list-style:none}
+ .sigfig-expression-operand{min-width:0;padding:12px;border:1px solid #dbe3ee;border-radius:10px;background:#f8fafc}
+ .sigfig-expression-operand-title{font-weight:700;font-size:13px;overflow-wrap:anywhere}
+ .sigfig-expression-digit-row{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 5px;align-items:center}
+ .sigfig-expression-digit-token{display:inline-flex;align-items:center;justify-content:center;min-width:25px;padding:5px 4px;border-radius:5px;background:#fff;border:1px solid #cbd5e1;font:700 16px/1.25 ui-monospace,monospace;color:#152238}
+ .sigfig-expression-digit-token[data-kind="significant"]{background:#f0fdf4;border-color:#86c99a}
+ .sigfig-expression-digit-token[data-kind="leading-zero"]{background:#f1f5f9;color:#526173}
+ .sigfig-expression-digit-token[data-kind="ambiguous-trailing-zero"]{background:#fffbeb;border-color:#d6a64a}
+ .sigfig-expression-digit-token[data-kind="exponent"]{background:#eef2f7;color:#526173}
+ .sigfig-expression-digit-token.last-significant-digit{text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#166534;border-bottom:3px solid #166534}
+ .sigfig-expression-operand-note{font-size:12px;color:#475569;margin:6px 0 0;overflow-wrap:anywhere}
+ .sigfig-expression-operand-note.warning{color:#92400e;font-weight:650}
+
 </style>
 <style id="sigfig-explanation-styles">
 .sigfig-explanation{grid-column:1/-1;margin-top:16px}
@@ -130,6 +143,11 @@
 <ol id="expressionTraceList" class="sigfig-steps"></ol>
 <p id="expressionTraceWarning" class="sigfig-warning" hidden></p>
 </section>
+<section id="expressionOperands" class="sigfig-explanation" aria-labelledby="expressionOperandsTitle" hidden>
+<h3 id="expressionOperandsTitle">Operand precision markers</h3>
+<p id="expressionOperandsSummary" class="sigfig-summary" aria-live="polite">Each operand is shown using its original input digits. The underlined digit is the last reliable significant digit.</p>
+<ol id="expressionOperandList" class="sigfig-expression-operand-list"></ol>
+</section>
 </section>
 <section class="support-grid"><article class="card"><h2>What are Significant Figures?</h2><p>Significant figures are the digits in a number that communicate meaningful measurement precision. They help show how precisely a value is known.</p></article><article class="card"><h2>Rules Summary</h2><ul><li>For addition and subtraction, round to the least precise decimal place.</li><li>For multiplication and division, round to the fewest significant figures.</li><li>Non-zero digits and interior zeros are significant.</li><li>Leading zeros are not significant.</li><li>Trailing decimal zeros are significant; whole-number trailing zeros can be ambiguous without notation.</li></ul></article><article class="card"><h2>Examples</h2><p class="sigfig-summary">Select an example to load it into the calculator and calculate it.</p><div class="examples"><button class="example example-button" type="button" data-worked-mode="add" data-worked-expression="12.3 + 4.56" aria-label="Try addition example: 12.3 plus 4.56">12.3 + 4.56 = 16.9&nbsp; (3 s.f.)</button><button class="example example-button" type="button" data-worked-mode="multiply" data-worked-expression="5.2 × 3.1" aria-label="Try multiplication example: 5.2 times 3.1">5.2 × 3.1 = 16&nbsp; (2 s.f.)</button><button class="example example-button" type="button" data-worked-mode="multiply" data-worked-expression="100.0 ÷ 3.00" aria-label="Try division example: 100.0 divided by 3.00">100.0 ÷ 3.00 = 33.3&nbsp; (3 s.f.)</button><button class="example example-button" type="button" data-worked-mode="multiply" data-worked-expression="0.00450 × 2.0" aria-label="Try multiplication example: 0.00450 times 2.0">0.00450 × 2.0 = 0.0090&nbsp; (2 s.f.)</button></div></article></section>
 
@@ -199,6 +217,9 @@ function clearExplanation(){
  document.getElementById('expressionTraceList').replaceChildren();
  const traceWarning=document.getElementById('expressionTraceWarning');
  traceWarning.textContent='';traceWarning.hidden=true;
+ const operandPanel=document.getElementById('expressionOperands');
+ operandPanel.hidden=true;
+ document.getElementById('expressionOperandList').replaceChildren();
 }
 function renderDigitBreakdown(raw){
  const analysis=engine.analyzeDigits(raw);
@@ -224,6 +245,54 @@ function renderDigitBreakdown(raw){
  warning.hidden=!analysis.ambiguous;
  warning.textContent=analysis.ambiguous?'Ambiguous precision: add a decimal point or use scientific notation to show the intended significant figures.':'';
  panel.hidden=false;
+}
+function renderExpressionOperands(source){
+ const operands=expressionEngine.extractNumericOperands(source);
+ const panel=document.getElementById('expressionOperands');
+ const list=document.getElementById('expressionOperandList');
+ list.replaceChildren();
+ operands.forEach((operand,index)=>{
+  const analysis=engine.analyzeDigits(operand.lexeme);
+  const item=document.createElement('li');
+  item.className='sigfig-expression-operand';
+  const heading=document.createElement('div');
+  heading.className='sigfig-expression-operand-title';
+  heading.textContent='Operand '+(index+1)+': '+operand.lexeme;
+  item.appendChild(heading);
+  const row=document.createElement('div');
+  row.className='sigfig-expression-digit-row';
+  row.setAttribute('role','list');
+  row.setAttribute('aria-label','Digit classification for operand '+(index+1));
+  let lastSignificantIndex=-1;
+  analysis.tokens.forEach((token,tokenIndex)=>{
+   if(token.kind==='significant')lastSignificantIndex=tokenIndex;
+  });
+  analysis.tokens.forEach((token,tokenIndex)=>{
+   const isLastReliable=token.kind==='significant'&&tokenIndex===lastSignificantIndex;
+   const chip=document.createElement('span');
+   chip.className='sigfig-expression-digit-token'+(isLastReliable?' last-significant-digit':'');
+   chip.dataset.kind=token.kind;
+   chip.setAttribute('role','listitem');
+   chip.textContent=token.char===' '?'␠':token.char;
+   const character=token.char===' '?'space':token.char;
+   chip.setAttribute('aria-label',character+': '+token.explanation+(isLastReliable?'; last reliable significant digit':''));
+   chip.title=token.explanation+(isLastReliable?' — last reliable significant digit':'');
+   row.appendChild(chip);
+  });
+  item.appendChild(row);
+  const note=document.createElement('p');
+  note.className='sigfig-expression-operand-note'+(analysis.ambiguous?' warning':'');
+  note.textContent=analysis.ambiguous
+   ?'Ambiguous whole-number trailing zeroes: the last reliable digit is underlined, but the trailing zeroes do not establish a definite significant-figure count. Use scientific notation (for example, 1.2e3 or 1.200e3).'
+   :analysis.significantCount+' significant figure'+(analysis.significantCount===1?'':'s')+'. The underlined digit is the last significant digit.';
+  item.appendChild(note);
+  item.dataset.operandStart=String(operand.start);
+  item.dataset.operandEnd=String(operand.end);
+  list.appendChild(item);
+ });
+ panel.hidden=operands.length===0;
+ document.getElementById('expressionOperandsSummary').textContent=operands.length
+  +' numeric operand'+(operands.length===1?'':'s')+' found. Each original operand is classified separately; ambiguous trailing zeroes are not guessed.';
 }
 function renderCalculationSteps(result){
  const list=document.getElementById('calculationStepList');
@@ -329,6 +398,7 @@ function runExpression(){
  try{
   if(!source)throw new Error('Enter a multi-step expression.');
   const result=expressionEngine.calculateWithClassroomPrecision(source,window.Decimal);
+  renderExpressionOperands(source);
   resultValue.style.color='';
   fullPrecisionLabel.textContent='Unrounded expression result';
   fullPrecision.textContent=result.rawValue;

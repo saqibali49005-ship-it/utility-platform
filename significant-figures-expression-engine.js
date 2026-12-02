@@ -125,6 +125,27 @@ function parseExpressionToSafeAst(source) {
   return Object.freeze({ type: 'expression', ast, stats: Object.freeze({ nodes, operands, depth: measureDepth(ast) }) });
 }
 
+function extractNumericOperands(source) {
+  const parsed = parseExpressionToSafeAst(source);
+  const operands = [];
+  function visit(node) {
+    if (node.type === 'number') {
+      operands.push({ lexeme: node.lexeme, start: node.start, end: node.end });
+      return;
+    }
+    if (node.type === 'group') visit(node.expression);
+    else if (node.type === 'unary') visit(node.argument);
+    else if (node.type === 'function') visit(node.argument);
+    else if (node.type === 'binary') {
+      visit(node.left);
+      visit(node.right);
+    }
+  }
+  visit(parsed.ast);
+  operands.sort((a, b) => a.start - b.start);
+  return Object.freeze(operands.map(item => Object.freeze(item)));
+}
+
 function evaluateSafeAst(parsed, DecimalCtor) {
   if (!DecimalCtor || typeof DecimalCtor !== 'function') throw new TypeError('A Decimal constructor is required.');
   const D = typeof DecimalCtor.clone === 'function' ? DecimalCtor.clone({ precision: 210, rounding: DecimalCtor.ROUND_HALF_UP }) : DecimalCtor;
@@ -430,5 +451,5 @@ function calculateRawExpression(source, DecimalCtor) {
   return Object.freeze({ ...evaluateSafeAst(parsed, DecimalCtor), stats: parsed.stats, ast: parsed.ast });
 }
 
-return Object.freeze({ LIMITS, tokenize, parseExpressionToSafeAst, evaluateSafeAst, calculateRawExpression, inputPrecisionDescriptor, propagatePrecisionAst, calculateWithClassroomPrecision, inspectClassroomPrecision });
+return Object.freeze({ LIMITS, tokenize, parseExpressionToSafeAst, extractNumericOperands, evaluateSafeAst, calculateRawExpression, inputPrecisionDescriptor, propagatePrecisionAst, calculateWithClassroomPrecision, inspectClassroomPrecision });
 });

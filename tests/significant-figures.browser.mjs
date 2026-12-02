@@ -113,6 +113,41 @@ try {
     assert.equal(await page.locator('#copyResultBtn').isVisible(), true);
   });
 
+  await check('Expression operands underline each last significant digit from the original AST tokens', async () => {
+    await page.locator('[data-mode="expression"]').click();
+    await page.locator('#expressionInput').fill('12.13 + 1.72 * 3.4');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#expressionOperands').isVisible(), true);
+    const operands = page.locator('#expressionOperandList > li');
+    assert.equal(await operands.count(), 3);
+    assert.deepEqual(
+      await operands.evaluateAll(rows => rows.map(row => row.querySelector('.last-significant-digit')?.textContent)),
+      ['3', '2', '4']
+    );
+    assert.equal(await operands.nth(0).locator('.last-significant-digit').getAttribute('aria-label').then(value => /last reliable significant digit/.test(value)), true);
+  });
+
+  await check('Expression operand visual flags ambiguous integer trailing zeroes without guessing', async () => {
+    await page.locator('#expressionInput').fill('1200 * 2.0');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), 'Review required');
+    const operands = page.locator('#expressionOperandList > li');
+    assert.equal(await operands.count(), 2);
+    assert.equal(await operands.nth(0).locator('.last-significant-digit').innerText(), '2');
+    assert.match(await operands.nth(0).innerText(), /ambiguous whole-number trailing zeroes/i);
+    assert.equal(await operands.nth(1).locator('.last-significant-digit').innerText(), '0');
+  });
+
+  await check('Expression operand markers retain scientific-notation mantissa precision', async () => {
+    await page.locator('#expressionInput').fill('1.200e3 / 2.00');
+    await page.locator('#calculateBtn').click();
+    const operands = page.locator('#expressionOperandList > li');
+    assert.equal(await operands.count(), 2);
+    assert.equal(await operands.nth(0).locator('.last-significant-digit').innerText(), '0');
+    assert.equal(await operands.nth(0).locator('[data-kind="exponent"]').count(), 1);
+    assert.equal(await operands.nth(1).locator('.last-significant-digit').innerText(), '0');
+  });
+
   await check('Expression mode respects parentheses and reverse precision propagation', async () => {
     await page.locator('#expressionInput').fill('(12.13 + 1.72) * 3.4');
     await page.locator('#calculateBtn').click();
@@ -358,6 +393,7 @@ try {
     await page.locator('#clearBtn').click();
     assert.equal(await page.locator('#digitBreakdown').isHidden(), true);
     assert.equal(await page.locator('#calculationSteps').isHidden(), true);
+    assert.equal(await page.locator('#expressionOperands').isHidden(), true);
   });
 } finally {
   await browser.close();

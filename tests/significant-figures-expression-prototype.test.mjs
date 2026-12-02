@@ -57,6 +57,13 @@ assert.equal(parser.calculateRawExpression('1 + 2 * 3', Decimal).rawValue, '7');
 assert.equal(parser.calculateRawExpression('(1 + 2) * 3', Decimal).rawValue, '9');
 assert.equal(parser.calculateRawExpression('1 - 2 - 3', Decimal).rawValue, '-4');
 assert.equal(parser.calculateRawExpression('1 + -2', Decimal).rawValue, '-1');
+const operandSource='(-12.30 + 1.20e3) / ln(5.00)';
+const extractedOperands=parser.extractNumericOperands(operandSource);
+assert.deepEqual(extractedOperands.map(item=>item.lexeme), ['12.30','1.20e3','5.00']);
+assert.deepEqual(extractedOperands.map(item=>operandSource.slice(item.start,item.end)), ['12.30','1.20e3','5.00']);
+assert.equal(parser.inputPrecisionDescriptor('1200').kind, 'ambiguous-measured-literal');
+assert.equal(parser.extractNumericOperands('log(2.00)')[0].lexeme, '2.00');
+
 console.log('Significant-figures expression parser prototype checks: passed.');
 
 
