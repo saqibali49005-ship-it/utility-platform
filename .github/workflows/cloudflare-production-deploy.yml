@@ -235,6 +235,83 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+
+  # Lighthouse is a report-only diagnostic. It audits the isolated noindex preview,
+  # stores reports as a short-lived GitHub artifact, and never gates PR release.
+  lighthouse-report:
+    name: Lighthouse CI — non-blocking preview report
+    needs: [preview]
+    if: github.event_name == 'pull_request' && needs.preview.result == 'success' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    continue-on-error: true
+    env:
+      ZEMTOOLS_PREVIEW_URL: https://pr-${{ github.event.pull_request.number }}.zemtools-public-preview.pages.dev
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 22
+
+      - name: Confirm Chrome is available
+        shell: bash
+        run: |
+          set -euo pipefail
+          chrome="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
+          if [ -z "$chrome" ]; then
+            echo "::error::Chrome or Chromium is not available on this runner."
+            exit 1
+          fi
+          echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
+          "$chrome" --version
+
+      - name: Install pinned Lighthouse CI CLI
+        run: npm install --no-save --no-package-lock --no-audit --no-fund @lhci/cli@0.16.1
+
+      - name: Run Lighthouse CI against isolated Preview (report only)
+        run: npx lhci autorun
+
+      - name: Add Lighthouse scores to job summary
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const manifestPath = 'lighthouse-reports/manifest.json';
+          const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+          if (!fs.existsSync(manifestPath)) {
+            fs.appendFileSync(summaryPath, '### Lighthouse CI\nNo report manifest was produced. Check the Lighthouse job logs.\n');
+            process.exit(0);
+          }
+          const reports = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+          const lines = [
+            '### Lighthouse CI — mobile preview diagnostics',
+            '',
+            '| Page | Performance | Accessibility | Best practices |',
+            '|---|---:|---:|---:|',
+            ...reports.map(report => {
+              const path = new URL(report.url).pathname || '/';
+              const scores = report.summary || {};
+              const pct = key => Number.isFinite(scores[key]) ? Math.round(scores[key] * 100) + '%' : '—';
+              return '| ' + path + ' | ' + pct('performance') + ' | ' + pct('accessibility') + ' | ' + pct('best-practices') + ' |';
+            }),
+            '',
+            'Scores are diagnostic warnings only; they do not block the PR.'
+          ];
+          fs.appendFileSync(summaryPath, lines.join('\n') + '\n');
+          NODE
+
+      - name: Upload Lighthouse reports as GitHub Actions artifact
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: lighthouse-preview-reports-pr-${{ github.event.pull_request.number }}
+          path: lighthouse-reports/
+          if-no-files-found: warn
+          retention-days: 5
+
   # Pages branch previews are isolated aliases. Cloudflare retains preview
   # deployments under its own lifecycle; no Worker preview cleanup is needed.
 
