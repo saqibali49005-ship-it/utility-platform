@@ -6315,3 +6315,14 @@ All four workflows were attached to exact PR head `5bd4bbbaf546cf906310812248063
 
 ### Files changed in this checkpoint
 - Only `docs/ZEMTOOLS_PROJECT_LOG.md` is updated in this commit, on the PR #144 feature branch. No calculator source, tests, workflow, spec, main, production or DNS was modified.
+
+
+## 2026-12-02 — Mobile visual QA: feedback control no longer overlays content
+
+- Reviewed the user's four mobile screenshots of the Significant Figures Calculator. The main page structure is responsive: calculator modes use a two-column mobile grid, hero and calculator panels stack cleanly, and the long-form learning guide remains readable with section headings and FAQ below.
+- Confirmed one visible mobile defect: the fixed “Report a problem” control overlays live page content (including the number-field helper text/result area in the supplied screenshots).
+- Targeted fix on the existing Significant Figures feature branch: mobile breakpoint (max-width 650px) changes only `.report-problem-btn` from fixed positioning to normal document flow, right-aligned after the page content with safe horizontal width and spacing. Desktop fixed-button behavior is unchanged.
+- Commit: `e0325ce36c20009f53cd00190d57d8b368e69e57`. Updated file: `calculator/index.html` only. The file was re-fetched from the branch and the new mobile CSS rule verified (blob `60ecb27c5b2f2df99f25a19a5e93dbd93e8f4601`).
+- No calculator logic, parser, precision rules, SEO copy, other calculator pages, main, production, DNS or Cloudflare production settings changed.
+- Exact-head CI for this new commit has not yet appeared in the pull_request workflow listing; do not reuse the previous commit's passing test results as validation for this change. Await new CI and repeat the mobile visual check on the updated Preview before considering this issue closed.
+- PR remains draft/unmerged; no merge or production deployment.
