@@ -1101,6 +1101,107 @@ try {
     assert.match(await page.locator('#calculationStepList').innerText(), /2 significant figures/i);
   });
 
+
+  await check('Calculation share links require explicit consent and keep state in the URL fragment only', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#numberInput').fill('0.004560');
+    await page.locator('#calculateBtn').click();
+    await page.locator('#numberInput').fill('999');
+    await page.locator('#shareResultBtn').click();
+
+    const disclosure = page.locator('#shareCalculationLinkDetails');
+    assert.equal(await disclosure.isVisible(), true);
+    const consent = page.locator('#confirmShareLinkDisclosure');
+    const copyLink = page.locator('#copyCalculationLinkBtn');
+    assert.equal(await consent.isChecked(), false);
+    assert.equal(await copyLink.isDisabled(), true);
+    assert.match(await disclosure.innerText(), /anyone with the link can read/i);
+    assert.match(await disclosure.innerText(), /not sent in the HTTP request/i);
+    assert.match(await disclosure.innerText(), /scripts running in this page/i);
+
+    await page.evaluate(() => {
+      window.__zemCopiedShareLink = '';
+      Object.defineProperty(window, 'isSecureContext', { configurable: true, value: true });
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async value => { window.__zemCopiedShareLink = value; } }
+      });
+    });
+    await consent.check();
+    assert.equal(await copyLink.isEnabled(), true);
+    await copyLink.click();
+
+    const copied = await page.evaluate(() => window.__zemCopiedShareLink);
+    const url = new URL(copied);
+    assert.equal(url.searchParams.has('input'), false);
+    assert.equal(url.searchParams.has('value'), false);
+    assert.match(url.hash, /^#zt-calc=/);
+    const payload = JSON.parse(decodeURIComponent(url.hash.slice('#zt-calc='.length)));
+    assert.deepEqual(payload, { v: 1, m: 'count', i: '0.004560', t: '' });
+    assert.doesNotMatch(copied, /999/);
+    assert.equal(await page.locator('#shareLinkStatus').innerText().then(value => /copied/i.test(value)), true);
+    assert.doesNotMatch(await page.url(), /#zt-calc=/);
+  });
+
+  await check('Shared calculation link restores a valid Round setup without calculating it automatically', async () => {
+    const payload = { v: 1, m: 'round', i: '9.996', t: '3' };
+    const hash = '#zt-calc=' + encodeURIComponent(JSON.stringify(payload));
+    await page.goto(baseUrl + '/calculator/' + hash, { waitUntil: 'domcontentloaded' });
+
+    assert.equal(await page.locator('[data-mode="round"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#numberInput').inputValue(), '9.996');
+    assert.equal(await page.locator('#targetInput').inputValue(), '3');
+    assert.equal(await page.locator('#resultValue').innerText(), '—');
+    assert.equal(await page.locator('#copyResultBtn').isVisible(), false);
+    assert.equal(await page.locator('#shareResultBtn').isVisible(), false);
+    assert.match(await page.locator('#sharedCalculationNotice').innerText(), /has not been calculated/i);
+    assert.doesNotMatch(await page.url(), /#zt-calc=/);
+
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '10.0');
+    assert.match(await page.locator('#resultCarryPrecisionNote').innerText(), /trailing zero is significant/i);
+  });
+
+  await check('Unsupported or malformed calculation-link payloads are rejected without changing calculator state', async () => {
+    const badPayload = { v: 1, m: 'batch', i: '0.004560\\n1200', t: '' };
+    const hash = '#zt-calc=' + encodeURIComponent(JSON.stringify(badPayload));
+    await page.goto(baseUrl + '/calculator/' + hash, { waitUntil: 'domcontentloaded' });
+    assert.equal(await page.locator('[data-mode="count"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#numberInput').inputValue(), '');
+    assert.equal(await page.locator('#resultValue').innerText(), '—');
+    assert.match(await page.locator('#sharedCalculationNotice').innerText(), /invalid or unsupported/i);
+    assert.doesNotMatch(await page.url(), /#zt-calc=/);
+
+    await page.goto(baseUrl + '/calculator/#zt-calc=%E0%A4%A', { waitUntil: 'domcontentloaded' });
+    assert.equal(await page.locator('#numberInput').inputValue(), '');
+    assert.match(await page.locator('#sharedCalculationNotice').innerText(), /invalid or unsupported/i);
+  });
+
+  await check('Citation panel provides truthful publisher-based formats and copies the selected citation', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#sigfigCitationDetails > summary').click();
+    for (const id of ['apa', 'mla', 'chicago', 'bibtex', 'html']) {
+      assert.ok((await page.locator('#citation-' + id + '-output').innerText()).trim().length > 20);
+    }
+    const apa = await page.locator('#citation-apa-output').innerText();
+    assert.match(apa, /ZemTools/i);
+    assert.match(apa, /Significant Figures Calculator/i);
+    assert.match(apa, /Retrieved/i);
+    assert.match(apa, /https:\\/\\/zemtools\\.com\\/calculator\\//i);
+
+    await page.evaluate(() => {
+      window.__zemCopiedCitation = '';
+      Object.defineProperty(window, 'isSecureContext', { configurable: true, value: true });
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async value => { window.__zemCopiedCitation = value; } }
+      });
+    });
+    await page.locator('[data-citation-copy="apa"]').click();
+    assert.equal(await page.evaluate(() => window.__zemCopiedCitation), apa);
+    assert.match(await page.locator('#citationCopyStatus').innerText(), /APA citation copied/i);
+  });
+
 } finally {
   await browser.close();
 }
