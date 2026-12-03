@@ -930,10 +930,10 @@ function initializeCitationFormats(){
  const now=new Date();
  const longDate=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric'}).format(now);
  const shortDate=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'}).format(now);
- const isoDate=now.toISOString().slice(0,10);
+ const isoDate=String(now.getFullYear())+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
  const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
  const citations={
-  apa:'"'+title+'." (n.d.). ZemTools. Retrieved '+longDate+', from '+canonical,
+  apa:'ZemTools. (n.d.). *'+title+'*. Retrieved '+longDate+', from '+canonical,
   mla:'"'+title+'." ZemTools, n.d., '+canonical+'. Accessed '+shortDate+'.',
   chicago:'"'+title+'." ZemTools. Accessed '+longDate+'. '+canonical+'.',
   bibtex:'@misc{zemtools_significant_figures_calculator,\n  author = {{ZemTools}},\n  title = {'+title.replace(/[{}]/g,'')+'},\n  howpublished = {\\url{'+canonical+'}},\n  note = {Accessed: '+isoDate+'}\n}',
