@@ -831,7 +831,7 @@ try {
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#resultValue').innerText(), '2.4e+3');
     assert.equal(await page.locator('#fullPrecision').innerText(), '2400');
-    assert.match(await page.locator('#sigCount').innerText(), /2 significant figures/i);
+    assert.equal(await page.locator('#sigCount').innerText(), '2');
     assert.match(await page.locator('#calculationStepList').innerText(), /2400/);
   });
 
