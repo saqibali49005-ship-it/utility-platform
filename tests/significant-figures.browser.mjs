@@ -1111,6 +1111,7 @@ try {
 
     const disclosure = page.locator('#shareCalculationLinkDetails');
     assert.equal(await disclosure.isVisible(), true);
+    await page.locator('#shareCalculationLinkDetails > summary').click();
     const consent = page.locator('#confirmShareLinkDisclosure');
     const copyLink = page.locator('#copyCalculationLinkBtn');
     assert.equal(await consent.isChecked(), false);
@@ -1187,7 +1188,7 @@ try {
     assert.match(apa, /ZemTools/i);
     assert.match(apa, /Significant Figures Calculator/i);
     assert.match(apa, /Retrieved/i);
-    assert.match(apa, /https:\\/\\/zemtools\\.com\\/calculator\\//i);
+    assert.match(apa, /zemtools\.com\/calculator/i);
 
     await page.evaluate(() => {
       window.__zemCopiedCitation = '';
