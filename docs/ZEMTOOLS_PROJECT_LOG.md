@@ -6678,3 +6678,31 @@ All four workflows were attached to exact PR head `5bd4bbbaf546cf906310812248063
 - Test-harness-only commits across this checkpoint (no calculator implementation change): `b142e268f6bfe311f26db58773e59053399e8304`, `670d2cc44e3a2d447dbe7183972201a4660be456`, `340a9816050dc361e77229c712135933a9866eec`, `6edc2d2a2c3f99b4279046640a476cbc812e82ab`, `fa2719afb042df72f1f25bce60e962d7a7d105a4`, `df37f8394fca0f58482938c6e47fa7b8e3d58d3d`, and `70cae8b8459182844bf8d4153bdcda9bcd2c1f7b`.
 - Current measured parity is still PARTIAL, not complete: Omni and SigFigCalculator confirmed Count, Round, Multiply, Addition and Mixed expressions; Pearson confirmed Multiply only while further interactions are gated by OneTrust on the latest run. Remaining gates include standalone subtraction/division, ambiguous versus exact trailing-zero inputs (`1200` vs `1.200e3`), zero/negative/carry/repeating-division edge cases, precision traces/underlining, responsive mobile/desktop, keyboard/accessibility, content/SEO and final approved visual review.
 - Production remains protected. Do not mark any PR ready, merge, release or deploy without separate explicit user approval.
+
+
+
+## 4 December 2026 — Significant Figures final polish checkpoint (Master Plan Revision 217 candidate)
+
+- Scope: final polish of the existing Significant Figures Calculator on PR #151 only. Design: `docs/superpowers/specs/2026-12-04-significant-figures-final-polish-design.md` (commit `de5ca95400934808d67294b35074841916948978`). Implementation plan: `docs/superpowers/plans/2026-12-04-significant-figures-final-polish.md` (commit `87d24f0193cee8793d2306eeb5cb2120eb5233ed`).
+- Implemented page polish in `calculator/index.html`, code commit `5afda7c8d1aecdd81958c8b51e2a2a25cf1ccb94`:
+  - Calculator mode tabs now expose stable IDs, `aria-controls`, one roving tab stop, a labelled `tabpanel`, and ArrowLeft/ArrowRight/Home/End keyboard navigation. Mouse/programmatic mode changes synchronize `aria-selected`, `tabindex` and panel labelling.
+  - All 15 FAQ accordion buttons now expose `aria-expanded` and `aria-controls` linked to unique answer IDs; click state and answer visibility remain synchronized.
+  - Batch Analysis mobile rows preserve the entered source value rather than hiding the Input cell. Each field has an explicit accessible label and visible compact-screen field label; optional rounded-result cells remain supported. Desktop table layout remains in place.
+  - Added the worked Count example `1.200e3` (four significant figures) beside ambiguous `1200` (review required), making the precision distinction immediately teachable.
+  - Updated meta description, Open Graph description and Twitter description to mention batch analysis and multi-step expressions.
+  - Calculation engine, 210-digit expression working precision, measured-vs-exact semantics, HALF_UP convention and privacy-first share behavior were not changed.
+- Browser tests were added test-first. The RED run showed the new tab, FAQ, mobile batch and quick-example checks failing on the old page; standalone subtraction `12.11 - 0.3 → 11.8` and division `1.00 / 3.0 → 0.33` fixtures passed against the existing engine. A prior responsive test was updated to check the intentionally changed visible-input behavior and isolated input state.
+- Final exact-head GitHub Actions run #199 (`47196933004`) on commit `67db37a9b1dac1f0fe9601fcd013d2ddc4fae49e` completed SUCCESS:
+  - Significant Figures engine unit tests: PASS.
+  - Significant Figures browser checks: **79 passed / 0 failed**.
+  - Live competitor discovery: **3/3 pages loaded HTTP 200**.
+  - Competitor evidence artifact `sigfig-competitor-dom-discovery`, ID `15769248487`, SHA-256 `6e1fe1c486614b59c42df545dbe6b3f173a73f58a7188899bbd87fd1da9dbbaf`.
+- Run #199 direct competitor fixture evidence:
+  - Omni Calculator: multiplication `4.56 × 1.4 → 6.4`, Count `0.004500 → 4`, Round `3.14159 → 3.14`, Addition `18.0 + 1.013 → 19.0`, and Mixed `3.14 / 7.58 - 3.15 → -2.74` visible.
+  - SigFigCalculator.com: same five fixtures confirmed in its visible result panel; addition trace retained raw `19.013` then `19.0`; mixed trace retained intermediate `0.4142480211081794` and raw `-2.7357519788918206` then `-2.74`.
+  - Pearson loaded HTTP 200 but OneTrust overlay was visible. Multiplication, Count, Round and Addition were classified `consent-required` in this run; Mixed expression remains not supported by the reviewed two-input/single-operation interface. No cookie choice was made or bypassed. Earlier run #186 had directly confirmed Pearson multiplication `4.56 × 1.4 → 6.4` while no overlay was present.
+  - This remains a partial comparator matrix, not full top-three feature parity and not proof of search rankings.
+- Current branch at the code/test checkpoint: `audit/sigfig-top3-live-fixtures-2026-12-03`, head `67db37a9b1dac1f0fe9601fcd013d2ddc4fae49e`. Source code commit is `5afda7c8d1aecdd81958c8b51e2a2a25cf1ccb94`; test correction commit is `67db37a9b1dac1f0fe9601fcd013d2ddc4fae49e`.
+- Visual acceptance limitation: no screenshot/manual preview sign-off is claimed. This checkpoint used GitHub Actions + Playwright only, in accordance with the user's Cloudflare-service restriction. Automated responsive assertions include 320px and desktop-width checks; human visual review remains available as a separate approval step.
+- PR #151, PR #150 and PR #144 remain OPEN / DRAFT / UNMERGED. Main/live, production, DNS, Cloudflare services and locked Wire Size / Time / Business Hours calculators remain untouched.
+- Next exact resume point: verify the post-Project-Log-write exact-head CI run; then finish the matching Dropbox Master Plan checkpoint. After Revision 217 is verified, begin the next competitive-improvement phase from the remaining measured gaps: additional standalone/edge-case comparator fixtures, Pearson only when consent is naturally absent, deeper precision-trace comparison, and any genuinely differentiating learning/UX work. Do not mark parity complete, mark PR ready, merge or deploy.
