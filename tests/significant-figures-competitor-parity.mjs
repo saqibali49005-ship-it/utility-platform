@@ -241,7 +241,8 @@ try {
           fixture.outcome = 'consent-required';
           fixture.additionalFixtures.push(
             { name: 'count-0.004500', outcome: 'consent-required', note: 'OneTrust overlay visible; no choice made' },
-            { name: 'round-3.14159-to-3-sf', outcome: 'consent-required', note: 'OneTrust overlay visible; no choice made' }
+            { name: 'round-3.14159-to-3-sf', outcome: 'consent-required', note: 'OneTrust overlay visible; no choice made' },
+            { name: 'addition-18.0-plus-1.013', outcome: 'consent-required', note: 'OneTrust overlay visible; no choice made' }
           );
           throw new Error('Visible OneTrust overlay blocks the calculator; no cookie choice was made.');
         }
@@ -319,6 +320,14 @@ try {
           'round-3.14159-to-3-sf', '3.14159', '3',
           '3.14', /3[.]14/gi
         );
+        await runOmniFixture(
+          'addition-18.0-plus-1.013', '18.0+1.013', '',
+          '19.0', /19[.]0/gi
+        );
+        await runOmniFixture(
+          'mixed-expression-3.14-div-7.58-minus-3.15', '3.14/7.58-3.15', '',
+          '-2.74', /-2[.]74/gi
+        );
       } else if (target.name === 'SigFigCalculator.com') {
         const runSigFigFixture = async (name, input, selectedRadio, expected, matcher) => {
           const item = { name, input, selectedRadio, expected, outcome: 'inconclusive' };
@@ -353,6 +362,14 @@ try {
           'round-3.14159-to-3-sf', '3.14159', 'radio-three',
           '3.14', /(?:answer|rounded|3[.]14)[^\n]{0,100}/gi
         );
+        await runSigFigFixture(
+          'addition-18.0-plus-1.013', '18.0+1.013', null,
+          '19.0', /(?:Answer:\\s*19[.]0|19[.]0)/gi
+        );
+        await runSigFigFixture(
+          'mixed-expression-3.14-div-7.58-minus-3.15', '3.14/7.58-3.15', null,
+          '-2.74', /(?:Answer:\\s*-2[.]74|-2[.]74)/gi
+        );
       } else if (target.name === 'Pearson') {
         const runPearsonQuickExample = async (name, modePattern, examplePattern, expected) => {
           const item = { name, expected, outcome: 'inconclusive' };
@@ -385,6 +402,17 @@ try {
           /round pi to 3 sig figs/i,
           '3.14'
         );
+        await runPearsonQuickExample(
+          'addition-18.0-plus-1.013',
+          /arithmetic with sig figs/i,
+          /18[.]0.*1[.]013.*addition rule/i,
+          '19.0'
+        );
+        fixture.additionalFixtures.push({
+          name: 'mixed-expression-3.14-div-7.58-minus-3.15',
+          outcome: 'not-supported-by-reviewed-two-input-arithmetic-ui',
+          note: 'The reviewed Pearson form exposes two operand inputs and a single arithmetic operation, not a multi-operation expression field.'
+        });
       }
     } catch (error) {
       fixture.error = error?.message || String(error);
