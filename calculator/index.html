@@ -134,7 +134,18 @@
 .sigfig-result-share-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0}
 .sigfig-result-share-status{margin:8px 0 0;font-size:12px;min-height:1em}
 .sigfig-tool #shareResultBtn[hidden]{display:none!important}
-@media(max-width:480px){.sigfig-result-share-panel{padding:11px}.sigfig-result-share-controls button{flex:1 1 100%;min-height:42px}}
+.sigfig-share-link-details,.sigfig-citation-details{margin:12px 0 0;padding:11px;border:1px solid #dbe3ed;border-radius:10px;background:#fff}
+.sigfig-share-link-details>summary,.sigfig-citation-details>summary{cursor:pointer;font-size:13px;font-weight:800;color:#0b2f66}
+.sigfig-share-link-details p,.sigfig-citation-details p{font-size:12px;line-height:1.55;color:#475569}
+.sigfig-share-link-consent{display:flex;align-items:flex-start;gap:8px;margin:10px 0;font-size:12px;line-height:1.5;color:#334155}
+.sigfig-share-link-consent input{flex:0 0 auto;margin-top:2px}
+.sigfig-share-link-details button:disabled{opacity:.55;cursor:not-allowed}
+.sigfig-citation-grid{display:grid;gap:10px;margin-top:10px}
+.sigfig-citation-item{min-width:0;padding:10px;border:1px solid #e2e8f0;border-radius:9px;background:#f8fafc}
+.sigfig-citation-item header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sigfig-citation-item header strong{font-size:12px}
+.sigfig-citation-item pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#1e293b}
+@media(max-width:480px){.sigfig-result-share-panel{padding:11px}.sigfig-result-share-controls button{flex:1 1 100%;min-height:42px}.sigfig-citation-item header{align-items:flex-start;flex-direction:column}.sigfig-citation-item header button{width:100%}}
 </style>
 <style id="sigfig-batch-mobile-labels">
 @media(max-width:480px){
@@ -210,17 +221,24 @@
  </div>
 </div>
 <button id="calculateBtn" class="primary" type="button">▦ &nbsp; Calculate &nbsp; →</button></div></article>
-<aside class="card result-card" aria-live="polite"><h2>▥ &nbsp; Result</h2><div id="resultMain" class="result-main"><div class="result-label">Result</div><div id="resultValue" class="result-value">—</div><div id="resultSub" class="result-sub">Enter a value and calculate.</div></div><div class="result-copy-actions"><button id="copyResultBtn" class="secondary" type="button" hidden disabled>Copy result</button><span id="resultCopyStatus" class="sigfig-summary result-copy-status" role="status" aria-live="polite"></span></div>
+<aside class="card result-card" aria-live="polite"><h2>▥ &nbsp; Result</h2><div id="resultMain" class="result-main"><div class="result-label">Result</div><div id="resultValue" class="result-value">—</div><div id="resultSub" class="result-sub">Enter a value and calculate.</div></div><p id="sharedCalculationNotice" class="sigfig-summary" role="status" aria-live="polite" hidden></p><div class="result-copy-actions"><button id="copyResultBtn" class="secondary" type="button" hidden disabled>Copy result</button><span id="resultCopyStatus" class="sigfig-summary result-copy-status" role="status" aria-live="polite"></span></div>
 <div class="sigfig-result-share-actions"><button id="shareResultBtn" class="secondary" type="button" hidden disabled>Share result</button></div>
 <section id="shareResultPanel" class="sigfig-result-share-panel" aria-labelledby="shareResultHeading" hidden>
  <h3 id="shareResultHeading">Review before sharing</h3>
- <p class="sigfig-result-share-disclosure">The input or expression and reported result below will be handed to the app or person you choose. Only continue if you are comfortable sharing these values. Do not share sensitive information. ZemTools does not upload or store this calculation payload, and no URL containing measurement values is created.</p>
+ <p class="sigfig-result-share-disclosure">The input or expression and reported result below will be handed to the app or person you choose. Only continue if you are comfortable sharing these values. Do not share sensitive information. The standard device-share action sends plain text only; an optional calculation link is available separately and requires its own confirmation.</p>
  <pre id="shareResultPreview" class="sigfig-result-share-preview" aria-label="Calculation text to share"></pre>
  <div class="sigfig-result-share-controls">
   <button id="confirmShareResultBtn" class="primary" type="button">Continue to share</button>
   <button id="copyShareResultBtn" class="secondary" type="button">Copy instead</button>
   <button id="cancelShareResultBtn" class="secondary" type="button">Cancel</button>
  </div>
+ <details id="shareCalculationLinkDetails" class="sigfig-share-link-details">
+  <summary>Copy a link that restores this calculation setup</summary>
+  <p>This optional link includes the calculator mode, input or expression and any target precision in its URL fragment. Anyone with the link can read those values. The fragment is not sent in the HTTP request to ZemTools, but it remains visible in the address bar/history and to scripts running in this page. Share only non-sensitive values. Opening the link fills the form but does not calculate until the recipient presses Calculate.</p>
+  <label class="sigfig-share-link-consent"><input id="confirmShareLinkDisclosure" type="checkbox"> <span>I understand that anyone with this link can read the included calculation values.</span></label>
+  <button id="copyCalculationLinkBtn" class="secondary" type="button" disabled>Copy calculation link</button>
+  <p id="shareLinkStatus" class="sigfig-summary sigfig-result-share-status" role="status" aria-live="polite"></p>
+ </details>
  <p id="shareResultStatus" class="sigfig-summary sigfig-result-share-status" role="status" aria-live="polite"></p>
 </section>
 <div class="stats"><div class="stat"><div class="stat-icon">▤</div><strong id="fullPrecisionLabel">Full Precision (Reference)</strong><span id="fullPrecision">—</span></div><div class="stat"><div class="stat-icon">◎</div><strong id="sigCountLabel">Significant Figures in Result</strong><span id="sigCount">—</span></div></div>
@@ -348,6 +366,18 @@
 <p>This calculator uses round-half-up for exact halfway cases so its result is consistent across modes. Some scientific references use round-half-to-even to reduce systematic rounding bias. Check your course or laboratory instructions when a tie case matters. A cancellation caution does not replace uncertainty propagation: a formal uncertainty calculation needs uncertainty information for the input measurements.</p>
 <h3 id="sigfig-sources">Sources and calculation conventions</h3>
 <p>For deeper context on measurement uncertainty and formal uncertainty evaluation, consult <a href="https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision" target="_blank" rel="noopener noreferrer">OpenStax: Measurement Uncertainty, Accuracy and Precision</a> and <a href="https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty" target="_blank" rel="noopener noreferrer">NIST Technical Note 1297: Combined Standard Uncertainty</a>. These sources provide supporting context; they do not prescribe every significant-figure classroom convention implemented by this calculator. The rules above are labelled as this calculator’s conventions so you can compare them with your instructor’s or laboratory’s requirements.</p>
+<details id="sigfigCitationDetails" class="sigfig-citation-details">
+ <summary>Cite this calculator</summary>
+ <p>Choose a format to cite this page in a lab report, assignment or reference list. The citations identify ZemTools as the publisher/site; no individual author, publication date or independent reviewer is claimed.</p>
+ <div class="sigfig-citation-grid">
+  <div class="sigfig-citation-item"><header><strong>APA style</strong><button class="secondary" type="button" data-citation-copy="apa">Copy APA</button></header><pre id="citation-apa-output"></pre></div>
+  <div class="sigfig-citation-item"><header><strong>MLA style</strong><button class="secondary" type="button" data-citation-copy="mla">Copy MLA</button></header><pre id="citation-mla-output"></pre></div>
+  <div class="sigfig-citation-item"><header><strong>Chicago style</strong><button class="secondary" type="button" data-citation-copy="chicago">Copy Chicago</button></header><pre id="citation-chicago-output"></pre></div>
+  <div class="sigfig-citation-item"><header><strong>BibTeX</strong><button class="secondary" type="button" data-citation-copy="bibtex">Copy BibTeX</button></header><pre id="citation-bibtex-output"></pre></div>
+  <div class="sigfig-citation-item"><header><strong>HTML link</strong><button class="secondary" type="button" data-citation-copy="html">Copy HTML</button></header><pre id="citation-html-output"></pre></div>
+ </div>
+ <p id="citationCopyStatus" class="sigfig-summary" role="status" aria-live="polite"></p>
+</details>
 <h3>How to mark counted or defined values as exact</h3>
 <p>By default, every entered number is treated as a measured value. To mark a counted quantity or defined value as exact, wrap that single numeric input in exact(x). For example, 15.23 × exact(3.600) is reported as 54.83 because the measured 15.23 sets the four-significant-figure limit. The exact(x) wrapper accepts one numeric literal, not a calculated expression. Do not mark a measured value as exact.</p>
 
@@ -391,12 +421,14 @@ const copyBatchResults=document.getElementById('copyBatchResults'),batchCopyStat
 const copyResultBtn=document.getElementById('copyResultBtn'),resultCopyStatus=document.getElementById('resultCopyStatus');
 const shareResultBtn=document.getElementById('shareResultBtn'),shareResultPanel=document.getElementById('shareResultPanel'),shareResultPreview=document.getElementById('shareResultPreview'),shareResultStatus=document.getElementById('shareResultStatus');
 const confirmShareResultBtn=document.getElementById('confirmShareResultBtn'),copyShareResultBtn=document.getElementById('copyShareResultBtn'),cancelShareResultBtn=document.getElementById('cancelShareResultBtn');
+const sharedCalculationNotice=document.getElementById('sharedCalculationNotice');
+const confirmShareLinkDisclosure=document.getElementById('confirmShareLinkDisclosure'),copyCalculationLinkBtn=document.getElementById('copyCalculationLinkBtn'),shareLinkStatus=document.getElementById('shareLinkStatus');
 const resultHistoryToggle=document.getElementById('toggleResultHistory'),resultHistoryPanel=document.getElementById('resultHistoryPanel'),resultHistoryList=document.getElementById('resultHistoryList'),clearResultHistoryButton=document.getElementById('clearResultHistory');
 
 const singleMode=document.getElementById('singleMode'),addMode=document.getElementById('addMode'),multiplyMode=document.getElementById('multiplyMode'),expressionMode=document.getElementById('expressionMode'),targetField=document.getElementById('targetField');
 const numberInput=document.getElementById('numberInput'),targetInput=document.getElementById('targetInput'),addInput=document.getElementById('addInput'),multiplyInput=document.getElementById('multiplyInput'),expressionInput=document.getElementById('expressionInput'),expressionTargetInput=document.getElementById('expressionTargetInput');
 const calculateBtn=document.getElementById('calculateBtn'),clearBtn=document.getElementById('clearBtn'),resultValue=document.getElementById('resultValue'),resultSub=document.getElementById('resultSub'),fullPrecision=document.getElementById('fullPrecision'),fullPrecisionLabel=document.getElementById('fullPrecisionLabel'),sigCount=document.getElementById('sigCount'),sigCountLabel=document.getElementById('sigCountLabel');
-let mode='count',lastResultText='',lastResultShareText='',resultHistory=[];
+let mode='count',lastResultText='',lastResultShareText='',lastResultShareState=null,resultHistory=[];
 function clearExplanation(){
  const digitPanel=document.getElementById('digitBreakdown');
  const stepPanel=document.getElementById('calculationSteps');
@@ -499,8 +531,9 @@ function renderCalculationSteps(result){
  document.getElementById('calculationSteps').hidden=false;
 }
 function resetCopyResult(){
- lastResultText='';lastResultShareText='';copyResultBtn.hidden=true;copyResultBtn.disabled=true;resultCopyStatus.textContent='';
+ lastResultText='';lastResultShareText='';lastResultShareState=null;copyResultBtn.hidden=true;copyResultBtn.disabled=true;resultCopyStatus.textContent='';
  shareResultBtn.hidden=true;shareResultBtn.disabled=true;shareResultPanel.hidden=true;shareResultPreview.textContent='';shareResultStatus.textContent='';
+ shareCalculationLinkDetails.open=false;confirmShareLinkDisclosure.checked=false;copyCalculationLinkBtn.disabled=true;shareLinkStatus.textContent='';
  const formats=document.getElementById('resultFormats');
  formats.hidden=true;
  ['decimalResultFormat','scientificResultFormat','eResultFormat'].forEach(id=>{document.getElementById(id).textContent='—';});
@@ -517,6 +550,7 @@ function prepareShareResult(modeKey,input,target,value,precision){
   inputLabel+': '+source
  ];
  const requested=String(target==null?'':target).trim();
+ lastResultShareState={v:1,m:modeKey,i:source,t:requested};
  if(requested)lines.push((modeKey==='expression'?'Requested maximum':'Target')+': '+requested+' significant figures');
  if(modeKey==='count')lines.push('Result: '+reported+' significant figures');
  else{
@@ -634,7 +668,7 @@ function reuseResultHistoryEntry(entry){
  }else{return;}
  doCalc();
 }
-function setMode(next){mode=next;let selectedTab=null;modeButtons.forEach(button=>{const active=button.dataset.mode===next;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;if(active)selectedTab=button;});if(selectedTab&&modePanel)modePanel.setAttribute('aria-labelledby',selectedTab.id);singleMode.classList.toggle('hidden',!(next==='count'||next==='round'));targetField.classList.toggle('hidden',next!=='round');addMode.classList.toggle('hidden',next!=='add');multiplyMode.classList.toggle('hidden',next!=='multiply');expressionMode.classList.toggle('hidden',next!=='expression');batchMode.classList.toggle('hidden',next!=='batch');batchResults.hidden=true;resetResult();}
+function setMode(next){mode=next;if(sharedCalculationNotice)sharedCalculationNotice.hidden=true;let selectedTab=null;modeButtons.forEach(button=>{const active=button.dataset.mode===next;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;if(active)selectedTab=button;});if(selectedTab&&modePanel)modePanel.setAttribute('aria-labelledby',selectedTab.id);singleMode.classList.toggle('hidden',!(next==='count'||next==='round'));targetField.classList.toggle('hidden',next!=='round');addMode.classList.toggle('hidden',next!=='add');multiplyMode.classList.toggle('hidden',next!=='multiply');expressionMode.classList.toggle('hidden',next!=='expression');batchMode.classList.toggle('hidden',next!=='batch');batchResults.hidden=true;resetResult();}
 function applyBatchResponsiveLayout(){
  const compact=window.matchMedia('(max-width: 480px)').matches;
  const table=document.querySelector('.batch-table');
@@ -802,6 +836,7 @@ function runExpression(){
  }
 }
 function doCalc(){
+ if(sharedCalculationNotice)sharedCalculationNotice.hidden=true;
  if(mode==='batch'){runBatch();return;}
  if(mode==='expression'){runExpression();return;}
  clearExplanation();resetCopyResult();
@@ -848,6 +883,93 @@ copyResultBtn.addEventListener('click',async()=>{
  try{ok=document.execCommand('copy');}catch(error){ok=false;}
  area.remove();return ok;
 }
+function buildCalculationShareLink(){
+ if(!lastResultShareState)return null;
+ if(lastResultShareState.i.length>600)return null;
+ const url=new URL(window.location.href);
+ url.hash='zt-calc='+JSON.stringify(lastResultShareState);
+ if(url.href.length>2048)return null;
+ return url.href;
+}
+function restoreSharedCalculationFromUrl(){
+ const prefix='#zt-calc=';
+ if(!window.location.hash.startsWith(prefix))return;
+ let valid=false;
+ try{
+  const payload=JSON.parse(decodeURIComponent(window.location.hash.slice(prefix.length)));
+  const modes=['count','round','add','multiply','expression'];
+  const input=payload&&typeof payload.i==='string'?payload.i.trim():'';
+  const target=payload&&typeof payload.t==='string'?payload.t.trim():'';
+  const targetValid=!target||/^(?:[1-9]|[1-9][0-9]|100)$/.test(target);
+  valid=!!payload&&payload.v===1&&modes.includes(payload.m)&&input.length>0&&input.length<=600&&!/[\u0000-\u001F\u007F]/.test(input)&&targetValid&&((payload.m==='round'||payload.m==='expression')||target==='');
+  if(valid){
+   setMode(payload.m);
+   if(payload.m==='count'||payload.m==='round'){
+    numberInput.value=input;
+    if(payload.m==='round')targetInput.value=target;
+   }else if(payload.m==='add')addInput.value=input;
+   else if(payload.m==='multiply')multiplyInput.value=input;
+   else if(payload.m==='expression'){
+    expressionInput.value=input;
+    expressionTargetInput.value=target;
+   }
+   sharedCalculationNotice.textContent='Shared calculation setup loaded. Review the values and press Calculate to run it; it has not been calculated automatically.';
+   sharedCalculationNotice.hidden=false;
+  }
+ }catch(error){valid=false;}
+ if(!valid){
+  sharedCalculationNotice.textContent='This shared calculation link is invalid or unsupported. No values were loaded.';
+  sharedCalculationNotice.hidden=false;
+ }
+ try{window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search);}catch(error){}
+}
+function initializeCitationFormats(){
+ const title=(document.querySelector('h1')?.textContent||'Significant Figures Calculator').trim();
+ const canonical=document.querySelector('link[rel="canonical"]')?.href||window.location.origin+'/calculator/';
+ const now=new Date();
+ const longDate=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric'}).format(now);
+ const shortDate=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'}).format(now);
+ const isoDate=now.toISOString().slice(0,10);
+ const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+ const citations={
+  apa:'"'+title+'." (n.d.). ZemTools. Retrieved '+longDate+', from '+canonical,
+  mla:'"'+title+'." ZemTools, n.d., '+canonical+'. Accessed '+shortDate+'.',
+  chicago:'"'+title+'." ZemTools. Accessed '+longDate+'. '+canonical+'.',
+  bibtex:'@online{zemtools_significant_figures_calculator,\n  title = {'+title.replace(/[{}]/g,'')+'},\n  organization = {ZemTools},\n  url = {'+canonical+'},\n  urldate = {'+isoDate+'}\n}',
+  html:'<a href="'+escapeHtml(canonical)+'">'+escapeHtml(title)+'</a> (ZemTools, accessed '+longDate+').'
+ };
+ Object.keys(citations).forEach(style=>{
+  const output=document.getElementById('citation-'+style+'-output');
+  if(output)output.textContent=citations[style];
+ });
+ document.querySelectorAll('[data-citation-copy]').forEach(button=>button.addEventListener('click',async()=>{
+  const style=button.dataset.citationCopy;
+  if(!Object.prototype.hasOwnProperty.call(citations,style))return;
+  const status=document.getElementById('citationCopyStatus');
+  let copied=false;
+  try{copied=await copyText(citations[style]);}catch(error){copied=false;}
+  status.textContent=copied?style.toUpperCase()+' citation copied.':'Copy unavailable. Select the citation text and copy it manually.';
+ }));
+}
+confirmShareLinkDisclosure.addEventListener('change',()=>{
+ copyCalculationLinkBtn.disabled=!confirmShareLinkDisclosure.checked;
+ shareLinkStatus.textContent='';
+});
+copyCalculationLinkBtn.addEventListener('click',async()=>{
+ if(!confirmShareLinkDisclosure.checked||!lastResultShareState)return;
+ const link=buildCalculationShareLink();
+ if(!link){
+  shareLinkStatus.textContent=lastResultShareState.i.length>600?'This input is too long for a share link. Use Copy instead or the device share action.':'The calculation link is too long for reliable sharing. Use Copy instead.';
+  return;
+ }
+ copyCalculationLinkBtn.disabled=true;
+ shareLinkStatus.textContent='Copying calculation link…';
+ let copied=false;
+ try{copied=await copyText(link);}catch(error){copied=false;}
+ shareLinkStatus.textContent=copied?'Calculation link copied. Anyone with the link can read the included input values.':'Copy unavailable. Select the link from the browser address bar only after creating it again, or use Copy instead.';
+ copyCalculationLinkBtn.disabled=!confirmShareLinkDisclosure.checked;
+});
+initializeCitationFormats();
 shareResultBtn.addEventListener('click',()=>{
  if(!lastResultShareText)return;
  shareResultPreview.textContent=lastResultShareText;
@@ -947,9 +1069,10 @@ resultHistoryList.addEventListener('click',event=>{
  const entry=resultHistory[Number(button.dataset.historyIndex)];
  reuseResultHistoryEntry(entry);
 });
-clearBtn.addEventListener('click',()=>{[numberInput,targetInput,addInput,multiplyInput,expressionInput,expressionTargetInput].forEach(input=>input.value='');resetResult();});
+clearBtn.addEventListener('click',()=>{[numberInput,targetInput,addInput,multiplyInput,expressionInput,expressionTargetInput].forEach(input=>input.value='');if(sharedCalculationNotice)sharedCalculationNotice.hidden=true;resetResult();});
 [numberInput,targetInput,addInput,multiplyInput,expressionInput,expressionTargetInput].forEach(input=>input.addEventListener('keydown',event=>{if(event.key==='Enter')doCalc();}));
 document.querySelectorAll('.faq button').forEach(button=>button.addEventListener('click',()=>{const faq=button.parentElement;const expanded=faq.classList.toggle('open');button.setAttribute('aria-expanded',String(expanded));button.querySelector('.faq-icon').textContent=expanded?'−':'+';}));
+restoreSharedCalculationFromUrl();
 })();
 </script>
 <script>
