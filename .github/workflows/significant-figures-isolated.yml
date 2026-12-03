@@ -80,6 +80,15 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:4173
         run: node tests/significant-figures-visual-embed-evidence.mjs
+      - name: Upload responsive visual and embed diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sigfig-responsive-embed-diagnostics
+          path: |
+            competitor-evidence/significant-figures-visual-and-embed-diagnostic.json
+            visual-evidence/
+          if-no-files-found: error
       - name: Discover live top-three competitor controls
         timeout-minutes: 5
         run: node tests/significant-figures-competitor-parity.mjs
@@ -88,10 +97,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: sigfig-competitor-dom-discovery
-          path: |
-            competitor-evidence/live-top3-dom.json
-            competitor-evidence/significant-figures-visual-and-embed-diagnostic.json
-            visual-evidence/
+          path: competitor-evidence/live-top3-dom.json
           if-no-files-found: warn
       - name: Stop local static server
         if: always()
