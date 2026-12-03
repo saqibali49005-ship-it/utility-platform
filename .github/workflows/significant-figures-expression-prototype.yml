@@ -1,0 +1,36 @@
+name: Significant Figures expression prototype tests
+
+on:
+  push:
+    branches:
+      - 'experiment/sigfig-acceptance-matrix-2026-12-01'
+    paths:
+      - "significant-figures-expression-engine.js"
+      - "tests/significant-figures-expression-prototype.test.mjs"
+      - "vendor/decimal-10.6.0.js"
+      - ".github/workflows/significant-figures-expression-prototype.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "significant-figures-expression-engine.js"
+      - "docs/specs/SIGFIG_ACCEPTANCE_MATRIX_AST_GATE_2026-12-01.md"
+      - "tests/significant-figures-expression-prototype.test.mjs"
+      - "vendor/decimal-10.6.0.js"
+      - ".github/workflows/significant-figures-expression-prototype.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prototype:
+    name: Expression parser and precision-trace prototype
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run isolated parser acceptance tests
+        run: node tests/significant-figures-expression-prototype.test.mjs

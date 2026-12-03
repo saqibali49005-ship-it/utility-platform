@@ -1,0 +1,66 @@
+name: Significant Figures isolated tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "calculator/index.html"
+      - "significant-figures-engine.js"
+      - "significant-figures-expression-engine.js"
+      - "tests/significant-figures-engine.test.mjs"
+      - "tests/significant-figures.browser.mjs"
+      - "vendor/decimal-10.6.0.js"
+      - "vendor/DECIMAL-JS-LICENSE.txt"
+      - ".github/workflows/significant-figures-isolated.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sigfig-isolated-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  significant-figures:
+    name: Significant Figures unit + browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout exact PR commit
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run isolated engine unit tests
+        run: node tests/significant-figures-engine.test.mjs
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start local static server
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/sigfig-http.log 2>&1 &
+          echo $! > /tmp/sigfig-http.pid
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/calculator/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/sigfig-http.log
+          exit 1
+      - name: Run isolated calculator browser tests
+        env:
+          BASE_URL: http://127.0.0.1:4173
+        run: node tests/significant-figures.browser.mjs
+      - name: Stop local static server
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f /tmp/sigfig-http.pid ]]; then
+            kill "$(cat /tmp/sigfig-http.pid)" 2>/dev/null || true
+          fi
