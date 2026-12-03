@@ -698,6 +698,54 @@ try {
     await page.setViewportSize({ width: 1365, height: 900 });
   });
 
+  await check('Learning options let users hide and restore the digit-by-digit visual', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#numberInput').fill('1.200e3');
+    await page.locator('#calculateBtn').click();
+
+    assert.equal(await page.locator('#learningOptions').isVisible(), true);
+    assert.equal(await page.locator('#showDigitByDigit').isChecked(), true);
+    assert.equal(await page.locator('#digitBreakdown').isVisible(), true);
+    await page.locator('#showDigitByDigit').uncheck();
+    assert.equal(await page.locator('#digitBreakdown').isVisible(), false);
+    assert.equal(await page.locator('#resultValue').innerText(), '4');
+    await page.locator('#showDigitByDigit').check();
+    assert.equal(await page.locator('#digitBreakdown').isVisible(), true);
+  });
+
+  await check('Learning options let users hide and restore arithmetic step-by-step explanations', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await calculateAddition('18.0 + 1.013');
+
+    assert.equal(await page.locator('#showStepByStep').isChecked(), true);
+    assert.equal(await page.locator('#calculationSteps').isVisible(), true);
+    await page.locator('#showStepByStep').uncheck();
+    assert.equal(await page.locator('#calculationSteps').isVisible(), false);
+    assert.equal(await page.locator('#resultValue').innerText(), '19.0');
+    await page.locator('#showStepByStep').check();
+    assert.equal(await page.locator('#calculationSteps').isVisible(), true);
+  });
+
+  await check('Expression learning options independently control operand visuals and precision trace', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('[data-mode="expression"]').click();
+    await page.locator('#expressionInput').fill('4.56 * 1.4');
+    await page.locator('#calculateBtn').click();
+
+    assert.equal(await page.locator('#expressionOperands').isVisible(), true);
+    assert.equal(await page.locator('#expressionTrace').isVisible(), true);
+    await page.locator('#showDigitByDigit').uncheck();
+    assert.equal(await page.locator('#expressionOperands').isVisible(), false);
+    assert.equal(await page.locator('#expressionTrace').isVisible(), true);
+    await page.locator('#showStepByStep').uncheck();
+    assert.equal(await page.locator('#expressionTrace').isVisible(), false);
+    assert.equal(await page.locator('#resultValue').innerText(), '6.4');
+    await page.locator('#showDigitByDigit').check();
+    await page.locator('#showStepByStep').check();
+    assert.equal(await page.locator('#expressionOperands').isVisible(), true);
+    assert.equal(await page.locator('#expressionTrace').isVisible(), true);
+  });
+
   await check('Arithmetic results show their step-by-step precision explanation', async () => {
     await calculateAddition('18.0 + 1.013');
     assert.equal(await page.locator('#calculationSteps').isVisible(), true);
