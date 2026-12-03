@@ -76,6 +76,81 @@ try {
       record.error = error?.message || String(error);
     }
 
+    const fixture = {
+      name: 'multiply-4.56-by-1.4',
+      expression: '4.56 × 1.4',
+      normalizedExpression: '4.56*1.4',
+      classroomExpected: '6.4',
+      outcome: 'inconclusive',
+      action: null,
+      outputCandidates: [],
+      bodyExcerpt: '',
+      error: null,
+    };
+
+    try {
+      if (target.name === 'Omni Calculator') {
+        const expressionInput = page.locator('[id="blockGroups.0.matrices.0.columns.0.0-input"]');
+        await expressionInput.fill(fixture.normalizedExpression);
+        await expressionInput.press('Enter').catch(() => {});
+        await page.waitForTimeout(1800);
+        fixture.action = 'filled expression input and triggered Enter; Omni result appears auto-updating';
+      } else if (target.name === 'SigFigCalculator.com') {
+        await page.locator('#eq').fill(fixture.normalizedExpression);
+        const twoFigures = page.locator('#radio-two');
+        if (await twoFigures.count()) await twoFigures.check().catch(() => {});
+        await page.locator('input[type="submit"]').first().click();
+        await page.waitForTimeout(1200);
+        fixture.action = 'filled expression field, selected 2 significant figures and submitted';
+      } else if (target.name === 'Pearson') {
+        const example = page.getByRole('button', { name: /4\.56.*1\.4.*multiplication rule/i });
+        await example.click();
+        await page.waitForTimeout(300);
+        await page.getByRole('button', { name: /^Calculate$/i }).click();
+        await page.waitForTimeout(1000);
+        fixture.action = 'selected the built-in 4.56 × 1.4 multiplication example and submitted';
+      }
+
+      const observed = await page.evaluate(() => {
+        const visible = element => {
+          const style = getComputedStyle(element);
+          const rect = element.getBoundingClientRect();
+          return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+        };
+        const elements = [...document.querySelectorAll('[id], [class], [role], output, [aria-live]')]
+          .filter(visible)
+          .map(element => ({
+            selectorHint: element.id ? '#' + element.id : element.tagName.toLowerCase() + (typeof element.className === 'string' && element.className.trim() ? '.' + element.className.trim().split(/\\s+/).join('.') : ''),
+            role: element.getAttribute('role'),
+            ariaLive: element.getAttribute('aria-live'),
+            text: (element.innerText || element.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 180),
+          }))
+          .filter(item => item.text && item.text.length <= 180 && /(result|answer|significant|6\\.4|round|precision)/i.test(item.selectorHint + ' ' + item.text))
+          .slice(0, 60);
+        return {
+          bodyText: (document.body?.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 12000),
+          outputCandidates: elements,
+        };
+      });
+      fixture.bodyExcerpt = observed.bodyText.slice(0, 3500);
+      fixture.outputCandidates = observed.outputCandidates;
+      const bodyHasExpected = /(^|[^0-9])6\\.4([^0-9]|$)/.test(observed.bodyText);
+      fixture.outcome = bodyHasExpected ? 'expected-value-visible-in-page' : 'submitted-no-exact-output-match';
+    } catch (error) {
+      fixture.error = error?.message || String(error);
+    }
+
+    record.interactions = [fixture];
+    console.log(JSON.stringify({
+      competitorInteraction: record.name,
+      fixture: fixture.name,
+      outcome: fixture.outcome,
+      action: fixture.action,
+      outputCandidates: fixture.outputCandidates.slice(0, 20),
+      bodyExcerpt: fixture.bodyExcerpt.slice(-1800),
+      error: fixture.error,
+    }));
+
     evidence.push(record);
     console.log(JSON.stringify({
       competitor: record.name,
