@@ -1061,6 +1061,25 @@ try {
     assert.equal(await tabs.evaluateAll(items => items.filter(item => item.tabIndex === 0).length), 1);
   });
 
+  await check('Long-tail numeric FAQs explain ambiguous zeros, explicit precision and rounding', async () => {
+    const faqAnswers = {
+      16: /ambiguous.*review.*1 × 10².*1\.0 × 10².*1\.00 × 10²/i,
+      17: /100\.00 has 5 significant figures/i,
+      18: /0\.01 has 1 significant figure/i,
+      19: /0\.00208 g has 3 significant figures/i,
+      20: /100\.10 in has 5 significant figures/i,
+      21: /2648 rounds to 2650.*2\.65 × 10³.*2600.*2\.6 × 10³/i
+    };
+    for (const [id, pattern] of Object.entries(faqAnswers)) {
+      const answer = await page.locator('#faq-answer-' + id).textContent();
+      assert.match(answer || '', pattern, 'FAQ answer ' + id + ' must preserve the worked example');
+      const button = page.locator('[aria-controls="faq-answer-' + id + '"]');
+      assert.equal(await button.getAttribute('aria-expanded'), 'false');
+      await button.click();
+      assert.equal(await button.getAttribute('aria-expanded'), 'true');
+      assert.equal(await page.locator('#faq-answer-' + id).isVisible(), true);
+    }
+  });
   await check('FAQ accordion announces and synchronizes expanded state', async () => {
     await page.reload({ waitUntil: 'domcontentloaded' });
     const button = page.locator('.faq button').first();
