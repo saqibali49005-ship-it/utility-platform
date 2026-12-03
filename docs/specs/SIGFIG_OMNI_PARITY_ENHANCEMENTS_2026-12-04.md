@@ -72,3 +72,11 @@ Omni Calculator's official documentation states that Share result can include cu
 - Count's helper also shows the input's decimal-place count after applying any scientific exponent: `0.004500` has 6 decimal places; `1.200e3` has 0 decimal places; `1.2e-3` has 4 decimal places.
 - Valid grouped-thousands input is normalized only for formatting after the engine accepts it; e.g. Count `1,234.50` → 6 s.f., Decimal `1234.50`, Scientific `1.23450 × 10^3`, E `1.23450E+3`. The original form remains in the input field/digit explanation.
 - Acceptance checks: Count `0.004500` → 4 s.f., Decimal `0.004500`, Scientific `4.500 × 10^-3`, E `4.500E-3`; Count `1.200e3` → 4 s.f., Decimal `1200 (4 s.f.)`, Scientific `1.200 × 10^3`, E `1.200E+3`; ambiguous `1200` keeps the existing warning and hides formats.
+
+## Long-tail numeric FAQ coverage
+
+- Added six focused numeric FAQs based on gaps in the live top-three content benchmark: ambiguous `100`; explicit-precision `100.00`; `0.01`; `0.00208 g`; `100.10 in`; and `2648` rounded to two or three significant figures.
+- The `100` answer deliberately preserves the existing ambiguity guard and shows scientific-notation forms for 1, 2 and 3 significant figures rather than guessing a count.
+- Worked answers clarify leading placeholders, interior zeros, trailing decimal zeros and unambiguous scientific notation. Rounding answers show both decimal results and scientific notation so target precision is visible.
+- No formula, engine, precision propagation, result output, mode behavior or production configuration changed.
+- Browser acceptance coverage checks all six answers and verifies each accordion can be opened with synchronized `aria-expanded` state.
