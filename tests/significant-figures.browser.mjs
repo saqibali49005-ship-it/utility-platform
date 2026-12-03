@@ -1206,6 +1206,58 @@ try {
     assert.match(await page.locator('#citationCopyStatus').innerText(), /APA citation copied/i);
   });
 
+
+  await check('Embed panel provides a responsive branded iframe snippet and copies it', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#sigfigEmbedDetails > summary').click();
+    const code = await page.locator('#sigfigEmbedCodeOutput').innerText();
+    assert.match(code, /https:\/\/zemtools\.com\/calculator\/\?embed=1/);
+    assert.match(code, /title="Significant Figures Calculator by ZemTools"/);
+    assert.match(code, /width="100%"/);
+    assert.match(code, /loading="lazy"/);
+    assert.match(code, /allow="clipboard-write"/);
+
+    await page.evaluate(() => {
+      window.__zemCopiedEmbedCode = '';
+      Object.defineProperty(window, 'isSecureContext', { configurable: true, value: true });
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async value => { window.__zemCopiedEmbedCode = value; } }
+      });
+    });
+    await page.locator('#sigfigCopyEmbedCodeBtn').click();
+    assert.equal(await page.evaluate(() => window.__zemCopiedEmbedCode), code);
+    assert.match(await page.locator('#sigfigEmbedCopyStatus').innerText(), /embed code copied/i);
+  });
+
+  await check('Calculator runs in a compact, branded cross-origin iframe embed mode', async () => {
+    const parentUrl = baseUrl.replace('127.0.0.1', 'localhost') + '/calculator/';
+    await page.goto(parentUrl, { waitUntil: 'domcontentloaded' });
+    await page.evaluate(src => {
+      const frame = document.createElement('iframe');
+      frame.id = 'sigfigEmbedTestFrame';
+      frame.src = src;
+      frame.title = 'Significant Figures Calculator by ZemTools';
+      frame.allow = 'clipboard-write';
+      document.body.appendChild(frame);
+    }, baseUrl + '/calculator/?embed=1');
+
+    const embed = page.frameLocator('#sigfigEmbedTestFrame');
+    await embed.locator('#sigfigEmbedAttribution').waitFor({ state: 'visible' });
+    assert.equal(await embed.locator('html').evaluate(el => el.classList.contains('sigfig-embed-mode')), true);
+    assert.equal(await embed.locator('.site-header').isVisible(), false);
+    assert.equal(await embed.locator('.hero-shell').isVisible(), false);
+    assert.equal(await embed.locator('.sigfig-guide').isVisible(), false);
+    assert.equal(await embed.locator('.faq-card').isVisible(), false);
+    assert.equal(await embed.locator('.tool-card').isVisible(), true);
+    assert.equal(await embed.locator('.result-card').isVisible(), true);
+    assert.match(await embed.locator('#sigfigEmbedAttribution').innerText(), /Powered by ZemTools/i);
+
+    await embed.locator('#numberInput').fill('0.004560');
+    await embed.locator('#calculateBtn').click();
+    assert.equal(await embed.locator('#resultValue').innerText(), '4');
+  });
+
 } finally {
   await browser.close();
 }
