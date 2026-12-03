@@ -17,7 +17,9 @@ on:
       - ".github/workflows/significant-figures-isolated.yml"
       - "docs/ZEMTOOLS_PROJECT_LOG.md"
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - "audit/sigfig-top3-live-fixtures-2026-12-03"
     paths:
       - "calculator/index.html"
       - "significant-figures-engine.js"
