@@ -117,6 +117,7 @@ try {
       expectedValueContexts: [],
       bodyExcerpt: '',
       error: null,
+      additionalFixtures: [],
     };
 
     try {
@@ -238,6 +239,10 @@ try {
         });
         if (consentBlockerVisible) {
           fixture.outcome = 'consent-required';
+          fixture.additionalFixtures.push(
+            { name: 'count-0.004500', outcome: 'consent-required', note: 'OneTrust overlay visible; no choice made' },
+            { name: 'round-3.14159-to-3-sf', outcome: 'consent-required', note: 'OneTrust overlay visible; no choice made' }
+          );
           throw new Error('Visible OneTrust overlay blocks the calculator; no cookie choice was made.');
         }
         const example = page.getByRole('button', { name: /4[.]56.*1[.]4.*multiplication rule/i });
@@ -284,6 +289,102 @@ try {
       fixture.outcome = (exactResultCandidate || labelledResultContext)
         ? 'expected-value-visible-in-result-context'
         : 'submitted-no-exact-output-match';
+
+      // Additional shared fixtures: Count 0.004500 -> 4 and Round 3.14159 -> 3.14.
+      if (target.name === 'Omni Calculator') {
+        const precisionInput = page.locator('[id="blockGroups.0.matrices.1.columns.0.0-input"]');
+        const runOmniFixture = async (name, input, precision, expected, matcher) => {
+          const item = { name, input, precision, expected, outcome: 'inconclusive' };
+          try {
+            await page.locator('[id="blockGroups.0.matrices.0.columns.0.0-input"]').fill(input);
+            await precisionInput.fill(precision);
+            await page.waitForTimeout(1500);
+            const body = await page.locator('body').innerText();
+            item.bodyExcerpt = body.slice(-3200);
+            item.expectedContexts = [...body.matchAll(matcher)].slice(0, 6).map(m => m[0]);
+            item.outcome = item.expectedContexts.length
+              ? 'expected-value-visible-in-page'
+              : 'no-labelled-expected-value';
+          } catch (error) {
+            item.error = error?.message || String(error);
+          }
+          fixture.additionalFixtures.push(item);
+        };
+        await runOmniFixture(
+          'count-0.004500', '0.004500', '',
+          '4', /(?:number of significant figures|significant figures)[^\n]{0,40}4|4 significant figures/gi
+        );
+        await runOmniFixture(
+          'round-3.14159-to-3-sf', '3.14159', '3',
+          '3.14', /(?:decimal notation|result|answer)[^\n]{0,60}3[.]14/gi
+        );
+      } else if (target.name === 'SigFigCalculator.com') {
+        const runSigFigFixture = async (name, input, selectedRadio, expected, matcher) => {
+          const item = { name, input, selectedRadio, expected, outcome: 'inconclusive' };
+          try {
+            await page.locator('#eq').fill(input);
+            await page.locator('input[name="sigFigures"]').evaluateAll((radios, selected) => {
+              for (const radio of radios) {
+                radio.checked = radio.id === selected;
+                radio.dispatchEvent(new Event('input', { bubbles: true }));
+                radio.dispatchEvent(new Event('change', { bubbles: true }));
+              }
+            }, selectedRadio);
+            await page.locator('#sf').fill('');
+            await page.locator('.hg-button-enter:visible').click({ timeout: 5000 });
+            await page.waitForTimeout(1800);
+            const resultText = await page.locator('#resultDiv').innerText();
+            item.resultText = resultText.slice(0, 2200);
+            item.expectedContexts = [...resultText.matchAll(matcher)].slice(0, 6).map(m => m[0]);
+            item.outcome = item.expectedContexts.length
+              ? 'expected-value-visible-in-result-panel'
+              : 'no-labelled-expected-value';
+          } catch (error) {
+            item.error = error?.message || String(error);
+          }
+          fixture.additionalFixtures.push(item);
+        };
+        await runSigFigFixture(
+          'count-0.004500', '0.004500', null,
+          '4', /(?:4 significant figures|number of significant figures)[^\n]{0,60}/gi
+        );
+        await runSigFigFixture(
+          'round-3.14159-to-3-sf', '3.14159', 'radio-three',
+          '3.14', /(?:answer|rounded|3[.]14)[^\n]{0,100}/gi
+        );
+      } else if (target.name === 'Pearson') {
+        const runPearsonQuickExample = async (name, modePattern, examplePattern, expected) => {
+          const item = { name, expected, outcome: 'inconclusive' };
+          try {
+            await page.getByRole('button', { name: modePattern }).click();
+            await page.waitForTimeout(300);
+            await page.getByRole('button', { name: examplePattern }).click();
+            await page.getByRole('button', { name: /^Calculate$/i }).click();
+            await page.waitForTimeout(900);
+            const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ').trim();
+            item.bodyExcerpt = body.slice(-3200);
+            item.expectedVisible = body.includes(expected);
+            item.outcome = item.expectedVisible
+              ? 'expected-value-visible-in-page'
+              : 'no-expected-value-visible';
+          } catch (error) {
+            item.error = error?.message || String(error);
+          }
+          fixture.additionalFixtures.push(item);
+        };
+        await runPearsonQuickExample(
+          'count-0.004500',
+          /count sig figs in a number/i,
+          /0[.]004500.*leading.*trailing zeros/i,
+          '4 significant figures'
+        );
+        await runPearsonQuickExample(
+          'round-3.14159-to-3-sf',
+          /round.*to N sig figs/i,
+          /round pi to 3 sig figs/i,
+          '3.14'
+        );
+      }
     } catch (error) {
       fixture.error = error?.message || String(error);
     }
@@ -298,6 +399,7 @@ try {
       action: fixture.action,
       outputCandidates: fixture.outputCandidates.slice(0, 20),
       bodyExcerpt: fixture.bodyExcerpt.slice(-1800),
+      additionalFixtures: fixture.additionalFixtures,
       error: fixture.error,
     }));
 
@@ -320,7 +422,7 @@ try {
 await mkdir('competitor-evidence', { recursive: true });
 await writeFile('competitor-evidence/live-top3-dom.json', JSON.stringify({
   generatedAt: new Date().toISOString(),
-  note: 'DOM/control discovery only. This is not yet a same-input calculation parity pass.',
+  note: 'Common multiplication fixture plus independent Count and Round fixtures. This is a partial acceptance matrix, not full feature parity.',
   evidence,
 }, null, 2));
 
