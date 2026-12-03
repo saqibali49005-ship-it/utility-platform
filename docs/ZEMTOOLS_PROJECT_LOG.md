@@ -6556,3 +6556,17 @@ All four workflows were attached to exact PR head `5bd4bbbaf546cf906310812248063
 - PR #144 remains **OPEN / DRAFT / UNMERGED**. PR #147 unchanged. No merge, Ready transition, release, production deploy, main/live, DNS, Cloudflare production-setting or locked calculator changes. Wire Size, Time and Business Hours source remains untouched by this checkpoint.
 - Next safe steps: once the exact Retry-After expiry is known, make one controlled Pearson interaction comparison; after the user explicitly requests Preview, complete the visual sign-off. Do not create a Preview or merge PR #144 from a generic `Go`.
 
+
+
+## 3 December 2026 — Revision 168: Significant Figures page navigation and source transparency
+
+- Continued from PR #144's feature branch after confirming prior exact-head CI runs #2019, #166 and #1255 were successful.
+- Competitor page review reconfirmed a page-level navigation gap: ZemTools already had substantive guidance, rule formulas, worked examples, result explanations and OpenStax/NIST links, but the long guide had no table of contents. Omni's published documentation identifies an article table of contents, creator/source information and detailed explanations as elements of its calculator-page experience.
+- Updated `calculator/index.html` on the feature branch: six-link accessible “On this page” navigation; stable target IDs for definition, how-to, precision rules, multi-step expressions, sources/conventions and FAQs; responsive grid layout with a one-column 320px fallback; visible keyboard focus and scroll-margin offsets.
+- Added a distinct “Sources and calculation conventions” section. It explains that OpenStax supports measurement uncertainty/accuracy/precision context and NIST TN 1297 supports formal combined standard uncertainty; these sources do not dictate every classroom convention implemented by the calculator. No author/reviewer identity was invented.
+- Updated `tests/significant-figures.browser.mjs` with two tests covering all six unique navigation targets, no horizontal overflow at 320px, both reference links and source-scope wording.
+- Page commit: `db8bb60bf451802d550fc40e2a2673dc229eddc5`. Browser-test commit/current PR #144 head: `2b3018ff7c36857a812facede6ce487194d1ec48`.
+- Exact-head workflows triggered for current head: Foundation Check #2020 run `47001999689`; Significant Figures isolated tests #167 run `47001999849`; Expression prototype #181 run `47001999899`; Cloudflare Production Deploy #1256 run `47001999808`. All were IN_PROGRESS at logging time. No pass/fail claims yet; verify all jobs, and confirm production deploy and Preview jobs are skipped.
+- Source checks confirm exactly one each of the six new anchor IDs, one contents navigation region and two new browser checks. Static source verification is not human visual acceptance.
+- PR #144 remains OPEN / DRAFT / UNMERGED. No Preview, merge, Ready transition, production/main/live/DNS/Cloudflare production modification, PR #147 change, or locked Wire Size/Time/Business Hours calculator change. Pearson live runtime and human visual QA remain pending; competitor parity remains AMBER.
+- Next: verify all exact-head workflows, then continue remaining trust/authorship and visual QA gaps. Do not create Preview or merge PR #144 without explicit user request.
