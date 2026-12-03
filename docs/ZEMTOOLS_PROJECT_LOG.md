@@ -6590,3 +6590,11 @@ All four workflows were attached to exact PR head `5bd4bbbaf546cf906310812248063
 - Production remains on `main` commit `003140d8f8ed14d8264c247f2c8f937fa3bef9a2`. PR #144 remains OPEN / DRAFT / UNMERGED. No main merge, release, live deployment, DNS, production Cloudflare settings, PR #147 or locked calculator changes.
 - Competitor status: core functional parity is strong; full page parity is not claimed. Genuine outstanding differences include named editorial reviewers/policy, share/cite workflow and relevant dedicated companion calculators. Do not fabricate reviewer credentials or infer Google ranking from this implementation.
 - Preview screenshot capture was rate-limited by Cloudflare; responsive DOM and actual scroll measurements passed, but a separate screenshot visual sign-off remains available for final user review.
+
+
+## 3 December 2026 — Narrow-viewport Report Problem overlap mitigation
+- Approved Preview inspection at commit `b3a1997bb302b09fb7a5b7b56d210975a554aabd` found a 320px-only collision: the fixed Report Problem pill overlapped the calculator card heading / Clear control at the initial viewport. 320px document width itself remained overflow-free.
+- Minimal page-scoped correction: at widths up to 350px, keep the Report control fixed but render it as an accessible 28×28 flag icon, positioned 4px from the right and 12px from the bottom. Its existing accessible name and title remain available.
+- Added a 320px browser regression check for fixed position, exact offsets/size, zero overlap with the calculator heading and Clear button, and no horizontal overflow.
+- Exact-head automated checks and fresh Pages Preview must be rerun before calling this mitigation accepted. Browser Run screenshot capture reached a hard rate limit during this QA session, so post-change visual screenshot sign-off is not claimed here.
+- PR #144 remains OPEN / DRAFT / UNMERGED. Production/main/live, DNS, Cloudflare production settings, PR #147 and locked Wire Size/Time/Business Hours calculators remain untouched.

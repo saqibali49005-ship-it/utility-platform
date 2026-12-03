@@ -36,6 +36,30 @@ try {
     assert.ok(mobileStyle.right >= 8 && mobileStyle.right <= 16, 'Mobile control should stay near the viewport right edge');
     assert.ok(mobileStyle.bottom >= 8 && mobileStyle.bottom <= 16, 'Mobile control should stay near the viewport bottom edge');
 
+    await page.setViewportSize({ width: 320, height: 780 });
+    const narrowGeometry = await reportButton.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      const clear = document.querySelector('#clearBtn').getBoundingClientRect();
+      const title = document.querySelector('.card-head h2').getBoundingClientRect();
+      const overlaps = other => !(rect.right <= other.left || rect.left >= other.right || rect.bottom <= other.top || rect.top >= other.bottom);
+      return {
+        position: getComputedStyle(el).position,
+        width: Math.round(rect.width),
+        right: Math.round(window.innerWidth - rect.right),
+        bottom: Math.round(window.innerHeight - rect.bottom),
+        overlapsClear: overlaps(clear),
+        overlapsTitle: overlaps(title),
+        overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
+      };
+    });
+    assert.equal(narrowGeometry.position, 'fixed');
+    assert.equal(narrowGeometry.width, 28);
+    assert.equal(narrowGeometry.right, 4);
+    assert.equal(narrowGeometry.bottom, 12);
+    assert.equal(narrowGeometry.overlapsClear, false, 'Narrow Report control must not cover Clear');
+    assert.equal(narrowGeometry.overlapsTitle, false, 'Narrow Report control must not cover the calculator title');
+    assert.equal(narrowGeometry.overflow, false);
+
     await page.setViewportSize({ width: 1365, height: 900 });
     assert.equal(await reportButton.evaluate(el => getComputedStyle(el).position), 'fixed');
   });
