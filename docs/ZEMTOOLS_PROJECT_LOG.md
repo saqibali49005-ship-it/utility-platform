@@ -6570,3 +6570,11 @@ All four workflows were attached to exact PR head `5bd4bbbaf546cf906310812248063
 - Source checks confirm exactly one each of the six new anchor IDs, one contents navigation region and two new browser checks. Static source verification is not human visual acceptance.
 - PR #144 remains OPEN / DRAFT / UNMERGED. No Preview, merge, Ready transition, production/main/live/DNS/Cloudflare production modification, PR #147 change, or locked Wire Size/Time/Business Hours calculator change. Pearson live runtime and human visual QA remain pending; competitor parity remains AMBER.
 - Next: verify all exact-head workflows, then continue remaining trust/authorship and visual QA gaps. Do not create Preview or merge PR #144 without explicit user request.
+
+
+## 3 December 2026 — Significant Figures parity work: methodology transparency
+- Continued from Dropbox Master Plan Revision 170 and PR #144 exact head `befb4a4689acd6007248031a1e7806fcfe6f31f1` under Smart Workflow + Expert Partner Mode.
+- Added a page-level “Calculation method and validation” section with a seventh contents-navigation link. It discloses the actual Decimal.js 210-significant-digit internal contexts, HALF_UP rounding, guard-digit/final-rounding behavior, the 40-significant-digit repeating-division detail display, and the 100-significant-figure-per-operand limit in two-number multiplication/division.
+- The new copy explicitly distinguishes software regression testing from independent peer review and formal measurement-uncertainty propagation; no author, reviewer or credential is invented.
+- Updated the browser regression to require the new navigation target and verify the disclosed implementation limits plus no horizontal overflow at 320px.
+- This implementation commit is pending exact-head unit/browser/Foundation validation. Visual acceptance remains pending until the approved final Preview is inspected. PR #144 remains OPEN / DRAFT / UNMERGED; main/live, DNS, production configuration, PR #147 and locked Wire Size/Time/Business Hours pages remain untouched.

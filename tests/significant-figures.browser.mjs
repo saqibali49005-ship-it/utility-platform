@@ -63,7 +63,7 @@ try {
     const contents = page.locator('.sigfig-contents');
     assert.equal(await contents.count(), 1);
     const links = contents.locator('a[href^="#"]');
-    assert.equal(await links.count(), 6);
+    assert.equal(await links.count(), 7);
     const targets = await links.evaluateAll(items => items.map(link => link.getAttribute('href').slice(1)));
     assert.equal(new Set(targets).size, targets.length);
     for (const target of targets) assert.equal(await page.locator('#' + target).count(), 1, 'Missing contents target: ' + target);
@@ -744,6 +744,22 @@ try {
     assert.equal(await page.locator('#digitBreakdown').isHidden(), true);
     assert.equal(await page.locator('#calculationSteps').isHidden(), true);
     assert.equal(await page.locator('#expressionOperands').isHidden(), true);
+  });
+
+  await check('Calculation method discloses precision limits, rounding and validation scope', async () => {
+    const methodHeading = page.locator('#sigfig-method');
+    assert.equal(await methodHeading.count(), 1);
+    const guideText = (await page.locator('.sigfig-guide').innerText()).replace(/\s+/g, ' ');
+    assert.match(guideText, /210 significant digits of internal working precision/i);
+    assert.match(guideText, /HALF_UP rounding/i);
+    assert.match(guideText, /40 significant digits/i);
+    assert.match(guideText, /up to 100 significant figures/i);
+    assert.match(guideText, /not independent peer review/i);
+    const tocMethodLink = page.locator('.sigfig-contents a[href="#sigfig-method"]');
+    assert.equal(await tocMethodLink.count(), 1);
+    await page.setViewportSize({ width: 320, height: 800 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
+    await page.setViewportSize({ width: 1365, height: 900 });
   });
 } finally {
   await browser.close();
