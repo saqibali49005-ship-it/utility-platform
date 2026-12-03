@@ -211,6 +211,12 @@ try {
     assert.equal(await page.locator('#numberInput').inputValue(), '0.004500');
     assert.equal(await page.locator('#targetInput').inputValue(), '');
     assert.equal(await page.locator('#resultValue').innerText(), '4');
+    assert.equal(await page.locator('#resultFormats').isVisible(), true);
+    assert.equal(await page.locator('#resultFormatsTitle').innerText(), 'Equivalent input formats');
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '0.004500');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '4.500 × 10^-3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '4.500E-3');
+    assert.match(await page.locator('#resultFormatsHint').innerText(), /same input value/i);
   });
 
   await check('Round quick example loads 3.14159 with a three-figure target and reports 3.14', async () => {
@@ -229,6 +235,7 @@ try {
     assert.equal(await page.locator('#digitBreakdown').isVisible(), false);
     assert.equal(await page.locator('#copyResultBtn').isVisible(), false);
     assert.equal(await page.locator('#shareResultBtn').isVisible(), false);
+    assert.equal(await page.locator('#resultFormats').isVisible(), false);
   });
 
   await check('Individual Copy Result copies the current result and hides after invalid input', async () => {
@@ -659,6 +666,10 @@ try {
     assert.equal(await page.locator('#resultValue').innerText(), '4');
     assert.equal(await page.locator('#digitTokenRow [data-kind="exponent"]').count(), 1);
     assert.equal(await page.locator('#digitTokenRow [data-kind="significant"]').count(), 4);
+    assert.equal(await page.locator('#resultFormats').isVisible(), true);
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '1200 (4 s.f.)');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '1.200 × 10^3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '1.200E+3');
   });
 
   await check('Count mode keeps Enter-key calculation functional', async () => {
