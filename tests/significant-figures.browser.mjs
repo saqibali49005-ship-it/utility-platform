@@ -345,6 +345,7 @@ try {
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#resultValue').innerText(), '1.0e+1');
     assert.equal(await page.locator('#resultFormats').isVisible(), true);
+    assert.match(await page.locator('#resultFormats .sigfig-result-formats-hint').first().innerText(), /E\+1 to mean × 10\^1.*E-3 to mean × 10\^-3/);
     assert.equal(await page.locator('#decimalResultFormat').innerText(), '10 (2 s.f.)');
     assert.equal(await page.locator('#scientificResultFormat').innerText(), '1.0 × 10^1');
     assert.equal(await page.locator('#eResultFormat').innerText(), '1.0E+1');
@@ -365,6 +366,13 @@ try {
     assert.equal(await page.locator('#decimalResultFormat').innerText(), '4');
     assert.equal(await page.locator('#scientificResultFormat').innerText(), '4 × 10^0');
     assert.equal(await page.locator('#eResultFormat').innerText(), '4E+0');
+
+    await page.locator('[data-mode="multiply"]').click();
+    await page.locator('#multiplyInput').fill('0.00450 × 2.0');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '0.0090');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '9.0 × 10^-3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '9.0E-3');
 
     await page.locator('[data-mode="expression"]').click();
     await page.locator('#expressionInput').fill('log(100)');
