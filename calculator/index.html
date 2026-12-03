@@ -232,6 +232,7 @@
   <div class="sigfig-result-format"><span class="sigfig-result-format-label">E notation</span><span id="eResultFormat" class="sigfig-result-format-value">—</span></div>
  </div>
  <p class="sigfig-result-formats-hint">All formats represent the same reported result. Parenthetical significant-figure counts keep placeholder zeroes unambiguous in decimal notation.</p>
+ <p id="resultCarryPrecisionNote" class="sigfig-result-formats-hint" role="note" hidden></p>
 </div>
 <div class="sigfig-result-history-controls">
  <button id="toggleResultHistory" class="secondary" type="button" aria-expanded="false" aria-controls="resultHistoryPanel" hidden>Show previous results (0)</button>
@@ -532,9 +533,11 @@ function prepareShareResult(modeKey,input,target,value,precision){
  shareResultStatus.textContent='';
 }
 
-function renderResultFormats(valueText){
+function renderResultFormats(valueText,context={}){
  const formats=document.getElementById('resultFormats');
+ const carryNote=document.getElementById('resultCarryPrecisionNote');
  formats.hidden=true;
+ if(carryNote){carryNote.hidden=true;carryNote.textContent='';}
  ['decimalResultFormat','scientificResultFormat','eResultFormat'].forEach(id=>{document.getElementById(id).textContent='—';});
  try{
   const source=String(valueText==null?'':valueText).trim();
@@ -566,6 +569,15 @@ function renderResultFormats(valueText){
   document.getElementById('decimalResultFormat').textContent=decimalText;
   document.getElementById('scientificResultFormat').textContent=scientificText;
   document.getElementById('eResultFormat').textContent=eText;
+  if(carryNote&&context.mode==='round'&&String(context.input||'').trim()){
+   const original=new D(String(context.input).trim());
+   const target=Number(context.target);
+   const carryOccurred=!original.isZero()&&!value.isZero()&&value.abs().e>original.abs().e;
+   if(carryOccurred&&Number.isInteger(target)&&target===digits){
+    carryNote.textContent='Rounding carry: '+context.input+' rounded to '+target+' significant figures becomes '+decimalText+'. The trailing zero is significant. Equivalent forms are '+scientificText+' and '+eText+'.';
+    carryNote.hidden=false;
+   }
+  }
   formats.hidden=false;
  }catch(error){
   formats.hidden=true;
@@ -800,7 +812,7 @@ function doCalc(){
  const result=engine.calculate(mode,{number:numberInput.value,target:targetInput.value,expression});
  if(!result.ok){resultValue.textContent='—';resultSub.textContent=result.error;resultSub.style.color='#b42318';resultSub.style.fontWeight='800';fullPrecisionLabel.textContent='Full Precision (Reference)';fullPrecision.textContent='—';sigCount.textContent='—';return;}
  resultValue.textContent=result.value;resultSub.textContent=result.subtitle;resultSub.style.color='';resultSub.style.fontWeight='';fullPrecisionLabel.textContent=result.fullPrecisionLabel||(mode==='count'?'Input as entered':mode==='round'?'Unrounded input value':'Full Precision (Reference)');fullPrecision.textContent=result.fullPrecision;sigCount.textContent=result.count;
- lastResultText=result.value;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';renderResultFormats(result.value);prepareShareResult(mode,mode==='count'||mode==='round'?numberInput.value:expression,mode==='round'?targetInput.value:'',result.value,sigCount.textContent);
+ lastResultText=result.value;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';renderResultFormats(result.value,{mode,input:rawInput,target:mode==='round'?targetInput.value:''});prepareShareResult(mode,mode==='count'||mode==='round'?numberInput.value:expression,mode==='round'?targetInput.value:'',result.value,sigCount.textContent);
  if(rawInput!==null)renderDigitBreakdown(rawInput);
  renderCalculationSteps(result);
  addResultHistoryEntry({mode,input:mode==='count'||mode==='round'?numberInput.value:expression,target:mode==='round'?targetInput.value:'',value:result.value,precision:sigCount.textContent});
