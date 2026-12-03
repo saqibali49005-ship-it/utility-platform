@@ -14,8 +14,20 @@ Omni Calculator's official documentation states that Share result can include cu
 
 1. Calculation-state share link: provide a second, explicitly consented option alongside the existing text-only native share. Encode only the supported calculator mode, input/expression and optional rounding target in a versioned URL fragment. Never put values in the query string, send them to a server, store them, or auto-run a restored calculation.
 2. Citation formats: provide copyable APA-style, MLA, Chicago, BibTeX and HTML citations using the page title, ZemTools publisher/site identity, canonical URL and a dynamically generated access date. Do not invent a personal author, reviewer, publication date, citation count or endorsement.
+3. Self-serve calculator embed: provide a copyable responsive iframe snippet and a compact `?embed=1` view with calculator/result UI and Powered by ZemTools attribution. No calculation inputs are sent to the parent site or stored server-side.
 
 ## Privacy and validation rules
+
+3. Self-serve calculator embed: provide a copyable, responsive iframe snippet using the canonical Significant Figures page with a compact `?embed=1` presentation. The embedded view keeps the interactive calculator/result UI and a visible Powered by ZemTools link, while removing surrounding site navigation/editorial chrome. The host site does not receive the visitor's inputs from the iframe. No separate server, calculation API or stored payload is introduced. This is not an approval-controlled partner widget like Omni's; external production framing policy must be verified independently before claiming universal third-party embed availability.
+
+## Embed-specific requirements
+- The copy-code UI is opt-in and provides the exact canonical iframe snippet, with a title, lazy loading, 100% width, bounded styling and clipboard-write permission.
+- The `?embed=1` presentation must preserve the same calculator behavior and precision rules, while hiding the full site header, hero, guide, FAQ, footer, TOC and floating report control.
+- A clear `Powered by ZemTools` attribution link remains visible in the embedded frame.
+- Do not add parent-page message listeners, postMessage APIs, remote storage or analytics payloads. The embed must not transfer entered values to the parent page.
+- Local cross-origin Playwright coverage uses a different host name for the parent and the loopback host for the iframe, verifies the compact chrome, attribution and a real Count calculation.
+- Local iframe success does not prove the production edge permits framing. Check deployed response headers / CSP before advertising universal embedding. Do not alter Cloudflare or production configuration without the existing approval gate.
+
 
 - The calculation-link UI remains closed until the user opens Share result.
 - Link creation requires an unchecked-by-default acknowledgement that anyone with the link can read the included values.
@@ -29,7 +41,7 @@ Omni Calculator's official documentation states that Share result can include cu
 - The existing text-only native share and clipboard fallback remain intact.
 - Copy controls use the existing clipboard helper and provide an explicit failure status. No fake success state.
 - Citation outputs use textContent; HTML snippets are generated with escaped text and attributes.
-- No individual byline, reviewer badge, fabricated user feedback, star rating, visitor count, editorial-review claim, embed endpoint or new companion calculator is introduced.
+- No individual byline, reviewer badge, fabricated user feedback, star rating, visitor count, editorial-review claim or new companion calculator is introduced. A self-serve iframe embed is included; production frame-policy compatibility remains unverified.
 
 ## Acceptance checks
 
@@ -39,5 +51,6 @@ Omni Calculator's official documentation states that Share result can include cu
 - Supported links restore the appropriate mode and input/target without calculating; the recipient must press Calculate.
 - Invalid, unsupported, control-character and oversized states fail closed without mutating inputs.
 - Citation panel generates all five formats with no invented person/date and copies the selected citation.
+- Embed snippet copies correctly; a cross-origin local iframe displays calculator and result only, retains attribution, and runs Count successfully. Production framing policy remains an external deployment gate.
 - Existing arithmetic, precision semantics, result sharing, history, keyboard navigation and responsive behavior remain unchanged.
 - Run the isolated engine and Playwright browser suites on the exact new PR head. Keep all work OPEN / DRAFT / UNMERGED until separately reviewed; production/main/live remain untouched.
