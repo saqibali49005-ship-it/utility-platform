@@ -265,13 +265,13 @@ html.sigfig-embed-mode body.sigfig-tool .layout>.result-card{min-width:0;margin:
 </section>
 <div class="stats"><div class="stat"><div class="stat-icon">▤</div><strong id="fullPrecisionLabel">Full Precision (Reference)</strong><span id="fullPrecision">—</span></div><div class="stat"><div class="stat-icon">◎</div><strong id="sigCountLabel">Significant Figures in Result</strong><span id="sigCount">—</span></div></div>
 <div id="resultFormats" class="sigfig-result-formats" hidden aria-label="Equivalent result formats">
- <div class="sigfig-result-formats-title">Equivalent result formats</div>
+ <div id="resultFormatsTitle" class="sigfig-result-formats-title">Equivalent result formats</div>
  <div class="sigfig-result-formats-grid">
   <div class="sigfig-result-format"><span class="sigfig-result-format-label">Decimal notation</span><span id="decimalResultFormat" class="sigfig-result-format-value">—</span></div>
   <div class="sigfig-result-format"><span class="sigfig-result-format-label">Scientific notation</span><span id="scientificResultFormat" class="sigfig-result-format-value">—</span></div>
   <div class="sigfig-result-format"><span class="sigfig-result-format-label">E notation</span><span id="eResultFormat" class="sigfig-result-format-value">—</span></div>
  </div>
- <p class="sigfig-result-formats-hint">All formats represent the same reported result. E notation uses E+1 to mean × 10^1 and E-3 to mean × 10^-3. Parenthetical significant-figure counts keep placeholder zeroes unambiguous in decimal notation.</p>
+ <p id="resultFormatsHint" class="sigfig-result-formats-hint">All formats represent the same reported result. E notation uses E+1 to mean × 10^1 and E-3 to mean × 10^-3. Parenthetical significant-figure counts keep placeholder zeroes unambiguous in decimal notation.</p>
  <p id="resultCarryPrecisionNote" class="sigfig-result-formats-hint" role="note" hidden></p>
 </div>
 <div class="sigfig-result-history-controls">
@@ -601,8 +601,16 @@ function prepareShareResult(modeKey,input,target,value,precision){
 
 function renderResultFormats(valueText,context={}){
  const formats=document.getElementById('resultFormats');
+ const title=document.getElementById('resultFormatsTitle');
+ const hint=document.getElementById('resultFormatsHint');
  const carryNote=document.getElementById('resultCarryPrecisionNote');
  formats.hidden=true;
+ const countingInput=context.mode==='count';
+ if(title)title.textContent=countingInput?'Equivalent input formats':'Equivalent result formats';
+ formats.setAttribute('aria-label',countingInput?'Equivalent input formats':'Equivalent result formats');
+ if(hint)hint.textContent=countingInput
+  ?'All three formats represent the same input value. E+3 means × 10^3 and E-3 means × 10^-3. Scientific and E notation keep significant trailing zeros visible; a parenthetical count clarifies whole-number decimal precision.'
+  :'All formats represent the same reported result. E notation uses E+1 to mean × 10^1 and E-3 to mean × 10^-3. Parenthetical significant-figure counts keep placeholder zeroes unambiguous in decimal notation.';
  if(carryNote){carryNote.hidden=true;carryNote.textContent='';}
  ['decimalResultFormat','scientificResultFormat','eResultFormat'].forEach(id=>{document.getElementById(id).textContent='—';});
  try{
@@ -879,7 +887,9 @@ function doCalc(){
  const result=engine.calculate(mode,{number:numberInput.value,target:targetInput.value,expression});
  if(!result.ok){resultValue.textContent='—';resultSub.textContent=result.error;resultSub.style.color='#b42318';resultSub.style.fontWeight='800';fullPrecisionLabel.textContent='Full Precision (Reference)';fullPrecision.textContent='—';sigCount.textContent='—';return;}
  resultValue.textContent=result.value;resultSub.textContent=result.subtitle;resultSub.style.color='';resultSub.style.fontWeight='';fullPrecisionLabel.textContent=result.fullPrecisionLabel||(mode==='count'?'Input as entered':mode==='round'?'Unrounded input value':'Full Precision (Reference)');fullPrecision.textContent=result.fullPrecision;sigCount.textContent=result.count;
- lastResultText=result.value;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';renderResultFormats(result.value,{mode,input:rawInput,target:mode==='round'?targetInput.value:''});prepareShareResult(mode,mode==='count'||mode==='round'?numberInput.value:expression,mode==='round'?targetInput.value:'',result.value,sigCount.textContent);
+ lastResultText=result.value;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';
+ renderResultFormats(mode==='count'?rawInput:result.value,{mode,input:rawInput,target:mode==='round'?targetInput.value:''});
+ prepareShareResult(mode,mode==='count'||mode==='round'?numberInput.value:expression,mode==='round'?targetInput.value:'',result.value,sigCount.textContent);
  if(rawInput!==null)renderDigitBreakdown(rawInput);
  renderCalculationSteps(result);
  addResultHistoryEntry({mode,input:mode==='count'||mode==='round'?numberInput.value:expression,target:mode==='round'?targetInput.value:'',value:result.value,precision:sigCount.textContent});
