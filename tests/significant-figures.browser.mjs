@@ -380,6 +380,39 @@ try {
     assert.equal(await page.locator('#resultFormats').isVisible(), false);
   });
 
+
+  await check('Carry rounding explains why 10.0, 1.00 × 10^1 and 1.00E+1 all preserve three significant figures', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('[data-mode="round"]').click();
+    await page.locator('#numberInput').fill('9.996');
+    await page.locator('#targetInput').fill('3');
+    await page.locator('#calculateBtn').click();
+
+    assert.equal(await page.locator('#resultValue').innerText(), '1.00e+1');
+    assert.equal(await page.locator('#sigCount').innerText(), '3');
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '10.0');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '1.00 × 10^1');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '1.00E+1');
+
+    const carryNote = page.locator('#resultCarryPrecisionNote');
+    assert.equal(await carryNote.count(), 1);
+    assert.equal(await carryNote.isVisible(), true);
+    assert.match(await carryNote.innerText(), /9\.996.*10\.0.*3 significant figures/i);
+    assert.match(await carryNote.innerText(), /trailing zero is significant/i);
+    assert.match(await carryNote.innerText(), /1\.00 × 10\^1.*1\.00E\+1/i);
+
+    await page.setViewportSize({ width: 320, height: 800 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
+    await page.setViewportSize({ width: 1365, height: 900 });
+
+    await page.locator('#numberInput').fill('3.14159');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await carryNote.isVisible(), false, 'Carry explanation must not appear when rounding does not change the leading place');
+
+    await page.locator('#clearBtn').click();
+    assert.equal(await carryNote.isVisible(), false);
+  });
+
   await check('Expression operands underline each last significant digit from the original AST tokens', async () => {
     await page.locator('[data-mode="expression"]').click();
     await page.locator('#expressionInput').fill('12.13 + 1.72 * 3.4');
