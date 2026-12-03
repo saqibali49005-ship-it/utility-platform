@@ -143,10 +143,10 @@ try {
   const xFrameOptions = (response.headers.get('x-frame-options') || '').toLowerCase();
   const csp = response.headers.get('content-security-policy') || '';
   const frameDirective = csp.split(';').map(value => value.trim())
-    .find(value => /^frame-ancestors\\b/i.test(value)) || '';
+    .find(value => /^frame-ancestors\b/i.test(value)) || '';
   report.productionEmbedHeaders.frameAncestors = frameDirective || null;
-  const blockedByXfo = /(^|[,;\\s])(deny|sameorigin)([,;\\s]|$)/i.test(xFrameOptions);
-  const ancestors = frameDirective.split(/\\s+/).slice(1).map(value => value.toLowerCase());
+  const blockedByXfo = /(^|[,;\s])(deny|sameorigin)([,;\s]|$)/i.test(xFrameOptions);
+  const ancestors = frameDirective.split(/\s+/).slice(1).map(value => value.toLowerCase());
   const blockedByCsp = ancestors.includes("'none'") ||
     (ancestors.length > 0 && ancestors.every(value => value === "'self'"));
   if (response.status >= 400) {
@@ -171,6 +171,6 @@ try {
 
 await writeFile(
   `${evidenceDir}/significant-figures-visual-and-embed-diagnostic.json`,
-  JSON.stringify(report, null, 2) + '\\n',
+  JSON.stringify(report, null, 2) + '\n',
 );
 console.log(JSON.stringify(report, null, 2));
