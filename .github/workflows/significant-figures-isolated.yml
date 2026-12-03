@@ -11,6 +11,7 @@ on:
       - "significant-figures-expression-engine.js"
       - "tests/significant-figures-engine.test.mjs"
       - "tests/significant-figures.browser.mjs"
+      - "tests/significant-figures-visual-embed-evidence.mjs"
       - "tests/significant-figures-competitor-parity.mjs"
       - "vendor/decimal-10.6.0.js"
       - "vendor/DECIMAL-JS-LICENSE.txt"
@@ -26,6 +27,7 @@ on:
       - "significant-figures-expression-engine.js"
       - "tests/significant-figures-engine.test.mjs"
       - "tests/significant-figures.browser.mjs"
+      - "tests/significant-figures-visual-embed-evidence.mjs"
       - "vendor/decimal-10.6.0.js"
       - "vendor/DECIMAL-JS-LICENSE.txt"
       - ".github/workflows/significant-figures-isolated.yml"
@@ -74,6 +76,10 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:4173
         run: node tests/significant-figures.browser.mjs
+      - name: Capture responsive visual evidence and inspect public embed headers
+        env:
+          BASE_URL: http://127.0.0.1:4173
+        run: node tests/significant-figures-visual-embed-evidence.mjs
       - name: Discover live top-three competitor controls
         timeout-minutes: 5
         run: node tests/significant-figures-competitor-parity.mjs
@@ -82,7 +88,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: sigfig-competitor-dom-discovery
-          path: competitor-evidence/live-top3-dom.json
+          path: |
+            competitor-evidence/live-top3-dom.json
+            competitor-evidence/significant-figures-visual-and-embed-diagnostic.json
+            visual-evidence/
           if-no-files-found: warn
       - name: Stop local static server
         if: always()
