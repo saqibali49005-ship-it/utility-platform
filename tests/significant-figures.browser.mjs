@@ -225,6 +225,8 @@ try {
     assert.equal(await page.locator('#numberInput').inputValue(), '3.14159');
     assert.equal(await page.locator('#targetInput').inputValue(), '3');
     assert.equal(await page.locator('#resultValue').innerText(), '3.14');
+    assert.equal(await page.locator('#resultFormats').isVisible(), true);
+    assert.equal(await page.locator('#resultFormatsTitle').innerText(), 'Equivalent result formats');
   });
 
   await check('Ambiguous trailing-zero quick example warns without inventing a count or final result', async () => {
