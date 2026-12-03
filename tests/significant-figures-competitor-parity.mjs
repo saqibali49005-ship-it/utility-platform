@@ -287,11 +287,13 @@ try {
       const labelledResultContext = fixture.expectedValueContexts.some(context =>
         /(result|answer|decimal notation|reported)/i.test(context)
       );
-      fixture.outcome = (exactResultCandidate || labelledResultContext)
-        ? 'expected-value-visible-in-result-context'
-        : 'submitted-no-exact-output-match';
+      if (fixture.outcome !== 'consent-required') {
+        fixture.outcome = (exactResultCandidate || labelledResultContext)
+          ? 'expected-value-visible-in-result-context'
+          : 'submitted-no-exact-output-match';
+      }
 
-      // Additional shared fixtures: Count 0.004500 -> 4 and Round 3.14159 -> 3.14.
+      // Additional shared fixtures: baseline Count/Round/Add/Mixed plus standalone arithmetic, notation and rounding boundaries.
       if (target.name === 'Omni Calculator') {
         const precisionInput = page.locator('[id="blockGroups.0.matrices.1.columns.0.0-input"]');
         const runOmniFixture = async (name, input, precision, expected, matcher) => {
@@ -447,6 +449,30 @@ try {
           '-1.3', /(?:Answer:\\s*-1[.]3|-1[.]3)/gi
         );
       } else if (target.name === 'Pearson') {
+        const oneTrustStillVisible = await page.evaluate(() => {
+          const blockers = [...document.querySelectorAll(
+            '#onetrust-consent-sdk .onetrust-pc-dark-filter, #onetrust-consent-sdk .ot-sdk-container'
+          )];
+          return blockers.some(element => {
+            const style = getComputedStyle(element);
+            const rect = element.getBoundingClientRect();
+            return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+          });
+        });
+        if (oneTrustStillVisible) {
+          fixture.additionalFixtures.push(
+            { name: 'count-0.004500', outcome: 'consent-required', note: 'OneTrust overlay visible; no input, button or preference was touched' },
+            { name: 'round-3.14159-to-3-sf', outcome: 'consent-required', note: 'OneTrust overlay visible; no input, button or preference was touched' },
+            { name: 'addition-18.0-plus-1.013', outcome: 'consent-required', note: 'OneTrust overlay visible; no input, button or preference was touched' },
+            { name: 'standalone-subtraction-12.11-minus-0.3', outcome: 'consent-required', note: 'OneTrust overlay visible; no input, button or preference was touched' },
+            { name: 'standalone-division-1.00-div-3.0', outcome: 'consent-required', note: 'OneTrust overlay visible; no input, button or preference was touched' },
+            { name: 'count-ambiguous-1200-observe-policy', outcome: 'consent-required', note: 'OneTrust overlay visible; no input, button or preference was touched' },
+            { name: 'count-explicit-1.200e3', outcome: 'consent-required', note: 'OneTrust overlay visible; no input, button or preference was touched' },
+            { name: 'round-carry-9.996-to-3-sf', outcome: 'consent-required', note: 'OneTrust overlay visible; no input, button or preference was touched' },
+            { name: 'round-negative-half-up-minus-1.25-to-2-sf', outcome: 'consent-required', note: 'OneTrust overlay visible; no input, button or preference was touched' },
+            { name: 'pearson-arithmetic-visible-control-discovery', outcome: 'consent-required', note: 'Visible OneTrust overlay; visible arithmetic controls were not inspected' }
+          );
+        } else {
         const runPearsonQuickExample = async (name, modePattern, examplePattern, expected) => {
           const item = { name, expected, outcome: 'inconclusive' };
           try {
@@ -517,6 +543,7 @@ try {
           outcome: 'not-supported-by-reviewed-two-input-single-operation-ui',
           note: 'The reviewed Pearson arithmetic form was only inspected for visible operand/operation controls; no multi-operation expression field was observed in the previous evidence. Re-check only if the current visible controls expose one.'
         });
+        }
       }
     } catch (error) {
       fixture.error = error?.message || String(error);
