@@ -6578,3 +6578,15 @@ All four workflows were attached to exact PR head `5bd4bbbaf546cf906310812248063
 - The new copy explicitly distinguishes software regression testing from independent peer review and formal measurement-uncertainty propagation; no author, reviewer or credential is invented.
 - Updated the browser regression to require the new navigation target and verify the disclosed implementation limits plus no horizontal overflow at 320px.
 - This implementation commit is pending exact-head unit/browser/Foundation validation. Visual acceptance remains pending until the approved final Preview is inspected. PR #144 remains OPEN / DRAFT / UNMERGED; main/live, DNS, production configuration, PR #147 and locked Wire Size/Time/Business Hours pages remain untouched.
+
+
+## 3 December 2026 — Final validation update for methodology transparency
+- Current calculator implementation commit: `594c0e51b8e6a40d0e44c68efd45447d613e3648`. The source/test/log change is limited to `calculator/index.html`, `tests/significant-figures.browser.mjs`, and this project log.
+- Exact-head Significant Figures isolated run #170: **63 browser checks passed, 0 failed**; engine unit tests also SUCCESS.
+- Exact-head Expression prototype run #184: SUCCESS.
+- Exact-head Foundation Check #2023: SUCCESS. Static/catalog validation, browser environment, test selection, engine units, sitewide/navigation/accessibility, text/developer, calculator browser batch and final validate all SUCCESS. Calculator batch: **15 requested / 15 executed / 15 passed / 0 failed, timed out, interrupted or invalid / 0 not run**.
+- Exact-head Cloudflare workflow #1259: SUCCESS for config validation; production deployment, workflow Preview selection and workflow Preview jobs SKIPPED. The Pages Git integration independently deployed a successful isolated Preview for the feature commit.
+- Remote Preview DOM/layout validation: HTTP 200; page title and H1 correct; method section present; seven TOC links; no horizontal overflow at 320px, 390px, 768px or 1365px; Report Problem remains fixed at 12px offsets before and after actual scrolling. Core examples returned 4, 3.14 and 6.4.
+- Production remains on `main` commit `003140d8f8ed14d8264c247f2c8f937fa3bef9a2`. PR #144 remains OPEN / DRAFT / UNMERGED. No main merge, release, live deployment, DNS, production Cloudflare settings, PR #147 or locked calculator changes.
+- Competitor status: core functional parity is strong; full page parity is not claimed. Genuine outstanding differences include named editorial reviewers/policy, share/cite workflow and relevant dedicated companion calculators. Do not fabricate reviewer credentials or infer Google ranking from this implementation.
+- Preview screenshot capture was rate-limited by Cloudflare; responsive DOM and actual scroll measurements passed, but a separate screenshot visual sign-off remains available for final user review.
