@@ -6613,3 +6613,16 @@ All four workflows were attached to exact PR head `5bd4bbbaf546cf906310812248063
 - Updated that single test selector to the explicit correct URL `/calculator/#sigfig-method`. No application markup or calculation behavior changed in this follow-up.
 - The prior isolated result was 62 passed / 1 failed; the only failure was this stale selector, while the new TOC click test itself passed. Re-run exact-head isolated and Foundation suites before acceptance.
 - Scope for this follow-up commit: `tests/significant-figures.browser.mjs` and this log only. PR #144 remains OPEN / DRAFT / UNMERGED; production and locked calculators remain untouched.
+
+
+## 3 December 2026 — Privacy-first Share Result staged as separate stacked PR
+- User authorized a separate Share Result implementation after the competitor closeout. The feature is staged on child branch `feature/sigfig-share-result-privacy-2026-12-03`, based exactly on PR #144 feature head `003e37e83681f5cfa08d712c9e988768ae59fdc1`; it targets PR #144's feature branch, not `main`.
+- PR #144 remains OPEN / DRAFT / UNMERGED and is not modified by the child branch. This change does not alter or merge PR #144, PR #147 or PR #149.
+- UI adds a two-step consent flow: **Share result** first displays the captured calculation payload and a clear privacy disclosure; **Continue to share** then invokes the device share sheet. The captured input/expression and result are frozen at calculation time.
+- Native share uses `navigator.share({title, text})` only. The share payload has no URL, query parameters, server token or measurement-bearing link. The selected OS/app/recipient receives the text only after the user's second explicit action.
+- When native sharing is unavailable or fails for a non-cancellation reason, the feature attempts the existing clipboard helper and retains a visible **Copy instead** option plus selectable text. A native-share `AbortError` is treated as user cancellation and does not silently copy data.
+- The existing Copy result button remains unchanged. Batch Analysis, invalid inputs and Review-required outcomes do not expose Share Result. No calculation payload is written to server, localStorage, cookies, sessionStorage or analytics.
+- Exact-head browser tests added for pre-share disclosure, frozen count snapshot, text-only native share payload, expression snapshot, clipboard fallback, and no clipboard write on cancellation. These tests are committed but are **not yet executed by GitHub Actions** at this checkpoint.
+- The current isolated and Foundation workflows permit manual dispatch but their normal pull-request triggers are restricted to PRs targeting `main`. The stacked child PR therefore needs explicit exact-head validation; do not claim the automated suite passed until a run is actually observed.
+- Preview creation remains a separate gate: the existing Cloudflare PR Preview workflow only responds to the opt-in `preview-requested` label on a PR targeting `main`. Do not attempt any production deployment or alter its production guard. If no approved isolated Preview mechanism is available for this stacked PR, state that limitation rather than targeting `main` or changing the parent PR.
+- No production/main/live, DNS, Cloudflare production settings or locked Wire Size/Time/Business Hours calculator sources were changed. No PR was marked ready or merged.
