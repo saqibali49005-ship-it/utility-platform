@@ -99,7 +99,13 @@ try {
       } else if (target.name === 'SigFigCalculator.com') {
         await page.locator('#eq').fill(fixture.normalizedExpression);
         const twoFigures = page.locator('#radio-two');
-        if (await twoFigures.count()) await twoFigures.check();
+        if (await twoFigures.count()) {
+          await twoFigures.evaluate(radio => {
+            radio.checked = true;
+            radio.dispatchEvent(new Event('input', { bubbles: true }));
+            radio.dispatchEvent(new Event('change', { bubbles: true }));
+          });
+        }
         const navigation = page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 3500 }).catch(() => null);
         const formState = await page.locator('#eq').evaluate(input => {
           const form = input.form;
@@ -118,10 +124,19 @@ try {
         await page.waitForTimeout(1500);
         fixture.action = `filled expression, selected 2 significant figures and called form.requestSubmit() (${formState.method.toUpperCase()} form)`;
       } else if (target.name === 'Pearson') {
-        const consentOverlay = page.locator('#onetrust-consent-sdk');
-        if (await consentOverlay.isVisible().catch(() => false)) {
+        const consentBlockerVisible = await page.evaluate(() => {
+          const blockers = [...document.querySelectorAll(
+            '#onetrust-consent-sdk .onetrust-pc-dark-filter, #onetrust-consent-sdk .ot-sdk-container'
+          )];
+          return blockers.some(element => {
+            const style = getComputedStyle(element);
+            const rect = element.getBoundingClientRect();
+            return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+          });
+        });
+        if (consentBlockerVisible) {
           fixture.outcome = 'consent-required';
-          throw new Error('OneTrust consent overlay is visible; no cookie choice was made.');
+          throw new Error('Visible OneTrust overlay blocks the calculator; no cookie choice was made.');
         }
         const example = page.getByRole('button', { name: /4[.]56.*1[.]4.*multiplication rule/i });
         await example.click();
