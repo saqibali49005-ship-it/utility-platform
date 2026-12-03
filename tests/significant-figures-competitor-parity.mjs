@@ -84,6 +84,7 @@ try {
       outcome: 'inconclusive',
       action: null,
       outputCandidates: [],
+      expectedValueContexts: [],
       bodyExcerpt: '',
       error: null,
     };
@@ -98,12 +99,31 @@ try {
       } else if (target.name === 'SigFigCalculator.com') {
         await page.locator('#eq').fill(fixture.normalizedExpression);
         const twoFigures = page.locator('#radio-two');
-        if (await twoFigures.count()) await twoFigures.check().catch(() => {});
-        await page.locator('input[type="submit"]').first().click();
-        await page.waitForTimeout(1200);
-        fixture.action = 'filled expression field, selected 2 significant figures and submitted';
+        if (await twoFigures.count()) await twoFigures.check();
+        const navigation = page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 3500 }).catch(() => null);
+        const formState = await page.locator('#eq').evaluate(input => {
+          const form = input.form;
+          if (!form) throw new Error('Expression input is not attached to a form.');
+          const details = {
+            action: form.getAttribute('action') || window.location.href,
+            method: form.method || 'get',
+          };
+          if (typeof form.requestSubmit !== 'function') {
+            throw new Error('HTMLFormElement.requestSubmit is unavailable in this browser.');
+          }
+          form.requestSubmit();
+          return details;
+        });
+        await navigation;
+        await page.waitForTimeout(1500);
+        fixture.action = `filled expression, selected 2 significant figures and called form.requestSubmit() (${formState.method.toUpperCase()} form)`;
       } else if (target.name === 'Pearson') {
-        const example = page.getByRole('button', { name: /4\.56.*1\.4.*multiplication rule/i });
+        const consentOverlay = page.locator('#onetrust-consent-sdk');
+        if (await consentOverlay.isVisible().catch(() => false)) {
+          fixture.outcome = 'consent-required';
+          throw new Error('OneTrust consent overlay is visible; no cookie choice was made.');
+        }
+        const example = page.getByRole('button', { name: /4[.]56.*1[.]4.*multiplication rule/i });
         await example.click();
         await page.waitForTimeout(300);
         await page.getByRole('button', { name: /^Calculate$/i }).click();
@@ -134,8 +154,19 @@ try {
       });
       fixture.bodyExcerpt = observed.bodyText.slice(0, 3500);
       fixture.outputCandidates = observed.outputCandidates;
-      const bodyHasExpected = /(^|[^0-9])6\\.4([^0-9]|$)/.test(observed.bodyText);
-      fixture.outcome = bodyHasExpected ? 'expected-value-visible-in-page' : 'submitted-no-exact-output-match';
+      fixture.expectedValueContexts = [...observed.bodyText.matchAll(/.{0,110}6[.]4.{0,140}/g)]
+        .slice(0, 12)
+        .map(match => match[0]);
+      const exactResultCandidate = observed.outputCandidates.some(candidate =>
+        candidate.text.includes('6.4') &&
+        /(result|answer|output|decimal notation|significant)/i.test(candidate.selectorHint + ' ' + candidate.text)
+      );
+      const labelledResultContext = fixture.expectedValueContexts.some(context =>
+        /(result|answer|decimal notation|reported)/i.test(context)
+      );
+      fixture.outcome = (exactResultCandidate || labelledResultContext)
+        ? 'expected-value-visible-in-result-context'
+        : 'submitted-no-exact-output-match';
     } catch (error) {
       fixture.error = error?.message || String(error);
     }
