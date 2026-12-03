@@ -1147,6 +1147,7 @@ try {
   await check('Shared calculation link restores a valid Round setup without calculating it automatically', async () => {
     const payload = { v: 1, m: 'round', i: '9.996', t: '3' };
     const hash = '#zt-calc=' + encodeURIComponent(JSON.stringify(payload));
+    await page.goto('about:blank');
     await page.goto(baseUrl + '/calculator/' + hash, { waitUntil: 'domcontentloaded' });
 
     assert.equal(await page.locator('[data-mode="round"]').getAttribute('aria-selected'), 'true');
@@ -1164,8 +1165,9 @@ try {
   });
 
   await check('Unsupported or malformed calculation-link payloads are rejected without changing calculator state', async () => {
-    const badPayload = { v: 1, m: 'batch', i: '0.004560\\n1200', t: '' };
+    const badPayload = { v: 1, m: 'batch', i: '0.004560', t: '' };
     const hash = '#zt-calc=' + encodeURIComponent(JSON.stringify(badPayload));
+    await page.goto('about:blank');
     await page.goto(baseUrl + '/calculator/' + hash, { waitUntil: 'domcontentloaded' });
     assert.equal(await page.locator('[data-mode="count"]').getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('#numberInput').inputValue(), '');
@@ -1173,6 +1175,7 @@ try {
     assert.match(await page.locator('#sharedCalculationNotice').innerText(), /invalid or unsupported/i);
     assert.doesNotMatch(await page.url(), /#zt-calc=/);
 
+    await page.goto('about:blank');
     await page.goto(baseUrl + '/calculator/#zt-calc=%E0%A4%A', { waitUntil: 'domcontentloaded' });
     assert.equal(await page.locator('#numberInput').inputValue(), '');
     assert.match(await page.locator('#sharedCalculationNotice').innerText(), /invalid or unsupported/i);
