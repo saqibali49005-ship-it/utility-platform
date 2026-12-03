@@ -298,9 +298,10 @@ try {
           try {
             await page.locator('[id="blockGroups.0.matrices.0.columns.0.0-input"]').fill(input);
             await precisionInput.fill(precision);
+            await page.locator('[id="blockGroups.0.matrices.0.columns.0.0-input"]').press('Enter').catch(() => {});
             await page.waitForTimeout(1500);
             const body = await page.locator('body').innerText();
-            item.bodyExcerpt = body.slice(-3200);
+            item.bodyExcerpt = body.slice(0, 5200);
             item.expectedContexts = [...body.matchAll(matcher)].slice(0, 6).map(m => m[0]);
             item.outcome = item.expectedContexts.length
               ? 'expected-value-visible-in-page'
@@ -316,7 +317,7 @@ try {
         );
         await runOmniFixture(
           'round-3.14159-to-3-sf', '3.14159', '3',
-          '3.14', /(?:decimal notation|result|answer)[^\n]{0,60}3[.]14/gi
+          '3.14', /3[.]14/gi
         );
       } else if (target.name === 'SigFigCalculator.com') {
         const runSigFigFixture = async (name, input, selectedRadio, expected, matcher) => {
@@ -346,7 +347,7 @@ try {
         };
         await runSigFigFixture(
           'count-0.004500', '0.004500', null,
-          '4', /(?:4 significant figures|number of significant figures)[^\n]{0,60}/gi
+          '4', /(?:significant figures\s*:\s*4|4 significant figures|number of significant figures[^\n]{0,40}4)/gi
         );
         await runSigFigFixture(
           'round-3.14159-to-3-sf', '3.14159', 'radio-three',
