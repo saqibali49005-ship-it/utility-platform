@@ -14,7 +14,26 @@ try {
   for (const target of targets) {
     const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
     const consoleErrors = [];
+    const networkEvents = [];
     page.on('pageerror', error => consoleErrors.push(error.message));
+    page.on('console', message => {
+      if (message.type() === 'error') consoleErrors.push(message.text());
+    });
+    page.on('request', request => {
+      if (/sigfigscalculator\\.com/i.test(request.url())) {
+        networkEvents.push({
+          kind: 'request',
+          method: request.method(),
+          url: request.url(),
+          postData: (request.postData() || '').slice(0, 1800),
+        });
+      }
+    });
+    page.on('response', response => {
+      if (/sigfigscalculator\\.com/i.test(response.url())) {
+        networkEvents.push({ kind: 'response', status: response.status(), url: response.url() });
+      }
+    });
 
     const record = {
       name: target.name,
@@ -27,6 +46,7 @@ try {
       controls: [],
       pageText: '',
       consoleErrors,
+      networkEvents,
       outcome: 'inconclusive',
       error: null,
     };
@@ -106,57 +126,96 @@ try {
             radio.dispatchEvent(new Event('change', { bubbles: true }));
           });
         }
-        const navigation = page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 5000 })
-          .then(response => ({ status: response?.status() ?? null, url: page.url() }))
-          .catch(() => null);
-        const formState = await page.locator('#eq').evaluate(input => {
-          const form = input.form;
-          if (!form) throw new Error('Expression input is not attached to a form.');
-          const submitter = [...form.elements].find(element => element.type === 'submit');
-          if (!submitter) throw new Error('No submit control was found in the SigFig form.');
-          const details = {
-            action: form.action,
-            method: form.method || 'get',
-            formOnsubmit: form.getAttribute('onsubmit'),
-            expressionInputHtml: input.outerHTML,
-            submitterHtml: submitter.outerHTML,
-            submitterOnclick: submitter.getAttribute('onclick'),
-            inputState: [...form.elements].map(element => ({
-              id: element.id || null,
-              name: element.name || null,
-              type: element.type || null,
-              value: element.value ?? null,
-              checked: typeof element.checked === 'boolean' ? element.checked : null,
-            })),
+
+        const pageDiagnostics = await page.evaluate(() => {
+          const isVisible = element => {
+            const style = getComputedStyle(element);
+            const rect = element.getBoundingClientRect();
+            return style.display !== 'none' && style.visibility !== 'hidden' &&
+              rect.width > 0 && rect.height > 0;
           };
-          // Invoke the actual submit control's click handler; requestSubmit() alone
-          // bypasses any onclick logic attached to the competitor's submit input.
-          submitter.click();
-          return details;
+          const labelOf = element => (
+            element.innerText || element.value || element.getAttribute('aria-label') || ''
+          ).replace(/\s+/g, ' ').trim();
+          const solveCandidates = [...document.querySelectorAll(
+            'button, input, [role="button"], a, [onclick]'
+          )].filter(isVisible).map(element => ({
+            tag: element.tagName.toLowerCase(),
+            id: element.id || null,
+            type: element.getAttribute('type'),
+            text: labelOf(element).slice(0, 140),
+            className: typeof element.className === 'string' ? element.className : null,
+            onclickAttribute: element.getAttribute('onclick'),
+            onclickFunction: typeof element.onclick === 'function' ? element.onclick.toString().slice(0, 1200) : null,
+            html: element.outerHTML.slice(0, 1600),
+          })).filter(item =>
+            /solve|calculate|submit/i.test(
+              [item.id, item.text, item.className, item.onclickAttribute].filter(Boolean).join(' ')
+            )
+          ).slice(0, 30);
+          const ajaxPost = window.ajax_post;
+          const form = document.querySelector('#sigFigsForm') || document.querySelector('#eq')?.form;
+          return {
+            ajaxPostType: typeof ajaxPost,
+            ajaxPostSource: typeof ajaxPost === 'function' ? ajaxPost.toString().slice(0, 7000) : null,
+            jqueryType: typeof window.jQuery,
+            dollarType: typeof window.$,
+            jqueryAjaxType: typeof window.jQuery?.ajax,
+            formHtml: form?.outerHTML.slice(0, 5000) ?? null,
+            formOnsubmit: form?.getAttribute('onsubmit') ?? null,
+            formAction: form?.action ?? null,
+            formMethod: form?.method ?? null,
+            expressionInput: document.querySelector('#eq')?.outerHTML ?? null,
+            radioTwo: {
+              checked: document.querySelector('#radio-two')?.checked ?? null,
+              html: document.querySelector('#radio-two')?.outerHTML ?? null,
+            },
+            solveCandidates,
+          };
         });
-        const navigationState = await navigation;
+
+        const solveButton = page.getByRole('button', { name: /^Solve$/i });
+        const solveCount = await solveButton.count();
+        let solveAction = 'no-visible-Solve-button-found';
+        let solveError = null;
+        if (solveCount > 0) {
+          try {
+            await solveButton.first().click({ timeout: 5000 });
+            solveAction = 'clicked visible Solve button';
+          } catch (error) {
+            solveError = error?.message || String(error);
+          }
+        } else {
+          const fallbackButton = page.getByRole('button', { name: /solve|calculate/i });
+          if (await fallbackButton.count()) {
+            try {
+              await fallbackButton.first().click({ timeout: 5000 });
+              solveAction = 'clicked visible Solve/Calculate fallback button';
+            } catch (error) {
+              solveError = error?.message || String(error);
+            }
+          }
+        }
+
         await page.waitForTimeout(1800);
         const resultState = await page.evaluate(() => {
           const result = document.querySelector('#resultDiv');
-          const equation = document.querySelector('#eq');
-          const radio = document.querySelector('#radio-two');
-          const bodyText = (document.body?.innerText || '').replace(/\\s+/g, ' ').trim();
-          const contexts = [...bodyText.matchAll(/.{0,100}(?:result|answer|6[.]4|6[.]384|solve).{0,160}/gi)]
-            .slice(0, 20).map(match => match[0]);
+          const bodyText = (document.body?.innerText || '').replace(/\s+/g, ' ').trim();
           return {
             url: location.href,
             title: document.title,
-            inputValue: equation?.value ?? null,
-            twoFiguresChecked: radio?.checked ?? null,
-            resultDivText: (result?.innerText || result?.textContent || '').trim().slice(0, 2500),
-            resultDivHtml: result?.innerHTML?.slice(0, 2500) ?? null,
+            inputValue: document.querySelector('#eq')?.value ?? null,
+            twoFiguresChecked: document.querySelector('#radio-two')?.checked ?? null,
+            resultDivText: (result?.innerText || result?.textContent || '').trim().slice(0, 3500),
+            resultDivHtml: result?.innerHTML?.slice(0, 3500) ?? null,
             bodyLength: bodyText.length,
-            resultContexts: contexts,
+            resultContexts: [...bodyText.matchAll(/.{0,100}(?:result|answer|6[.]4|6[.]384|solve).{0,160}/gi)]
+              .slice(0, 30).map(match => match[0]),
           };
         });
-        fixture.action = `filled expression, selected 2 significant figures and invoked the actual submit control click handler (${formState.method.toUpperCase()} form)`;
-        fixture.formState = formState;
-        fixture.navigationState = navigationState;
+        fixture.action = solveAction;
+        fixture.actionError = solveError;
+        fixture.ajaxPostDiagnostics = pageDiagnostics;
         fixture.resultState = resultState;
       } else if (target.name === 'Pearson') {
         const consentBlockerVisible = await page.evaluate(() => {
@@ -222,6 +281,7 @@ try {
     }
 
     record.interactions = [fixture];
+    record.networkEvents = networkEvents;
     console.log(JSON.stringify({
       competitorInteraction: record.name,
       fixture: fixture.name,
