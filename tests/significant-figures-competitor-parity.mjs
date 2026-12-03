@@ -112,9 +112,15 @@ try {
         const formState = await page.locator('#eq').evaluate(input => {
           const form = input.form;
           if (!form) throw new Error('Expression input is not attached to a form.');
+          const submitter = [...form.elements].find(element => element.type === 'submit');
+          if (!submitter) throw new Error('No submit control was found in the SigFig form.');
           const details = {
             action: form.action,
             method: form.method || 'get',
+            formOnsubmit: form.getAttribute('onsubmit'),
+            expressionInputHtml: input.outerHTML,
+            submitterHtml: submitter.outerHTML,
+            submitterOnclick: submitter.getAttribute('onclick'),
             inputState: [...form.elements].map(element => ({
               id: element.id || null,
               name: element.name || null,
@@ -123,10 +129,9 @@ try {
               checked: typeof element.checked === 'boolean' ? element.checked : null,
             })),
           };
-          if (typeof form.requestSubmit !== 'function') {
-            throw new Error('HTMLFormElement.requestSubmit is unavailable in this browser.');
-          }
-          form.requestSubmit();
+          // Invoke the actual submit control's click handler; requestSubmit() alone
+          // bypasses any onclick logic attached to the competitor's submit input.
+          submitter.click();
           return details;
         });
         const navigationState = await navigation;
@@ -149,7 +154,7 @@ try {
             resultContexts: contexts,
           };
         });
-        fixture.action = `filled expression, selected 2 significant figures and called form.requestSubmit() (${formState.method.toUpperCase()} form)`;
+        fixture.action = `filled expression, selected 2 significant figures and invoked the actual submit control click handler (${formState.method.toUpperCase()} form)`;
         fixture.formState = formState;
         fixture.navigationState = navigationState;
         fixture.resultState = resultState;
