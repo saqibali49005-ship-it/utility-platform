@@ -397,3 +397,24 @@ assert.equal(engine.calculate('multiply', { expression: '1e-3 ÷ 2.0' }).fullPre
 assert.equal(engine.calculate('multiply', { expression: '1e-3 ÷ 2.0' }).fullPrecisionLabel, 'Exact decimal result');
 assert.equal(engine.calculate('multiply', { expression: '1 ÷ 7' }).fullPrecisionLabel, 'Calculator precision (40 significant digits)');
 assert.equal(engine.calculate('multiply', { expression: '1e10001 ÷ 2' }).ok, false);
+
+/* Exact-input cross-competitor fixtures: retain raw calculation and classroom-reported precision. */
+const exactCountFixture = engine.calculate('count', { number: '0.004500' });
+assert.equal(exactCountFixture.ok, true);
+assert.equal(exactCountFixture.fullPrecision, '0.004500');
+assert.equal(exactCountFixture.value, '4');
+assert.equal(exactCountFixture.count, '4');
+
+const exactScientificProductFixture = engine.calculate('multiply', { expression: '1.200e3 × 2.0' });
+assert.equal(exactScientificProductFixture.ok, true);
+assert.equal(exactScientificProductFixture.fullPrecision, '2400');
+assert.equal(exactScientificProductFixture.explanation.rawResult, '2400');
+assert.equal(exactScientificProductFixture.value, '2.4e+3');
+assert.equal(exactScientificProductFixture.count, '2');
+
+const exactHalfUpAdditionFixture = engine.calculate('add', { expression: '1.255 + 1.35' });
+assert.equal(exactHalfUpAdditionFixture.ok, true);
+assert.equal(exactHalfUpAdditionFixture.fullPrecision, '2.605');
+assert.equal(exactHalfUpAdditionFixture.explanation.rawResult, '2.605');
+assert.equal(exactHalfUpAdditionFixture.value, '2.61');
+

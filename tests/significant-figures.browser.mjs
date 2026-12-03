@@ -815,6 +815,34 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
     await page.setViewportSize({ width: 1365, height: 900 });
   });
+
+  await check('Exact competitor fixture: Count 0.004500 reports four significant figures', async () => {
+    await page.locator('[data-mode="count"]').click();
+    await page.locator('#numberInput').fill('0.004500');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '4');
+    assert.equal(await page.locator('#sigCount').innerText(), '4');
+    assert.equal(await page.locator('#digitTokenRow [data-kind="significant"]').count(), 4);
+  });
+
+  await check('Exact competitor fixture: 1.200e3 × 2.0 reports 2.4e+3 at two significant figures', async () => {
+    await page.locator('[data-mode="multiply"]').click();
+    await page.locator('#multiplyInput').fill('1.200e3 × 2.0');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '2.4e+3');
+    assert.equal(await page.locator('#fullPrecision').innerText(), '2400');
+    assert.match(await page.locator('#sigCount').innerText(), /2 significant figures/i);
+    assert.match(await page.locator('#calculationStepList').innerText(), /2400/);
+  });
+
+  await check('Exact competitor fixture: 1.255 + 1.35 rounds raw 2.605 to 2.61', async () => {
+    await calculateAddition('1.255 + 1.35');
+    assert.equal(await page.locator('#fullPrecision').innerText(), '2.605');
+    assert.equal(await page.locator('#resultValue').innerText(), '2.61');
+    assert.match(await page.locator('#calculationStepList').innerText(), /2\.605/);
+    assert.match(await page.locator('#calculationStepList').innerText(), /2\.61/);
+  });
+
 } finally {
   await browser.close();
 }
