@@ -4,12 +4,14 @@ on:
   push:
     branches:
       - "feature/sigfig-share-result-privacy-2026-12-03"
+      - "audit/sigfig-top3-live-fixtures-2026-12-03"
     paths:
       - "calculator/index.html"
       - "significant-figures-engine.js"
       - "significant-figures-expression-engine.js"
       - "tests/significant-figures-engine.test.mjs"
       - "tests/significant-figures.browser.mjs"
+      - "tests/significant-figures-competitor-parity.mjs"
       - "vendor/decimal-10.6.0.js"
       - "vendor/DECIMAL-JS-LICENSE.txt"
       - ".github/workflows/significant-figures-isolated.yml"
@@ -70,6 +72,16 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:4173
         run: node tests/significant-figures.browser.mjs
+      - name: Discover live top-three competitor controls
+        timeout-minutes: 5
+        run: node tests/significant-figures-competitor-parity.mjs
+      - name: Upload competitor discovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sigfig-competitor-dom-discovery
+          path: competitor-evidence/live-top3-dom.json
+          if-no-files-found: warn
       - name: Stop local static server
         if: always()
         shell: bash
