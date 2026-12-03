@@ -60,3 +60,13 @@ Omni Calculator's official documentation states that Share result can include cu
 - The visible equivalent-format hint explains E notation as a power-of-ten shorthand, using both positive and negative exponent examples (`E+1` and `E-3`).
 - Browser coverage asserts the hint and a real negative-exponent result (`0.00450 × 2.0` → `0.0090`, `9.0 × 10^-3`, `9.0E-3`).
 - No calculation engine, rounding mode, precision propagation, reported value or ambiguous-input gate may change as part of this copy-level refinement.
+
+
+## Count-mode notation parity refinement
+
+- Count mode displays the entered value in Decimal, Scientific and E notation after a successful count, alongside the significant-figure count and digit-by-digit explanation.
+- Decimal notation retains the entered value's precision where possible. Whole-number placeholders are annotated, e.g. `1.200e3` becomes `1200 (4 s.f.)`, while scientific/E notation preserve the coefficient's explicit trailing zeros (`1.200 × 10^3` / `1.200E+3`).
+- The panel title and accessible label distinguish **Equivalent input formats** in Count mode from **Equivalent result formats** in Round/arithmetic/Expression modes. The helper text explains that all three forms represent the same input value and clarifies E exponents.
+- Ambiguous whole-number inputs such as `1200` remain blocked by the existing precision-review rule; no inferred count or format panel is shown.
+- No calculation-engine, significant-count, rounding, arithmetic, or precision-propagation semantics change.
+- Acceptance checks: Count `0.004500` → 4 s.f., Decimal `0.004500`, Scientific `4.500 × 10^-3`, E `4.500E-3`; Count `1.200e3` → 4 s.f., Decimal `1200 (4 s.f.)`, Scientific `1.200 × 10^3`, E `1.200E+3`; ambiguous `1200` keeps the existing warning and hides formats.
