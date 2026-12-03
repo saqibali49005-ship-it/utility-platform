@@ -50,7 +50,8 @@ try {
     { label: 'desktop-1365', width: 1365, height: 900 },
   ]) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
-    await page.evaluate(() => document.fonts?.ready);
+    await page.evaluate(() => document.fonts?.ready.then(() => true));
+    await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
     const geometry = await page.evaluate(() => ({
       viewportWidth: window.innerWidth,
       documentWidth: document.documentElement.scrollWidth,
@@ -62,8 +63,9 @@ try {
     assert.equal(geometry.resultVisible, true);
     assert.equal(geometry.carryNoteVisible, true);
     const filename = `sigfig-rounding-${viewport.label}.png`;
-    await page.locator('.layout').screenshot({
+    await page.screenshot({
       path: `${screenshotDir}/${filename}`,
+      fullPage: true,
       animations: 'disabled',
     });
     report.localPreview.screenshots.push({ file: filename, viewport, ...geometry });
@@ -84,6 +86,7 @@ try {
     { label: 'desktop-1365', width: 1365, height: 900 },
   ]) {
     await embedPage.setViewportSize({ width: viewport.width, height: viewport.height });
+    await embedPage.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
     const geometry = await embedPage.evaluate(() => ({
       viewportWidth: window.innerWidth,
       documentWidth: document.documentElement.scrollWidth,
@@ -98,8 +101,9 @@ try {
     assert.equal(geometry.result, '4');
     assert.equal(geometry.attributionVisible, true);
     const filename = `sigfig-embed-${viewport.label}.png`;
-    await embedPage.locator('.layout').screenshot({
+    await embedPage.screenshot({
       path: `${screenshotDir}/${filename}`,
+      fullPage: true,
       animations: 'disabled',
     });
     report.localPreview.screenshots.push({ file: filename, viewport, ...geometry });
