@@ -73,11 +73,13 @@ try {
   });
 
   await check('Sources section distinguishes supporting references from calculator-specific classroom rules', async () => {
-    const sources = page.locator('#sigfig-sources');
-    assert.equal(await sources.count(), 1);
-    assert.equal(await sources.locator('a[href^="https://openstax.org/"]').count(), 1);
-    assert.equal(await sources.locator('a[href^="https://www.nist.gov/"]').count(), 1);
-    assert.match(await sources.locator('xpath=following-sibling::p[1]').innerText(), /do not prescribe every significant-figure classroom convention/i);
+    const sourcesHeading = page.locator('#sigfig-sources');
+    assert.equal(await sourcesHeading.count(), 1);
+    const sourcesParagraph = sourcesHeading.locator('xpath=following-sibling::p[1]');
+    assert.equal(await sourcesParagraph.count(), 1);
+    assert.equal(await sourcesParagraph.locator('a[href^="https://openstax.org/"]').count(), 1);
+    assert.equal(await sourcesParagraph.locator('a[href^="https://www.nist.gov/"]').count(), 1);
+    assert.match(await sourcesParagraph.innerText(), /do not prescribe every significant-figure classroom convention/i);
   });
 
   await check('Learning guide and FAQs explain logarithm, antilogarithm, power and exact-value precision', async () => {
