@@ -1,6 +1,18 @@
 name: Significant Figures isolated tests
 
 on:
+  push:
+    branches:
+      - "feature/sigfig-share-result-privacy-2026-12-03"
+    paths:
+      - "calculator/index.html"
+      - "significant-figures-engine.js"
+      - "significant-figures-expression-engine.js"
+      - "tests/significant-figures-engine.test.mjs"
+      - "tests/significant-figures.browser.mjs"
+      - "vendor/decimal-10.6.0.js"
+      - "vendor/DECIMAL-JS-LICENSE.txt"
+      - ".github/workflows/significant-figures-isolated.yml"
   pull_request:
     branches: [main]
     paths:
