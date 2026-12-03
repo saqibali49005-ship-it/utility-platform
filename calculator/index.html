@@ -604,6 +604,7 @@ function renderResultFormats(valueText,context={}){
  const title=document.getElementById('resultFormatsTitle');
  const hint=document.getElementById('resultFormatsHint');
  const carryNote=document.getElementById('resultCarryPrecisionNote');
+ const rawSource=String(valueText==null?'':valueText).trim();
  formats.hidden=true;
  const countingInput=context.mode==='count';
  if(title)title.textContent=countingInput?'Equivalent input formats':'Equivalent result formats';
@@ -620,7 +621,6 @@ function renderResultFormats(valueText,context={}){
  if(carryNote){carryNote.hidden=true;carryNote.textContent='';}
  ['decimalResultFormat','scientificResultFormat','eResultFormat'].forEach(id=>{document.getElementById(id).textContent='—';});
  try{
-  const rawSource=String(valueText==null?'':valueText).trim();
   const source=engine.normalizeNumeric(rawSource);
   if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(source))return;
   const digits=engine.significantCount(rawSource);
