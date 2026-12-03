@@ -297,16 +297,36 @@ try {
         const runOmniFixture = async (name, input, precision, expected, matcher) => {
           const item = { name, input, precision, expected, outcome: 'inconclusive' };
           try {
-            await page.locator('[id="blockGroups.0.matrices.0.columns.0.0-input"]').fill(input);
+            const expression = page.locator('[id="blockGroups.0.matrices.0.columns.0.0-input"]');
+            await expression.fill(input);
             await precisionInput.fill(precision);
-            await page.locator('[id="blockGroups.0.matrices.0.columns.0.0-input"]').press('Enter').catch(() => {});
-            await page.waitForTimeout(1500);
-            const body = await page.locator('body').innerText();
-            item.bodyExcerpt = body.slice(0, 5200);
-            item.expectedContexts = [...body.matchAll(matcher)].slice(0, 6).map(m => m[0]);
+            await expression.press('Enter').catch(() => {});
+            await page.waitForTimeout(1400);
+            item.inputEcho = await expression.inputValue();
+            const resultRegion = page.locator('[id="blockGroups.0-content"]');
+            item.resultRegionSelector = '[id="blockGroups.0-content"]';
+            item.resultText = await resultRegion.count()
+              ? (await resultRegion.innerText()).slice(0, 3000)
+              : (await page.locator('body').innerText()).slice(0, 3000);
+            item.expectedContexts = [...item.resultText.matchAll(matcher)].slice(0, 8).map(m => m[0]);
+            const traceToggle = page.locator('button,[role="button"]').filter({ hasText: /Step-by-step output/i }).first();
+            if (await traceToggle.count()) {
+              const expanded = await traceToggle.getAttribute('aria-expanded');
+              if (expanded !== 'true') await traceToggle.click().catch(() => {});
+              await page.waitForTimeout(250);
+            }
+            const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ').trim();
+            const traceIndex = body.indexOf('Step-by-step output');
+            item.stepTraceExcerpt = traceIndex >= 0 ? body.slice(traceIndex, traceIndex + 1800) : null;
+            item.resultMetadata = {
+              significantFigures: /Number of significant figures:\s*([^\n]+)/i.exec(item.resultText)?.[1] || null,
+              decimals: /Number of decimals:\s*([^\n]+)/i.exec(item.resultText)?.[1] || null,
+              scientificNotation: /Scientific notation:\s*([^\n]+)/i.exec(item.resultText)?.[1] || null,
+              eNotation: /E notation:\s*([^\n]+)/i.exec(item.resultText)?.[1] || null
+            };
             item.outcome = item.expectedContexts.length
-              ? 'expected-value-visible-in-page'
-              : 'no-labelled-expected-value';
+              ? 'expected-value-visible-in-result-region'
+              : 'no-exact-result-match';
           } catch (error) {
             item.error = error?.message || String(error);
           }
@@ -328,6 +348,30 @@ try {
           'mixed-expression-3.14-div-7.58-minus-3.15', '3.14/7.58-3.15', '',
           '-2.74', /-2[.]74/gi
         );
+        await runOmniFixture(
+          'standalone-subtraction-12.11-minus-0.3', '12.11-0.3', '',
+          '11.8', /(?:Decimal notation:\s*11[.]8|11[.]8\s+Number of significant figures)/gi
+        );
+        await runOmniFixture(
+          'standalone-division-1.00-div-3.0', '1.00/3.0', '',
+          '0.33', /(?:Decimal notation:\s*0[.]33|0[.]33\s+Number of significant figures)/gi
+        );
+        await runOmniFixture(
+          'count-ambiguous-1200-observe-policy', '1200', '',
+          'observed competitor count or ambiguity policy', /Number of significant figures:\s*\d+|ambiguous|review required/gi
+        );
+        await runOmniFixture(
+          'count-explicit-1.200e3', '1.200e3', '',
+          '4 significant figures', /Number of significant figures:\s*4/gi
+        );
+        await runOmniFixture(
+          'round-carry-9.996-to-3-sf', '9.996', '3',
+          '10.0', /(?:Decimal notation:\s*10[.]0|10[.]0\s+Number of significant figures)/gi
+        );
+        await runOmniFixture(
+          'round-negative-half-up-minus-1.25-to-2-sf', '-1.25', '2',
+          '-1.3', /(?:Decimal notation:\s*-1[.]3|-1[.]3\s+Number of significant figures)/gi
+        );
       } else if (target.name === 'SigFigCalculator.com') {
         const runSigFigFixture = async (name, input, selectedRadio, expected, matcher) => {
           const item = { name, input, selectedRadio, expected, outcome: 'inconclusive' };
@@ -343,12 +387,20 @@ try {
             await page.locator('#sf').fill('');
             await page.locator('.hg-button-enter:visible').click({ timeout: 5000 });
             await page.waitForTimeout(1800);
+            item.inputEcho = await page.locator('#eq').inputValue();
             const resultText = await page.locator('#resultDiv').innerText();
-            item.resultText = resultText.slice(0, 2200);
-            item.expectedContexts = [...resultText.matchAll(matcher)].slice(0, 6).map(m => m[0]);
+            item.resultText = resultText.slice(0, 3200);
+            item.expectedContexts = [...resultText.matchAll(matcher)].slice(0, 8).map(m => m[0]);
+            item.resultMetadata = {
+              answer: /Answer:\s*([^\n]+)/i.exec(resultText)?.[1]?.trim() || null,
+              significantFigures: /Significant Figures:\s*([^\n]+)/i.exec(resultText)?.[1]?.trim() || null,
+              decimals: /Decimals:\s*([^\n]+)/i.exec(resultText)?.[1]?.trim() || null,
+              scientificNotation: /Scientific Notation:\s*([^\n]+)/i.exec(resultText)?.[1]?.trim() || null
+            };
+            item.traceLines = resultText.split(/\r?\n/).map(line => line.trim()).filter(Boolean).slice(0, 16);
             item.outcome = item.expectedContexts.length
               ? 'expected-value-visible-in-result-panel'
-              : 'no-labelled-expected-value';
+              : 'no-exact-result-match';
           } catch (error) {
             item.error = error?.message || String(error);
           }
@@ -369,6 +421,30 @@ try {
         await runSigFigFixture(
           'mixed-expression-3.14-div-7.58-minus-3.15', '3.14/7.58-3.15', null,
           '-2.74', /(?:Answer:\\s*-2[.]74|-2[.]74)/gi
+        );
+        await runSigFigFixture(
+          'standalone-subtraction-12.11-minus-0.3', '12.11-0.3', null,
+          '11.8', /(?:Answer:\\s*11[.]8|11[.]8)/gi
+        );
+        await runSigFigFixture(
+          'standalone-division-1.00-div-3.0', '1.00/3.0', null,
+          '0.33', /(?:Answer:\\s*0[.]33|0[.]33)/gi
+        );
+        await runSigFigFixture(
+          'count-ambiguous-1200-observe-policy', '1200', null,
+          'observed competitor count or ambiguity policy', /(?:Answer:\\s*1200|Significant Figures:\\s*\\d+|ambiguous|review required)/gi
+        );
+        await runSigFigFixture(
+          'count-explicit-1.200e3', '1.200e3', null,
+          '4 significant figures', /Significant Figures:\\s*4/gi
+        );
+        await runSigFigFixture(
+          'round-carry-9.996-to-3-sf', '9.996', 'radio-three',
+          '10.0', /(?:Answer:\\s*10[.]0|10[.]0)/gi
+        );
+        await runSigFigFixture(
+          'round-negative-half-up-minus-1.25-to-2-sf', '-1.25', 'radio-two',
+          '-1.3', /(?:Answer:\\s*-1[.]3|-1[.]3)/gi
         );
       } else if (target.name === 'Pearson') {
         const runPearsonQuickExample = async (name, modePattern, examplePattern, expected) => {
@@ -408,10 +484,38 @@ try {
           /18[.]0.*1[.]013.*addition rule/i,
           '19.0'
         );
+        await page.getByRole('button', { name: /arithmetic with sig figs/i }).click();
+        await page.waitForTimeout(350);
+        const arithmeticControls = await page.evaluate(() => {
+          const visible = element => {
+            const style = getComputedStyle(element);
+            const rect = element.getBoundingClientRect();
+            return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+          };
+          return [...document.querySelectorAll('main input, main select, main textarea, main button')]
+            .filter(visible)
+            .map(element => ({
+              tag: element.tagName.toLowerCase(),
+              type: element.getAttribute('type'),
+              id: element.id || null,
+              name: element.getAttribute('name'),
+              label: element.labels ? [...element.labels].map(label => label.innerText.trim()).filter(Boolean).join(' | ') : null,
+              value: element.value ?? null,
+              text: (element.innerText || element.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 100),
+              options: element.tagName === 'SELECT' ? [...element.options].map(option => ({ label: option.textContent.trim(), value: option.value })) : undefined
+            }));
+        });
+        fixture.additionalFixtures.push({
+          name: 'pearson-arithmetic-visible-control-discovery',
+          outcome: 'controls-inspected-without-changing-consent',
+          controls: arithmeticControls,
+          supportsSubtraction: arithmeticControls.some(control => /subtract|minus|−|-/i.test([control.label, control.text, ...(control.options || []).map(option => option.label)].filter(Boolean).join(' '))),
+          supportsDivision: arithmeticControls.some(control => /divide|division|÷|\//i.test([control.label, control.text, ...(control.options || []).map(option => option.label)].filter(Boolean).join(' ')))
+        });
         fixture.additionalFixtures.push({
           name: 'mixed-expression-3.14-div-7.58-minus-3.15',
-          outcome: 'not-supported-by-reviewed-two-input-arithmetic-ui',
-          note: 'The reviewed Pearson form exposes two operand inputs and a single arithmetic operation, not a multi-operation expression field.'
+          outcome: 'not-supported-by-reviewed-two-input-single-operation-ui',
+          note: 'The reviewed Pearson arithmetic form was only inspected for visible operand/operation controls; no multi-operation expression field was observed in the previous evidence. Re-check only if the current visible controls expose one.'
         });
       }
     } catch (error) {
@@ -451,7 +555,7 @@ try {
 await mkdir('competitor-evidence', { recursive: true });
 await writeFile('competitor-evidence/live-top3-dom.json', JSON.stringify({
   generatedAt: new Date().toISOString(),
-  note: 'Common multiplication fixture plus independent Count and Round fixtures. This is a partial acceptance matrix, not full feature parity.',
+  note: 'Shared Count/Round/Multiply/Addition/Mixed plus standalone subtraction/division, ambiguous-versus-explicit notation and rounding-boundary fixtures. This is a partial evidence matrix, not full feature parity.',
   evidence,
 }, null, 2));
 
