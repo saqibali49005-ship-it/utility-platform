@@ -1015,7 +1015,7 @@ try {
   await check('Mobile Batch Analysis preserves input values and labels every result field', async () => {
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.locator('[data-mode="batch"]').click();
-    await page.locator('#batchInput').fill('0.004560\\n1.200e3\\n1200\\nnot-a-number');
+    await page.locator('#batchInput').fill('0.004560\n1.200e3\n1200\nnot-a-number');
     await page.locator('#batchTargetInput').fill('2');
     await page.locator('#calculateBtn').click();
     await page.setViewportSize({ width: 320, height: 800 });
