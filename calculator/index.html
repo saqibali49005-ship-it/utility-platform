@@ -422,6 +422,7 @@ const copyResultBtn=document.getElementById('copyResultBtn'),resultCopyStatus=do
 const shareResultBtn=document.getElementById('shareResultBtn'),shareResultPanel=document.getElementById('shareResultPanel'),shareResultPreview=document.getElementById('shareResultPreview'),shareResultStatus=document.getElementById('shareResultStatus');
 const confirmShareResultBtn=document.getElementById('confirmShareResultBtn'),copyShareResultBtn=document.getElementById('copyShareResultBtn'),cancelShareResultBtn=document.getElementById('cancelShareResultBtn');
 const sharedCalculationNotice=document.getElementById('sharedCalculationNotice');
+const shareCalculationLinkDetails=document.getElementById('shareCalculationLinkDetails');
 const confirmShareLinkDisclosure=document.getElementById('confirmShareLinkDisclosure'),copyCalculationLinkBtn=document.getElementById('copyCalculationLinkBtn'),shareLinkStatus=document.getElementById('shareLinkStatus');
 const resultHistoryToggle=document.getElementById('toggleResultHistory'),resultHistoryPanel=document.getElementById('resultHistoryPanel'),resultHistoryList=document.getElementById('resultHistoryList'),clearResultHistoryButton=document.getElementById('clearResultHistory');
 
@@ -902,7 +903,8 @@ function restoreSharedCalculationFromUrl(){
   const targetIsString=!!payload&&typeof payload.t==='string';
   const target=targetIsString?payload.t.trim():'';
   const targetValid=!target||/^(?:[1-9]|[1-9][0-9]|100)$/.test(target);
-  valid=!!payload&&payload.v===1&&modes.includes(payload.m)&&targetIsString&&input.length>0&&input.length<=600&&!/[\u0000-\u001F\u007F]/.test(input)&&targetValid&&((payload.m==='round'||payload.m==='expression')||target==='');
+  const modeTargetValid=payload&&payload.m==='round'?target!=='' : payload&&payload.m==='expression'?true:target==='';
+  valid=!!payload&&payload.v===1&&modes.includes(payload.m)&&targetIsString&&input.length>0&&input.length<=600&&!/[\u0000-\u001F\u007F]/.test(input)&&targetValid&&modeTargetValid;
   if(valid){
    setMode(payload.m);
    if(payload.m==='count'||payload.m==='round'){
