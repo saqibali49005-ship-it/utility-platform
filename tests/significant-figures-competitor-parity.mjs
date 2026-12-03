@@ -1,0 +1,103 @@
+import { chromium } from 'playwright';
+import { mkdir, writeFile } from 'node:fs/promises';
+
+const targets = [
+  { name: 'Omni Calculator', url: 'https://www.omnicalculator.com/math/sig-fig' },
+  { name: 'SigFigCalculator.com', url: 'https://www.sigfigscalculator.com/' },
+  { name: 'Pearson', url: 'https://www.pearson.com/channels/calculators/significant-figures-calculator' },
+];
+
+const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+const evidence = [];
+
+try {
+  for (const target of targets) {
+    const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+    const consoleErrors = [];
+    page.on('pageerror', error => consoleErrors.push(error.message));
+
+    const record = {
+      name: target.name,
+      url: target.url,
+      checkedAt: new Date().toISOString(),
+      navigationStatus: null,
+      finalUrl: null,
+      title: null,
+      headings: [],
+      controls: [],
+      pageText: '',
+      consoleErrors,
+      outcome: 'inconclusive',
+      error: null,
+    };
+
+    try {
+      const response = await page.goto(target.url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+      record.navigationStatus = response?.status() ?? null;
+      await page.waitForTimeout(2500);
+
+      const observed = await page.evaluate(() => {
+        const visible = element => {
+          const style = getComputedStyle(element);
+          const rect = element.getBoundingClientRect();
+          return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+        };
+        const describe = element => ({
+          tag: element.tagName.toLowerCase(),
+          type: element.getAttribute('type'),
+          id: element.id || null,
+          name: element.getAttribute('name'),
+          placeholder: element.getAttribute('placeholder'),
+          ariaLabel: element.getAttribute('aria-label'),
+          label: element.labels ? [...element.labels].map(label => label.innerText.trim()).filter(Boolean).join(' | ') : null,
+          text: (element.innerText || element.value || '').trim().slice(0, 140),
+          disabled: Boolean(element.disabled),
+        });
+        const controls = [...document.querySelectorAll('input, textarea, select, button, [role="button"], [role="tab"]')]
+          .filter(visible).map(describe).slice(0, 100);
+        const headings = [...document.querySelectorAll('h1,h2,h3')]
+          .filter(visible).map(element => element.innerText.trim()).filter(Boolean).slice(0, 50);
+        return {
+          title: document.title,
+          headings,
+          controls,
+          pageText: (document.body?.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 9000),
+        };
+      });
+
+      record.finalUrl = page.url();
+      record.title = observed.title;
+      record.headings = observed.headings;
+      record.controls = observed.controls;
+      record.pageText = observed.pageText;
+      record.outcome = response && response.status() >= 400 ? 'http-error' : 'loaded';
+    } catch (error) {
+      record.finalUrl = page.url();
+      record.error = error?.message || String(error);
+    }
+
+    evidence.push(record);
+    console.log(JSON.stringify({
+      competitor: record.name,
+      outcome: record.outcome,
+      status: record.navigationStatus,
+      title: record.title,
+      headings: record.headings.slice(0, 12),
+      controls: record.controls.slice(0, 25),
+      error: record.error,
+    }));
+    await page.close();
+  }
+} finally {
+  await browser.close();
+}
+
+await mkdir('competitor-evidence', { recursive: true });
+await writeFile('competitor-evidence/live-top3-dom.json', JSON.stringify({
+  generatedAt: new Date().toISOString(),
+  note: 'DOM/control discovery only. This is not yet a same-input calculation parity pass.',
+  evidence,
+}, null, 2));
+
+const loaded = evidence.filter(item => item.outcome === 'loaded').length;
+console.log(`Competitor DOM discovery: ${loaded}/${targets.length} pages loaded. The JSON report records exact blockers for pages that did not load.`);
