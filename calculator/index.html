@@ -899,9 +899,10 @@ function restoreSharedCalculationFromUrl(){
   const payload=JSON.parse(decodeURIComponent(window.location.hash.slice(prefix.length)));
   const modes=['count','round','add','multiply','expression'];
   const input=payload&&typeof payload.i==='string'?payload.i.trim():'';
-  const target=payload&&typeof payload.t==='string'?payload.t.trim():'';
+  const targetIsString=!!payload&&typeof payload.t==='string';
+  const target=targetIsString?payload.t.trim():'';
   const targetValid=!target||/^(?:[1-9]|[1-9][0-9]|100)$/.test(target);
-  valid=!!payload&&payload.v===1&&modes.includes(payload.m)&&input.length>0&&input.length<=600&&!/[\u0000-\u001F\u007F]/.test(input)&&targetValid&&((payload.m==='round'||payload.m==='expression')||target==='');
+  valid=!!payload&&payload.v===1&&modes.includes(payload.m)&&targetIsString&&input.length>0&&input.length<=600&&!/[\u0000-\u001F\u007F]/.test(input)&&targetValid&&((payload.m==='round'||payload.m==='expression')||target==='');
   if(valid){
    setMode(payload.m);
    if(payload.m==='count'||payload.m==='round'){
@@ -935,7 +936,7 @@ function initializeCitationFormats(){
   apa:'"'+title+'." (n.d.). ZemTools. Retrieved '+longDate+', from '+canonical,
   mla:'"'+title+'." ZemTools, n.d., '+canonical+'. Accessed '+shortDate+'.',
   chicago:'"'+title+'." ZemTools. Accessed '+longDate+'. '+canonical+'.',
-  bibtex:'@online{zemtools_significant_figures_calculator,\n  title = {'+title.replace(/[{}]/g,'')+'},\n  organization = {ZemTools},\n  url = {'+canonical+'},\n  urldate = {'+isoDate+'}\n}',
+  bibtex:'@misc{zemtools_significant_figures_calculator,\n  author = {{ZemTools}},\n  title = {'+title.replace(/[{}]/g,'')+'},\n  howpublished = {\\url{'+canonical+'}},\n  note = {Accessed: '+isoDate+'}\n}',
   html:'<a href="'+escapeHtml(canonical)+'">'+escapeHtml(title)+'</a> (ZemTools, accessed '+longDate+').'
  };
  Object.keys(citations).forEach(style=>{
