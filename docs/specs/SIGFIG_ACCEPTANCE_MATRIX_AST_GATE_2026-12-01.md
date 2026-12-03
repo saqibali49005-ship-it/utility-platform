@@ -468,3 +468,17 @@ This decision supersedes the earlier prototype notes that treated every cancella
 | `log(100)` | no final value | `review-required` | ambiguous measured integer precision |
 
 This code change is staged on PR #144 and remains subject to exact-head CI, Preview regression and visual QA. It does not authorize merge or production deployment.
+
+
+## 2026-12-03 — Privacy-first Share Result (optional P2)
+
+- Add an explicit **Share result** action for successful single calculations in Count, Round, Add/Subtract, Multiply/Divide and Expression modes. Do not add sharing for Batch Analysis, invalid input or Review-required outcomes.
+- The first action opens a disclosure panel, not the operating-system share sheet. It previews the exact snapshot: mode, input/expression, any requested target and reported result. The snapshot is captured when the calculation succeeds; later edits to the inputs do not silently change the result being shared.
+- The panel warns that the input/expression and reported result will be handed to the user-selected share app/recipient, advises against sharing sensitive values, states that ZemTools does not upload or store the payload, and clarifies that this is text sharing rather than a public state URL.
+- A second explicit **Continue to share** action invokes `navigator.share({ title, text })` directly from the button activation. The payload is text-only: it must not contain a `url` field, query parameters, measurement values in the page URL, or a server-generated share token.
+- If native sharing is unavailable or fails for a reason other than user cancellation, try the existing secure-context Clipboard API / legacy copy fallback. Keep a visible **Copy instead** action and retain selectable text as the final manual fallback.
+- If the user cancels the native share sheet (`AbortError`), do not copy automatically. Report that nothing was copied.
+- No fetch/XHR, API, analytics event, localStorage, cookie, sessionStorage or other persistence path may receive the calculation payload. The browser/OS-selected share target is outside ZemTools' storage boundary once the user confirms.
+- Keep the existing **Copy result** control unchanged. The new feature is a privacy-oriented text-sharing enhancement; it deliberately does not recreate Omni's persistent/stateful share URL and should not be reported as exact URL-share parity.
+- Browser acceptance: disclosure is visible before sharing; the shared payload matches the successful calculation snapshot; there is no URL field or measurement-bearing URL; Expression mode input/result are retained; clipboard fallback works when `navigator.share` is absent; cancelling native share does not trigger clipboard writes; controls remain keyboard-accessible and fit at 320px.
+- This is an optional P2 enhancement and is not a calculation-correctness or production-release blocker. Validate on a separate stacked draft PR; retain PR #144 as OPEN / DRAFT / UNMERGED and keep main/live, DNS, Cloudflare production settings and locked calculator sources untouched.
