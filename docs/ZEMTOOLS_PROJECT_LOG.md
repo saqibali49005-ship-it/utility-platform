@@ -6598,3 +6598,11 @@ All four workflows were attached to exact PR head `5bd4bbbaf546cf906310812248063
 - Added a 320px browser regression check for fixed position, exact offsets/size, zero overlap with the calculator heading and Clear button, and no horizontal overflow.
 - Exact-head automated checks and fresh Pages Preview must be rerun before calling this mitigation accepted. Browser Run screenshot capture reached a hard rate limit during this QA session, so post-change visual screenshot sign-off is not claimed here.
 - PR #144 remains OPEN / DRAFT / UNMERGED. Production/main/live, DNS, Cloudflare production settings, PR #147 and locked Wire Size/Time/Business Hours calculators remain untouched.
+
+
+## 3 December 2026 — Significant Figures contents navigation honesty correction
+- User report exposed a misleading “On this page” implementation: the document declares `<base href="/">`, while the seven contents links used fragment-only `href="#..."` destinations. Browser URL resolution therefore sent navigation to the website root instead of reliably staying on the calculator page. This was an implementation mistake, not intended navigation.
+- Corrected every contents destination to an explicit same-page route under `/calculator/#<section-id>`. Updated all seven visible link labels to exactly match the text of their destination headings; no Home, All Tools or unrelated destination is used by the contents list.
+- Expanded Playwright regression to resolve every link against the active document base, assert exact `/calculator/` pathname, unique existing fragment target, exact label-to-heading text, and click each item to verify the page remains on the calculator and reaches the matching hash. Existing 320px no-overflow check is retained.
+- Scope limited to `calculator/index.html`, `tests/significant-figures.browser.mjs`, and this log. No calculator engine behavior, unrelated page, shared header, locked calculator, production or DNS configuration is changed.
+- Exact-head GitHub Actions and Pages Preview verification are pending after this cohesive commit. PR #144 remains OPEN / DRAFT / UNMERGED; no merge or production deploy.

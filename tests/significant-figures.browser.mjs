@@ -83,14 +83,44 @@ try {
     assert.ok(appSchema.featureList.includes('Explicit exact-value operand syntax'));
   });
 
-  await check('On-page contents links resolve to unique sections and remain mobile-friendly', async () => {
+  await check('On-page contents links stay on the calculator and match their exact section headings', async () => {
     const contents = page.locator('.sigfig-contents');
     assert.equal(await contents.count(), 1);
-    const links = contents.locator('a[href^="#"]');
+    const links = contents.locator('a');
     assert.equal(await links.count(), 7);
-    const targets = await links.evaluateAll(items => items.map(link => link.getAttribute('href').slice(1)));
-    assert.equal(new Set(targets).size, targets.length);
-    for (const target of targets) assert.equal(await page.locator('#' + target).count(), 1, 'Missing contents target: ' + target);
+
+    const entries = await links.evaluateAll(items => items.map(link => {
+      const url = new URL(link.href);
+      const targetId = url.hash.slice(1);
+      const target = document.getElementById(targetId);
+      return {
+        label: link.textContent.trim().replace(/\s+/g, ' '),
+        path: url.pathname,
+        hash: url.hash,
+        targetId,
+        targetText: target?.textContent.trim().replace(/\s+/g, ' ') ?? null
+      };
+    }));
+
+    const targets = entries.map(entry => entry.targetId);
+    assert.equal(new Set(targets).size, targets.length, 'Contents targets must be unique');
+    for (const entry of entries) {
+      assert.equal(entry.path, '/calculator/', 'Contents link must stay on /calculator/: ' + entry.label);
+      assert.ok(entry.hash, 'Contents link must have a section fragment: ' + entry.label);
+      assert.equal(await page.locator('#' + entry.targetId).count(), 1, 'Missing contents target: ' + entry.targetId);
+      assert.equal(entry.label, entry.targetText, 'Contents label must match its actual heading: ' + entry.targetId);
+    }
+
+    for (let index = 0; index < entries.length; index++) {
+      const entry = entries[index];
+      await links.nth(index).click();
+      await page.waitForFunction(id => window.location.pathname === '/calculator/' && window.location.hash === '#' + id, entry.targetId);
+      const current = new URL(page.url());
+      assert.equal(current.pathname, '/calculator/', 'Click must not navigate to Home or All Tools');
+      assert.equal(current.hash, entry.hash, 'Click must reach the matching section');
+    }
+
+    await page.goto(baseUrl + '/calculator/', { waitUntil: 'domcontentloaded' });
     await page.setViewportSize({ width: 320, height: 800 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
     await page.setViewportSize({ width: 1365, height: 900 });
