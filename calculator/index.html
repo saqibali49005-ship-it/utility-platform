@@ -184,6 +184,17 @@ html.sigfig-embed-mode body.sigfig-tool .layout>.result-card{min-width:0;margin:
 @media(max-width:760px){html.sigfig-embed-mode body.sigfig-tool .layout{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>if(new URLSearchParams(window.location.search).get('embed')==='1')document.documentElement.classList.add('sigfig-embed-mode');</script>
+<style id="sigfig-learning-options-style">
+.sigfig-learning-options{margin:12px 0;padding:12px 14px;border:1px solid #dbe3ed;border-radius:10px;background:#f8fafc}
+.sigfig-learning-options legend{padding:0 6px;font-size:13px;font-weight:800;color:#152238}
+.sigfig-learning-options-grid{display:flex;flex-wrap:wrap;gap:10px 18px}
+.sigfig-learning-option{display:inline-flex;align-items:center;gap:7px;min-width:0;font-size:13px;line-height:1.45;color:#334155;cursor:pointer}
+.sigfig-learning-option input{width:16px;height:16px;margin:0;flex:0 0 auto;accent-color:#2563eb}
+.sigfig-learning-option input:focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:3px}
+.sigfig-learning-option input:disabled{cursor:not-allowed;opacity:.55}
+.sigfig-learning-options-note{margin:8px 0 0;font-size:11px;line-height:1.5;color:#64748b}
+@media(max-width:480px){.sigfig-learning-options-grid{flex-direction:column;gap:8px}}
+</style>
 </head>
 <body class="tool-page sigfig-tool">
 <a class="skip-link" href="#main-content">Skip to calculator</a>
@@ -274,6 +285,14 @@ html.sigfig-embed-mode body.sigfig-tool .layout>.result-card{min-width:0;margin:
  <p id="resultFormatsHint" class="sigfig-result-formats-hint">All formats represent the same reported result. E notation uses E+1 to mean × 10^1 and E-3 to mean × 10^-3. Parenthetical significant-figure counts keep placeholder zeroes unambiguous in decimal notation.</p>
  <p id="resultCarryPrecisionNote" class="sigfig-result-formats-hint" role="note" hidden></p>
 </div>
+<fieldset id="learningOptions" class="sigfig-learning-options" hidden>
+ <legend>Learning options</legend>
+ <div class="sigfig-learning-options-grid">
+  <label class="sigfig-learning-option"><input id="showDigitByDigit" type="checkbox" checked aria-controls="digitBreakdown expressionOperands"> Show digit-by-digit visual</label>
+  <label class="sigfig-learning-option"><input id="showStepByStep" type="checkbox" checked aria-controls="calculationSteps expressionTrace"> Show step-by-step solution</label>
+ </div>
+ <p class="sigfig-learning-options-note">Choose which explanation panels to keep visible. This does not change the calculation, reported precision or result.</p>
+</fieldset>
 <div class="sigfig-result-history-controls">
  <button id="toggleResultHistory" class="secondary" type="button" aria-expanded="false" aria-controls="resultHistoryPanel" hidden>Show previous results (0)</button>
 </div>
@@ -483,8 +502,33 @@ function clearExplanation(){
  traceWarning.textContent='';traceWarning.hidden=true;
  const operandPanel=document.getElementById('expressionOperands');
  operandPanel.hidden=true;
+ digitPanel.dataset.hasContent='false';
+ stepPanel.dataset.hasContent='false';
+ tracePanel.dataset.hasContent='false';
+ operandPanel.dataset.hasContent='false';
+ document.getElementById('learningOptions').hidden=true;
  document.getElementById('expressionOperandList').replaceChildren();
 }
+function applyLearningPreferences(){
+ const digitPanel=document.getElementById('digitBreakdown');
+ const operandPanel=document.getElementById('expressionOperands');
+ const stepPanel=document.getElementById('calculationSteps');
+ const tracePanel=document.getElementById('expressionTrace');
+ const digitToggle=document.getElementById('showDigitByDigit');
+ const stepToggle=document.getElementById('showStepByStep');
+ const options=document.getElementById('learningOptions');
+ const hasDigitContent=digitPanel.dataset.hasContent==='true'||operandPanel.dataset.hasContent==='true';
+ const hasStepContent=stepPanel.dataset.hasContent==='true'||tracePanel.dataset.hasContent==='true';
+ digitToggle.disabled=!hasDigitContent;
+ stepToggle.disabled=!hasStepContent;
+ digitPanel.hidden=digitPanel.dataset.hasContent!=='true'||!digitToggle.checked;
+ operandPanel.hidden=operandPanel.dataset.hasContent!=='true'||!digitToggle.checked;
+ stepPanel.hidden=stepPanel.dataset.hasContent!=='true'||!stepToggle.checked;
+ tracePanel.hidden=tracePanel.dataset.hasContent!=='true'||!stepToggle.checked;
+ options.hidden=!(hasDigitContent||hasStepContent);
+}
+document.getElementById('showDigitByDigit').addEventListener('change',applyLearningPreferences);
+document.getElementById('showStepByStep').addEventListener('change',applyLearningPreferences);
 function renderDigitBreakdown(raw){
  const analysis=engine.analyzeDigits(raw);
  const panel=document.getElementById('digitBreakdown');
@@ -508,7 +552,8 @@ function renderDigitBreakdown(raw){
  const warning=document.getElementById('digitAmbiguity');
  warning.hidden=!analysis.ambiguous;
  warning.textContent=analysis.ambiguous?'Ambiguous precision: add a decimal point or use scientific notation to show the intended significant figures.':'';
- panel.hidden=false;
+ panel.dataset.hasContent='true';
+ applyLearningPreferences();
 }
 function renderExpressionOperands(source){
  const operands=expressionEngine.extractNumericOperands(source);
@@ -557,16 +602,24 @@ function renderExpressionOperands(source){
   item.dataset.exact=String(operand.exact===true);
   list.appendChild(item);
  });
- panel.hidden=operands.length===0;
+ panel.dataset.hasContent=String(operands.length>0);
+ applyLearningPreferences();
  document.getElementById('expressionOperandsSummary').textContent=operands.length
   +' numeric operand'+(operands.length===1?'':'s')+' found. Each original operand is classified separately; explicitly exact values do not limit precision, and ambiguous measured trailing zeroes are not guessed.';
 }
 function renderCalculationSteps(result){
  const list=document.getElementById('calculationStepList');
+ const panel=document.getElementById('calculationSteps');
  list.replaceChildren();
- if(!result.explanation||!Array.isArray(result.explanation.steps)||!result.explanation.steps.length)return;
+ if(!result.explanation||!Array.isArray(result.explanation.steps)||!result.explanation.steps.length){
+  panel.dataset.hasContent='false';
+  panel.hidden=true;
+  applyLearningPreferences();
+  return;
+ }
  result.explanation.steps.forEach(step=>{const item=document.createElement('li');item.textContent=step;list.appendChild(item);});
- document.getElementById('calculationSteps').hidden=false;
+ panel.dataset.hasContent='true';
+ applyLearningPreferences();
 }
 function resetCopyResult(){
  lastResultText='';lastResultShareText='';lastResultShareState=null;copyResultBtn.hidden=true;copyResultBtn.disabled=true;resultCopyStatus.textContent='';
@@ -879,7 +932,9 @@ function runExpression(){
    lastResultText=result.reportedValue;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';renderResultFormats(result.reportedValue);prepareShareResult('expression',source,expressionTargetInput.value,result.reportedValue,sigCount.textContent);
    addResultHistoryEntry({mode:'expression',input:source,target:expressionTargetInput.value,value:result.reportedValue,precision:sigCount.textContent});
   }
-  document.getElementById('expressionTrace').hidden=false;
+  const tracePanel=document.getElementById('expressionTrace');
+  tracePanel.dataset.hasContent='true';
+  applyLearningPreferences();
  }catch(error){
   resultValue.textContent='—';resultValue.style.color='';
   resultSub.textContent=error.message||'Unable to calculate this expression.';
