@@ -144,7 +144,7 @@
 .sigfig-citation-item{min-width:0;padding:10px;border:1px solid #e2e8f0;border-radius:9px;background:#f8fafc}
 .sigfig-citation-item header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .sigfig-citation-item header strong{font-size:12px}
-.sigfig-citation-item pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#1e293b}
+.sigfig-citation-item pre,.sigfig-citation-code{margin:8px 0 0;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#1e293b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px}
 @media(max-width:480px){.sigfig-result-share-panel{padding:11px}.sigfig-result-share-controls button{flex:1 1 100%;min-height:42px}.sigfig-citation-item header{align-items:flex-start;flex-direction:column}.sigfig-citation-item header button{width:100%}}
 </style>
 <style id="sigfig-batch-mobile-labels">
@@ -163,6 +163,27 @@
  .sigfig-tool .batch-table-wrap .batch-table tbody td[data-label]{overflow-wrap:anywhere}
 }
 </style>
+<style id="sigfig-embed-mode-style">
+html.sigfig-embed-mode body.sigfig-tool .site-header,
+html.sigfig-embed-mode body.sigfig-tool .hero-shell,
+html.sigfig-embed-mode body.sigfig-tool .support-grid,
+html.sigfig-embed-mode body.sigfig-tool .sigfig-contents,
+html.sigfig-embed-mode body.sigfig-tool .sigfig-guide,
+html.sigfig-embed-mode body.sigfig-tool .faq-card,
+html.sigfig-embed-mode body.sigfig-tool footer,
+html.sigfig-embed-mode body.sigfig-tool #reportProblemBtn,
+html.sigfig-embed-mode body.sigfig-tool #sigfigCitationDetails,
+html.sigfig-embed-mode body.sigfig-tool #sigfigEmbedDetails{display:none!important}
+html.sigfig-embed-mode body.sigfig-tool{margin:0;padding:0;background:#f5f8fc}
+html.sigfig-embed-mode body.sigfig-tool main{width:100%;max-width:none;margin:0;padding:10px;box-sizing:border-box}
+html.sigfig-embed-mode body.sigfig-tool .sigfig-embed-attribution{display:block!important;margin:0 0 8px;text-align:right;font-size:11px;line-height:1.4}
+html.sigfig-embed-mode body.sigfig-tool .sigfig-embed-attribution a{color:#475569;text-decoration:underline}
+html.sigfig-embed-mode body.sigfig-tool .layout{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:none;margin:0;padding:0}
+html.sigfig-embed-mode body.sigfig-tool .layout>.tool-card,
+html.sigfig-embed-mode body.sigfig-tool .layout>.result-card{min-width:0;margin:0}
+@media(max-width:760px){html.sigfig-embed-mode body.sigfig-tool .layout{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>if(new URLSearchParams(window.location.search).get('embed')==='1')document.documentElement.classList.add('sigfig-embed-mode');</script>
 </head>
 <body class="tool-page sigfig-tool">
 <a class="skip-link" href="#main-content">Skip to calculator</a>
@@ -175,6 +196,7 @@
 </div>
 </header>
 <main id="main-content">
+<div id="sigfigEmbedAttribution" class="sigfig-embed-attribution" hidden><a href="https://zemtools.com/calculator/" target="_blank" rel="noopener noreferrer">Powered by ZemTools</a></div>
 <section class="hero-shell">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="crumb-sep">›</span><a href="/math-science/">Math &amp; Science</a><span class="crumb-sep">›</span><span>Significant Figures Calculator</span></nav>
 <div class="hero"><div class="tool-icon" aria-hidden="true">▦</div><div><h1>Significant Figures Calculator</h1><p>Count and round measurements, analyse batches, and solve multi-step expressions with arithmetic, powers, logarithms and explicitly marked exact values.</p></div></div>
@@ -366,6 +388,13 @@
 <p>This calculator uses round-half-up for exact halfway cases so its result is consistent across modes. Some scientific references use round-half-to-even to reduce systematic rounding bias. Check your course or laboratory instructions when a tie case matters. A cancellation caution does not replace uncertainty propagation: a formal uncertainty calculation needs uncertainty information for the input measurements.</p>
 <h3 id="sigfig-sources">Sources and calculation conventions</h3>
 <p>For deeper context on measurement uncertainty and formal uncertainty evaluation, consult <a href="https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision" target="_blank" rel="noopener noreferrer">OpenStax: Measurement Uncertainty, Accuracy and Precision</a> and <a href="https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty" target="_blank" rel="noopener noreferrer">NIST Technical Note 1297: Combined Standard Uncertainty</a>. These sources provide supporting context; they do not prescribe every significant-figure classroom convention implemented by this calculator. The rules above are labelled as this calculator’s conventions so you can compare them with your instructor’s or laboratory’s requirements.</p>
+<details id="sigfigEmbedDetails" class="sigfig-embed-details">
+ <summary>Embed this calculator on your website</summary>
+ <p>Add the interactive calculator to a page you manage using this iframe snippet. It loads the calculator from ZemTools and keeps calculation logic on ZemTools; your website does not receive the visitor's entered values from the iframe.</p>
+ <pre id="sigfigEmbedCodeOutput" class="sigfig-citation-code"></pre>
+ <button id="sigfigCopyEmbedCodeBtn" class="secondary" type="button">Copy embed code</button>
+ <p id="sigfigEmbedCopyStatus" class="sigfig-summary" role="status" aria-live="polite"></p>
+</details>
 <details id="sigfigCitationDetails" class="sigfig-citation-details">
  <summary>Cite this calculator</summary>
  <p>Choose a format to cite this page in a lab report, assignment or reference list. The citations identify ZemTools as the publisher/site; no individual author, publication date or independent reviewer is claimed.</p>
@@ -422,6 +451,8 @@ const copyResultBtn=document.getElementById('copyResultBtn'),resultCopyStatus=do
 const shareResultBtn=document.getElementById('shareResultBtn'),shareResultPanel=document.getElementById('shareResultPanel'),shareResultPreview=document.getElementById('shareResultPreview'),shareResultStatus=document.getElementById('shareResultStatus');
 const confirmShareResultBtn=document.getElementById('confirmShareResultBtn'),copyShareResultBtn=document.getElementById('copyShareResultBtn'),cancelShareResultBtn=document.getElementById('cancelShareResultBtn');
 const sharedCalculationNotice=document.getElementById('sharedCalculationNotice');
+const sigfigEmbedAttribution=document.getElementById('sigfigEmbedAttribution');
+const sigfigEmbedCodeOutput=document.getElementById('sigfigEmbedCodeOutput'),sigfigCopyEmbedCodeBtn=document.getElementById('sigfigCopyEmbedCodeBtn'),sigfigEmbedCopyStatus=document.getElementById('sigfigEmbedCopyStatus');
 const shareCalculationLinkDetails=document.getElementById('shareCalculationLinkDetails');
 const confirmShareLinkDisclosure=document.getElementById('confirmShareLinkDisclosure'),copyCalculationLinkBtn=document.getElementById('copyCalculationLinkBtn'),shareLinkStatus=document.getElementById('shareLinkStatus');
 const resultHistoryToggle=document.getElementById('toggleResultHistory'),resultHistoryPanel=document.getElementById('resultHistoryPanel'),resultHistoryList=document.getElementById('resultHistoryList'),clearResultHistoryButton=document.getElementById('clearResultHistory');
@@ -972,7 +1003,23 @@ copyCalculationLinkBtn.addEventListener('click',async()=>{
  shareLinkStatus.textContent=copied?'Calculation link copied. Anyone with the link can read the included input values.':'Copy unavailable. Select the link from the browser address bar only after creating it again, or use Copy instead.';
  copyCalculationLinkBtn.disabled=!confirmShareLinkDisclosure.checked;
 });
+function initializeEmbedTools(){
+ const canonical=document.querySelector('link[rel="canonical"]')?.href||window.location.origin+'/calculator/';
+ const embedUrl=new URL(canonical);
+ embedUrl.search='';
+ embedUrl.hash='';
+ embedUrl.searchParams.set('embed','1');
+ const code='<iframe src="'+embedUrl.href+'" title="Significant Figures Calculator by ZemTools" loading="lazy" width="100%" height="760" style="border:0;max-width:100%;" allow="clipboard-write"></iframe>';
+ sigfigEmbedCodeOutput.textContent=code;
+ if(document.documentElement.classList.contains('sigfig-embed-mode'))sigfigEmbedAttribution.hidden=false;
+ sigfigCopyEmbedCodeBtn.addEventListener('click',async()=>{
+  let copied=false;
+  try{copied=await copyText(code);}catch(error){copied=false;}
+  sigfigEmbedCopyStatus.textContent=copied?'Embed code copied.':'Copy unavailable. Select the code above and copy it manually.';
+ });
+}
 initializeCitationFormats();
+initializeEmbedTools();
 shareResultBtn.addEventListener('click',()=>{
  if(!lastResultShareText)return;
  shareResultPreview.textContent=lastResultShareText;
