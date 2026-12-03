@@ -397,7 +397,7 @@ try {
     const carryNote = page.locator('#resultCarryPrecisionNote');
     assert.equal(await carryNote.count(), 1);
     assert.equal(await carryNote.isVisible(), true);
-    assert.match(await carryNote.innerText(), /9\.996.*10\.0.*3 significant figures/i);
+    assert.match(await carryNote.innerText(), /9\.996.*3 significant figures becomes 10\.0/i);
     assert.match(await carryNote.innerText(), /trailing zero is significant/i);
     assert.match(await carryNote.innerText(), /1\.00 × 10\^1.*1\.00E\+1/i);
 
