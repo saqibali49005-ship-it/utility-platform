@@ -14,10 +14,10 @@
 <meta name="theme-color" content="#0b2f66">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Significant Figures Calculator | Count, Round &amp; Expressions</title>
-<meta name="description" content="Count significant figures, round measurements and solve expressions with arithmetic, powers, logarithms and explicit exact-value precision.">
+<meta name="description" content="Count significant figures, round measurements, analyze batches, and solve multi-step expressions with powers, logarithms and explicit exact-value precision.">
 <link rel="canonical" href="https://zemtools.com/calculator/">
 <meta name="robots" content="index,follow">
-<meta property="og:type" content="website"><meta property="og:title" content="Significant Figures Calculator | Count, Round &amp; Expressions"><meta property="og:description" content="Count significant figures, round measurements and solve expressions with arithmetic, powers, logarithms and explicit exact-value precision."><meta property="og:url" content="https://zemtools.com/calculator/"><meta property="og:image" content="https://zemtools.com/social-preview.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Significant Figures Calculator | Count, Round &amp; Expressions"><meta name="twitter:description" content="Count significant figures, round measurements and solve expressions with arithmetic, powers, logarithms and explicit exact-value precision.">
+<meta property="og:type" content="website"><meta property="og:title" content="Significant Figures Calculator | Count, Round &amp; Expressions"><meta property="og:description" content="Count significant figures, round measurements, analyze batches, and solve multi-step expressions with powers, logarithms and explicit exact-value precision."><meta property="og:url" content="https://zemtools.com/calculator/"><meta property="og:image" content="https://zemtools.com/social-preview.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Significant Figures Calculator | Count, Round &amp; Expressions"><meta name="twitter:description" content="Count significant figures, round measurements, analyze batches, and solve multi-step expressions with powers, logarithms and explicit exact-value precision.">
 <link rel="stylesheet" href="master-tool-design.css?v=20261114-shell-clean">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Significant Figures Calculator","url":"https://zemtools.com/calculator/","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"description":"Count significant figures, round measurements and solve multi-step expressions with arithmetic, powers, logarithms, inverse logarithms, exponentials and explicitly exact values.","featureList":["Count significant figures","Round measurements to a target significant-figure count","Addition and subtraction with decimal-place precision","Multiplication and division with significant-figure precision","Batch analysis","Multi-step arithmetic expressions","Powers and logarithms","Antilogarithm and exponential functions","Explicit exact-value operand syntax"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zemtools.com/"},{"@type":"ListItem","position":2,"name":"Math & Science","item":"https://zemtools.com/math-science/"},{"@type":"ListItem","position":3,"name":"Significant Figures Calculator","item":"https://zemtools.com/calculator/"}]}</script>
@@ -136,6 +136,22 @@
 .sigfig-tool #shareResultBtn[hidden]{display:none!important}
 @media(max-width:480px){.sigfig-result-share-panel{padding:11px}.sigfig-result-share-controls button{flex:1 1 100%;min-height:42px}}
 </style>
+<style id="sigfig-batch-mobile-labels">
+@media(max-width:480px){
+ .sigfig-tool .batch-table-wrap .batch-table tbody td[data-label]::before{
+  content:attr(data-label) ": ";
+  display:inline-block;
+  min-width:112px;
+  max-width:42%;
+  margin-right:8px;
+  color:#475569;
+  font-size:11px;
+  font-weight:800;
+  vertical-align:top;
+ }
+ .sigfig-tool .batch-table-wrap .batch-table tbody td[data-label]{overflow-wrap:anywhere}
+}
+</style>
 </head>
 <body class="tool-page sigfig-tool">
 <a class="skip-link" href="#main-content">Skip to calculator</a>
@@ -155,7 +171,8 @@
 </section>
 <section class="layout" aria-label="Significant figures calculator">
 <article class="card tool-card"><div class="card-head"><h2>Enter Calculation</h2><button id="clearBtn" class="secondary" type="button">↻ Clear</button></div>
-<div class="mode-grid" role="tablist" aria-label="Calculator mode"><button class="mode-btn" data-mode="batch" role="tab" aria-selected="false" type="button">Batch Analysis</button><button class="mode-btn active" data-mode="count" role="tab" aria-selected="true" type="button">Count</button><button class="mode-btn" data-mode="round" role="tab" aria-selected="false" type="button">Round</button><button class="mode-btn" data-mode="add" role="tab" aria-selected="false" type="button">Add / Subtract</button><button class="mode-btn" data-mode="multiply" role="tab" aria-selected="false" type="button">Multiply / Divide</button><button class="mode-btn" data-mode="expression" role="tab" aria-selected="false" type="button">Expression</button></div>
+<div class="mode-grid" role="tablist" aria-label="Calculator mode"><button id="mode-tab-batch" class="mode-btn" data-mode="batch" role="tab" aria-controls="calculatorModePanel" aria-selected="false" tabindex="-1" type="button">Batch Analysis</button><button id="mode-tab-count" class="mode-btn active" data-mode="count" role="tab" aria-controls="calculatorModePanel" aria-selected="true" tabindex="0" type="button">Count</button><button id="mode-tab-round" class="mode-btn" data-mode="round" role="tab" aria-controls="calculatorModePanel" aria-selected="false" tabindex="-1" type="button">Round</button><button id="mode-tab-add" class="mode-btn" data-mode="add" role="tab" aria-controls="calculatorModePanel" aria-selected="false" tabindex="-1" type="button">Add / Subtract</button><button id="mode-tab-multiply" class="mode-btn" data-mode="multiply" role="tab" aria-controls="calculatorModePanel" aria-selected="false" tabindex="-1" type="button">Multiply / Divide</button><button id="mode-tab-expression" class="mode-btn" data-mode="expression" role="tab" aria-controls="calculatorModePanel" aria-selected="false" tabindex="-1" type="button">Expression</button></div>
+<div id="calculatorModePanel" role="tabpanel" aria-labelledby="mode-tab-count">
 <div id="singleMode"><div class="field"><label for="numberInput">Number</label><input id="numberInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 0.004560 or 1.20e3"><div class="hint">Scientific notation is supported: 1.20e3, 6.02e23, -0.00500. Whole-number trailing zeros can be ambiguous; use notation such as 1e2 (1 s.f.), 1.0e2 (2 s.f.) or 1.00e2 (3 s.f.) to show the intended precision.</div></div><div id="targetField" class="field hidden"><label for="targetInput">Significant figures</label><input id="targetInput" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="e.g. 3"><div class="hint">Enter how many significant figures you want.</div></div></div>
 <div id="batchMode" class="hidden">
 <div class="field"><label for="batchInput">Measurements (one number per line)</label>
@@ -192,7 +209,7 @@
   </div>
  </div>
 </div>
-<button id="calculateBtn" class="primary" type="button">▦ &nbsp; Calculate &nbsp; →</button></article>
+<button id="calculateBtn" class="primary" type="button">▦ &nbsp; Calculate &nbsp; →</button></div></article>
 <aside class="card result-card" aria-live="polite"><h2>▥ &nbsp; Result</h2><div id="resultMain" class="result-main"><div class="result-label">Result</div><div id="resultValue" class="result-value">—</div><div id="resultSub" class="result-sub">Enter a value and calculate.</div></div><div class="result-copy-actions"><button id="copyResultBtn" class="secondary" type="button" hidden disabled>Copy result</button><span id="resultCopyStatus" class="sigfig-summary result-copy-status" role="status" aria-live="polite"></span></div>
 <div class="sigfig-result-share-actions"><button id="shareResultBtn" class="secondary" type="button" hidden disabled>Share result</button></div>
 <section id="shareResultPanel" class="sigfig-result-share-panel" aria-labelledby="shareResultHeading" hidden>
@@ -215,6 +232,7 @@
   <div class="sigfig-result-format"><span class="sigfig-result-format-label">E notation</span><span id="eResultFormat" class="sigfig-result-format-value">—</span></div>
  </div>
  <p class="sigfig-result-formats-hint">All formats represent the same reported result. Parenthetical significant-figure counts keep placeholder zeroes unambiguous in decimal notation.</p>
+ <p id="resultCarryPrecisionNote" class="sigfig-result-formats-hint" role="note" hidden></p>
 </div>
 <div class="sigfig-result-history-controls">
  <button id="toggleResultHistory" class="secondary" type="button" aria-expanded="false" aria-controls="resultHistoryPanel" hidden>Show previous results (0)</button>
@@ -274,7 +292,7 @@
 <li><a href="/calculator/#sigfig-faq">Frequently Asked Questions</a></li>
 </ul>
 </nav>
-<section class="support-grid"><article class="card"><h2 id="sigfig-definition">What are Significant Figures?</h2><p>Significant figures are the digits in a number that communicate meaningful measurement precision. They help show how precisely a value is known.</p></article><article class="card"><h2>Rules Summary</h2><ul><li>For addition and subtraction, round to the least precise decimal place.</li><li>For multiplication and division, round to the fewest significant figures.</li><li>Non-zero digits and interior zeros are significant.</li><li>Leading zeros are not significant.</li><li>Trailing decimal zeros are significant; whole-number trailing zeros can be ambiguous without notation.</li></ul></article><article class="card"><h2>Examples</h2><p class="sigfig-summary">Select an example to load it into the calculator and calculate it.</p><div class="examples"><button class="example example-button" type="button" data-worked-mode="add" data-worked-expression="12.3 + 4.56" aria-label="Try addition example: 12.3 plus 4.56">12.3 + 4.56 = 16.9&nbsp; (3 s.f.)</button><button class="example example-button" type="button" data-worked-mode="multiply" data-worked-expression="5.2 × 3.1" aria-label="Try multiplication example: 5.2 times 3.1">5.2 × 3.1 = 16&nbsp; (2 s.f.)</button><button class="example example-button" type="button" data-worked-mode="multiply" data-worked-expression="100.0 ÷ 3.00" aria-label="Try division example: 100.0 divided by 3.00">100.0 ÷ 3.00 = 33.3&nbsp; (3 s.f.)</button><button class="example example-button" type="button" data-worked-mode="multiply" data-worked-expression="0.00450 × 2.0" aria-label="Try multiplication example: 0.00450 times 2.0">0.00450 × 2.0 = 0.0090&nbsp; (2 s.f.)</button></div></article></section>
+<section class="support-grid"><article class="card"><h2 id="sigfig-definition">What are Significant Figures?</h2><p>Significant figures are the digits in a number that communicate meaningful measurement precision. They help show how precisely a value is known.</p></article><article class="card"><h2>Rules Summary</h2><ul><li>For addition and subtraction, round to the least precise decimal place.</li><li>For multiplication and division, round to the fewest significant figures.</li><li>Non-zero digits and interior zeros are significant.</li><li>Leading zeros are not significant.</li><li>Trailing decimal zeros are significant; whole-number trailing zeros can be ambiguous without notation.</li></ul></article><article class="card"><h2>Examples</h2><p class="sigfig-summary">Select an example to load it into the calculator and calculate it.</p><div class="examples"><button class="example example-button" type="button" data-worked-mode="count" data-worked-expression="0.004500" aria-label="Try count example: 0.004500 has four significant figures">0.004500 — Count (4 s.f.)</button><button class="example example-button" type="button" data-worked-mode="count" data-worked-expression="1200" aria-label="Try ambiguous trailing-zero example: 1200 requires precision clarification">1,200 — Ambiguous trailing zeros</button><button class="example example-button" type="button" data-worked-mode="count" data-worked-expression="1.200e3" aria-label="Try explicit scientific-notation example: 1.200e3 has four significant figures">1.200e3 — Explicit precision (4 s.f.)</button><button class="example example-button" type="button" data-worked-mode="round" data-worked-expression="3.14159" data-worked-target="3" aria-label="Try rounding example: round 3.14159 to three significant figures">Round 3.14159 to 3 s.f. — 3.14</button><button class="example example-button" type="button" data-worked-mode="add" data-worked-expression="12.3 + 4.56" aria-label="Try addition example: 12.3 plus 4.56">12.3 + 4.56 = 16.9&nbsp; (3 s.f.)</button><button class="example example-button" type="button" data-worked-mode="multiply" data-worked-expression="5.2 × 3.1" aria-label="Try multiplication example: 5.2 times 3.1">5.2 × 3.1 = 16&nbsp; (2 s.f.)</button><button class="example example-button" type="button" data-worked-mode="multiply" data-worked-expression="100.0 ÷ 3.00" aria-label="Try division example: 100.0 divided by 3.00">100.0 ÷ 3.00 = 33.3&nbsp; (3 s.f.)</button><button class="example example-button" type="button" data-worked-mode="multiply" data-worked-expression="0.00450 × 2.0" aria-label="Try multiplication example: 0.00450 times 2.0">0.00450 × 2.0 = 0.0090&nbsp; (2 s.f.)</button></div></article></section>
 
 
 <section class="card sigfig-guide">
@@ -344,12 +362,12 @@
 <p><strong>Validation scope:</strong> automated unit and browser regression tests exercise counting, rounding, arithmetic, expression precision, scientific notation, batch analysis, result explanations, copy/history behavior and narrow-screen layout. These tests check software behavior against defined cases; they are not independent peer review, formal measurement-uncertainty propagation or a substitute for course or laboratory requirements.</p>
 </section>
 
-<section class="card faq-card"><h2 id="sigfig-faq">Frequently Asked Questions</h2><div class="faq"><button type="button"><span>What are significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer">Significant figures indicate the meaningful precision communicated by a measured or calculated number.</div></div><div class="faq"><button type="button"><span>How do I count significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer">Count non-zero digits and interior zeros as significant, exclude leading zeros, and treat trailing decimal zeros as significant. Trailing zeros in whole numbers can be ambiguous without notation.</div></div><div class="faq"><button type="button"><span>What is the rule for multiplication and division?</span><span class="faq-icon">+</span></button><div class="faq-answer">Report the result with the same number of significant figures as the input with the fewest significant figures.</div></div><div class="faq"><button type="button"><span>How do I round a number to 3 significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer">Find the first non-zero digit, keep three significant digits, and use the next digit to decide whether to round the third digit up. For example, 0.004567 becomes 0.00457.</div></div><div class="faq"><button type="button"><span>How do I round 45.51 to 3 significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer">Keep the first three significant digits. The next digit is 1, so 45.51 rounds to 45.5.</div></div><div class="faq"><button type="button"><span>How many significant figures are in 0.004560?</span><span class="faq-icon">+</span></button><div class="faq-answer">There are 4 significant figures: the leading zeros are placeholders, while 4, 5, 6 and the final decimal zero are significant.</div></div><div class="faq"><button type="button"><span>How do I write 1,200 to 2 significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer">Write it as 1.2 × 10³ (1.2e3). Scientific notation makes the two significant digits clear.</div></div><div class="faq"><button type="button"><span>What is the difference between decimal places and significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer">Decimal places count digits to the right of the decimal point. Significant figures count meaningful digits starting with the first non-zero digit. Addition and subtraction use decimal-place precision; multiplication and division use significant-figure precision.</div></div>
-<div class="faq"><button type="button"><span>How do logarithms affect significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer">For log(x) and ln(x), the number of decimal places in the result equals the number of significant figures in the positive input. For example, log(2.00) is reported as 0.301.</div></div>
-<div class="faq"><button type="button"><span>How are antilogarithms and exponentials rounded?</span><span class="faq-icon">+</span></button><div class="faq-answer">For antilog(x) and exp(x), the result uses as many significant figures as the exponent has decimal places. An exponent such as 2.00 gives a two-significant-figure result.</div></div>
-<div class="faq"><button type="button"><span>How are powers rounded to significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer">The result of a power is rounded using the significant figures in its base. For example, 2.00 raised to the third power is reported as 8.00.</div></div>
-<div class="faq"><button type="button"><span>What rounding method does this calculator use?</span><span class="faq-icon">+</span></button><div class="faq-answer">It uses round-half-up for exact halfway cases. Some scientific courses use round-half-to-even, so follow the rule specified by your instructor or laboratory.</div></div><div class="faq"><button type="button"><span>Why does 100.0 − 99.9 show a caution?</span><span class="faq-icon">+</span></button><div class="faq-answer">The classroom addition/subtraction rule reports 0.1 to the tenths place. Because the two measured values are close, the relative uncertainty may be important. Significant figures alone cannot calculate that uncertainty; the calculator displays the classroom answer and a caution instead of pretending to know an uncertainty interval.</div></div><div class="faq"><button type="button"><span>How do I mark an exact counted value?</span><span class="faq-icon">+</span></button><div class="faq-answer">Wrap the individual counted or defined numeric input in exact(x), such as exact(3.600). Plain numeric inputs are treated as measured by default, and exact() accepts one numeric literal rather than a calculation.</div></div>
-<div class="faq"><button type="button"><span>Can the calculator solve multi-step expressions?</span><span class="faq-icon">+</span></button><div class="faq-answer">Yes. Expression mode supports parentheses, powers, addition, subtraction, multiplication, division, log, ln, antilog and exp. It keeps guard digits during intermediate steps and reports the result using the propagated classroom precision rule.</div></div>
+<section class="card faq-card"><h2 id="sigfig-faq">Frequently Asked Questions</h2><div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-answer-1"><span>What are significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer" id="faq-answer-1">Significant figures indicate the meaningful precision communicated by a measured or calculated number.</div></div><div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-answer-2"><span>How do I count significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer" id="faq-answer-2">Count non-zero digits and interior zeros as significant, exclude leading zeros, and treat trailing decimal zeros as significant. Trailing zeros in whole numbers can be ambiguous without notation.</div></div><div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-answer-3"><span>What is the rule for multiplication and division?</span><span class="faq-icon">+</span></button><div class="faq-answer" id="faq-answer-3">Report the result with the same number of significant figures as the input with the fewest significant figures.</div></div><div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-answer-4"><span>How do I round a number to 3 significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer" id="faq-answer-4">Find the first non-zero digit, keep three significant digits, and use the next digit to decide whether to round the third digit up. For example, 0.004567 becomes 0.00457.</div></div><div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-answer-5"><span>How do I round 45.51 to 3 significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer" id="faq-answer-5">Keep the first three significant digits. The next digit is 1, so 45.51 rounds to 45.5.</div></div><div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-answer-6"><span>How many significant figures are in 0.004560?</span><span class="faq-icon">+</span></button><div class="faq-answer" id="faq-answer-6">There are 4 significant figures: the leading zeros are placeholders, while 4, 5, 6 and the final decimal zero are significant.</div></div><div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-answer-7"><span>How do I write 1,200 to 2 significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer" id="faq-answer-7">Write it as 1.2 × 10³ (1.2e3). Scientific notation makes the two significant digits clear.</div></div><div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-answer-8"><span>What is the difference between decimal places and significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer" id="faq-answer-8">Decimal places count digits to the right of the decimal point. Significant figures count meaningful digits starting with the first non-zero digit. Addition and subtraction use decimal-place precision; multiplication and division use significant-figure precision.</div></div>
+<div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-answer-9"><span>How do logarithms affect significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer" id="faq-answer-9">For log(x) and ln(x), the number of decimal places in the result equals the number of significant figures in the positive input. For example, log(2.00) is reported as 0.301.</div></div>
+<div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-answer-10"><span>How are antilogarithms and exponentials rounded?</span><span class="faq-icon">+</span></button><div class="faq-answer" id="faq-answer-10">For antilog(x) and exp(x), the result uses as many significant figures as the exponent has decimal places. An exponent such as 2.00 gives a two-significant-figure result.</div></div>
+<div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-answer-11"><span>How are powers rounded to significant figures?</span><span class="faq-icon">+</span></button><div class="faq-answer" id="faq-answer-11">The result of a power is rounded using the significant figures in its base. For example, 2.00 raised to the third power is reported as 8.00.</div></div>
+<div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-answer-12"><span>What rounding method does this calculator use?</span><span class="faq-icon">+</span></button><div class="faq-answer" id="faq-answer-12">It uses round-half-up for exact halfway cases. Some scientific courses use round-half-to-even, so follow the rule specified by your instructor or laboratory.</div></div><div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-answer-13"><span>Why does 100.0 − 99.9 show a caution?</span><span class="faq-icon">+</span></button><div class="faq-answer" id="faq-answer-13">The classroom addition/subtraction rule reports 0.1 to the tenths place. Because the two measured values are close, the relative uncertainty may be important. Significant figures alone cannot calculate that uncertainty; the calculator displays the classroom answer and a caution instead of pretending to know an uncertainty interval.</div></div><div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-answer-14"><span>How do I mark an exact counted value?</span><span class="faq-icon">+</span></button><div class="faq-answer" id="faq-answer-14">Wrap the individual counted or defined numeric input in exact(x), such as exact(3.600). Plain numeric inputs are treated as measured by default, and exact() accepts one numeric literal rather than a calculation.</div></div>
+<div class="faq"><button type="button" aria-expanded="false" aria-controls="faq-answer-15"><span>Can the calculator solve multi-step expressions?</span><span class="faq-icon">+</span></button><div class="faq-answer" id="faq-answer-15">Yes. Expression mode supports parentheses, powers, addition, subtraction, multiplication, division, log, ln, antilog and exp. It keeps guard digits during intermediate steps and reports the result using the propagated classroom precision rule.</div></div>
 </section>
 
 </main>
@@ -366,6 +384,7 @@ if(!engine) throw new Error('Significant-figures calculation engine failed to lo
 if(!expressionEngine) throw new Error('Significant-figures expression engine failed to load.');
 if(!window.Decimal) throw new Error('Decimal.js failed to load for expression calculations.');
 const modeButtons=[...document.querySelectorAll('.mode-btn')];
+const modePanel=document.getElementById('calculatorModePanel');
 const batchMode=document.getElementById('batchMode'),batchInput=document.getElementById('batchInput'),batchTargetInput=document.getElementById('batchTargetInput');
 const batchResults=document.getElementById('batchResults'),batchResultRows=document.getElementById('batchResultRows');
 const copyBatchResults=document.getElementById('copyBatchResults'),batchCopyStatus=document.getElementById('batchCopyStatus');
@@ -514,9 +533,11 @@ function prepareShareResult(modeKey,input,target,value,precision){
  shareResultStatus.textContent='';
 }
 
-function renderResultFormats(valueText){
+function renderResultFormats(valueText,context={}){
  const formats=document.getElementById('resultFormats');
+ const carryNote=document.getElementById('resultCarryPrecisionNote');
  formats.hidden=true;
+ if(carryNote){carryNote.hidden=true;carryNote.textContent='';}
  ['decimalResultFormat','scientificResultFormat','eResultFormat'].forEach(id=>{document.getElementById(id).textContent='—';});
  try{
   const source=String(valueText==null?'':valueText).trim();
@@ -548,6 +569,15 @@ function renderResultFormats(valueText){
   document.getElementById('decimalResultFormat').textContent=decimalText;
   document.getElementById('scientificResultFormat').textContent=scientificText;
   document.getElementById('eResultFormat').textContent=eText;
+  if(carryNote&&context.mode==='round'&&String(context.input||'').trim()){
+   const original=new D(String(context.input).trim());
+   const target=Number(context.target);
+   const carryOccurred=!original.isZero()&&!value.isZero()&&value.abs().e>original.abs().e;
+   if(carryOccurred&&Number.isInteger(target)&&target===digits){
+    carryNote.textContent='Rounding carry: '+context.input+' rounded to '+target+' significant figures becomes '+decimalText+'. The trailing zero is significant. Equivalent forms are '+scientificText+' and '+eText+'.';
+    carryNote.hidden=false;
+   }
+  }
   formats.hidden=false;
  }catch(error){
   formats.hidden=true;
@@ -604,7 +634,7 @@ function reuseResultHistoryEntry(entry){
  }else{return;}
  doCalc();
 }
-function setMode(next){mode=next;modeButtons.forEach(button=>{const active=button.dataset.mode===next;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));});singleMode.classList.toggle('hidden',!(next==='count'||next==='round'));targetField.classList.toggle('hidden',next!=='round');addMode.classList.toggle('hidden',next!=='add');multiplyMode.classList.toggle('hidden',next!=='multiply');expressionMode.classList.toggle('hidden',next!=='expression');batchMode.classList.toggle('hidden',next!=='batch');batchResults.hidden=true;resetResult();}
+function setMode(next){mode=next;let selectedTab=null;modeButtons.forEach(button=>{const active=button.dataset.mode===next;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;if(active)selectedTab=button;});if(selectedTab&&modePanel)modePanel.setAttribute('aria-labelledby',selectedTab.id);singleMode.classList.toggle('hidden',!(next==='count'||next==='round'));targetField.classList.toggle('hidden',next!=='round');addMode.classList.toggle('hidden',next!=='add');multiplyMode.classList.toggle('hidden',next!=='multiply');expressionMode.classList.toggle('hidden',next!=='expression');batchMode.classList.toggle('hidden',next!=='batch');batchResults.hidden=true;resetResult();}
 function applyBatchResponsiveLayout(){
  const compact=window.matchMedia('(max-width: 480px)').matches;
  const table=document.querySelector('.batch-table');
@@ -619,15 +649,13 @@ function applyBatchResponsiveLayout(){
   set(body,'display','block');set(body,'width','100%');set(wrap,'overflow','visible');
   set(head,'display','none');set(head,'visibility','hidden');
   body.querySelectorAll('tr').forEach(row=>{
-   set(row,'display','grid');set(row,'grid-template-columns','52px minmax(0, 1fr)');
+   set(row,'display','grid');set(row,'grid-template-columns','minmax(0, 1fr)');
    set(row,'width','100%');set(row,'box-sizing','border-box');
    const cells=[...row.cells];
-   if(cells[0]){set(cells[0],'grid-column','1');set(cells[0],'grid-row','1');}
-   if(cells[1])set(cells[1],'display','none');
-   if(cells[2]){set(cells[2],'grid-column','2');set(cells[2],'grid-row','1');}
-   if(cells[3]){set(cells[3],'grid-column','2');set(cells[3],'grid-row','2');}
-   if(cells[4]){set(cells[4],'grid-column','2');set(cells[4],'grid-row','3');}
-   cells.forEach(cell=>{set(cell,'min-width','0');set(cell,'box-sizing','border-box');set(cell,'overflow-wrap','anywhere');});
+   cells.forEach((cell,index)=>{
+    set(cell,'grid-column','1');set(cell,'grid-row',String(index+1));set(cell,'display','block');
+    set(cell,'min-width','0');set(cell,'box-sizing','border-box');set(cell,'overflow-wrap','anywhere');
+   });
   });
  }else{
   clear(table,['display','width','table-layout']);clear(body,['display','width']);clear(wrap,['overflow']);clear(head,['display','visibility']);
@@ -652,9 +680,12 @@ function renderBatchResults(result){
    row.status==='valid'?'Valid':row.status==='invalid'?'Needs attention':'Blank',
    row.status==='valid'?String(row.count):row.status==='invalid'?row.error:'—'
   ];
-  if(rounded)values.push(row.status==='valid'?row.rounded:'—');
+  const labels=['Line','Input','Status','Significant figures'];
+  if(rounded){values.push(row.status==='valid'?row.rounded:'—');labels.push('Rounded result');}
   values.forEach((value,index)=>{
    const td=document.createElement('td');
+   td.dataset.label=labels[index];
+   td.setAttribute('aria-label',labels[index]+': '+value);
    td.textContent=value;
    if(index===2)td.className='batch-status-'+row.status;
    if(row.status==='invalid'&&index===3)td.className='batch-cell-error';
@@ -781,7 +812,7 @@ function doCalc(){
  const result=engine.calculate(mode,{number:numberInput.value,target:targetInput.value,expression});
  if(!result.ok){resultValue.textContent='—';resultSub.textContent=result.error;resultSub.style.color='#b42318';resultSub.style.fontWeight='800';fullPrecisionLabel.textContent='Full Precision (Reference)';fullPrecision.textContent='—';sigCount.textContent='—';return;}
  resultValue.textContent=result.value;resultSub.textContent=result.subtitle;resultSub.style.color='';resultSub.style.fontWeight='';fullPrecisionLabel.textContent=result.fullPrecisionLabel||(mode==='count'?'Input as entered':mode==='round'?'Unrounded input value':'Full Precision (Reference)');fullPrecision.textContent=result.fullPrecision;sigCount.textContent=result.count;
- lastResultText=result.value;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';renderResultFormats(result.value);prepareShareResult(mode,mode==='count'||mode==='round'?numberInput.value:expression,mode==='round'?targetInput.value:'',result.value,sigCount.textContent);
+ lastResultText=result.value;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';renderResultFormats(result.value,{mode,input:rawInput,target:mode==='round'?targetInput.value:''});prepareShareResult(mode,mode==='count'||mode==='round'?numberInput.value:expression,mode==='round'?targetInput.value:'',result.value,sigCount.textContent);
  if(rawInput!==null)renderDigitBreakdown(rawInput);
  renderCalculationSteps(result);
  addResultHistoryEntry({mode,input:mode==='count'||mode==='round'?numberInput.value:expression,target:mode==='round'?targetInput.value:'',value:result.value,precision:sigCount.textContent});
@@ -872,6 +903,10 @@ document.querySelectorAll('[data-worked-mode][data-worked-expression]').forEach(
   const next=example.dataset.workedMode,expression=example.dataset.workedExpression;
   if(next==='add'){addInput.value=expression;}
   else if(next==='multiply'){multiplyInput.value=expression;}
+  else if(next==='count'||next==='round'){
+   numberInput.value=expression;
+   targetInput.value=next==='round'?(example.dataset.workedTarget||''):'';
+  }
   else{return;}
   setMode(next);
   doCalc();
@@ -882,7 +917,22 @@ document.querySelectorAll('[data-worked-mode][data-worked-expression]').forEach(
   doCalc();
  }));
  updateResultHistoryUI();
-modeButtons.forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));
+modeButtons.forEach(button=>{
+ button.addEventListener('click',()=>setMode(button.dataset.mode));
+ button.addEventListener('keydown',event=>{
+  const currentIndex=modeButtons.indexOf(button);
+  let nextIndex=null;
+  if(event.key==='ArrowRight')nextIndex=(currentIndex+1)%modeButtons.length;
+  else if(event.key==='ArrowLeft')nextIndex=(currentIndex-1+modeButtons.length)%modeButtons.length;
+  else if(event.key==='Home')nextIndex=0;
+  else if(event.key==='End')nextIndex=modeButtons.length-1;
+  if(nextIndex===null)return;
+  event.preventDefault();
+  const nextButton=modeButtons[nextIndex];
+  setMode(nextButton.dataset.mode);
+  nextButton.focus();
+ });
+});
 calculateBtn.addEventListener('click',doCalc);
 resultHistoryToggle.addEventListener('click',()=>{
  if(!resultHistory.length)return;
@@ -899,7 +949,7 @@ resultHistoryList.addEventListener('click',event=>{
 });
 clearBtn.addEventListener('click',()=>{[numberInput,targetInput,addInput,multiplyInput,expressionInput,expressionTargetInput].forEach(input=>input.value='');resetResult();});
 [numberInput,targetInput,addInput,multiplyInput,expressionInput,expressionTargetInput].forEach(input=>input.addEventListener('keydown',event=>{if(event.key==='Enter')doCalc();}));
-document.querySelectorAll('.faq button').forEach(button=>button.addEventListener('click',()=>{const faq=button.parentElement;faq.classList.toggle('open');button.querySelector('.faq-icon').textContent=faq.classList.contains('open')?'−':'+';}));
+document.querySelectorAll('.faq button').forEach(button=>button.addEventListener('click',()=>{const faq=button.parentElement;const expanded=faq.classList.toggle('open');button.setAttribute('aria-expanded',String(expanded));button.querySelector('.faq-icon').textContent=expanded?'−':'+';}));
 })();
 </script>
 <script>
