@@ -5,6 +5,7 @@ on:
     branches:
       - "feature/sigfig-share-result-privacy-2026-12-03"
       - "audit/sigfig-top3-live-fixtures-2026-12-03"
+      - "feature/sigfig-omni-share-cite-2026-12-04"
     paths:
       - "calculator/index.html"
       - "significant-figures-engine.js"
@@ -17,13 +18,16 @@ on:
       - ".github/workflows/significant-figures-isolated.yml"
       - "docs/ZEMTOOLS_PROJECT_LOG.md"
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - "audit/sigfig-top3-live-fixtures-2026-12-03"
     paths:
       - "calculator/index.html"
       - "significant-figures-engine.js"
       - "significant-figures-expression-engine.js"
       - "tests/significant-figures-engine.test.mjs"
       - "tests/significant-figures.browser.mjs"
+      - "docs/specs/SIGFIG_OMNI_PARITY_ENHANCEMENTS_2026-12-04.md"
       - "vendor/decimal-10.6.0.js"
       - "vendor/DECIMAL-JS-LICENSE.txt"
       - ".github/workflows/significant-figures-isolated.yml"
