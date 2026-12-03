@@ -608,17 +608,24 @@ function renderResultFormats(valueText,context={}){
  const countingInput=context.mode==='count';
  if(title)title.textContent=countingInput?'Equivalent input formats':'Equivalent result formats';
  formats.setAttribute('aria-label',countingInput?'Equivalent input formats':'Equivalent result formats');
- if(hint)hint.textContent=countingInput
-  ?'All three formats represent the same input value. E+3 means × 10^3 and E-3 means × 10^-3. Scientific and E notation keep significant trailing zeros visible; a parenthetical count clarifies whole-number decimal precision.'
-  :'All formats represent the same reported result. E notation uses E+1 to mean × 10^1 and E-3 to mean × 10^-3. Parenthetical significant-figure counts keep placeholder zeroes unambiguous in decimal notation.';
+ if(hint&&countingInput){
+  const exponentParts=rawSource.toLowerCase().split('e');
+  const exponent=exponentParts.length===2?Number(exponentParts[1]):0;
+  const mantissa=exponentParts[0].replace(/,/g,'');
+  const inputDecimalPlaces=Math.max(0,(mantissa.split('.')[1]||'').length-exponent);
+  hint.textContent='Input has '+inputDecimalPlaces+' decimal place'+(inputDecimalPlaces===1?'':'s')+'. All three formats represent the same input value. E+3 means × 10^3 and E-3 means × 10^-3. Scientific and E notation keep significant trailing zeros visible; a parenthetical count clarifies whole-number decimal precision.';
+ }else if(hint){
+  hint.textContent='All formats represent the same reported result. E notation uses E+1 to mean × 10^1 and E-3 to mean × 10^-3. Parenthetical significant-figure counts keep placeholder zeroes unambiguous in decimal notation.';
+ }
  if(carryNote){carryNote.hidden=true;carryNote.textContent='';}
  ['decimalResultFormat','scientificResultFormat','eResultFormat'].forEach(id=>{document.getElementById(id).textContent='—';});
  try{
-  const source=String(valueText==null?'':valueText).trim();
+  const rawSource=String(valueText==null?'':valueText).trim();
+  const source=engine.normalizeNumeric(rawSource);
   if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(source))return;
-  const digits=engine.significantCount(source);
+  const digits=engine.significantCount(rawSource);
   if(!Number.isInteger(digits)||digits<1||digits>210)return;
-  const digitReview=engine.analyzeDigits(source);
+  const digitReview=engine.analyzeDigits(rawSource);
   if(digitReview.ambiguous)return;
   const D=window.Decimal.clone({precision:210,rounding:window.Decimal.ROUND_HALF_UP});
   const value=new D(source);

@@ -370,11 +370,14 @@ try {
     await page.locator('[data-mode="count"]').click();
     await page.locator('#numberInput').fill('0.004560');
     await page.locator('#calculateBtn').click();
-    // Count mode reports the count (4), not the entered measurement (0.004560).
-    // Equivalent formats must represent that reported count.
-    assert.equal(await page.locator('#decimalResultFormat').innerText(), '4');
-    assert.equal(await page.locator('#scientificResultFormat').innerText(), '4 × 10^0');
-    assert.equal(await page.locator('#eResultFormat').innerText(), '4E+0');
+    // Count mode still reports 4; its notation panel explicitly describes the original input.
+    assert.equal(await page.locator('#resultValue').innerText(), '4');
+    assert.equal(await page.locator('#sigCount').innerText(), '4');
+    assert.equal(await page.locator('#resultFormatsTitle').innerText(), 'Equivalent input formats');
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '0.004560');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '4.560 × 10^-3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '4.560E-3');
+    assert.match(await page.locator('#resultFormatsHint').innerText(), /Input has 6 decimal places/i);
 
     await page.locator('[data-mode="multiply"]').click();
     await page.locator('#multiplyInput').fill('0.00450 × 2.0');
@@ -685,6 +688,11 @@ try {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.locator('#numberInput').fill('1,234.50');
     await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultFormats').isVisible(), true);
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '1234.50');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '1.23450 × 10^3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '1.23450E+3');
+    assert.match(await page.locator('#resultFormatsHint').innerText(), /Input has 2 decimal places/i);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     assert.equal(overflow, false);
     await page.setViewportSize({ width: 1365, height: 900 });

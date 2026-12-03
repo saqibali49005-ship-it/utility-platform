@@ -69,4 +69,6 @@ Omni Calculator's official documentation states that Share result can include cu
 - The panel title and accessible label distinguish **Equivalent input formats** in Count mode from **Equivalent result formats** in Round/arithmetic/Expression modes. The helper text explains that all three forms represent the same input value and clarifies E exponents.
 - Ambiguous whole-number inputs such as `1200` remain blocked by the existing precision-review rule; no inferred count or format panel is shown.
 - No calculation-engine, significant-count, rounding, arithmetic, or precision-propagation semantics change.
+- Count's helper also shows the input's decimal-place count after applying any scientific exponent: `0.004500` has 6 decimal places; `1.200e3` has 0 decimal places; `1.2e-3` has 4 decimal places.
+- Valid grouped-thousands input is normalized only for formatting after the engine accepts it; e.g. Count `1,234.50` → 6 s.f., Decimal `1234.50`, Scientific `1.23450 × 10^3`, E `1.23450E+3`. The original form remains in the input field/digit explanation.
 - Acceptance checks: Count `0.004500` → 4 s.f., Decimal `0.004500`, Scientific `4.500 × 10^-3`, E `4.500E-3`; Count `1.200e3` → 4 s.f., Decimal `1200 (4 s.f.)`, Scientific `1.200 × 10^3`, E `1.200E+3`; ambiguous `1200` keeps the existing warning and hides formats.
