@@ -809,7 +809,7 @@ try {
     assert.match(guideText, /40 significant digits/i);
     assert.match(guideText, /up to 100 significant figures/i);
     assert.match(guideText, /not independent peer review/i);
-    const tocMethodLink = page.locator('.sigfig-contents a[href="#sigfig-method"]');
+    const tocMethodLink = page.locator('.sigfig-contents a[href="/calculator/#sigfig-method"]');
     assert.equal(await tocMethodLink.count(), 1);
     await page.setViewportSize({ width: 320, height: 800 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);

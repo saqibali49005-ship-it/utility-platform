@@ -6606,3 +6606,10 @@ All four workflows were attached to exact PR head `5bd4bbbaf546cf906310812248063
 - Expanded Playwright regression to resolve every link against the active document base, assert exact `/calculator/` pathname, unique existing fragment target, exact label-to-heading text, and click each item to verify the page remains on the calculator and reaches the matching hash. Existing 320px no-overflow check is retained.
 - Scope limited to `calculator/index.html`, `tests/significant-figures.browser.mjs`, and this log. No calculator engine behavior, unrelated page, shared header, locked calculator, production or DNS configuration is changed.
 - Exact-head GitHub Actions and Pages Preview verification are pending after this cohesive commit. PR #144 remains OPEN / DRAFT / UNMERGED; no merge or production deploy.
+
+
+## 3 December 2026 — Existing method-link assertion aligned with explicit same-page URL
+- Exact-head Significant Figures workflow #174 executed the new seven-link TOC navigation test successfully. The suite then exposed one pre-existing narrow selector in the method-disclosure test that still searched for the old fragment-only `href="#sigfig-method"` form.
+- Updated that single test selector to the explicit correct URL `/calculator/#sigfig-method`. No application markup or calculation behavior changed in this follow-up.
+- The prior isolated result was 62 passed / 1 failed; the only failure was this stale selector, while the new TOC click test itself passed. Re-run exact-head isolated and Foundation suites before acceptance.
+- Scope for this follow-up commit: `tests/significant-figures.browser.mjs` and this log only. PR #144 remains OPEN / DRAFT / UNMERGED; production and locked calculators remain untouched.
