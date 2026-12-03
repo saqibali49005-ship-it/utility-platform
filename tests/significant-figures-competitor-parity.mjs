@@ -15,12 +15,13 @@ try {
     const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
     const consoleErrors = [];
     const networkEvents = [];
+    const networkEventTasks = [];
     page.on('pageerror', error => consoleErrors.push(error.message));
     page.on('console', message => {
       if (message.type() === 'error') consoleErrors.push(message.text());
     });
     page.on('request', request => {
-      if (/sigfigscalculator\\.com/i.test(request.url())) {
+      if (request.url().includes('sigfigscalculator.com')) {
         networkEvents.push({
           kind: 'request',
           method: request.method(),
@@ -30,8 +31,17 @@ try {
       }
     });
     page.on('response', response => {
-      if (/sigfigscalculator\\.com/i.test(response.url())) {
-        networkEvents.push({ kind: 'response', status: response.status(), url: response.url() });
+      if (response.url().includes('sigfigscalculator.com')) {
+        networkEventTasks.push((async () => {
+          let body = '';
+          try { body = (await response.text()).slice(0, 3500); } catch {}
+          networkEvents.push({
+            kind: 'response',
+            status: response.status(),
+            url: response.url(),
+            body,
+          });
+        })());
       }
     });
 
@@ -138,7 +148,7 @@ try {
             element.innerText || element.value || element.getAttribute('aria-label') || ''
           ).replace(/\s+/g, ' ').trim();
           const solveCandidates = [...document.querySelectorAll(
-            'button, input, [role="button"], a, [onclick]'
+            'button, input, [role="button"], a, [onclick], .hg-button-enter, [data-skbtn="{enter}"]'
           )].filter(isVisible).map(element => ({
             tag: element.tagName.toLowerCase(),
             id: element.id || null,
@@ -174,30 +184,26 @@ try {
           };
         });
 
-        const solveButton = page.getByRole('button', { name: /^Solve$/i });
-        const solveCount = await solveButton.count();
-        let solveAction = 'no-visible-Solve-button-found';
+        const analyticsShim = await page.evaluate(() => {
+          const gaWasDefined = typeof window.ga === 'function';
+          if (!gaWasDefined) window.ga = function () {};
+          return { gaWasDefined, shimInstalled: !gaWasDefined };
+        });
+        const solveKey = page.locator('.hg-button-enter:visible, [data-skbtn="{enter}"]:visible').first();
+        const solveCount = await solveKey.count();
+        let solveAction = 'custom-keyboard-Solve-control-not-found';
         let solveError = null;
         if (solveCount > 0) {
           try {
-            await solveButton.first().click({ timeout: 5000 });
-            solveAction = 'clicked visible Solve button';
+            await solveKey.click({ timeout: 5000 });
+            solveAction = 'clicked visible custom-keyboard Enter/Solve control';
           } catch (error) {
             solveError = error?.message || String(error);
           }
-        } else {
-          const fallbackButton = page.getByRole('button', { name: /solve|calculate/i });
-          if (await fallbackButton.count()) {
-            try {
-              await fallbackButton.first().click({ timeout: 5000 });
-              solveAction = 'clicked visible Solve/Calculate fallback button';
-            } catch (error) {
-              solveError = error?.message || String(error);
-            }
-          }
         }
+        await page.waitForTimeout(3000);
+        await Promise.all(networkEventTasks);
 
-        await page.waitForTimeout(1800);
         const resultState = await page.evaluate(() => {
           const result = document.querySelector('#resultDiv');
           const bodyText = (document.body?.innerText || '').replace(/\s+/g, ' ').trim();
@@ -213,8 +219,10 @@ try {
               .slice(0, 30).map(match => match[0]),
           };
         });
+        await Promise.all(networkEventTasks);
         fixture.action = solveAction;
         fixture.actionError = solveError;
+        fixture.analyticsShim = analyticsShim;
         fixture.ajaxPostDiagnostics = pageDiagnostics;
         fixture.resultState = resultState;
       } else if (target.name === 'Pearson') {
@@ -280,6 +288,7 @@ try {
       fixture.error = error?.message || String(error);
     }
 
+    await Promise.all(networkEventTasks);
     record.interactions = [fixture];
     record.networkEvents = networkEvents;
     console.log(JSON.stringify({
