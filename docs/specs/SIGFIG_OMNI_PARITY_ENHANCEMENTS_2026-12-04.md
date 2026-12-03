@@ -54,3 +54,9 @@ Omni Calculator's official documentation states that Share result can include cu
 - Embed snippet copies correctly; a cross-origin local iframe displays calculator and result only, retains attribution, and runs Count successfully. Production framing policy remains an external deployment gate.
 - Existing arithmetic, precision semantics, result sharing, history, keyboard navigation and responsive behavior remain unchanged.
 - Run the isolated engine and Playwright browser suites on the exact new PR head. Keep all work OPEN / DRAFT / UNMERGED until separately reviewed; production/main/live remain untouched.
+
+
+## Result-format clarity refinement (PR #152 follow-up)
+- The visible equivalent-format hint explains E notation as a power-of-ten shorthand, using both positive and negative exponent examples (`E+1` and `E-3`).
+- Browser coverage asserts the hint and a real negative-exponent result (`0.00450 × 2.0` → `0.0090`, `9.0 × 10^-3`, `9.0E-3`).
+- No calculation engine, rounding mode, precision propagation, reported value or ambiguous-input gate may change as part of this copy-level refinement.
