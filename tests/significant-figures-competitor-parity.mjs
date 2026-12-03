@@ -106,13 +106,22 @@ try {
             radio.dispatchEvent(new Event('change', { bubbles: true }));
           });
         }
-        const navigation = page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 3500 }).catch(() => null);
+        const navigation = page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 5000 })
+          .then(response => ({ status: response?.status() ?? null, url: page.url() }))
+          .catch(() => null);
         const formState = await page.locator('#eq').evaluate(input => {
           const form = input.form;
           if (!form) throw new Error('Expression input is not attached to a form.');
           const details = {
-            action: form.getAttribute('action') || window.location.href,
+            action: form.action,
             method: form.method || 'get',
+            inputState: [...form.elements].map(element => ({
+              id: element.id || null,
+              name: element.name || null,
+              type: element.type || null,
+              value: element.value ?? null,
+              checked: typeof element.checked === 'boolean' ? element.checked : null,
+            })),
           };
           if (typeof form.requestSubmit !== 'function') {
             throw new Error('HTMLFormElement.requestSubmit is unavailable in this browser.');
@@ -120,9 +129,30 @@ try {
           form.requestSubmit();
           return details;
         });
-        await navigation;
-        await page.waitForTimeout(1500);
+        const navigationState = await navigation;
+        await page.waitForTimeout(1800);
+        const resultState = await page.evaluate(() => {
+          const result = document.querySelector('#resultDiv');
+          const equation = document.querySelector('#eq');
+          const radio = document.querySelector('#radio-two');
+          const bodyText = (document.body?.innerText || '').replace(/\\s+/g, ' ').trim();
+          const contexts = [...bodyText.matchAll(/.{0,100}(?:result|answer|6[.]4|6[.]384|solve).{0,160}/gi)]
+            .slice(0, 20).map(match => match[0]);
+          return {
+            url: location.href,
+            title: document.title,
+            inputValue: equation?.value ?? null,
+            twoFiguresChecked: radio?.checked ?? null,
+            resultDivText: (result?.innerText || result?.textContent || '').trim().slice(0, 2500),
+            resultDivHtml: result?.innerHTML?.slice(0, 2500) ?? null,
+            bodyLength: bodyText.length,
+            resultContexts: contexts,
+          };
+        });
         fixture.action = `filled expression, selected 2 significant figures and called form.requestSubmit() (${formState.method.toUpperCase()} form)`;
+        fixture.formState = formState;
+        fixture.navigationState = navigationState;
+        fixture.resultState = resultState;
       } else if (target.name === 'Pearson') {
         const consentBlockerVisible = await page.evaluate(() => {
           const blockers = [...document.querySelectorAll(
