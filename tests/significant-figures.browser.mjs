@@ -205,6 +205,32 @@ try {
     assert.equal(await page.locator('#resultValue').innerText(), '33.3');
   });
 
+  await check('Count quick example loads 0.004500 and reports four significant figures', async () => {
+    await page.locator('[data-worked-mode="count"][data-worked-expression="0.004500"]').click();
+    assert.equal(await page.locator('[data-mode="count"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#numberInput').inputValue(), '0.004500');
+    assert.equal(await page.locator('#targetInput').inputValue(), '');
+    assert.equal(await page.locator('#resultValue').innerText(), '4');
+  });
+
+  await check('Round quick example loads 3.14159 with a three-figure target and reports 3.14', async () => {
+    await page.locator('[data-worked-mode="round"][data-worked-expression="3.14159"]').click();
+    assert.equal(await page.locator('[data-mode="round"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#numberInput').inputValue(), '3.14159');
+    assert.equal(await page.locator('#targetInput').inputValue(), '3');
+    assert.equal(await page.locator('#resultValue').innerText(), '3.14');
+  });
+
+  await check('Ambiguous trailing-zero quick example warns without inventing a count or final result', async () => {
+    await page.locator('[data-worked-mode="count"][data-worked-expression="1200"]').click();
+    assert.equal(await page.locator('[data-mode="count"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#numberInput').inputValue(), '1200');
+    assert.match(await page.locator('#resultSub').innerText(), /ambiguous/i);
+    assert.equal(await page.locator('#digitBreakdown').isVisible(), false);
+    assert.equal(await page.locator('#copyResultBtn').isVisible(), false);
+    assert.equal(await page.locator('#shareResultBtn').isVisible(), false);
+  });
+
   await check('Individual Copy Result copies the current result and hides after invalid input', async () => {
     await calculateAddition('12.11 + 18.0');
     const copyButton = page.locator('#copyResultBtn');
