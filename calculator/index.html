@@ -124,6 +124,18 @@
 @media(max-width:680px){.sigfig-contents ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.sigfig-contents{padding:13px}.sigfig-contents ul{grid-template-columns:1fr}.sigfig-contents a{min-height:40px}}
 </style>
+<style id="sigfig-result-share-style">
+.sigfig-result-share-actions{margin:10px 0 0}
+.sigfig-result-share-panel{margin:12px 0 0;padding:14px;border:1px solid #dbe3ed;border-radius:12px;background:#f8fafc;color:#1e293b}
+.sigfig-result-share-panel[hidden]{display:none!important}
+.sigfig-result-share-panel h3{margin:0 0 8px;font-size:14px;font-weight:800;color:#152238}
+.sigfig-result-share-disclosure{margin:0;font-size:12px;line-height:1.55;color:#475569}
+.sigfig-result-share-preview{margin:10px 0 0;padding:11px;border:1px solid #dbe3ed;border-radius:9px;background:#fff;color:#0f172a;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;user-select:text}
+.sigfig-result-share-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.sigfig-result-share-status{margin:8px 0 0;font-size:12px;min-height:1em}
+.sigfig-tool #shareResultBtn[hidden]{display:none!important}
+@media(max-width:480px){.sigfig-result-share-panel{padding:11px}.sigfig-result-share-controls button{flex:1 1 100%;min-height:42px}}
+</style>
 </head>
 <body class="tool-page sigfig-tool">
 <a class="skip-link" href="#main-content">Skip to calculator</a>
@@ -181,7 +193,20 @@
  </div>
 </div>
 <button id="calculateBtn" class="primary" type="button">▦ &nbsp; Calculate &nbsp; →</button></article>
-<aside class="card result-card" aria-live="polite"><h2>▥ &nbsp; Result</h2><div id="resultMain" class="result-main"><div class="result-label">Result</div><div id="resultValue" class="result-value">—</div><div id="resultSub" class="result-sub">Enter a value and calculate.</div></div><div class="result-copy-actions"><button id="copyResultBtn" class="secondary" type="button" hidden disabled>Copy result</button><span id="resultCopyStatus" class="sigfig-summary result-copy-status" role="status" aria-live="polite"></span></div><div class="stats"><div class="stat"><div class="stat-icon">▤</div><strong id="fullPrecisionLabel">Full Precision (Reference)</strong><span id="fullPrecision">—</span></div><div class="stat"><div class="stat-icon">◎</div><strong id="sigCountLabel">Significant Figures in Result</strong><span id="sigCount">—</span></div></div>
+<aside class="card result-card" aria-live="polite"><h2>▥ &nbsp; Result</h2><div id="resultMain" class="result-main"><div class="result-label">Result</div><div id="resultValue" class="result-value">—</div><div id="resultSub" class="result-sub">Enter a value and calculate.</div></div><div class="result-copy-actions"><button id="copyResultBtn" class="secondary" type="button" hidden disabled>Copy result</button><span id="resultCopyStatus" class="sigfig-summary result-copy-status" role="status" aria-live="polite"></span></div>
+<div class="sigfig-result-share-actions"><button id="shareResultBtn" class="secondary" type="button" hidden disabled>Share result</button></div>
+<section id="shareResultPanel" class="sigfig-result-share-panel" aria-labelledby="shareResultHeading" hidden>
+ <h3 id="shareResultHeading">Review before sharing</h3>
+ <p class="sigfig-result-share-disclosure">The input or expression and reported result below will be handed to the app or person you choose. Only continue if you are comfortable sharing these values. Do not share sensitive information. ZemTools does not upload or store this calculation payload, and no URL containing measurement values is created.</p>
+ <pre id="shareResultPreview" class="sigfig-result-share-preview" aria-label="Calculation text to share"></pre>
+ <div class="sigfig-result-share-controls">
+  <button id="confirmShareResultBtn" class="primary" type="button">Continue to share</button>
+  <button id="copyShareResultBtn" class="secondary" type="button">Copy instead</button>
+  <button id="cancelShareResultBtn" class="secondary" type="button">Cancel</button>
+ </div>
+ <p id="shareResultStatus" class="sigfig-summary sigfig-result-share-status" role="status" aria-live="polite"></p>
+</section>
+<div class="stats"><div class="stat"><div class="stat-icon">▤</div><strong id="fullPrecisionLabel">Full Precision (Reference)</strong><span id="fullPrecision">—</span></div><div class="stat"><div class="stat-icon">◎</div><strong id="sigCountLabel">Significant Figures in Result</strong><span id="sigCount">—</span></div></div>
 <div id="resultFormats" class="sigfig-result-formats" hidden aria-label="Equivalent result formats">
  <div class="sigfig-result-formats-title">Equivalent result formats</div>
  <div class="sigfig-result-formats-grid">
@@ -345,12 +370,14 @@ const batchMode=document.getElementById('batchMode'),batchInput=document.getElem
 const batchResults=document.getElementById('batchResults'),batchResultRows=document.getElementById('batchResultRows');
 const copyBatchResults=document.getElementById('copyBatchResults'),batchCopyStatus=document.getElementById('batchCopyStatus');
 const copyResultBtn=document.getElementById('copyResultBtn'),resultCopyStatus=document.getElementById('resultCopyStatus');
+const shareResultBtn=document.getElementById('shareResultBtn'),shareResultPanel=document.getElementById('shareResultPanel'),shareResultPreview=document.getElementById('shareResultPreview'),shareResultStatus=document.getElementById('shareResultStatus');
+const confirmShareResultBtn=document.getElementById('confirmShareResultBtn'),copyShareResultBtn=document.getElementById('copyShareResultBtn'),cancelShareResultBtn=document.getElementById('cancelShareResultBtn');
 const resultHistoryToggle=document.getElementById('toggleResultHistory'),resultHistoryPanel=document.getElementById('resultHistoryPanel'),resultHistoryList=document.getElementById('resultHistoryList'),clearResultHistoryButton=document.getElementById('clearResultHistory');
 
 const singleMode=document.getElementById('singleMode'),addMode=document.getElementById('addMode'),multiplyMode=document.getElementById('multiplyMode'),expressionMode=document.getElementById('expressionMode'),targetField=document.getElementById('targetField');
 const numberInput=document.getElementById('numberInput'),targetInput=document.getElementById('targetInput'),addInput=document.getElementById('addInput'),multiplyInput=document.getElementById('multiplyInput'),expressionInput=document.getElementById('expressionInput'),expressionTargetInput=document.getElementById('expressionTargetInput');
 const calculateBtn=document.getElementById('calculateBtn'),clearBtn=document.getElementById('clearBtn'),resultValue=document.getElementById('resultValue'),resultSub=document.getElementById('resultSub'),fullPrecision=document.getElementById('fullPrecision'),fullPrecisionLabel=document.getElementById('fullPrecisionLabel'),sigCount=document.getElementById('sigCount'),sigCountLabel=document.getElementById('sigCountLabel');
-let mode='count',lastResultText='',resultHistory=[];
+let mode='count',lastResultText='',lastResultShareText='',resultHistory=[];
 function clearExplanation(){
  const digitPanel=document.getElementById('digitBreakdown');
  const stepPanel=document.getElementById('calculationSteps');
@@ -453,11 +480,40 @@ function renderCalculationSteps(result){
  document.getElementById('calculationSteps').hidden=false;
 }
 function resetCopyResult(){
- lastResultText='';copyResultBtn.hidden=true;copyResultBtn.disabled=true;resultCopyStatus.textContent='';
+ lastResultText='';lastResultShareText='';copyResultBtn.hidden=true;copyResultBtn.disabled=true;resultCopyStatus.textContent='';
+ shareResultBtn.hidden=true;shareResultBtn.disabled=true;shareResultPanel.hidden=true;shareResultPreview.textContent='';shareResultStatus.textContent='';
  const formats=document.getElementById('resultFormats');
  formats.hidden=true;
  ['decimalResultFormat','scientificResultFormat','eResultFormat'].forEach(id=>{document.getElementById(id).textContent='—';});
 }
+function prepareShareResult(modeKey,input,target,value,precision){
+ const source=String(input==null?'':input).trim();
+ const reported=String(value==null?'':value).trim();
+ if(!source||!reported||reported==='Review required')return;
+ const labels={count:'Count',round:'Round',add:'Add / Subtract',multiply:'Multiply / Divide',expression:'Expression'};
+ const inputLabel=(modeKey==='add'||modeKey==='multiply'||modeKey==='expression')?'Expression':'Input';
+ const lines=[
+  'ZemTools — Significant Figures Calculator',
+  'Mode: '+(labels[modeKey]||'Calculation'),
+  inputLabel+': '+source
+ ];
+ const requested=String(target==null?'':target).trim();
+ if(requested)lines.push((modeKey==='expression'?'Requested maximum':'Target')+': '+requested+' significant figures');
+ if(modeKey==='count')lines.push('Result: '+reported+' significant figures');
+ else{
+  lines.push('Reported result: '+reported);
+  const precisionText=String(precision==null?'':precision).trim();
+  if(precisionText)lines.push('Reported precision: '+precisionText);
+  lines.push('Rounding convention: HALF_UP');
+ }
+ lastResultShareText=lines.join('\n');
+ shareResultPreview.textContent=lastResultShareText;
+ shareResultBtn.hidden=false;
+ shareResultBtn.disabled=false;
+ shareResultPanel.hidden=true;
+ shareResultStatus.textContent='';
+}
+
 function renderResultFormats(valueText){
  const formats=document.getElementById('resultFormats');
  formats.hidden=true;
@@ -702,7 +758,7 @@ function runExpression(){
    }else{
     warning.textContent='';warning.hidden=true;
    }
-   lastResultText=result.reportedValue;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';renderResultFormats(result.reportedValue);
+   lastResultText=result.reportedValue;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';renderResultFormats(result.reportedValue);prepareShareResult('expression',source,expressionTargetInput.value,result.reportedValue,sigCount.textContent);
    addResultHistoryEntry({mode:'expression',input:source,target:expressionTargetInput.value,value:result.reportedValue,precision:sigCount.textContent});
   }
   document.getElementById('expressionTrace').hidden=false;
@@ -725,7 +781,7 @@ function doCalc(){
  const result=engine.calculate(mode,{number:numberInput.value,target:targetInput.value,expression});
  if(!result.ok){resultValue.textContent='—';resultSub.textContent=result.error;resultSub.style.color='#b42318';resultSub.style.fontWeight='800';fullPrecisionLabel.textContent='Full Precision (Reference)';fullPrecision.textContent='—';sigCount.textContent='—';return;}
  resultValue.textContent=result.value;resultSub.textContent=result.subtitle;resultSub.style.color='';resultSub.style.fontWeight='';fullPrecisionLabel.textContent=result.fullPrecisionLabel||(mode==='count'?'Input as entered':mode==='round'?'Unrounded input value':'Full Precision (Reference)');fullPrecision.textContent=result.fullPrecision;sigCount.textContent=result.count;
- lastResultText=result.value;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';renderResultFormats(result.value);
+ lastResultText=result.value;copyResultBtn.hidden=false;copyResultBtn.disabled=false;resultCopyStatus.textContent='';renderResultFormats(result.value);prepareShareResult(mode,mode==='count'||mode==='round'?numberInput.value:expression,mode==='round'?targetInput.value:'',result.value,sigCount.textContent);
  if(rawInput!==null)renderDigitBreakdown(rawInput);
  renderCalculationSteps(result);
  addResultHistoryEntry({mode,input:mode==='count'||mode==='round'?numberInput.value:expression,target:mode==='round'?targetInput.value:'',value:result.value,precision:sigCount.textContent});
@@ -761,6 +817,57 @@ copyResultBtn.addEventListener('click',async()=>{
  try{ok=document.execCommand('copy');}catch(error){ok=false;}
  area.remove();return ok;
 }
+shareResultBtn.addEventListener('click',()=>{
+ if(!lastResultShareText)return;
+ shareResultPreview.textContent=lastResultShareText;
+ shareResultStatus.textContent='';
+ shareResultPanel.hidden=false;
+ confirmShareResultBtn.focus();
+});
+cancelShareResultBtn.addEventListener('click',()=>{
+ shareResultPanel.hidden=true;
+ shareResultStatus.textContent='';
+ shareResultBtn.focus();
+});
+copyShareResultBtn.addEventListener('click',async()=>{
+ if(!lastResultShareText)return;
+ copyShareResultBtn.disabled=true;
+ shareResultStatus.textContent='Copying calculation text…';
+ let copied=false;
+ try{copied=await copyText(lastResultShareText);}catch(error){copied=false;}
+ shareResultStatus.textContent=copied?'Calculation text copied.':'Copy is unavailable. Select the text above and copy it manually.';
+ copyShareResultBtn.disabled=false;
+});
+confirmShareResultBtn.addEventListener('click',async()=>{
+ if(!lastResultShareText)return;
+ confirmShareResultBtn.disabled=true;
+ copyShareResultBtn.disabled=true;
+ if(typeof navigator.share==='function'){
+  try{
+   await navigator.share({title:'ZemTools — Significant Figures Calculator',text:lastResultShareText});
+   shareResultStatus.textContent='Share action completed.';
+  }catch(error){
+   if(error&&error.name==='AbortError'){
+    shareResultStatus.textContent='Sharing was cancelled. Nothing was copied.';
+   }else{
+    let copied=false;
+    try{copied=await copyText(lastResultShareText);}catch(copyError){copied=false;}
+    shareResultStatus.textContent=copied
+     ?'Device sharing was unavailable; calculation text copied instead.'
+     :'Device sharing failed. Select the text above and copy it manually.';
+   }
+  }
+ }else{
+  let copied=false;
+  try{copied=await copyText(lastResultShareText);}catch(error){copied=false;}
+  shareResultStatus.textContent=copied
+   ?'Device sharing is unavailable; calculation text copied instead.'
+   :'Device sharing and automatic copy are unavailable. Select the text above and copy it manually.';
+ }
+ confirmShareResultBtn.disabled=false;
+ copyShareResultBtn.disabled=false;
+});
+
 document.querySelectorAll('[data-worked-mode][data-worked-expression]').forEach(example=>example.addEventListener('click',()=>{
   const next=example.dataset.workedMode,expression=example.dataset.workedExpression;
   if(next==='add'){addInput.value=expression;}

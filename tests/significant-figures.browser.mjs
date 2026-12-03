@@ -843,6 +843,97 @@ try {
     assert.match(await page.locator('#calculationStepList').innerText(), /2\.61/);
   });
 
+
+  await check('Share Result requires a disclosure step and passes only the saved calculation text to the native share sheet', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#numberInput').fill('0.004560');
+    await page.locator('#calculateBtn').click();
+    await page.locator('#numberInput').fill('999');
+
+    const shareButton = page.locator('#shareResultBtn');
+    assert.equal(await shareButton.isVisible(), true);
+    await shareButton.click();
+    const panel = page.locator('#shareResultPanel');
+    assert.equal(await panel.isVisible(), true);
+    assert.match(await panel.innerText(), /input or expression and reported result/i);
+    assert.match(await panel.innerText(), /does not upload or store/i);
+    const preview = await page.locator('#shareResultPreview').innerText();
+    assert.match(preview, /Input: 0\.004560/);
+    assert.match(preview, /Result: 4 significant figures/);
+    assert.doesNotMatch(preview, /https?:\/\//);
+
+    await page.evaluate(() => {
+      window.__zemShareCalls = [];
+      Object.defineProperty(navigator, 'share', {
+        configurable: true,
+        value: async data => { window.__zemShareCalls.push(data); }
+      });
+    });
+    await page.locator('#confirmShareResultBtn').click();
+    const captured = await page.evaluate(() => window.__zemShareCalls[0]);
+    assert.equal(captured.title, 'ZemTools — Significant Figures Calculator');
+    assert.deepEqual(Object.keys(captured).sort(), ['text', 'title']);
+    assert.match(captured.text, /Input: 0\.004560/);
+    assert.match(captured.text, /Result: 4 significant figures/);
+    assert.doesNotMatch(captured.text, /999|https?:\/\//);
+    assert.match(await page.locator('#shareResultStatus').innerText(), /share action completed/i);
+  });
+
+  await check('Share Result captures Expression mode input and its reported result', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('[data-mode="expression"]').click();
+    await page.locator('#expressionInput').fill('12.13 + 1.72 * 3.4');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '18.0');
+    await page.locator('#shareResultBtn').click();
+    const preview = await page.locator('#shareResultPreview').innerText();
+    assert.match(preview, /Mode: Expression/);
+    assert.match(preview, /Expression: 12\.13 \+ 1\.72 \* 3\.4/);
+    assert.match(preview, /Reported result: 18\.0/);
+  });
+
+  await check('Share Result falls back to clipboard when the native share API is unavailable', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#numberInput').fill('0.004560');
+    await page.locator('#calculateBtn').click();
+    await page.evaluate(() => {
+      window.__zemCopiedText = '';
+      Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+      Object.defineProperty(window, 'isSecureContext', { configurable: true, value: true });
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async text => { window.__zemCopiedText = text; } }
+      });
+    });
+    await page.locator('#shareResultBtn').click();
+    await page.locator('#confirmShareResultBtn').click();
+    assert.match(await page.evaluate(() => window.__zemCopiedText), /Input: 0\.004560/);
+    assert.match(await page.evaluate(() => window.__zemCopiedText), /Result: 4 significant figures/);
+    assert.match(await page.locator('#shareResultStatus').innerText(), /copied instead/i);
+  });
+
+  await check('Cancelling the native share sheet does not silently copy calculation data', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#numberInput').fill('0.004560');
+    await page.locator('#calculateBtn').click();
+    await page.evaluate(() => {
+      window.__zemClipboardWrites = [];
+      Object.defineProperty(navigator, 'share', {
+        configurable: true,
+        value: async () => { throw new DOMException('Share cancelled', 'AbortError'); }
+      });
+      Object.defineProperty(window, 'isSecureContext', { configurable: true, value: true });
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async text => { window.__zemClipboardWrites.push(text); } }
+      });
+    });
+    await page.locator('#shareResultBtn').click();
+    await page.locator('#confirmShareResultBtn').click();
+    assert.equal(await page.evaluate(() => window.__zemClipboardWrites.length), 0);
+    assert.match(await page.locator('#shareResultStatus').innerText(), /cancelled.*nothing was copied/i);
+  });
+
 } finally {
   await browser.close();
 }
