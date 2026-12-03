@@ -375,8 +375,8 @@ try {
           '-1.3', /(?:Decimal notation:\s*-1[.]3|-1[.]3\s+Number of significant figures)/gi
         );
       } else if (target.name === 'SigFigCalculator.com') {
-        const runSigFigFixture = async (name, input, selectedRadio, expected, matcher) => {
-          const item = { name, input, selectedRadio, expected, outcome: 'inconclusive' };
+        const runSigFigFixture = async (name, input, selectedRadio, expected, matcher, expectedPrecision = {}) => {
+          const item = { name, input, selectedRadio, expected, expectedPrecision, outcome: 'inconclusive' };
           try {
             await page.locator('#eq').fill(input);
             await page.locator('input[name="sigFigures"]').evaluateAll((radios, selected) => {
@@ -386,6 +386,7 @@ try {
                 radio.dispatchEvent(new Event('change', { bubbles: true }));
               }
             }, selectedRadio);
+            item.selectedRadioState = await page.locator('input[name="sigFigures"]:checked').getAttribute('id').catch(() => null);
             await page.locator('#sf').fill('');
             await page.locator('.hg-button-enter:visible').click({ timeout: 5000 });
             await page.waitForTimeout(1800);
@@ -399,9 +400,47 @@ try {
               decimals: /Decimals:\s*([^\n]+)/i.exec(resultText)?.[1]?.trim() || null,
               scientificNotation: /Scientific Notation:\s*([^\n]+)/i.exec(resultText)?.[1]?.trim() || null
             };
+            const sciMantissa = item.resultMetadata.scientificNotation
+              ? item.resultMetadata.scientificNotation.split(/[eE]/)[0]
+              : '';
+            item.resultMetadata.scientificNotationSignificantFigures = sciMantissa
+              ? sciMantissa.replace(/[^0-9]/g, '').length
+              : null;
+            item.ambiguityWarningVisible = /ambiguous|review required|precision is unclear/i.test(resultText);
             item.traceLines = resultText.split(/\r?\n/).map(line => line.trim()).filter(Boolean).slice(0, 16);
+            const reportedSigFigures = Number.parseInt(item.resultMetadata.significantFigures || '', 10);
+            const reportedDecimals = Number.parseInt(item.resultMetadata.decimals || '', 10);
+            const comparisons = [];
+            if (Number.isInteger(expectedPrecision.significantFigures)) {
+              comparisons.push({
+                field: 'significantFigures',
+                expected: expectedPrecision.significantFigures,
+                actual: reportedSigFigures,
+                matches: reportedSigFigures === expectedPrecision.significantFigures
+              });
+            }
+            if (Number.isInteger(expectedPrecision.decimals)) {
+              comparisons.push({
+                field: 'decimals',
+                expected: expectedPrecision.decimals,
+                actual: reportedDecimals,
+                matches: reportedDecimals === expectedPrecision.decimals
+              });
+            }
+            if (Number.isInteger(expectedPrecision.scientificNotationSignificantFigures)) {
+              comparisons.push({
+                field: 'scientificNotationSignificantFigures',
+                expected: expectedPrecision.scientificNotationSignificantFigures,
+                actual: item.resultMetadata.scientificNotationSignificantFigures,
+                matches: item.resultMetadata.scientificNotationSignificantFigures === expectedPrecision.scientificNotationSignificantFigures
+              });
+            }
+            item.precisionComparisons = comparisons;
+            item.precisionMatches = comparisons.length ? comparisons.every(check => check.matches) : null;
             item.outcome = item.expectedContexts.length
-              ? 'expected-value-visible-in-result-panel'
+              ? item.precisionMatches === false
+                ? 'reported-result-visible-with-precision-mismatch'
+                : 'expected-value-and-precision-visible'
               : 'no-exact-result-match';
           } catch (error) {
             item.error = error?.message || String(error);
@@ -410,43 +449,53 @@ try {
         };
         await runSigFigFixture(
           'count-0.004500', '0.004500', null,
-          '4', /(?:significant figures\s*:\s*4|4 significant figures|number of significant figures[^\n]{0,40}4)/gi
+          '4', /(?:significant figures\s*:\s*4|4 significant figures|number of significant figures[^\n]{0,40}4)/gi,
+          { significantFigures: 4, decimals: 6, scientificNotationSignificantFigures: 4 }
         );
         await runSigFigFixture(
           'round-3.14159-to-3-sf', '3.14159', 'radio-three',
-          '3.14', /(?:answer|rounded|3[.]14)[^\n]{0,100}/gi
+          '3.14', /(?:answer|rounded|3[.]14)[^\n]{0,100}/gi,
+          { significantFigures: 3, decimals: 2, scientificNotationSignificantFigures: 3 }
         );
         await runSigFigFixture(
           'addition-18.0-plus-1.013', '18.0+1.013', null,
-          '19.0', /(?:Answer:\\s*19[.]0|19[.]0)/gi
+          '19.0', /(?:Answer:\\s*19[.]0|19[.]0)/gi,
+          { significantFigures: 3, decimals: 1, scientificNotationSignificantFigures: 3 }
         );
         await runSigFigFixture(
           'mixed-expression-3.14-div-7.58-minus-3.15', '3.14/7.58-3.15', null,
-          '-2.74', /(?:Answer:\\s*-2[.]74|-2[.]74)/gi
+          '-2.74', /(?:Answer:\\s*-2[.]74|-2[.]74)/gi,
+          { significantFigures: 3, decimals: 2, scientificNotationSignificantFigures: 3 }
         );
         await runSigFigFixture(
           'standalone-subtraction-12.11-minus-0.3', '12.11-0.3', null,
-          '11.8', /(?:Answer:\\s*11[.]8|11[.]8)/gi
+          '11.8', /(?:Answer:\\s*11[.]8|11[.]8)/gi,
+          { significantFigures: 3, decimals: 1, scientificNotationSignificantFigures: 3 }
         );
         await runSigFigFixture(
           'standalone-division-1.00-div-3.0', '1.00/3.0', null,
-          '0.33', /(?:Answer:\\s*0[.]33|0[.]33)/gi
+          '0.33', /(?:Answer:\\s*0[.]33|0[.]33)/gi,
+          { significantFigures: 2, decimals: 2, scientificNotationSignificantFigures: 2 }
         );
         await runSigFigFixture(
           'count-ambiguous-1200-observe-policy', '1200', null,
-          'observed competitor count or ambiguity policy', /(?:Answer:\\s*1200|Significant Figures:\\s*\\d+|ambiguous|review required)/gi
+          'observed competitor count or ambiguity policy', /(?:Answer:\\s*1200|Significant Figures:\s*2|ambiguous|review required)/gi,
+          { significantFigures: 2, decimals: 0, scientificNotationSignificantFigures: 2 }
         );
         await runSigFigFixture(
           'count-explicit-1.200e3', '1.200e3', null,
-          '4 significant figures', /Significant Figures:\\s*4/gi
+          '4 significant figures', /Significant Figures:\s*4/gi,
+          { significantFigures: 4, decimals: 0, scientificNotationSignificantFigures: 4 }
         );
         await runSigFigFixture(
           'round-carry-9.996-to-3-sf', '9.996', 'radio-three',
-          '10.0', /(?:Answer:\\s*10[.]0|10[.]0)/gi
+          '10.0', /(?:Answer:\\s*10[.]0|10[.]0)/gi,
+          { significantFigures: 3, decimals: 1, scientificNotationSignificantFigures: 3 }
         );
         await runSigFigFixture(
           'round-negative-half-up-minus-1.25-to-2-sf', '-1.25', 'radio-two',
-          '-1.3', /(?:Answer:\\s*-1[.]3|-1[.]3)/gi
+          '-1.3', /(?:Answer:\\s*-1[.]3|-1[.]3)/gi,
+          { significantFigures: 2, decimals: 1, scientificNotationSignificantFigures: 2 }
         );
       } else if (target.name === 'Pearson') {
         const oneTrustStillVisible = await page.evaluate(() => {
