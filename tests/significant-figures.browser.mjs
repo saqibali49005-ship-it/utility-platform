@@ -59,6 +59,27 @@ try {
     assert.ok(appSchema.featureList.includes('Explicit exact-value operand syntax'));
   });
 
+  await check('On-page contents links resolve to unique sections and remain mobile-friendly', async () => {
+    const contents = page.locator('.sigfig-contents');
+    assert.equal(await contents.count(), 1);
+    const links = contents.locator('a[href^="#"]');
+    assert.equal(await links.count(), 6);
+    const targets = await links.evaluateAll(items => items.map(link => link.getAttribute('href').slice(1)));
+    assert.equal(new Set(targets).size, targets.length);
+    for (const target of targets) assert.equal(await page.locator('#' + target).count(), 1, 'Missing contents target: ' + target);
+    await page.setViewportSize({ width: 320, height: 800 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
+  await check('Sources section distinguishes supporting references from calculator-specific classroom rules', async () => {
+    const sources = page.locator('#sigfig-sources');
+    assert.equal(await sources.count(), 1);
+    assert.equal(await sources.locator('a[href^="https://openstax.org/"]').count(), 1);
+    assert.equal(await sources.locator('a[href^="https://www.nist.gov/"]').count(), 1);
+    assert.match(await sources.locator('xpath=following-sibling::p[1]').innerText(), /do not prescribe every significant-figure classroom convention/i);
+  });
+
   await check('Learning guide and FAQs explain logarithm, antilogarithm, power and exact-value precision', async () => {
     const guide = (await page.locator('.sigfig-guide').innerText()).replace(/\s+/g, ' ');
     assert.match(guide, /log\(x\).*ln\(x\).*decimal places/i);
