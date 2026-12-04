@@ -934,7 +934,9 @@ try {
     const caret = await input.evaluate(element => ({ start: element.selectionStart, end: element.selectionEnd }));
     assert.deepEqual(caret, { start: '1.20 + exact('.length, end: '1.20 + exact('.length });
 
-    await page.keyboard.type('2.0');
+    await keypad.locator('[data-expression-key="2"]').click();
+    await keypad.locator('[data-expression-key="."]').click();
+    await keypad.locator('[data-expression-key="0"]').click();
     assert.equal(await input.inputValue(), '1.20 + exact(2.0)');
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#resultValue').innerText(), '3.20');
