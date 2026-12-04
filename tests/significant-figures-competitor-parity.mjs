@@ -378,11 +378,11 @@ try {
         // These are evidence fixtures, not requirements imposed on a competitor.
         await runOmniFixture(
           'expression-parentheses-precedence', '(12.13+1.72)*3.4', '',
-          '47', /(?:Decimal notation:\s*47(?:\\s|$)|47\\s+Number of significant figures)/gi
+          '47', /(?:Decimal notation:\s*47(?:\s|$)|47\s+Number of significant figures)/gi
         );
         await runOmniFixture(
           'expression-power-2.00^3', '2.00^3', '',
-          '8.00', /(?:Decimal notation:\s*8[.]00|8[.]00\\s+Number of significant figures)/gi
+          '8.00', /(?:Decimal notation:\s*8[.]00|8[.]00\s+Number of significant figures)/gi
         );
         await runOmniFixture(
           'expression-common-log-log-2.00', 'log(2.00)', '',
@@ -394,11 +394,11 @@ try {
         );
         await runOmniFixture(
           'expression-natural-exp-exp-1.20', 'exp(1.20)', '',
-          '3.3', /(?:Decimal notation:\\s*3[.]3|3[.]3\\s+Number of significant figures)/gi
+          '3.3', /(?:Decimal notation:\s*3[.]3|3[.]3\s+Number of significant figures)/gi
         );
         await runOmniFixture(
           'expression-common-antilog-2.00', 'antilog(2.00)', '',
-          '1.0e+2', /(?:1[.]0\\s*[×x]\\s*10|1[.]0e\\+?2|1[.]0E\\+?2)/gi
+          '1.0e+2', /(?:1[.]0\s*[×x]\s*10|1[.]0e\+?2|1[.]0E\+?2)/gi
         );
         await runOmniFixture(
           'expression-division-by-zero-error', '1/0', '',
@@ -531,37 +531,37 @@ try {
         // Unsupported competitor syntax is recorded as an observation, not a CI failure.
         await runSigFigFixture(
           'expression-parentheses-precedence', '(12.13+1.72)*3.4', null,
-          '47', /(?:Answer:\\s*47(?:\\s|$)|47\\s+Significant Figures)/gi,
+          '47', /(?:Answer:\s*47(?:\s|$)|47\s+Significant Figures)/gi,
           { significantFigures: 2, decimals: 0, scientificNotationSignificantFigures: 2 }
         );
         await runSigFigFixture(
           'expression-power-2.00^3', '2.00^3', null,
-          '8.00', /(?:Answer:\\s*8[.]00|8[.]00)/gi,
+          '8.00', /(?:Answer:\s*8[.]00|8[.]00)/gi,
           { significantFigures: 3, decimals: 2, scientificNotationSignificantFigures: 3 }
         );
         await runSigFigFixture(
           'expression-common-log-log-2.00', 'log(2.00)', null,
-          '0.301', /(?:Answer:\\s*0[.]301|0[.]301)/gi,
+          '0.301', /(?:Answer:\s*0[.]301|0[.]301)/gi,
           { significantFigures: 3, decimals: 3, scientificNotationSignificantFigures: 3 }
         );
         await runSigFigFixture(
           'expression-natural-log-ln-5.00', 'ln(5.00)', null,
-          '1.609', /(?:Answer:\\s*1[.]609|1[.]609)/gi,
+          '1.609', /(?:Answer:\s*1[.]609|1[.]609)/gi,
           { significantFigures: 3, decimals: 3, scientificNotationSignificantFigures: 3 }
         );
         await runSigFigFixture(
           'expression-natural-exp-exp-1.20', 'exp(1.20)', null,
-          '3.3', /(?:Answer:\\s*3[.]3|3[.]3)/gi,
+          '3.3', /(?:Answer:\s*3[.]3|3[.]3)/gi,
           { significantFigures: 2, decimals: 1, scientificNotationSignificantFigures: 2 }
         );
         await runSigFigFixture(
           'expression-common-antilog-2.00', 'antilog(2.00)', null,
-          '1.0e+2', /(?:Answer:\\s*1[.]0|1[.]0)/gi,
+          '1.0e+2', /(?:Answer:\s*1[.]0|1[.]0)/gi,
           { significantFigures: 2, decimals: 1, scientificNotationSignificantFigures: 2 }
         );
         await runSigFigFixture(
           'expression-exact-operand-extension', '18.0+exact(1.013)', null,
-          '19.0 if supported', /(?:Answer:\\s*19[.]0|19[.]0)/gi
+          '19.0 if supported', /(?:Answer:\s*19[.]0|19[.]0)/gi
         );
         await runSigFigFixture(
           'expression-log-zero-error', 'log(0)', null,
