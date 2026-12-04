@@ -224,6 +224,16 @@ html.sigfig-embed-mode body.sigfig-tool .layout>.result-card{min-width:0;margin:
  .sigfig-practice-actions button{width:100%}
 }
 </style>
+<style id="sigfig-expression-keypad-style">
+.sigfig-expression-keypad{margin:10px 0 14px;border:1px solid #dbe3ed;border-radius:10px;background:#f8fafc}
+.sigfig-expression-keypad>summary{padding:10px 12px;cursor:pointer;color:#0b2f66;font-size:13px;font-weight:800;list-style-position:inside}
+.sigfig-expression-keypad[open]>summary{border-bottom:1px solid #dbe3ed}
+.sigfig-expression-keypad-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:10px}
+.sigfig-expression-keypad-grid button{min-width:0;min-height:42px;padding:7px 5px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#17365f;font:700 14px/1.2 inherit;cursor:pointer;touch-action:manipulation}
+.sigfig-expression-keypad-grid button:hover{background:#eef5ff;border-color:#9bbce2}
+.sigfig-expression-keypad-grid button:focus-visible,.sigfig-expression-keypad>summary:focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:2px}
+@media(max-width:420px){.sigfig-expression-keypad-grid{gap:6px;padding:8px}.sigfig-expression-keypad-grid button{min-height:40px}}
+</style>
 </head>
 <body class="tool-page sigfig-tool">
 <a class="skip-link" href="#main-content">Skip to calculator</a>
@@ -261,6 +271,37 @@ html.sigfig-embed-mode body.sigfig-tool .layout>.result-card{min-width:0;margin:
  <div class="field"><label for="expressionInput">Multi-step expression</label><input id="expressionInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. (8.12 / 2.0 - 6.5) × (2.920 + 1.11)">
   <div class="hint">Use +, −, ×, ÷, ^, parentheses, scientific notation, log(x), ln(x), antilog(x) and exp(x). Powers are right-associative and are evaluated before unary signs, multiplication/division and addition/subtraction. Power results use the base's significant figures; antilog/exp results use the exponent's decimal places. Numbers are measured by default. Wrap a counted or defined value in exact(x), e.g. 15.23 * exact(3.600), so it does not limit precision; exact() accepts one numeric literal.</div>
  </div>
+ <details id="sigfigExpressionKeypad" class="sigfig-expression-keypad">
+  <summary>Open math keypad</summary>
+  <div class="sigfig-expression-keypad-grid" aria-label="Expression input keypad">
+   <button type="button" data-expression-key="7">7</button>
+   <button type="button" data-expression-key="8">8</button>
+   <button type="button" data-expression-key="9">9</button>
+   <button type="button" data-expression-key="/">÷</button>
+   <button type="button" data-expression-key="4">4</button>
+   <button type="button" data-expression-key="5">5</button>
+   <button type="button" data-expression-key="6">6</button>
+   <button type="button" data-expression-key="*">×</button>
+   <button type="button" data-expression-key="1">1</button>
+   <button type="button" data-expression-key="2">2</button>
+   <button type="button" data-expression-key="3">3</button>
+   <button type="button" data-expression-key="-">−</button>
+   <button type="button" data-expression-key="0">0</button>
+   <button type="button" data-expression-key=".">.</button>
+   <button type="button" data-expression-key="(">(</button>
+   <button type="button" data-expression-key=")">)</button>
+   <button type="button" data-expression-key="+">+</button>
+   <button type="button" data-expression-key="^">xʸ</button>
+   <button type="button" data-expression-key="e">e</button>
+   <button type="button" data-expression-key="log()">log</button>
+   <button type="button" data-expression-key="ln()">ln</button>
+   <button type="button" data-expression-key="exp()">exp</button>
+   <button type="button" data-expression-key="antilog()">10ˣ</button>
+   <button type="button" data-expression-key="exact()">exact</button>
+   <button type="button" data-expression-action="backspace" aria-label="Delete previous character">⌫</button>
+   <button type="button" data-expression-action="clear">Clear</button>
+  </div>
+ </details>
  <div class="field">
   <label for="expressionTargetInput">Optional maximum significant figures for the final result</label>
   <input id="expressionTargetInput" type="number" min="1" max="100" step="1" inputmode="numeric" placeholder="Leave blank to use the propagated rule">
@@ -1224,6 +1265,47 @@ document.querySelectorAll('[data-worked-mode][data-worked-expression]').forEach(
   setMode('expression');
   doCalc();
  }));
+ const expressionKeypad=document.getElementById('sigfigExpressionKeypad');
+ if(expressionKeypad){
+  let savedExpressionStart=expressionInput.value.length;
+  let savedExpressionEnd=savedExpressionStart;
+  const rememberExpressionSelection=()=>{
+   savedExpressionStart=expressionInput.selectionStart??expressionInput.value.length;
+   savedExpressionEnd=expressionInput.selectionEnd??savedExpressionStart;
+  };
+  ['blur','click','input','keyup','select'].forEach(type=>expressionInput.addEventListener(type,rememberExpressionSelection));
+  document.addEventListener('selectionchange',()=>{
+   if(document.activeElement===expressionInput)rememberExpressionSelection();
+  });
+  expressionKeypad.addEventListener('pointerdown',rememberExpressionSelection);
+  expressionKeypad.querySelectorAll('[data-expression-key]').forEach(button=>button.addEventListener('click',()=>{
+   const token=button.dataset.expressionKey||'';
+   const length=expressionInput.value.length;
+   const start=Math.max(0,Math.min(savedExpressionStart,length));
+   const end=Math.max(start,Math.min(savedExpressionEnd,length));
+   expressionInput.setRangeText(token,start,end,'end');
+   const closingParenthesis=token.indexOf(')');
+   const caret=closingParenthesis>=0?start+closingParenthesis:start+token.length;
+   expressionInput.focus();
+   expressionInput.setSelectionRange(caret,caret);
+   rememberExpressionSelection();
+   expressionInput.dispatchEvent(new Event('input',{bubbles:true}));
+  }));
+  expressionKeypad.querySelectorAll('[data-expression-action]').forEach(button=>button.addEventListener('click',()=>{
+   const action=button.dataset.expressionAction;
+   const value=expressionInput.value;
+   let start=Math.max(0,Math.min(savedExpressionStart,value.length));
+   let end=Math.max(start,Math.min(savedExpressionEnd,value.length));
+   if(action==='clear'){start=0;end=value.length;}
+   else if(action==='backspace'&&start===end)start=Math.max(0,start-1);
+   else if(action!=='backspace')return;
+   expressionInput.setRangeText('',start,end,'end');
+   expressionInput.focus();
+   expressionInput.setSelectionRange(start,start);
+   rememberExpressionSelection();
+   expressionInput.dispatchEvent(new Event('input',{bubbles:true}));
+  }));
+ }
  updateResultHistoryUI();
 modeButtons.forEach(button=>{
  button.addEventListener('click',()=>setMode(button.dataset.mode));
