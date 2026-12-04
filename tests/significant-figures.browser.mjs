@@ -638,13 +638,19 @@ try {
     assert.equal(await page.locator('#sigCount').innerText(), '3');
   });
 
-  await check('Rounding retains requested trailing significant zeros', async () => {
+  await check('Rounding retains requested trailing significant zeros across all result formats', async () => {
     await page.locator('[data-mode="round"]').click();
     await page.locator('#numberInput').fill('9.996');
     await page.locator('#targetInput').fill('3');
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#resultValue').innerText(), '1.00e+1');
     assert.equal(await page.locator('#sigCount').innerText(), '3');
+    assert.equal(await page.locator('#resultFormats').isVisible(), true);
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '10.0');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '1.00 × 10^1');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '1.00E+1');
+    assert.match(await page.locator('#resultCarryPrecisionNote').innerText(), /trailing zero is significant/i);
+    assert.equal(await page.locator('#digitTokenRow [data-kind="significant"]').count(), 4);
   });
 
   await check('Ordinary three-digit rounding stays in ordinary notation', async () => {
@@ -689,11 +695,12 @@ try {
     assert.match(await page.locator('#digitTokenRow [data-kind="leading-zero"]').first().getAttribute('aria-label'), /not significant/i);
   });
 
-  await check('Ambiguous whole-number trailing zeros show a warning instead of a definitive count', async () => {
+  await check('Ambiguous whole-number trailing zeros show a warning and no misleading notation formats', async () => {
     await page.locator('#numberInput').fill('1200');
     await page.locator('#calculateBtn').click();
     assert.match(await page.locator('#resultSub').innerText(), /ambiguous/i);
     assert.equal(await page.locator('#digitBreakdown').isHidden(), true);
+    assert.equal(await page.locator('#resultFormats').isHidden(), true);
   });
 
   await check('Scientific notation separates exponent digits from significant figures', async () => {
@@ -882,6 +889,49 @@ try {
     assert.equal(await page.locator('#resultValue').innerText(), '19.0');
     await page.locator('#showStepByStep').check();
     assert.equal(await page.locator('#calculationSteps').isVisible(), true);
+  });
+
+  await check('Add and Multiply modes show operand precision markers and consistent result notation', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+
+    await page.locator('[data-mode="add"]').click();
+    await page.locator('#addInput').fill('12.11 + 0.3');
+    await page.locator('#calculateBtn').click();
+
+    assert.equal(await page.locator('#resultValue').innerText(), '12.4');
+    assert.equal(await page.locator('#expressionOperands').isVisible(), true);
+    assert.equal(await page.locator('#expressionOperandList > li').count(), 2);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(0).locator('[data-kind="significant"]').count(), 4);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(1).locator('[data-kind="significant"]').count(), 1);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(1).locator('[data-kind="leading-zero"]').count(), 1);
+    assert.equal(await page.locator('#learningOptions').isVisible(), true);
+
+    await page.locator('#showDigitByDigit').uncheck();
+    assert.equal(await page.locator('#expressionOperands').isHidden(), true);
+    assert.equal(await page.locator('#calculationSteps').isVisible(), true);
+    await page.locator('#showStepByStep').uncheck();
+    assert.equal(await page.locator('#calculationSteps').isHidden(), true);
+    await page.locator('#showDigitByDigit').check();
+    assert.equal(await page.locator('#expressionOperands').isVisible(), true);
+    assert.equal(await page.locator('#resultValue').innerText(), '12.4');
+
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.locator('[data-mode="multiply"]').click();
+    await page.locator('#multiplyInput').fill('1.200e3 × 2.0');
+    await page.locator('#calculateBtn').click();
+
+    assert.equal(await page.locator('#resultValue').innerText(), '2.4e+3');
+    assert.equal(await page.locator('#sigCount').innerText(), '2');
+    assert.equal(await page.locator('#expressionOperands').isVisible(), true);
+    assert.equal(await page.locator('#expressionOperandList > li').count(), 2);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(0).locator('[data-kind="significant"]').count(), 4);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(0).locator('[data-kind="exponent"]').count(), 1);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(1).locator('[data-kind="significant"]').count(), 2);
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '2400 (2 s.f.)');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '2.4 × 10^3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '2.4E+3');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320, 'Operand markers and notation formats must fit a 320px viewport');
+    await page.setViewportSize({ width: 1365, height: 900 });
   });
 
   await check('Expression learning options independently control operand visuals and precision trace', async () => {
@@ -1161,13 +1211,16 @@ try {
     await page.setViewportSize({ width: 1365, height: 900 });
   });
 
-  await check('Exact competitor fixture: Count 0.004500 reports four significant figures', async () => {
+  await check('Exact competitor fixture: Count 0.004500 preserves four significant figures in all notations', async () => {
     await page.locator('[data-mode="count"]').click();
     await page.locator('#numberInput').fill('0.004500');
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#resultValue').innerText(), '4');
     assert.equal(await page.locator('#sigCount').innerText(), '4');
     assert.equal(await page.locator('#digitTokenRow [data-kind="significant"]').count(), 4);
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '0.004500');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '4.500 × 10^-3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '4.500E-3');
   });
 
   await check('Exact competitor fixture: 1.200e3 × 2.0 reports 2.4e+3 at two significant figures', async () => {

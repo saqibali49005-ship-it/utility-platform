@@ -1070,6 +1070,7 @@ function doCalc(){
  renderResultFormats(mode==='count'?rawInput:result.value,{mode,input:rawInput,target:mode==='round'?targetInput.value:''});
  prepareShareResult(mode,mode==='count'||mode==='round'?numberInput.value:expression,mode==='round'?targetInput.value:'',result.value,sigCount.textContent);
  if(rawInput!==null)renderDigitBreakdown(rawInput);
+ else if(mode==='add'||mode==='multiply')renderExpressionOperands(expression);
  renderCalculationSteps(result);
  addResultHistoryEntry({mode,input:mode==='count'||mode==='round'?numberInput.value:expression,target:mode==='round'?targetInput.value:'',value:result.value,precision:sigCount.textContent});
 }
