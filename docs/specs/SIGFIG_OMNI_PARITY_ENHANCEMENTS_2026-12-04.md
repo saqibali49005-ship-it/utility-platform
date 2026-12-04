@@ -80,3 +80,13 @@ Omni Calculator's official documentation states that Share result can include cu
 - Worked answers clarify leading placeholders, interior zeros, trailing decimal zeros and unambiguous scientific notation. Rounding answers show both decimal results and scientific notation so target precision is visible.
 - No formula, engine, precision propagation, result output, mode behavior or production configuration changed.
 - Browser acceptance coverage checks all six answers and verifies each accordion can be opened with synchronized `aria-expanded` state.
+
+## Optional expression keypad — mobile input parity
+
+- Add a compact on-screen keypad inside Expression mode, closed by default so the existing calculator remains uncluttered.
+- Provide numeric digits, decimal point, scientific-notation exponent marker, parentheses, arithmetic operators, exponentiation, and templates for `log()`, `ln()`, `exp()`, `antilog()` and `exact()`.
+- Insert at the saved input selection/caret. Function templates place the caret inside their parentheses; selected text is replaced rather than appended.
+- Provide Backspace and Clear actions. Key presses only edit the expression; they do not auto-run a calculation. The existing Calculate action remains authoritative.
+- Do not force-focus the text input after an on-screen key press. This keeps the optional keypad usable on mobile without automatically reopening the native keyboard. The user can still tap the expression field to switch to normal keyboard entry.
+- Acceptance: keypad is collapsed initially; opening it reveals all documented keys; `exact()` inserted at the end of `1.20 + ` positions the caret inside the parentheses; tapping keypad digits to complete `1.20 + exact(2.0)` calculates `3.20`; Clear empties the input. Existing expression, result, responsive and embed behavior must remain unchanged.
+- This is a small usability parity improvement, not a new calculation mode or a change to expression semantics, precision propagation, rounding or error handling.
