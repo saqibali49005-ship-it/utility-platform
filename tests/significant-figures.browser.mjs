@@ -1430,6 +1430,95 @@ try {
   });
 
 
+  await check('Report-problem dialog previews the exact draft and excludes calculator values by default', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#numberInput').fill('9.876');
+    await page.locator('#reportProblemBtn').click();
+    const dialog = page.locator('#reportProblemDialog');
+    await dialog.waitFor({ state: 'visible' });
+    assert.equal(await dialog.evaluate(el => el.open), true);
+    assert.equal(await page.locator('#includeReportInputs').isChecked(), false);
+    const preview = await page.locator('#reportProblemPreview').innerText();
+    assert.match(preview, /Tool: Significant Figures Calculator/);
+    assert.match(preview, /Page: .+\\/calculator\\//);
+    assert.match(preview, /Browser:/);
+    assert.match(preview, /No calculator input values are included/);
+    assert.doesNotMatch(preview, /9\\.876/);
+    await page.locator('#cancelReportProblemBtn').click();
+    assert.equal(await dialog.evaluate(el => el.open), false);
+  });
+
+  await check('Report-problem input disclosure is explicit, optional and updates the visible draft preview', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#numberInput').fill('9.876');
+    await page.locator('#reportProblemBtn').click();
+    const checkbox = page.locator('#includeReportInputs');
+    const preview = page.locator('#reportProblemPreview');
+    await checkbox.check();
+    assert.match(await preview.innerText(), /Number: \\[9\\.876\\]/);
+    await checkbox.uncheck();
+    assert.match(await preview.innerText(), /No calculator input values are included/);
+    assert.doesNotMatch(await preview.innerText(), /9\\.876/);
+    await page.locator('#cancelReportProblemBtn').click();
+  });
+
+  await check('Report-problem flow never includes textarea contents, even after input opt-in', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('[data-mode="batch"]').click();
+    await page.locator('#batchInput').fill('DO-NOT-INCLUDE-THIS-TEXTAREA');
+    await page.locator('#reportProblemBtn').click();
+    await page.locator('#includeReportInputs').check();
+    const preview = await page.locator('#reportProblemPreview').innerText();
+    assert.doesNotMatch(preview, /DO-NOT-INCLUDE-THIS-TEXTAREA/);
+    assert.match(preview, /Textarea content is never collected/);
+    await page.locator('#cancelReportProblemBtn').click();
+  });
+
+  await check('Report-problem opens a public GitHub issue draft only after the separate final action', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#numberInput').fill('9.876');
+    await page.evaluate(() => {
+      window.__openedReportIssue = null;
+      window.open = (url, target, features) => {
+        window.__openedReportIssue = { url, target, features };
+        return null;
+      };
+    });
+    await page.locator('#reportProblemBtn').click();
+    assert.equal(await page.evaluate(() => window.__openedReportIssue), null);
+    await page.locator('#includeReportInputs').check();
+    assert.equal(await page.evaluate(() => window.__openedReportIssue), null);
+    await page.locator('#openReportProblemDraftBtn').click();
+    const opened = await page.evaluate(() => window.__openedReportIssue);
+    assert.ok(opened);
+    assert.equal(opened.target, '_blank');
+    const url = new URL(opened.url);
+    assert.equal(url.hostname, 'github.com');
+    assert.equal(url.pathname, '/saqibali49005-ship-it/utility-platform/issues/new');
+    assert.match(url.searchParams.get('title'), /Tool Bug.*Significant Figures Calculator/);
+    assert.match(url.searchParams.get('body'), /Number: \\[9\\.876\\]/);
+    assert.doesNotMatch(url.searchParams.get('body'), /DO-NOT-INCLUDE-THIS-TEXTAREA/);
+    assert.equal(await page.locator('#reportProblemDialog').evaluate(el => el.open), false);
+  });
+
+  await check('Report-problem disclosure remains usable at 320px and closes with Escape', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.setViewportSize({ width: 320, height: 780 });
+    await page.locator('#reportProblemBtn').click();
+    const dialog = page.locator('#reportProblemDialog');
+    await dialog.waitFor({ state: 'visible' });
+    const geometry = await dialog.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return { width: rect.width, left: rect.left, right: rect.right, scrollWidth: el.scrollWidth, clientWidth: el.clientWidth };
+    });
+    assert.ok(geometry.width <= 320, 'Disclosure must fit within a 320px viewport');
+    assert.ok(geometry.left >= 0 && geometry.right <= 320, 'Disclosure must stay inside the viewport');
+    assert.ok(geometry.scrollWidth <= geometry.clientWidth, 'Disclosure must not create horizontal overflow');
+    await page.keyboard.press('Escape');
+    assert.equal(await dialog.evaluate(el => el.open), false);
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
   await check('Embed panel provides a responsive branded iframe snippet and copies it', async () => {
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.locator('#sigfigEmbedDetails > summary').click();
