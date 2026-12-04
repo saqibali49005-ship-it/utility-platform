@@ -915,6 +915,34 @@ try {
     assert.match(await page.locator('#expressionTraceList').innerText(), /Natural logarithm/);
   });
 
+  await check('Expression mode keeps the math keypad collapsed until requested and inserts function templates at the caret', async () => {
+    await page.locator('[data-mode="expression"]').click();
+    const keypad = page.locator('#sigfigExpressionKeypad');
+    const input = page.locator('#expressionInput');
+    assert.equal(await keypad.count(), 1);
+    assert.equal(await keypad.evaluate(element => element.open), false, 'Keypad should stay collapsed by default');
+
+    await keypad.locator('summary').click();
+    assert.equal(await keypad.evaluate(element => element.open), true);
+    await input.fill('1.20 + ');
+    await input.evaluate(element => {
+      element.focus();
+      element.setSelectionRange(element.value.length, element.value.length);
+    });
+    await keypad.locator('[data-expression-key="exact()"]').click();
+    assert.equal(await input.inputValue(), '1.20 + exact()');
+    const caret = await input.evaluate(element => ({ start: element.selectionStart, end: element.selectionEnd }));
+    assert.deepEqual(caret, { start: '1.20 + exact('.length, end: '1.20 + exact('.length });
+
+    await page.keyboard.type('2.0');
+    assert.equal(await input.inputValue(), '1.20 + exact(2.0)');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '3.20');
+
+    await keypad.locator('[data-expression-action="clear"]').click();
+    assert.equal(await input.inputValue(), '');
+  });
+
   await check('Expression logarithms reject zero, negative and ambiguous measured inputs safely', async () => {
     await page.locator('#expressionInput').fill('log(0)');
     await page.locator('#calculateBtn').click();
