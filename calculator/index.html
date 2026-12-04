@@ -1265,41 +1265,121 @@ restoreSharedCalculationFromUrl();
 (function(){
 'use strict';
 if(document.body.classList.contains('tool-page')&&!document.getElementById('reportProblemBtn')){
- const st=document.createElement('style');
- st.textContent='.report-problem-btn{position:fixed;right:16px;bottom:16px;z-index:9998;border:1px solid #c7d7ea;border-radius:999px;background:#fff;color:#0b2f66;padding:10px 14px;box-shadow:0 8px 24px rgba(15,23,42,.14);font:800 13px/1.1 system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer}.report-problem-btn:hover,.report-problem-btn:focus{background:#f5f9ff;border-color:#8eb5df;outline:none}.report-problem-btn:focus-visible{box-shadow:0 0 0 3px rgba(39,120,234,.2),0 8px 24px rgba(15,23,42,.14)}@media(max-width:650px){.report-problem-btn{position:fixed;right:12px;bottom:12px;display:block;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;margin:0;padding:9px 12px;font-size:12px;white-space:normal}}@media(max-width:350px){.report-problem-btn{right:4px;bottom:12px;width:28px;height:28px;max-width:28px;padding:0;display:flex;align-items:center;justify-content:center;font-size:0;line-height:1}.report-problem-btn::before{content:"⚑";font-size:16px;line-height:1}}';
- document.head.appendChild(st);
- const btn=document.createElement('button');
- btn.id='reportProblemBtn';btn.className='report-problem-btn';btn.type='button';btn.setAttribute('aria-label','Report a problem with this tool');btn.textContent='⚑ Report a problem';
- btn.addEventListener('click',function(){
-  const title=(document.querySelector('h1')?.textContent||'ZemTools tool').trim();
-  const rows=[];let omittedTextarea=false;
-  document.querySelectorAll('main input, main select').forEach(function(el){
-   if(el.disabled||el.type==='hidden')return;
-   const label=el.id?document.querySelector('label[for="'+CSS.escape(el.id)+'"]'):null;
-   const name=(label?.textContent||el.getAttribute('aria-label')||el.name||el.id||el.type||'Field').trim().replace(/\s+/g,' ');
+ const style=document.createElement('style');
+ style.textContent=String.raw\`
+.report-problem-btn{position:fixed;right:16px;bottom:16px;z-index:9998;border:1px solid #c7d7ea;border-radius:999px;background:#fff;color:#0b2f66;padding:10px 14px;box-shadow:0 8px 24px rgba(15,23,42,.14);font:800 13px/1.1 system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer}
+.report-problem-btn:hover,.report-problem-btn:focus{background:#f5f9ff;border-color:#8eb5df;outline:none}
+.report-problem-btn:focus-visible{box-shadow:0 0 0 3px rgba(39,120,234,.2),0 8px 24px rgba(15,23,42,.14)}
+@media(max-width:650px){.report-problem-btn{position:fixed;right:12px;bottom:12px;display:block;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;margin:0;padding:9px 12px;font-size:12px;white-space:normal}}
+@media(max-width:350px){.report-problem-btn{right:4px;bottom:12px;width:28px;height:28px;max-width:28px;padding:0;display:flex;align-items:center;justify-content:center;font-size:0;line-height:1}.report-problem-btn::before{content:"⚑";font-size:16px;line-height:1}}
+#reportProblemDialog{box-sizing:border-box;width:min(38rem,calc(100vw - 2rem));max-width:calc(100vw - 2rem);max-height:calc(100vh - 2rem);margin:auto;padding:0;border:1px solid #c7d7ea;border-radius:14px;background:#fff;color:#1e293b;box-shadow:0 20px 60px rgba(15,23,42,.28);overflow:hidden}
+#reportProblemDialog::backdrop{background:rgba(15,23,42,.55)}
+#reportProblemDialog .report-problem-dialog-inner{display:grid;gap:12px;max-height:calc(100vh - 2rem);padding:18px;overflow:auto}
+#reportProblemDialog h2{margin:0;font-size:19px;line-height:1.3}
+#reportProblemDialog p{margin:0;font-size:13px;line-height:1.55;color:#475569}
+#reportProblemDialog .report-problem-input-consent{display:flex;align-items:flex-start;gap:9px;padding:11px;border:1px solid #dbe3ed;border-radius:10px;background:#f8fafc;font-size:13px;line-height:1.5;color:#24364b}
+#reportProblemDialog .report-problem-input-consent input{flex:0 0 auto;margin-top:3px}
+#reportProblemDialog #reportProblemPreview{box-sizing:border-box;max-height:260px;min-width:0;margin:0;padding:12px;border:1px solid #dbe3ed;border-radius:9px;background:#f8fafc;color:#0f172a;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;word-break:break-word;user-select:text}
+#reportProblemDialog .report-problem-dialog-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+#reportProblemDialog .report-problem-dialog-actions button{min-height:40px}
+@media(max-width:480px){#reportProblemDialog{width:calc(100vw - 1.25rem);max-width:calc(100vw - 1.25rem);max-height:calc(100vh - 1.25rem)}#reportProblemDialog .report-problem-dialog-inner{max-height:calc(100vh - 1.25rem);padding:13px}#reportProblemDialog .report-problem-dialog-actions{display:grid;grid-template-columns:1fr}#reportProblemDialog .report-problem-dialog-actions button{width:100%}}
+\`;
+ document.head.appendChild(style);
+
+ const button=document.createElement('button');
+ button.id='reportProblemBtn';
+ button.className='report-problem-btn';
+ button.type='button';
+ button.setAttribute('aria-label','Report a problem with this tool');
+ button.textContent='⚑ Report a problem';
+
+ const dialog=document.createElement('dialog');
+ dialog.id='reportProblemDialog';
+ dialog.setAttribute('aria-labelledby','reportProblemDialogTitle');
+ dialog.innerHTML='<div class="report-problem-dialog-inner">'+
+  '<h2 id="reportProblemDialogTitle">Review your problem report</h2>'+
+  '<p>This opens a public GitHub issue draft. Nothing is sent until you open the draft, and GitHub will not submit it automatically.</p>'+
+  '<p>By default, calculator input values are excluded. Review the exact draft below before continuing. Do not include passwords, payment details or other sensitive information.</p>'+
+  '<label class="report-problem-input-consent"><input id="includeReportInputs" type="checkbox"> <span>Optionally include the visible calculator input values in this public issue draft. Leave unchecked to keep them private.</span></label>'+
+  '<p>Textarea content is never collected. You can describe the issue directly in GitHub after the draft opens.</p>'+
+  '<pre id="reportProblemPreview" aria-label="Exact GitHub issue draft preview"></pre>'+
+  '<div class="report-problem-dialog-actions"><button id="cancelReportProblemBtn" class="secondary" type="button">Cancel</button><button id="openReportProblemDraftBtn" class="primary" type="button">Open GitHub issue draft</button></div>'+
+  '</div>';
+ document.body.appendChild(button);
+ document.body.appendChild(dialog);
+
+ const includeInputs=dialog.querySelector('#includeReportInputs');
+ const preview=dialog.querySelector('#reportProblemPreview');
+ const cancelButton=dialog.querySelector('#cancelReportProblemBtn');
+ const openDraftButton=dialog.querySelector('#openReportProblemDraftBtn');
+
+ function collectVisibleInputRows(){
+  const rows=[];
+  document.querySelectorAll('main input, main select').forEach(function(element){
+   if(element.disabled||element.type==='hidden'||['password','file','submit','button','reset'].includes(element.type))return;
+   if(!element.getClientRects().length||getComputedStyle(element).visibility==='hidden')return;
+   const label=element.labels&&element.labels.length?element.labels[0]:null;
+   const name=(label?.textContent||element.getAttribute('aria-label')||element.name||element.id||element.type||'Field').trim().replace(/\s+/g,' ');
    let value='';
-   if(el.tagName==='SELECT') value=el.options[el.selectedIndex]?.text||el.value;
-   else if(el.type==='checkbox'||el.type==='radio'){if(!el.checked)return;value='checked'}
-   else value=String(el.value||'').trim();
-   if(value)rows.push('- '+name+': ['+value.slice(0,160).replace(/\[/g,'\\[').replace(/\]/g,'\\]')+(value.length>160?'…':'')+']');
+   if(element.tagName==='SELECT'){
+    value=element.options[element.selectedIndex]?.text||element.value;
+   }else if(element.type==='checkbox'||element.type==='radio'){
+    if(!element.checked)return;
+    value='checked';
+   }else{
+    value=String(element.value||'').trim();
+   }
+   if(value){
+    const safeValue=value.slice(0,160).replace(/\[/g,'\\[').replace(/\]/g,'\\]')+(value.length>160?'…':'');
+    rows.push('- '+name+': ['+safeValue+']');
+   }
   });
-  document.querySelectorAll('main textarea').forEach(function(el){if(String(el.value||'').trim())omittedTextarea=true});
+  return rows;
+ }
+
+ function buildReportBody(){
+  const title=(document.querySelector('h1')?.textContent||'ZemTools tool').trim();
+  const safePageUrl=window.location.origin+window.location.pathname;
+  const userAgent=navigator.userAgent||'Not available';
+  const rows=includeInputs.checked?collectVisibleInputRows():[];
   const body=[
    '## Problem report','',
-   'Tool: '+title,'Page: '+location.href,'',
-   '### Inputs captured',rows.length?rows.join('\n'):'- No non-textarea input values captured.',
-   omittedTextarea?'\n> Textarea content was not included automatically. Please paste only non-sensitive text needed to reproduce the issue.':'',
-   '','### What went wrong','Please describe what you expected and what actually happened.','',
-   '### Technical details','Browser: '+navigator.userAgent
+   'Tool: '+title,
+   'Page: '+safePageUrl,'',
+   '### Calculator input values',
+   includeInputs.checked?(rows.length?rows.join('\n'):'- No visible calculator input values were present.'):'- No calculator input values are included.',
+   'Textarea content is never collected.','',
+   '### What went wrong',
+   'Please describe what you expected and what actually happened.','',
+   '### Technical details',
+   'Browser: '+userAgent
   ].join('\n');
-  if(!window.confirm('This opens a public GitHub issue. Do not include passwords, payment details, or other sensitive information. Continue?'))return;
-  const url='https://github.com/saqibali49005-ship-it/utility-platform/issues/new?title='+encodeURIComponent('[Tool Bug] '+title)+'&body='+encodeURIComponent(body);
-  window.open(url,'_blank','noopener,noreferrer');
+  return {title,body};
+ }
+
+ function updatePreview(){
+  preview.textContent=buildReportBody().body;
+ }
+
+ button.addEventListener('click',function(){
+  includeInputs.checked=false;
+  updatePreview();
+  dialog.showModal();
  });
- document.body.appendChild(btn);
+
+ includeInputs.addEventListener('change',updatePreview);
+ cancelButton.addEventListener('click',function(){dialog.close();});
+ dialog.addEventListener('close',function(){button.focus();});
+ openDraftButton.addEventListener('click',function(){
+  const draft=buildReportBody();
+  const url='https://github.com/saqibali49005-ship-it/utility-platform/issues/new?title='+
+   encodeURIComponent('[Tool Bug] '+draft.title)+'&body='+encodeURIComponent(draft.body);
+  window.open(url,'_blank','noopener,noreferrer');
+  dialog.close();
+ });
 }
 })();
-</script>
+</script></script>
 
 <script id="sigfig-practice-script">
 (() => {
