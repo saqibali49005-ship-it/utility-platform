@@ -87,7 +87,7 @@ try {
     const contents = page.locator('.sigfig-contents');
     assert.equal(await contents.count(), 1);
     const links = contents.locator('a');
-    assert.equal(await links.count(), 7);
+    assert.equal(await links.count(), 8);
 
     const entries = await links.evaluateAll(items => items.map(link => {
       const url = new URL(link.href);
@@ -192,7 +192,8 @@ try {
   await check('Measurement-precision example distinguishes written digits from instrument-supported precision', async () => {
     const section = page.locator('#sigfig-measurement-example');
     assert.equal(await section.count(), 1);
-    const lesson = (await section.innerText()).replace(/\s+/g, ' ');
+    const lessonParagraph = await page.locator('#sigfig-measurement-context + p').innerText();
+    const lesson = [lessonParagraph, await section.innerText()].join(' ').replace(/\s+/g, ' ');
     assert.match(lesson, /nearest 0[.]1 cm/i);
     assert.match(lesson, /12[.]5 cm.*3 significant figures/i);
     assert.match(lesson, /12[.]51 cm.*4 significant figures/i);
