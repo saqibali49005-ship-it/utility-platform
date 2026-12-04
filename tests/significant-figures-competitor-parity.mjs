@@ -569,10 +569,11 @@ try {
           '0.301', /(?:Answer:\s*0[.]301|0[.]301)/gi,
           { significantFigures: 3, decimals: 3, scientificNotationSignificantFigures: 3 }
         );
+// SigFigCalculator's stated log rule: input s.f. become output decimal places; ln(5.00) -> 1.609 (4 s.f., 3 decimals).
         await runSigFigFixture(
           'expression-natural-log-ln-5.00', 'ln(5.00)', null,
           '1.609', /(?:Answer:\s*1[.]609|1[.]609)/gi,
-          { significantFigures: 3, decimals: 3, scientificNotationSignificantFigures: 3 }
+          { significantFigures: 4, decimals: 3, scientificNotationSignificantFigures: 4 }
         );
         await runSigFigFixture(
           'expression-natural-exp-exp-1.20', 'exp(1.20)', null,
