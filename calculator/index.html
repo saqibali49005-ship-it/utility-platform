@@ -1270,6 +1270,7 @@ document.querySelectorAll('[data-worked-mode][data-worked-expression]').forEach(
   let savedExpressionStart=expressionInput.value.length;
   let savedExpressionEnd=savedExpressionStart;
   const rememberExpressionSelection=()=>{
+   if(document.activeElement!==expressionInput)return;
    savedExpressionStart=expressionInput.selectionStart??expressionInput.value.length;
    savedExpressionEnd=expressionInput.selectionEnd??savedExpressionStart;
   };
@@ -1286,8 +1287,9 @@ document.querySelectorAll('[data-worked-mode][data-worked-expression]').forEach(
    expressionInput.setRangeText(token,start,end,'end');
    const closingParenthesis=token.indexOf(')');
    const caret=closingParenthesis>=0?start+closingParenthesis:start+token.length;
-      expressionInput.setSelectionRange(caret,caret);
-   rememberExpressionSelection();
+   savedExpressionStart=caret;
+   savedExpressionEnd=caret;
+   if(document.activeElement===expressionInput)expressionInput.setSelectionRange(caret,caret);
    expressionInput.dispatchEvent(new Event('input',{bubbles:true}));
   }));
   expressionKeypad.querySelectorAll('[data-expression-action]').forEach(button=>button.addEventListener('click',()=>{
@@ -1299,8 +1301,9 @@ document.querySelectorAll('[data-worked-mode][data-worked-expression]').forEach(
    else if(action==='backspace'&&start===end)start=Math.max(0,start-1);
    else if(action!=='backspace')return;
    expressionInput.setRangeText('',start,end,'end');
-      expressionInput.setSelectionRange(start,start);
-   rememberExpressionSelection();
+   savedExpressionStart=start;
+   savedExpressionEnd=start;
+   if(document.activeElement===expressionInput)expressionInput.setSelectionRange(start,start);
    expressionInput.dispatchEvent(new Event('input',{bubbles:true}));
   }));
  }
