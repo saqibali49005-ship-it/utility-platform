@@ -415,6 +415,7 @@ html.sigfig-embed-mode body.sigfig-tool .layout>.result-card{min-width:0;margin:
 <li><a href="/calculator/#sigfig-definition">What are Significant Figures?</a></li>
 <li><a href="/calculator/#sigfig-guide">How to Use a Significant Figures Calculator</a></li>
 <li><a href="/calculator/#sigfig-rules">Significant-figure precision rules at a glance</a></li>
+<li><a href="/calculator/#sigfig-measurement-context">Measurement precision and instrument resolution</a></li>
 <li><a href="/calculator/#sigfig-expression-precision">Significant figures in multi-step expressions</a></li>
 <li><a href="/calculator/#sigfig-sources">Sources and calculation conventions</a></li>
 <li><a href="/calculator/#sigfig-method">Calculation method and validation</a></li>
@@ -457,6 +458,16 @@ html.sigfig-embed-mode body.sigfig-tool .layout>.result-card{min-width:0;margin:
 <h2 id="sigfig-guide">How to Use a Significant Figures Calculator</h2>
 <p>A significant figures calculator helps you count meaningful digits, round a number to a chosen precision, and apply measurement-precision rules to arithmetic. Enter the value as written, including its decimal point or scientific notation, so its intended precision is clear.</p>
 <h3 id="sigfig-rules">Significant-figure precision rules at a glance</h3>
+<h3 id="sigfig-measurement-context">Measurement precision and instrument resolution</h3>
+<p>Significant figures describe how precisely a value is recorded; they do not determine whether the measuring method supports that precision. Suppose a method reports a length only to the nearest 0.1 cm. A reading of <strong>12.5 cm</strong> is consistent with that limit and contains 3 significant figures. Writing <strong>12.51 cm</strong> contains 4 significant figures, but its hundredth-centimetre digit is finer than the stated method supports. Unless a more precise method justifies the extra digit, report 12.5 cm.</p>
+<div id="sigfig-measurement-example" class="sigfig-measurement-example">
+ <p class="sigfig-summary">Try both written values in Count mode. The calculator counts the digits you enter; it cannot infer the resolution of the instrument or method used to collect them.</p>
+ <div class="sigfig-expression-example-grid">
+  <button class="example example-button" type="button" data-worked-mode="count" data-worked-expression="12.5" data-measurement-example="12.5" aria-label="Count 12.5 centimetres as written: three significant figures">12.5 cm — 3 significant figures</button>
+  <button class="example example-button" type="button" data-worked-mode="count" data-worked-expression="12.51" data-measurement-example="12.51" aria-label="Count 12.51 centimetres as written: four significant figures">12.51 cm — 4 significant figures</button>
+ </div>
+ <p class="sigfig-precision-note">The second value has an extra written digit, but that does not make the measurement more accurate. Its validity depends on the resolution and uncertainty of the measurement method.</p>
+</div>
 <div class="sigfig-precision-table-wrap">
 <table class="sigfig-precision-table" id="sigfigPrecisionRules">
 <caption>Quick reference to this calculator's classroom precision conventions</caption>
