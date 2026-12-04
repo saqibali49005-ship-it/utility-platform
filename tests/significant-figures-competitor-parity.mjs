@@ -2,17 +2,27 @@ import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const targets = [
-  { name: 'Omni Calculator', url: 'https://www.omnicalculator.com/math/sig-fig' },
-  { name: 'SigFigCalculator.com', url: 'https://www.sigfigscalculator.com/' },
-  { name: 'Pearson', url: 'https://www.pearson.com/channels/calculators/significant-figures-calculator' },
+  { id: 'omni', name: 'Omni Calculator', url: 'https://www.omnicalculator.com/math/sig-fig' },
+  { id: 'sigfigcalculator', name: 'SigFigCalculator.com', url: 'https://www.sigfigscalculator.com/' },
+  { id: 'pearson', name: 'Pearson', url: 'https://www.pearson.com/channels/calculators/significant-figures-calculator' },
 ];
+
+const requestedTarget = (process.env.COMPETITOR_TARGET || '').trim().toLowerCase();
+const selectedTargets = requestedTarget
+  ? targets.filter(target => target.id === requestedTarget || target.name.toLowerCase() === requestedTarget)
+  : targets;
+if (requestedTarget && selectedTargets.length !== 1) {
+  throw new Error(`Unknown COMPETITOR_TARGET "${requestedTarget}". Use one of: ${targets.map(target => target.id).join(', ')}.`);
+}
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const evidence = [];
 
 try {
-  for (const target of targets) {
+  for (const target of selectedTargets) {
     const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+    page.setDefaultTimeout(10000);
+    page.setDefaultNavigationTimeout(25000);
     const consoleErrors = [];
     const networkEvents = [];
     const networkEventTasks = [];
@@ -77,7 +87,7 @@ try {
     };
 
     try {
-      const response = await page.goto(target.url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+      const response = await page.goto(target.url, { waitUntil: 'domcontentloaded', timeout: 25000 });
       record.navigationStatus = response?.status() ?? null;
       await page.waitForTimeout(2500);
 
@@ -720,9 +730,10 @@ try {
 await mkdir('competitor-evidence', { recursive: true });
 await writeFile('competitor-evidence/live-top3-dom.json', JSON.stringify({
   generatedAt: new Date().toISOString(),
+  selectedTarget: requestedTarget || 'all',
   note: 'Shared Count/Round/Multiply/Addition/Mixed plus standalone subtraction/division, ambiguous-versus-explicit notation, rounding-boundary and advanced expression-function observations (parentheses, powers, logarithms and error handling). This is a partial evidence matrix, not full feature parity.',
   evidence,
 }, null, 2));
 
 const loaded = evidence.filter(item => item.outcome === 'loaded').length;
-console.log(`Competitor DOM discovery: ${loaded}/${targets.length} pages loaded. The JSON report records exact blockers for pages that did not load.`);
+console.log(`Competitor DOM discovery: ${loaded}/${selectedTargets.length} selected page(s) loaded. The JSON report records exact blockers for pages that did not load.`);
