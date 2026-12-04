@@ -198,6 +198,10 @@ try {
     assert.match(lesson, /12[.]51 cm.*4 significant figures/i);
     assert.match(lesson, /counts digits as written/i);
     assert.match(lesson, /cannot infer the resolution of the instrument or method/i);
+    const nistLink = section.locator('a[href="https://www.itl.nist.gov/div898/handbook/mpc/section4/mpc451.htm"]');
+    assert.equal(await nistLink.count(), 1);
+    assert.match(await nistLink.innerText(), /NIST measurement-system resolution/i);
+    assert.equal(await page.locator('#sigfig-measurement-context').evaluate(el => getComputedStyle(el).scrollMarginTop), '88px');
 
     const ordinary = section.locator('[data-measurement-example="12.5"]');
     await ordinary.click();
