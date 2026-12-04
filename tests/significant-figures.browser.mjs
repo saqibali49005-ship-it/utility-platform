@@ -234,6 +234,32 @@ try {
     assert.equal(await page.locator('[data-mode="multiply"]').getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('#multiplyInput').inputValue(), '100.0 ÷ 3.00');
     assert.equal(await page.locator('#resultValue').innerText(), '33.3');
+
+    const multiplicationExample=page.locator('[data-worked-mode="multiply"][data-worked-expression="5.2 × 3.1"]');
+    await multiplicationExample.click();
+    assert.equal(await page.locator('[data-mode="multiply"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#multiplyInput').inputValue(), '5.2 × 3.1');
+    assert.equal(await page.locator('#resultValue').innerText(), '16');
+    assert.equal(await page.locator('#sigCount').innerText(), '2');
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '16');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '1.6 × 10^1');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '1.6E+1');
+    const productSteps=await page.locator('#calculationStepList').innerText();
+    assert.match(productSteps,/16\.12/);
+    assert.match(productSteps,/2 significant figures/);
+    assert.equal(await page.locator('#expressionOperands').isVisible(),true);
+    assert.equal(await page.locator('#expressionOperandList > li').count(),2);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(0).locator('[data-kind="significant"]').count(),2);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(1).locator('[data-kind="significant"]').count(),2);
+
+    const smallMultiplicationExample=page.locator('[data-worked-mode="multiply"][data-worked-expression="0.00450 × 2.0"]');
+    await smallMultiplicationExample.click();
+    assert.equal(await page.locator('#multiplyInput').inputValue(), '0.00450 × 2.0');
+    assert.equal(await page.locator('#sigCount').innerText(), '2');
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '0.0090');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '9.0 × 10^-3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '9.0E-3');
+    assert.match(await page.locator('#calculationStepList').innerText(),/2 significant figures/);
   });
 
   await check('Count quick example loads 0.004500 and reports four significant figures', async () => {
