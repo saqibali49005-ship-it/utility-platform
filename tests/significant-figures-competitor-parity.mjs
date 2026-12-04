@@ -31,12 +31,27 @@ try {
       }
     });
     page.on('response', response => {
-      if (response.url().includes('sigfigscalculator.com')) {
+      const request = response.request();
+      const resourceType = request.resourceType();
+      const capturedResponseCount = networkEvents.filter(event => event.kind === 'response').length;
+      // Only inspect a bounded number of calculation requests. Static assets and
+      // long-lived responses must never hold the whole competitor scan open.
+      if (
+        response.url().includes('sigfigscalculator.com') &&
+        ['xhr', 'fetch'].includes(resourceType) &&
+        capturedResponseCount < 12
+      ) {
         networkEventTasks.push((async () => {
           let body = '';
-          try { body = (await response.text()).slice(0, 3500); } catch {}
+          try {
+            body = await Promise.race([
+              response.text().then(value => value.slice(0, 3500)),
+              new Promise(resolve => setTimeout(() => resolve('[response body capture timed out]'), 1200)),
+            ]);
+          } catch {}
           networkEvents.push({
             kind: 'response',
+            resourceType,
             status: response.status(),
             url: response.url(),
             body,
