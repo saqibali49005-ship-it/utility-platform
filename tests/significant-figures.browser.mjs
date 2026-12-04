@@ -916,6 +916,7 @@ try {
   });
 
   await check('Expression mode keeps the math keypad collapsed until requested and inserts function templates at the caret', async () => {
+    await page.setViewportSize({ width: 320, height: 780 });
     await page.locator('[data-mode="expression"]').click();
     const keypad = page.locator('#sigfigExpressionKeypad');
     const input = page.locator('#expressionInput');
@@ -924,6 +925,24 @@ try {
 
     await keypad.locator('summary').click();
     assert.equal(await keypad.evaluate(element => element.open), true);
+    const mobileLayout = await keypad.evaluate(element => {
+      const box = element.getBoundingClientRect();
+      const keys = [...element.querySelectorAll('button')].map(button => {
+        const rect = button.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, height: rect.height };
+      });
+      return {
+        left: box.left,
+        right: box.right,
+        viewportWidth: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        keys
+      };
+    });
+    assert.equal(mobileLayout.documentWidth, 320, 'Expanded keypad should not create horizontal overflow at 320px');
+    assert.ok(mobileLayout.left >= 0 && mobileLayout.right <= mobileLayout.viewportWidth, 'Keypad container should stay within the mobile viewport');
+    assert.ok(mobileLayout.keys.every(key => key.left >= mobileLayout.left && key.right <= mobileLayout.right && key.height >= 40), 'Every keypad control should fit and keep a touch-friendly height');
+
     await input.fill('1.20 + ');
     await input.evaluate(element => {
       element.focus();
@@ -940,6 +959,7 @@ try {
 
     await keypad.locator('[data-expression-action="clear"]').click();
     assert.equal(await input.inputValue(), '');
+    await page.setViewportSize({ width: 1365, height: 900 });
   });
 
   await check('Expression logarithms reject zero, negative and ambiguous measured inputs safely', async () => {
