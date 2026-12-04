@@ -197,7 +197,7 @@ try {
     assert.match(lesson, /12[.]5 cm.*3 significant figures/i);
     assert.match(lesson, /12[.]51 cm.*4 significant figures/i);
     assert.match(lesson, /counts digits as written/i);
-    assert.match(lesson, /cannot determine.*instrument.*resolution/i);
+    assert.match(lesson, /cannot infer the resolution of the instrument or method/i);
 
     const ordinary = section.locator('[data-measurement-example="12.5"]');
     await ordinary.click();
