@@ -1440,10 +1440,10 @@ try {
     assert.equal(await page.locator('#includeReportInputs').isChecked(), false);
     const preview = await page.locator('#reportProblemPreview').innerText();
     assert.match(preview, /Tool: Significant Figures Calculator/);
-    assert.match(preview, /Page: .+\\/calculator\\//);
+    assert.match(preview, /Page: .+\/calculator\//);
     assert.match(preview, /Browser:/);
     assert.match(preview, /No calculator input values are included/);
-    assert.doesNotMatch(preview, /9\\.876/);
+    assert.doesNotMatch(preview, /9\.876/);
     await page.locator('#cancelReportProblemBtn').click();
     assert.equal(await dialog.evaluate(el => el.open), false);
   });
@@ -1455,10 +1455,10 @@ try {
     const checkbox = page.locator('#includeReportInputs');
     const preview = page.locator('#reportProblemPreview');
     await checkbox.check();
-    assert.match(await preview.innerText(), /Number: \\[9\\.876\\]/);
+    assert.match(await preview.innerText(), /Number: \[9\.876\]/);
     await checkbox.uncheck();
     assert.match(await preview.innerText(), /No calculator input values are included/);
-    assert.doesNotMatch(await preview.innerText(), /9\\.876/);
+    assert.doesNotMatch(await preview.innerText(), /9\.876/);
     await page.locator('#cancelReportProblemBtn').click();
   });
 
@@ -1496,7 +1496,7 @@ try {
     assert.equal(url.hostname, 'github.com');
     assert.equal(url.pathname, '/saqibali49005-ship-it/utility-platform/issues/new');
     assert.match(url.searchParams.get('title'), /Tool Bug.*Significant Figures Calculator/);
-    assert.match(url.searchParams.get('body'), /Number: \\[9\\.876\\]/);
+    assert.match(url.searchParams.get('body'), /Number: \[9\.876\]/);
     assert.doesNotMatch(url.searchParams.get('body'), /DO-NOT-INCLUDE-THIS-TEXTAREA/);
     assert.equal(await page.locator('#reportProblemDialog').evaluate(el => el.open), false);
   });
