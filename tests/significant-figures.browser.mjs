@@ -189,6 +189,32 @@ try {
     await page.setViewportSize({ width: 1365, height: 900 });
   });
 
+  await check('Measurement-precision example distinguishes written digits from instrument-supported precision', async () => {
+    const section = page.locator('#sigfig-measurement-example');
+    assert.equal(await section.count(), 1);
+    const lesson = (await section.innerText()).replace(/\\s+/g, ' ');
+    assert.match(lesson, /nearest 0[.]1 cm/i);
+    assert.match(lesson, /12[.]5 cm.*3 significant figures/i);
+    assert.match(lesson, /12[.]51 cm.*4 significant figures/i);
+    assert.match(lesson, /counts digits as written/i);
+    assert.match(lesson, /cannot determine.*instrument.*resolution/i);
+
+    const ordinary = section.locator('[data-measurement-example="12.5"]');
+    await ordinary.click();
+    assert.equal(await page.locator('[data-mode="count"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#numberInput').inputValue(), '12.5');
+    assert.equal(await page.locator('#resultValue').innerText(), '3');
+
+    const finer = section.locator('[data-measurement-example="12.51"]');
+    await finer.click();
+    assert.equal(await page.locator('#numberInput').inputValue(), '12.51');
+    assert.equal(await page.locator('#resultValue').innerText(), '4');
+
+    await page.setViewportSize({ width: 320, height: 800 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
   await check('Worked examples load their expressions and calculate by mouse or keyboard', async () => {
     const additionExample = page.locator('[data-worked-expression="12.3 + 4.56"]');
     assert.equal(await additionExample.evaluate(el => el.tagName), 'BUTTON');
