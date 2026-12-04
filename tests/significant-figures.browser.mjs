@@ -87,7 +87,7 @@ try {
     const contents = page.locator('.sigfig-contents');
     assert.equal(await contents.count(), 1);
     const links = contents.locator('a');
-    assert.equal(await links.count(), 7);
+    assert.equal(await links.count(), 8);
 
     const entries = await links.evaluateAll(items => items.map(link => {
       const url = new URL(link.href);
@@ -189,6 +189,37 @@ try {
     await page.setViewportSize({ width: 1365, height: 900 });
   });
 
+  await check('Measurement-precision example distinguishes written digits from instrument-supported precision', async () => {
+    const section = page.locator('#sigfig-measurement-example');
+    assert.equal(await section.count(), 1);
+    const lessonParagraph = await page.locator('#sigfig-measurement-context + p').innerText();
+    const lesson = [lessonParagraph, await section.innerText()].join(' ').replace(/\s+/g, ' ');
+    assert.match(lesson, /nearest 0[.]1 cm/i);
+    assert.match(lesson, /12[.]5 cm.*3 significant figures/i);
+    assert.match(lesson, /12[.]51 cm.*4 significant figures/i);
+    assert.match(lesson, /counts digits as written/i);
+    assert.match(lesson, /cannot infer the resolution of the instrument or method/i);
+    const nistLink = section.locator('a[href="https://www.itl.nist.gov/div898/handbook/mpc/section4/mpc451.htm"]');
+    assert.equal(await nistLink.count(), 1);
+    assert.match(await nistLink.innerText(), /NIST measurement-system resolution/i);
+    assert.equal(await page.locator('#sigfig-measurement-context').evaluate(el => getComputedStyle(el).scrollMarginTop), '88px');
+
+    const ordinary = section.locator('[data-measurement-example="12.5"]');
+    await ordinary.click();
+    assert.equal(await page.locator('[data-mode="count"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#numberInput').inputValue(), '12.5');
+    assert.equal(await page.locator('#resultValue').innerText(), '3');
+
+    const finer = section.locator('[data-measurement-example="12.51"]');
+    await finer.click();
+    assert.equal(await page.locator('#numberInput').inputValue(), '12.51');
+    assert.equal(await page.locator('#resultValue').innerText(), '4');
+
+    await page.setViewportSize({ width: 320, height: 800 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
   await check('Worked examples load their expressions and calculate by mouse or keyboard', async () => {
     const additionExample = page.locator('[data-worked-expression="12.3 + 4.56"]');
     assert.equal(await additionExample.evaluate(el => el.tagName), 'BUTTON');
@@ -203,6 +234,32 @@ try {
     assert.equal(await page.locator('[data-mode="multiply"]').getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('#multiplyInput').inputValue(), '100.0 ÷ 3.00');
     assert.equal(await page.locator('#resultValue').innerText(), '33.3');
+
+    const multiplicationExample=page.locator('[data-worked-mode="multiply"][data-worked-expression="5.2 × 3.1"]');
+    await multiplicationExample.click();
+    assert.equal(await page.locator('[data-mode="multiply"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#multiplyInput').inputValue(), '5.2 × 3.1');
+    assert.equal(await page.locator('#resultValue').innerText(), '16');
+    assert.equal(await page.locator('#sigCount').innerText(), '2');
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '16');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '1.6 × 10^1');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '1.6E+1');
+    const productSteps=await page.locator('#calculationStepList').innerText();
+    assert.match(productSteps,/16\.12/);
+    assert.match(productSteps,/2 significant figures/);
+    assert.equal(await page.locator('#expressionOperands').isVisible(),true);
+    assert.equal(await page.locator('#expressionOperandList > li').count(),2);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(0).locator('[data-kind="significant"]').count(),2);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(1).locator('[data-kind="significant"]').count(),2);
+
+    const smallMultiplicationExample=page.locator('[data-worked-mode="multiply"][data-worked-expression="0.00450 × 2.0"]');
+    await smallMultiplicationExample.click();
+    assert.equal(await page.locator('#multiplyInput').inputValue(), '0.00450 × 2.0');
+    assert.equal(await page.locator('#sigCount').innerText(), '2');
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '0.0090');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '9.0 × 10^-3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '9.0E-3');
+    assert.match(await page.locator('#calculationStepList').innerText(),/2 significant figures/);
   });
 
   await check('Count quick example loads 0.004500 and reports four significant figures', async () => {
@@ -211,6 +268,12 @@ try {
     assert.equal(await page.locator('#numberInput').inputValue(), '0.004500');
     assert.equal(await page.locator('#targetInput').inputValue(), '');
     assert.equal(await page.locator('#resultValue').innerText(), '4');
+    assert.equal(await page.locator('#resultFormats').isVisible(), true);
+    assert.equal(await page.locator('#resultFormatsTitle').innerText(), 'Equivalent input formats');
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '0.004500');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '4.500 × 10^-3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '4.500E-3');
+    assert.match(await page.locator('#resultFormatsHint').innerText(), /same input value/i);
   });
 
   await check('Round quick example loads 3.14159 with a three-figure target and reports 3.14', async () => {
@@ -219,6 +282,8 @@ try {
     assert.equal(await page.locator('#numberInput').inputValue(), '3.14159');
     assert.equal(await page.locator('#targetInput').inputValue(), '3');
     assert.equal(await page.locator('#resultValue').innerText(), '3.14');
+    assert.equal(await page.locator('#resultFormats').isVisible(), true);
+    assert.equal(await page.locator('#resultFormatsTitle').innerText(), 'Equivalent result formats');
   });
 
   await check('Ambiguous trailing-zero quick example warns without inventing a count or final result', async () => {
@@ -229,6 +294,7 @@ try {
     assert.equal(await page.locator('#digitBreakdown').isVisible(), false);
     assert.equal(await page.locator('#copyResultBtn').isVisible(), false);
     assert.equal(await page.locator('#shareResultBtn').isVisible(), false);
+    assert.equal(await page.locator('#resultFormats').isVisible(), false);
   });
 
   await check('Individual Copy Result copies the current result and hides after invalid input', async () => {
@@ -345,6 +411,7 @@ try {
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#resultValue').innerText(), '1.0e+1');
     assert.equal(await page.locator('#resultFormats').isVisible(), true);
+    assert.match(await page.locator('#resultFormats .sigfig-result-formats-hint').first().innerText(), /E\+1 to mean × 10\^1.*E-3 to mean × 10\^-3/);
     assert.equal(await page.locator('#decimalResultFormat').innerText(), '10 (2 s.f.)');
     assert.equal(await page.locator('#scientificResultFormat').innerText(), '1.0 × 10^1');
     assert.equal(await page.locator('#eResultFormat').innerText(), '1.0E+1');
@@ -360,11 +427,21 @@ try {
     await page.locator('[data-mode="count"]').click();
     await page.locator('#numberInput').fill('0.004560');
     await page.locator('#calculateBtn').click();
-    // Count mode reports the count (4), not the entered measurement (0.004560).
-    // Equivalent formats must represent that reported count.
-    assert.equal(await page.locator('#decimalResultFormat').innerText(), '4');
-    assert.equal(await page.locator('#scientificResultFormat').innerText(), '4 × 10^0');
-    assert.equal(await page.locator('#eResultFormat').innerText(), '4E+0');
+    // Count mode still reports 4; its notation panel explicitly describes the original input.
+    assert.equal(await page.locator('#resultValue').innerText(), '4');
+    assert.equal(await page.locator('#sigCount').innerText(), '4');
+    assert.equal(await page.locator('#resultFormatsTitle').innerText(), 'Equivalent input formats');
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '0.004560');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '4.560 × 10^-3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '4.560E-3');
+    assert.match(await page.locator('#resultFormatsHint').innerText(), /Input has 6 decimal places/i);
+
+    await page.locator('[data-mode="multiply"]').click();
+    await page.locator('#multiplyInput').fill('0.00450 × 2.0');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '0.0090');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '9.0 × 10^-3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '9.0E-3');
 
     await page.locator('[data-mode="expression"]').click();
     await page.locator('#expressionInput').fill('log(100)');
@@ -587,13 +664,19 @@ try {
     assert.equal(await page.locator('#sigCount').innerText(), '3');
   });
 
-  await check('Rounding retains requested trailing significant zeros', async () => {
+  await check('Rounding retains requested trailing significant zeros across all result formats', async () => {
     await page.locator('[data-mode="round"]').click();
     await page.locator('#numberInput').fill('9.996');
     await page.locator('#targetInput').fill('3');
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#resultValue').innerText(), '1.00e+1');
     assert.equal(await page.locator('#sigCount').innerText(), '3');
+    assert.equal(await page.locator('#resultFormats').isVisible(), true);
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '10.0');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '1.00 × 10^1');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '1.00E+1');
+    assert.match(await page.locator('#resultCarryPrecisionNote').innerText(), /trailing zero is significant/i);
+    assert.equal(await page.locator('#digitTokenRow [data-kind="significant"]').count(), 4);
   });
 
   await check('Ordinary three-digit rounding stays in ordinary notation', async () => {
@@ -638,11 +721,12 @@ try {
     assert.match(await page.locator('#digitTokenRow [data-kind="leading-zero"]').first().getAttribute('aria-label'), /not significant/i);
   });
 
-  await check('Ambiguous whole-number trailing zeros show a warning instead of a definitive count', async () => {
+  await check('Ambiguous whole-number trailing zeros show a warning and no misleading notation formats', async () => {
     await page.locator('#numberInput').fill('1200');
     await page.locator('#calculateBtn').click();
     assert.match(await page.locator('#resultSub').innerText(), /ambiguous/i);
     assert.equal(await page.locator('#digitBreakdown').isHidden(), true);
+    assert.equal(await page.locator('#resultFormats').isHidden(), true);
   });
 
   await check('Scientific notation separates exponent digits from significant figures', async () => {
@@ -651,6 +735,10 @@ try {
     assert.equal(await page.locator('#resultValue').innerText(), '4');
     assert.equal(await page.locator('#digitTokenRow [data-kind="exponent"]').count(), 1);
     assert.equal(await page.locator('#digitTokenRow [data-kind="significant"]').count(), 4);
+    assert.equal(await page.locator('#resultFormats').isVisible(), true);
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '1200 (4 s.f.)');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '1.200 × 10^3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '1.200E+3');
   });
 
   await check('Count mode keeps Enter-key calculation functional', async () => {
@@ -664,9 +752,232 @@ try {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.locator('#numberInput').fill('1,234.50');
     await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultFormats').isVisible(), true);
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '1234.50');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '1.23450 × 10^3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '1.23450E+3');
+    assert.match(await page.locator('#resultFormatsHint').innerText(), /Input has 2 decimal places/i);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     assert.equal(overflow, false);
     await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
+  await check('Practice mode is separate from worked examples and starts with a seven-question set', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    assert.equal(await page.locator('#sigfigPractice').isVisible(), true);
+    assert.equal(await page.locator('.support-grid .example-button').count(), 8);
+    assert.equal(await page.locator('#sigfigPracticeStartBtn').isVisible(), true);
+    assert.equal(await page.locator('#sigfigPracticePanel').isVisible(), false);
+
+    await page.locator('#sigfigPracticeStartBtn').click();
+    assert.equal(await page.locator('#sigfigPracticePanel').isVisible(), true);
+    assert.equal(await page.locator('#sigfigPracticeProgress').innerText(), 'Question 1 of 7');
+    assert.match(await page.locator('#sigfigPracticePrompt').innerText(), /0\.006070/);
+    assert.equal(await page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"]').count(), 4);
+    assert.equal(await page.locator('#sigfigPracticeCheckBtn').isDisabled(), true);
+    assert.equal(await page.locator('#sigfigPracticeFeedback').innerText(), '');
+  });
+
+  await check('Practice mode checks a correct answer and increments the session score once', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#sigfigPracticeStartBtn').click();
+    await page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"][value="1"]').check();
+    assert.equal(await page.locator('#sigfigPracticeCheckBtn').isEnabled(), true);
+    await page.locator('#sigfigPracticeCheckBtn').click();
+
+    assert.match(await page.locator('#sigfigPracticeFeedback').innerText(), /Correct/i);
+    assert.match(await page.locator('#sigfigPracticeFeedback').innerText(), /4 significant figures/i);
+    assert.equal(await page.locator('#sigfigPracticeScore').innerText(), 'Score: 1/1');
+    assert.equal(await page.locator('#sigfigPracticeOptions input:checked').isDisabled(), true);
+    assert.equal(await page.locator('#sigfigPracticeNextBtn').isVisible(), true);
+    assert.equal(await page.locator('#sigfigPracticeCheckBtn').isDisabled(), true);
+  });
+
+  await check('Practice mode explains an incorrect answer without awarding a point', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#sigfigPracticeStartBtn').click();
+    await page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"][value="0"]').check();
+    await page.locator('#sigfigPracticeCheckBtn').click();
+
+    const feedback = await page.locator('#sigfigPracticeFeedback').innerText();
+    assert.match(feedback, /Not quite|Incorrect/i);
+    assert.match(feedback, /Correct answer: 4 significant figures/i);
+    assert.match(feedback, /leading zeros/i);
+    assert.equal(await page.locator('#sigfigPracticeScore').innerText(), 'Score: 0/1');
+  });
+
+  await check('Practice mode advances through all seven original topics and shows the final score', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#sigfigPracticeStartBtn').click();
+    const correctOptions = [1, 1, 1, 1, 3, 1, 1];
+
+    for (let index = 0; index < correctOptions.length; index++) {
+      await page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"]').nth(correctOptions[index]).check();
+      await page.locator('#sigfigPracticeCheckBtn').click();
+      assert.match(await page.locator('#sigfigPracticeFeedback').innerText(), /Correct/i);
+      if (index < correctOptions.length - 1) {
+        await page.locator('#sigfigPracticeNextBtn').click();
+        assert.equal(await page.locator('#sigfigPracticeProgress').innerText(), 'Question ' + (index + 2) + ' of 7');
+      }
+    }
+
+    assert.equal(await page.locator('#sigfigPracticeNextBtn').innerText(), 'See results');
+    await page.locator('#sigfigPracticeNextBtn').click();
+    assert.equal(await page.locator('#sigfigPracticeComplete').isVisible(), true);
+    assert.equal(await page.locator('#sigfigPracticeFinalScore').innerText(), '7/7');
+    assert.match(await page.locator('#sigfigPracticeSummary').innerText(), /7 of 7/i);
+  });
+
+  await check('Practice mode restart resets question, score and feedback', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#sigfigPracticeStartBtn').click();
+
+    await page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"][value="1"]').check();
+    await page.locator('#sigfigPracticeCheckBtn').click();
+    await page.locator('#sigfigPracticeNextBtn').click();
+
+    await page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"][value="0"]').check();
+    await page.locator('#sigfigPracticeCheckBtn').click();
+    assert.equal(await page.locator('#sigfigPracticeScore').innerText(), 'Score: 1/2');
+    await page.locator('#sigfigPracticeNextBtn').click();
+
+    for (const answer of [1, 1, 3, 1, 1]) {
+      await page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"][value="' + answer + '"]').check();
+      await page.locator('#sigfigPracticeCheckBtn').click();
+      await page.locator('#sigfigPracticeNextBtn').click();
+    }
+
+    assert.equal(await page.locator('#sigfigPracticeComplete').isVisible(), true);
+    assert.equal(await page.locator('#sigfigPracticeFinalScore').innerText(), '6/7');
+    await page.locator('#sigfigPracticeRestartBtn').click();
+
+    assert.equal(await page.locator('#sigfigPracticePanel').isVisible(), true);
+    assert.equal(await page.locator('#sigfigPracticeComplete').isVisible(), false);
+    assert.equal(await page.locator('#sigfigPracticeProgress').innerText(), 'Question 1 of 7');
+    assert.equal(await page.locator('#sigfigPracticeScore').innerText(), 'Score: 0/0');
+    assert.equal(await page.locator('#sigfigPracticeFeedback').innerText(), '');
+    assert.equal(await page.locator('#sigfigPracticeOptions input:checked').count(), 0);
+  });
+
+  await check('Practice mode uses keyboard-operable native choices and announces feedback', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    const start = page.locator('#sigfigPracticeStartBtn');
+    await start.focus();
+    await page.keyboard.press('Enter');
+    const firstChoice = page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"]').nth(1);
+    await firstChoice.focus();
+    await page.keyboard.press('Space');
+    await page.locator('#sigfigPracticeCheckBtn').focus();
+    await page.keyboard.press('Enter');
+
+    assert.match(await page.locator('#sigfigPracticeFeedback').getAttribute('aria-live'), /polite/i);
+    assert.match(await page.locator('#sigfigPracticeFeedback').innerText(), /Correct/i);
+    assert.equal(await page.locator('#sigfigPracticeNextBtn').isVisible(), true);
+  });
+
+  await check('Practice mode fits a 320px screen and leaves the calculator usable', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.locator('#sigfigPracticeStartBtn').click();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    assert.equal(overflow, false);
+
+    await page.locator('#numberInput').fill('0.004500');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '4');
+    assert.equal(await page.locator('#digitBreakdown').isVisible(), true);
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
+  await check('Learning options let users hide and restore the digit-by-digit visual', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#numberInput').fill('1.200e3');
+    await page.locator('#calculateBtn').click();
+
+    assert.equal(await page.locator('#learningOptions').isVisible(), true);
+    assert.equal(await page.locator('#showDigitByDigit').isChecked(), true);
+    assert.equal(await page.locator('#digitBreakdown').isVisible(), true);
+    await page.locator('#showDigitByDigit').uncheck();
+    assert.equal(await page.locator('#digitBreakdown').isVisible(), false);
+    assert.equal(await page.locator('#resultValue').innerText(), '4');
+    await page.locator('#showDigitByDigit').check();
+    assert.equal(await page.locator('#digitBreakdown').isVisible(), true);
+  });
+
+  await check('Learning options let users hide and restore arithmetic step-by-step explanations', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await calculateAddition('18.0 + 1.013');
+
+    assert.equal(await page.locator('#showStepByStep').isChecked(), true);
+    assert.equal(await page.locator('#calculationSteps').isVisible(), true);
+    await page.locator('#showStepByStep').uncheck();
+    assert.equal(await page.locator('#calculationSteps').isVisible(), false);
+    assert.equal(await page.locator('#resultValue').innerText(), '19.0');
+    await page.locator('#showStepByStep').check();
+    assert.equal(await page.locator('#calculationSteps').isVisible(), true);
+  });
+
+  await check('Add and Multiply modes show operand precision markers and consistent result notation', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+
+    await page.locator('[data-mode="add"]').click();
+    await page.locator('#addInput').fill('12.11 + 0.3');
+    await page.locator('#calculateBtn').click();
+
+    assert.equal(await page.locator('#resultValue').innerText(), '12.4');
+    assert.equal(await page.locator('#expressionOperands').isVisible(), true);
+    assert.equal(await page.locator('#expressionOperandList > li').count(), 2);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(0).locator('[data-kind="significant"]').count(), 4);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(1).locator('[data-kind="significant"]').count(), 1);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(1).locator('[data-kind="leading-zero"]').count(), 1);
+    assert.equal(await page.locator('#learningOptions').isVisible(), true);
+
+    await page.locator('#showDigitByDigit').uncheck();
+    assert.equal(await page.locator('#expressionOperands').isHidden(), true);
+    assert.equal(await page.locator('#calculationSteps').isVisible(), true);
+    await page.locator('#showStepByStep').uncheck();
+    assert.equal(await page.locator('#calculationSteps').isHidden(), true);
+    await page.locator('#showDigitByDigit').check();
+    assert.equal(await page.locator('#expressionOperands').isVisible(), true);
+    assert.equal(await page.locator('#resultValue').innerText(), '12.4');
+
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.locator('[data-mode="multiply"]').click();
+    await page.locator('#multiplyInput').fill('1.200e3 × 2.0');
+    await page.locator('#calculateBtn').click();
+
+    assert.equal(await page.locator('#resultValue').innerText(), '2.4e+3');
+    assert.equal(await page.locator('#sigCount').innerText(), '2');
+    assert.equal(await page.locator('#expressionOperands').isVisible(), true);
+    assert.equal(await page.locator('#expressionOperandList > li').count(), 2);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(0).locator('[data-kind="significant"]').count(), 4);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(0).locator('[data-kind="exponent"]').count(), 1);
+    assert.equal(await page.locator('#expressionOperandList > li').nth(1).locator('[data-kind="significant"]').count(), 2);
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '2400 (2 s.f.)');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '2.4 × 10^3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '2.4E+3');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320, 'Operand markers and notation formats must fit a 320px viewport');
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
+  await check('Expression learning options independently control operand visuals and precision trace', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('[data-mode="expression"]').click();
+    await page.locator('#expressionInput').fill('4.56 * 1.4');
+    await page.locator('#calculateBtn').click();
+
+    assert.equal(await page.locator('#expressionOperands').isVisible(), true);
+    assert.equal(await page.locator('#expressionTrace').isVisible(), true);
+    await page.locator('#showDigitByDigit').uncheck();
+    assert.equal(await page.locator('#expressionOperands').isVisible(), false);
+    assert.equal(await page.locator('#expressionTrace').isVisible(), true);
+    await page.locator('#showStepByStep').uncheck();
+    assert.equal(await page.locator('#expressionTrace').isVisible(), false);
+    assert.equal(await page.locator('#resultValue').innerText(), '6.4');
+    await page.locator('#showDigitByDigit').check();
+    await page.locator('#showStepByStep').check();
+    assert.equal(await page.locator('#expressionOperands').isVisible(), true);
+    assert.equal(await page.locator('#expressionTrace').isVisible(), true);
   });
 
   await check('Arithmetic results show their step-by-step precision explanation', async () => {
@@ -709,6 +1020,53 @@ try {
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#resultValue').innerText(), '1.609');
     assert.match(await page.locator('#expressionTraceList').innerText(), /Natural logarithm/);
+  });
+
+  await check('Expression mode keeps the math keypad collapsed until requested and inserts function templates at the caret', async () => {
+    await page.setViewportSize({ width: 320, height: 780 });
+    await page.locator('[data-mode="expression"]').click();
+    const keypad = page.locator('#sigfigExpressionKeypad');
+    const input = page.locator('#expressionInput');
+    assert.equal(await keypad.count(), 1);
+    assert.equal(await keypad.evaluate(element => element.open), false, 'Keypad should stay collapsed by default');
+
+    await keypad.locator('summary').click();
+    assert.equal(await keypad.evaluate(element => element.open), true);
+    const mobileLayout = await keypad.evaluate(element => {
+      const box = element.getBoundingClientRect();
+      const keys = [...element.querySelectorAll('button')].map(button => {
+        const rect = button.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, height: rect.height };
+      });
+      return {
+        left: box.left,
+        right: box.right,
+        viewportWidth: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        keys
+      };
+    });
+    assert.equal(mobileLayout.documentWidth, 320, 'Expanded keypad should not create horizontal overflow at 320px');
+    assert.ok(mobileLayout.left >= 0 && mobileLayout.right <= mobileLayout.viewportWidth, 'Keypad container should stay within the mobile viewport');
+    assert.ok(mobileLayout.keys.every(key => key.left >= mobileLayout.left && key.right <= mobileLayout.right && key.height >= 40), 'Every keypad control should fit and keep a touch-friendly height');
+
+    await input.fill('1.20 + ');
+    await input.evaluate(element => {
+      element.focus();
+      element.setSelectionRange(element.value.length, element.value.length);
+    });
+    await keypad.locator('[data-expression-key="exact()"]').click();
+    assert.equal(await input.inputValue(), '1.20 + exact()');
+    await keypad.locator('[data-expression-key="2"]').click();
+    await keypad.locator('[data-expression-key="."]').click();
+    await keypad.locator('[data-expression-key="0"]').click();
+    assert.equal(await input.inputValue(), '1.20 + exact(2.0)');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '3.20');
+
+    await keypad.locator('[data-expression-action="clear"]').click();
+    assert.equal(await input.inputValue(), '');
+    await page.setViewportSize({ width: 1365, height: 900 });
   });
 
   await check('Expression logarithms reject zero, negative and ambiguous measured inputs safely', async () => {
@@ -879,13 +1237,16 @@ try {
     await page.setViewportSize({ width: 1365, height: 900 });
   });
 
-  await check('Exact competitor fixture: Count 0.004500 reports four significant figures', async () => {
+  await check('Exact competitor fixture: Count 0.004500 preserves four significant figures in all notations', async () => {
     await page.locator('[data-mode="count"]').click();
     await page.locator('#numberInput').fill('0.004500');
     await page.locator('#calculateBtn').click();
     assert.equal(await page.locator('#resultValue').innerText(), '4');
     assert.equal(await page.locator('#sigCount').innerText(), '4');
     assert.equal(await page.locator('#digitTokenRow [data-kind="significant"]').count(), 4);
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '0.004500');
+    assert.equal(await page.locator('#scientificResultFormat').innerText(), '4.500 × 10^-3');
+    assert.equal(await page.locator('#eResultFormat').innerText(), '4.500E-3');
   });
 
   await check('Exact competitor fixture: 1.200e3 × 2.0 reports 2.4e+3 at two significant figures', async () => {
@@ -1032,6 +1393,25 @@ try {
     assert.equal(await tabs.evaluateAll(items => items.filter(item => item.tabIndex === 0).length), 1);
   });
 
+  await check('Long-tail numeric FAQs explain ambiguous zeros, explicit precision and rounding', async () => {
+    const faqAnswers = {
+      16: /ambiguous.*review.*1 × 10².*1\.0 × 10².*1\.00 × 10²/i,
+      17: /100\.00 has 5 significant figures/i,
+      18: /0\.01 has 1 significant figure/i,
+      19: /0\.00208 g has 3 significant figures/i,
+      20: /100\.10 in has 5 significant figures/i,
+      21: /2648 rounds to 2650.*2\.65 × 10³.*2600.*2\.6 × 10³/i
+    };
+    for (const [id, pattern] of Object.entries(faqAnswers)) {
+      const answer = await page.locator('#faq-answer-' + id).textContent();
+      assert.match(answer || '', pattern, 'FAQ answer ' + id + ' must preserve the worked example');
+      const button = page.locator('[aria-controls="faq-answer-' + id + '"]');
+      assert.equal(await button.getAttribute('aria-expanded'), 'false');
+      await button.click();
+      assert.equal(await button.getAttribute('aria-expanded'), 'true');
+      assert.equal(await page.locator('#faq-answer-' + id).isVisible(), true);
+    }
+  });
   await check('FAQ accordion announces and synchronizes expanded state', async () => {
     await page.reload({ waitUntil: 'domcontentloaded' });
     const button = page.locator('.faq button').first();
@@ -1099,6 +1479,252 @@ try {
     assert.equal(await page.locator('#resultValue').innerText(), '0.33');
     assert.equal(await page.locator('#sigCount').innerText(), '2');
     assert.match(await page.locator('#calculationStepList').innerText(), /2 significant figures/i);
+  });
+
+
+  await check('Calculation share links require explicit consent and keep state in the URL fragment only', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#numberInput').fill('0.004560');
+    await page.locator('#calculateBtn').click();
+    await page.locator('#numberInput').fill('999');
+    await page.locator('#shareResultBtn').click();
+
+    const disclosure = page.locator('#shareCalculationLinkDetails');
+    assert.equal(await disclosure.isVisible(), true);
+    await page.locator('#shareCalculationLinkDetails > summary').click();
+    const consent = page.locator('#confirmShareLinkDisclosure');
+    const copyLink = page.locator('#copyCalculationLinkBtn');
+    assert.equal(await consent.isChecked(), false);
+    assert.equal(await copyLink.isDisabled(), true);
+    assert.match(await disclosure.innerText(), /anyone with the link can read/i);
+    assert.match(await disclosure.innerText(), /not sent in the HTTP request/i);
+    assert.match(await disclosure.innerText(), /scripts running in this page/i);
+
+    await page.evaluate(() => {
+      window.__zemCopiedShareLink = '';
+      Object.defineProperty(window, 'isSecureContext', { configurable: true, value: true });
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async value => { window.__zemCopiedShareLink = value; } }
+      });
+    });
+    await consent.check();
+    assert.equal(await copyLink.isEnabled(), true);
+    await copyLink.click();
+
+    const copied = await page.evaluate(() => window.__zemCopiedShareLink);
+    const url = new URL(copied);
+    assert.equal(url.searchParams.has('input'), false);
+    assert.equal(url.searchParams.has('value'), false);
+    assert.match(url.hash, /^#zt-calc=/);
+    const payload = JSON.parse(decodeURIComponent(url.hash.slice('#zt-calc='.length)));
+    assert.deepEqual(payload, { v: 1, m: 'count', i: '0.004560', t: '' });
+    assert.doesNotMatch(copied, /999/);
+    assert.equal(await page.locator('#shareLinkStatus').innerText().then(value => /copied/i.test(value)), true);
+    assert.doesNotMatch(await page.url(), /#zt-calc=/);
+  });
+
+  await check('Shared calculation link restores a valid Round setup without calculating it automatically', async () => {
+    const payload = { v: 1, m: 'round', i: '9.996', t: '3' };
+    const hash = '#zt-calc=' + encodeURIComponent(JSON.stringify(payload));
+    await page.goto('about:blank');
+    await page.goto(baseUrl + '/calculator/' + hash, { waitUntil: 'domcontentloaded' });
+
+    assert.equal(await page.locator('[data-mode="round"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#numberInput').inputValue(), '9.996');
+    assert.equal(await page.locator('#targetInput').inputValue(), '3');
+    assert.equal(await page.locator('#resultValue').innerText(), '—');
+    assert.equal(await page.locator('#copyResultBtn').isVisible(), false);
+    assert.equal(await page.locator('#shareResultBtn').isVisible(), false);
+    assert.match(await page.locator('#sharedCalculationNotice').innerText(), /has not been calculated/i);
+    assert.doesNotMatch(await page.url(), /#zt-calc=/);
+
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#decimalResultFormat').innerText(), '10.0');
+    assert.match(await page.locator('#resultCarryPrecisionNote').innerText(), /trailing zero is significant/i);
+  });
+
+  await check('Unsupported or malformed calculation-link payloads are rejected without changing calculator state', async () => {
+    const badPayload = { v: 1, m: 'batch', i: '0.004560', t: '' };
+    const hash = '#zt-calc=' + encodeURIComponent(JSON.stringify(badPayload));
+    await page.goto('about:blank');
+    await page.goto(baseUrl + '/calculator/' + hash, { waitUntil: 'domcontentloaded' });
+    assert.equal(await page.locator('[data-mode="count"]').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#numberInput').inputValue(), '');
+    assert.equal(await page.locator('#resultValue').innerText(), '—');
+    assert.match(await page.locator('#sharedCalculationNotice').innerText(), /invalid or unsupported/i);
+    assert.doesNotMatch(await page.url(), /#zt-calc=/);
+
+    await page.goto('about:blank');
+    await page.goto(baseUrl + '/calculator/#zt-calc=%E0%A4%A', { waitUntil: 'domcontentloaded' });
+    assert.equal(await page.locator('#numberInput').inputValue(), '');
+    assert.match(await page.locator('#sharedCalculationNotice').innerText(), /invalid or unsupported/i);
+  });
+
+  await check('Citation panel provides truthful publisher-based formats and copies the selected citation', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#sigfigCitationDetails > summary').click();
+    for (const id of ['apa', 'mla', 'chicago', 'bibtex', 'html']) {
+      assert.ok((await page.locator('#citation-' + id + '-output').innerText()).trim().length > 20);
+    }
+    const apa = await page.locator('#citation-apa-output').innerText();
+    assert.match(apa, /ZemTools/i);
+    assert.match(apa, /Significant Figures Calculator/i);
+    assert.match(apa, /Retrieved/i);
+    assert.match(apa, /zemtools\.com\/calculator/i);
+
+    await page.evaluate(() => {
+      window.__zemCopiedCitation = '';
+      Object.defineProperty(window, 'isSecureContext', { configurable: true, value: true });
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async value => { window.__zemCopiedCitation = value; } }
+      });
+    });
+    await page.locator('[data-citation-copy="apa"]').click();
+    assert.equal(await page.evaluate(() => window.__zemCopiedCitation), apa);
+    assert.match(await page.locator('#citationCopyStatus').innerText(), /APA citation copied/i);
+  });
+
+
+  await check('Report-problem dialog previews the exact draft and excludes calculator values by default', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#numberInput').fill('9.876');
+    await page.locator('#reportProblemBtn').click();
+    const dialog = page.locator('#reportProblemDialog');
+    await dialog.waitFor({ state: 'visible' });
+    assert.equal(await dialog.evaluate(el => el.open), true);
+    assert.equal(await page.locator('#includeReportInputs').isChecked(), false);
+    const preview = await page.locator('#reportProblemPreview').innerText();
+    assert.match(preview, /Tool: Significant Figures Calculator/);
+    assert.match(preview, /Page: .+\/calculator\//);
+    assert.match(preview, /Browser:/);
+    assert.match(preview, /No calculator input values are included/);
+    assert.doesNotMatch(preview, /9\.876/);
+    await page.locator('#cancelReportProblemBtn').click();
+    assert.equal(await dialog.evaluate(el => el.open), false);
+  });
+
+  await check('Report-problem input disclosure is explicit, optional and updates the visible draft preview', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#numberInput').fill('9.876');
+    await page.locator('#reportProblemBtn').click();
+    const checkbox = page.locator('#includeReportInputs');
+    const preview = page.locator('#reportProblemPreview');
+    await checkbox.check();
+    assert.match(await preview.innerText(), /Number: \[9\.876\]/);
+    await checkbox.uncheck();
+    assert.match(await preview.innerText(), /No calculator input values are included/);
+    assert.doesNotMatch(await preview.innerText(), /9\.876/);
+    await page.locator('#cancelReportProblemBtn').click();
+  });
+
+  await check('Report-problem flow never includes textarea contents, even after input opt-in', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('[data-mode="batch"]').click();
+    await page.locator('#batchInput').fill('DO-NOT-INCLUDE-THIS-TEXTAREA');
+    await page.locator('#reportProblemBtn').click();
+    await page.locator('#includeReportInputs').check();
+    const preview = await page.locator('#reportProblemPreview').innerText();
+    assert.doesNotMatch(preview, /DO-NOT-INCLUDE-THIS-TEXTAREA/);
+    assert.match(preview, /Textarea content is never collected/);
+    await page.locator('#cancelReportProblemBtn').click();
+  });
+
+  await check('Report-problem opens a public GitHub issue draft only after the separate final action', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#numberInput').fill('9.876');
+    await page.evaluate(() => {
+      window.__openedReportIssue = null;
+      window.open = (url, target, features) => {
+        window.__openedReportIssue = { url, target, features };
+        return null;
+      };
+    });
+    await page.locator('#reportProblemBtn').click();
+    assert.equal(await page.evaluate(() => window.__openedReportIssue), null);
+    await page.locator('#includeReportInputs').check();
+    assert.equal(await page.evaluate(() => window.__openedReportIssue), null);
+    await page.locator('#openReportProblemDraftBtn').click();
+    const opened = await page.evaluate(() => window.__openedReportIssue);
+    assert.ok(opened);
+    assert.equal(opened.target, '_blank');
+    const url = new URL(opened.url);
+    assert.equal(url.hostname, 'github.com');
+    assert.equal(url.pathname, '/saqibali49005-ship-it/utility-platform/issues/new');
+    assert.match(url.searchParams.get('title'), /Tool Bug.*Significant Figures Calculator/);
+    assert.match(url.searchParams.get('body'), /Number: \[9\.876\]/);
+    assert.doesNotMatch(url.searchParams.get('body'), /DO-NOT-INCLUDE-THIS-TEXTAREA/);
+    assert.equal(await page.locator('#reportProblemDialog').evaluate(el => el.open), false);
+  });
+
+  await check('Report-problem disclosure remains usable at 320px and closes with Escape', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.setViewportSize({ width: 320, height: 780 });
+    await page.locator('#reportProblemBtn').click();
+    const dialog = page.locator('#reportProblemDialog');
+    await dialog.waitFor({ state: 'visible' });
+    const geometry = await dialog.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return { width: rect.width, left: rect.left, right: rect.right, scrollWidth: el.scrollWidth, clientWidth: el.clientWidth };
+    });
+    assert.ok(geometry.width <= 320, 'Disclosure must fit within a 320px viewport');
+    assert.ok(geometry.left >= 0 && geometry.right <= 320, 'Disclosure must stay inside the viewport');
+    assert.ok(geometry.scrollWidth <= geometry.clientWidth, 'Disclosure must not create horizontal overflow');
+    await page.keyboard.press('Escape');
+    assert.equal(await dialog.evaluate(el => el.open), false);
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
+  await check('Embed panel provides a responsive branded iframe snippet and copies it', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#sigfigEmbedDetails > summary').click();
+    const code = await page.locator('#sigfigEmbedCodeOutput').innerText();
+    assert.match(code, /https:\/\/zemtools\.com\/calculator\/\?embed=1/);
+    assert.match(code, /title="Significant Figures Calculator by ZemTools"/);
+    assert.match(code, /width="100%"/);
+    assert.match(code, /loading="lazy"/);
+    assert.match(code, /allow="clipboard-write"/);
+
+    await page.evaluate(() => {
+      window.__zemCopiedEmbedCode = '';
+      Object.defineProperty(window, 'isSecureContext', { configurable: true, value: true });
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async value => { window.__zemCopiedEmbedCode = value; } }
+      });
+    });
+    await page.locator('#sigfigCopyEmbedCodeBtn').click();
+    assert.equal(await page.evaluate(() => window.__zemCopiedEmbedCode), code);
+    assert.match(await page.locator('#sigfigEmbedCopyStatus').innerText(), /embed code copied/i);
+  });
+
+  await check('Calculator runs in a compact, branded cross-origin iframe embed mode', async () => {
+    const parentUrl = baseUrl.replace('127.0.0.1', 'localhost') + '/calculator/';
+    await page.goto(parentUrl, { waitUntil: 'domcontentloaded' });
+    await page.evaluate(src => {
+      const frame = document.createElement('iframe');
+      frame.id = 'sigfigEmbedTestFrame';
+      frame.src = src;
+      frame.title = 'Significant Figures Calculator by ZemTools';
+      frame.allow = 'clipboard-write';
+      document.body.appendChild(frame);
+    }, baseUrl + '/calculator/?embed=1');
+
+    const embed = page.frameLocator('#sigfigEmbedTestFrame');
+    await embed.locator('#sigfigEmbedAttribution').waitFor({ state: 'visible' });
+    assert.equal(await embed.locator('html').evaluate(el => el.classList.contains('sigfig-embed-mode')), true);
+    assert.equal(await embed.locator('.site-header').isVisible(), false);
+    assert.equal(await embed.locator('.hero-shell').isVisible(), false);
+    assert.equal(await embed.locator('.sigfig-guide').isVisible(), false);
+    assert.equal(await embed.locator('.faq-card').isVisible(), false);
+    assert.equal(await embed.locator('.tool-card').isVisible(), true);
+    assert.equal(await embed.locator('.result-card').isVisible(), true);
+    assert.match(await embed.locator('#sigfigEmbedAttribution').innerText(), /Powered by ZemTools/i);
+
+    await embed.locator('#numberInput').fill('0.004560');
+    await embed.locator('#calculateBtn').click();
+    assert.equal(await embed.locator('#resultValue').innerText(), '4');
   });
 
 } finally {

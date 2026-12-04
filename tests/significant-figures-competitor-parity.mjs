@@ -2,17 +2,27 @@ import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const targets = [
-  { name: 'Omni Calculator', url: 'https://www.omnicalculator.com/math/sig-fig' },
-  { name: 'SigFigCalculator.com', url: 'https://www.sigfigscalculator.com/' },
-  { name: 'Pearson', url: 'https://www.pearson.com/channels/calculators/significant-figures-calculator' },
+  { id: 'omni', name: 'Omni Calculator', url: 'https://www.omnicalculator.com/math/sig-fig' },
+  { id: 'sigfigcalculator', name: 'SigFigCalculator.com', url: 'https://www.sigfigscalculator.com/' },
+  { id: 'pearson', name: 'Pearson', url: 'https://www.pearson.com/channels/calculators/significant-figures-calculator' },
 ];
+
+const requestedTarget = (process.env.COMPETITOR_TARGET || '').trim().toLowerCase();
+const selectedTargets = requestedTarget
+  ? targets.filter(target => target.id === requestedTarget || target.name.toLowerCase() === requestedTarget)
+  : targets;
+if (requestedTarget && selectedTargets.length !== 1) {
+  throw new Error(`Unknown COMPETITOR_TARGET "${requestedTarget}". Use one of: ${targets.map(target => target.id).join(', ')}.`);
+}
 
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const evidence = [];
 
 try {
-  for (const target of targets) {
+  for (const target of selectedTargets) {
     const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+    page.setDefaultTimeout(10000);
+    page.setDefaultNavigationTimeout(25000);
     const consoleErrors = [];
     const networkEvents = [];
     const networkEventTasks = [];
@@ -31,12 +41,27 @@ try {
       }
     });
     page.on('response', response => {
-      if (response.url().includes('sigfigscalculator.com')) {
+      const request = response.request();
+      const resourceType = request.resourceType();
+      const capturedResponseCount = networkEvents.filter(event => event.kind === 'response').length;
+      // Only inspect a bounded number of calculation requests. Static assets and
+      // long-lived responses must never hold the whole competitor scan open.
+      if (
+        response.url().includes('sigfigscalculator.com') &&
+        ['xhr', 'fetch'].includes(resourceType) &&
+        capturedResponseCount < 12
+      ) {
         networkEventTasks.push((async () => {
           let body = '';
-          try { body = (await response.text()).slice(0, 3500); } catch {}
+          try {
+            body = await Promise.race([
+              response.text().then(value => value.slice(0, 3500)),
+              new Promise(resolve => setTimeout(() => resolve('[response body capture timed out]'), 1200)),
+            ]);
+          } catch {}
           networkEvents.push({
             kind: 'response',
+            resourceType,
             status: response.status(),
             url: response.url(),
             body,
@@ -62,7 +87,7 @@ try {
     };
 
     try {
-      const response = await page.goto(target.url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+      const response = await page.goto(target.url, { waitUntil: 'domcontentloaded', timeout: 25000 });
       record.navigationStatus = response?.status() ?? null;
       await page.waitForTimeout(2500);
 
@@ -374,6 +399,36 @@ try {
           'round-negative-half-up-minus-1.25-to-2-sf', '-1.25', '2',
           '-1.3', /(?:Decimal notation:\s*-1[.]3|-1[.]3\s+Number of significant figures)/gi
         );
+        // SF-FUNC-01: observe advanced expression support on the live calculator.
+        // These are evidence fixtures, not requirements imposed on a competitor.
+        await runOmniFixture(
+          'expression-parentheses-precedence', '(12.13+1.72)*3.4', '',
+          '47', /(?:Decimal notation:\s*47(?:\s|$)|47\s+Number of significant figures)/gi
+        );
+        await runOmniFixture(
+          'expression-power-2.00^3', '2.00^3', '',
+          '8.00', /(?:Decimal notation:\s*8[.]00|8[.]00\s+Number of significant figures)/gi
+        );
+        await runOmniFixture(
+          'expression-common-log-log-2.00', 'log(2.00)', '',
+          '0.301', /0[.]301/gi
+        );
+        await runOmniFixture(
+          'expression-natural-log-ln-5.00', 'ln(5.00)', '',
+          '1.609', /1[.]609/gi
+        );
+        await runOmniFixture(
+          'expression-natural-exp-exp-1.20', 'exp(1.20)', '',
+          '3.3', /(?:Decimal notation:\s*3[.]3|3[.]3\s+Number of significant figures)/gi
+        );
+        await runOmniFixture(
+          'expression-common-antilog-2.00', 'antilog(2.00)', '',
+          '1.0e+2', /(?:1[.]0\s*[×x]\s*10|1[.]0e\+?2|1[.]0E\+?2)/gi
+        );
+        await runOmniFixture(
+          'expression-division-by-zero-error', '1/0', '',
+          'safe division-by-zero handling', /(division by zero|cannot divide|undefined|infinity|invalid|error)/gi
+        );
       } else if (target.name === 'SigFigCalculator.com') {
         const runSigFigFixture = async (name, input, selectedRadio, expected, matcher, expectedPrecision = {}) => {
           const item = { name, input, selectedRadio, expected, expectedPrecision, outcome: 'inconclusive' };
@@ -497,6 +552,115 @@ try {
           '-1.3', /(?:Answer:\\s*-1[.]3|-1[.]3)/gi,
           { significantFigures: 2, decimals: 1, scientificNotationSignificantFigures: 2 }
         );
+        // SF-FUNC-01: same advanced expression fixtures as the Omni branch.
+        // Unsupported competitor syntax is recorded as an observation, not a CI failure.
+        await runSigFigFixture(
+          'expression-parentheses-precedence', '(12.13+1.72)*3.4', null,
+          '47', /(?:Answer:\s*47(?:\s|$)|47\s+Significant Figures)/gi,
+          { significantFigures: 2, decimals: 0, scientificNotationSignificantFigures: 2 }
+        );
+        await runSigFigFixture(
+          'expression-power-2.00^3', '2.00^3', null,
+          '8.00', /(?:Answer:\s*8[.]00|8[.]00)/gi,
+          { significantFigures: 3, decimals: 2, scientificNotationSignificantFigures: 3 }
+        );
+        await runSigFigFixture(
+          'expression-common-log-log-2.00', 'log(2.00)', null,
+          '0.301', /(?:Answer:\s*0[.]301|0[.]301)/gi,
+          { significantFigures: 3, decimals: 3, scientificNotationSignificantFigures: 3 }
+        );
+// SigFigCalculator's stated log rule: input s.f. become output decimal places; ln(5.00) -> 1.609 (4 s.f., 3 decimals).
+        await runSigFigFixture(
+          'expression-natural-log-ln-5.00', 'ln(5.00)', null,
+          '1.609', /(?:Answer:\s*1[.]609|1[.]609)/gi,
+          { significantFigures: 4, decimals: 3, scientificNotationSignificantFigures: 4 }
+        );
+        await runSigFigFixture(
+          'expression-natural-exp-exp-1.20', 'exp(1.20)', null,
+          '3.3', /(?:Answer:\s*3[.]3|3[.]3)/gi,
+          { significantFigures: 2, decimals: 1, scientificNotationSignificantFigures: 2 }
+        );
+        await runSigFigFixture(
+          'expression-common-antilog-2.00', 'antilog(2.00)', null,
+          '1.0e+2', /(?:Answer:\s*1[.]0|1[.]0)/gi,
+          { significantFigures: 2, decimals: 1, scientificNotationSignificantFigures: 2 }
+        );
+        await runSigFigFixture(
+          'expression-exact-operand-extension', '18.0+exact(1.013)', null,
+          '19.0 if supported', /(?:Answer:\s*19[.]0|19[.]0)/gi
+        );
+        await runSigFigFixture(
+          'expression-log-zero-error', 'log(0)', null,
+          'safe positive-domain error handling', /(positive input|undefined|infinity|invalid|error)/gi
+        );
+        await runSigFigFixture(
+          'expression-division-by-zero-error', '1/0', null,
+          'safe division-by-zero error handling', /(division by zero|cannot divide|undefined|infinity|invalid|error)/gi
+        );
+
+        // Observe competitor result-history controls without changing consent preferences.
+        const historyProbe = {
+          name: 'result-history-controls-and-visibility',
+          outcome: 'inconclusive',
+          calculations: ['2.00+1.00', '5.0*2.0'],
+          controlCount: 0,
+          labelText: null,
+          checkedBefore: null,
+          checkedAfter: null,
+          resultRegionAfterToggle: null,
+          visibleHistoryCandidates: []
+        };
+        try {
+          for (const expression of historyProbe.calculations) {
+            await page.locator('#eq').fill(expression);
+            await page.locator('#sf').fill('');
+            await page.locator('.hg-button-enter:visible').click({ timeout: 5000 });
+            await page.waitForTimeout(900);
+          }
+          const historyControl = page.locator('#resultDivMsg input[name="showResults"]');
+          historyProbe.controlCount = await historyControl.count();
+          if (historyProbe.controlCount) {
+            const controlId = await historyControl.getAttribute('id');
+            historyProbe.labelText = controlId
+              ? await page.locator(`label[for="${controlId}"]`).innerText().catch(() => null)
+              : await historyControl.evaluate(el => el.parentElement?.innerText?.trim() || null);
+            historyProbe.checkedBefore = await historyControl.isChecked().catch(() => null);
+            await historyControl.check({ force: true });
+            await page.waitForTimeout(500);
+            historyProbe.checkedAfter = await historyControl.isChecked().catch(() => null);
+            historyProbe.resultRegionAfterToggle = (await page.locator('#resultDivMsg').innerText().catch(() => '')).slice(0, 1800);
+            historyProbe.visibleHistoryCandidates = await page.locator('#resultDivMsg, #resultDiv')
+              .locator('ol, ul, table, [id*="history" i], [class*="history" i]')
+              .evaluateAll(nodes => nodes.filter(node => {
+                const style = getComputedStyle(node);
+                const rect = node.getBoundingClientRect();
+                return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+              }).map(node => ({
+                tag: node.tagName.toLowerCase(),
+                id: node.id || null,
+                className: typeof node.className === 'string' ? node.className : null,
+                text: (node.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 500)
+              })));
+            historyProbe.historyItems = await page.locator('#resultDivMsg ol').evaluateAll(nodes => nodes.map((node, index) => ({
+              index,
+              text: (node.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 420),
+              interactiveDescendants: [...node.querySelectorAll('button,a,input,[role="button"],[onclick]')].map(control => ({
+                tag: control.tagName.toLowerCase(),
+                role: control.getAttribute('role'),
+                text: (control.innerText || control.getAttribute('aria-label') || '').replace(/\\s+/g, ' ').trim().slice(0, 120),
+                href: control.getAttribute('href'),
+                onclick: Boolean(control.getAttribute('onclick'))
+              })),
+              attributes: [...node.attributes].reduce((out, attribute) => { out[attribute.name] = attribute.value; return out; }, {})
+            })));
+            historyProbe.outcome = 'control-observed-and-toggled';
+          } else {
+            historyProbe.outcome = 'no-history-control-found-after-successful-calculations';
+          }
+        } catch (error) {
+          historyProbe.error = error?.message || String(error);
+        }
+        fixture.additionalFixtures.push(historyProbe);
       } else if (target.name === 'Pearson') {
         const oneTrustStillVisible = await page.evaluate(() => {
           const blockers = [...document.querySelectorAll(
@@ -631,9 +795,10 @@ try {
 await mkdir('competitor-evidence', { recursive: true });
 await writeFile('competitor-evidence/live-top3-dom.json', JSON.stringify({
   generatedAt: new Date().toISOString(),
-  note: 'Shared Count/Round/Multiply/Addition/Mixed plus standalone subtraction/division, ambiguous-versus-explicit notation and rounding-boundary fixtures. This is a partial evidence matrix, not full feature parity.',
+  selectedTarget: requestedTarget || 'all',
+  note: 'Shared Count/Round/Multiply/Addition/Mixed plus standalone subtraction/division, ambiguous-versus-explicit notation, rounding-boundary and advanced expression-function observations (parentheses, powers, logarithms and error handling). This is a partial evidence matrix, not full feature parity.',
   evidence,
 }, null, 2));
 
 const loaded = evidence.filter(item => item.outcome === 'loaded').length;
-console.log(`Competitor DOM discovery: ${loaded}/${targets.length} pages loaded. The JSON report records exact blockers for pages that did not load.`);
+console.log(`Competitor DOM discovery: ${loaded}/${selectedTargets.length} selected page(s) loaded. The JSON report records exact blockers for pages that did not load.`);
