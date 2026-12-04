@@ -5,6 +5,7 @@ on:
     branches:
       - "feature/sigfig-share-result-privacy-2026-12-03"
       - "audit/sigfig-top3-live-fixtures-2026-12-03"
+      - "feature/sigfig-omni-share-cite-2026-12-04"
     paths:
       - "calculator/index.html"
       - "significant-figures-engine.js"
