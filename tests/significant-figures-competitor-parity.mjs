@@ -641,6 +641,18 @@ try {
                 className: typeof node.className === 'string' ? node.className : null,
                 text: (node.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 500)
               })));
+            historyProbe.historyItems = await page.locator('#resultDivMsg ol').evaluateAll(nodes => nodes.map((node, index) => ({
+              index,
+              text: (node.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 420),
+              interactiveDescendants: [...node.querySelectorAll('button,a,input,[role="button"],[onclick]')].map(control => ({
+                tag: control.tagName.toLowerCase(),
+                role: control.getAttribute('role'),
+                text: (control.innerText || control.getAttribute('aria-label') || '').replace(/\\s+/g, ' ').trim().slice(0, 120),
+                href: control.getAttribute('href'),
+                onclick: Boolean(control.getAttribute('onclick'))
+              })),
+              attributes: [...node.attributes].reduce((out, attribute) => { out[attribute.name] = attribute.value; return out; }, {})
+            })));
             historyProbe.outcome = 'control-observed-and-toggled';
           } else {
             historyProbe.outcome = 'no-history-control-found-after-successful-calculations';
