@@ -597,6 +597,58 @@ try {
           'expression-division-by-zero-error', '1/0', null,
           'safe division-by-zero error handling', /(division by zero|cannot divide|undefined|infinity|invalid|error)/gi
         );
+
+        // Observe competitor result-history controls without changing consent preferences.
+        const historyProbe = {
+          name: 'result-history-controls-and-visibility',
+          outcome: 'inconclusive',
+          calculations: ['2.00+1.00', '5.0*2.0'],
+          controlCount: 0,
+          labelText: null,
+          checkedBefore: null,
+          checkedAfter: null,
+          resultRegionAfterToggle: null,
+          visibleHistoryCandidates: []
+        };
+        try {
+          for (const expression of historyProbe.calculations) {
+            await page.locator('#eq').fill(expression);
+            await page.locator('#sf').fill('');
+            await page.locator('.hg-button-enter:visible').click({ timeout: 5000 });
+            await page.waitForTimeout(900);
+          }
+          const historyControl = page.locator('#resultDivMsg input[name="showResults"]');
+          historyProbe.controlCount = await historyControl.count();
+          if (historyProbe.controlCount) {
+            const controlId = await historyControl.getAttribute('id');
+            historyProbe.labelText = controlId
+              ? await page.locator(`label[for="${controlId}"]`).innerText().catch(() => null)
+              : await historyControl.evaluate(el => el.parentElement?.innerText?.trim() || null);
+            historyProbe.checkedBefore = await historyControl.isChecked().catch(() => null);
+            await historyControl.check({ force: true });
+            await page.waitForTimeout(500);
+            historyProbe.checkedAfter = await historyControl.isChecked().catch(() => null);
+            historyProbe.resultRegionAfterToggle = (await page.locator('#resultDivMsg').innerText().catch(() => '')).slice(0, 1800);
+            historyProbe.visibleHistoryCandidates = await page.locator('#resultDivMsg, #resultDiv')
+              .locator('ol, ul, table, [id*="history" i], [class*="history" i]')
+              .evaluateAll(nodes => nodes.filter(node => {
+                const style = getComputedStyle(node);
+                const rect = node.getBoundingClientRect();
+                return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+              }).map(node => ({
+                tag: node.tagName.toLowerCase(),
+                id: node.id || null,
+                className: typeof node.className === 'string' ? node.className : null,
+                text: (node.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 500)
+              })));
+            historyProbe.outcome = 'control-observed-and-toggled';
+          } else {
+            historyProbe.outcome = 'no-history-control-found-after-successful-calculations';
+          }
+        } catch (error) {
+          historyProbe.error = error?.message || String(error);
+        }
+        fixture.additionalFixtures.push(historyProbe);
       } else if (target.name === 'Pearson') {
         const oneTrustStillVisible = await page.evaluate(() => {
           const blockers = [...document.querySelectorAll(
