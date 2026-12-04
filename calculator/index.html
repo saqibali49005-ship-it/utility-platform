@@ -195,6 +195,35 @@ html.sigfig-embed-mode body.sigfig-tool .layout>.result-card{min-width:0;margin:
 .sigfig-learning-options-note{margin:8px 0 0;font-size:11px;line-height:1.5;color:#64748b}
 @media(max-width:480px){.sigfig-learning-options-grid{flex-direction:column;gap:8px}}
 </style>
+<style id="sigfig-practice-style">
+.sigfig-practice{margin:18px 0}
+.sigfig-practice-intro{margin:0 0 12px;color:#475569;font-size:13px;line-height:1.6}
+.sigfig-practice-panel,.sigfig-practice-complete{margin-top:14px;padding:14px;border:1px solid #dbe3ed;border-radius:12px;background:#f8fafc}
+.sigfig-practice-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sigfig-practice-progress-text,.sigfig-practice-score{font-size:12px;font-weight:800;color:#334155}
+.sigfig-practice progress{display:block;width:100%;height:8px;margin:0 0 14px;accent-color:#2563eb}
+.sigfig-practice-prompt{margin:8px 0 12px;font-size:16px;line-height:1.5;font-weight:800;color:#152238}
+.sigfig-practice-prompt:focus{outline:none}
+.sigfig-practice-options{display:grid;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.sigfig-practice-options legend{padding:0 0 8px;font-size:12px;font-weight:800;color:#475569}
+.sigfig-practice-option{display:flex;align-items:flex-start;gap:9px;width:100%;padding:10px 11px;border:1px solid #dbe3ed;border-radius:9px;background:#fff;color:#24364b;font-size:13px;line-height:1.5;cursor:pointer;box-sizing:border-box}
+.sigfig-practice-option input{flex:0 0 auto;width:16px;height:16px;margin:2px 0 0;accent-color:#2563eb}
+.sigfig-practice-option:focus-within{outline:3px solid rgba(37,99,235,.3);outline-offset:2px}
+.sigfig-practice-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sigfig-practice-feedback{margin:12px 0 0;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#24364b;font-size:13px;line-height:1.6}
+.sigfig-practice-feedback[data-outcome="correct"]{border-color:#86c99a}
+.sigfig-practice-feedback[data-outcome="incorrect"]{border-color:#e0a0a0}
+.sigfig-practice-complete h3{margin:0 0 8px;font-size:17px}
+.sigfig-practice-final-score{font-size:22px;font-weight:900;color:#152238}
+.sigfig-practice-summary{margin:8px 0 0;color:#475569;font-size:13px;line-height:1.6}
+.sigfig-practice button[hidden],.sigfig-practice [hidden]{display:none!important}
+@media(max-width:480px){
+ .sigfig-practice-panel,.sigfig-practice-complete{padding:11px}
+ .sigfig-practice-prompt{font-size:15px}
+ .sigfig-practice-actions{display:grid;grid-template-columns:1fr}
+ .sigfig-practice-actions button{width:100%}
+}
+</style>
 </head>
 <body class="tool-page sigfig-tool">
 <a class="skip-link" href="#main-content">Skip to calculator</a>
@@ -353,6 +382,35 @@ html.sigfig-embed-mode body.sigfig-tool .layout>.result-card{min-width:0;margin:
 </nav>
 <section class="support-grid"><article class="card"><h2 id="sigfig-definition">What are Significant Figures?</h2><p>Significant figures are the digits in a number that communicate meaningful measurement precision. They help show how precisely a value is known.</p></article><article class="card"><h2>Rules Summary</h2><ul><li>For addition and subtraction, round to the least precise decimal place.</li><li>For multiplication and division, round to the fewest significant figures.</li><li>Non-zero digits and interior zeros are significant.</li><li>Leading zeros are not significant.</li><li>Trailing decimal zeros are significant; whole-number trailing zeros can be ambiguous without notation.</li></ul></article><article class="card"><h2>Examples</h2><p class="sigfig-summary">Select an example to load it into the calculator and calculate it.</p><div class="examples"><button class="example example-button" type="button" data-worked-mode="count" data-worked-expression="0.004500" aria-label="Try count example: 0.004500 has four significant figures">0.004500 — Count (4 s.f.)</button><button class="example example-button" type="button" data-worked-mode="count" data-worked-expression="1200" aria-label="Try ambiguous trailing-zero example: 1200 requires precision clarification">1,200 — Ambiguous trailing zeros</button><button class="example example-button" type="button" data-worked-mode="count" data-worked-expression="1.200e3" aria-label="Try explicit scientific-notation example: 1.200e3 has four significant figures">1.200e3 — Explicit precision (4 s.f.)</button><button class="example example-button" type="button" data-worked-mode="round" data-worked-expression="3.14159" data-worked-target="3" aria-label="Try rounding example: round 3.14159 to three significant figures">Round 3.14159 to 3 s.f. — 3.14</button><button class="example example-button" type="button" data-worked-mode="add" data-worked-expression="12.3 + 4.56" aria-label="Try addition example: 12.3 plus 4.56">12.3 + 4.56 = 16.9&nbsp; (3 s.f.)</button><button class="example example-button" type="button" data-worked-mode="multiply" data-worked-expression="5.2 × 3.1" aria-label="Try multiplication example: 5.2 times 3.1">5.2 × 3.1 = 16&nbsp; (2 s.f.)</button><button class="example example-button" type="button" data-worked-mode="multiply" data-worked-expression="100.0 ÷ 3.00" aria-label="Try division example: 100.0 divided by 3.00">100.0 ÷ 3.00 = 33.3&nbsp; (3 s.f.)</button><button class="example example-button" type="button" data-worked-mode="multiply" data-worked-expression="0.00450 × 2.0" aria-label="Try multiplication example: 0.00450 times 2.0">0.00450 × 2.0 = 0.0090&nbsp; (2 s.f.)</button></div></article></section>
 
+<section id="sigfigPractice" class="card sigfig-practice" aria-labelledby="sigfigPracticeTitle">
+ <h2 id="sigfigPracticeTitle">Practice significant figures</h2>
+ <p id="sigfigPracticeIntro" class="sigfig-practice-intro">Try seven original questions across counting, rounding, arithmetic, ambiguous precision and exact values. Check each answer to get a short explanation. Your score stays in this page session only.</p>
+ <button id="sigfigPracticeStartBtn" class="primary" type="button">Start practice</button>
+ <div id="sigfigPracticePanel" class="sigfig-practice-panel" hidden>
+  <div class="sigfig-practice-meta">
+   <span id="sigfigPracticeProgress" class="sigfig-practice-progress-text">Question 1 of 7</span>
+   <span id="sigfigPracticeScore" class="sigfig-practice-score">Score: 0/0</span>
+  </div>
+  <progress id="sigfigPracticeProgressBar" max="7" value="1" aria-label="Practice progress"></progress>
+  <h3 id="sigfigPracticePrompt" class="sigfig-practice-prompt" tabindex="-1"></h3>
+  <fieldset id="sigfigPracticeOptions" class="sigfig-practice-options">
+   <legend>Choose one answer</legend>
+  </fieldset>
+  <p id="sigfigPracticeFeedback" class="sigfig-practice-feedback" role="status" aria-live="polite" hidden></p>
+  <div class="sigfig-practice-actions">
+   <button id="sigfigPracticeCheckBtn" class="primary" type="button" disabled>Check answer</button>
+   <button id="sigfigPracticeNextBtn" class="secondary" type="button" hidden>Next question</button>
+  </div>
+ </div>
+ <div id="sigfigPracticeComplete" class="sigfig-practice-complete" hidden>
+  <h3 id="sigfigPracticeCompleteTitle" tabindex="-1">Practice complete</h3>
+  <p id="sigfigPracticeFinalScore" class="sigfig-practice-final-score">0/7</p>
+  <p id="sigfigPracticeSummary" class="sigfig-practice-summary"></p>
+  <div class="sigfig-practice-actions">
+   <button id="sigfigPracticeRestartBtn" class="primary" type="button">Try again</button>
+  </div>
+ </div>
+</section>
 
 <section class="card sigfig-guide">
 <h2 id="sigfig-guide">How to Use a Significant Figures Calculator</h2>
@@ -1240,6 +1298,120 @@ if(document.body.classList.contains('tool-page')&&!document.getElementById('repo
  });
  document.body.appendChild(btn);
 }
+})();
+</script>
+
+<script id="sigfig-practice-script">
+(() => {
+ const start=document.getElementById('sigfigPracticeStartBtn');
+ const panel=document.getElementById('sigfigPracticePanel');
+ if(!start||!panel)return;
+
+ const questions=[
+  {prompt:'How many significant figures are in 0.006070?',options:['3 significant figures','4 significant figures','5 significant figures','The count is ambiguous'],answer:1,explanation:'The leading zeros only locate the decimal point. The digits 6, 0, 7 and the final decimal zero are significant, so the count is four.'},
+  {prompt:'Round 0.00045876 to 2 significant figures.',options:['0.00045','0.00046','0.000458','0.0005'],answer:1,explanation:'Keep 4 and 5 as the first two significant digits. The next digit is 8, so the 5 rounds up to 6.'},
+  {prompt:'How should 6.28 + 0.4 be reported?',options:['6.68','6.7','6.6','7.0'],answer:1,explanation:'Addition uses the least precise decimal place. The input 0.4 is precise to one decimal place, so 6.68 is reported as 6.7.'},
+  {prompt:'How should 3.20 × 2.5 be reported?',options:['8.00','8.0','8.000','7.5'],answer:1,explanation:'Multiplication uses the fewest significant figures. The input 2.5 has two significant figures, so 8.00 is reported as 8.0.'},
+  {prompt:'What can you conclude from “1500” when no decimal point or scientific notation is given?',options:['It definitely has 2 significant figures','It definitely has 4 significant figures','It definitely has 1 significant figure','Its precision is ambiguous; ask for notation'],answer:3,explanation:'Trailing zeros in a whole number without a decimal point are ambiguous. Scientific notation such as 1.5 × 10^3 or 1.500 × 10^3 makes the intended precision clear.'},
+  {prompt:'How should log(3.00) be reported using the significant-figure rule?',options:['0.48','0.477','0.4771','0.47712'],answer:1,explanation:'For a common logarithm, the decimal places in the result equal the significant figures in the positive input. 3.00 has three significant figures, so report 0.477.'},
+  {prompt:'How should 2.50 × exact(3) be reported?',options:['7.5','7.50','7.500','Review required'],answer:1,explanation:'The counted value marked exact does not limit precision. The measured input 2.50 has three significant figures, so the result is 7.50.'}
+ ];
+ const intro=document.getElementById('sigfigPracticeIntro');
+ const progress=document.getElementById('sigfigPracticeProgress');
+ const progressBar=document.getElementById('sigfigPracticeProgressBar');
+ const scoreLabel=document.getElementById('sigfigPracticeScore');
+ const prompt=document.getElementById('sigfigPracticePrompt');
+ const options=document.getElementById('sigfigPracticeOptions');
+ const feedback=document.getElementById('sigfigPracticeFeedback');
+ const check=document.getElementById('sigfigPracticeCheckBtn');
+ const next=document.getElementById('sigfigPracticeNextBtn');
+ const complete=document.getElementById('sigfigPracticeComplete');
+ const finalScore=document.getElementById('sigfigPracticeFinalScore');
+ const summary=document.getElementById('sigfigPracticeSummary');
+ const restart=document.getElementById('sigfigPracticeRestartBtn');
+ let questionIndex=0;
+ let score=0;
+ let answered=false;
+
+ function updateScore(){
+  scoreLabel.textContent='Score: '+score+'/'+(questionIndex+(answered?1:0));
+ }
+ function renderQuestion(){
+  const question=questions[questionIndex];
+  answered=false;
+  progress.textContent='Question '+(questionIndex+1)+' of '+questions.length;
+  progressBar.value=questionIndex+1;
+  scoreLabel.textContent='Score: '+score+'/'+questionIndex;
+  prompt.textContent=question.prompt;
+  options.querySelectorAll('label.sigfig-practice-option').forEach(label=>label.remove());
+  question.options.forEach((option,index)=>{
+   const id='sigfigPracticeChoice-'+questionIndex+'-'+index;
+   const input=document.createElement('input');
+   input.type='radio';
+   input.name='sigfigPracticeAnswer';
+   input.value=String(index);
+   input.id=id;
+   const label=document.createElement('label');
+   label.className='sigfig-practice-option';
+   label.htmlFor=id;
+   const text=document.createElement('span');
+   text.textContent=option;
+   label.append(input,text);
+   options.appendChild(label);
+   input.addEventListener('change',()=>{if(!answered)check.disabled=false;});
+  });
+  check.disabled=true;
+  next.hidden=true;
+  next.textContent=questionIndex===questions.length-1?'See results':'Next question';
+  feedback.textContent='';
+  feedback.hidden=true;
+  feedback.removeAttribute('data-outcome');
+  prompt.focus();
+ }
+ function startPractice(){
+  questionIndex=0;
+  score=0;
+  complete.hidden=true;
+  start.hidden=true;
+  intro.hidden=true;
+  panel.hidden=false;
+  renderQuestion();
+ }
+ function checkAnswer(){
+  if(answered)return;
+  const selected=options.querySelector('input[name="sigfigPracticeAnswer"]:checked');
+  if(!selected)return;
+  const question=questions[questionIndex];
+  const isCorrect=Number(selected.value)===question.answer;
+  if(isCorrect)score+=1;
+  answered=true;
+  options.querySelectorAll('input[name="sigfigPracticeAnswer"]').forEach(input=>{input.disabled=true;});
+  feedback.dataset.outcome=isCorrect?'correct':'incorrect';
+  feedback.textContent=isCorrect
+   ?'Correct. '+question.explanation
+   :'Not quite. Correct answer: '+question.options[question.answer]+'. '+question.explanation;
+  feedback.hidden=false;
+  check.disabled=true;
+  next.hidden=false;
+  updateScore();
+ }
+ function advance(){
+  if(!answered)return;
+  if(questionIndex<questions.length-1){
+   questionIndex+=1;
+   renderQuestion();
+   return;
+  }
+  panel.hidden=true;
+  complete.hidden=false;
+  finalScore.textContent=score+'/'+questions.length;
+  summary.textContent='You got '+score+' of '+questions.length+' correct. Your answers and score were kept only for this page session.';
+  document.getElementById('sigfigPracticeCompleteTitle').focus();
+ }
+ start.addEventListener('click',startPractice);
+ check.addEventListener('click',checkAnswer);
+ next.addEventListener('click',advance);
+ restart.addEventListener('click',startPractice);
 })();
 </script>
 
