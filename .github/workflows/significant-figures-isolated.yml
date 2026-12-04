@@ -29,6 +29,7 @@ on:
       - "tests/significant-figures-engine.test.mjs"
       - "tests/significant-figures.browser.mjs"
       - "tests/significant-figures-visual-embed-evidence.mjs"
+      - "tests/significant-figures-competitor-parity.mjs"
       - "vendor/decimal-10.6.0.js"
       - "vendor/DECIMAL-JS-LICENSE.txt"
       - ".github/workflows/significant-figures-isolated.yml"
