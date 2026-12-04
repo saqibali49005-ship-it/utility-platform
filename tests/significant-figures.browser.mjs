@@ -192,7 +192,7 @@ try {
   await check('Measurement-precision example distinguishes written digits from instrument-supported precision', async () => {
     const section = page.locator('#sigfig-measurement-example');
     assert.equal(await section.count(), 1);
-    const lesson = (await section.innerText()).replace(/\\s+/g, ' ');
+    const lesson = (await section.innerText()).replace(/\s+/g, ' ');
     assert.match(lesson, /nearest 0[.]1 cm/i);
     assert.match(lesson, /12[.]5 cm.*3 significant figures/i);
     assert.match(lesson, /12[.]51 cm.*4 significant figures/i);
