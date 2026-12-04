@@ -1308,7 +1308,7 @@ if(document.body.classList.contains('tool-page')&&!document.getElementById('repo
  if(!start||!panel)return;
 
  const questions=[
-  {prompt:'How many significant figures are in 0.006070?',options:['3 significant figures','4 significant figures','5 significant figures','The count is ambiguous'],answer:1,explanation:'The leading zeros only locate the decimal point. The digits 6, 0, 7 and the final decimal zero are significant, so the count is four.'},
+  {prompt:'How many significant figures are in 0.006070?',options:['3 significant figures','4 significant figures','5 significant figures','The count is ambiguous'],answer:1,explanation:'The leading zeros only locate the decimal point. The digits 6, 0, 7 and the final decimal zero are significant, so 0.006070 has 4 significant figures.'},
   {prompt:'Round 0.00045876 to 2 significant figures.',options:['0.00045','0.00046','0.000458','0.0005'],answer:1,explanation:'Keep 4 and 5 as the first two significant digits. The next digit is 8, so the 5 rounds up to 6.'},
   {prompt:'How should 6.28 + 0.4 be reported?',options:['6.68','6.7','6.6','7.0'],answer:1,explanation:'Addition uses the least precise decimal place. The input 0.4 is precise to one decimal place, so 6.68 is reported as 6.7.'},
   {prompt:'How should 3.20 × 2.5 be reported?',options:['8.00','8.0','8.000','7.5'],answer:1,explanation:'Multiplication uses the fewest significant figures. The input 2.5 has two significant figures, so 8.00 is reported as 8.0.'},
