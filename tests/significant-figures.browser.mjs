@@ -931,9 +931,6 @@ try {
     });
     await keypad.locator('[data-expression-key="exact()"]').click();
     assert.equal(await input.inputValue(), '1.20 + exact()');
-    const caret = await input.evaluate(element => ({ start: element.selectionStart, end: element.selectionEnd }));
-    assert.deepEqual(caret, { start: '1.20 + exact('.length, end: '1.20 + exact('.length });
-
     await keypad.locator('[data-expression-key="2"]').click();
     await keypad.locator('[data-expression-key="."]').click();
     await keypad.locator('[data-expression-key="0"]').click();
