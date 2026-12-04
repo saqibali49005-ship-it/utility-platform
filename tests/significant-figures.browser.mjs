@@ -767,19 +767,32 @@ try {
   await check('Practice mode restart resets question, score and feedback', async () => {
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.locator('#sigfigPracticeStartBtn').click();
+
     await page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"][value="1"]').check();
     await page.locator('#sigfigPracticeCheckBtn').click();
     await page.locator('#sigfigPracticeNextBtn').click();
+
     await page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"][value="0"]').check();
     await page.locator('#sigfigPracticeCheckBtn').click();
     assert.equal(await page.locator('#sigfigPracticeScore').innerText(), 'Score: 1/2');
+    await page.locator('#sigfigPracticeNextBtn').click();
 
+    for (const answer of [1, 1, 3, 1, 1]) {
+      await page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"][value="' + answer + '"]').check();
+      await page.locator('#sigfigPracticeCheckBtn').click();
+      await page.locator('#sigfigPracticeNextBtn').click();
+    }
+
+    assert.equal(await page.locator('#sigfigPracticeComplete').isVisible(), true);
+    assert.equal(await page.locator('#sigfigPracticeFinalScore').innerText(), '6/7');
     await page.locator('#sigfigPracticeRestartBtn').click();
+
     assert.equal(await page.locator('#sigfigPracticePanel').isVisible(), true);
     assert.equal(await page.locator('#sigfigPracticeComplete').isVisible(), false);
     assert.equal(await page.locator('#sigfigPracticeProgress').innerText(), 'Question 1 of 7');
     assert.equal(await page.locator('#sigfigPracticeScore').innerText(), 'Score: 0/0');
     assert.equal(await page.locator('#sigfigPracticeFeedback').innerText(), '');
+    assert.equal(await page.locator('#sigfigPracticeOptions input:checked').count(), 0);
   });
 
   await check('Practice mode uses keyboard-operable native choices and announces feedback', async () => {
