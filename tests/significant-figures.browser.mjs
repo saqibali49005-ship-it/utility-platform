@@ -698,6 +698,120 @@ try {
     await page.setViewportSize({ width: 1365, height: 900 });
   });
 
+  await check('Practice mode is separate from worked examples and starts with a seven-question set', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    assert.equal(await page.locator('#sigfigPractice').isVisible(), true);
+    assert.equal(await page.locator('.support-grid .example-button').count(), 8);
+    assert.equal(await page.locator('#sigfigPracticeStartBtn').isVisible(), true);
+    assert.equal(await page.locator('#sigfigPracticePanel').isVisible(), false);
+
+    await page.locator('#sigfigPracticeStartBtn').click();
+    assert.equal(await page.locator('#sigfigPracticePanel').isVisible(), true);
+    assert.equal(await page.locator('#sigfigPracticeProgress').innerText(), 'Question 1 of 7');
+    assert.match(await page.locator('#sigfigPracticePrompt').innerText(), /0\.006070/);
+    assert.equal(await page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"]').count(), 4);
+    assert.equal(await page.locator('#sigfigPracticeCheckBtn').isDisabled(), true);
+    assert.equal(await page.locator('#sigfigPracticeFeedback').innerText(), '');
+  });
+
+  await check('Practice mode checks a correct answer and increments the session score once', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#sigfigPracticeStartBtn').click();
+    await page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"][value="1"]').check();
+    assert.equal(await page.locator('#sigfigPracticeCheckBtn').isEnabled(), true);
+    await page.locator('#sigfigPracticeCheckBtn').click();
+
+    assert.match(await page.locator('#sigfigPracticeFeedback').innerText(), /Correct/i);
+    assert.match(await page.locator('#sigfigPracticeFeedback').innerText(), /4 significant figures/i);
+    assert.equal(await page.locator('#sigfigPracticeScore').innerText(), 'Score: 1/1');
+    assert.equal(await page.locator('#sigfigPracticeOptions input:checked').isDisabled(), true);
+    assert.equal(await page.locator('#sigfigPracticeNextBtn').isVisible(), true);
+    assert.equal(await page.locator('#sigfigPracticeCheckBtn').isDisabled(), true);
+  });
+
+  await check('Practice mode explains an incorrect answer without awarding a point', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#sigfigPracticeStartBtn').click();
+    await page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"][value="0"]').check();
+    await page.locator('#sigfigPracticeCheckBtn').click();
+
+    const feedback = await page.locator('#sigfigPracticeFeedback').innerText();
+    assert.match(feedback, /Not quite|Incorrect/i);
+    assert.match(feedback, /Correct answer: 4 significant figures/i);
+    assert.match(feedback, /leading zeros/i);
+    assert.equal(await page.locator('#sigfigPracticeScore').innerText(), 'Score: 0/1');
+  });
+
+  await check('Practice mode advances through all seven original topics and shows the final score', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#sigfigPracticeStartBtn').click();
+    const correctOptions = [1, 1, 1, 1, 3, 1, 1];
+
+    for (let index = 0; index < correctOptions.length; index++) {
+      await page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"]').nth(correctOptions[index]).check();
+      await page.locator('#sigfigPracticeCheckBtn').click();
+      assert.match(await page.locator('#sigfigPracticeFeedback').innerText(), /Correct/i);
+      if (index < correctOptions.length - 1) {
+        await page.locator('#sigfigPracticeNextBtn').click();
+        assert.equal(await page.locator('#sigfigPracticeProgress').innerText(), 'Question ' + (index + 2) + ' of 7');
+      }
+    }
+
+    assert.equal(await page.locator('#sigfigPracticeNextBtn').innerText(), 'See results');
+    await page.locator('#sigfigPracticeNextBtn').click();
+    assert.equal(await page.locator('#sigfigPracticeComplete').isVisible(), true);
+    assert.equal(await page.locator('#sigfigPracticeFinalScore').innerText(), '7/7');
+    assert.match(await page.locator('#sigfigPracticeSummary').innerText(), /7 of 7/i);
+  });
+
+  await check('Practice mode restart resets question, score and feedback', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#sigfigPracticeStartBtn').click();
+    await page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"][value="1"]').check();
+    await page.locator('#sigfigPracticeCheckBtn').click();
+    await page.locator('#sigfigPracticeNextBtn').click();
+    await page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"][value="0"]').check();
+    await page.locator('#sigfigPracticeCheckBtn').click();
+    assert.equal(await page.locator('#sigfigPracticeScore').innerText(), 'Score: 1/2');
+
+    await page.locator('#sigfigPracticeRestartBtn').click();
+    assert.equal(await page.locator('#sigfigPracticePanel').isVisible(), true);
+    assert.equal(await page.locator('#sigfigPracticeComplete').isVisible(), false);
+    assert.equal(await page.locator('#sigfigPracticeProgress').innerText(), 'Question 1 of 7');
+    assert.equal(await page.locator('#sigfigPracticeScore').innerText(), 'Score: 0/0');
+    assert.equal(await page.locator('#sigfigPracticeFeedback').innerText(), '');
+  });
+
+  await check('Practice mode uses keyboard-operable native choices and announces feedback', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    const start = page.locator('#sigfigPracticeStartBtn');
+    await start.focus();
+    await page.keyboard.press('Enter');
+    const firstChoice = page.locator('#sigfigPracticeOptions input[name="sigfigPracticeAnswer"]').nth(1);
+    await firstChoice.focus();
+    await page.keyboard.press('Space');
+    await page.locator('#sigfigPracticeCheckBtn').focus();
+    await page.keyboard.press('Enter');
+
+    assert.match(await page.locator('#sigfigPracticeFeedback').getAttribute('aria-live'), /polite/i);
+    assert.match(await page.locator('#sigfigPracticeFeedback').innerText(), /Correct/i);
+    assert.equal(await page.locator('#sigfigPracticeNextBtn').isVisible(), true);
+  });
+
+  await check('Practice mode fits a 320px screen and leaves the calculator usable', async () => {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.locator('#sigfigPracticeStartBtn').click();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    assert.equal(overflow, false);
+
+    await page.locator('#numberInput').fill('0.004500');
+    await page.locator('#calculateBtn').click();
+    assert.equal(await page.locator('#resultValue').innerText(), '4');
+    assert.equal(await page.locator('#digitBreakdown').isVisible(), true);
+    await page.setViewportSize({ width: 1365, height: 900 });
+  });
+
   await check('Learning options let users hide and restore the digit-by-digit visual', async () => {
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.locator('#numberInput').fill('1.200e3');
