@@ -1286,8 +1286,7 @@ document.querySelectorAll('[data-worked-mode][data-worked-expression]').forEach(
    expressionInput.setRangeText(token,start,end,'end');
    const closingParenthesis=token.indexOf(')');
    const caret=closingParenthesis>=0?start+closingParenthesis:start+token.length;
-   expressionInput.focus();
-   expressionInput.setSelectionRange(caret,caret);
+      expressionInput.setSelectionRange(caret,caret);
    rememberExpressionSelection();
    expressionInput.dispatchEvent(new Event('input',{bubbles:true}));
   }));
@@ -1300,8 +1299,7 @@ document.querySelectorAll('[data-worked-mode][data-worked-expression]').forEach(
    else if(action==='backspace'&&start===end)start=Math.max(0,start-1);
    else if(action!=='backspace')return;
    expressionInput.setRangeText('',start,end,'end');
-   expressionInput.focus();
-   expressionInput.setSelectionRange(start,start);
+      expressionInput.setSelectionRange(start,start);
    rememberExpressionSelection();
    expressionInput.dispatchEvent(new Event('input',{bubbles:true}));
   }));
