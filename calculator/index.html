@@ -120,7 +120,7 @@
 .sigfig-contents a{display:flex;min-height:42px;box-sizing:border-box;align-items:center;padding:9px 11px;border:1px solid #dbe3ed;border-radius:9px;background:#f8fafc;color:#0b2f66;font-size:13px;font-weight:700;line-height:1.35;text-decoration:none;overflow-wrap:anywhere}
 .sigfig-contents a:hover{background:#eef5ff;border-color:#9bbce2;text-decoration:underline}
 .sigfig-contents a:focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:2px}
-#sigfig-definition,#sigfig-guide,#sigfig-rules,#sigfig-expression-precision,#sigfig-sources,#sigfig-method,#sigfig-faq{scroll-margin-top:88px}
+#sigfig-definition,#sigfig-guide,#sigfig-rules,#sigfig-measurement-context,#sigfig-expression-precision,#sigfig-sources,#sigfig-method,#sigfig-faq{scroll-margin-top:88px}
 @media(max-width:680px){.sigfig-contents ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.sigfig-contents{padding:13px}.sigfig-contents ul{grid-template-columns:1fr}.sigfig-contents a{min-height:40px}}
 </style>
@@ -467,6 +467,7 @@ html.sigfig-embed-mode body.sigfig-tool .layout>.result-card{min-width:0;margin:
   <button class="example example-button" type="button" data-worked-mode="count" data-worked-expression="12.51" data-measurement-example="12.51" aria-label="Count 12.51 centimetres as written: four significant figures">12.51 cm — 4 significant figures</button>
  </div>
  <p class="sigfig-precision-note">The second value has an extra written digit, but that does not make the measurement more accurate. Its validity depends on the resolution and uncertainty of the measurement method.</p>
+ <p class="sigfig-precision-note">NIST defines measurement-system resolution as its ability to detect and faithfully indicate small changes, and cautions that the number of displayed digits alone does not establish resolution. See the <a href="https://www.itl.nist.gov/div898/handbook/mpc/section4/mpc451.htm" target="_blank" rel="noopener noreferrer">NIST measurement-system resolution reference</a>.</p>
 </div>
 <div class="sigfig-precision-table-wrap">
 <table class="sigfig-precision-table" id="sigfigPrecisionRules">
